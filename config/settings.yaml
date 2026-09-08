@@ -1,0 +1,57 @@
+default_limit: 5
+default_window_weeks: 4
+source_quotas:
+  huggingface: 3
+  google_research: 1
+  google_deepmind: 1
+http:
+  connect_timeout_seconds: 5
+  read_timeout_seconds: 20
+  retries: 2
+  max_response_bytes: 5000000
+  user_agent: paper-review/0.1 (+local research preview)
+collectors:
+  huggingface:
+    page_size: 50
+    max_pages_per_week: 2
+  google_research:
+    categories: [machine-intelligence, natural-language-processing, machine-perception, data-mining-and-modeling]
+    teams: [language]
+    max_pages: 3
+  google_deepmind:
+    required_tags: []
+    max_pages: 5
+  metadata:
+    arxiv_batch_size: 50
+    arxiv_fallback_limit: 25
+    openalex_batch_size: 50
+    openalex_api_key_env: OPENALEX_API_KEY
+    openalex_mailto_env: OPENALEX_MAILTO
+  extraction:
+    min_body_characters: 2000
+    max_attempts: 12
+    max_document_bytes: 25000000
+    max_pdf_pages: 100
+    preview_characters_per_section: 800
+analysis:
+  provider: codex_artifact
+  model: codex-session
+  reasoning_effort: not_recorded
+  batch_character_limit: 24000
+  reference_character_limit: 6000
+  appendix_character_limit: 0
+paths:
+  fixture_candidates: tests/fixtures/candidates.json
+  fixture_processed_items: tests/fixtures/processed_items.json
+  processed_items: catalog/processed_items.json
+  concepts: catalog/concepts.json
+  relations: catalog/relations.json
+  papers: catalog/papers
+  runs: runs
+  reports: reports
+  templates: src/paper_review/rendering/templates
+  http_cache: cache/http
+  document_cache: cache/documents
+  analysis_cache: cache/analysis
+  analysis_artifacts: analysis
+  prompts: prompts

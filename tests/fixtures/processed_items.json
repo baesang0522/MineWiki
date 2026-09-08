@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Already Processed by DOI",
+      "source_url": "https://example.test/papers/already-doi",
+      "doi": "10.1234/already.001",
+      "arxiv_id": null,
+      "processed_week": "2026-W34",
+      "report_path": "reports/2026-W34/papers/already-doi.html"
+    },
+    {
+      "title": "Already Processed by arXiv",
+      "source_url": "https://arxiv.org/abs/2608.00003",
+      "doi": null,
+      "arxiv_id": "2608.00003",
+      "processed_week": "2026-W34",
+      "report_path": "reports/2026-W34/papers/already-arxiv.html"
+    }
+  ]
+}

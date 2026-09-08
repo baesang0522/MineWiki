@@ -1,0 +1,10 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.6; }
+body { max-width: 980px; margin: 0 auto; padding: 2rem; color: #172033; background: #f7f8fb; }
+a { color: #174ea6; } nav a { margin-right: 1rem; }
+.card { background: white; border: 1px solid #dce1ea; border-radius: .7rem; padding: 1rem 1.2rem; margin: 1rem 0; }
+.badge { display: inline-block; border-radius: 999px; padding: .1rem .55rem; margin: .1rem; background: #e6eefc; }
+.verified { color: #17633a; border-left: .35rem solid #2e8b57; }
+.suggested { color: #755700; border-left: .35rem solid #d5a000; }
+.warning { background: #fff3cd; padding: .7rem; }
+code { overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { body { color: #e8edf6; background: #111827; } .card { background: #182235; border-color: #34435d; } a { color: #8ab4f8; } }

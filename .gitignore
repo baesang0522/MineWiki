@@ -151,6 +151,20 @@ activemq-data/
 .env
 .envrc
 .venv
+
+# Local Phase 1 network cache and generated metadata previews
+cache/http/
+cache/documents/
+reports/preview/
+runs/preview/
+reports/extraction/
+runs/extraction/
+cache/analysis/
+reports/analysis/
+runs/analysis/
+
+# JupyterLab Bridge local build dependencies
+jupyterlab_bridge/node_modules/
 env/
 venv/
 ENV/
@@ -195,9 +209,9 @@ cython_debug/
 .abstra/
 
 # Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore
 #   that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#   and can be added to the global gitignore or merged into this file. However, if you prefer,
 #   you could uncomment the following to ignore the entire vscode folder
 # .vscode/
 # Temporary file for partial code execution
@@ -216,3 +230,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.venv
+.idea/
+__pycache__
+.pytest_cache
+.DS_Store

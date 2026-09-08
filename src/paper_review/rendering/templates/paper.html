@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ candidate.title }}</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">{{ week }} · 선정 {{ order }}순위</p>
+    <h1>{{ candidate.title }}</h1>
+    <p>{{ candidate.one_sentence_summary }}</p>
+    <p>발견 출처: {% for discovery in candidate.discovered_from %}{{ discovery.source.value }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p><a href="{{ candidate.source_url }}" rel="noopener noreferrer">원문 보기</a></p>
+    {% if candidate.project_url %}<p><a href="{{ candidate.project_url }}" rel="noopener noreferrer">프로젝트·외부 논문 링크</a></p>{% endif %}
+  </header>
+  <main>
+    <nav><a href="../index.html">주간 보고서로 돌아가기</a></nav>
+    <section>
+      <h2>논문 근거 분석</h2>
+      <p>이 페이지는 메타데이터 프리뷰이며 본문 분석과 번역은 아직 수행하지 않았습니다.</p>
+      <h3>초록</h3>
+      <p>{{ candidate.abstract or '수집된 초록이 없습니다.' }}</p>
+      <h3>식별자와 날짜</h3>
+      <p>게시일: {{ candidate.published_date }} ({{ candidate.date_source.value }})</p>
+      <p>DOI: {{ candidate.doi or '없음' }} · arXiv: {{ candidate.arxiv_id or '없음' }}</p>
+      {% if candidate.openalex_id %}<p>OpenAlex: {{ candidate.openalex_id }} · 인용수 {{ candidate.cited_by_count }} · 조회 {{ candidate.metadata_retrieved_at }}</p>{% endif %}
+      {% if candidate.appeared_weeks %}<p>HF 등장 주: {{ candidate.appeared_weeks | join(', ') }} · 최고 순위 #{{ candidate.trending_rank }}</p>{% endif %}
+    </section>
+    <section>
+      <h2>개념 해설</h2>
+      <p>Phase 0에서는 생성하지 않습니다.</p>
+    </section>
+  </main>
+</body>
+</html>

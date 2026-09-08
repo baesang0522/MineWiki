@@ -1,0 +1,279 @@
+{
+  "$defs": {
+    "AnalysisProvenance": {
+      "description": "Whether analysis content is paper-grounded or model background knowledge.",
+      "enum": [
+        "paper_supported",
+        "model_background"
+      ],
+      "title": "AnalysisProvenance",
+      "type": "string"
+    },
+    "AnalysisStatement": {
+      "additionalProperties": false,
+      "description": "One categorized statement with explicit provenance and supporting evidence.",
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ClaimCategory"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AnalysisProvenance"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "category",
+        "provenance"
+      ],
+      "title": "AnalysisStatement",
+      "type": "object"
+    },
+    "ClaimCategory": {
+      "description": "Keep author claims, measurements, and model interpretation distinct.",
+      "enum": [
+        "author_claim",
+        "measured_result",
+        "model_interpretation"
+      ],
+      "title": "ClaimCategory",
+      "type": "string"
+    },
+    "ConceptCandidate": {
+      "additionalProperties": false,
+      "description": "Future concept candidate with paper/model provenance kept explicit.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "explanation_ko": {
+          "minLength": 1,
+          "title": "Explanation Ko",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AnalysisProvenance"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "explanation_ko",
+        "provenance"
+      ],
+      "title": "ConceptCandidate",
+      "type": "object"
+    },
+    "DocumentSource": {
+      "description": "Supported full-text provenance in fallback order.",
+      "enum": [
+        "huggingface_markdown",
+        "arxiv_html",
+        "arxiv_pdf"
+      ],
+      "title": "DocumentSource",
+      "type": "string"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "description": "Verifiable excerpt and exact normalized-document location for one claim.",
+      "properties": {
+        "section_order": {
+          "minimum": 0,
+          "title": "Section Order",
+          "type": "integer"
+        },
+        "section_title": {
+          "minLength": 1,
+          "title": "Section Title",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/DocumentSource"
+        },
+        "excerpt": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Start"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page End"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_order",
+        "section_title",
+        "source",
+        "excerpt",
+        "confidence",
+        "rationale"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "SectionSummary": {
+      "additionalProperties": false,
+      "description": "Korean summary tied to an original section rather than reordered prose.",
+      "properties": {
+        "section_order": {
+          "minimum": 0,
+          "title": "Section Order",
+          "type": "integer"
+        },
+        "section_title": {
+          "minLength": 1,
+          "title": "Section Title",
+          "type": "string"
+        },
+        "summary_ko": {
+          "minLength": 1,
+          "title": "Summary Ko",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section_order",
+        "section_title",
+        "summary_ko"
+      ],
+      "title": "SectionSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured intermediate result for one deterministic section batch.",
+  "properties": {
+    "batch_index": {
+      "minimum": 0,
+      "title": "Batch Index",
+      "type": "integer"
+    },
+    "section_summaries": {
+      "items": {
+        "$ref": "#/$defs/SectionSummary"
+      },
+      "title": "Section Summaries",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/AnalysisStatement"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "concept_candidates": {
+      "items": {
+        "$ref": "#/$defs/ConceptCandidate"
+      },
+      "title": "Concept Candidates",
+      "type": "array"
+    },
+    "unverified": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unverified",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "batch_index"
+  ],
+  "title": "SectionBatchAnalysis",
+  "type": "object"
+}

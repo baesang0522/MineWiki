@@ -1,0 +1,219 @@
+# Paper Review
+
+개인용 Research Radar와 Concept Wiki의 Phase 5 구현이다. 최근 완료된 ISO 주를 끝점으로
+하는 기본 4주 창에서 공개 논문을 수집·선정·추출하고, Codex가 작성한 근거 기반 로컬 artifact를
+검증해 다섯 편의 정적 주간 HTML과 개념 위키를 만든다. Python 실행 코드는 OpenAI API나
+로컬 LLM을 호출하지 않는다.
+
+## 준비와 실행
+
+Python 3.13은 `.python-version`에 고정되어 있고 의존성과 잠금 파일은 `uv`로 관리한다.
+
+```bash
+uv sync
+uv run paper-review --dry-run --week 2026-W35 --window-weeks 4 --no-open
+uv run paper-review --no-open
+uv run paper-review --week 2026-W35 --resume --no-open
+uv run paper-review --analyze-paper 2608.16157 --no-open
+uv run paper-review --build-wiki 2608.16157 --no-open
+```
+
+`--dry-run`은 네트워크를 전혀 사용하지 않고 fixture 처리 이력만 읽으며,
+`reports/dry-run/YYYY-Www/`와 `runs/dry-run/YYYY-Www.json`에 쓴다. 인자 없는 명령은 실제
+수집부터 최종 주간 실행까지 진행한다. 필요한 Codex artifact가 없으면
+`runs/pending/YYYY-Www.json`을 쓰고 `action_required` 전용 exit code 2로 멈춘다. Codex가
+artifact를 작성한 뒤 `--resume`을 사용하면 동일 extraction과 유효한 성공 artifact를 재사용해
+`reports/YYYY-Www/index.html`과 `runs/YYYY-Www.json`을 완성한다. 최종 성공 때에만 다섯 편을
+`catalog/processed_items.json`에 반영한다.
+
+Codex 안에서는 사용자가 전체 실행을 한 번 요청하면 현재 세션이 pending manifest 확인,
+원문 기반 artifact 작성, 검증과 resume까지 이어서 수행할 수 있다. 일반 터미널만 사용하는
+경우에는 artifact가 이미 있어야 명령 하나로 끝나며, 새 요약을 Python이 자동 생성하지 않는다.
+외부 API token usage 0은 Python 프로그램의 외부 모델 API 사용량이며 Codex 세션 자체의 사용량
+측정값이 아니다.
+
+기본 기준 주는 진행 중인 현재 주를 제외한 최근 완료 ISO 주다. `--week YYYY-Www`는 창의
+끝점이고 `--window-weeks`는 창 길이다.
+
+`--analyze-paper`는 현재 Codex 세션이 작성해 `analysis/<safe-id>/`에 둔 구조화 artifact를
+검증하고 HTML로 저장한다. Phase 3에서는 선택된 임의의 유효한 arXiv ID를 처리할 수 있으며
+분석 전 Phase 2 품질 검증을 다시 통과해야
+한다. OpenAI API, API 키, 별도 SDK 호출은 사용하지 않는다.
+
+`--build-wiki`는 해당 논문의 검증된 Phase 3 artifact와 원문을 다시
+검사한 뒤 `concept-enrichment.json`을 개념·관계 catalog와 `knowledge/` 정적 HTML에 원자적으로
+반영한다. `--dry-run`, `--analyze-paper`, `--build-wiki`는 서로 배타적이며 이 명령들은
+외부 모델을 호출하지 않는다.
+
+## Phase 5.2 정식 학습용 상세 양식
+
+W35 다섯 논문은 모두 `analysis/<safe-id>/study-guide.json`의 canonical 상세 양식을 사용한다.
+시스템, 모델·알고리즘, agent harness, 이론·문헌 분석, research agenda 유형에 따라 방법 또는
+논증과 evidence 구조를 달리하며, 기존 한 문장 요약은 각 상세 페이지의 30초 요약으로만
+사용한다. 기본 및 `--resume` 주간 실행은 이 artifact 다섯 개를 모두 검증한 뒤 기존 정식 URL의
+HTML을 staging에서 교체한다.
+
+`paper_supported`, `synthesis`, `model_background`, `illustrative_example`을 텍스트와 색상으로
+구분하고 앞의 두 유형에는 원문 `EvidenceReference`를 의무화한다. 원문 reference는 substring
+검증용 raw 값으로 유지하지만 HTML에는 별도 display formatter가 정리한 섹션명과 짧은 excerpt만
+표시한다. 문서·분석·paper card·concept catalog SHA, 위치, 수치와 유형별 coverage가 맞지 않으면
+정식 렌더링 전에 실패한다. Python 실행 코드는 외부 API나 모델을 호출하지 않는다.
+
+## Phase 3 구조화 분석
+
+현재 Codex 세션이 `document.json`을 읽어 `section-analyses.json`과
+`paper-analysis.json`을 작성한다. 실행 코드는 이 파일을 Pydantic과 JSON Schema로 읽고
+원문 근거를 결정적으로 검증할 뿐, 자체적으로 LLM을 호출하지 않는다. 실행 기록에는 이를
+`codex_artifact` / `codex-session`으로 명시하고 API token usage는 0으로 남긴다. 이 0은 Python
+프로그램이 사용한 외부 API token이 0이라는 뜻이며, 현재 Codex 세션 자체의 사용량 측정값은
+아니다.
+
+## Phase 4 개념 위키
+
+현재 Codex 세션이 Phase 3 분석과 `document.json`의 원문 근거를 읽어
+`analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json`을 작성한다. Python은 Pydantic
+모델과 `schemas/concept_enrichment.json` 경계를 적용하고 analysis SHA, 근거 excerpt·섹션·줄
+범위를 재검증한다. 검증이 끝나기 전에는 어떤 catalog도 변경하지 않는다.
+
+개념명과 명시적 alias는 Unicode NFKC·casefold·구두점/공백 정규화 exact key로만 병합한다.
+fuzzy 유사도는 자동 병합하지 않으며 여러 기존 slug와 충돌하면 해당 항목을 review 경고로
+건너뛴다. 기존 레코드의 사람이 작성한 본문과 verified 상태는 보존하고 alias, source,
+paper link만 집합처럼 병합한다.
+
+Phase 4.1에서는 FreeToken baseline을 `llama.cpp`, `Ollama`, `KTransformers`, `MoE-Infinity`로
+원문 근거에 맞췄고, Python에 있던 과학 메타데이터 상수를 `paper-card-input.json`으로 옮겼다.
+개념 생성 시각은 실제 최초 생성 시각을 기록하고 재실행에서 보존하며, 실제 바이트가 달라질
+때만 갱신 시각과 changed-files가 변한다. MoE serving과 semantic caching의 강한 prerequisite는
+제거했고 bandwidth 관계는 FreeToken의 expert-miss 실행 맥락으로 좁혔다.
+
+현재 위키는 W35 다섯 paper card와 11개 개념을 포함한다. paper-supported paper→concept 관계는
+verified이고, 외부 자료로 별도 확인하지 않은 model-background 관계는 suggested로 유지한다.
+결정적 paper shortlist는 0건이어서 paper→paper 관계를 임의 생성하지 않았다. 결과는
+`knowledge/index.html`, `knowledge/concepts/`,
+`knowledge/research-map.html`, 실행 기록은 `runs/wiki/YYYY-Www.json`에 저장된다. 동일 입력을
+반복 실행해도 catalog와 HTML 내용은 변하지 않는다.
+
+## Phase 5 주간 완료와 복구
+
+W35의 다섯 논문에는 `section-analyses.json`, `paper-analysis.json`,
+`paper-card-input.json`, `concept-enrichment.json`이 각각 존재한다. paper analysis의 모든 핵심
+정량 주장과 scientific paper-card 필드는 원문 section·line excerpt를 가져야 하며, card와 concept
+artifact는 analysis SHA에 묶인다. extraction SHA, parser/prompt/schema 또는 artifact 내용이
+달라지면 검증 해시가 달라져 해당 하위 결과를 그대로 재사용하지 않는다.
+
+주간 run record의 각 단계에는 상태, 입출력 SHA와 해당하는 cache/artifact 경로를 기록한다.
+렌더링과 processed catalog는 임시 staging에서 먼저 검증한 뒤 성공 시 반영한다. 여러 파일을
+파일시스템 차원의 단일 원자 transaction으로 과장하지 않으며, commit 중간 실패 시 기존 파일을
+복원하는 best-effort rollback을 사용한다. `--no-open`이면 opener를 호출하지 않고, 생략하면
+최종 `reports/YYYY-Www/index.html`을 기본 브라우저로 연다.
+
+본문은 정상 섹션을 자르지 않는 24,000자 배치로 구성하고, 긴 단일 섹션만 문단 경계로 나눈다.
+References는 별도 6,000자로 제한하며 Appendix는 기본 제외한다. 핵심 실험·한계 때문에 필요할
+때만 `appendix_character_limit`을 명시적으로 올린다. 섹션 분석 뒤에는 그 구조화 결과만 종합
+결과를 이용해 최종 분석을 작성하며 원문 순서와 위치를 유지한다.
+
+최종 주장에는 원문 형식, 섹션 순서·제목, 줄/페이지 범위, 짧은 excerpt, 신뢰도와 이유가
+붙는다. Python 검증기는 위치와 excerpt를 원문에 대조하고, 핵심 기여·결과·한계의 근거 및
+정량 주장의 숫자·단위를 검사한다. 실패하면 성공 캐시를 만들지 않으며 Codex가 오류 목록을 보고
+artifact를 수동 보정한 뒤 다시 검증한다.
+저자 주장, 측정 결과, 모델 해석과 `paper_supported`/`model_background`를 별도로 보존한다.
+
+성공 캐시는 `cache/analysis/<safe-id>/<analysis-key>/`에 원자적으로 쓰며 문서 SHA, parser,
+배칭, 프롬프트+Schema 해시, Codex artifact 해시가 바뀌면 무효화된다. 사용자 HTML은
+`reports/analysis/<week>/index.html`과 `papers/<safe-id>.html`, 실행 기록은
+`runs/analysis/<week>.json`에 생성된다. 이 경로들은 로컬 생성물이므로 Git에서 제외한다.
+
+## 실제 소스와 접근 방식
+
+- Hugging Face Papers: 공식 `huggingface_hub.HfApi.list_daily_papers`를 주마다
+  `sort="trending"`, `token=False`로 호출한다. HTML은 파싱하지 않으며 주별 순위와 등장 주를
+  모두 보존한다.
+- Google Research: 공식 Publications의 서버 렌더링 목록과 상세 페이지를 최소 파싱한다.
+  Research Area는 `category`, Team은 `team`, 최신순은 `sort=-publication__year`로 구분하며
+  기본 영역은 Machine Intelligence, NLP, Machine Perception, Data Mining and Modeling이다.
+- Google DeepMind: 정확한 게시일이 창 안이면 분야나 태그 유무와 관계없이 포함한다. 상세
+  페이지의 JSON-LD `ScholarlyArticle`을 우선하고 meta/HTML을 fallback으로 사용하며, 태그는
+  선택 조건이 아닌 메타데이터로만 보존한다.
+- arXiv: ID를 묶어 공식 Atom API로 검증·보강하고, 세 기본 소스로 5편을 채우지 못할 때만
+  `cs.CL`, `cs.AI`, `cs.LG` 날짜 범위 후보를 fallback으로 사용한다. 미캐시 배치 사이에는
+  3초 간격을 둔다.
+- OpenAlex: DOI OR 필터를 최대 100개 이하 설정 청크로 요청해 Work ID, 날짜, 인용수,
+  primary/OA 위치를 붙인다. 인용수는 정렬에 쓰지 않고 조회 시각과 함께 표시한다.
+
+Google 공식 페이지의 정확한 날짜 → arXiv 최초 제출일 → OpenAlex 공개일 순으로 날짜를
+선택한다. 끝까지 일 단위 날짜를 확인하지 못한 후보는 제외한다. DOI, arXiv ID, canonical URL
+중 하나라도 겹치는 후보는 union-find로 전이적으로 다시 병합하며 모든 발견 출처를 남긴다.
+
+## 선정과 설정 검증
+
+기본 설정은 `5 = Hugging Face 3 + Google Research 1 + Google DeepMind 1`이다. 각 소스
+정렬과 할당을 먼저 적용하고, 부족분은 게시일 → 소스 우선순위 → 소스 내부 순서 → 안정
+식별자 순의 통합 풀로 채운다. 관심도 점수나 가중치는 없다.
+
+- 설정의 `source_quotas` 합계가 `default_limit`보다 크면 설정 오류다.
+- 실행 시 `--limit`이 할당량 합계보다 작으면 수정 방법을 포함한 오류로 네트워크 전에
+  종료한다.
+- 할당량 합계가 limit보다 작으면 남는 자리를 통합 후보로 보충한다.
+
+## HTTP 캐시와 부분 실패
+
+원본 응답은 파싱 결과와 분리해 `cache/http/<source>/<request-key>/body.*`와
+`metadata.json`에 저장한다. 명시적 connect/read timeout, 식별 가능한 User-Agent, 제한된
+429/5xx/timeout 재시도, UTF-8/content-type/크기 검증을 적용한다. 캐시에는 Authorization,
+쿠키, 토큰, API 키, mailto를 저장하지 않는다. 선택적 OpenAlex 값은
+`OPENALEX_API_KEY`, `OPENALEX_MAILTO` 환경변수로만 받는다.
+
+소스 하나가 실패해도 다른 소스와 arXiv fallback으로 5편을 채울 수 있으면 프리뷰를 쓴다.
+5편 미만이면 진단 HTML/JSON을 남기고 CLI는 non-zero로 종료한다. 소스별 성공·실패·캐시
+사용, 수집·제외 수와 이유가 실행 기록에 남는다.
+
+캐시와 preview 산출물은 사이트 응답과 실행 시점에 의존하는 로컬 생성물이라 Git에서
+제외한다. fixture, dry-run 샘플, 빈 catalog 골격은 저장소에 둔다.
+
+## 본문 수집과 추출
+
+선정 순서대로 공개 `HfApi.read_paper` Markdown → `https://arxiv.org/html/<id>` → 공식 PDF를
+시도한다. 한 소스가 최소 품질을 만족하면 아래 fallback은 호출하지 않는다. 제목, 비초록 본문,
+설정된 최소 2,000자, 연속된 섹션 순서와 줄 또는 페이지 provenance가 있어야 성공이다.
+Markdown/HTML은 heading·anchor·줄 범위를, PDF는 페이지별 텍스트와 페이지 번호를 보존한다.
+References와 Appendix는 삭제하지 않고 정규화된 섹션 유형으로 구분한다.
+
+원문은 `cache/documents/<safe-id>/source.*`, provenance는 `manifest.json`, Phase 3 입력은
+`document.json`에 저장한다. 같은 원문 SHA-256과 파서 버전이면 문서를 재사용하고, 파서 버전만
+달라지면 저장된 원문으로 다시 추출한다. 최초 후보가 세 원문 소스에서 모두 실패하면 Phase 1의
+다음 결정적 후보를 시도하며 기본 최대 시도 수는 12다. 5편 미만이면 진단을 남기고 non-zero다.
+
+## 개발 검증
+
+```bash
+uv run ruff format --check .
+uv run ruff check .
+uv run mypy
+uv run pytest
+```
+
+단위 테스트는 저장된 최소 JSON/HTML/XML fixture와 주입 transport만 사용한다. 실제 사이트를
+호출하지 않는다.
+
+## 디렉터리
+
+- `src/paper_review/collectors/`: 소스별 수집, 파싱, arXiv/OpenAlex 보강
+- `src/paper_review/http.py`: 제한·재시도 가능한 공통 HTTP 계층
+- `cache/http/`: Git에서 제외한 원본 응답 캐시
+- `cache/documents/`: Git에서 제외한 원문, manifest, 정규화 document JSON
+- `catalog/`: 처리 항목, 개념, 관계와 향후 논문 카드 골격
+- `reports/dry-run/`, `runs/dry-run/`: 격리된 fixture 산출물
+- `reports/preview/`, `runs/preview/`: Git에서 제외한 Phase 1 실제 메타데이터 프리뷰
+- `reports/extraction/`, `runs/extraction/`: Git에서 제외한 Phase 2 추출 진단
+- `tests/fixtures/http/`: 비밀값과 불필요한 개인정보를 제거한 파서 계약 fixture
+- `analysis/<safe-id>/concept-enrichment.json`: Codex가 작성한 Phase 4 로컬 개념 artifact
+- `catalog/papers/`: 관계 후보 축소용 작은 paper card
+- `knowledge/`: file://로 탐색 가능한 개념 인덱스·상세 페이지·연구 맵
+- `runs/wiki/`: Phase 4 병합·제외·관계 수와 artifact SHA 실행 기록
+- `analysis/<safe-id>/study-guide.json`: 다섯 논문의 canonical 상세 학습 artifact
+- `reports/YYYY-Www/papers/`: 기존 URL을 유지하는 정식 상세 논문 페이지
+
+## 다음 단계
+
+Phase 6에서는 다음 주차의 StudyGuide artifact 작성 handshake와 논문 유형 profile을 일반화할 수
+있다. 그 밖의 후보는 Industry Radar, 학습 진도, 선택적 검색 인덱스다.

@@ -1,0 +1,188 @@
+"""Public command for fixture, Phase 2 extraction, and explicit Phase 3 analysis."""
+
+import argparse
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from paper_review.analysis_pipeline import AnalysisPipelineError, run_analysis
+from paper_review.config import SettingsError, load_settings
+from paper_review.extraction_pipeline import ExtractionPipelineResult
+from paper_review.identifiers import normalize_arxiv_id
+from paper_review.llm.codex_artifact import CodexArtifactProvider
+from paper_review.logging import configure_logging
+from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
+from paper_review.storage.json_store import StorageError
+from paper_review.weekly_pipeline import (
+    ACTION_REQUIRED_EXIT_CODE,
+    ActionRequiredError,
+    WeeklyPipelineError,
+    WeeklyPipelineResult,
+    run_weekly,
+)
+from paper_review.weeks import parse_iso_week, recent_completed_week
+from paper_review.wiki_pipeline import WikiPipelineError, run_wiki
+
+
+def parse_week(value: str) -> str:
+    """Validate a CLI ISO week value, including year-specific week 53 validity."""
+    try:
+        parse_iso_week(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+    return value
+
+
+def positive_limit(value: str) -> int:
+    """Parse a positive candidate limit for argparse."""
+    try:
+        parsed = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("limit은 양의 정수여야 합니다.") from exc
+    if parsed < 1:
+        raise argparse.ArgumentTypeError("limit은 양의 정수여야 합니다.")
+    return parsed
+
+
+def valid_window_weeks(value: str) -> int:
+    """Parse an ISO-week window length supported by settings validation."""
+    parsed = positive_limit(value)
+    if parsed > 52:
+        raise argparse.ArgumentTypeError("window-weeks는 52 이하여야 합니다.")
+    return parsed
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build the single public command parser; no stage subcommands are exposed."""
+    parser = argparse.ArgumentParser(
+        prog="paper-review", description="개인용 LLM Research Radar와 Concept Wiki"
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="fixture만으로 Phase 0 흐름 실행")
+    mode.add_argument(
+        "--analyze-paper",
+        metavar="ARXIV_ID",
+        help="캐시된 Phase 2 원문 한 편을 명시적으로 Phase 3 분석",
+    )
+    mode.add_argument(
+        "--build-wiki",
+        metavar="ARXIV_ID",
+        help="검증된 FreeToken 분석으로 Phase 4 개념 위키 구축",
+    )
+    parser.add_argument("--week", type=parse_week, help="처리할 ISO 주차 (YYYY-Www)")
+    parser.add_argument(
+        "--window-weeks",
+        type=valid_window_weeks,
+        help="기준 주를 포함할 완료 ISO 주 수",
+    )
+    parser.add_argument("--limit", type=positive_limit, help="선정할 논문 수")
+    parser.add_argument("--resume", action="store_true", help="기존 실행 기록 재사용 옵션 골격")
+    parser.add_argument("--no-open", action="store_true", help="완료 후 브라우저를 열지 않음")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run a fixture flow or real metadata preview without opening a browser."""
+    args = build_parser().parse_args(argv)
+    logger = configure_logging()
+    root = Path.cwd().resolve()
+
+    try:
+        settings = load_settings(root / "config/settings.yaml")
+        week = args.week or recent_completed_week()
+        limit = args.limit or settings.default_limit
+        window_weeks = args.window_weeks or settings.default_window_weeks
+        if args.resume:
+            logger.info("resume_requested")
+        mode = (
+            "wiki"
+            if args.build_wiki
+            else (
+                "analysis" if args.analyze_paper else ("dry_run" if args.dry_run else "extraction")
+            )
+        )
+        logger.info(f"{mode}_started week={week} window_weeks={window_weeks} limit={limit}")
+        if args.build_wiki:
+            wiki_result = run_wiki(root, settings, week, args.build_wiki)
+            logger.info(
+                f"wiki_finished concepts={wiki_result.concept_count} "
+                f"relations={wiki_result.relation_count} papers={wiki_result.paper_count}"
+            )
+            print(f"FreeToken 개념 위키를 구축했습니다 ({wiki_result.concept_count}개 개념).")
+            print(f"위키: {wiki_result.index_path}")
+            print(f"실행 기록: {wiki_result.run_path}")
+            return 0
+        if args.analyze_paper:
+            if settings.analysis.provider != "codex_artifact":
+                raise SettingsError("Phase 3 provider는 현재 codex_artifact만 지원합니다")
+            arxiv_id = normalize_arxiv_id(args.analyze_paper)
+            if arxiv_id is None:
+                raise ValueError("--analyze-paper에는 유효한 arXiv ID가 필요합니다")
+            provider = CodexArtifactProvider(
+                root,
+                settings.paths.analysis_artifacts,
+                f"arxiv:{arxiv_id}",
+            )
+            analysis_result = run_analysis(
+                root,
+                settings,
+                week,
+                args.analyze_paper,
+                provider,
+            )
+            logger.info(
+                "analysis_finished "
+                f"paper={analysis_result.analysis.stable_id} "
+                f"cache_used={analysis_result.cache_used}"
+            )
+            print(f"{analysis_result.analysis.title} 구조화 분석을 완료했습니다.")
+            print(f"보고서: {analysis_result.index_path}")
+            print(f"실행 기록: {analysis_result.run_path}")
+            return 0
+        result: PipelineResult | ExtractionPipelineResult | WeeklyPipelineResult
+        if args.dry_run:
+            result = run_dry_run(root, settings, week, limit, window_weeks)
+        else:
+            result = run_weekly(
+                root,
+                settings,
+                week,
+                limit,
+                window_weeks,
+                resume=args.resume,
+                no_open=args.no_open,
+            )
+    except ActionRequiredError as exc:
+        logger.warning(f"action_required manifest={exc.path}")
+        print(f"작업 필요: {exc}", file=sys.stderr)
+        return ACTION_REQUIRED_EXIT_CODE
+    except (
+        AnalysisPipelineError,
+        WikiPipelineError,
+        WeeklyPipelineError,
+        SettingsError,
+        StorageError,
+        PipelineError,
+        OSError,
+        ValueError,
+    ) as exc:
+        logger.error(f"pipeline_failed error={exc}")
+        print(f"오류: {exc}", file=sys.stderr)
+        return 1
+
+    logger.info(f"pipeline_finished selected={result.selected_count} complete={result.complete}")
+    print(f"{result.selected_count}건을 {'선택했습니다.' if args.dry_run else '처리했습니다.'}")
+    print(f"보고서: {result.index_path}")
+    print(f"실행 기록: {result.run_path}")
+    if not result.complete:
+        print(
+            f"오류: 요청 {limit}건 중 {result.selected_count}건만 선정했습니다. "
+            "실행 기록의 소스별 오류와 제외 사유를 확인하세요.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

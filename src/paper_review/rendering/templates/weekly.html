@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ digest.week }} LLM Research Radar</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Personal LLM Research Radar</p>
+    <h1>{{ digest.week }} {% if digest.mode == 'preview' %}후보 프리뷰{% else %}주간 보고서{% endif %}</h1>
+    <p>{{ digest.common_thread }}</p>
+    <p>{{ digest.window_start }}–{{ digest.window_end }} · {{ digest.window_weeks | join(', ') }}</p>
+  </header>
+  <main>
+    <section aria-labelledby="selected-papers">
+      <h2 id="selected-papers">이번 주 선정 논문 {{ entries | length }}편</h2>
+      <ol class="paper-list">
+      {% for entry in entries %}
+        <li>
+          <article>
+            {% if entry.candidate.trending_rank %}<p class="rank">HF best #{{ entry.candidate.trending_rank }}</p>{% endif %}
+            <p>선정 소스: {{ entry.selected_source.value }}</p>
+            <p>발견 출처:
+              {% for discovery in entry.candidate.discovered_from %}
+                {{ discovery.source.value }}{% if discovery.source_rank %} #{{ discovery.source_rank }}{% endif %}{% if discovery.appeared_week %} ({{ discovery.appeared_week }}){% endif %}{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            </p>
+            <h3><a href="papers/{{ entry.filename }}">{{ entry.candidate.title }}</a></h3>
+            <p>{{ entry.candidate.one_sentence_summary }}</p>
+            <p>게시일: {{ entry.candidate.published_date }} ({{ entry.candidate.date_source.value }})</p>
+            {% if entry.candidate.doi %}<p>DOI: {{ entry.candidate.doi }}</p>{% endif %}
+            {% if entry.candidate.arxiv_id %}<p>arXiv: {{ entry.candidate.arxiv_id }}</p>{% endif %}
+            {% if entry.candidate.cited_by_count is not none %}<p>OpenAlex 인용수: {{ entry.candidate.cited_by_count }} · 조회 {{ entry.candidate.metadata_retrieved_at }}</p>{% endif %}
+            <p><a href="{{ entry.candidate.source_url }}" rel="noopener noreferrer">원문 보기</a></p>
+          </article>
+        </li>
+      {% endfor %}
+      </ol>
+    </section>
+    {% if digest.mode == 'preview' %}
+    <section>
+      <h2>수집 상태</h2>
+      <table>
+        <thead><tr><th>소스</th><th>상태</th><th>캐시</th><th>수집</th><th>제외</th><th>오류</th></tr></thead>
+        <tbody>
+        {% for status in digest.source_statuses %}
+          <tr><td>{{ status.source }}</td><td>{{ status.status.value }}</td><td>{{ status.cache_used }}</td><td>{{ status.candidate_count }}</td><td>{{ status.excluded_count }}</td><td>{{ status.error or '' }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <h3>제외·병합</h3>
+      {% if digest.exclusion_reasons %}<ul>{% for reason, count in digest.exclusion_reasons.items() %}<li>{{ reason }}: {{ count }}</li>{% endfor %}</ul>{% else %}<p>기록된 제외가 없습니다.</p>{% endif %}
+    </section>
+    {% endif %}
+    <section>
+      <h2>소스별 현황</h2>
+      <table>
+        <thead><tr><th>소스</th><th>후보</th><th>선정</th></tr></thead>
+        <tbody>
+        {% for source, count in digest.source_candidate_counts.items() %}
+          <tr><td>{{ source.value }}</td><td>{{ count }}</td><td>{{ digest.source_selection_counts.get(source, 0) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>추천 읽기 순서</h2>
+      <p>{{ digest.reading_order | join(' → ') }}</p>
+    </section>
+    <section>
+      <h2>개념 업데이트</h2>
+      {% if digest.concept_updates %}<ul>{% for item in digest.concept_updates %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% else %}<p>이 단계에서는 개념 생성을 수행하지 않습니다.</p>{% endif %}
+    </section>
+    <section>
+      <h2>실패와 불확실성</h2>
+      {% if digest.uncertainties %}<ul>{% for item in digest.uncertainties %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% else %}<p>기록된 실패가 없습니다.</p>{% endif %}
+    </section>
+  </main>
+  <footer>{% if digest.mode == 'preview' %}Phase 1 메타데이터 후보 프리뷰이며 아직 분석·번역되지 않았습니다.{% else %}네트워크와 LLM을 사용하지 않은 Phase 0 샘플입니다.{% endif %}</footer>
+</body>
+</html>

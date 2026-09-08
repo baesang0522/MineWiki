@@ -1,0 +1,6 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>개념 위키</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<nav><a href="index.html">개념</a><a href="research-map.html">연구 맵</a></nav>
+<h1>개념 위키</h1><p>FreeToken의 검증된 분석에서 만든 로컬 개념 색인입니다.</p>
+{% if warnings %}<div class="warning"><strong>검토 경고 {{ warnings|length }}건</strong><ul>{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>{% endif %}
+{% for concept in concepts %}<article class="card {{ concept.verification_status.value }}"><h2><a href="concepts/{{ concept.slug }}.html">{{ concept.name }}</a></h2><p>{{ concept.content.overview_ko if concept.content else '사람이 관리하는 본문을 확인하세요.' }}</p><p>{% for tag in concept.tags %}<span class="badge">{{ tag }}</span>{% endfor %}</p><p>{{ concept.verification_status.value }} · 연결 논문 {{ concept.paper_links|length }}편 · suggested 관계 {{ relations|selectattr('target_id','equalto',concept.slug)|selectattr('verification_status.value','equalto','suggested')|list|length }}건</p></article>{% endfor %}
+</body></html>

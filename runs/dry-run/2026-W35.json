@@ -1,0 +1,95 @@
+{
+  "week": "2026-W35",
+  "reference_week": "2026-W35",
+  "window_start": "2026-08-03",
+  "window_end": "2026-08-30",
+  "window_weeks": [
+    "2026-W32",
+    "2026-W33",
+    "2026-W34",
+    "2026-W35"
+  ],
+  "mode": "dry-run",
+  "started_at": "2026-09-03T13:58:01.283032Z",
+  "completed_at": "2026-09-03T13:58:01.290134Z",
+  "selected_identifiers": [
+    "arxiv:2608.00005",
+    "doi:10.1234/fixture.002",
+    "doi:10.1234/bridge.primary",
+    "doi:10.1234/google.003",
+    "doi:10.1234/deepmind.002"
+  ],
+  "source_candidate_counts": {
+    "huggingface": 5,
+    "google_research": 3,
+    "google_deepmind": 2,
+    "arxiv": 1
+  },
+  "source_selection_counts": {
+    "huggingface": 3,
+    "google_research": 1,
+    "google_deepmind": 1,
+    "arxiv": 0
+  },
+  "selected_papers": [
+    {
+      "identifier": "arxiv:2608.00005",
+      "selected_from": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ]
+    },
+    {
+      "identifier": "doi:10.1234/fixture.002",
+      "selected_from": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ]
+    },
+    {
+      "identifier": "doi:10.1234/bridge.primary",
+      "selected_from": "huggingface",
+      "discovered_from": [
+        "google_deepmind",
+        "google_research",
+        "huggingface"
+      ]
+    },
+    {
+      "identifier": "doi:10.1234/google.003",
+      "selected_from": "google_research",
+      "discovered_from": [
+        "google_research"
+      ]
+    },
+    {
+      "identifier": "doi:10.1234/deepmind.002",
+      "selected_from": "google_deepmind",
+      "discovered_from": [
+        "google_deepmind"
+      ]
+    }
+  ],
+  "source_statuses": [],
+  "exclusion_reasons": {},
+  "stages": [
+    {
+      "name": "collect_fixture",
+      "status": "succeeded",
+      "error": null,
+      "cache_path": null
+    },
+    {
+      "name": "select_candidates",
+      "status": "succeeded",
+      "error": null,
+      "cache_path": null
+    },
+    {
+      "name": "render_html",
+      "status": "succeeded",
+      "error": null,
+      "cache_path": "reports/dry-run/2026-W35/index.html"
+    }
+  ]
+}

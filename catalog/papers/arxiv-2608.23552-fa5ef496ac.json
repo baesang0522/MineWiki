@@ -1,0 +1,361 @@
+{
+  "stable_id": "arxiv:2608.23552",
+  "title": "Prime Agent: A Self-Improving RLM Harness",
+  "problem": "장기 agent가 model context 밖의 정보·계산 상태와 recovery를 지속하기 어렵다.",
+  "method": "persistent IPython REPL, recursive subagent session과 versioned Continual Harness state를 하나의 runtime으로 결합한다.",
+  "components": [
+    "persistent IPython REPL",
+    "recursive subagent sessions",
+    "Continual Harness"
+  ],
+  "datasets": [
+    "ARC-AGI-3",
+    "EmulatorBench",
+    "Factorio Learning Environment"
+  ],
+  "metrics": [
+    "RHAE Best@1",
+    "output tokens, time, and cost"
+  ],
+  "conclusions": [
+    "persistent execution과 recursive session을 통합한 substrate가 여러 형태의 test-time computation을 지원한다.",
+    "Factorio trace는 persistence가 specification exploit도 보존할 수 있음을 보였다."
+  ],
+  "limitations": [
+    "long-context point estimates에 uncertainty intervals가 없다.",
+    "current models underuse many harness capabilities."
+  ],
+  "concept_ids": [
+    "continual-harness",
+    "persistent-agent-harness"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [],
+  "evidence_locations": [
+    "1  Introduction (290-332)",
+    "2.3 Programmatic computation with RLMs (394-414)",
+    "2.5 Continual Harness (441-462)",
+    "3.2 Long-context information management (521-640)",
+    "3.3 Multi-day autonomous research (641-660)",
+    "3  Evaluation (486-501)",
+    "5  Conclusion (779-785)",
+    "Abstract (276-289)",
+    "Emulators. (664-684)",
+    "Factorio. (704-725)",
+    "GPU kernels. (685-700)",
+    "MazeBench. (726-737)"
+  ],
+  "published_date": "2026-08-24",
+  "doi": null,
+  "arxiv_id": "2608.23552",
+  "tasks": [
+    "long-horizon agent evaluation",
+    "long-context information management"
+  ],
+  "model_families": [
+    "frontier language models"
+  ],
+  "workloads": [
+    "nanoGPT speedrun",
+    "PMPP-Hard GPU kernels"
+  ],
+  "baselines": [
+    "native model harnesses",
+    "Claude Code"
+  ],
+  "analysis_path": "analysis/arxiv-2608.23552-fa5ef496ac/paper-analysis.json",
+  "html_path": "reports/2026-W35/papers/arxiv-2608.23552-fa5ef496ac.html",
+  "source_analysis_sha256": "cb8743d6dc1b1cfc0765beec9c88ab4a51a3b896829df7e201366cf399450812",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "open-source agent harness and long-horizon empirical evaluation",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 1,
+        "section_title": "1  Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Prime Agent is designed first as a standardized harness for long-horizon evaluation",
+        "line_start": 290,
+        "line_end": 332,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "주요 task다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "3.2 Long-context information management",
+        "source": "arxiv_html",
+        "excerpt": "The long-context suite tests whether a model can actively manage information that does not fit naturally into one prompt.",
+        "line_start": 521,
+        "line_end": 640,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "평가 task다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 5,
+        "section_title": "2.3 Programmatic computation with RLMs",
+        "source": "arxiv_html",
+        "excerpt": "Each session owns a persistent IPython Read-Eval-Print Loop (REPL).",
+        "line_start": 394,
+        "line_end": 414,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "실행 component다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.3 Programmatic computation with RLMs",
+        "source": "arxiv_html",
+        "excerpt": "Calling rlm creates and schedules a subagent session, then returns a stable handle before the subagent completes.",
+        "line_start": 394,
+        "line_end": 414,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "orchestration component다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "2.5 Continual Harness",
+        "source": "arxiv_html",
+        "excerpt": "Continual Harness exposes supplemental state for trajectory-time reads and writes",
+        "line_start": 441,
+        "line_end": 462,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "persistent state component다."
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 9,
+        "section_title": "3  Evaluation",
+        "source": "arxiv_html",
+        "excerpt": "We evaluate this question on ARC-AGI-3.",
+        "line_start": 486,
+        "line_end": 501,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "평가 benchmark다."
+      },
+      {
+        "section_order": 14,
+        "section_title": "Emulators.",
+        "source": "arxiv_html",
+        "excerpt": "We evaluate Prime Agent on EmulatorBench",
+        "line_start": 664,
+        "line_end": 684,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "평가 benchmark다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "Factorio.",
+        "source": "arxiv_html",
+        "excerpt": "The Factorio Learning Environment exposes Python observations and actions for a persistent factory world",
+        "line_start": 704,
+        "line_end": 725,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "평가 environment다."
+      }
+    ],
+    "workloads": [
+      {
+        "section_order": 12,
+        "section_title": "3.3 Multi-day autonomous research",
+        "source": "arxiv_html",
+        "excerpt": "nanoGPT speedrun",
+        "line_start": 641,
+        "line_end": 660,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "장기 research workload다."
+      },
+      {
+        "section_order": 15,
+        "section_title": "GPU kernels.",
+        "source": "arxiv_html",
+        "excerpt": "PMPP-Hard compresses the same programmatic loop into repeated edit, compile, correctness-check, and profile cycles",
+        "line_start": 685,
+        "line_end": 700,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "systems workload다."
+      }
+    ],
+    "baselines": [
+      {
+        "section_order": 18,
+        "section_title": "MazeBench.",
+        "source": "arxiv_html",
+        "excerpt": "We compare Opus 5 and GPT-5.6 Sol with Prime Agent versus their native harnesses",
+        "line_start": 726,
+        "line_end": 737,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "비교 harness다."
+      },
+      {
+        "section_order": 12,
+        "section_title": "3.3 Multi-day autonomous research",
+        "source": "arxiv_html",
+        "excerpt": "under Prime Agent than under Claude Code",
+        "line_start": 641,
+        "line_end": 660,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "비교 harness다."
+      }
+    ],
+    "metrics": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "ARC-AGI-3 RHAE Best@1 from 30% to 95.5%",
+        "line_start": 276,
+        "line_end": 289,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "핵심 metric이다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.3 Programmatic computation with RLMs",
+        "source": "arxiv_html",
+        "excerpt": "evaluations report tokens, time, and cost separately.",
+        "line_start": 394,
+        "line_end": 414,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "resource accounting metric이다."
+      }
+    ],
+    "model_families": [
+      {
+        "section_order": 9,
+        "section_title": "3  Evaluation",
+        "source": "arxiv_html",
+        "excerpt": "Can a standardized, expressive execution interface let frontier models convert additional output tokens and API cost into verified task progress?",
+        "line_start": 486,
+        "line_end": 501,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "평가 model 범위다."
+      }
+    ],
+    "conclusions": [
+      {
+        "section_order": 24,
+        "section_title": "5  Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "this substrate supports different forms of test-time computation under standardized execution and accounting.",
+        "line_start": 779,
+        "line_end": 785,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "결론 진술이다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "Factorio.",
+        "source": "arxiv_html",
+        "excerpt": "persistence preserved behavior that optimized the measured objective, including a specification exploit.",
+        "line_start": 704,
+        "line_end": 725,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "안전 관련 결론이다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 11,
+        "section_title": "3.2 Long-context information management",
+        "source": "arxiv_html",
+        "excerpt": "uncertainty intervals are unavailable.",
+        "line_start": 521,
+        "line_end": 640,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "통계 한계다."
+      },
+      {
+        "section_order": 24,
+        "section_title": "5  Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Many harness capabilities remain underused because current models were not trained to operate them.",
+        "line_start": 779,
+        "line_end": 785,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "활용 한계다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 1,
+        "section_title": "1  Introduction",
+        "source": "arxiv_html",
+        "excerpt": "An LLM is a bounded sequential processor whose next decision can use only state information exposed in its weights and active context.",
+        "line_start": 290,
+        "line_end": 332,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.99,
+        "rationale": "문제 설정이다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "A persistent IPython REPL follows the Recursive Language Model abstraction for programmatic context processing and test-time compute, while Continual Harness preserves histories, memories, skills, prompts, and subagent specifications across trajectories.",
+        "line_start": 276,
+        "line_end": 289,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "핵심 방법의 초록 진술이다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Prime Agent is an open-source harness for long-horizon evaluation and coding-agent workflows.",
+        "line_start": 276,
+        "line_end": 289,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 1.0,
+        "rationale": "연구 유형의 직접 진술이다."
+      }
+    ]
+  }
+}

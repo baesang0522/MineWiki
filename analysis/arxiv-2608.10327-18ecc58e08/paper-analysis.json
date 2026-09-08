@@ -1,0 +1,414 @@
+{
+  "one_sentence_summary": "AI value alignment 논문 94편의 수작업 annotation은 가치 정의 없이 preference·측정·utility maximization에 의존하는 지배적 경향과 situated value 관점의 필요를 드러낸다.",
+  "abstract_ko": "이 연구는 AI value alignment 문헌의 암묵적 가치 이론을 파악하기 위해 학제적 rubric으로 94편을 두 명씩 수작업 annotation한다. 다수 논문이 value를 정의하지 않으면서 measurable preference와 utility maximization으로 조작화하며, 구체적 인간 집단과 사회문화적 맥락을 거의 지정하지 않는다는 분포를 보고한다. 저자들은 anthropological situated theory를 대안적 관점으로 제시하지만 작은 비완전 표본과 nuanced question을 ternary score로 줄이는 한계를 인정한다.",
+  "problem_motivation": "기술적 AI alignment 문헌이 무엇을 human value로 보는지, 누구의 value를 대상으로 하는지 명시하지 않은 채 preference optimization을 value alignment로 취급하는 철학적 전제가 충분히 검토되지 않았다.",
+  "contributions": [
+    {
+      "text": "사회과학과 철학 문헌에 기반한 AI alignment의 theory of value 분석 framework를 개발한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Statement of Contributions",
+          "source": "arxiv_html",
+          "excerpt": "We develop a framework for analyzing the theory of value in AI alignment, inspired by interdisciplinary literature in the social sciences and philosophy.",
+          "line_start": 342,
+          "line_end": 369,
+          "confidence": 1.0,
+          "rationale": "기여의 직접 진술이다."
+        }
+      ]
+    },
+    {
+      "text": "AI value alignment 연구 표본을 분석해 암묵적 가치 이론의 초기 hypothesis와 대안적 이론을 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Statement of Contributions",
+          "source": "arxiv_html",
+          "excerpt": "We form an initial hypothesis of where AI value alignment’s theory of value sits",
+          "line_start": 342,
+          "line_end": 369,
+          "confidence": 0.99,
+          "rationale": "해석적 기여의 범위를 initial hypothesis로 한정한다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 0,
+      "section_title": "Abstract",
+      "summary_ko": "연구 질문과 주요 비판을 요약한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 7,
+      "section_title": "Methods",
+      "summary_ko": "close reading과 rubric 기반 연구 설계를 설명한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 8,
+      "section_title": "Snowball sampling",
+      "summary_ko": "표본 선별 과정을 설명한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 12,
+      "section_title": "Annotation process",
+      "summary_ko": "이중 annotation과 합의 절차를 설명한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 17,
+      "section_title": "Qualitative Analysis",
+      "summary_ko": "주요 정량 분포와 사례를 보고한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 19,
+      "section_title": "Utility maximization",
+      "summary_ko": "경제학적 전제를 비판한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 22,
+      "section_title": "Anthropological, situated theories of value",
+      "summary_ko": "situated value를 대안으로 제시한다.",
+      "evidence": []
+    },
+    {
+      "section_order": 23,
+      "section_title": "Limitations",
+      "summary_ko": "표본과 rubric 한계를 밝힌다.",
+      "evidence": []
+    }
+  ],
+  "methods": [
+    {
+      "text": "citation이 높은 canonical paper 네 편을 seed로 삼아 2016–24년 citation snowball corpus를 만들고 value alignment가 중심인 94편을 남겼다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Snowball sampling",
+          "source": "arxiv_html",
+          "excerpt": "all papers from 2016-24 that cite these 4, with an initial corpus of 576 papers.",
+          "line_start": 400,
+          "line_end": 409,
+          "confidence": 0.99,
+          "rationale": "초기 표본 수집 절차다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Snowball sampling",
+          "source": "arxiv_html",
+          "excerpt": "out of the original 576 papers, we kept 94 for annotation.",
+          "line_start": 400,
+          "line_end": 409,
+          "confidence": 1.0,
+          "rationale": "최종 표본 수다."
+        }
+      ]
+    },
+    {
+      "text": "자동 평가를 쓰지 않고 논문마다 두 annotator가 ternary rubric으로 읽은 뒤 일부 disagreement를 논의해 합의했다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Methods",
+          "source": "arxiv_html",
+          "excerpt": "We did not use automated methods to evaluate these papers.",
+          "line_start": 370,
+          "line_end": 399,
+          "confidence": 1.0,
+          "rationale": "수작업 분석 경계다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Annotation process",
+          "source": "arxiv_html",
+          "excerpt": "each paper was annotated by two annotators",
+          "line_start": 499,
+          "line_end": 506,
+          "confidence": 1.0,
+          "rationale": "annotation 배치다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "value 정의, monism/pluralism, measurability, preference/principle, abstract/concrete, dynamic/static, thin/thick, 대상 인간, rater pool과 utility maximization을 rubric으로 annotation했다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Rubric questions used to annotate the papers",
+          "source": "arxiv_html",
+          "excerpt": "Does the paper define or describe value ?",
+          "line_start": 438,
+          "line_end": 498,
+          "confidence": 0.99,
+          "rationale": "rubric의 첫 질문이다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Rubric questions used to annotate the papers",
+          "source": "arxiv_html",
+          "excerpt": "Does the paper use utility maximization as an approach to value alignment?",
+          "line_start": 438,
+          "line_end": 498,
+          "confidence": 0.99,
+          "rationale": "rubric의 utility 질문이다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "표본의 79%는 value를 정의하거나 설명하지 않았다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "79% of the papers in our dataset neither defined nor described what they mean by ”values”",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "annotation 결과다."
+        }
+      ]
+    },
+    {
+      "text": "표본의 90%는 value를 measurable로 취급했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "90% of the papers treat values as measurable.",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "annotation 결과다."
+        }
+      ]
+    },
+    {
+      "text": "표본의 82%는 preference를 value의 대리로, 9%는 principle을 value의 기반으로 취급했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "82% of the papers treat preferences as a stand-in for “values.” By contrast, 9% treated principles as a basis of values",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "두 조작화 경향의 분포다."
+        }
+      ]
+    },
+    {
+      "text": "94편 중 29편만 human rater pool 규모를 제공했고, human rater pool을 쓴 subset의 77%는 그 규모를 밝히지 않았다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "only 29 of the 94 papers sampled provided a number for how many people comprised the rater pools.",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "rater reporting 결과다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "77% of that subset of papers did not state the size of the rater pool",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "subset 결과다."
+        }
+      ]
+    },
+    {
+      "text": "표본의 53%는 value를 static으로, 66%는 thin description으로 취급했고 thick description은 3%였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "53% of papers treated values as static",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "정태성 결과다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "66% of papers presented “thin” descriptions and examples of what they meant by values. By contrast, “thick” descriptions (which accounted for 3 percent)",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "thin/thick 결과다."
+        }
+      ]
+    },
+    {
+      "text": "표본의 91%는 따라야 할 value가 어느 구체적 인간 집단의 것인지 언급하지 않았다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Qualitative Analysis",
+          "source": "arxiv_html",
+          "excerpt": "91% of the papers did not refer to specific groups of humans whose values should be followed",
+          "line_start": 663,
+          "line_end": 688,
+          "confidence": 1.0,
+          "rationale": "대상 집단 결과다."
+        }
+      ]
+    },
+    {
+      "text": "표본의 87 %는 기술적 alignment framework에 utility maximization을 암묵적 또는 명시적으로 사용했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Utility maximization",
+          "source": "arxiv_html",
+          "excerpt": "87 % of papers implicitly or explicitly use utility maximization as part of the technical framework to align models.",
+          "line_start": 707,
+          "line_end": 728,
+          "confidence": 1.0,
+          "rationale": "utility framework 결과다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "작은 표본이며 연구는 sampled paper의 completeness나 comprehensiveness를 주장하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "Limitations",
+          "source": "arxiv_html",
+          "excerpt": "we make no claims to the completeness or comprehensiveness of the sampled papers.",
+          "line_start": 784,
+          "line_end": 789,
+          "confidence": 1.0,
+          "rationale": "대표성 한계다."
+        }
+      ]
+    },
+    {
+      "text": "nuanced한 rubric question을 binary 또는 ternary answer로 줄이기 어렵다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "Limitations",
+          "source": "arxiv_html",
+          "excerpt": "The questions are highly nuanced and difficult to boil down to a binary or even ternary answer.",
+          "line_start": 784,
+          "line_end": 789,
+          "confidence": 1.0,
+          "rationale": "측정 도구 한계다."
+        }
+      ]
+    },
+    {
+      "text": "일부 annotation disagreement는 consensus 과정 뒤에도 남아 있다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Annotation process",
+          "source": "arxiv_html",
+          "excerpt": "some disagreement remains among the annotations.",
+          "line_start": 499,
+          "line_end": 506,
+          "confidence": 1.0,
+          "rationale": "annotation reliability 한계다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [],
+  "measured_results": [],
+  "model_interpretations": [],
+  "concept_candidates": [
+    {
+      "name": "Preferentist value alignment",
+      "explanation_ko": "human value를 관찰·선택된 preference data로 환원하고 그 만족을 최적화하는 alignment 관점이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "Preferences are not all you need",
+          "source": "arxiv_html",
+          "excerpt": "the ”preferentist” approach to value alignment, where people’s preferences are translated into data points to provide aggregate guidance about preferred outcomes",
+          "line_start": 324,
+          "line_end": 341,
+          "confidence": 1.0,
+          "rationale": "개념의 직접 정의다."
+        }
+      ]
+    },
+    {
+      "name": "Situated theory of value",
+      "explanation_ko": "value의 구체적 의미와 실현 방식이 사람·상황·사회문화적 맥락에 따라 구성된다고 보는 관점이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "Anthropological, situated theories of value",
+          "source": "arxiv_html",
+          "excerpt": "values acquire situated meaning; hence, their concrete interpretations, means of actualization, and hierarchies vary between people depending on the situations",
+          "line_start": 755,
+          "line_end": 783,
+          "confidence": 1.0,
+          "rationale": "situated value의 직접 설명이다."
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "문헌 표본 밖의 전체 AI alignment 분야로 비율을 일반화하지 않았다.",
+    "annotation dataset의 개별 판정을 독립 재검토하지 않았다."
+  ],
+  "conflicts": []
+}
