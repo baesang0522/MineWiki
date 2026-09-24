@@ -2,7 +2,7 @@ import json
 import shutil
 from pathlib import Path
 
-from paper_review.config import load_settings
+from paper_review.config import SourceQuotas, load_settings
 from paper_review.pipeline import run_dry_run
 
 PROJECT_ROOT = Path(__file__).parents[1]
@@ -27,6 +27,8 @@ def prepare_workspace(tmp_path: Path) -> Path:
 def test_dry_run_is_isolated_reproducible_and_escaped(tmp_path: Path) -> None:
     live_catalog = prepare_workspace(tmp_path)
     settings = load_settings(tmp_path / "config/settings.yaml")
+    # This fixture exercises the historical five-paper allocation.
+    settings.source_quotas = SourceQuotas(huggingface=3)
     original_catalog = live_catalog.read_bytes()
 
     first = run_dry_run(tmp_path, settings, "2026-W35", 5, 4)

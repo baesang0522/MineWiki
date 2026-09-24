@@ -95,6 +95,13 @@ verified이고, 외부 자료로 별도 확인하지 않은 model-background 관
 
 ## Phase 5 주간 완료와 복구
 
+W37부터 새 논문에도 공통 상세 가이드 검증을 적용한다. 원문 근거·입력 SHA·수치와
+링크 검증, 주요 절 7개 이상, 한국어 해설 4,500자 이상 및 방법 단계별 설명 깊이를
+요구하며, W35의 논문별 추가 coverage 규칙도 유지한다. 개념 카탈로그를 갱신할 때에는
+이전 내용을 `catalog/snapshots/<sha256>.json`에 보존하여 기존 가이드의 입력 해시를
+검증할 수 있게 한다. 주간 재실행은 다른 주차의 논문 관계를 보존하고 전체 카탈로그를
+기준으로 관계 endpoint를 확인한다.
+
 W35의 다섯 논문에는 `section-analyses.json`, `paper-analysis.json`,
 `paper-card-input.json`, `concept-enrichment.json`이 각각 존재한다. paper analysis의 모든 핵심
 정량 주장과 scientific paper-card 필드는 원문 section·line excerpt를 가져야 하며, card와 concept
@@ -146,7 +153,7 @@ Google 공식 페이지의 정확한 날짜 → arXiv 최초 제출일 → OpenA
 
 ## 선정과 설정 검증
 
-기본 설정은 `5 = Hugging Face 3 + Google Research 1 + Google DeepMind 1`이다. 각 소스
+기본 설정은 `7 = Hugging Face 5 + Google Research 1 + Google DeepMind 1`이다. 각 소스
 정렬과 할당을 먼저 적용하고, 부족분은 게시일 → 소스 우선순위 → 소스 내부 순서 → 안정
 식별자 순의 통합 풀로 채운다. 관심도 점수나 가중치는 없다.
 
@@ -212,6 +219,32 @@ uv run pytest
 - `runs/wiki/`: Phase 4 병합·제외·관계 수와 artifact SHA 실행 기록
 - `analysis/<safe-id>/study-guide.json`: 다섯 논문의 canonical 상세 학습 artifact
 - `reports/YYYY-Www/papers/`: 기존 URL을 유지하는 정식 상세 논문 페이지
+
+## 뉴스 해설과 공통 개념 위키
+
+Codex가 웹 조사 후 `schemas/news.json`에 맞춰
+`analysis/weeks/YYYY-Www/news.json`을 작성한다. 발표·배경·원리·비교·평가·활용·한계·해석을
+구분하고, 사실 주장에는 `analysis/news/`의 원문 snapshot과 SHA-256·인용 근거를 붙인다.
+Python은 검색·해설 생성 대신 경계 검증과 렌더링을 수행한다. 외부 모델 API는 사용하지 않는다.
+
+`uv run paper-review --week YYYY-Www --build-news --no-open`으로 뉴스만 반영할 수 있다.
+기존 전체 `--resume`도 뉴스 artifact가 있으면 마지막에 자동 반영한다. 과거 주차 호환을 위해
+없는 artifact를 강제하지 않으므로 주간 작업자는 WEEKLY_RUN.md에 따라 0건도 명시해야 한다.
+논문 완료와 뉴스 반영은 별도 단계이며 뉴스 실패는 non-zero로 보고하고 재실행으로 복구한다.
+
+뉴스는 `catalog/news.json`에 누적된다. 공식 URL·사건 키로 중복을 막고, 동일 개념은 exact
+이름·alias로 병합하되 기존 위키 본문을 덮어쓰지 않는다. 개념 페이지에 발표별 설명과
+근거를 더하며 뉴스↔개념, 공통 개념을 가진 논문 탐색을 제공한다. 링크는 연구 관계의 증명이
+아니다. 원문 일치 검사는 주장 자체의 진실성·독립 재현을 보장하지 않는다.
+
+## 모바일 읽기
+
+논문·주간 보고서·뉴스·위키에 공통 반응형 CSS를 적용한다. 모바일에서는 한 열 레이아웃,
+접이식 목차와 근거, 긴 표·코드의 부분 스크롤을 사용한다. 별도 모바일 파일·서버는 없다.
+기존 완료 보고서도 `uv run paper-review --refresh-html --no-open`으로 재생성할 수 있다.
+이 명령은 기존 분석·원문 캐시를 읽으며 분석 artifact와 카탈로그·실행 기록을 바꾸지 않는다.
+원문 및 분석 입력이 없는 과거 주차는 명시적으로 실패하며 임의 내용으로 채우지 않는다.
+휴대폰에 파일을 옮길 때 HTML뿐 아니라 연결된 CSS·위키·보고서 폴더 구조도 유지해야 한다.
 
 ## 다음 단계
 

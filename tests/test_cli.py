@@ -55,4 +55,4 @@ def test_no_argument_command_runs_full_weekly_pipeline(monkeypatch: object) -> N
 
     monkeypatch.setattr("paper_review.cli.run_weekly", fake_weekly)  # type: ignore[attr-defined]
     assert main([]) == 0
-    assert called and called[0][1] == 5
+    assert called and called[0][1] == 7

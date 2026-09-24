@@ -9,6 +9,7 @@ from pathlib import Path
 
 from paper_review.llm.evidence import normalize_evidence_text, validate_evidence_references
 from paper_review.models import (
+    ConceptsCatalog,
     EvidenceReference,
     PaperDocument,
     StudyExplanation,
@@ -17,6 +18,7 @@ from paper_review.models import (
     StudyPaperType,
     StudyProvenance,
 )
+from paper_review.storage.json_store import load_model, resolve_in_workspace
 
 _NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:[.,]\d+)?(?:\s?(?:%|ms|s|GB|tok/s))?", re.I)
 _BACKGROUND_CLAIM = re.compile(r"(?:논문|저자|FreeToken).{0,30}(?:보고|입증|제안|증명)")
@@ -243,14 +245,27 @@ def validate_study_guide(
     """Validate hashes, evidence, type-specific coverage, depth, and safe display."""
     profile = _PROFILES.get(guide.stable_id)
     if profile is None:
-        raise StudyGuideError(f"지원하지 않는 canonical StudyGuide입니다: {guide.stable_id}")
+        profile = StudyProfile(guide.paper_type, (), (), 7, 4_500)
     if guide.paper_type != profile.paper_type:
         raise StudyGuideError(f"논문 유형 불일치: {guide.stable_id}")
+    locked_concepts = concept_catalog_path
+    if file_sha256(locked_concepts) != guide.concept_catalog_sha256:
+        if not re.fullmatch(r"[a-f0-9]{64}", guide.concept_catalog_sha256):
+            raise StudyGuideError("concept catalog SHA 형식 오류")
+        locked_concepts = resolve_in_workspace(
+            concept_catalog_path.parent,
+            Path("snapshots") / f"{guide.concept_catalog_sha256}.json",
+        )
+        if not locked_concepts.is_file():
+            raise StudyGuideError("concept catalog SHA snapshot이 없습니다")
+        locked_slugs = {item.slug for item in load_model(locked_concepts, ConceptsCatalog).concepts}
+        if any(item.slug not in locked_slugs for item in guide.further_reading_concepts):
+            raise StudyGuideError("concept 링크가 잠긴 catalog에 없습니다")
     expected = {
         "document": (file_sha256(document_path), guide.document_sha256),
         "analysis": (file_sha256(analysis_path), guide.analysis_sha256),
         "paper card": (file_sha256(paper_card_path), guide.paper_card_sha256),
-        "concept catalog": (file_sha256(concept_catalog_path), guide.concept_catalog_sha256),
+        "concept catalog": (file_sha256(locked_concepts), guide.concept_catalog_sha256),
     }
     mismatches = [name for name, values in expected.items() if values[0] != values[1]]
     if mismatches:

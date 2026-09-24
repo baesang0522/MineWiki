@@ -45,7 +45,8 @@ from paper_review.models import (
     SectionAnalysisCollection,
     WikiRunRecord,
 )
-from paper_review.rendering.wiki import WikiRenderer
+from paper_review.news_models import load_news
+from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 
@@ -482,12 +483,25 @@ def run_wiki(
         with tempfile.TemporaryDirectory(dir=root, prefix=".wiki-stage-") as temp_name:
             staged = Path(temp_name)
             atomic_write_model(staged / settings.paths.concepts, ConceptsCatalog(concepts=concepts))
+            original_concepts = resolve_in_workspace(root, settings.paths.concepts)
+            if original_concepts.read_bytes() != (staged / settings.paths.concepts).read_bytes():
+                snapshot = (
+                    settings.paths.concepts.parent / "snapshots" / f"{_sha(original_concepts)}.json"
+                )
+                (staged / snapshot).parent.mkdir(parents=True, exist_ok=True)
+                (staged / snapshot).write_bytes(original_concepts.read_bytes())
+                desired_files.append(snapshot)
             atomic_write_model(
                 staged / settings.paths.relations, RelationsCatalog(relations=relations)
             )
             atomic_write_model(staged / settings.paths.papers / f"{safe_id}.json", card)
             WikiRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
-                staged / "knowledge", concepts, relations, cards, list(ambiguous.values())
+                staged / "knowledge",
+                concepts,
+                relations,
+                display_cards(root, settings, cards),
+                list(ambiguous.values()),
+                news=load_news(root, settings).records,
             )
             changed_files = [
                 path
@@ -508,7 +522,7 @@ def run_wiki(
                 relations_reused=reused,
                 paper_relation_candidates=len(candidates),
                 paper_relation_candidate_reason=(
-                    "검증된 paper card가 한 편뿐이므로 비교 대상이 없음"
+                    "식별자 또는 구조화 필드의 관계 후보 기준을 만족하는 논문이 없음"
                     if not candidates
                     else "식별자 또는 구조화 필드가 겹침"
                 ),

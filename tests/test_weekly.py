@@ -9,6 +9,8 @@ import pytest
 
 from paper_review.config import load_settings
 from paper_review.models import ProcessedCatalog
+from paper_review.news_models import NewsArtifact
+from paper_review.rendering.refresh import refresh_html
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
 _VOID_ELEMENTS = {
@@ -146,6 +148,35 @@ def test_missing_artifact_writes_pending_and_preserves_processed(tmp_path: Path)
     assert (root / "catalog/processed_items.json").read_bytes() == before
 
 
+def test_optional_news_resume_and_presentation_refresh(tmp_path: Path) -> None:
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    news = root / "analysis/weeks/2026-W35/news.json"
+    news.write_text(
+        NewsArtifact(
+            reference_week="2026-W35", search_summary_ko="검증용 빈 조사 결과"
+        ).model_dump_json()
+    )
+    run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    assert (root / "reports/news/2026-W35.html").exists()
+    index = root / "reports/2026-W35/index.html"
+    assert "data-news-link" in index.read_text()
+    before = {
+        str(p.relative_to(root)): p.read_bytes()
+        for folder in ("catalog", "analysis", "runs")
+        for p in (root / folder).rglob("*.json")
+    }
+    refresh_html(root, settings)
+    first = _report_hashes(root)
+    refresh_html(root, settings)
+    assert _report_hashes(root) == first
+    assert all((root / path).read_bytes() == raw for path, raw in before.items())
+    _validate_html(index)
+    _validate_html(root / "reports/news/2026-W35.html")
+    css = (root / "reports/2026-W35/assets/style.css").read_text()
+    assert "min-height: 44px" in css and "@media (max-width: 640px)" in css
+
+
 def test_resume_commits_five_once_is_deterministic_and_no_open_is_honored(
     tmp_path: Path,
 ) -> None:
@@ -202,6 +233,42 @@ def test_successful_open_uses_injected_opener(tmp_path: Path) -> None:
         opener=lambda path: opened.append(path) or True,
     )
     assert opened == [root / "reports/2026-W35/index.html"]
+
+
+def test_resume_preserves_relations_between_other_weeks(tmp_path: Path) -> None:
+    root = _workspace(tmp_path)
+    papers = root / "catalog/papers"
+    card = json.loads(next(papers.glob("*.json")).read_text())
+    for identifier in ("arxiv:2501.00001", "arxiv:2501.00002"):
+        (papers / f"previous-{identifier[-5:]}.json").write_text(
+            json.dumps({**card, "stable_id": identifier})
+        )
+    path = root / "catalog/relations.json"
+    catalog = json.loads(path.read_text())
+    relation = {
+        "source_id": "arxiv:2501.00001",
+        "target_id": "arxiv:2501.00002",
+        "relation_type": "related_background",
+        "generation_method": "model_background",
+        "evidence": "이전 주차의 검토 대기 관계 fixture",
+        "confidence": 0.5,
+        "verification_status": "suggested",
+    }
+    catalog["relations"].append(relation)
+    path.write_text(json.dumps(catalog))
+    run_weekly(
+        root,
+        load_settings(root / "config/settings.yaml"),
+        "2026-W35",
+        5,
+        4,
+        resume=True,
+        no_open=True,
+    )
+    assert any(
+        item["source_id"] == relation["source_id"] and item["target_id"] == relation["target_id"]
+        for item in json.loads(path.read_text())["relations"]
+    )
 
 
 def test_canonical_renderer_escapes_candidate_text(tmp_path: Path) -> None:

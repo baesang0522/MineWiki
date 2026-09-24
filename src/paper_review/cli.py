@@ -11,7 +11,9 @@ from paper_review.extraction_pipeline import ExtractionPipelineResult
 from paper_review.identifiers import normalize_arxiv_id
 from paper_review.llm.codex_artifact import CodexArtifactProvider
 from paper_review.logging import configure_logging
+from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
+from paper_review.rendering.refresh import refresh_html
 from paper_review.storage.json_store import StorageError
 from paper_review.weekly_pipeline import (
     ACTION_REQUIRED_EXIT_CODE,
@@ -60,6 +62,12 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="fixture만으로 Phase 0 흐름 실행")
     mode.add_argument(
+        "--refresh-html", action="store_true", help="기존 주간 보고서·위키 화면만 갱신"
+    )
+    mode.add_argument(
+        "--build-news", action="store_true", help="뉴스 artifact 검증·해설 HTML·개념 위키 반영"
+    )
+    mode.add_argument(
         "--analyze-paper",
         metavar="ARXIV_ID",
         help="캐시된 Phase 2 원문 한 편을 명시적으로 Phase 3 분석",
@@ -92,6 +100,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         week = args.week or recent_completed_week()
         limit = args.limit or settings.default_limit
         window_weeks = args.window_weeks or settings.default_window_weeks
+        if args.refresh_html:
+            print(f"기존 HTML/CSS {refresh_html(root, settings)}개를 갱신했습니다.")
+            return 0
+        if args.build_news:
+            path = run_news(root, settings, week)
+            print(f"뉴스 해설과 개념 위키를 반영했습니다: {path}")
+            return 0
         if args.resume:
             logger.info("resume_requested")
         mode = (

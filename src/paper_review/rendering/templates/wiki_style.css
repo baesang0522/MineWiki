@@ -1,5 +1,9 @@
 :root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.6; }
 body { max-width: 980px; margin: 0 auto; padding: 2rem; color: #172033; background: #f7f8fb; }
+body > h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.25; }
+.card p { white-space: pre-line; }
+.card footer, body > footer { width: auto; }
+.card .reading-toc { width: 100%; }
 a { color: #174ea6; } nav a { margin-right: 1rem; }
 .card { background: white; border: 1px solid #dce1ea; border-radius: .7rem; padding: 1rem 1.2rem; margin: 1rem 0; }
 .badge { display: inline-block; border-radius: 999px; padding: .1rem .55rem; margin: .1rem; background: #e6eefc; }
@@ -8,3 +12,17 @@ a { color: #174ea6; } nav a { margin-right: 1rem; }
 .warning { background: #fff3cd; padding: .7rem; }
 code { overflow-wrap: anywhere; }
 @media (prefers-color-scheme: dark) { body { color: #e8edf6; background: #111827; } .card { background: #182235; border-color: #34435d; } a { color: #8ab4f8; } }
+@media (prefers-color-scheme: dark) {
+  .verified { color: #9fdbb7; } .suggested { color: #f2d785; }
+  blockquote, pre { background: #202e40; }
+  .badge { color: #172033; }
+  .warning { color: #172033; }
+}
+@media (max-width: 640px) {
+  body { padding: 16px; }
+  .card { padding: 14px; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.15rem; }
+  ul, ol { padding-left: 1.4rem; }
+  .explanation { padding-left: 10px; }
+}

@@ -43,6 +43,8 @@ class WeeklyFinalRenderer:
         concepts: list[ConceptRecord],
         relations: list[ResearchRelation],
         synthesis: WeeklySynthesis,
+        *,
+        news_available: bool = False,
     ) -> list[Path]:
         """Write the final index and one detailed page per selected paper."""
         assets = directory / "assets"
@@ -116,6 +118,7 @@ class WeeklyFinalRenderer:
                 source_counts=sorted(
                     Counter(item.candidate.source.value for item in extraction.successful).items()
                 ),
+                news_available=news_available,
             ),
             encoding="utf-8",
         )

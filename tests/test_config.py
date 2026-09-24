@@ -8,10 +8,10 @@ from paper_review.config import AppSettings, SettingsError, load_settings
 
 def test_loads_default_settings() -> None:
     settings = load_settings(Path("config/settings.yaml"))
-    assert settings.default_limit == 5
+    assert settings.default_limit == 7
     assert settings.default_window_weeks == 4
     assert settings.source_quotas.model_dump() == {
-        "huggingface": 3,
+        "huggingface": 5,
         "google_research": 1,
         "google_deepmind": 1,
     }

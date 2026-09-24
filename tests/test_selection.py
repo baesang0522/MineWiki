@@ -63,6 +63,28 @@ def test_hf_four_week_merge_uses_best_rank_then_latest_week() -> None:
     assert tool_calling.candidate.appeared_weeks == ["2026-W33", "2026-W35"]
 
 
+def test_seven_paper_allocation_skips_cross_source_duplicates() -> None:
+    from paper_review.config import load_settings
+
+    settings = load_settings(Path("config/settings.yaml"))
+    items = [
+        candidate(f"HF {rank}", source=PaperSource.HUGGINGFACE, source_rank=rank)
+        for rank in range(1, 6)
+    ]
+    for source in (PaperSource.GOOGLE_RESEARCH, PaperSource.GOOGLE_DEEPMIND):
+        items.append(candidate("Shared", source=source, source_rank=1, url=items[0].source_url))
+        items.append(candidate(source.value, source=source, source_rank=2))
+    outcome = select_with_quotas(
+        items, EMPTY_IDENTIFIERS, settings.default_limit, settings.source_quotas.as_dict()
+    )
+    assert len({item.stable_identifier for item in outcome.selected}) == 7
+    assert outcome.selected_sources == (
+        *((PaperSource.HUGGINGFACE,) * 5),
+        PaperSource.GOOGLE_RESEARCH,
+        PaperSource.GOOGLE_DEEPMIND,
+    )
+
+
 def test_default_quotas_select_three_one_one_and_skip_processed() -> None:
     outcome = select_with_quotas(fixture_candidates(), fixture_processed(), 5, DEFAULT_QUOTAS)
 

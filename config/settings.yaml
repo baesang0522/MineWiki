@@ -1,7 +1,7 @@
-default_limit: 5
+default_limit: 7
 default_window_weeks: 4
 source_quotas:
-  huggingface: 3
+  huggingface: 5
   google_research: 1
   google_deepmind: 1
 http:

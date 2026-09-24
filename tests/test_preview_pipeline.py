@@ -17,7 +17,10 @@ def prepare_workspace(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
     (tmp_path / "catalog").mkdir()
     (tmp_path / "src/paper_review/rendering").mkdir(parents=True)
-    shutil.copy(PROJECT_ROOT / "config/settings.yaml", tmp_path / "config/settings.yaml")
+    # Keep this five-paper fixture independent of the live weekly allocation.
+    (tmp_path / "config/settings.yaml").write_text(
+        "default_limit: 5\nsource_quotas:\n  huggingface: 3\n", encoding="utf-8"
+    )
     shutil.copytree(
         PROJECT_ROOT / "src/paper_review/rendering/templates",
         tmp_path / "src/paper_review/rendering/templates",

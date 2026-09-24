@@ -64,6 +64,136 @@
       ],
       "published_date": "2026-08-26",
       "date_source": "official"
+    },
+    {
+      "title": "AutoResearch: Insight In, Hallucination Out",
+      "source_url": "https://arxiv.org/abs/2608.17906",
+      "doi": null,
+      "arxiv_id": "2608.17906",
+      "processed_week": "2026-W37",
+      "report_path": "reports/2026-W37/papers/01-arxiv-2608.17906-0fcc8c9107.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-23",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing",
+      "source_url": "https://arxiv.org/abs/2609.08936",
+      "doi": null,
+      "arxiv_id": "2609.08936",
+      "processed_week": "2026-W37",
+      "report_path": "reports/2026-W37/papers/02-arxiv-2609.08936-c24f687cd9.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-08",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "LightNav-0: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation",
+      "source_url": "https://arxiv.org/abs/2608.30935",
+      "doi": null,
+      "arxiv_id": "2608.30935",
+      "processed_week": "2026-W37",
+      "report_path": "reports/2026-W37/papers/03-arxiv-2608.30935-71bf84c35e.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-31",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+      "source_url": "https://arxiv.org/abs/2609.10522",
+      "doi": null,
+      "arxiv_id": "2609.10522",
+      "processed_week": "2026-W37",
+      "report_path": "reports/2026-W37/papers/04-arxiv-2609.10522-f7b48cddf0.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-09",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Programmable World Model",
+      "source_url": "https://arxiv.org/abs/2609.10540",
+      "doi": null,
+      "arxiv_id": "2609.10540",
+      "processed_week": "2026-W37",
+      "report_path": "reports/2026-W37/papers/05-arxiv-2609.10540-69e8e8e8ce.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-09",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Apodex 1.1: Scaling Agentic Intelligence for Complex Work",
+      "source_url": "https://arxiv.org/abs/2608.23283",
+      "doi": null,
+      "arxiv_id": "2608.23283",
+      "processed_week": "2026-W38",
+      "report_path": "reports/2026-W38/papers/01-arxiv-2608.23283-a1bb621198.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-24",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
+      "source_url": "https://arxiv.org/abs/2609.20519",
+      "doi": null,
+      "arxiv_id": "2609.20519",
+      "processed_week": "2026-W38",
+      "report_path": "reports/2026-W38/papers/02-arxiv-2609.20519-8970b58c32.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
+      "source_url": "https://arxiv.org/abs/2609.14858",
+      "doi": null,
+      "arxiv_id": "2609.14858",
+      "processed_week": "2026-W38",
+      "report_path": "reports/2026-W38/papers/03-arxiv-2609.14858-4c9ce361df.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-14",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing",
+      "source_url": "https://arxiv.org/abs/2609.20423",
+      "doi": null,
+      "arxiv_id": "2609.20423",
+      "processed_week": "2026-W38",
+      "report_path": "reports/2026-W38/papers/04-arxiv-2609.20423-b38b87e765.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "JEPA-Anything: Learning Predictive Models across Different Worlds",
+      "source_url": "https://arxiv.org/abs/2609.20800",
+      "doi": null,
+      "arxiv_id": "2609.20800",
+      "processed_week": "2026-W38",
+      "report_path": "reports/2026-W38/papers/05-arxiv-2609.20800-744ea090db.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted"
     }
   ]
 }

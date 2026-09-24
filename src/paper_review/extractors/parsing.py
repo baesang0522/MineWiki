@@ -14,7 +14,7 @@ from paper_review.models import (
     PaperDocument,
 )
 
-PARSER_VERSION = "document-sections-v2"
+PARSER_VERSION = "document-sections-v4"
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 _DOI = re.compile(r"\b10\.\d{4,9}/[^\s<>\]\[\)\(]+", re.I)
 _ARXIV = re.compile(r"(?:arXiv:\s*|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5})", re.I)
@@ -49,6 +49,8 @@ def normalize_section_type(title: str) -> DocumentSectionType:
         .strip()
         .casefold()
     )
+    if re.match(r"^appendi(?:x|ces)(?:\s|:|$)", normalized):
+        return DocumentSectionType.APPENDIX
     for section_type, aliases in _ALIASES:
         if normalized in aliases or any(normalized.startswith(f"{alias}:") for alias in aliases):
             return section_type
@@ -109,7 +111,10 @@ def parse_arxiv_html(stable_id: str, title: str, source_url: str, body: bytes) -
         if not original:
             continue
         level = int(heading.name[1])
-        if level == 1 and original.casefold() == title.casefold():
+        if level == 1 and (
+            original.casefold() == title.casefold()
+            or "ltx_title_document" in (heading.get("class") or ())
+        ):
             continue
         container = heading.find_parent("section")
         if isinstance(container, Tag):
@@ -231,6 +236,15 @@ def _document(
 ) -> PaperDocument:
     import hashlib
 
+    appendix_level: int | None = None
+    for section in sections:
+        if section.section_type == DocumentSectionType.APPENDIX:
+            appendix_level = section.heading_level
+        elif appendix_level is not None:
+            if section.heading_level > appendix_level:
+                section.section_type = DocumentSectionType.APPENDIX
+            else:
+                appendix_level = None
     text = "\n".join(section.text for section in sections)
     return PaperDocument(
         stable_id=stable_id,

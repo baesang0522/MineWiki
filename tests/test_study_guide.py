@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from paper_review import study_guide
 from paper_review.models import (
     ConceptsCatalog,
     ExtractedPaperRecord,
@@ -144,3 +145,45 @@ def test_grounded_and_background_provenance_contracts_remain_strict() -> None:
     background["evidence"] = [guide.quick_read.evidence[0].model_dump(mode="json")]
     with pytest.raises(ValidationError):
         StudyGuide.model_validate(payload)
+
+
+def test_new_paper_profile_keeps_depth_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    guide, extracted, base = _guides()[0]
+    monkeypatch.delitem(study_guide._PROFILES, guide.stable_id)
+    _validate(guide, extracted, base)
+    shallow = guide.model_copy(deep=True)
+    shallow.method_or_argument_walkthrough[0].body_ko = "짧은 설명이다."
+    with pytest.raises(StudyGuideError, match="충분히"):
+        _validate(shallow, extracted, base)
+
+
+def test_catalog_snapshot_is_hash_checked(tmp_path: Path) -> None:
+    guide, extracted, base = _guides()[0]
+    catalog_path = tmp_path / "concepts.json"
+    catalog_path.write_bytes((PROJECT_ROOT / "catalog/concepts.json").read_bytes() + b"\n")
+    snapshot = tmp_path / "snapshots" / f"{guide.concept_catalog_sha256}.json"
+    snapshot.parent.mkdir()
+    original = PROJECT_ROOT / "catalog" / "snapshots" / snapshot.name
+    if not original.exists():
+        original = PROJECT_ROOT / "catalog/concepts.json"
+    snapshot.write_bytes(original.read_bytes())
+
+    def validate() -> None:
+        validate_study_guide(
+            guide,
+            document_path=Path(extracted.document_path),
+            analysis_path=base / "paper-analysis.json",
+            paper_card_path=PROJECT_ROOT
+            / "catalog/papers"
+            / f"{stable_path_slug(guide.stable_id)}.json",
+            concept_catalog_path=catalog_path,
+            document=extracted.document,
+            concept_slugs={
+                item.slug for item in load_model(catalog_path, ConceptsCatalog).concepts
+            },
+        )
+
+    validate()
+    snapshot.write_bytes(snapshot.read_bytes() + b"\n")
+    with pytest.raises(StudyGuideError, match="SHA"):
+        validate()

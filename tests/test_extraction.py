@@ -19,6 +19,7 @@ from paper_review.extractors.parsing import (
     validate_quality,
 )
 from paper_review.http import RetrievedResponse
+from paper_review.llm.batching import build_section_batches
 from paper_review.models import DateSource, DocumentSectionType, PaperCandidate, PaperSource
 from paper_review.pipeline import PipelineResult
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
@@ -95,6 +96,37 @@ def test_markdown_and_html_preserve_sections_locations_and_references() -> None:
     assert html.reference_dois == ["10.5555/reference"]
 
 
+@pytest.mark.parametrize("source", ["markdown", "html"])
+def test_named_appendix_and_children_are_excluded_from_default_batches(source: str) -> None:
+    long_code = "x" * 25_000
+    if source == "markdown":
+        document = parse_markdown(
+            "arxiv:fixture",
+            "Fixture",
+            "https://example.org",
+            f"## Method\nBody\n## Appendix C Programs\nCode\n### C.1 Method\n{long_code}"
+            "\n## References\nReference entry.".encode(),
+        )
+    else:
+        document = parse_arxiv_html(
+            "arxiv:fixture",
+            "Fixture",
+            "https://example.org",
+            f"<article><section><h2>Method</h2><p>Body</p></section>"
+            f"<section><h2>Appendix C Programs</h2><p>Code</p>"
+            f"<section><h3>C.1 Method</h3><p>{long_code}</p></section></section>"
+            "<section><h2>References</h2><p>Reference entry.</p></section></article>".encode(),
+        )
+    assert [section.section_type for section in document.sections] == [
+        DocumentSectionType.METHOD,
+        DocumentSectionType.APPENDIX,
+        DocumentSectionType.APPENDIX,
+        DocumentSectionType.REFERENCES,
+    ]
+    batches = build_section_batches(document, 24_000, 6_000, 0)
+    assert [chunk.section_order for batch in batches for chunk in batch.chunks] == [0, 3]
+
+
 def test_incomplete_and_challenge_html_are_rejected() -> None:
     incomplete = parse_arxiv_html(
         "arxiv:short", "Short", "https://example.org", raw("abstract_only.html")
@@ -103,6 +135,15 @@ def test_incomplete_and_challenge_html_are_rejected() -> None:
         validate_quality(incomplete, 100)
     with pytest.raises(ExtractionError, match="challenge"):
         parse_arxiv_html("arxiv:blocked", "Blocked", "https://example.org", raw("challenge.html"))
+
+
+def test_styled_document_title_does_not_duplicate_entire_article() -> None:
+    body = b"""<article><h1 class="ltx_title_document"><span>Show</span>-Harness</h1>
+<section><h2>Abstract</h2><p>Summary.</p></section>
+<section><h2>Method</h2><p>Unique method text.</p></section></article>"""
+    document = parse_arxiv_html("arxiv:fixture", "Show-Harness", "https://example.org", body)
+    assert [section.title for section in document.sections] == ["Abstract", "Method"]
+    assert sum(section.text.count("Unique method text.") for section in document.sections) == 1
 
 
 def test_pdf_magic_page_locations_and_page_limit() -> None:

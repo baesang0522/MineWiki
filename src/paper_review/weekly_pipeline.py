@@ -33,6 +33,8 @@ from paper_review.models import (
     WeeklyStage,
     WeeklySynthesis,
 )
+from paper_review.news_models import NewsArtifact
+from paper_review.news_pipeline import run_news, validate_news
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
@@ -325,6 +327,15 @@ def run_weekly(
         _pending(root, settings, extraction, missing, extraction_sha)
     _validate_paper_artifacts(root, settings, extraction, analyses)
 
+    news_path = resolve_in_workspace(
+        root, settings.paths.analysis_artifacts / "weeks" / week / "news.json"
+    )
+    if news_path.exists():
+        news_artifact = load_model(news_path, NewsArtifact)
+        if news_artifact.reference_week != week:
+            raise WeeklyPipelineError("뉴스 artifact 주차가 일치하지 않습니다")
+        validate_news(root, settings, news_artifact)
+
     for extracted in extraction.successful:
         run_wiki(root, settings, week, extracted.candidate.arxiv_id or extracted.document.stable_id)
     concepts = load_model(resolve_in_workspace(root, settings.paths.concepts), ConceptsCatalog)
@@ -390,9 +401,17 @@ def run_weekly(
     combined_relations = [
         item
         for item in relations_catalog.relations
-        if not (item.source_kind == item.target_kind == "paper")
+        if not (
+            item.source_kind == item.target_kind == "paper"
+            and item.source_id in selected_ids
+            and item.target_id in selected_ids
+        )
     ] + relation_artifact.relations
-    validate_relation_endpoints(combined_relations, concepts.concepts, list(cards.values()))
+    all_cards = [
+        load_model(path, PaperCard)
+        for path in sorted(resolve_in_workspace(root, settings.paths.papers).glob("*.json"))
+    ]
+    validate_relation_endpoints(combined_relations, concepts.concepts, all_cards)
     synthesis_input_sha = _payload_sha(
         {
             "analyses": {
@@ -435,6 +454,7 @@ def run_weekly(
             concepts.concepts,
             combined_relations,
             synthesis,
+            news_available=news_path.exists(),
         )
         existing = load_model(resolve_in_workspace(root, processed_path), ProcessedCatalog)
         by_id = {
@@ -554,6 +574,8 @@ def run_weekly(
             [processed_path, relations_path, *relative_rendered, shutil_file, run_relative],
         )
     index_path = resolve_in_workspace(root, report_relative / "index.html")
+    if news_path.exists():
+        run_news(root, settings, week)
     if not no_open and not opener(index_path):
         raise WeeklyPipelineError("최종 보고서를 브라우저로 열지 못했습니다")
     resolve_in_workspace(root, settings.paths.runs / "pending" / f"{week}.json").unlink(

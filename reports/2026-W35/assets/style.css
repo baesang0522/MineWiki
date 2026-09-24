@@ -107,3 +107,32 @@ body { font-size: 1rem; }
   .flow-node { min-width: 0; }
   .flow-arrow { justify-self: center; transform: rotate(90deg); }
 }
+
+/* Shared reading layout for papers, news and wiki; no separate mobile document. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+img, svg, video { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: #e9eeeb; }
+pre code { white-space: pre; overflow-wrap: normal; }
+article, section, main, nav, details { min-width: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+nav a, a.button, summary { min-height: 44px; }
+nav a { display: inline-flex; align-items: center; }
+summary { cursor: pointer; padding-block: .6rem; }
+summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #2f6f5e; outline-offset: 3px; }
+.evidence > summary { min-height: 44px; align-items: center; }
+.reading-toc { width: min(920px, calc(100% - 32px)); margin: 1rem auto; padding: .4rem .8rem; border: 1px solid #b7c6c0; border-radius: .7rem; }
+.reading-toc nav { padding-block: .5rem; }
+.table-wrap { overscroll-behavior-inline: contain; }
+.news-content { width: 100%; }
+.news-entry section { scroll-margin-top: 1rem; }
+@media (max-width: 640px) {
+  body { line-height: 1.8; }
+  .hero { padding-top: 28px; }
+  .paper-list article, .metric { padding: 16px; }
+  .paper-hero h1, .weekly-hero h1, .hero h1 { font-size: clamp(1.65rem, 7vw, 2.3rem); line-height: 1.25; }
+  blockquote { margin-inline: 0; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  .table-wrap table { display: table; }
+  .table-wrap { padding-bottom: 8px; }
+  .reading-toc nav { display: grid; grid-template-columns: 1fr; }
+}

@@ -23,7 +23,7 @@
   <p class="paper-meta"><a href="{{ candidate.source_url }}">원문 열기</a><span>{{ candidate.published_date }} · {{ candidate.date_source.value }}</span><span>할당 {{ candidate.source.value }} · 발견 {{ discovered_sources|join(', ') }}</span></p>
   {{ evidence(guide.quick_read.evidence) }}
 </header>
-<nav class="section-nav" aria-label="상세 해설 목차"><a href="#before">선수 개념</a><a href="#context">문제와 기존 방식</a><a href="#idea">핵심 아이디어</a><a href="#walkthrough">작동 과정</a><a href="#evaluation">근거 읽기</a><a href="#results">결과</a><a href="#sections">원문 해설</a><a href="#limits">결론과 한계</a></nav>
+<details class="reading-toc"><summary>상세 해설 목차 펼치기</summary><nav aria-label="상세 해설 목차"><a href="#before">선수 개념</a><a href="#context">문제와 기존 방식</a><a href="#idea">핵심 아이디어</a><a href="#walkthrough">작동 과정</a><a href="#evaluation">근거 읽기</a><a href="#results">결과</a><a href="#sections">원문 해설</a><a href="#limits">결론과 한계</a></nav></details>
 
 <main id="content" class="paper-content">
   <section id="before"><p class="eyebrow">이 논문을 이해하기 위한 준비</p><h2>선수 개념</h2><p class="lede">{{ guide.assumed_prerequisites|join(' · ') }}</p>{% for block in guide.prerequisite_explanations %}{{ explanation(block) }}{% endfor %}</section>
@@ -46,6 +46,6 @@
 
   <section id="connections"><h2>연결된 개념 위키와 관련 논문</h2><ul class="link-list">{% for item in guide.further_reading_concepts %}<li><a href="../../../knowledge/concepts/{{ item.slug }}.html">{{ item.name }}</a><span>{{ item.reason_ko }}</span></li>{% endfor %}</ul>{% if guide.related_papers %}<ul class="link-list">{% for item in guide.related_papers %}<li>{% if paper_links.get(item.stable_id) %}<a href="{{ paper_links[item.stable_id] }}">{{ item.title }}</a>{% else %}<span>{{ item.title }}</span>{% endif %}<span>{{ item.relationship_ko }}</span></li>{% endfor %}</ul>{% else %}<p>현재 검증된 직접 관련 논문 링크는 없습니다.</p>{% endif %}</section>
 </main>
-<footer class="site-footer"><a href="../index.html">2026-W35 주간 목록으로 돌아가기</a></footer>
+<footer class="site-footer"><a href="../index.html">주간 목록으로 돌아가기</a></footer>
 </body>
 </html>

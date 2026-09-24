@@ -1,6 +1,20 @@
 {
   "relations": [
     {
+      "source_id": "executable-world-state",
+      "target_id": "state-augmented-box-control-compilation",
+      "relation_type": "prerequisite_of",
+      "generation_method": "model_background",
+      "evidence": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "confidence": 0.72,
+      "verification_status": "suggested",
+      "source_kind": "concept",
+      "target_kind": "concept",
+      "evidence_refs": [],
+      "created_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-09-14T04:15:46.284215Z"
+    },
+    {
       "source_id": "mixture-of-experts-serving",
       "target_id": "bandwidth-adaptive-execution",
       "relation_type": "prerequisite_of",
@@ -242,6 +256,84 @@
       "updated_at": "2026-08-17T00:00:00Z"
     },
     {
+      "source_id": "arxiv:2608.17906",
+      "target_id": "evidence-grounded-autonomous-research",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "AutoResearch가 실행 산출물과 독립 검증을 통해 결론을 승인하는 절차를 이해한다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 8,
+          "section_title": "2.3 How Does AutoResearch Execute a Research Idea?",
+          "source": "arxiv_html",
+          "excerpt": "2.3 How Does AutoResearch Execute a Research Idea? As illustrated in Figure 1 , Idea Execution takes a validated hypothesis h h and research plan p p and develops them through a stateful, evidence-grounded workflow.\nThe central design principle is to separate producing a research result from establishing that the result is valid.\nAutoResearch therefore decomposes a research plan into executable units, iteratively updates them with observations from the real environment, and subjects critical outcomes to independent review before they are accepted as research conclusions.",
+          "line_start": 469,
+          "line_end": 476,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.2 How Are Errors Detected and Corrections Triggered? AutoResearch deliberately separates implementation from critical evaluation.\nThe reviewer examines whether the implementation and experimental protocol remain faithful to the original hypothesis, while the critic assesses whether the observed evidence is sufficient to support the emerging research claim.\nCrucially, critical evaluation is performed by a fresh-context agent that does not inherit the producer’s reasoning trajectory.\nInstead, it receives only the information required for independent assessment, such as the hypothesis, research plan, experimental artifacts, and evaluation criteria.\nThis design reduces anchoring to earlier decisions and forces the evaluator to reconstruct the validity of the result from the research record itself. Let ℰ k \\mathcal{E}_{k} denote the evidence accumulated by step k k and Γ \\Gamma the corresponding evaluation criteria.\nThe independent evaluator produces v k = V ⁡ ( h , p , ℰ k , Γ ) ∈ 𝖯𝖠𝖲𝖲 , 𝖯𝖠𝖱𝖳𝖨𝖠𝖫 , 𝖥𝖠𝖨𝖫 . v_{k}=V(h,p,\\mathcal{E}_{k},\\Gamma)\\in{\\mathsf{PASS},\\mathsf{PARTIAL},\\mathsf{FA",
+          "line_start": 519,
+          "line_end": 555,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 11,
+          "section_title": "2.3.3 When Does Evidence Support a Research Claim?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.3 When Does Evidence Support a Research Claim? AutoResearch distinguishes an experimental output from admissible research evidence.\nFor an executed action a i a_{i} , we represent an evidence item as e i = ( a i , o i , r i ) , e_{i}=(a_{i},o_{i},r_{i}), (11) where o i o_{i} is the observed environment output and r i r_{i} denotes the corresponding persistent artifact, such as an evaluation record, log, checkpoint, or result file.\nFor a research claim c c , the system identifies the relevant evidence subset ℰ c ⊆ ℰ \\mathcal{E}_{c}\\subseteq\\mathcal{E} and requires independent verification before the claim is accepted, Accept ⁡ ( c ) ⇒ V ⁡ ( c , ℰ c , Γ c ) = 𝖯𝖠𝖲𝖲 . \\operatorname{Accept}(c)\\Rightarrow V(c,\\mathcal{E}_{c},\\Gamma_{c})=\\mathsf{PASS}. (12) In this sense, execution produces observations, while verification determines whether those observations constitute sufficient evidence for a claim. Evidence also determines how the research process proceeds.\nDepending on the current result, AutoResearch may Continue , Revise , Scale , or Stop ; termination may record a supported, fa",
+          "line_start": 556,
+          "line_end": 595,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.212835Z",
+      "updated_at": "2026-09-14T04:15:46.212835Z"
+    },
+    {
+      "source_id": "arxiv:2608.23283",
+      "target_id": "claim-scoped-asymmetric-verification",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "생성보다 좁은 주장·근거·납품 조건 검사로 검증 업무를 구성한다.",
+      "confidence": 0.92,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 21,
+          "section_title": "3.2.3 Asymmetric Verification",
+          "source": "arxiv_html",
+          "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+          "line_start": 830,
+          "line_end": 842,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "created_at": "2026-09-21T01:25:24.983735Z",
+      "updated_at": "2026-09-21T01:25:24.983735Z"
+    },
+    {
       "source_id": "arxiv:2608.23552",
       "target_id": "continual-harness",
       "relation_type": "introduces",
@@ -348,6 +440,381 @@
       ],
       "created_at": "2026-09-03T13:48:07.514022Z",
       "updated_at": "2026-09-03T13:48:07.514022Z"
+    },
+    {
+      "source_id": "arxiv:2608.30935",
+      "target_id": "dual-channel-navigation-pointing",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "LightNav-0에서 이동 가능한 공간과 과제 목표를 분리해 행동 생성에 전달하는 중간 표현이다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 9,
+          "section_title": "III-C Dual-Channel Pointing as Latent Spatial Reasoning",
+          "source": "arxiv_html",
+          "excerpt": "III-C Dual-Channel Pointing as Latent Spatial Reasoning A VLM represents visual evidence on a 2D token lattice, whereas navigation requires geometrically precise actions in metric space. We therefore encode each projected point as one channel-specific image-grid token rather than as separate horizontal and vertical coordinate tokens. Let the current view be partitioned into H g H_{g} rows and W g W_{g} columns. A projected point 𝐩 = ( u , v ) ∈ [ 0 , 1 ] 2 \\mathbf{p}=(u,v)\\in[0,1]^{2} is assigned a flattened grid index r ⁡ ( 𝐩 ) \\displaystyle r(\\mathbf{p}) = min ⁡ { H g − 1 , ⌊ H g ​ v ⌋ } \\displaystyle=\\min\\!\\left\\{H_{g}-1,\\left\\lfloor H_{g}v\\right\\rfloor\\right\\} (3) c ⁡ ( 𝐩 ) \\displaystyle c(\\mathbf{p}) = min ⁡ { W g − 1 , ⌊ W g ​ u ⌋ } \\displaystyle=\\min\\!\\left\\{W_{g}-1,\\left\\lfloor W_{g}u\\right\\rfloor\\right\\} i ⁡ ( 𝐩 ) \\displaystyle i(\\mathbf{p}) = r ⁡ ( 𝐩 ) ​ W g + c ⁡ ( 𝐩 ) \\displaystyle=r(\\mathbf{p})W_{g}+c(\\mathbf{p}) The affordance and object channels use distinct token families indexed over this shared lattice. An affordance point 𝐩 a \\mathbf{p}^{a} is encoded directly as t",
+          "line_start": 519,
+          "line_end": 563,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.250560Z",
+      "updated_at": "2026-09-14T04:15:46.250560Z"
+    },
+    {
+      "source_id": "arxiv:2609.08936",
+      "target_id": "task-routed-audio-distillation",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "AuK-Flash가 분리 과제를 감독 회귀로 분기해 적은 단계 추론에서도 작업 충실도를 유지하려는 이유를 설명한다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 51,
+          "section_title": "5 Model Acceleration",
+          "source": "huggingface_markdown",
+          "excerpt": "The full post-trained model requires iterative flow sampling and classifier-free guidance (CFG)[[21](https://arxiv.org/html/2609.08936#bib.bib50)], making inference expensive across its broad generation and editing capabilities. We therefore distill it into a four-step, CFG-free student through two stages: consistency initialization provides a stable few-step starting point, and task-routed Decoupled DMD improves distribution matching while preserving separation ability. Both stages use data sampled from the same distribution as unified pre-training. The full post-trained model serves as the teacher throughout acceleration.",
+          "line_start": 367,
+          "line_end": 370,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 54,
+          "section_title": "Task-Routed Decoupled DMD.",
+          "source": "huggingface_markdown",
+          "excerpt": "We empirically observe that applying Decoupled DMD uniformly across tasks degrades multi-speaker and vocal separation, with some student outputs regressing toward the unprocessed mixture. We attribute this behavior to a distribution mismatch: re-noised erroneous separation outputs can fall outside the teacher’s training distribution, causing the teacher field to favor globally plausible but insufficiently separated audio. To preserve separation ability, we route separation examples to a supervised clean-prediction objective and exclude them from both sides of the DMD update.\n\nFor sample i with task label \\tau_{i}, let \\widehat{\\mathbf{z}}_{1,i} denote the student’s clean-endpoint prediction and \\mathbf{z}_{1,i} the ground-truth clean latent. The routed objectives are\n\n\\left(\\mathcal{L}_{\\theta}^{(i)},\\mathcal{L}_{\\phi}^{(i)}\\right)=\\begin{cases}\\left(\\left\\|\\widehat{\\mathbf{z}}_{1,i}-\\mathbf{z}_{1,i}\\right\\|_{2}^{2},0\\right),&\\tau_{i}\\in\\mathcal{S},\\\\[3.0pt]\n\\left(\\mathcal{L}_{\\mathrm{DMD}}^{(i)},\\mathcal{L}_{\\mathrm{fake}}^{(i)}\\right),&\\tau_{i}\\notin\\mathcal{S},\\end{cases}(16)\n\nwhe",
+          "line_start": 381,
+          "line_end": 391,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.232863Z",
+      "updated_at": "2026-09-14T04:15:46.232863Z"
+    },
+    {
+      "source_id": "arxiv:2609.10522",
+      "target_id": "physically-grounded-semantic-action-interface",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "Show-Harness의 작은 의미 명령과 로봇별 실행 규약 사이의 경계를 이해한다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 8,
+          "section_title": "Semantic action space",
+          "source": "arxiv_html",
+          "excerpt": "Semantic action space The shared action space 𝒜 \\mathcal{A} in Eq. 2 consists of a compact set of semantic action units.\nAt each step, the system determines a reference view from the current observations to define end-effector movement directions.\nRelative to this view, MV_FWD / MV_BACK , MV_LEFT / MV_RIGHT , and MV_UP / MV_DOWN move the end effector one step along the corresponding direction.\nFor tasks that require end-effector reorientation, ROTATE_CW and ROTATE_CCW , each paired with a specified axis ( x x , y y , or z z ), incrementally rotate the end effector clockwise or counterclockwise about that axis. GRASP and RELEASE close and open the gripper, while DONE indicates task completion. The vocabulary is designed around 3 properties.\n(i) Incremental : each unit induces a small, localized physical change, keeping the VLM situated in the control loop through observable action effects and enabling precise behavior through successive corrections. We empirically find that VLMs can flexibly switch between step granularities without fine-tuning (Sec. 5.3 ).\n(ii) Interpretable and embo",
+          "line_start": 462,
+          "line_end": 478,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Embodiment grounding",
+          "source": "arxiv_html",
+          "excerpt": "Embodiment grounding Each semantic decision a t ∈ 𝒜 a_{t}\\in\\mathcal{A} made by the VLM is then passed to an embodiment-specific interpreter g E g_{E} , which deterministically grounds the unit a t a_{t} into robot control. For an action unit, the interpreter updates the 6-DoF Cartesian pose setpoint s t = ( 𝐱 t , Q t ) s_{t}=(\\mathbf{x}_{t},Q_{t}) as s t + 1 = Π E ​ ( 𝐱 t + σ t ​ R E ​ d a , exp ⁡ ( θ t ​ [ R E ​ r a ] × ) ​ Q t ) , s_{t+1}=\\Pi_{E}\\!\\left(\\mathbf{x}_{t}+\\sigma_{t}R_{E}d_{a},\\;\\exp\\!\\left(\\theta_{t}[R_{E}r_{a}]_{\\times}\\right)Q_{t}\\right), (4) where 𝐱 t ∈ ℝ 3 \\mathbf{x}_{t}\\in\\mathbb{R}^{3} and Q t ∈ SO ⁡ ( 3 ) Q_{t}\\in\\mathrm{SO}(3) denote position and orientation. d a d_{a} and r a r_{a} encode translation and rotation, respectively: d a = 0 d_{a}=0 for rotation, while r a = 0 r_{a}=0 for translation and otherwise r a ∈ { ± 𝐞 x , ± 𝐞 y , ± 𝐞 z } r_{a}\\in\\{\\pm\\mathbf{e}_{x},\\pm\\mathbf{e}_{y},\\pm\\mathbf{e}_{z}\\} . Here [ ⋅ ] × [\\cdot]_{\\times} is the skew-symmetric matrix operator. The calibrated increments σ t \\sigma_{t} and θ t \\theta_{t} set the translation and ro",
+          "line_start": 479,
+          "line_end": 497,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.266983Z",
+      "updated_at": "2026-09-14T04:15:46.266983Z"
+    },
+    {
+      "source_id": "arxiv:2609.10540",
+      "target_id": "executable-world-state",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "영상과 독립적으로 개체·속성·관계·규칙을 유지하는 세계 상태의 역할을 설명한다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 10,
+          "section_title": "World representation and initialization.",
+          "source": "huggingface_markdown",
+          "excerpt": "We represent the programmable world using a set of persistent entities embedded in 3D space. Each entity is grounded by a 3D oriented bounding box (OBB), which specifies its position, extent, and orientation, and is associated with state variables such as its identity, semantic category, and functional attributes. For example, a character may have a persistent identity, a 3D pose, a health value, and a faction label. The world additionally stores relations between entities, such as hostility or ownership, together with executable rules that determine how player actions and events modify these states. Formally, we denote the canonical world state at interaction step t as\n\ns_{t}=\\left(\\mathcal{E}_{t},\\mathcal{A}_{t},\\mathcal{Q}_{t};\\mathcal{R}_{t}\\right),(4)\n\nwhere \\mathcal{E}_{t} contains the persistent entities and their 3D poses, \\mathcal{A}_{t} contains their semantic and functional attributes, \\mathcal{Q}_{t} contains inter-entity relations, and \\mathcal{R}_{t} denotes the executable world rules. Together, these components define both the current world configuration and how it can",
+          "line_start": 105,
+          "line_end": 114,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Engine execution.",
+          "source": "huggingface_markdown",
+          "excerpt": "Once instantiated, the world program defines how the canonical state evolves under interaction. The engine transition F introduced in Eq. ([3](https://arxiv.org/html/2609.10540#S4.E3 \"Equation 3 ‣ 4.1 Problem Formulation ‣ 4 Method ‣ Programmable World Model\")) operates on the current state s_{t} and player action a_{t}:\n\ns_{t+1}=F(s_{t},a_{t}).(5)\n\nAt each interaction step, the engine evaluates the action against the current attributes, relations, and executable rules \\mathcal{R}_{t}, checks whether the action is valid, applies its effects, and resolves any triggered events. The resulting changes to entities, attributes, relations, and potentially the rule set are recorded in the updated canonical state s_{t+1}.\n\nThe canonical world state may also contain variables that are not directly expressed in visual observations, such as health, inventory, or faction membership, yet still govern future state transitions. These latent world facts are maintained explicitly by the engine and can influence subsequent state updates and rendered outcomes. After each interaction step, the engine the",
+          "line_start": 121,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-09-14T04:15:46.284215Z"
+    },
+    {
+      "source_id": "arxiv:2609.10540",
+      "target_id": "state-augmented-box-control-compilation",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "명시적 세계 상태를 영상 생성기가 사용할 픽셀 정렬 조건으로 바꾸는 경계를 설명한다.",
+      "confidence": 0.93,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 14,
+          "section_title": "From world states to spatial controls.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given the updated canonical state s_{t+1} produced by the engine, the state compiler P constructs a renderer-facing spatial representation without altering the underlying world state. Specifically, it extracts the renderer-relevant state variables and projects them under the target camera C_{t+1}:\n\nM_{t+1}^{\\mathrm{ctrl}}=P(s_{t+1},C_{t+1}).(6)\n\nThe canonical state is defined with respect to the 3D world and may contain variables that have no direct spatial realization in the rendered view. The compiler therefore focuses on properties that must be spatially grounded for visual generation. In particular, it projects the entity OBBs under the target camera and augments their projected regions with identity, semantic, and object-motion attributes. The projected OBBs specify where each entity should appear, while the associated attributes indicate which persistent instance occupies the region, which semantic category it belongs to, and in which direction the entity itself is moving.\n\nAcross frames, the displacement of a projected OBB may result from object motion, camera motion, or both.",
+          "line_start": 133,
+          "line_end": 142,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Structured projected-box controls.",
+          "source": "huggingface_markdown",
+          "excerpt": "A projected OBB specifies the spatial support of an entity in the target view, but its geometry alone does not encode persistent identity, semantic category, or object-motion direction. We therefore construct three spatially aligned control maps for these complementary properties.\n\nThe identity map M_{t+1}^{\\mathrm{id}} establishes persistent instance correspondence across time. During interaction, an entity may become occluded or leave and later re-enter the camera view, making it difficult to preserve its appearance using visual history alone. We assign each persistent entity identifier k_{i} to an identity slot that remains fixed throughout the generated sequence. We maintain a bank of K learnable identity embeddings:\n\n\\mathcal{E}^{\\mathrm{id}}=\\left\\{q_{j}^{\\mathrm{id}}\\right\\}_{j=1}^{K}.(7)\n\nThe embedding associated with the assigned identity slot is rasterized over the visible projection of the entity’s OBB, providing a spatial key associated with its appearance reference. During training, entities within each sample are uniformly assigned distinct slots from this bank. The ass",
+          "line_start": 143,
+          "line_end": 170,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "created_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-09-14T04:15:46.284215Z"
+    },
+    {
+      "source_id": "arxiv:2609.14858",
+      "target_id": "discovery-tree-replay-policy-optimization",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "누적된 발견 트리를 재생하여 탐색 정책 코드를 비교하고 갱신한다.",
+      "confidence": 0.92,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "Replay objective.",
+          "source": "arxiv_html",
+          "excerpt": "The first term measures the best solution quality attained during\nreplay. The second penalizes the\nnumber of attempted generations. For a nonempty replay, the third\nrewards the average number of attempts executed per decision round,\nfavoring policies that batch useful continuations rather than\nexecute them sequentially.",
+          "line_start": 532,
+          "line_end": 559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "created_at": "2026-09-21T01:25:25.069152Z",
+      "updated_at": "2026-09-21T01:25:25.069152Z"
+    },
+    {
+      "source_id": "arxiv:2609.20423",
+      "target_id": "residual-audited-target-token-allocation",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "데이터 부족 여부를 검토한 잔여 오류를 출력 토큰 배분과 연결한다.",
+      "confidence": 0.92,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 35,
+          "section_title": "Coverage and residual diagnosis.",
+          "source": "arxiv_html",
+          "excerpt": "New data require an audited failure pattern and insufficient existing supervision; groups with enough data but persistent errors may instead need more training.",
+          "line_start": 795,
+          "line_end": 840,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Supervision and training exposure.",
+          "source": "arxiv_html",
+          "excerpt": "Only target tokens included in the loss count toward L i L_{i} ; input tokens, padding, and discarded target positions do not.",
+          "line_start": 438,
+          "line_end": 468,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "Source allocation and token accounting.",
+          "source": "arxiv_html",
+          "excerpt": "Thus a stream of shorter targets requires more record draws to supply the same token share.",
+          "line_start": 544,
+          "line_end": 575,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "3.3.4 Training Rebalancing after Targeted Data Addition",
+          "source": "arxiv_html",
+          "excerpt": "Reallocation holds the Stage II token budget B 2 B_{2} fixed, not the cumulative training of both checkpoints. Stage-wise experiments assess the complete Stage II training procedure rather than isolating rebalancing under equal total training budgets.",
+          "line_start": 885,
+          "line_end": 949,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "created_at": "2026-09-21T01:25:25.110339Z",
+      "updated_at": "2026-09-21T01:25:25.110339Z"
+    },
+    {
+      "source_id": "arxiv:2609.20519",
+      "target_id": "recoverable-observation-projection",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "원본 관찰을 보관하고 이후 문맥에는 핸들과 발췌를 넣는 기법을 도입한다.",
+      "confidence": 0.92,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 11,
+          "section_title": "ObservationPack.",
+          "source": "arxiv_html",
+          "excerpt": "ObservationPack locally archives results exceeding the threshold (10 KiB) and sends them in full for the next two provider requests. From the third request onward, it substitutes a stable handle, the original size, and a short excerpt of complete head and tail lines. The agent can retrieve exact pages through the handle as needed.",
+          "line_start": 391,
+          "line_end": 397,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "created_at": "2026-09-21T01:25:25.027968Z",
+      "updated_at": "2026-09-21T01:25:25.027968Z"
+    },
+    {
+      "source_id": "arxiv:2609.20800",
+      "target_id": "orthogonal-predictive-factorization",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "잠재 예측 목표를 상보적인 부분공간으로 나누고 예측 인자를 다시 상태로 합성한다.",
+      "confidence": 0.92,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "2.3 Maintaining Factor and Encoder Activity",
+          "source": "arxiv_html",
+          "excerpt": "The first term keeps projected targets active; the second sends a direct\nanti-collapse gradient to the online encoder.",
+          "line_start": 785,
+          "line_end": 839,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "created_at": "2026-09-21T01:25:25.150981Z",
+      "updated_at": "2026-09-21T01:25:25.150981Z"
     }
   ]
 }
