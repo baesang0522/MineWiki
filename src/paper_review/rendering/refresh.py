@@ -14,12 +14,21 @@ from paper_review.models import (
     WeeklySynthesis,
 )
 from paper_review.news_models import NewsArtifact, load_news
+from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import load_model, resolve_in_workspace
 from paper_review.weeks import build_week_window
 from paper_review.wiki_pipeline import commit_staged
+
+
+def build_home(root: Path, settings: AppSettings) -> None:
+    """Rebuild only the offline home without requiring original analysis artifacts."""
+    with tempfile.TemporaryDirectory(dir=root, prefix=".home-stage-") as temp_name:
+        stage = Path(temp_name)
+        stage_home(root, settings, stage)
+        commit_staged(stage, root, [Path("index.html")])
 
 
 def refresh_html(root: Path, settings: AppSettings) -> int:
@@ -117,6 +126,7 @@ def refresh_html(root: Path, settings: AppSettings) -> int:
             relative = css.relative_to(root)
             (stage / relative).parent.mkdir(parents=True, exist_ok=True)
             (stage / relative).write_bytes((templates / "style.css").read_bytes())
+        stage_home(root, settings, stage)
         files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
         commit_staged(stage, root, files)
     return len(files)

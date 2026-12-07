@@ -116,6 +116,10 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path)
     snapshot = tmp_path / "catalog/snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
     assert snapshot.read_bytes() == original
     assert "&lt;script&gt;" in report.read_text()
+    home = (tmp_path / "index.html").read_text()
+    assert load_news(tmp_path, settings).records[0].html_path in home
+    assert "knowledge/concepts/typed-decision.html" in home
+    assert "Example &lt;script&gt;" in home
     first = hashes(tmp_path)
     run_news(tmp_path, settings, "2026-W38")
     assert hashes(tmp_path) == first

@@ -13,7 +13,7 @@ from paper_review.llm.codex_artifact import CodexArtifactProvider
 from paper_review.logging import configure_logging
 from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
-from paper_review.rendering.refresh import refresh_html
+from paper_review.rendering.refresh import build_home, refresh_html
 from paper_review.storage.json_store import StorageError
 from paper_review.weekly_pipeline import (
     ACTION_REQUIRED_EXIT_CODE,
@@ -60,6 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="paper-review", description="개인용 LLM Research Radar와 Concept Wiki"
     )
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--build-home", action="store_true", help="통합 홈과 검색 목록만 갱신")
     mode.add_argument("--dry-run", action="store_true", help="fixture만으로 Phase 0 흐름 실행")
     mode.add_argument(
         "--refresh-html", action="store_true", help="기존 주간 보고서·위키 화면만 갱신"
@@ -100,6 +101,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         week = args.week or recent_completed_week()
         limit = args.limit or settings.default_limit
         window_weeks = args.window_weeks or settings.default_window_weeks
+        if args.build_home:
+            build_home(root, settings)
+            print(f"통합 홈을 갱신했습니다: {root / 'index.html'}")
+            return 0
         if args.refresh_html:
             print(f"기존 HTML/CSS {refresh_html(root, settings)}개를 갱신했습니다.")
             return 0

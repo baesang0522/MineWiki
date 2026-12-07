@@ -1,0 +1,162 @@
+"""Build the offline archive from published catalog records and local report paths."""
+
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+
+from paper_review.config import AppSettings
+from paper_review.identifiers import preferred_identifier
+from paper_review.models import ConceptsCatalog, PaperCard, ProcessedCatalog
+from paper_review.news_models import NewsCatalog
+from paper_review.rendering.wiki import WikiRenderer
+from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
+from paper_review.weeks import iso_week_label
+
+
+@dataclass
+class Entry:
+    kind: str
+    title: str
+    href: str
+    weeks: list[str]
+    sources: list[str]
+    keywords: str
+    added_week: str
+
+
+def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
+    """Render index.html using staged publication files in preference to existing ones."""
+    if (root / "index.html").is_symlink():
+        raise StorageError("통합 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다")
+    paths = settings.paths
+
+    def published(relative: Path) -> Path:
+        pending = resolve_in_workspace(stage, relative)
+        return pending if pending.is_file() else resolve_in_workspace(root, relative)
+
+    def files(directory: Path, pattern: str) -> list[Path]:
+        return sorted(
+            {
+                p.relative_to(base)
+                for base in (root, stage)
+                for p in resolve_in_workspace(base, directory).glob(pattern)
+            }
+        )
+
+    def link(value: str) -> str:
+        name, _, fragment = value.partition("#")
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".html":
+            raise StorageError(f"로컬 HTML 상세 경로가 유효하지 않습니다: {value}")
+        if not published(relative).is_file():
+            return ""
+        return quote(relative.as_posix()) + ("#" + quote(fragment, safe="") if fragment else "")
+
+    reports = {p.parent.name: link(str(p)) for p in files(paths.reports, "????-W??/index.html")}
+    bulletins = {p.stem: link(str(p)) for p in files(paths.reports / "news", "????-W??.html")}
+    entries: list[Entry] = []
+    concept_origins: dict[str, list[Entry]] = defaultdict(list)
+    cards: dict[str, PaperCard] = {}
+    for path in files(paths.papers, "*.json"):
+        card = load_model(published(path), PaperCard)
+        cards[card.stable_id] = card
+        if card.arxiv_id:
+            cards[f"arxiv:{card.arxiv_id}"] = card
+        if card.doi:
+            cards[f"doi:{card.doi}"] = card
+
+    processed = published(paths.processed_items)
+    papers = load_model(processed, ProcessedCatalog).items if processed.exists() else []
+    paper_origins: dict[str, Entry] = {}
+    for paper in papers:
+        href = link(paper.report_path)
+        if not href:
+            continue
+        identifier = preferred_identifier(
+            doi=paper.doi, arxiv_id=paper.arxiv_id, url=paper.source_url
+        )
+        matched_card = cards.get(identifier) or cards.get(f"arxiv:{paper.arxiv_id}")
+        terms = [identifier, paper.arxiv_id or "", paper.doi or ""]
+        if matched_card:
+            terms.extend([matched_card.problem, matched_card.method, *matched_card.concept_ids])
+        sources = [source.value for source in paper.discovered_from]
+        entry = Entry(
+            "논문",
+            paper.title,
+            href,
+            [paper.processed_week],
+            sources or [urlsplit(paper.source_url).hostname or ""],
+            " ".join(terms),
+            paper.processed_week,
+        )
+        entries.append(entry)
+        paper_origins[identifier] = entry
+        if matched_card:
+            paper_origins[matched_card.stable_id] = entry
+            for slug in matched_card.concept_ids:
+                concept_origins[slug].append(entry)
+
+    news_path = published(paths.concepts.parent / "news.json")
+    news = load_model(news_path, NewsCatalog).records if news_path.exists() else []
+    for record in news:
+        if href := link(record.html_path):
+            item = record.item
+            sources = sorted({urlsplit(s.url).hostname or "" for s in item.sources})
+            entry = Entry(
+                "뉴스",
+                item.title,
+                href,
+                [record.week],
+                sources,
+                " ".join([record.id, item.selection_reason_ko, *record.concept_slugs]),
+                record.week,
+            )
+            entries.append(entry)
+            for slug in record.concept_slugs.values():
+                concept_origins[slug].append(entry)
+
+    for concept in load_model(published(paths.concepts), ConceptsCatalog).concepts:
+        if href := link(concept.html_path):
+            origins = concept_origins[concept.slug] + [
+                paper_origins[key] for key in concept.paper_links if key in paper_origins
+            ]
+            weeks = sorted({w for origin in origins for w in origin.weeks})
+            if not weeks and concept.created_at:
+                weeks = [iso_week_label(concept.created_at.date())]
+            entries.append(
+                Entry(
+                    "개념",
+                    concept.name,
+                    href,
+                    weeks,
+                    sorted({s for origin in origins for s in origin.sources}),
+                    " ".join(
+                        [
+                            concept.slug,
+                            *concept.aliases,
+                            *concept.tags,
+                            concept.content.overview_ko if concept.content else "",
+                        ]
+                    ),
+                    min(weeks, default=""),
+                )
+            )
+
+    entries.sort(key=lambda e: e.title.casefold())
+    entries.sort(key=lambda e: e.added_week, reverse=True)
+    template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
+        "home.html"
+    )
+    (stage / "index.html").write_text(
+        template.render(
+            entries=entries,
+            reports=reports,
+            bulletins=bulletins,
+            archive=sorted(reports.keys() | bulletins.keys(), reverse=True),
+            weeks=sorted({w for e in entries for w in e.weeks}, reverse=True),
+            sources=sorted({s for e in entries for s in e.sources}),
+            wiki=link("knowledge/index.html"),
+        ),
+        encoding="utf-8",
+    )

@@ -11,6 +11,7 @@ from paper_review.config import AppSettings
 from paper_review.knowledge.catalog import concept_index, concept_key, concept_slug
 from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard, RelationsCatalog
 from paper_review.news_models import NewsArtifact, NewsItem, NewsRecord, load_news
+from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.weeks import build_week_window
@@ -212,6 +213,7 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
                 nav.append(link)
                 (stage / weekly).parent.mkdir(parents=True, exist_ok=True)
                 (stage / weekly).write_text(str(soup), "utf-8")
+        stage_home(root, settings, stage)
         files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
         changed = [
             p
