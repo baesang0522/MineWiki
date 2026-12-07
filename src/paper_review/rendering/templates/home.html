@@ -60,7 +60,7 @@
     <p id="count" role="status">자료 {{ entries|length }}건</p>
     <ul id="results">
     {% for e in entries %}
-      <li data-kind="{{ e.kind }}" data-weeks="{{ e.weeks|join(' ') }}" data-sources="{{ e.sources|join('|') }}" data-terms="{{ e.keywords }}">
+      <li data-kind="{{ e.kind }}" data-origins='{{ e.origins|tojson }}' data-terms="{{ e.keywords }}">
         <small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a><time>{{ e.added_week }}</time>
       </li>
     {% endfor %}
@@ -69,21 +69,21 @@
 </main>
 <script>
 const form = document.querySelector("#search");
-const rows = Array.from(document.querySelectorAll("#results li"), row => ({
-  row,
-  text: (row.textContent + " " + row.dataset.terms + " " + row.dataset.sources).normalize("NFKC").toLowerCase(),
-  weeks: row.dataset.weeks.split(" "),
-  sources: row.dataset.sources.split("|")
-}));
+const rows = Array.from(document.querySelectorAll("#results li"), row => {
+  const origins = JSON.parse(row.dataset.origins);
+  const sources = origins.map(([, source]) => source).join(" ");
+  const text = (row.textContent + " " + row.dataset.terms + " " + sources).normalize("NFKC").toLowerCase();
+  return {row, text, origins};
+});
 function filter() {
   const terms = form.querySelector("#query").value.trim().normalize("NFKC").toLowerCase().split(/\s+/);
   const week = form.querySelector("#week").value;
   const kind = form.querySelector("#kind").value;
   const source = form.querySelector("#source").value;
   let count = 0;
-  for (const {row, text, weeks, sources} of rows) {
-    row.hidden = !(terms.every(t => text.includes(t)) && (!week || weeks.includes(week))
-      && (!kind || kind === row.dataset.kind) && (!source || sources.includes(source)));
+  for (const {row, text, origins} of rows) {
+    const matchesOrigin = (!week && !source) || origins.some(([w, s]) => (!week || w === week) && (!source || s === source));
+    row.hidden = !(matchesOrigin && (!kind || kind === row.dataset.kind) && terms.every(t => text.includes(t)));
     if (!row.hidden) count++;
   }
   document.querySelector("#count").textContent = count ? `자료 ${count}건` : "검색 결과가 없습니다.";

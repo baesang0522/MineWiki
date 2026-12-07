@@ -1,3 +1,5 @@
+import json
+import shutil
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -8,7 +10,71 @@ from paper_review.config import AppSettings
 from paper_review.models import ConceptsCatalog, ProcessedCatalog
 from paper_review.news_models import load_news
 from paper_review.rendering.home import stage_home
+from paper_review.rendering.refresh import build_home
 from paper_review.storage.json_store import StorageError, load_model
+
+
+@pytest.fixture
+def linked_home(tmp_path: Path) -> BeautifulSoup:
+    """Render two publications from different weeks linked to a newly created concept."""
+    settings = AppSettings()
+    shutil.copytree(settings.paths.templates, tmp_path / settings.paths.templates)
+    catalog = tmp_path / "catalog"
+    (catalog / "papers").mkdir(parents=True)
+    papers = [
+        {
+            "title": "Old paper",
+            "source_url": "https://old.example/paper",
+            "arxiv_id": "2608.10000v2",
+            "doi": "10.1234/old",
+            "processed_week": "2026-W35",
+            "report_path": "old.html",
+        },
+        {
+            "title": "Later paper",
+            "source_url": "https://later.example/paper",
+            "processed_week": "2026-W48",
+            "report_path": "later.html",
+        },
+    ]
+    (catalog / "processed_items.json").write_text(json.dumps({"items": papers}))
+    card = {
+        "stable_id": "arxiv:2608.10000",
+        "arxiv_id": "2608.10000",
+        "title": "Old paper",
+        "method": "card-only-keyword",
+    }
+    (catalog / "papers/old.json").write_text(json.dumps(card))
+    concept = {
+        "slug": "linked",
+        "name": "Linked concept",
+        "created_at": "2026-12-01T00:00:00Z",
+        "paper_links": ["doi:10.1234/old", "url:https://later.example/paper"],
+        "html_path": "concept.html",
+    }
+    (catalog / "concepts.json").write_text(json.dumps({"concepts": [concept]}))
+    for name in ("old.html", "later.html", "concept.html"):
+        (tmp_path / name).touch()
+    build_home(tmp_path, settings)
+    return BeautifulSoup((tmp_path / "index.html").read_bytes(), "html.parser")
+
+
+def test_concept_index_preserves_week_source_pairs(linked_home: BeautifulSoup) -> None:
+    row = linked_home.select_one('#results [data-kind="개념"]')
+    assert json.loads(row["data-origins"]) == [
+        ["2026-W35", "old.example"],
+        ["2026-W48", "later.example"],
+    ]
+
+
+def test_recent_concept_uses_creation_week(linked_home: BeautifulSoup) -> None:
+    assert linked_home.select_one(".recent a")["href"] == "concept.html"
+    assert linked_home.select_one('#results [data-kind="개념"] time').text == "2026-W49"
+
+
+def test_versioned_paper_inherits_card_search_terms(linked_home: BeautifulSoup) -> None:
+    row = linked_home.select_one('#results a[href="old.html"]').parent
+    assert "card-only-keyword" in row["data-terms"]
 
 
 def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> None:

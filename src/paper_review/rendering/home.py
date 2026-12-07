@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from paper_review.config import AppSettings
-from paper_review.identifiers import preferred_identifier
+from paper_review.identifiers import normalize_arxiv_id, preferred_identifier
 from paper_review.models import ConceptsCatalog, PaperCard, ProcessedCatalog
 from paper_review.news_models import NewsCatalog
 from paper_review.rendering.wiki import WikiRenderer
@@ -19,8 +19,7 @@ class Entry:
     kind: str
     title: str
     href: str
-    weeks: list[str]
-    sources: list[str]
+    origins: list[tuple[str, str]]
     keywords: str
     added_week: str
 
@@ -61,8 +60,8 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
     for path in files(paths.papers, "*.json"):
         card = load_model(published(path), PaperCard)
         cards[card.stable_id] = card
-        if card.arxiv_id:
-            cards[f"arxiv:{card.arxiv_id}"] = card
+        if arxiv_id := normalize_arxiv_id(card.arxiv_id):
+            cards[f"arxiv:{arxiv_id}"] = card
         if card.doi:
             cards[f"doi:{card.doi}"] = card
 
@@ -76,17 +75,20 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
         identifier = preferred_identifier(
             doi=paper.doi, arxiv_id=paper.arxiv_id, url=paper.source_url
         )
-        matched_card = cards.get(identifier) or cards.get(f"arxiv:{paper.arxiv_id}")
+        matched_card = cards.get(identifier)
+        if not matched_card and (arxiv_id := normalize_arxiv_id(paper.arxiv_id)):
+            matched_card = cards.get(f"arxiv:{arxiv_id}")
         terms = [identifier, paper.arxiv_id or "", paper.doi or ""]
         if matched_card:
             terms.extend([matched_card.problem, matched_card.method, *matched_card.concept_ids])
-        sources = [source.value for source in paper.discovered_from]
+        sources = [source.value for source in paper.discovered_from] or [
+            urlsplit(paper.source_url).hostname or ""
+        ]
         entry = Entry(
             "논문",
             paper.title,
             href,
-            [paper.processed_week],
-            sources or [urlsplit(paper.source_url).hostname or ""],
+            [(paper.processed_week, source) for source in sources],
             " ".join(terms),
             paper.processed_week,
         )
@@ -107,8 +109,7 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
                 "뉴스",
                 item.title,
                 href,
-                [record.week],
-                sources,
+                [(record.week, source) for source in sources],
                 " ".join([record.id, item.selection_reason_ko, *record.concept_slugs]),
                 record.week,
             )
@@ -118,19 +119,23 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
 
     for concept in load_model(published(paths.concepts), ConceptsCatalog).concepts:
         if href := link(concept.html_path):
-            origins = concept_origins[concept.slug] + [
+            linked = concept_origins[concept.slug] + [
                 paper_origins[key] for key in concept.paper_links if key in paper_origins
             ]
-            weeks = sorted({w for origin in origins for w in origin.weeks})
-            if not weeks and concept.created_at:
-                weeks = [iso_week_label(concept.created_at.date())]
+            origins = sorted({pair for entry in linked for pair in entry.origins})
+            added_week = (
+                iso_week_label(concept.created_at.date())
+                if concept.created_at
+                else min((week for week, _ in origins), default="")
+            )
+            if not origins and added_week:
+                origins = [(added_week, "")]
             entries.append(
                 Entry(
                     "개념",
                     concept.name,
                     href,
-                    weeks,
-                    sorted({s for origin in origins for s in origin.sources}),
+                    origins,
                     " ".join(
                         [
                             concept.slug,
@@ -139,7 +144,7 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
                             concept.content.overview_ko if concept.content else "",
                         ]
                     ),
-                    min(weeks, default=""),
+                    added_week,
                 )
             )
 
@@ -154,8 +159,8 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
             reports=reports,
             bulletins=bulletins,
             archive=sorted(reports.keys() | bulletins.keys(), reverse=True),
-            weeks=sorted({w for e in entries for w in e.weeks}, reverse=True),
-            sources=sorted({s for e in entries for s in e.sources}),
+            weeks=sorted({w for e in entries for w, _ in e.origins}, reverse=True),
+            sources=sorted({s for e in entries for _, s in e.origins if s}),
             wiki=link("knowledge/index.html"),
         ),
         encoding="utf-8",
