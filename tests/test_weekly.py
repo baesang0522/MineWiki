@@ -10,6 +10,8 @@ import pytest
 from paper_review.config import load_settings
 from paper_review.models import ProcessedCatalog
 from paper_review.news_models import NewsArtifact
+from paper_review.preservation import main as scan_preservation
+from paper_review.preservation import scan
 from paper_review.rendering.refresh import refresh_html
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
@@ -95,6 +97,93 @@ def _report_hashes(root: Path) -> dict[str, str]:
         for path in sorted((root / "reports/2026-W35").rglob("*"))
         if path.is_file()
     }
+
+
+@pytest.mark.parametrize("change_input", [False, True])
+def test_preservation_scan_verifies_weekly_synthesis_input_hash(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    change_input: bool,
+) -> None:
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    monkeypatch.chdir(root)
+    synthesis_path = "analysis/weeks/2026-W35/weekly-synthesis.json"
+    issue = f"주간 종합 입력 SHA-256 불일치: {synthesis_path}"
+
+    scan_preservation(["scan"])
+    assert issue not in json.loads(capsys.readouterr().out)["issues"]
+
+    if change_input:
+        analysis = root / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json"
+        analysis.write_bytes(analysis.read_bytes() + b"\n")
+    else:
+        path = root / synthesis_path
+        synthesis = json.loads(path.read_text())
+        synthesis["input_sha256"] = "0" * 64
+        path.write_text(json.dumps(synthesis))
+
+    assert scan_preservation(["scan"]) == 1
+    assert issue in json.loads(capsys.readouterr().out)["issues"]
+
+
+@pytest.fixture
+def completed_week(tmp_path: Path) -> Path:
+    root = _workspace(tmp_path)
+    run_weekly(
+        root,
+        load_settings(root / "config/settings.yaml"),
+        "2026-W35",
+        5,
+        4,
+        resume=True,
+        no_open=True,
+    )
+    return root
+
+
+def test_scan_reports_broken_detail_link_on_weekly_cover(completed_week: Path) -> None:
+    cover = "reports/2026-W35/index.html"
+    path = completed_week / cover
+    detail = next((path.parent / "papers").glob("01-*.html"))
+    original = path.read_text()
+    href = f'href="papers/{detail.name}"'
+    assert href in original
+    assert detail.relative_to(completed_week).as_posix() in scan(completed_week).references[cover]
+    path.write_text(original.replace(href, 'href="papers/missing.html"'))
+    issues = scan(completed_week).issues
+    assert f"파일 참조 누락: {cover} -> reports/2026-W35/papers/missing.html" in issues
+
+
+@pytest.mark.parametrize("damage", ["failed", "missing"])
+def test_scan_checks_required_stage_of_completed_week(completed_week: Path, damage: str) -> None:
+    assert not any(
+        issue.startswith("주간 실행 단계 오류:") for issue in scan(completed_week).issues
+    )
+    path = completed_week / "runs/2026-W35.json"
+    record = json.loads(path.read_text())
+    stage = next(stage for stage in record["stages"] if stage["name"] == "analysis_validation")
+    if damage == "missing":
+        record["stages"].remove(stage)
+    else:
+        stage["status"] = "failed"
+    path.write_text(json.dumps(record))
+    assert (
+        "주간 실행 단계 오류: runs/2026-W35.json -> analysis_validation"
+        in scan(completed_week).issues
+    )
+
+
+def test_scan_checks_recorded_weekly_analysis_artifact_hash(completed_week: Path) -> None:
+    issue = "주간 분석 파일 SHA-256 불일치: runs/2026-W35.json"
+    assert issue not in scan(completed_week).issues
+    path = completed_week / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-card-input.json"
+    artifact = json.loads(path.read_text())
+    artifact["problem"]["value"] += " 변경"
+    path.write_text(json.dumps(artifact))
+    assert issue in scan(completed_week).issues
 
 
 def _validate_html(path: Path) -> None:
@@ -288,3 +377,45 @@ def test_canonical_renderer_escapes_candidate_text(tmp_path: Path) -> None:
     page = next((root / "reports/2026-W35/papers").glob("01-*.html")).read_text()
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
     assert "<script>alert(1)</script>" not in page
+
+
+@pytest.mark.parametrize("damage", ["duplicate", "missing"])
+def test_scan_matches_weekly_cover_to_selected_reports(completed_week: Path, damage: str) -> None:
+    from bs4 import BeautifulSoup
+
+    cover = "reports/2026-W35/index.html"
+    path = completed_week / cover
+    before = scan(completed_week)
+    soup = BeautifulSoup(path.read_text(), "html.parser")
+    links = soup.select(".paper-list a.button")
+    assert len(links) == 5
+    missing = f"reports/2026-W35/{links[0]['href']}"
+    if damage == "duplicate":
+        links[0]["href"] = links[1]["href"]
+    else:
+        links[0].decompose()
+    path.write_text(str(soup))
+    issues = set(scan(completed_week).issues) - set(before.issues)
+    assert f"주간 상세 링크 누락: {cover} -> {missing}" in issues
+    if damage == "duplicate":
+        assert any(issue.startswith(f"주간 상세 링크 중복: {cover}") for issue in issues)
+
+
+@pytest.mark.parametrize("change_analysis", [False, True])
+def test_scan_checks_recorded_weekly_synthesis_output_hash(
+    completed_week: Path, change_analysis: bool
+) -> None:
+    path = completed_week / "analysis/weeks/2026-W35/weekly-synthesis.json"
+    before = scan(completed_week)
+    payload = json.loads(path.read_text())
+    payload["papers"][0]["summary_ko"] += " 변경"
+    path.write_text(json.dumps(payload))
+    if change_analysis:
+        analysis = completed_week / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-card-input.json"
+        analysis.write_bytes(analysis.read_bytes() + b"\n")
+    issues = set(scan(completed_week).issues) - set(before.issues)
+    assert (
+        "SHA-256 불일치: runs/2026-W35.json -> analysis/weeks/2026-W35/weekly-synthesis.json"
+        in issues
+    )
+    assert not any(issue.startswith("주간 종합 입력 SHA-256 불일치:") for issue in issues)

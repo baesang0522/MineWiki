@@ -202,6 +202,9 @@ uv run pytest
 단위 테스트는 저장된 최소 JSON/HTML/XML fixture와 주입 transport만 사용한다. 실제 사이트를
 호출하지 않는다.
 
+개편 전후 자료의 보존 기준, 무결성 비교 명령, 복구 절차는 [Phase 0 기준선](MIGRATION_PHASE_0.md)에
+정리되어 있다.
+
 ## 디렉터리
 
 - `src/paper_review/collectors/`: 소스별 수집, 파싱, arXiv/OpenAlex 보강
