@@ -1,0 +1,308 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2611.18397",
+  "analysis_sha256": "6b632f437222507198c9d91e9e8e8c2dcd4bc26aaac3f33747904f785384d48c",
+  "problem": {
+    "value": "유한 문맥과 지연에 영향받는 장기 실시간 제어",
+    "evidence": [
+      {
+        "section_order": 10,
+        "section_title": "3.2 Summary-Based Cross-Context Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "When the memory budget is exceeded, the oldest complete summaries are removed in temporal order.",
+        "line_start": 159,
+        "line_end": 176,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 31,
+        "section_title": "Public game benchmarks.",
+        "source": "huggingface_markdown",
+        "excerpt": "TP pauses the environment during model inference, whereas RT allows the game to continue advancing.",
+        "line_start": 355,
+        "line_end": 362,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "method": {
+    "value": "요약 기억 연결 정책과 상태 유지 게임 서빙",
+    "evidence": [
+      {
+        "section_order": 9,
+        "section_title": "3.1 Multi-level Task Conditioning and Sparse Reasoning",
+        "source": "huggingface_markdown",
+        "excerpt": "The policy learns when to generate reasoning within the same autoregressive process, without a separate classifier or routing head.",
+        "line_start": 127,
+        "line_end": 158,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "3.2 Summary-Based Cross-Context Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "Each memory summary is generated only from interactions available at the corresponding update point.",
+        "line_start": 159,
+        "line_end": 176,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "5.1 Memory-Compacted Streaming Context",
+        "source": "huggingface_markdown",
+        "excerpt": "The retained cache preserves state across turns, so it need not be numerically equivalent to a full re-encoding of the shortened context.",
+        "line_start": 233,
+        "line_end": 238,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "시각 장치 제어 에이전트 학습 시스템",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Unified Observation-Action Representation",
+        "source": "huggingface_markdown",
+        "excerpt": "Observations are sampled every 200 ms (5 Hz), and each observation interval is divided into six keyboard-mouse action blocks.",
+        "line_start": 56,
+        "line_end": 77,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.2 Verifiable Rewards and Temporal Credit Assignment",
+        "source": "huggingface_markdown",
+        "excerpt": "Environment-side verification may access task state for training and evaluation, while the deployed policy still observes only the screen and issues keyboard-mouse actions.",
+        "line_start": 193,
+        "line_end": 206,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "장기 게임 목표 실행",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Honkai: Star Rail evaluation suite.",
+          "source": "huggingface_markdown",
+          "excerpt": "This setting tests generalization to new tasks within a familiar game, rather than zero-shot transfer to an unseen game.",
+          "line_start": 363,
+          "line_end": 388,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "summary-based cross-context memory",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.2 Summary-Based Cross-Context Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "When the memory budget is exceeded, the oldest complete summaries are removed in temporal order.",
+          "line_start": 159,
+          "line_end": 176,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "value": "TA-GRPO",
+      "evidence": [
+        {
+          "section_order": 40,
+          "section_title": "8.3 Long-Horizon Instruction Following in Side Quests",
+          "source": "huggingface_markdown",
+          "excerpt": "TA-GRPO improves overall task-execution accuracy from 72.2% to 80.0% on _Opportunity Makes the Thief (Part I)_ and from 69.1% to 83.6% on _Bestial Ferocity_.",
+          "line_start": 447,
+          "line_end": 460,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "value": "Streaming-vLLM",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "5.1 Memory-Compacted Streaming Context",
+          "source": "huggingface_markdown",
+          "excerpt": "The retained cache preserves state across turns, so it need not be numerically equivalent to a full re-encoding of the shortened context.",
+          "line_start": 233,
+          "line_end": 238,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "Honkai: Star Rail held-out tasks",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Honkai: Star Rail evaluation suite.",
+          "source": "huggingface_markdown",
+          "excerpt": "This setting tests generalization to new tasks within a familiar game, rather than zero-shot transfer to an unseen game.",
+          "line_start": 363,
+          "line_end": 388,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "milestone task-execution accuracy",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Honkai: Star Rail evaluation suite.",
+          "source": "huggingface_markdown",
+          "excerpt": "These rates measure verified progress across task executions rather than uninterrupted end-to-end quest completion.",
+          "line_start": 363,
+          "line_end": 388,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 40,
+          "section_title": "8.3 Long-Horizon Instruction Following in Side Quests",
+          "source": "huggingface_markdown",
+          "excerpt": "TA-GRPO improves overall task-execution accuracy from 72.2% to 80.0% on _Opportunity Makes the Thief (Part I)_ and from 69.1% to 83.6% on _Bestial Ferocity_.",
+          "line_start": 447,
+          "line_end": 460,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "value": "end-to-end latency",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "8.6.1 Inference Efficiency",
+          "source": "huggingface_markdown",
+          "excerpt": "Together, these cumulative optimizations reduce end-to-end latency from approximately 1.31 s to 65 ms",
+          "line_start": 493,
+          "line_end": 506,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "학습과 서빙의 동일한 제어 인터페이스 유지",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Unified Observation-Action Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "Observations are sampled every 200 ms (5 Hz), and each observation interval is divided into six keyboard-mouse action blocks.",
+          "line_start": 56,
+          "line_end": 77,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.2 Verifiable Rewards and Temporal Credit Assignment",
+          "source": "huggingface_markdown",
+          "excerpt": "Environment-side verification may access task state for training and evaluation, while the deployed policy still observes only the screen and issues keyboard-mouse actions.",
+          "line_start": 193,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "전략 추론과 원거리 게임 이전의 한계",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "Later scaling gains increasingly depend on game composition.",
+          "source": "huggingface_markdown",
+          "excerpt": "For distant unseen games, validation loss typically improves during early interface adaptation and then plateaus or increases even while training loss continues to decrease.",
+          "line_start": 409,
+          "line_end": 416,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 47,
+          "section_title": "10 Limitations and Future Work",
+          "source": "huggingface_markdown",
+          "excerpt": "Fast, continuous interaction alone does not ensure the ability to solve complex strategic problems.",
+          "line_start": 511,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ]
+}

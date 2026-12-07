@@ -1,0 +1,4 @@
+{% macro block(paragraph, sources) -%}
+<article class="explanation"><h4>{{ paragraph.title }}</h4><span class="badge">{{ {'official_claim':'공식 발표의 주장', 'independent_evaluation':'독립 평가', 'background':'배경지식', 'interpretation':'Codex 해석', 'example':'교육용 예시'}[paragraph.provenance] }}</span><p>{{ paragraph.body_ko }}</p>
+{% if paragraph.evidence %}<details class="evidence"><summary>출처 근거 보기</summary>{% for ref in paragraph.evidence %}{% for source in sources if source.id == ref.source_id %}<blockquote><p>{{ ref.excerpt }}</p><a href="{{ source.url }}">{{ source.title }}</a></blockquote>{% endfor %}{% endfor %}</details>{% endif %}</article>
+{%- endmacro %}

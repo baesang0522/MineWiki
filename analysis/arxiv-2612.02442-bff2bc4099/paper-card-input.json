@@ -1,0 +1,208 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2612.02442",
+  "analysis_sha256": "fc06a1d5863c1f5d24cb4578e54e78fd06bb2689d077787ba94fb66bb9162fed",
+  "problem": {
+    "value": "고정된 하네스 절차가 상위 추론 모델의 과제 적응을 제한하는 문제",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "Introduction",
+        "source": "arxiv_html",
+        "excerpt": "What stays with the host are the boundaries around them: permissions, sandboxing, and total budgets limit what an agent may do, not how it should solve the task.",
+        "line_start": 326,
+        "line_end": 370,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "Descriptive ∼ {\\sim} 200-word prompt (A1).",
+        "source": "arxiv_html",
+        "excerpt": "Rather than specifying workflows, coding conventions, or tool-use preferences, it leaves task organization to the model and injects no runtime reminders.",
+        "line_start": 471,
+        "line_end": 477,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "method": {
+    "value": "Self-timed shell, editable transcript, resource meter",
+    "evidence": [
+      {
+        "section_order": 9,
+        "section_title": "Single bash primitive (A2).",
+        "source": "arxiv_html",
+        "excerpt": "it sets execution duration per command, freely invokes system utilities and software libraries, and writes custom scripts and domain tools on the fly at the level of granularity each problem demands.",
+        "line_start": 478,
+        "line_end": 484,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "Direct context self-management and cost feedback (A3).",
+        "source": "arxiv_html",
+        "excerpt": "Instead of delegating memory to fixed-threshold compactors, Freehand exposes the active conversation history as a mutable JSON file",
+        "line_start": 485,
+        "line_end": 492,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "Direct context self-management and cost feedback (A3).",
+        "source": "arxiv_html",
+        "excerpt": "After each turn, the harness appends a concise one-line status footer reporting the turn index, active context size, cumulative tokens and cost, and elapsed time.",
+        "line_start": 485,
+        "line_end": 492,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "agent harness controlled comparison",
+    "evidence": [
+      {
+        "section_order": 13,
+        "section_title": "Models, benchmarks, and protocol.",
+        "source": "arxiv_html",
+        "excerpt": "All harnesses are pinned to their latest default versions at evaluation time and run in identical containers and official verifiers",
+        "line_start": 499,
+        "line_end": 506,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "Controlled Ablations and Scale Comparison",
+        "source": "arxiv_html",
+        "excerpt": "Replacing model-side context self-management with 90% threshold auto-compaction leaves accuracy statistically unchanged",
+        "line_start": 930,
+        "line_end": 954,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "tasks": [],
+  "components": [
+    {
+      "value": "editable transcript",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Direct context self-management and cost feedback (A3).",
+          "source": "arxiv_html",
+          "excerpt": "Instead of delegating memory to fixed-threshold compactors, Freehand exposes the active conversation history as a mutable JSON file",
+          "line_start": 485,
+          "line_end": 492,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "value": "per-command timeout",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Single bash primitive (A2).",
+          "source": "arxiv_html",
+          "excerpt": "it sets execution duration per command, freely invokes system utilities and software libraries, and writes custom scripts and domain tools on the fly at the level of granularity each problem demands.",
+          "line_start": 478,
+          "line_end": 484,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "datasets": [],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "하네스 개입의 효과는 모델 역량에 따라 반전될 수 있다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "From crutch to cage as model capability grows.",
+          "source": "arxiv_html",
+          "excerpt": "Across all three lower-tier models from distinct families, first-party harnesses clearly help",
+          "line_start": 955,
+          "line_end": 962,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 28,
+          "section_title": "Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "mapping where the crossover lies—how model scale, reasoning budget, and task horizon shift the point at which presets stop helping",
+          "line_start": 1033,
+          "line_end": 1042,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "낮은 등급 모델과 전환 경계에 대한 조건부 결과",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "From crutch to cage as model capability grows.",
+          "source": "arxiv_html",
+          "excerpt": "Across all three lower-tier models from distinct families, first-party harnesses clearly help",
+          "line_start": 955,
+          "line_end": 962,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 28,
+          "section_title": "Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "mapping where the crossover lies—how model scale, reasoning budget, and task horizon shift the point at which presets stop helping",
+          "line_start": 1033,
+          "line_end": 1042,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ]
+}

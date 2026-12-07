@@ -1,0 +1,582 @@
+{
+  "one_sentence_summary": "LoopTitan은 자원 예산을 맞춘 비반복 대조군으로 반복형 MoE의 개선을 분해하며 대부분의 이득이 구조·최적화·추가 연산에서 나온다고 보고한다.",
+  "abstract_ko": "가중치 재방문은 저장 파라미터를 늘리지 않고 계산 깊이를 늘리지만, 희소 전문가 모델은 전문가 수를 줄여 독립 층을 늘리는 선택도 가능하다. 이 논문은 저장 파라미터, 연산과 추론 캐시를 맞추고 반복 여부를 마지막 차이로 남기는 대조군을 구성한다. 동일 예산에서는 비반복 대조군이 반복 모델의 이득을 유지한다. 잔차 축소는 출력 투영의 유효 학습률과 관련되며 옵티마이저에 따라 이득이 달라진다. 추가 연산 실험에서는 깊은 비반복 모델이 대부분의 개선을 얻지만 반복의 작은 이점도 남는다. 큰 규모와 후속 작업으로의 일반화는 미확인이다.",
+  "problem_motivation": "반복 모델과 얕은 기본 모델만 비교하면 폭, 깊이, 전문가 크기와 학습 설정이 함께 바뀌어 어느 선택이 품질 개선의 원인인지 알기 어렵다.",
+  "contributions": [
+    {
+      "text": "가중치 재방문의 효과를 자원과 계산 깊이가 맞는 비반복 대조군으로 분리한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "source": "huggingface_markdown",
+          "excerpt": "They differ in whether middle layers share parameters.",
+          "line_start": 56,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "source": "huggingface_markdown",
+          "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+          "line_start": 42,
+          "line_end": 55,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "잔차 축소를 최적화 설정으로 해석하고 더 강한 비반복 기준선을 제안한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+          "source": "huggingface_markdown",
+          "excerpt": "Residual scaling changes how the scaled output projections are trained, not what the model can represent.",
+          "line_start": 94,
+          "line_end": 113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+          "source": "huggingface_markdown",
+          "excerpt": "Under Muon, LoopTitan-Base matches the state-of-the-art looped MoE without revisit or residual scaling.",
+          "line_start": 130,
+          "line_end": 143,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 3,
+      "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+      "summary_ko": "저장 파라미터·연산·캐시를 별도로 맞추며 반복은 추가 연산을 요구한다.",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "source": "huggingface_markdown",
+          "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+          "line_start": 42,
+          "line_end": 55,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "source": "huggingface_markdown",
+          "excerpt": "A revisited layer counts toward compute and cache at each visit.",
+          "line_start": 42,
+          "line_end": 55,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 4,
+      "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+      "summary_ko": "모양과 잔차 설정을 맞춘 뒤 공유 여부만 비교한다.",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "source": "huggingface_markdown",
+          "excerpt": "They differ in whether middle layers share parameters.",
+          "line_start": 56,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "source": "huggingface_markdown",
+          "excerpt": "Six extra attention blocks give the non-revisit control 1.1% more parameters, favoring it.",
+          "line_start": 56,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 6,
+      "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+      "summary_ko": "학습 설정과 시드 잡음 기준을 명시한다.",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "The main setting uses 1.3B stored parameters (0.2B active) and 5B tokens.",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "A difference below two standard errors",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 7,
+      "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+      "summary_ko": "동일 예산의 이득 대부분은 모양과 잔차 설정에서 나온다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "source": "huggingface_markdown",
+          "excerpt": "The recipe’s gain comes from the shape change and, under AdamW, residual scaling.",
+          "line_start": 76,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "source": "huggingface_markdown",
+          "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+          "line_start": 76,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+      "summary_ko": "잔차 축소의 유효 학습률 해석과 정확한 동등성의 조건을 구분한다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+          "source": "huggingface_markdown",
+          "excerpt": "Residual scaling changes how the scaled output projections are trained, not what the model can represent.",
+          "line_start": 94,
+          "line_end": 113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+          "source": "huggingface_markdown",
+          "excerpt": "Our gradient-norm clipping also breaks exact equivalence",
+          "line_start": 94,
+          "line_end": 113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+      "summary_ko": "추가 연산의 대부분은 독립 깊이로 회수하지만 작은 반복 이득은 남는다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+          "source": "huggingface_markdown",
+          "excerpt": "The deeper control gains 10.4 mBPB over MoE-12, 90.2% of the visit’s gain",
+          "line_start": 114,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+          "source": "huggingface_markdown",
+          "excerpt": "This difference is beyond noise, about a tenth of the visit’s gain.",
+          "line_start": 114,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+      "summary_ko": "강한 기준선의 품질과 실제 학습 시간을 구분한다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+          "source": "huggingface_markdown",
+          "excerpt": "Under Muon, LoopTitan-Base matches the state-of-the-art looped MoE without revisit or residual scaling.",
+          "line_start": 130,
+          "line_end": 143,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+          "source": "huggingface_markdown",
+          "excerpt": "At matched compute, MoE-18 takes longer to train than MoE-12",
+          "line_start": 130,
+          "line_end": 143,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "전문가 수를 독립 층에 나누어 반복 없이 같은 깊이를 만든다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "source": "huggingface_markdown",
+          "excerpt": "They differ in whether middle layers share parameters.",
+          "line_start": 56,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "복수 옵티마이저와 시드 차이로 작은 손실 차이의 의미를 검토한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "source": "huggingface_markdown",
+          "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+          "line_start": 76,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "A difference below two standard errors",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "고정 예산 비교와 추가 연산 비교를 별도로 수행한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "source": "huggingface_markdown",
+          "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+          "line_start": 42,
+          "line_end": 55,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "\\nostruts 2.3\\nostruts A deeper control for added compute",
+          "source": "huggingface_markdown",
+          "excerpt": "The extra visit adds +31% compute and +50% KV cache at fixed stored parameters.",
+          "line_start": 62,
+          "line_end": 65,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "The main setting uses 1.3B stored parameters (0.2B active) and 5B tokens.",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "비반복 대조군의 평균 손실이 AdamW에서 0.7 mBPB, Muon에서 0.6 낮지만 잡음 범위다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "source": "huggingface_markdown",
+          "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+          "line_start": 76,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "A difference below two standard errors",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "깊은 대조군이 추가 방문 이득의 90.2%를 얻는다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+          "source": "huggingface_markdown",
+          "excerpt": "The deeper control gains 10.4 mBPB over MoE-12, 90.2% of the visit’s gain",
+          "line_start": 114,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "한 데이터셋의 처음부터 학습한 고정 방문 MoE와 테스트 손실에 한정된다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "\\nostruts 9\\nostruts Discussion",
+          "source": "huggingface_markdown",
+          "excerpt": "Our conclusions hold for MoEs with a fixed visit count. We train from scratch on one dataset and compare models by test loss.",
+          "line_start": 166,
+          "line_end": 183,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "더 큰 규모의 재방문 가치와 다수 단일 시드 결과는 미해결이다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "\\nostruts 9\\nostruts Discussion",
+          "source": "huggingface_markdown",
+          "excerpt": "Only nine models have more than one seed.",
+          "line_start": 166,
+          "line_end": 183,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "\\nostruts 9\\nostruts Discussion",
+          "source": "huggingface_markdown",
+          "excerpt": "Whether parameter revisit helps at larger scales remains open.",
+          "line_start": 166,
+          "line_end": 183,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "가중치 재방문의 효과를 자원과 계산 깊이가 맞는 비반복 대조군으로 분리한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "source": "huggingface_markdown",
+          "excerpt": "They differ in whether middle layers share parameters.",
+          "line_start": 56,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "source": "huggingface_markdown",
+          "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+          "line_start": 42,
+          "line_end": 55,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "비반복 대조군의 평균 손실이 AdamW에서 0.7 mBPB, Muon에서 0.6 낮지만 잡음 범위다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "source": "huggingface_markdown",
+          "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+          "line_start": 76,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "source": "huggingface_markdown",
+          "excerpt": "A difference below two standard errors",
+          "line_start": 66,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "깊은 대조군이 추가 방문 이득의 90.2%를 얻는다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+          "source": "huggingface_markdown",
+          "excerpt": "The deeper control gains 10.4 mBPB over MoE-12, 90.2% of the visit’s gain",
+          "line_start": 114,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "모델 학습과 공개 체크포인트의 손실을 독립 재현하지 않았다.",
+    "적응형 반복, 계속 사전학습과 실제 후속 작업 성능으로 결론을 확대하지 않았다.",
+    "일부 표 본체가 추출 텍스트에 없으므로 본문에서 직접 확인한 수치만 사용했다."
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.22732",
+  "analysis_sha256": "0003c5dc123bdb88c241ffc67a5d53fd80dba03d807ee612701e6514e0ba56c5",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Experience-gated cost control",
+      "aliases": [
+        "경험 검증 기반 비용 제어"
+      ],
+      "tags": [
+        "agents",
+        "efficiency"
+      ],
+      "content": {
+        "overview_ko": "완료한 작업에서 확인된 운영 경험만 비용 제어 정책으로 채택하는 접근이다.",
+        "why_needed_ko": "반복 지침은 유용할 때 비용을 줄이지만 틀리거나 불필요하면 매 턴 비용을 누적한다.",
+        "core_idea_ko": "사실성, 적용 범위, 필요성을 분리하고 정책을 계속 검토한다.",
+        "steps_ko": [
+          "실행 기록에서 후보를 제안한다.",
+          "실제 궤적의 지지와 반증을 검사한다.",
+          "필요한 지침과 도구만 제공하고 복구 경로를 남긴다."
+        ],
+        "formula_or_procedure_ko": "오래된 증거를 감쇠하고 반증에 더 큰 벌점을 주어 활성 상태를 결정한다.",
+        "example_ko": "학습용 예시로 프로젝트의 올바른 테스트 명령을 여러 독립 수정에서 확인한 뒤 짧게 제공할 수 있다.",
+        "advantages_ko": [
+          "모델 가중치를 수정하지 않는다.",
+          "반복 환경의 낭비를 관리한다."
+        ],
+        "limitations_ko": [
+          "검출 규칙이 놓친 반례가 남을 수 있다."
+        ],
+        "changed_components_ko": [
+          "주입 지침",
+          "도구 목록",
+          "실패 개입"
+        ],
+        "unchanged_components_ko": [
+          "기본 모델과 추론 강도"
+        ],
+        "uncertainty_ko": "이 이름은 설명을 위한 개념명이며 모든 환경의 절감 효과를 보장하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3 TokenEconomizer",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduce TokenEconomizer, an external controller that applies three repository-agnostic meta-strategies to learn repository-specific policies from completed traces. Without modifying the underlying agent, it acts through the instruction prefix, loaded tools, and live event stream to synthesize and selectively activate operational micro-skills, prune unnecessary tools, and intervene in unproductive failure loops ([Fig.4](https://arxiv.org/html/2610.22732#S3.F4 \"In 3 TokenEconomizer ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")). Throughout, a _meta-strategy_ is one of these three environment-agnostic procedures, a _policy_ is the environment-specific decision it learns, and a _fixed strategy_, such as RTK or RepoMap, applies one configuration in every environment.\n\nOur unit of optimization is a chronological task stream \\tau_{1},\\ldots,\\tau_{n} within an environment. By default, an agent runs task \\tau_{i} under an instruction prefix P_{i}, the harness’s system instructions followed by the description of \\tau_{i}, with every tool in the harness’s ",
+          "line_start": 79,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Activation and retirement.",
+          "source": "huggingface_markdown",
+          "excerpt": "A candidate is activated, entering \\Delta P_{i}, only while two conditions hold. It must have been confirmed on several tasks whose edited file sets do not overlap, so that its evidence reflects repository-level rather than issue-local recurrence. Its need rate, the fraction of exercising trajectories that needed it, must also stay at or above a threshold. The first condition asks whether a skill is reliable, the second whether repeatedly presenting it is worthwhile. The support of f at task i is\n\nq_{i}(f)=\\sum_{j<i}\\gamma^{\\,i-j}\\Bigl(\\bm{1}[\\xi_{j}\\ \\text{confirms}\\ f]-\\lambda\\,\\bm{1}[\\xi_{j}\\ \\text{contradicts}\\ f]\\Bigr),(2)\n\nwhere \\bm{1}[\\cdot] is the indicator, the decay \\gamma<1 discounts older evidence, and the weight \\lambda>1 lets one contradiction outweigh one confirmation. A skill that has met the confirmation condition retires once q_{i}(f)<0, and its identifier is never activated again. The asymmetry is deliberate, because the two errors are not symmetric in cost: a skill that should have been retired is re-billed on every later prefix, whereas a skill retired too eagerl",
+          "line_start": 97,
+          "line_end": 104,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "완료한 실행의 검증 증거로 지침·도구·개입을 제어하는 구성을 도입한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

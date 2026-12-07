@@ -82,7 +82,9 @@ class FakeDeepMindHttp:
         url = str(kwargs["url"])
         self.urls.append(url)
         if url.endswith("deep-paper/"):
+            assert kwargs.get("use_cache", True)
             return response(fixture("deepmind/detail.html"), "text/html")
+        assert kwargs.get("use_cache") is False
         if "page/2" in url:
             old = fixture("deepmind/list.html").replace("August 21, 2026", "July 1, 2026")
             return response(old, "text/html")
@@ -122,8 +124,10 @@ class FakeResearchHttp:
     def get(self, **kwargs: object) -> RetrievedResponse:
         params = dict(kwargs.get("params") or {})
         if params:
+            assert kwargs.get("use_cache") is False
             self.params.append(params)
             return response(fixture("google_research/list.html"), "text/html")
+        assert kwargs.get("use_cache", True)
         return response(fixture("google_research/detail.html"), "text/html")
 
 

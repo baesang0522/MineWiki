@@ -1,0 +1,1024 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.26603",
+  "document_sha256": "a5c0d475207d9cc428caae7fe88a43d6ceddfaccbc39cdbc0333623c2583e9e4",
+  "analysis_sha256": "ffcd57556cbcffef4d687224703cb0186a21d56d991110238328ddc7c1a8c2a9",
+  "paper_card_sha256": "622512cfaef88d92efd75ea509ccef08e2fc4e5c0e28b8dd05974bc690c72758",
+  "concept_catalog_sha256": "6eac005acf8fdde34b09a8d5092171d07f2ebd6fe93a0ff76c609450ac5dba3b",
+  "paper_type": "model_algorithm",
+  "intended_audience": "영상의 깊이 추정과 시간 일관성을 공부하는 개발자",
+  "assumed_prerequisites": [
+    "카메라 투영",
+    "어텐션",
+    "회귀 손실"
+  ],
+  "quick_read": {
+    "title": "선명함, 거리, 안정성은 별개의 요구다",
+    "body_ko": "Depth Pro 2가 겨냥하는 것은 깊이 지도를 그럴듯하게 색칠하는 문제가 아니다. 실제 거리 척도를 맞추고, 물체 경계를 날카롭게 유지하며, 영상에서 같은 표면의 값이 흔들리지 않게 해야 한다. 저자는 단일 프레임과 다중 프레임 방식이 이 요구를 서로 다르게 만족해 왔다고 분석한다. 새 모델은 원래 해상도에서 여러 프레임의 정보를 교환하고 학습 데이터의 깊이 경계를 보존한다. 따라서 결과를 읽을 때도 평균 거리 정확도만 보지 말고 경계와 시간 지표를 따로 봐야 한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "multi-frame methods favor consistency, single-frame methods favor sharpness.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "The transformer alternates attention within and across frames.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "상대 깊이와 실제 거리 깊이",
+      "body_ko": "상대 깊이는 어느 물체가 더 가깝고 먼지를 일관되게 표현하는 것으로 충분할 수 있다. 실제 거리 깊이는 그 크기가 현실의 거리 단위와 맞아야 한다. 사진 속 물체가 작아 보이는 이유는 멀리 있기 때문일 수도 있고 초점거리가 짧기 때문일 수도 있다. 카메라 정보 없이 한 장의 영상만 보는 문제에는 이런 모호성이 있다. 그래서 형상은 그럴듯해도 전체 거리 척도가 틀릴 수 있으며, 카메라 정보를 알고 평가한 결과와 추정해서 평가한 결과를 나누는 것이 필요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "깊이 경계에서 보간이 위험한 이유",
+      "body_ko": "색 영상에서는 이웃 값을 평균하면 매끈하게 보일 수 있지만 깊이 경계에서는 실제로 존재하지 않는 거리를 만든다. 앞 물체와 뒤 배경의 거리를 섞으면 그 사이 공간에 표면이 있는 것처럼 표현된다. 이런 점을 공간으로 복원하면 물체 경계에 떠 있는 점들이 나타날 수 있다. 따라서 입력 크기를 맞추는 전처리가 단순한 편의 작업이 아니라 학습 정답의 기하를 바꾸는 연산인지 확인해야 한다. 선명한 정답이 없으면 경계 손실을 강화해도 잘못된 목표를 더 열심히 따라갈 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "학습용 울타리 촬영 예시",
+      "body_ko": "학습용 예시로 카메라가 가는 울타리 옆을 이동한다고 하자. 각 사진의 윤곽은 날카롭지만 울타리 거리가 매번 달라지면 배경 흐림이나 공간 재구성 결과가 떨린다. 반대로 모든 프레임을 강하게 평균해 안정시켜도 울타리가 배경과 섞이면 가는 구조가 사라진다. 좋은 깊이 추정은 두 문제를 동시에 피해야 한다. 이 예시는 특정 실험의 성공 사례가 아니라, 경계 지표와 시간 지표를 함께 측정해야 하는 이유를 보여 준다.",
+      "provenance": "illustrative_example",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "프레임을 함께 보는 목적",
+      "body_ko": "다중 프레임 입력은 같은 장면에 대한 추가 단서를 제공한다. 한 장에서 가려지거나 모호한 부분이 다른 시점에서는 더 분명할 수 있고, 같은 표면을 서로 다른 시점에서 예측한 결과도 비교할 수 있다. 그러나 정보를 공유하는 과정에서 세부 경계를 희생하면 영상 합성에 필요한 정확한 분리가 어려워진다. 이 연구는 공유 자체보다 해상도 유지와 정답 처리, 기하학적 감독을 결합하는 데 초점을 둔다. 저자의 개선 주장은 이 구성과 평가 조건 안에서 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "multi-frame methods favor consistency, single-frame methods favor sharpness.",
+          "line_start": 10,
+          "line_end": 17,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "we avoid any interpolation of ground-truth depth during training, as averaging over depth discontinuities breeds flying pixels",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We unproject p using its predicted depth and reproject it into frame j using the ground-truth poses",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "프레임 순서를 넣지 않는 선택",
+      "body_ko": "네트워크는 프레임 순서의 위치 인코딩을 생략하여 입력 프레임을 재배열하면 출력도 대응해서 재배열되는 구조를 사용한다. 이는 여러 시점을 유연하게 함께 처리하기 위한 선택이다. 순서 정보가 없다는 말이 모든 시간 정보가 사라졌다는 뜻은 아니다. 각 영상 자체와 프레임 간 대응을 통해 장면 정보를 공유한다. 다만 인과적 즉시 처리 모드에서는 미래 프레임을 볼 수 없으므로 전체 클립을 함께 보는 경우와 정보 조건이 달라진다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "we specifically omit any encoding of frame order, making our network equivariant to frame permutation.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "The keys and values of past frames remain fixed as new frames arrive, so we compute them once and keep them in a first-in-first-out (FIFO) cache.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "기하를 통해 예측을 서로 검사한다",
+      "body_ko": "다중 시점 일관성은 한 프레임의 예측 깊이로 공간 점을 복원하고 다른 카메라 위치로 투영한 뒤 그 프레임의 깊이와 비교하는 방식이다. 같은 정적 표면이라면 두 경로의 거리가 맞아야 한다. 그러나 움직이는 물체나 가려진 표면은 이 가정을 깨므로 그대로 손실에 넣으면 잘못된 감독이 된다. 논문은 정답 기하를 사용해 이런 영역을 제외한다. 이 점은 단순히 프레임끼리 비슷하게 만들자는 시간 평활화와 구별된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We unproject p using its predicted depth and reproject it into frame j using the ground-truth poses",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Occlusions and moving objects violate the static-scene assumption.",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "프레임의 세부를 보존한다",
+      "body_ko": "입력은 원래 해상도의 패치 표현으로 처리한다. 초기 층은 프레임 내부 특징을 만들고 이후 층에서 프레임 사이 정보를 교환한다. 학습 정답은 경계를 보간해 흐리지 않도록 다룬다. 이 단계의 목적은 시간 정보를 추가하기 전에 원래 존재하던 가는 구조를 잃지 않는 것이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "The transformer alternates attention within and across frames.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "we avoid any interpolation of ground-truth depth during training, as averaging over depth discontinuities breeds flying pixels",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "깊이와 카메라 척도를 결합한다",
+      "body_ko": "깊이망은 초점거리로 정규화된 역깊이를 예측하고 카메라 정보를 결합해 실제 거리로 바꾼다. 알려진 초점거리가 있으면 그것을 쓰고 없으면 별도 시야각 추정망을 사용한다. 다중 프레임에서는 일정 초점거리 가정 아래 추정치를 묶는다. 그러므로 카메라 추정 오차가 깊이 결과에 영향을 줄 수 있으며 두 부분의 성능을 구분할 필요가 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "If the focal length is known a priori, e.g., through EXIF data, we use that instead of running the field-of-view estimator.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "For multi-view input, we assume a constant focal length and take the median of the per-frame estimates.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "여러 감독 조건을 적용한다",
+      "body_ko": "실제 거리 척도와 상대 구조, 경계, 시점 간 일관성을 각각 감독한다. 같은 손실을 모든 자료에 무조건 적용하는 것이 아니라 정답의 종류와 신뢰성에 따라 사용 범위가 달라진다. 기하학적 비교에서는 정적 장면 가정을 위반하는 가림과 움직임을 제외한다. 손실이 많다는 사실보다 각 손실이 어떤 오류를 맡는지가 중요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Our loss is the unweighted sum of four terms:",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We unproject p using its predicted depth and reproject it into frame j using the ground-truth poses",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Occlusions and moving objects violate the static-scene assumption.",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "지연 요구에 맞게 영상 처리한다",
+      "body_ko": "버퍼 방식은 프레임을 모아 함께 처리하고 겹치는 구간의 예측을 섞는다. 즉시 방식은 현재 프레임과 과거 캐시만 보며 도착한 프레임을 순차 처리한다. 캐시가 길면 더 많은 시간 단서를 얻지만 비용이 커진다. 논문은 이득이 포화되는 지점을 비교해 기본 설정을 정하며 무한히 긴 이력을 유지하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "Within the overlap, we blend the two predictions with weights that change linearly with frame position.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "The keys and values of past frames remain fixed as new frames arrive, so we compute them once and keep them in a first-in-first-out (FIFO) cache.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "E.3.2 Unbuffered streaming",
+          "source": "huggingface_markdown",
+          "excerpt": "jitter drops from 0.860 with a single frame to 0.300 at 16 frames and levels off at 0.289 from 32",
+          "line_start": 880,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "E.3.2 Unbuffered streaming",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore recommend C=16 as the default.",
+          "line_start": 880,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "특징 추출",
+      "description_ko": "원래 해상도에서 프레임 안팎 정보를 교환한다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "깊이 복원",
+      "description_ko": "역깊이와 카메라 척도를 결합한다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "시간 처리",
+      "description_ko": "클립 중첩 또는 과거 캐시로 출력한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 단계"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 단계"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "평가 조건의 분리",
+      "body_ko": "거리 정확도는 알려진 카메라 정보와 추정한 카메라 정보의 조건을 나눠 비교한다. 시간 흔들림은 점 궤적을 따라 측정하고 영상 단위 정렬을 적용하므로 실제 거리 오차와 동일한 지표가 아니다. 경계는 별도의 분류 성능 형태로 측정한다. 어느 지표 하나가 좋아져도 나머지가 자동으로 좋아진다고 가정할 수 없다. 특히 여러 데이터셋의 평균 순위가 높다는 결과는 모든 개별 데이터셋의 모든 셀에서 최고라는 뜻이 아니다. 비교 표를 사용할 때 입력 프레임 수와 카메라 조건도 함께 기록해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "4 Experiments",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply one affine alignment per video and pool jitter over unoccluded ground-truth point tracks within each dataset.",
+          "line_start": 112,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "4 Experiments",
+          "source": "huggingface_markdown",
+          "excerpt": "Depth Pro 2 ranks first on all six datasets, with a mean \\delta_{25} of 88.6% against 71.7% for Depth Pro.",
+          "line_start": 112,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "초점거리 추정",
+      "reported_value": "88.6% / 71.7%",
+      "condition_ko": "지정된 여러 데이터셋의 허용오차 내 초점거리 추정 비율 평균이다.",
+      "meaning_ko": "깊이 지도 자체의 픽셀 정확도와 다른 지표다. 카메라 정보를 추정해서 쓰는 상황의 척도 오차를 이해하는 데 도움이 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "4 Experiments",
+          "source": "huggingface_markdown",
+          "excerpt": "Depth Pro 2 ranks first on all six datasets, with a mean \\delta_{25} of 88.6% against 71.7% for Depth Pro.",
+          "line_start": 112,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "시간 흔들림",
+      "reported_value": "0.860 → 0.300",
+      "condition_ko": "부록의 동일 시퀀스 실험에서 단일 프레임과 과거 캐시 확장을 비교했다.",
+      "meaning_ko": "더 많은 과거 입력이 시간 일관성을 개선하지만 이후 개선이 포화되므로 비용과 함께 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "E.3.2 Unbuffered streaming",
+          "source": "huggingface_markdown",
+          "excerpt": "jitter drops from 0.860 with a single frame to 0.300 at 16 frames and levels off at 0.289 from 32",
+          "line_start": 880,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "공간과 시간",
+      "prior_approach_ko": "단일 프레임 방식의 선명도와 다중 프레임 방식의 안정성 사이에 절충이 있었다.",
+      "proposed_approach_ko": "해상도와 정답 경계를 보존하며 시점 간 정보를 공유한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "multi-frame methods favor consistency, single-frame methods favor sharpness.",
+          "line_start": 10,
+          "line_end": 17,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "we avoid any interpolation of ground-truth depth during training, as averaging over depth discontinuities breeds flying pixels",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "axis": "영상 실행",
+      "prior_approach_ko": "클립을 모으면 미래 단서를 쓰지만 기다리는 시간이 든다.",
+      "proposed_approach_ko": "과거 캐시만 쓰는 즉시 모드도 제공하여 다른 지연 요구를 지원한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "Within the overlap, we blend the two predictions with weights that change linearly with frame position.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "The keys and values of past frames remain fixed as new frames arrive, so we compute them once and keep them in a first-in-first-out (FIFO) cache.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자가 제시한 모델군",
+    "body_ko": "저자는 여러 크기의 모델을 공개하며 단일 이미지와 영상을 같은 구조로 처리할 수 있다고 설명한다. 작은 모델은 처리 속도에, 큰 모델은 정확도와 세부 품질에 더 많은 자원을 쓴다. 경계와 시간 안정성의 절충을 개선했다는 것이 핵심 결론이다. 다만 모델군에서 한 모델의 속도를 다른 모델의 정확도와 결합해 하나의 가상 성능으로 소개하면 안 된다. 각 결과는 같은 크기와 해상도, 입력 모드끼리 비교해야 한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 7,
+        "section_title": "3.4 Model family",
+        "source": "huggingface_markdown",
+        "excerpt": "The Depth Pro 2 family comprises four models, each built on a different pretrained DINOv3 backbone.",
+        "line_start": 99,
+        "line_end": 111,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 9,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "The smallest model, Depth Pro 2-S, processes streaming 1080p video at 53 fps on a single GPU.",
+        "line_start": 281,
+        "line_end": 286,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "multi-frame methods favor consistency, single-frame methods favor sharpness.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "실무에서는 카메라와 지연 예산부터",
+    "body_ko": "내 해석으로는 모델 크기 선택보다 먼저 초점거리 정보를 믿을 수 있는지와 미래 프레임을 기다릴 수 있는지를 정해야 한다. 촬영이 끝난 영상에는 클립 처리의 지연이 문제되지 않을 수 있지만 실시간 장면에는 기다리는 시간까지 비용이다. 또한 초점거리 추정을 생략한 속도를 카메라 정보가 없는 서비스의 전체 속도로 사용해서는 안 된다. 이 논문은 품질과 실행 모드의 선택지를 제공하지만 서비스별 요구를 대신 결정하지는 않는다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 38,
+        "section_title": "F.5 Runtime measurement",
+        "source": "huggingface_markdown",
+        "excerpt": "The focal length is given, so the field-of-view network is excluded from the timings.",
+        "line_start": 960,
+        "line_end": 972,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.3 Inference",
+        "source": "huggingface_markdown",
+        "excerpt": "Within the overlap, we blend the two predictions with weights that change linearly with frame position.",
+        "line_start": 91,
+        "line_end": 98,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.3 Inference",
+        "source": "huggingface_markdown",
+        "excerpt": "The keys and values of past frames remain fixed as new frames arrive, so we compute them once and keep them in a first-in-first-out (FIFO) cache.",
+        "line_start": 91,
+        "line_end": 98,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "For multi-view input, we assume a constant focal length and take the median of the per-frame estimates.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "가정과 측정 제외 항목",
+      "body_ko": "다중 입력의 초점거리 추정은 촬영 중 초점거리가 일정하다고 가정한다. 줌 변화나 불완전한 메타데이터가 있는 사용 환경에서는 그 가정이 맞는지 따로 확인해야 한다. 속도 표는 특정 장치와 정밀도, 실행 모드에서 측정했고 시야각 추정망을 제외한다. 즉시 처리도 입력 프레임이 처리량보다 빨리 들어오면 대기열이 쌓일 수 있다. 이 세션은 모델을 구동하지 않았으므로 실제 카메라에서의 품질이나 지연을 보증하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "For multi-view input, we assume a constant focal length and take the median of the per-frame estimates.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 38,
+          "section_title": "F.5 Runtime measurement",
+          "source": "huggingface_markdown",
+          "excerpt": "The focal length is given, so the field-of-view network is excluded from the timings.",
+          "line_start": 960,
+          "line_end": 972,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 38,
+          "section_title": "F.5 Runtime measurement",
+          "source": "huggingface_markdown",
+          "excerpt": "on one B200 GPU, in eager PyTorch without torch.compile",
+          "line_start": 960,
+          "line_end": 972,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "해상도와 시점 공유의 결합",
+      "body_ko": "구조 절은 프레임 내부의 공간 특징과 프레임 사이 대응을 같은 네트워크 안에서 다룬다. 원래 해상도를 유지하는 이유는 경계의 미세한 정보를 잃지 않기 위해서다. 별도 카메라 추정기는 깊이망과 역할이 다르며, 알려진 초점거리가 있을 때 생략할 수 있다. 이런 분리는 품질 분석에도 유용하다. 실제 거리 오차가 커졌을 때 표면 형상 추정의 문제인지 카메라 척도 추정의 문제인지 나눠 볼 수 있기 때문이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "The transformer alternates attention within and across frames.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "If the focal length is known a priori, e.g., through EXIF data, we use that instead of running the field-of-view estimator.",
+          "line_start": 49,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "3.1 Architecture",
+      "display_title_ko": "해상도와 시점 공유의 결합"
+    },
+    {
+      "title": "정답의 품질이 손실을 결정한다",
+      "body_ko": "학습에서는 깊이 정답의 경계를 평균해서 새 값을 만들지 않는다. 시점 간 일관성도 정답 카메라 기하와 유효 영역을 활용한다. 움직이는 물체를 정적 표면처럼 대응시키면 모순된 감독이 생기므로 제외 조건이 필요하다. 이 절의 요지는 손실 항을 많이 더하는 데 있지 않다. 각 데이터가 제공하는 정답의 의미와 오류 특성을 고려해 어디에 어떤 감독을 적용하는지 결정한다는 데 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "we avoid any interpolation of ground-truth depth during training, as averaging over depth discontinuities breeds flying pixels",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Our loss is the unweighted sum of four terms:",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We unproject p using its predicted depth and reproject it into frame j using the ground-truth poses",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Occlusions and moving objects violate the static-scene assumption.",
+          "line_start": 67,
+          "line_end": 90,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "3.2 Training",
+      "display_title_ko": "정답의 품질이 손실을 결정한다"
+    },
+    {
+      "title": "기다리는 방식과 즉시 처리 방식",
+      "body_ko": "클립 단위 처리는 미래 프레임까지 함께 볼 수 있지만 프레임을 모으는 시간이 든다. 인과적 처리에서는 미래 정보를 쓰지 않고 과거 키와 값을 재사용한다. 두 방식은 같은 모델의 사용 모드이지만 지연과 정보량의 조건이 다르다. 겹침은 클립 경계를 부드럽게 할 수 있는 대신 같은 프레임을 다시 계산하게 만든다. 사용자 경험을 평가할 때는 모델 연산 시간뿐 아니라 입력을 기다리는 시간도 포함해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "Within the overlap, we blend the two predictions with weights that change linearly with frame position.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "The keys and values of past frames remain fixed as new frames arrive, so we compute them once and keep them in a first-in-first-out (FIFO) cache.",
+          "line_start": 91,
+          "line_end": 98,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "3.3 Inference",
+      "display_title_ko": "기다리는 방식과 즉시 처리 방식"
+    },
+    {
+      "title": "모델 크기별 비교",
+      "body_ko": "모델군은 서로 다른 사전학습 백본 크기를 사용한다. 작은 모델의 높은 처리량과 큰 모델의 높은 품질은 하나의 설정에서 동시에 얻은 값이 아니다. 파라미터 수를 볼 때도 초점거리 추정망이 포함됐는지 확인해야 한다. 학습용으로는 각 크기의 기능이 같은지, 비용이 어떻게 달라지는지, 실제 입력 해상도에서 요구하는 지연을 만족하는지 순서대로 비교하는 것이 좋다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Model family",
+          "source": "huggingface_markdown",
+          "excerpt": "The Depth Pro 2 family comprises four models, each built on a different pretrained DINOv3 backbone.",
+          "line_start": 99,
+          "line_end": 111,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 7,
+      "section_title": "3.4 Model family",
+      "display_title_ko": "모델 크기별 비교"
+    },
+    {
+      "title": "시간 흔들림과 거리 오차",
+      "body_ko": "시간 지표는 동일 표면을 추적하면서 예측이 얼마나 불안정하게 바뀌는지 본다. 영상 단위 정렬을 허용하는 지표는 절대 거리 척도에 대한 질문과 다르다. 반면 초점거리 정확도는 카메라 추정 자체가 허용오차 안에 들어오는 비율을 보여 준다. 이 값을 깊이 정확도라고 바꿔 부르면 안 된다. 여러 지표를 함께 제시한 이유는 단일 점수에 가려질 수 있는 품질 절충을 드러내기 위해서다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "4 Experiments",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply one affine alignment per video and pool jitter over unoccluded ground-truth point tracks within each dataset.",
+          "line_start": 112,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "4 Experiments",
+          "source": "huggingface_markdown",
+          "excerpt": "Depth Pro 2 ranks first on all six datasets, with a mean \\delta_{25} of 88.6% against 71.7% for Depth Pro.",
+          "line_start": 112,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "4 Experiments",
+      "display_title_ko": "시간 흔들림과 거리 오차"
+    },
+    {
+      "title": "캐시 길이의 수익 감소",
+      "body_ko": "과거 프레임을 늘리면 시간 흔들림이 줄지만 개선이 계속 같은 속도로 이어지지는 않는다. 본문은 길어진 캐시에서 이득이 작아지고 지연과 메모리 비용은 추가되는 모습을 비교한다. 그래서 가장 큰 캐시를 기본값으로 고르지 않는다. 이 분석은 기억을 더 주면 항상 좋은 시스템이 된다는 직관을 수정한다. 필요한 안정성을 만족하는 가장 작은 문맥을 찾는 것이 실제 배포에서는 더 적합할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "E.3.2 Unbuffered streaming",
+          "source": "huggingface_markdown",
+          "excerpt": "jitter drops from 0.860 with a single frame to 0.300 at 16 frames and levels off at 0.289 from 32",
+          "line_start": 880,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "E.3.2 Unbuffered streaming",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore recommend C=16 as the default.",
+          "line_start": 880,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 30,
+      "section_title": "E.3.2 Unbuffered streaming",
+      "display_title_ko": "캐시 길이의 수익 감소"
+    },
+    {
+      "title": "속도 숫자의 적용 범위",
+      "body_ko": "실행 측정은 지정된 가속기와 컴파일하지 않은 실행 모드에서 수행됐다. 초점거리는 주어진 상태라 별도 추정망이 빠져 있다. 입력도 고정된 형태의 합성 프레임으로 준비되어 있으므로 파일 읽기나 카메라 연결 지연까지 포함한 값으로 보면 안 된다. 즉시 모드의 한 프레임 지연 역시 장치가 제때 처리할 수 있다는 조건을 갖는다. 실제 시스템은 입력률이 처리량을 넘는 경우의 대기와 프레임 생략 정책까지 추가로 검토해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 38,
+          "section_title": "F.5 Runtime measurement",
+          "source": "huggingface_markdown",
+          "excerpt": "The focal length is given, so the field-of-view network is excluded from the timings.",
+          "line_start": 960,
+          "line_end": 972,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 38,
+          "section_title": "F.5 Runtime measurement",
+          "source": "huggingface_markdown",
+          "excerpt": "on one B200 GPU, in eager PyTorch without torch.compile",
+          "line_start": 960,
+          "line_end": 972,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 38,
+      "section_title": "F.5 Runtime measurement",
+      "display_title_ko": "속도 숫자의 적용 범위"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "역깊이",
+      "explanation_ko": "거리의 역수로 표현한 깊이다. 가까운 영역의 거리 변화가 더 크게 표현되므로 원래 거리와 오차의 의미를 구별해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "재투영",
+      "explanation_ko": "영상의 점을 깊이와 카메라 정보로 공간에 복원한 뒤 다른 카메라 화면에 다시 옮기는 과정이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "등변성",
+      "explanation_ko": "입력의 변환에 맞춰 출력도 대응하는 방식으로 변하는 성질이다. 프레임 순서에 대한 등변성과 순서를 바꿔도 출력이 그대로인 불변성은 다르다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "지터",
+      "explanation_ko": "여기서는 같은 표면의 예측이 시간에 따라 불필요하게 흔들리는 정도를 뜻한다. 모든 실제 움직임이 오류라는 의미는 아니다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "카메라 정보를 알고 평가한 결과를 왜 따로 볼까?",
+      "answer_ko": "초점거리 추정 오차를 제외하고 깊이망 자체의 품질을 볼 수 있기 때문이다. 실제 사용에 카메라 정보가 없다면 추정 조건의 결과도 필요하다."
+    },
+    {
+      "question_ko": "가림 영역에서 일관성을 강제하면 왜 문제가 될까?",
+      "answer_ko": "서로 다른 시점에 같은 표면이 보인다는 전제가 성립하지 않아 모순된 목표를 줄 수 있기 때문이다."
+    },
+    {
+      "question_ko": "캐시가 크면 무조건 유리할까?",
+      "answer_ko": "안정성 이득은 포화될 수 있고 지연과 메모리는 늘어난다. 필요한 품질과 실행 예산을 함께 고려해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "boundary-preserving-multi-view-depth-consistency",
+      "name": "Boundary-preserving multi-view depth consistency",
+      "reason_ko": "경계 보존 전처리와 기하학적 시간 감독의 관계를 다시 확인할 수 있다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "모델 추론과 속도 측정을 독립 재실행하지 않았다.",
+    "프레임 순서에 대한 등변성은 카메라 움직임이나 동적 물체의 모든 어려움을 해결한다는 뜻이 아니다.",
+    "본문 표 참조 번호에 일부 중복이 있으므로 수치는 실제 표 제목과 조건을 기준으로 읽었다."
+  ]
+}

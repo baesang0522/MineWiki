@@ -102,6 +102,8 @@
 8. 오래된 `reports/preview/`, `reports/extraction/`, `reports/analysis/` 및 대응하는
    임시 `runs/` 자료는 정식 보고서 생성이 확인된 완료 주차에 한해 최근 8주만
    유지한다.
+   단, 테스트에서 직접 참조하는 자료는 테스트 입력으로 보존한다. 현재
+   `runs/extraction/2026-W35.json`이 여기에 해당한다.
 9. `analysis/`, `catalog/`, `knowledge/`, 정식 `reports/YYYY-Www/`, 정식 `runs/`,
    소스 코드, 설정, Schema와 테스트 fixture는 삭제하지 않는다.
 10. 심볼릭 링크를 따라가거나, 저장소 루트·상위 디렉터리·해석되지 않은 변수·

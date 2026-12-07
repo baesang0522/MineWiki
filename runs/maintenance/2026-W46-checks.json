@@ -1,0 +1,10 @@
+{
+  "ruff": "passed: uv run ruff check src tests",
+  "mypy": "passed: uv run mypy; 51 source files",
+  "pytest": "passed: uv run pytest; 86 tests; 4.56 seconds",
+  "git_diff_check": "passed",
+  "source_changes_this_week": false,
+  "preserved_preexisting_changes": true,
+  "llm_api_calls": 0,
+  "reported_api_token_usage": 0
+}

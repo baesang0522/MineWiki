@@ -1,0 +1,21 @@
+{
+  "reference_week": "2026-W37",
+  "stable_id": "arxiv:2609.10540",
+  "analysis_sha256": "9071c0b15dd0e324d6594e2aaef7310d7599cbb9e2280a1b731a7c6930d0852e",
+  "concept_artifact_sha256": "96431dac5e9a13e3fb4a9c4d79e46e9867a21697206f4007f49141672c0fbe4c",
+  "created_concepts": [],
+  "merged_concepts": [
+    "executable-world-state",
+    "state-augmented-box-control-compilation"
+  ],
+  "skipped_concepts": {},
+  "ambiguous_concepts": {},
+  "relations_created": 0,
+  "relations_reused": 3,
+  "paper_relation_candidates": 0,
+  "paper_relation_candidate_reason": "식별자 또는 구조화 필드의 관계 후보 기준을 만족하는 논문이 없음",
+  "changed_files": [],
+  "idempotent": true,
+  "warnings": [],
+  "api_token_usage": 0
+}

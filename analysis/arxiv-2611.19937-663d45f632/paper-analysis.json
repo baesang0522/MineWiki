@@ -1,0 +1,522 @@
+{
+  "one_sentence_summary": "AllocFlow는 동결한 시장 표현에서 자산별 목표 비중을 공동 생성하고 모방학습 뒤 포트폴리오 보상으로 개선하는 흐름 정책을 제안한다.",
+  "abstract_ko": "가격 예측을 잘하는 것과 여러 자산에 자금을 잘 배분하는 것은 별개다. AllocFlow는 시간별 시장 기록을 동결된 Kronos로 압축하고, 흐름 Transformer로 매수·매도 방향과 크기를 한 번에 생성한다. 과거 시점에 이용 가능한 정보로 만든 교사 전략을 먼저 모방한 뒤 같은 미래 가격 경로에서 후보 포트폴리오를 비교하는 강화학습을 수행한다. 저자는 암호화폐 무기한 선물 백테스트에서 모방 정책보다 높은 비용 차감 수익과 낮은 낙폭을 보고한다. 이는 특정 회계·체결·시장 충격 가정 아래의 역사적 평가이며 실거래 성과를 검증한 결과는 아니다.",
+  "problem_motivation": "개별 종목의 예상 수익을 각각 높여도 서로 겹치는 위험 노출이나 매매 비용을 조정하지 못하면 계좌 수준의 결과는 나빠질 수 있다. 잡음이 큰 보상만으로 연속적인 전체 배분 벡터를 처음부터 배우는 것도 어렵다.",
+  "contributions": [
+    {
+      "text": "시장 기록에서 공동 목표 비중을 직접 생성하는 두 단계 정책을 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1. Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "Here, _end-to-end_ means that AllocFlow maps raw market histories to executable target weights with no intermediate forecast, alpha score, or optimizer",
+          "line_start": 20,
+          "line_end": 33,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 7,
+      "section_title": "3.1. Generating a portfolio from compact market context",
+      "summary_ko": "시장은 시간별 시가·고가·저가·종가와 거래량으로 들어온다. 동결된 Kronos가 자산마다 거친 표현과 세밀한 표현을 제공하며, 행동 헤드는 다음 가격 예측값을 입력받는 대신 이 내부 표현을 이용한다. 자산 식별자가 시장 토큰과 배분 토큰을 연결하므로 알려진 식별자 범위에서 목록 크기와 순서를 바꿀 수 있다. 잡음 벡터를 조건부 속도장으로 이동시킨 뒤 평균 성분을 빼서 연속 비중의 합을 영으로 만든다. 자산 목록이 변한다는 사실을 미지의 모든 자산에 제한 없이 대응한다는 주장으로 확대하면 안 된다. 현재 보유량은 기본 정책 입력이 아니라 실행 장부에 들어간다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1. Generating a portfolio from compact market context",
+          "source": "huggingface_markdown",
+          "excerpt": "Portfolio weights should be decided together: a position’s value depends on the other exposures and the neutrality of the complete book. Market data arrive as hourly _bars_, each aggregating the open, high, low, and close prices and the traded volume (OHLCV) over one hour; Appendix[E](https://arxiv.org/html/2611.19937#A5 \"Appendix E Terminology ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") defines all financial terms. At market time t, let \\mathcal{U}_{t} contain N_{t} eligible assets and let X_{t}\\in\\mathbb{R}^{N_{t}\\times L\\times C} contain their available histories. The policy produces signed target weights w_{t}\\in\\mathbb{R}^{N_{t}} relative to a fixed account notional. Positive and negative weights denote long and short positions. Execution rounds the target to \\widehat{w}_{t} and applies it after one bar. In the fixed-notional ledger, the trading action is simply \\Delta w_{t+1}=\\widehat{w}_{t}-\\widehat{w}_{t-1}, with zero weight assigned to names outside each target’s asset list. Thus the model learns the desired book, while the ledger obtains orders and fees from changes to that book (Appe",
+          "line_start": 56,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1. Generating a portfolio from compact market context",
+          "source": "huggingface_markdown",
+          "excerpt": "There is no additional hard gross cap in the evaluated decoder",
+          "line_start": 56,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "3.2. Imitation learning",
+      "summary_ko": "연속 비중의 가능한 조합은 매우 많고 역사적 가격에는 유일한 최적 행동 라벨이 없다. 논문은 해당 시점에 알 수 있었던 정보로 만든 교사 전략을 사용해 합리적인 방향과 크기의 후보를 먼저 학습한다. 흐름 매칭은 잡음과 교사 비중 사이의 중간 지점에서 필요한 이동 방향을 예측하는 학습이다. 순위·비중·총노출 보조 손실은 어떤 자산을 더 선호하고 얼마만큼 거래하는지를 유지한다. 교사가 미래를 미리 보고 만든 정답이라는 뜻이 아니고, 모방 이후 교사의 행동을 그대로 따르도록 강제하는 것도 아니다. 따라서 교사의 수익성과 후속 탐색의 품질을 따로 확인해야 한다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2. Imitation learning",
+          "source": "huggingface_markdown",
+          "excerpt": "A continuous generator trained only from financial rewards would have to discover coordinated books through noisy outcomes and trading costs. We therefore initialize the action head randomly and train it by imitation learning on causal strategy decisions w_{t}^{\\star}; only the frozen Kronos encoder starts from pretrained weights. We design our teacher method, named AgenticAlpha, by aggregating effective alphas mined by AlphaGen[[55](https://arxiv.org/html/2611.19937#bib.bib15)] and AlphaSAGE[[6](https://arxiv.org/html/2611.19937#bib.bib16)] to supply the reference demonstrations (the two alpha sets each manage half of the capital; Appendix[B.1](https://arxiv.org/html/2611.19937#A2.SS1 \"B.1. Market context and demonstration construction ‣ Appendix B Implementation and Training Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") gives the construction and its leading alphas), while also employing other common teachers to test whether refinement depends on this particular teacher as discussed in Section[5.2](https://arxiv.org/html/2611.19937#S5.SS2 \"5.2. Demonstrations initialize action space; RL",
+          "line_start": 74,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "3.3. Refining joint decisions with portfolio rewards",
+      "summary_ko": "각 과거 문맥에서 여덟 후보를 열 번의 확률적 흐름 전이로 뽑는다. 후보마다 절대 비중의 합을 같은 수준으로 맞춘 뒤 동일한 다음 스물네 시간의 가격 경로에서 고정해 비교한다. 이는 레버리지만 키워 보상을 높이는 효과를 줄이고 배분 구성의 차이를 보려는 장치다. 그룹 안에서 보상을 표준화하고 잘라 정책 개선에 사용하며 모방 정책의 복사본을 고정된 참조로 남긴다. 이 학습은 가격에 영향을 주지 않는 거래자 가정 아래의 문맥 조건부 선택 문제다. 실제 배포에서는 매시간 목표를 새로 만들고 이전 목표와의 차이에 비용이 붙으므로 학습 보상과 실행 장부는 동일한 시뮬레이션이 아니다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3. Refining joint decisions with portfolio rewards",
+          "source": "huggingface_markdown",
+          "excerpt": "Imitation makes the generated books meaningful, but it cannot tell the policy which deviations improve portfolio outcomes. Flow-GRPO[[29](https://arxiv.org/html/2611.19937#bib.bib26)] therefore compares complete candidate books under the same future market path. For each historical context, the old policy samples G=8 candidates through K=10 stochastic flow transitions. Each is held fixed over the same H=24 forward hourly bars. To compare composition rather than reward a mere increase in leverage, we normalize each decoded candidate to gross exposure g_{0}=0.85 before scoring:\n\n\\widetilde{w}_{i}=g_{0}\\frac{w_{i}}{\\|w_{i}\\|_{1}+\\varepsilon},\\quad p_{i,h}=\\widetilde{w}_{i}^{\\top}r_{t,h},\\quad R_{i}=\\sqrt{8760}\\frac{\\operatorname{mean}_{h=1}^{H}p_{i,h}}{\\operatorname{std}_{h=1}^{H}p_{i,h}+\\varepsilon}.(4)\n\nHere r_{t,h} is the vector of returns h bars ahead. Scoring all candidates of a state on the same path at the same gross exposure makes the reward a controlled comparison of book composition. Stage 2 is thus a contextual bandit over target books: as in standard portfolio RL for liquid markets [[19](https://arxiv.org/html/2611.19937#bi",
+          "line_start": 88,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 13,
+      "section_title": "4.2. Evaluation design",
+      "summary_ko": "평가는 시간 순서를 지킨다. 시장 인코더의 사전학습 종료는 시험 시작 이전이며 교사 구성과 보상 구간에서도 시험 기간을 제외했다고 저자가 명시한다. 거래 후보는 최근 거래량을 이용해 매주 다시 정하므로 전체 미래 기간을 본 뒤 살아남은 종목만 고르는 방식과 구분된다. 생성한 목표는 다음 시간 막대부터 반영하고 목표 비중 변화량마다 비용을 차감한다. 수익은 고정 명목 금액 기준의 산술 연율 값이고 낙폭도 누적 산술 손익으로 계산한다. 따라서 숫자를 복리 수익이나 실제 계좌의 파산 이후 운용 결과처럼 읽으면 안 된다. 코드와 원거래 기록을 다시 실행한 독립 누수 감사는 이 해설의 범위에 없다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.1. Model Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Demonstrations and reward windows exclude the test period.",
+          "line_start": 106,
+          "line_end": 111,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.2. Evaluation design",
+          "source": "huggingface_markdown",
+          "excerpt": "We use cryptocurrency perpetual futures (futures contracts without expiry that can be held long or short) because granular historical trading records are freely and publicly available over long periods. Policy training and test samples are strictly separated in time. Kronos pretraining ends in June 2024 [[46](https://arxiv.org/html/2611.19937#bib.bib13)], before the hourly test from November 2, 2024, to December 31, 2025; thus the frozen encoder has no test-period information in its weights. Every week, the eligible list is recomputed as the 20 assets with the highest cumulative trading volume in the preceding 60 days. This causal reconstitution tests a changing opportunity set rather than a list selected with knowledge of the full test period.\n\nAll targets enter a fixed-notional ledger after one bar. Orders are changes from current to target weights, including entries and exits when the eligible list changes, and incur 5 basis points (bps, 0.01\\%) per unit of absolute traded weight. This fee is the maximum of the base-tier taker fees of major perpetual-futures venues and the fees in prior crypto trading papers, and the median half-",
+          "line_start": 112,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 40,
+          "section_title": "C.1. Ledger metrics and timing",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\widehat{w}_{t} denote the grid-rounded target generated from bars available through t, with zero weight outside the eligible universe. In the reported lagged target-weight ledger, the target becomes the position for the following bar. A normalized expression for the accounting is\n\ng_{t+1}=\\widehat{w}_{t}^{\\top}r_{t+1},\\qquad u_{t+1}=\\|\\widehat{w}_{t}-\\widehat{w}_{t-1}\\|_{1},\\qquad n_{t+1}=g_{t+1}-0.0005u_{t+1}.(18)\n\nThis describes the fixed-notional target-change convention: turnover is measured on changes of the target book. For each day d, aggregate n_{d}=\\sum_{t\\in d}n_{t}, u_{d}=\\sum_{t\\in d}u_{t}, and let D be the number of evaluated days. Then\n\n\\displaystyle\\mathrm{AnnRet}\\displaystyle=\\frac{365}{D}\\sum_{d=1}^{D}n_{d},\\displaystyle\\mathrm{Sharpe}\\displaystyle=\\sqrt{365}\\,\\frac{\\overline{n}}{s(n)},\\displaystyle\\mathrm{TO}\\displaystyle=\\frac{1}{D}\\sum_{d=1}^{D}u_{d},(19)\n\\displaystyle C_{d}\\displaystyle=\\sum_{j=1}^{d}n_{j},\\displaystyle\\mathrm{MDD}\\displaystyle=\\max_{0\\leq a\\leq b\\leq D}(C_{a}-C_{b}),\\displaystyle\\mathrm{Calmar}\\displaystyle=\\frac{\\mathrm{AnnRet}}{\\mathrm{MDD}},(20)\n\nwith C_{0}=0. Metrics use zero as the ri",
+          "line_start": 371,
+          "line_end": 387,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 14,
+      "section_title": "4.3. Quantitative Results",
+      "summary_ko": "모방과 강화학습은 같은 동결 표현과 같은 행동 헤드를 사용한다. 그래서 이 비교는 서로 전혀 다른 전체 시스템의 순위보다 보상 개선 단계의 영향을 읽기 쉽다. 저자는 비용 차감 연율 수익이 오르고 최대낙폭이 줄어 칼마가 개선됐다고 설명한다. 칼마는 연율 수익을 최대낙폭으로 나눈 비율이라 분자와 분모를 함께 확인해야 한다. 강화학습 정책의 표는 다섯 학습 시드에서 각 지표를 먼저 계산하고 평균한 결과다. 평균 수익을 평균 낙폭으로 나눈 값이 평균 칼마와 정확히 일치할 필요는 없다. 거래 회전율도 늘었으므로 성과가 단순히 거래를 덜 해서 얻어진 것은 아니라는 해석이 가능하다.",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "4.3. Quantitative Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Reward refinement improves the book on both sides of the return-risk trade-off. In Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\"), net annualized return rises from 27.79\\% after IL to 51.38\\% after RL, while MDD falls from 29.10\\% to 12.81\\%. The resulting Calmar increase is thus supported by both a larger numerator and a smaller drawdown, rather than by return alone. Because both stages use the same frozen representation and action-head architecture, this comparison is the main evidence that the reward stage changes the quality of the generated portfolio. The AllocFlow (RL) results in Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") are means with standard deviations over AllocFlow trained with five random seeds; each metric is computed for each seed before averaging.\n\nTable 1: Main results. Return and MDD are percentages; TO is average daily turnover. Publishe",
+          "line_start": 120,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 30,
+      "section_title": "A.2. Dollar neutrality, factor neutrality, and execution rounding",
+      "summary_ko": "연속 출력에서 양수 비중과 음수 비중의 합을 영으로 만드는 것은 달러 중립이다. 그러나 시장에 두 배 민감한 자산을 매수하고 한 배 민감한 자산을 같은 금액 매도하면 시장 노출은 남는다. 따라서 달러 중립과 베타 중립을 같은 말로 쓰면 안 된다. 논문은 거래 단위 반올림 후 작은 순노출이 생길 수 있으며 정확한 최종 중립을 위한 재투영은 구현에서 가정하지 않는다고 밝힌다. 평가된 디코더에는 총절대노출의 별도 하드 상한도 없다. 양쪽 포지션 금액이 같다는 사실만으로 최대 손실이나 청산 가능성을 통제했다고 결론낼 수 없다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1. Generating a portfolio from compact market context",
+          "source": "huggingface_markdown",
+          "excerpt": "There is no additional hard gross cap in the evaluated decoder",
+          "line_start": 56,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "A.2. Dollar neutrality, factor neutrality, and execution rounding",
+          "source": "huggingface_markdown",
+          "excerpt": "For P=I-\\mathbf{1}\\mathbf{1}^{\\top}/N, P^{2}=P and \\mathbf{1}^{\\top}P=0. Consequently, the continuous decoder in Equation[1](https://arxiv.org/html/2611.19937#S3.E1 \"In 3.1. Generating a portfolio from compact market context ‣ 3. Method ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") maps every latent to the dollar-neutral subspace. If asset returns follow r=\\beta f+u, however, portfolio factor exposure is w^{\\top}\\beta. This need not vanish when w^{\\top}\\mathbf{1}=0. For example, w=(a,-a) and \\beta=(2,1) give w^{\\top}\\beta=a. Dollar neutrality therefore cannot certify beta neutrality, sector neutrality, or bounded drawdown.\n\nRounding each position to a grid of width q in allocation units can also introduce a residual net position. With fixed notional A, nearest-grid rounding gives the loose bound |\\mathbf{1}^{\\top}\\widehat{w}|\\leq Nq/(2A), assuming no additional clipping. The recorded A=10 and q=0.1 correspond to 0.01 increments in normalized portfolio weights. Single-name clipping in the teacher or factor pipeline may additionally alter neutrality. Exact deployed neutrality would require a final ",
+          "line_start": 286,
+          "line_end": 291,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "section_order": 35,
+      "section_title": "B.3. Stochastic flow transitions and loss normalization",
+      "summary_ko": "학습은 잡음이 추가되는 열 단계 전이의 밀도를 이용하고 배포는 네 번의 오일러 이동을 수행한다. 배포가 결정적이라는 표현은 초기 가우스 잡음이 없다는 뜻이 아니라 같은 시각 시드에서 반복 가능하다는 뜻이다. 전이 로그 밀도를 자산 차원으로 평균하므로 정책비는 전체 결합 확률비의 차원 수에 따른 거듭제곱근이 된다. 이를 보통의 완전 결합 확률비와 동일하게 구현하면 잘림 목적함수가 달라진다. 참조 항 역시 그대로의 비축척 발산이라고 뭉뚱그리지 말고 원문의 정규화를 유지해야 한다. 재현에서 후보 점수 산정, 학습용 전이, 배포 적분을 별도 단계로 추적해야 하는 이유다.",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "B.3. Stochastic flow transitions and loss normalization",
+          "source": "huggingface_markdown",
+          "excerpt": "For K transitions, let \\Delta=1/K, \\tau_{k}=k/K, and s_{k}=1-\\tau_{k}, for k=0,\\ldots,K-1. Set d_{k}=\\tau_{k} for k>0, and d_{0}=1/K. With noise coefficient \\nu=0.7, the implemented stochastic flow sampler uses\n\n\\displaystyle\\gamma_{k}\\displaystyle=\\nu\\sqrt{s_{k}/d_{k}},(12)\n\\displaystyle m_{\\theta}(z_{k},\\tau_{k})\\displaystyle=z_{k}\\left(1-\\frac{\\gamma_{k}^{2}\\Delta}{2s_{k}}\\right)+v_{\\theta}(z_{k},\\tau_{k};X)\\left(1+\\frac{\\gamma_{k}^{2}\\tau_{k}}{2s_{k}}\\right)\\Delta,(13)\n\\displaystyle z_{k+1}\\displaystyle=m_{\\theta}(z_{k},\\tau_{k})+\\gamma_{k}\\sqrt{\\Delta}\\,\\xi_{k},\\qquad\\xi_{k}\\sim\\mathcal{N}(0,I).(14)\n\nAll evaluated transitions occur before \\tau=1, avoiding the terminal singularity. Setting \\nu=0 recovers an Euler update. The training sampler uses ten stochastic transitions; deployed inference uses four deterministic Euler transitions conditional on a seeded initial Gaussian latent. Thus deterministic inference refers to repeatability for a given timestamp seed, not zero initial noise.\n\nThe scalar transition statistic is\n\n\\ell_{\\theta}=\\frac{1}{N}\\sum_{j=1}^{N}\\left[-\\frac{(z_{k+1,j}-m_{\\theta,j})^{2}}{2\\gamma_{k}^{2}\\Delta}-\\log",
+          "line_start": 322,
+          "line_end": 354,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 35,
+          "section_title": "B.3. Stochastic flow transitions and loss normalization",
+          "source": "huggingface_markdown",
+          "excerpt": "It should not be interpreted as an exact untempered joint-policy likelihood-ratio estimator.",
+          "line_start": 322,
+          "line_end": 354,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "인과적 교사 전략의 비중을 흐름 모방학습으로 익힌 다음 후보 여덟 개를 같은 미래 구간에서 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2. Imitation learning",
+          "source": "huggingface_markdown",
+          "excerpt": "A continuous generator trained only from financial rewards would have to discover coordinated books through noisy outcomes and trading costs. We therefore initialize the action head randomly and train it by imitation learning on causal strategy decisions w_{t}^{\\star}; only the frozen Kronos encoder starts from pretrained weights. We design our teacher method, named AgenticAlpha, by aggregating effective alphas mined by AlphaGen[[55](https://arxiv.org/html/2611.19937#bib.bib15)] and AlphaSAGE[[6](https://arxiv.org/html/2611.19937#bib.bib16)] to supply the reference demonstrations (the two alpha sets each manage half of the capital; Appendix[B.1](https://arxiv.org/html/2611.19937#A2.SS1 \"B.1. Market context and demonstration construction ‣ Appendix B Implementation and Training Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") gives the construction and its leading alphas), while also employing other common teachers to test whether refinement depends on this particular teacher as discussed in Section[5.2](https://arxiv.org/html/2611.19937#S5.SS2 \"5.2. Demonstrations initialize action space; RL",
+          "line_start": 74,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3. Refining joint decisions with portfolio rewards",
+          "source": "huggingface_markdown",
+          "excerpt": "Imitation makes the generated books meaningful, but it cannot tell the policy which deviations improve portfolio outcomes. Flow-GRPO[[29](https://arxiv.org/html/2611.19937#bib.bib26)] therefore compares complete candidate books under the same future market path. For each historical context, the old policy samples G=8 candidates through K=10 stochastic flow transitions. Each is held fixed over the same H=24 forward hourly bars. To compare composition rather than reward a mere increase in leverage, we normalize each decoded candidate to gross exposure g_{0}=0.85 before scoring:\n\n\\widetilde{w}_{i}=g_{0}\\frac{w_{i}}{\\|w_{i}\\|_{1}+\\varepsilon},\\quad p_{i,h}=\\widetilde{w}_{i}^{\\top}r_{t,h},\\quad R_{i}=\\sqrt{8760}\\frac{\\operatorname{mean}_{h=1}^{H}p_{i,h}}{\\operatorname{std}_{h=1}^{H}p_{i,h}+\\varepsilon}.(4)\n\nHere r_{t,h} is the vector of returns h bars ahead. Scoring all candidates of a state on the same path at the same gross exposure makes the reward a controlled comparison of book composition. Stage 2 is thus a contextual bandit over target books: as in standard portfolio RL for liquid markets [[19](https://arxiv.org/html/2611.19937#bi",
+          "line_start": 88,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "text": "학습은 확률적 흐름 전이, 배포는 시각별 초기 잡음 시드를 고정한 네 번의 오일러 적분을 사용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "B.3. Stochastic flow transitions and loss normalization",
+          "source": "huggingface_markdown",
+          "excerpt": "For K transitions, let \\Delta=1/K, \\tau_{k}=k/K, and s_{k}=1-\\tau_{k}, for k=0,\\ldots,K-1. Set d_{k}=\\tau_{k} for k>0, and d_{0}=1/K. With noise coefficient \\nu=0.7, the implemented stochastic flow sampler uses\n\n\\displaystyle\\gamma_{k}\\displaystyle=\\nu\\sqrt{s_{k}/d_{k}},(12)\n\\displaystyle m_{\\theta}(z_{k},\\tau_{k})\\displaystyle=z_{k}\\left(1-\\frac{\\gamma_{k}^{2}\\Delta}{2s_{k}}\\right)+v_{\\theta}(z_{k},\\tau_{k};X)\\left(1+\\frac{\\gamma_{k}^{2}\\tau_{k}}{2s_{k}}\\right)\\Delta,(13)\n\\displaystyle z_{k+1}\\displaystyle=m_{\\theta}(z_{k},\\tau_{k})+\\gamma_{k}\\sqrt{\\Delta}\\,\\xi_{k},\\qquad\\xi_{k}\\sim\\mathcal{N}(0,I).(14)\n\nAll evaluated transitions occur before \\tau=1, avoiding the terminal singularity. Setting \\nu=0 recovers an Euler update. The training sampler uses ten stochastic transitions; deployed inference uses four deterministic Euler transitions conditional on a seeded initial Gaussian latent. Thus deterministic inference refers to repeatability for a given timestamp seed, not zero initial noise.\n\nThe scalar transition statistic is\n\n\\ell_{\\theta}=\\frac{1}{N}\\sum_{j=1}^{N}\\left[-\\frac{(z_{k+1,j}-m_{\\theta,j})^{2}}{2\\gamma_{k}^{2}\\Delta}-\\log",
+          "line_start": 322,
+          "line_end": 354,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "시간 분리된 암호화폐 무기한 선물에서 교사·헤드·보상·모방 유무를 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "4.2. Evaluation design",
+          "source": "huggingface_markdown",
+          "excerpt": "We use cryptocurrency perpetual futures (futures contracts without expiry that can be held long or short) because granular historical trading records are freely and publicly available over long periods. Policy training and test samples are strictly separated in time. Kronos pretraining ends in June 2024 [[46](https://arxiv.org/html/2611.19937#bib.bib13)], before the hourly test from November 2, 2024, to December 31, 2025; thus the frozen encoder has no test-period information in its weights. Every week, the eligible list is recomputed as the 20 assets with the highest cumulative trading volume in the preceding 60 days. This causal reconstitution tests a changing opportunity set rather than a list selected with knowledge of the full test period.\n\nAll targets enter a fixed-notional ledger after one bar. Orders are changes from current to target weights, including entries and exits when the eligible list changes, and incur 5 basis points (bps, 0.01\\%) per unit of absolute traded weight. This fee is the maximum of the base-tier taker fees of major perpetual-futures venues and the fees in prior crypto trading papers, and the median half-",
+          "line_start": 112,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "5.1. The profitability comes from the Joint Action Generation or Kronos",
+          "source": "huggingface_markdown",
+          "excerpt": "If frozen Kronos features alone explained the portfolio gain, simpler heads on those features should benefit similarly from reward refinement. We compare the flow head with an MLP, a one-pass Transformer, and a sequential autoregressive categorical head under the reported IL and RL configurations (Table[2](https://arxiv.org/html/2611.19937#S5.T2 \"Table 2 ‣ 5.1. The profitability comes from the Joint Action Generation or Kronos ‣ 5. Ablations ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\")). The first three reach similar Calmar after imitation, but the flow head improves from 0.955 to 4.043 after RL, while the MLP and one-pass Transformer reach only 1.307 and 0.960; the distinction emerges during refinement, which supports a distribution of complete continuous books as a match for portfolio-level search.\n\nThe categorical head supplies a further contrast: its imitation-learned book loses money, and its tested RL continuation produces no trades, consistent with poor proposals making group-relative improvement difficult. All heads share the same GRPO code and differ only in the policy kernel; the one-p",
+          "line_start": 138,
+          "line_end": 151,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Imitation is necessary.",
+          "source": "huggingface_markdown",
+          "excerpt": "Flow-GRPO from a randomly initialized head, with the same encoder, sampler, reward, and RL steps (the reference terms switched off, as there is no imitation policy), produces no meaningful trading: it stays at the level of an untrained head and loses 75\\% per year, and with 4.8 times more RL steps, roughly the total compute of IL and RL, its gross exposure drifts to 4.5 times the capital and its drawdown exceeds the capital. Random candidate books make reward differences mostly noise, so the group-relative advantage carries little information; imitation supplies coherent books in which this comparison becomes informative. None of 11 pure-RL trading methods trained from scratch on our data reaches the Sharpe of BTC buy-and-hold, and AllocFlow achieves four times the Sharpe of the best of them with one quarter of its drawdown (Appendix[C.4](https://arxiv.org/html/2611.19937#A3.SS4 \"C.4. Pure-RL baselines ‣ Appendix C Accounting and Comparison Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\")); leading crypto RL methods likewise guide their agents with hindsight-optimal oracles [[42](https://arx",
+          "line_start": 158,
+          "line_end": 169,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "5.5. Reward choice and RL objective",
+          "source": "huggingface_markdown",
+          "excerpt": "The group-relative update can only prefer the behavior its reward distinguishes, so Table[7](https://arxiv.org/html/2611.19937#S5.T7 \"Table 7 ‣ Deployment-aligned objectives. ‣ 5.5. Reward choice and RL objective ‣ 5. Ablations ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") compares Sharpe, cumulative return, mean return, and a risk-adjusted-return reward against the IL starting policy on the same ledger. Cumulative return gives the highest annualized return, but the Sharpe-trained policy has the smallest MDD and highest Calmar while trading more than the return-focused variants, so its downside improvement is not simply the result of trading less; the risk-adjusted-return variant loses money, so nominal risk adjustment does not by itself ensure a useful training signal.",
+          "line_start": 186,
+          "line_end": 189,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "모방에서 강화학습으로 순 연율 수익 27.79퍼센트→51.38퍼센트, 최대낙폭 29.10퍼센트→12.81퍼센트를 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "4.3. Quantitative Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Reward refinement improves the book on both sides of the return-risk trade-off. In Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\"), net annualized return rises from 27.79\\% after IL to 51.38\\% after RL, while MDD falls from 29.10\\% to 12.81\\%. The resulting Calmar increase is thus supported by both a larger numerator and a smaller drawdown, rather than by return alone. Because both stages use the same frozen representation and action-head architecture, this comparison is the main evidence that the reward stage changes the quality of the generated portfolio. The AllocFlow (RL) results in Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") are means with standard deviations over AllocFlow trained with five random seeds; each metric is computed for each seed before averaging.\n\nTable 1: Main results. Return and MDD are percentages; TO is average daily turnover. Publishe",
+          "line_start": 120,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "text": "재학습 없는 추가 2026년 상반기에서 샤프 2.06과 칼마 4.90을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Longer out-of-sample test.",
+          "source": "huggingface_markdown",
+          "excerpt": "Without retraining, the same policy reaches a Sharpe of 2.06 and a Calmar of 4.90 on six further months from January to June 2026 (Table[12](https://arxiv.org/html/2611.19937#A3.T12 \"Table 12 ‣ C.2. The 2026 out-of-sample period ‣ Appendix C Accounting and Comparison Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") in Appendix[C.2](https://arxiv.org/html/2611.19937#A3.SS2 \"C.2. The 2026 out-of-sample period ‣ Appendix C Accounting and Comparison Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\")), extending the out-of-sample period to 20 months, more than twice the test windows of recent RL methods for crypto trading [[24](https://arxiv.org/html/2611.19937#bib.bib54), [62](https://arxiv.org/html/2611.19937#bib.bib53)].",
+          "line_start": 130,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "달러 중립과 주문 반올림은 실제 위험 중립이나 손실 상한을 보장하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1. Generating a portfolio from compact market context",
+          "source": "huggingface_markdown",
+          "excerpt": "There is no additional hard gross cap in the evaluated decoder",
+          "line_start": 56,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "A.2. Dollar neutrality, factor neutrality, and execution rounding",
+          "source": "huggingface_markdown",
+          "excerpt": "For P=I-\\mathbf{1}\\mathbf{1}^{\\top}/N, P^{2}=P and \\mathbf{1}^{\\top}P=0. Consequently, the continuous decoder in Equation[1](https://arxiv.org/html/2611.19937#S3.E1 \"In 3.1. Generating a portfolio from compact market context ‣ 3. Method ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") maps every latent to the dollar-neutral subspace. If asset returns follow r=\\beta f+u, however, portfolio factor exposure is w^{\\top}\\beta. This need not vanish when w^{\\top}\\mathbf{1}=0. For example, w=(a,-a) and \\beta=(2,1) give w^{\\top}\\beta=a. Dollar neutrality therefore cannot certify beta neutrality, sector neutrality, or bounded drawdown.\n\nRounding each position to a grid of width q in allocation units can also introduce a residual net position. With fixed notional A, nearest-grid rounding gives the loose bound |\\mathbf{1}^{\\top}\\widehat{w}|\\leq Nq/(2A), assuming no additional clipping. The recorded A=10 and q=0.1 correspond to 0.01 increments in normalized portfolio weights. Single-name clipping in the teacher or factor pipeline may additionally alter neutrality. Exact deployed neutrality would require a final ",
+          "line_start": 286,
+          "line_end": 291,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "text": "기본 정책에는 현재 보유량이 입력되지 않고 학습의 고정 비중 평가와 배포 장부의 연속 재조정은 다르다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1. Generating a portfolio from compact market context",
+          "source": "huggingface_markdown",
+          "excerpt": "Portfolio weights should be decided together: a position’s value depends on the other exposures and the neutrality of the complete book. Market data arrive as hourly _bars_, each aggregating the open, high, low, and close prices and the traded volume (OHLCV) over one hour; Appendix[E](https://arxiv.org/html/2611.19937#A5 \"Appendix E Terminology ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") defines all financial terms. At market time t, let \\mathcal{U}_{t} contain N_{t} eligible assets and let X_{t}\\in\\mathbb{R}^{N_{t}\\times L\\times C} contain their available histories. The policy produces signed target weights w_{t}\\in\\mathbb{R}^{N_{t}} relative to a fixed account notional. Positive and negative weights denote long and short positions. Execution rounds the target to \\widehat{w}_{t} and applies it after one bar. In the fixed-notional ledger, the trading action is simply \\Delta w_{t+1}=\\widehat{w}_{t}-\\widehat{w}_{t-1}, with zero weight assigned to names outside each target’s asset list. Thus the model learns the desired book, while the ledger obtains orders and fees from changes to that book (Appe",
+          "line_start": 56,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3. Refining joint decisions with portfolio rewards",
+          "source": "huggingface_markdown",
+          "excerpt": "Imitation makes the generated books meaningful, but it cannot tell the policy which deviations improve portfolio outcomes. Flow-GRPO[[29](https://arxiv.org/html/2611.19937#bib.bib26)] therefore compares complete candidate books under the same future market path. For each historical context, the old policy samples G=8 candidates through K=10 stochastic flow transitions. Each is held fixed over the same H=24 forward hourly bars. To compare composition rather than reward a mere increase in leverage, we normalize each decoded candidate to gross exposure g_{0}=0.85 before scoring:\n\n\\widetilde{w}_{i}=g_{0}\\frac{w_{i}}{\\|w_{i}\\|_{1}+\\varepsilon},\\quad p_{i,h}=\\widetilde{w}_{i}^{\\top}r_{t,h},\\quad R_{i}=\\sqrt{8760}\\frac{\\operatorname{mean}_{h=1}^{H}p_{i,h}}{\\operatorname{std}_{h=1}^{H}p_{i,h}+\\varepsilon}.(4)\n\nHere r_{t,h} is the vector of returns h bars ahead. Scoring all candidates of a state on the same path at the same gross exposure makes the reward a controlled comparison of book composition. Stage 2 is thus a contextual bandit over target books: as in standard portfolio RL for liquid markets [[19](https://arxiv.org/html/2611.19937#bi",
+          "line_start": 88,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 40,
+          "section_title": "C.1. Ledger metrics and timing",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\widehat{w}_{t} denote the grid-rounded target generated from bars available through t, with zero weight outside the eligible universe. In the reported lagged target-weight ledger, the target becomes the position for the following bar. A normalized expression for the accounting is\n\ng_{t+1}=\\widehat{w}_{t}^{\\top}r_{t+1},\\qquad u_{t+1}=\\|\\widehat{w}_{t}-\\widehat{w}_{t-1}\\|_{1},\\qquad n_{t+1}=g_{t+1}-0.0005u_{t+1}.(18)\n\nThis describes the fixed-notional target-change convention: turnover is measured on changes of the target book. For each day d, aggregate n_{d}=\\sum_{t\\in d}n_{t}, u_{d}=\\sum_{t\\in d}u_{t}, and let D be the number of evaluated days. Then\n\n\\displaystyle\\mathrm{AnnRet}\\displaystyle=\\frac{365}{D}\\sum_{d=1}^{D}n_{d},\\displaystyle\\mathrm{Sharpe}\\displaystyle=\\sqrt{365}\\,\\frac{\\overline{n}}{s(n)},\\displaystyle\\mathrm{TO}\\displaystyle=\\frac{1}{D}\\sum_{d=1}^{D}u_{d},(19)\n\\displaystyle C_{d}\\displaystyle=\\sum_{j=1}^{d}n_{j},\\displaystyle\\mathrm{MDD}\\displaystyle=\\max_{0\\leq a\\leq b\\leq D}(C_{a}-C_{b}),\\displaystyle\\mathrm{Calmar}\\displaystyle=\\frac{\\mathrm{AnnRet}}{\\mathrm{MDD}},(20)\n\nwith C_{0}=0. Metrics use zero as the ri",
+          "line_start": 371,
+          "line_end": 387,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "시장 기록에서 공동 목표 비중을 직접 생성하는 두 단계 정책을 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1. Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "Here, _end-to-end_ means that AllocFlow maps raw market histories to executable target weights with no intermediate forecast, alpha score, or optimizer",
+          "line_start": 20,
+          "line_end": 33,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "모방에서 강화학습으로 순 연율 수익 27.79퍼센트→51.38퍼센트, 최대낙폭 29.10퍼센트→12.81퍼센트를 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "4.3. Quantitative Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Reward refinement improves the book on both sides of the return-risk trade-off. In Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\"), net annualized return rises from 27.79\\% after IL to 51.38\\% after RL, while MDD falls from 29.10\\% to 12.81\\%. The resulting Calmar increase is thus supported by both a larger numerator and a smaller drawdown, rather than by return alone. Because both stages use the same frozen representation and action-head architecture, this comparison is the main evidence that the reward stage changes the quality of the generated portfolio. The AllocFlow (RL) results in Table[1](https://arxiv.org/html/2611.19937#S4.T1 \"Table 1 ‣ 4.3. Quantitative Results ‣ 4. Experiments ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") are means with standard deviations over AllocFlow trained with five random seeds; each metric is computed for each seed before averaging.\n\nTable 1: Main results. Return and MDD are percentages; TO is average daily turnover. Publishe",
+          "line_start": 120,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "text": "재학습 없는 추가 2026년 상반기에서 샤프 2.06과 칼마 4.90을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Longer out-of-sample test.",
+          "source": "huggingface_markdown",
+          "excerpt": "Without retraining, the same policy reaches a Sharpe of 2.06 and a Calmar of 4.90 on six further months from January to June 2026 (Table[12](https://arxiv.org/html/2611.19937#A3.T12 \"Table 12 ‣ C.2. The 2026 out-of-sample period ‣ Appendix C Accounting and Comparison Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") in Appendix[C.2](https://arxiv.org/html/2611.19937#A3.SS2 \"C.2. The 2026 out-of-sample period ‣ Appendix C Accounting and Comparison Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\")), extending the out-of-sample period to 20 months, more than twice the test windows of recent RL methods for crypto trading [[24](https://arxiv.org/html/2611.19937#bib.bib54), [62](https://arxiv.org/html/2611.19937#bib.bib53)].",
+          "line_start": 130,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "핵심 학습 가치는 좋은 예측기와 좋은 의사결정 정책의 차이, 그리고 후보 분포를 만드는 모방 단계와 보상을 선택하는 개선 단계를 분리한 설계에 있다.",
+      "category": "model_interpretation",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "concept_candidates": [],
+  "unverified": [
+    "거래 데이터와 학습 코드를 독립 재실행하지 않았다.",
+    "시장 충격·대규모 체결 용량·실자금 성과는 이 해설에서 검증하지 않았다.",
+    "일부 표의 셀은 추출문에서 누락되어 본문에 명시된 수치만 사용했다."
+  ],
+  "conflicts": []
+}

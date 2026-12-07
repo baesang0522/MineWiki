@@ -1,0 +1,121 @@
+# Web reader returned text snapshot; not a complete HTML archive.
+sensenova/SenseNova-U1.6-8B-MoT · Hugging Face (https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
+citeturn6view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT","lineno":105}); Total lines: 553
+L18:       * 【12†Blog】
+L19:       * 【13†Posts】
+L20:       * 【14†Daily Papers】
+L21:       * 【15†Hardware】
+L22:       * 【16†Learn】
+L23:       * 【17†Discord】
+L24:       * 【18†Forum†discuss.huggingface.co】
+L25:       * 【19†GitHub†github.com】
+L26:     * Solutions
+L27: 
+L28:       * 【5†Team & Enterprise】
+L29:       * 【20†Hugging Face PRO】
+L30:       * 【21†Enterprise Support】
+L31:       * 【22†Inference Providers】
+L32:       * 【23†Inference Endpoints】
+L33:       * 【3†Storage Buckets】
+L34: 
+L39: #
+L40: 
+L41: 【26†sensenova】
+L42: 
+L43: /
+L44: 
+L45: 【27†SenseNova-U1.6-8B-MoT】
+L46: 
+L47: Like [Button: 131]
+L48: 
+L49: Follow
+L50: 
+L51: 【28†Image†cdn-avatars.huggingface.co】 SenseNova [Button: 1.06k]
+L52: 
+L53: 【29†Text-to-Image】 【30†Transformers】 【31†Safetensors】 【32†English】 【33†Chinese】 【34†neo_chat】 【35†feature-extraction】 【36†native multimodal】 【37†image-generation】 【38†image-editing】 【39†image-to-image】 【40†image-text-to-image】 【41†custom_code】
+L54: 
+L55: arxiv: 2609.11929
+L56: 
+L57: arxiv: 2605.12500
+L58: 
+L59: License: apache-2.0
+L60: 
+L61: 【27†Model card】 【42†Files xet】 【43†Community 1】
+L62: 
+L63: More actions
+L64: Deploy
+L65: 
+L66: Copy to bucket
+L67: 
+L68: Use this model
+L69: ### Instructions to use sensenova/SenseNova-U1.6-8B-MoT with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+L70: 
+L71:   * Libraries
+L72:   * 【44†Transformers】
+L73: 
+L74: How to use sensenova/SenseNova-U1.6-8B-MoT with Transformers:
+L75: 
+L76:     # pip install -U transformers accelerate
+L77:     # Load model directly
+L78:     from transformers import AutoModel
+L79:     model = AutoModel.from_pretrained("sensenova/SenseNova-U1.6-8B-MoT", trust_remote_code=True, device_map="auto")
+L80:   * Notebooks
+L81:   * 【45†Google Colab】
+L82:   * 【46†Kaggle】
+L83:   * 【47†SenseNova-U1.6-8B-MoT】
+L84:     * 【48†Overview】
+L85:     * 【49†U1.6 weights】
+L86:     * 【50†Image examples】
+L87:       * 【51†Text-to-image generation】
+L88:       * 【52†Self-correction】
+L89:       * 【53†Text-to-image styles U1.6 handles well】
+L90:     * 【54†Limitations】
+L91:     * 【55†U1.6 showcases】
+L92:       * 【56†Text-to-image showcases】
+L93:       * 【57†Image editing showcases】
+L94:       * 【58†Self-correction showcases】
+L95:     * 【59†Quick start】
+L96:     * 【60†Benchmarks】
+L97:     * 【61†Documentation】
+L98:     * 【62†Community】
+L99:     * 【63†Papers, citation, and license】
+L100: # SenseNova-U1.6-8B-MoT
+L101: 
+L102: English | 【64†简体中文】
+L103: 
+L104: 【65†Image: SenseNova-U series native unified multimodal architecture†raw.githubusercontent.com】
+L105: ## Overview
+L106: SenseNova-U is a family of native multimodal models built on 【66†NEO-unify】. The same model can understand an image, generate or edit one, and produce responses that alternate between text and images. 【67†U1†arxiv.org】 introduced this approach; 【68†U1.5†arxiv.org】 develops it further with an 8B-MoT model, an encoder-free and VAE-free visual path, and spatially coherent image reconstruction.
+L107: Building on U1.5, U1.6 focuses on aesthetics, creative expression, and native self-correction through interleaved text and image generation.
+L108: U1.6 introduces the following changes:
+L109:   * Refined aesthetics: U1.6 focuses on portraits, posters, and illustrations, bringing better composition, more varied creative ideas, and a more contemporary style. In subjective user evaluations, overall aesthetic quality improved by 10% over U1.5.
+L110:   * Native self-correction: U1.6 generates an infographic, reviews it against the prompt, and fixes text errors while preserving expressive typography and layout.
+L111:   * Improved text accuracy: On UltraTextBench's dense infographic tasks, self-correction yielded a 7% average relative improvement over single-pass generation.
+L112: ## U1.6 weights
+L113: 
+L114: Weight  | Contents
+L115: --- | ---
+L116: 【42†SenseNova-U1.6-8B-MoT】  | Original sharded BF16 checkpoint and the default model for Quick start
+L117: 【69†SenseNova-U1.6-8B-MoT-LoRAs】  | 4-step and 8-step LoRAs for the U1.6 base, with Python and ComfyUI files
+L118: 【70†SenseNova-U1.6-8B-MoT-Native】  | Consolidated BF16, FP8 W8A8, and INT8 ConvRot W8A8 conversions
+L119: 【71†SenseNova-U1.6-8B-MoT-GGUF】  | Q4_0, Q6_K, and Q8_0 conversions
+L120: ## Image examples
+L121: 
+L122: More text-to-image, image editing, and self-correction examples, with their prompts, are in the 【72†U1.6 showcases†github.com】. ✨
+L123: 
+L124: ### Text-to-image generation
+L125: 
+L126: ### Self-correction
+L127: ### Text-to-image styles U1.6 handles well
+L128:   * Portraits: close-ups and tight framing, vintage and cinematic film looks, light and shadow, motion blur, atmospheric scenes, creative lenses, surreal imagery, direct and low flash, soft focus, black and white, bold color palettes, and camera looks such as CCD and instant cameras.
+L129:   * Illustrations: traditional Chinese and ink-wash painting, mural, printmaking and ukiyo-e, impasto and oil painting, hand-drawn textures such as pastel, crayon and colored pencil, grainy gradients and soft glow, anime and 2.5D/3D, surreal, gothic and concept illustration, and handcrafted looks such as felt, clay and paper-cut collage.
+L130:   * Posters: illustrated, concept-driven and product posters, as well as graffiti, collage, retro, flat and comic or animation styles, acid and Y2K graphics, neo-brutalism and Swiss International Style.
+L131: ## Limitations
+L132:   * U1.6 is geared toward stylish, creative, design-led images. With brief prompts, results may look more conventional; for better results, we recommend describing the style, composition, lighting, or texture you have in mind. The prompts in the 【73†U1.6 showcases†github.com】 can serve as examples.
+L133:   * Results can be less reliable with complex layouts, dense text, small human details, and edits that involve long text or several reference images. For dense text, native self-correction can reduce errors.
+L134:   * U1.6 can sometimes produce unnatural limb proportions or poses in generated portraits.
+L135: ## U1.6 showcases
+L136: 
+L137: ### Text-to-image showcases
+L138: #### Portrait
+L139: _{Pale blossoms hiding her chin} _{Prompt}_{以高质感摄影完成白衣女性低头，粉白花遮下巴，暗绿背景。构图、主体位置和前后遮挡严格按参考图，保持人物解剖与道具接触关系自然。光影方面强调主光方向、受光面与阴影面的明度差，肤色保留毛孔、细汗毛、雀斑、唇纹和真实油光，衣料、花瓣、金属、玻璃或水面分别呈现不同反射。色彩控制为主体色、环境色和暗部色阶的明确关系，避免塑料磨皮、过曝和无缘由的霓虹。使用合适的广角或中长焦视角，浅景深或运动拖影只出现在应有层次，保留细密彩色负片颗粒、自然暗角与轻微高光晕，画面像真实摄影或有明确媒介的实验图像。}  |

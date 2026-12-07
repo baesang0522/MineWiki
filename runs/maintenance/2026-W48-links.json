@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "pages": 329,
+  "links": 2871,
+  "errors": [],
+  "news_concepts": [
+    {
+      "concept": "prompt-conditioned-native-image-self-correction",
+      "bidirectional": true
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "week": "2026-W38",
+  "status": "succeeded",
+  "quality": [
+    {
+      "stable_id": "arxiv:2608.23283",
+      "title": "Apodex 1.1: Scaling Agentic Intelligence for Complex Work",
+      "source_url": "https://arxiv.org/html/2608.23283",
+      "quality": {
+        "korean_characters": 5257,
+        "explanation_blocks": 27,
+        "provenance_counts": {
+          "model_background": 4,
+          "paper_supported": 22,
+          "synthesis": 1
+        },
+        "covered_result_markers": [
+          "12.4%",
+          "48.7 → 54.3",
+          "55.0% → 63.3%"
+        ],
+        "section_orders": [
+          4,
+          5,
+          19,
+          21,
+          35,
+          45,
+          54,
+          57
+        ]
+      }
+    },
+    {
+      "stable_id": "arxiv:2609.20519",
+      "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
+      "source_url": "https://arxiv.org/html/2609.20519",
+      "quality": {
+        "korean_characters": 5119,
+        "explanation_blocks": 27,
+        "provenance_counts": {
+          "model_background": 4,
+          "paper_supported": 22,
+          "synthesis": 1
+        },
+        "covered_result_markers": [
+          "18 → 15",
+          "44.8 → 42.0",
+          "49.0%"
+        ],
+        "section_orders": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "stable_id": "arxiv:2609.14858",
+      "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
+      "source_url": "https://arxiv.org/html/2609.14858",
+      "quality": {
+        "korean_characters": 5167,
+        "explanation_blocks": 27,
+        "provenance_counts": {
+          "model_background": 4,
+          "paper_supported": 22,
+          "synthesis": 1
+        },
+        "covered_result_markers": [
+          "1.456001 → 1.456375",
+          "3200 → 1879",
+          "550 → 317"
+        ],
+        "section_orders": [
+          3,
+          4,
+          6,
+          7,
+          8,
+          12,
+          16,
+          20
+        ]
+      }
+    },
+    {
+      "stable_id": "arxiv:2609.20423",
+      "title": "WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing",
+      "source_url": "https://arxiv.org/html/2609.20423",
+      "quality": {
+        "korean_characters": 5132,
+        "explanation_blocks": 27,
+        "provenance_counts": {
+          "model_background": 4,
+          "paper_supported": 22,
+          "synthesis": 1
+        },
+        "covered_result_markers": [
+          "65.05 → 69.08",
+          "75.54",
+          "95.38"
+        ],
+        "section_orders": [
+          10,
+          23,
+          24,
+          32,
+          34,
+          35,
+          39,
+          54
+        ]
+      }
+    },
+    {
+      "stable_id": "arxiv:2609.20800",
+      "title": "JEPA-Anything: Learning Predictive Models across Different Worlds",
+      "source_url": "https://arxiv.org/html/2609.20800",
+      "quality": {
+        "korean_characters": 5266,
+        "explanation_blocks": 28,
+        "provenance_counts": {
+          "model_background": 4,
+          "paper_supported": 23,
+          "synthesis": 1
+        },
+        "covered_result_markers": [
+          "0.009541 → 0.006218",
+          "2.536 → 2.459",
+          "8.58%",
+          "Hopper는 기준 모델 우세"
+        ],
+        "section_orders": [
+          3,
+          4,
+          9,
+          11,
+          31,
+          32,
+          41,
+          49
+        ]
+      }
+    }
+  ],
+  "html_files": 42,
+  "local_links": 444,
+  "html_errors": [],
+  "resume": {
+    "files": 162,
+    "changed_files": []
+  },
+  "repository_scan": {
+    "files": 294,
+    "over_20mb": [],
+    "pdf_or_cache": [],
+    "secret_pattern_files": []
+  },
+  "source_statuses": [
+    {
+      "source": "huggingface",
+      "status": "succeeded",
+      "cache_used": true,
+      "candidate_count": 400,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "google_research",
+      "status": "succeeded",
+      "cache_used": true,
+      "candidate_count": 222,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "google_deepmind",
+      "status": "succeeded",
+      "cache_used": true,
+      "candidate_count": 1,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "arxiv_metadata",
+      "status": "failed",
+      "cache_used": false,
+      "candidate_count": 0,
+      "excluded_count": 0,
+      "error": "arxiv 요청 실패: arxiv HTTP 406: https://export.arxiv.org/api/query?id_list=1906.08172%2C1910.03771%2C2006.15704%2C2112.03052%2C2209.06995%2C2209.08199%2C2210.12273%2C2212.07275%2C2212.10767%2C2302.05852%2C2303.12779%2C2304.05973%2C2304.12439%2C2305.18565%2C2306.02859%2C2306.10193%2C2308.04079%2C2308.07395%2C2308.10997%2C2309.06180%2C2310.10688%2C2310.17674%2C2311.00056%2C2311.00913%2C2311.02461%2C2311.04886%2C2311.06798%2C2311.09619%2C2312.01479%2C2312.04567%2C2312.06371%2C2312.11556%2C2312.17742%2C2401.01854%2C2401.06432%2C2401.09603%2C2402.02077%2C2402.04615%2C2403.08299%2C2403.13372%2C2404.00485%2C2404.05875%2C2404.19753%2C2405.02793%2C2407.04051%2C2407.08223%2C2407.16741%2C2407.17789%2C2407.21046%2C2408.14678&max_results=50"
+    },
+    {
+      "source": "openalex",
+      "status": "succeeded",
+      "cache_used": true,
+      "candidate_count": 623,
+      "excluded_count": 0,
+      "error": null
+    }
+  ],
+  "exclusion_reasons": {
+    "missing_exact_date": 220,
+    "outside_window": 299,
+    "duplicates_merged": 46
+  },
+  "checks": {
+    "ruff_format": "69 repository files passed; --no-cache",
+    "ruff_check": "repository-wide passed; --no-cache",
+    "pytest": "76 passed",
+    "mypy": "48 source files passed",
+    "git_diff_check": "passed"
+  },
+  "api_calls": {
+    "external_llm": false,
+    "openai": false,
+    "pipeline_token_usage": 0
+  }
+}

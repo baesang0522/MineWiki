@@ -1,0 +1,237 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2610.12126",
+  "analysis_sha256": "b78f71b46e331f831ae814800bd4f34352de82065752174a72cf1784ea150fd1",
+  "problem": {
+    "value": "범용 요청 해석을 낯선 공간의 지속적인 이동 실행에 연결하기",
+    "evidence": [
+      {
+        "section_order": 8,
+        "section_title": "Overview.",
+        "source": "huggingface_markdown",
+        "excerpt": "The MLLM performs this interpretation and decision-making, while the harness organizes execution and context through an _agent loop_.",
+        "line_start": 62,
+        "line_end": 69,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "method": {
+    "value": "시각 지점 도구와 스킬 및 문맥 관리를 결합한 내비게이션 하네스",
+    "evidence": [
+      {
+        "section_order": 8,
+        "section_title": "Overview.",
+        "source": "huggingface_markdown",
+        "excerpt": "The MLLM performs this interpretation and decision-making, while the harness organizes execution and context through an _agent loop_.",
+        "line_start": 62,
+        "line_end": 69,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 15,
+        "section_title": "Observation and visual-point navigation.",
+        "source": "huggingface_markdown",
+        "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+        "line_start": 90,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 21,
+        "section_title": "Integration with the Agent loop.",
+        "source": "huggingface_markdown",
+        "excerpt": "Skills influence decisions by entering the context; they neither add environment capabilities nor programmatically enforce action sequences or semantic judgments.",
+        "line_start": 116,
+        "line_end": 119,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "agent_harness",
+    "evidence": [
+      {
+        "section_order": 8,
+        "section_title": "Overview.",
+        "source": "huggingface_markdown",
+        "excerpt": "The MLLM performs this interpretation and decision-making, while the harness organizes execution and context through an _agent loop_.",
+        "line_start": 62,
+        "line_end": 69,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 15,
+        "section_title": "Observation and visual-point navigation.",
+        "source": "huggingface_markdown",
+        "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+        "line_start": 90,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 21,
+        "section_title": "Integration with the Agent loop.",
+        "source": "huggingface_markdown",
+        "excerpt": "Skills influence decisions by entering the context; they neither add environment capabilities nor programmatically enforce action sequences or semantic judgments.",
+        "line_start": 116,
+        "line_end": 119,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "다중 목표 로봇 내비게이션",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Both backends achieve the same multi-object success rate, while Geo-based Executor yields more efficient paths.",
+          "line_start": 130,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "visual-point interface",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Observation and visual-point navigation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+          "line_start": 90,
+          "line_end": 97,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "value": "Geo-based Executor",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "uses depth, camera calibration, and pose to associate the selected point with an environment location, then plans and follows a path to a reachable goal.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "value": "Learned Executor",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "It predicts local displacement increments and a stopping signal from the selected image–point pair and recent RGB observations.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "datasets": [],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "내비게이션 성공률과 경로 효율",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Both backends achieve the same multi-object success rate, while Geo-based Executor yields more efficient paths.",
+          "line_start": 130,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "동일한 다중 목표 성공률에서 기하 실행기가 더 효율적인 경로를 보인다.",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Both backends achieve the same multi-object success rate, while Geo-based Executor yields more efficient paths.",
+          "line_start": 130,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "목표 도달은 실제 활동 완료가 아니다.",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our demand-driven evaluation measures ordered navigation to relevant targets rather than completion of the underlying activities.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ]
+}

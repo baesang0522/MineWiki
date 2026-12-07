@@ -1,0 +1,171 @@
+{
+  "status": "passed",
+  "paper_count": 7,
+  "quality": [
+    {
+      "stable_id": "arxiv:2611.01560",
+      "korean_characters": 5075,
+      "major_sections": [
+        6,
+        8,
+        16,
+        19,
+        20,
+        22,
+        30
+      ]
+    },
+    {
+      "stable_id": "arxiv:2611.04894",
+      "korean_characters": 5161,
+      "major_sections": [
+        7,
+        8,
+        9,
+        10,
+        14,
+        16,
+        17
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.18813",
+      "korean_characters": 5104,
+      "major_sections": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.29989",
+      "korean_characters": 4983,
+      "major_sections": [
+        8,
+        10,
+        13,
+        17,
+        24,
+        30,
+        32
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.36729",
+      "korean_characters": 5069,
+      "major_sections": [
+        12,
+        20,
+        22,
+        48,
+        59,
+        72,
+        78
+      ]
+    },
+    {
+      "stable_id": "arxiv:2611.08376",
+      "korean_characters": 5054,
+      "major_sections": [
+        4,
+        11,
+        12,
+        22,
+        24,
+        41,
+        44
+      ]
+    },
+    {
+      "stable_id": "arxiv:2611.07854",
+      "korean_characters": 5055,
+      "major_sections": [
+        7,
+        10,
+        14,
+        20,
+        25,
+        41,
+        53
+      ]
+    }
+  ],
+  "html_pages": 308,
+  "internal_links": 2379,
+  "broken_links": [],
+  "news_bidirectional_links": true,
+  "git_candidate_count": 1160,
+  "oversized_files": [],
+  "forbidden_files": [],
+  "secret_pattern_matches": [],
+  "checks": {
+    "ruff": "passed src tests",
+    "mypy": "passed 51 source files",
+    "pytest": "86 passed in 4.22s",
+    "ruff_final": "uv run ruff check --no-cache . passed"
+  },
+  "api_token_usage": 0,
+  "after_cleanup": {
+    "html_pages": 290,
+    "internal_links": 2330,
+    "broken_links": []
+  },
+  "source_checks": [
+    {
+      "stable_id": "arxiv:2611.01560",
+      "source": "huggingface_markdown",
+      "url": "https://huggingface.co/papers/2611.01560",
+      "raw_file": "source.md",
+      "sha256": "18d4a021b1dc40413c86bdc18ddcb68117dffcea1e32c8d58f14ca504f3aa446"
+    },
+    {
+      "stable_id": "arxiv:2611.04894",
+      "source": "arxiv_html",
+      "url": "https://arxiv.org/html/2611.04894",
+      "raw_file": "source.html",
+      "sha256": "f2be6822cc95c7a6920af585d3d4cbe2c33591c58fb4709cef41c228553f7297"
+    },
+    {
+      "stable_id": "arxiv:2610.18813",
+      "source": "arxiv_pdf",
+      "url": "https://arxiv.org/pdf/2610.18813",
+      "raw_file": "source.pdf",
+      "sha256": "7a96c3a8e4ab0d34589cbcc3a4a73b647b28c5d98ce44fd5a9a10fe09de78e69"
+    },
+    {
+      "stable_id": "arxiv:2610.29989",
+      "source": "huggingface_markdown",
+      "url": "https://huggingface.co/papers/2610.29989",
+      "raw_file": "source.md",
+      "sha256": "31cf6fa29bd2ccd0dd9592122daecabdaae3f4a36b03db8cb198b639f843e8dc"
+    },
+    {
+      "stable_id": "arxiv:2610.36729",
+      "source": "huggingface_markdown",
+      "url": "https://huggingface.co/papers/2610.36729",
+      "raw_file": "source.md",
+      "sha256": "4dde8fa2a000f54a38000a0391c411799cc8de26b49934f42a306acea3ea9a32"
+    },
+    {
+      "stable_id": "arxiv:2611.08376",
+      "source": "huggingface_markdown",
+      "url": "https://huggingface.co/papers/2611.08376",
+      "raw_file": "source.md",
+      "sha256": "3edc7775603615866953cc12cfbc7ec2748c52ef151fc6e48afa976ad57e76d8"
+    },
+    {
+      "stable_id": "arxiv:2611.07854",
+      "source": "huggingface_markdown",
+      "url": "https://huggingface.co/papers/2611.07854",
+      "raw_file": "source.md",
+      "sha256": "0c3b3e64c62f6b2188f778b663f47684afc49f4d7b942127378f35188c0685f8"
+    }
+  ],
+  "processed_count": 7,
+  "cleanup_preserved_files": 4894,
+  "retained_idempotent_artifacts": 923
+}

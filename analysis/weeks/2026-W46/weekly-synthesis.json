@@ -1,0 +1,113 @@
+{
+  "schema_version": "weekly-synthesis-v1",
+  "reference_week": "2026-W46",
+  "input_sha256": "f9ea53cbe3f784f844c5d4714448a315bf9dc4e16b2ee0a0c467ee45c9c112eb",
+  "papers": [
+    {
+      "stable_id": "arxiv:2611.18397",
+      "summary_ko": "Gamer는 게임 조작·긴 기억·정책 개선·실시간 실행을 결합한다. 단계 진척도와 전체 과제 성공, 이론적 제어 빈도와 실제 지연을 구분해야 한다.",
+      "topic": "실시간 행동과 감각"
+    },
+    {
+      "stable_id": "arxiv:2611.12806",
+      "summary_ko": "LingBot-Touch는 센서 기하와 응답을 정렬하고 마스킹된 잠재 표현 예측으로 재사용 가능한 촉각 토큰을 학습한다. 미학습 센서용 가중치 갱신이 없다는 말은 하드웨어 정규화가 필요 없다는 뜻이 아니다.",
+      "topic": "실시간 행동과 감각"
+    },
+    {
+      "stable_id": "arxiv:2611.10649",
+      "summary_ko": "MACaQ는 층별 온라인 변환과 보정 양자화로 여러 저정밀 구성에 대응한다. 보정 중 메모리·시간과 최종 모델 크기·실행 속도를 서로 다른 지표로 읽는다.",
+      "topic": "계산 효율과 검증"
+    },
+    {
+      "stable_id": "arxiv:2611.09501",
+      "summary_ko": "e-means는 감쇠 누적 통계와 예산에 맞춘 학습률로 빠르게 군집 중심을 갱신한다. 같은 목표 오차에 도달하는 속도와 고정 에포크 결과, 초기 규칙 적합과 새 자료의 탐색 비용을 구분한다.",
+      "topic": "계산 효율과 검증"
+    },
+    {
+      "stable_id": "arxiv:2611.02501",
+      "summary_ko": "SpecPilot은 비용 상한 분석과 고정 검증 제어기를 이용해 추측 디코딩을 최적화한다. 캐시·커널·분기 검증의 비용을 함께 다루며 통계적 동등성과 모든 토큰의 동일성을 혼동하지 않는다.",
+      "topic": "계산 효율과 검증"
+    },
+    {
+      "stable_id": "arxiv:2611.12805",
+      "summary_ko": "2D Gum-Net은 대칭 상관과 스펙트럼 풀링으로 합성 지문에서 학습한 탄성 정합을 실제 지문에 적용한다. 보간의 부드러움이 변환의 가역성을 자동 보장하지 않으며 비교표의 예외를 남긴다.",
+      "topic": "구조화된 변형과 배분"
+    },
+    {
+      "stable_id": "arxiv:2611.19937",
+      "summary_ko": "AllocFlow는 시장 표현에서 공동 배분을 생성하고 모방 이후 그룹 상대 보상으로 개선한다. 고정 비중 학습과 재조정 장부, 산술 수익과 실거래 성과, 달러 중립과 위험 통제를 구분한다.",
+      "topic": "구조화된 변형과 배분"
+    }
+  ],
+  "topic_groups": {
+    "실시간 행동과 감각": [
+      "arxiv:2611.18397",
+      "arxiv:2611.12806"
+    ],
+    "계산 효율과 검증": [
+      "arxiv:2611.10649",
+      "arxiv:2611.09501",
+      "arxiv:2611.02501"
+    ],
+    "구조화된 변형과 배분": [
+      "arxiv:2611.12805",
+      "arxiv:2611.19937"
+    ]
+  },
+  "common_threads_ko": [
+    "여러 논문에서 표현·후보 생성·평가·실행을 구분하는 설계가 중요하다. 이는 학습을 위한 비교 관점이며 직접적인 계승 관계를 뜻하지 않는다.",
+    "성능 수치에는 비용과 조건이 붙는다. 보정 비용, 고정 목표 오차, 실제 지연, 과제 진척도, 센서별 이전, 재조정 비용을 각 논문의 단위로 읽어야 한다.",
+    "원문 수치와 저자 해석, 이 세션의 설명을 구분했다. 본문과 추출 표의 정보가 다르거나 수치가 충돌하는 경우 상세 가이드의 미검증 항목에 남겼다."
+  ],
+  "independent_threads_ko": [
+    "지문 정합과 금융 배분은 모두 구조화된 출력을 다루지만 과제·자료·목적이 다르다. 하나의 연구 흐름으로 합치지 않았다.",
+    "촉각 표현과 게임 에이전트는 행동 시스템에 관계되지만 동일 센서·정책·평가를 사용하지 않는다. 성능을 직접 비교할 수 없다."
+  ],
+  "reading_order": [
+    {
+      "stable_id": "arxiv:2611.10649",
+      "reason_ko": "보정 비용과 실행 비용을 구분하는 구체적인 시스템 사례부터 읽는다."
+    },
+    {
+      "stable_id": "arxiv:2611.09501",
+      "reason_ko": "동일 오차와 동일 연산 예산의 비교 차이로 평가 관점을 확장한다."
+    },
+    {
+      "stable_id": "arxiv:2611.02501",
+      "reason_ko": "부분 최적화가 전체 지연 개선으로 이어지는 조건과 검증 경계를 확인한다."
+    },
+    {
+      "stable_id": "arxiv:2611.18397",
+      "reason_ko": "실시간 제어와 긴 기억이 결합될 때 성공 지표의 의미를 살핀다."
+    },
+    {
+      "stable_id": "arxiv:2611.12806",
+      "reason_ko": "서로 다른 하드웨어의 표현 공유와 필요한 교정을 구분한다."
+    },
+    {
+      "stable_id": "arxiv:2611.12805",
+      "reason_ko": "구조적 선입견을 담은 정합과 도메인 이전의 범위를 이해한다."
+    },
+    {
+      "stable_id": "arxiv:2611.19937",
+      "reason_ko": "공동 행동 생성과 보상 개선을 읽고 평가 장부의 가정을 점검한다."
+    }
+  ],
+  "concept_updates": [
+    "Memory-linked real-time policy optimization",
+    "Geometry-normalized tactile latent prediction",
+    "Layer-local online quantization transforms",
+    "Budget-conditioned EMA clustering",
+    "Ceiling-guided exact-verification optimization",
+    "Symmetric-correlation elastic registration",
+    "Joint flow portfolio policies"
+  ],
+  "relation_summary_ko": [
+    "검증된 논문→개념 introduces 관계 7개를 추가했다.",
+    "현재 결정적 후보 생성기의 논문 간 shortlist는 비어 있다. 논문 간 관계와 개념 간 관계는 근거 없이 추가하지 않았다. 주제 그룹은 읽기 순서를 위한 편집 분류다."
+  ],
+  "unverified": [
+    "모든 성능은 원문의 저자 보고이며 학습·GPU·로봇·거래 실험을 독립 재현하지 않았다.",
+    "원문 일부 표의 누락과 표현상 충돌은 개별 상세 가이드에 명시했다."
+  ]
+}

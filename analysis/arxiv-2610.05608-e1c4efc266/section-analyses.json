@@ -1,0 +1,471 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 23,
+          "section_title": "3.2  Core Model",
+          "summary_ko": "영상과 오디오는 같은 장면을 나타내지만 필요한 정보의 크기와 시간 표현이 다르다. 영상은 공간과 시간 축을 함께 다루고 오디오는 시간축에서 파형의 특징을 다룬다. 논문은 두 흐름에 각각 백본을 두고 블록마다 양방향 교차 주의로 정보를 전달한다. 같은 수의 블록이 있다고 같은 숨은 차원이나 파라미터 수를 쓰는 것은 아니다. 비대칭 구조는 각 표현의 요구에 맞게 용량을 배분한 선택이다. 소리를 나중에 따로 덧붙이는 방식과 달리 생성 과정에서 서로를 참조할 수 있지만, 그 연결만으로 입 모양과 음성이 정확히 맞는다는 보장은 없다. 정렬 데이터와 후속 학습 및 평가가 필요한 이유다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "3.2  Core Model",
+              "source": "arxiv_html",
+              "excerpt": "It comprises asymmetric DiT backbones for video and audio, connected by blockwise bidirectional cross-attention.",
+              "line_start": 849,
+              "line_end": 1023,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "text": "영상과 음성의 비대칭 백본을 양방향 교차 주의로 연결한다.",
+          "category": "author_claim",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "3.2  Core Model",
+              "source": "arxiv_html",
+              "excerpt": "It comprises asymmetric DiT backbones for video and audio, connected by blockwise bidirectional cross-attention.",
+              "line_start": 849,
+              "line_end": 1023,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 37,
+          "section_title": "4.2.2  Joint T2AV Training",
+          "summary_ko": "사전학습은 영상과 음성을 따로 준비한 뒤 연결된 두 흐름을 함께 학습하는 순서다. 공동 학습에서 두 모달리티의 잡음 수준은 독립적으로 표본 추출한다. 한쪽 표현이 더 깨끗하고 다른 쪽이 더 불확실한 상태도 학습하게 하려는 선택이다. 이를 통해 음성에서 영상을 만들거나 영상에서 음성을 만들 때 다른 모달리티의 정보를 참고할 수 있다. 동일 장면이라는 이유로 잡음 시간도 항상 같아야 한다고 가정할 필요가 없는 것이다. 다만 학습 배치의 다양한 입력 구성이 모든 조건부 생성 기능의 품질을 똑같이 보장하지는 않는다. 어떤 입력 모드로 평가한 결과인지 확인해야 한다.",
+          "evidence": [
+            {
+              "section_order": 37,
+              "section_title": "4.2.2  Joint T2AV Training",
+              "source": "arxiv_html",
+              "excerpt": "the diffusion time is sampled independently for video and audio, so that the two modalities are noised to different levels",
+              "line_start": 1391,
+              "line_end": 1734,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "section_order": 39,
+          "section_title": "4.3  Supervised Fine-Tuning",
+          "summary_ko": "미세조정은 처음에 시각 품질을 다듬고 다음에 동기화와 입 모양을 개선한다. 첫 단계에서는 오디오와 융합 모듈 등을 고정하고 영상 손실을 최적화한다. 다음 단계는 각 영역의 체크포인트에서 이어서 학습하며 얼굴 영역의 영상 손실을 추가한다. 중간에 영역별 모델을 평균한 모델이 있지만 이것은 품질 확인용이며 다음 단계의 출발점이 아니다. 최종 단계가 끝난 뒤 영역별 가중치를 균등 평균한다. 이 구분을 놓치면 학습 경로를 잘못 재현하게 된다. 가중치 평균은 여러 모델을 추론 때 모두 돌리는 앙상블과도 다르며 같은 구조의 파라미터를 합치는 절차다.",
+          "evidence": [
+            {
+              "section_order": 39,
+              "section_title": "4.3  Supervised Fine-Tuning",
+              "source": "arxiv_html",
+              "excerpt": "The domain-specific models are trained independently through both stages and are merged into a model soup by uniform weight averaging only at the end of Stage 2.",
+              "line_start": 1758,
+              "line_end": 1770,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 39,
+              "section_title": "4.3  Supervised Fine-Tuning",
+              "source": "arxiv_html",
+              "excerpt": "Training continues separately from each domain-specific Stage 1 checkpoint rather than from the Stage 1 soup.",
+              "line_start": 1758,
+              "line_end": 1770,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 39,
+              "section_title": "4.3  Supervised Fine-Tuning",
+              "source": "arxiv_html",
+              "excerpt": "The face loss is the video loss restricted to the facial region in the latent space; it encourages more accurate lip-sync.",
+              "line_start": 1758,
+              "line_end": 1770,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "section_order": 42,
+          "section_title": "Reward functions and routing.",
+          "summary_ko": "영상 외관, 오디오 품질, 시청각 동기화는 서로 다른 목표다. 논문은 보상을 각 모달리티에 맞는 이점 값으로 정리하고 공동 동기화 항목은 양쪽에 전달한다. 이점은 같은 요청에서 생성한 후보를 비교해 상대적으로 어느 쪽이 좋은지 나타내는 학습 신호다. 이후 크기를 제한해 일부 보상 차이가 지나치게 큰 갱신을 만들지 않게 한다. 중요한 것은 단일 종합 점수만 높이는 것이 아니라 어느 경로에 어떤 보상이 영향을 주는지 정했다는 점이다. 그러나 보상 모델의 판단이 사람의 만족과 완전히 같지는 않으므로 이러한 세분화만으로 보상 편법을 없앴다고 주장할 수 없다.",
+          "evidence": [
+            {
+              "section_order": 42,
+              "section_title": "Reward functions and routing.",
+              "source": "arxiv_html",
+              "excerpt": "The sync-branch terms (AV-desync, AV-align, LatentSync-gated) are added to both the video and the audio advantages.",
+              "line_start": 1808,
+              "line_end": 1829,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "text": "영역별 모델을 독립 학습한 뒤 마지막에 가중치를 균등 평균한다.",
+          "category": "author_claim",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 39,
+              "section_title": "4.3  Supervised Fine-Tuning",
+              "source": "arxiv_html",
+              "excerpt": "The domain-specific models are trained independently through both stages and are merged into a model soup by uniform weight averaging only at the end of Stage 2.",
+              "line_start": 1758,
+              "line_end": 1770,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 46,
+          "section_title": "Regularization techniques.",
+          "summary_ko": "영상 손실의 기울기가 교차 연결을 통해 오디오 표현까지 바꿀 수 있다. 논문은 일부 경로의 기울기 크기를 층별로 낮춰 음성 표현을 보호한다. 어떤 층을 얼마나 줄일지는 다른 모델에서 보고한 영역을 그대로 복사하지 않고 자체 탐침으로 보정했다. 이는 구현 수치의 세부사항처럼 보이지만 실제로는 이식 가능성의 경계를 말해준다. 모델 깊이와 연결 구조가 바뀌면 간섭 위치도 달라질 수 있기 때문이다. 또한 오디오가 집중하는 영상 위치를 손실에서 더 강조하는 절차가 있다. 말하는 얼굴이나 악기처럼 두 모달리티의 연결이 중요한 영역을 학습에서 더 살피려는 설계다.",
+          "evidence": [
+            {
+              "section_order": 46,
+              "section_title": "Regularization techniques.",
+              "source": "arxiv_html",
+              "excerpt": "The zones reported for LTX-2 did not transfer directly to our models, so we calibrated these schedules with our own probes:",
+              "line_start": 1901,
+              "line_end": 1916,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "section_order": 50,
+          "section_title": "4.5.2  Distillation Pipeline",
+          "summary_ko": "증류의 첫 단계는 교사가 여러 번에 걸쳐 수행하던 생성 경로를 학생의 적은 계산으로 압축한다. 하지만 큰 단계를 건너뛰면 전체 의미나 움직임은 남아도 미세 질감이 매끈하게 사라질 수 있다. 그래서 다음 단계에서 실제 데이터와 적대적 학습으로 지각 품질을 보정한다. 학생이 실제로 생성할 때 거치는 상태를 사용한다는 점이 중요하다. 깨끗한 데이터에 잡음을 더해 만든 상태만 학습하면 추론 중 학생이 스스로 만든 오류 상태와 다를 수 있기 때문이다. 두 단계는 같은 손실을 반복하는 것이 아니라 경로 압축과 압축으로 손상된 세부 복원이라는 서로 다른 문제를 맡는다.",
+          "evidence": [
+            {
+              "section_order": 50,
+              "section_title": "4.5.2  Distillation Pipeline",
+              "source": "arxiv_html",
+              "excerpt": "The two stages play complementary roles:",
+              "line_start": 1974,
+              "line_end": 2004,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 50,
+              "section_title": "4.5.2  Distillation Pipeline",
+              "source": "arxiv_html",
+              "excerpt": "Sim-LADD uses actual backward rollouts of the student, which reduces the train–inference mismatch",
+              "line_start": 1974,
+              "line_end": 2004,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "text": "음성 평가에서 단어 오류율이 0.235에서 0.124로 낮아졌다.",
+          "category": "measured_result",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 47,
+              "section_title": "Results.",
+              "source": "arxiv_html",
+              "excerpt": "For Kandinsky 6.0 Video Pro, the word error rate (WER) on a held-out speech benchmark (64 prompts, 3 seeds each) decreases from 0.235 for the SFT model to 0.124, a relative reduction of 47%",
+              "line_start": 1917,
+              "line_end": 1924,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "text": "학생의 실제 역방향 생성 경로를 적대적 보정에 사용해 학습과 추론의 차이를 줄인다.",
+          "category": "author_claim",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 50,
+              "section_title": "4.5.2  Distillation Pipeline",
+              "source": "arxiv_html",
+              "excerpt": "Sim-LADD uses actual backward rollouts of the student, which reduces the train–inference mismatch",
+              "line_start": 1974,
+              "line_end": 2004,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "text": "단어 오류율의 상대 감소는 47%다.",
+          "category": "measured_result",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 47,
+              "section_title": "Results.",
+              "source": "arxiv_html",
+              "excerpt": "For Kandinsky 6.0 Video Pro, the word error rate (WER) on a held-out speech benchmark (64 prompts, 3 seeds each) decreases from 0.235 for the SFT model to 0.124, a relative reduction of 47%",
+              "line_start": 1917,
+              "line_end": 1924,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "text": "보상용 인식기 재사용과 하드웨어별 설정 차이를 고려해 수치를 해석해야 한다.",
+          "category": "model_interpretation",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 47,
+              "section_title": "Results.",
+              "source": "arxiv_html",
+              "excerpt": "WER is computed with Whisper-large-v3, which is also one of the reward models;",
+              "line_start": 1917,
+              "line_end": 1924,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 79,
+              "section_title": "6.4  Performance",
+              "source": "arxiv_html",
+              "excerpt": "The comparison in the table is therefore\nbetween hardware configurations, not between equivalent software stacks.",
+              "line_start": 3205,
+              "line_end": 3307,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [
+        {
+          "section_order": 79,
+          "section_title": "6.4  Performance",
+          "summary_ko": "오프로딩은 필요한 블록의 가중치를 계산 시점에 맞춰 옮겨 그래픽 메모리를 아끼는 방법이다. 메모리를 줄이는 대신 전송과 계산을 겹쳐야 하고 장치의 연결 대역폭에 영향을 받는다. 표의 생성 시간은 워밍업 뒤 측정했으며 가중치 로딩과 동영상 파일 인코딩을 제외한다. 따라서 사용자가 프로그램을 처음 실행해 최종 파일을 받는 전체 지연과 같지 않다. 장치마다 주의 연산 커널과 캐시 및 컴파일 조건도 달라 같은 소프트웨어를 같은 조건에서 비교한 순수 하드웨어 순위가 아니다. 작은 메모리에 들어간다는 성과와 빠르게 생성한다는 성과를 분리해 읽어야 한다.",
+          "evidence": [
+            {
+              "section_order": 76,
+              "section_title": "6.1  Block Offloading",
+              "source": "arxiv_html",
+              "excerpt": "The transfer of the next block is overlapped with the computation of the current one on a separate CUDA stream.",
+              "line_start": 3051,
+              "line_end": 3102,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 79,
+              "section_title": "6.4  Performance",
+              "source": "arxiv_html",
+              "excerpt": "The times below are for a 5-second clip, after warmup, excluding weight\nloading and MP4 encoding.",
+              "line_start": 3205,
+              "line_end": 3307,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 79,
+              "section_title": "6.4  Performance",
+              "source": "arxiv_html",
+              "excerpt": "The comparison in the table is therefore\nbetween hardware configurations, not between equivalent software stacks.",
+              "line_start": 3205,
+              "line_end": 3307,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        },
+        {
+          "section_order": 82,
+          "section_title": "7.1  Benchmarking",
+          "summary_ko": "단어 오류율은 생성 음성을 인식한 문장과 목표 문장의 차이를 측정한다. 어떤 인식기를 쓰는지에 따라 같은 음원에서도 결과가 달라질 수 있다. 강화학습 결과의 오류율은 보상에도 사용한 인식기로 계산하고 별도 벤치마크는 다른 인식기를 사용한다. 그러므로 표 사이 숫자가 다르다고 바로 모순이라고 판단하거나 한 수치가 더 작다는 이유로 같은 조건의 개선이라고 설명하면 안 된다. 이 절의 비교에서는 다른 모델이 오류율과 일부 정렬 지표에서 우세한 예외도 남아 있다. 평균적인 장점만 요약하면 이러한 과제별 차이를 놓치므로 목표 사용 사례에 맞는 행을 읽는 것이 중요하다.",
+          "evidence": [
+            {
+              "section_order": 82,
+              "section_title": "7.1  Benchmarking",
+              "source": "arxiv_html",
+              "excerpt": "audio is transcribed with Qwen3-ASR-1.7B",
+              "line_start": 3325,
+              "line_end": 3452,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 82,
+              "section_title": "7.1  Benchmarking",
+              "source": "arxiv_html",
+              "excerpt": "WER 0.099 0.103 0.117",
+              "line_start": 3325,
+              "line_end": 3452,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            },
+            {
+              "section_order": 47,
+              "section_title": "Results.",
+              "source": "arxiv_html",
+              "excerpt": "WER is computed with Whisper-large-v3, which is also one of the reward models;",
+              "line_start": 1917,
+              "line_end": 1924,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "text": "사람 평가에서 무음 시각 판단을 먼저 수행한 뒤 소리 관련 판단을 진행한다.",
+          "category": "author_claim",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 84,
+              "section_title": "7.2.1  Methodology",
+              "source": "arxiv_html",
+              "excerpt": "Initially, audio is disabled for both videos, and the annotator answers the visual questions without sound.",
+              "line_start": 3456,
+              "line_end": 3468,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 5,
+      "section_summaries": [],
+      "claims": [
+        {
+          "text": "기본 생성 해상도와 길이에 제약이 있고 일부 상용 비교 대상이 더 강하다.",
+          "category": "author_claim",
+          "provenance": "paper_supported",
+          "evidence": [
+            {
+              "section_order": 102,
+              "section_title": "10  Conclusion",
+              "source": "arxiv_html",
+              "excerpt": "They generate clips of up to 5 seconds, the base generation runs at SD resolution with Full HD obtained through super-resolution, and a gap remains to the strongest proprietary systems in visual quality and overall audio quality.",
+              "line_start": 3930,
+              "line_end": 3944,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+            }
+          ]
+        }
+      ],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 6,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "참고문헌 목록은 배경 탐색용이며 개별 인용 논문의 독립 검증은 수행하지 않았다."
+      ],
+      "conflicts": []
+    }
+  ]
+}

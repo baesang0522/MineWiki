@@ -1,0 +1,88 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.08699",
+  "analysis_sha256": "5b7b4ccbda7c6631571e82969b3d41701af6763dd7b504306f076464f201a9a4",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Device-local scoped authorization",
+      "aliases": [
+        "기기별 범위 제한 승인"
+      ],
+      "tags": [
+        "agent",
+        "permissions"
+      ],
+      "content": {
+        "overview_ko": "여러 기기가 협력해도 각 기기의 실행 권한은 해당 기기의 정책과 승인에 묶는다.",
+        "why_needed_ko": "다른 기기에 일을 맡기는 경로가 권한 제한을 우회하는 통로가 될 수 있다.",
+        "core_idea_ko": "요청하는 주체의 의도와 실행 기기에서 허용되는 권한을 분리해 다시 확인한다.",
+        "steps_ko": [
+          "위임할 작업과 대상을 정한다.",
+          "대상 기기에서 승인 범위를 확인한다.",
+          "대상 기기의 정책 게이트를 통과한 호출만 실행한다."
+        ],
+        "formula_or_procedure_ko": "위임 요청 → 대상 기기 승인 → 로컬 Sentinel 판단 → 실행과 기록.",
+        "example_ko": "학습용 예시: 휴대폰에서 데스크톱 파일 수정을 요청해도 데스크톱 폴더 권한을 별도로 확인한다.",
+        "advantages_ko": [
+          "위임과 권한 확장을 구분한다."
+        ],
+        "limitations_ko": [
+          "같은 신뢰 영역의 정책 게이트는 운영체제 수준의 격리와 다르다."
+        ],
+        "changed_components_ko": [
+          "기기 간 작업 승인 경로"
+        ],
+        "unchanged_components_ko": [
+          "각 기기의 자체 실행 정책"
+        ],
+        "uncertainty_ko": "기기 침해나 잘못된 화면 설명을 완전히 막는 보장으로 해석할 수 없다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Every device.",
+          "source": "huggingface_markdown",
+          "excerpt": "a job handed to another device runs under that device’s own Sentinel, so the asking device cannot lend a permission it does not have.",
+          "line_start": 155,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 24,
+          "section_title": "Sentinel.",
+          "source": "huggingface_markdown",
+          "excerpt": "A call with a warning gets _once_ only, so a payment or a password is never remembered; every decision goes into a log the person can open.",
+          "line_start": 143,
+          "line_end": 146,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 37,
+          "section_title": "A policy boundary is not a privilege boundary.",
+          "source": "huggingface_markdown",
+          "excerpt": "On a single device the Sentinel runs in the same trust domain as the agent.",
+          "line_start": 204,
+          "line_end": 207,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "기기 간 작업 위임에도 대상 기기의 별도 승인 정책을 적용한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

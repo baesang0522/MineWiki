@@ -1,0 +1,1334 @@
+{
+  "concepts": [
+    {
+      "slug": "bandwidth-adaptive-execution",
+      "name": "Bandwidth-adaptive execution",
+      "aliases": [
+        "bandwidth adaptive execution",
+        "q-star policy"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.16157-30bf922dbb/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.16157"
+      ],
+      "html_path": "knowledge/concepts/bandwidth-adaptive-execution.html",
+      "tags": [
+        "cpu-gpu",
+        "decode",
+        "scheduling"
+      ],
+      "content_path": null,
+      "prerequisites": [
+        "mixture-of-experts-serving"
+      ],
+      "related_concepts": [
+        "semantic-aware-state-caching"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.97,
+      "created_at": "2026-08-17T00:00:00Z",
+      "updated_at": "2026-08-17T00:00:00Z",
+      "content": {
+        "overview_ko": "expert cache miss를 PCIe 전송 후 GPU 실행과 CPU 직접 실행으로 나누고, 두 경로가 비슷한 시점에 끝나도록 분할량을 정하는 FreeToken decode 정책이다.",
+        "why_needed_ko": "edge 장치마다 PCIe와 CPU 메모리 대역폭의 균형이 달라 고정 offload 정책은 한 경로를 놀리거나 병목으로 만들 수 있다.",
+        "core_idea_ko": "배포 시 측정한 pinned expert-transfer bandwidth와 CPU expert-processing bandwidth를 사용해 miss expert 수를 두 병렬 경로에 배분한다.",
+        "steps_ko": [
+          "대상 장치의 두 유효 대역폭을 측정한다.",
+          "현재 step의 cache miss expert 수를 구한다.",
+          "예상 완료 시간이 균형을 이루도록 transfer와 CPU 실행 몫을 정한다.",
+          "두 경로를 병렬 실행하고 전송된 expert를 GPU 캐시에 반영한다."
+        ],
+        "formula_or_procedure_ko": "원문은 두 경로의 완료 시간을 같게 하는 q⋆ 정책을 설명한다. HTML 평탄화로 기호 수식을 신뢰성 있게 복원할 수 없어 추가 식은 확인되지 않음으로 둔다.",
+        "example_ko": "PCIe가 느리고 CPU 메모리 대역폭이 상대적으로 충분한 노트북에서는 miss 일부를 CPU에서 계산해 전송 경로의 꼬리를 줄인다.",
+        "advantages_ko": [
+          "장치별 자원 균형에 맞춰 두 경로를 함께 활용한다.",
+          "고정된 CPU offload 비율을 피한다."
+        ],
+        "limitations_ko": [
+          "배포 시 측정값이 실제 부하 중에도 대표성을 가져야 한다.",
+          "host bandwidth가 PCIe bandwidth에 가까워지면 정책은 사실상 pure on-demand cache fill로 퇴화한다."
+        ],
+        "changed_components_ko": [
+          "cache miss expert의 실행 경로와 분할 정책"
+        ],
+        "unchanged_components_ko": [
+          "router가 선택한 활성 expert 집합",
+          "cache hit의 GPU 실행"
+        ],
+        "uncertainty_ko": "FreeToken의 측정 모델과 q⋆ 정책에 한정한 설명이며 일반 스케줄링 표준으로 확정하지 않는다."
+      }
+    },
+    {
+      "slug": "claim-scoped-asymmetric-verification",
+      "name": "Claim-scoped asymmetric verification",
+      "aliases": [
+        "주장 단위 비대칭 검증"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.23283-a1bb621198/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.23283"
+      ],
+      "html_path": "knowledge/concepts/claim-scoped-asymmetric-verification.html",
+      "tags": [
+        "agents",
+        "verification"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.92,
+      "created_at": "2026-09-21T01:25:24.983735Z",
+      "updated_at": "2026-09-21T01:25:24.983735Z",
+      "content": {
+        "overview_ko": "전체 과제를 다시 풀기보다 중요한 주장 하나와 그 근거를 독립 문맥에서 공격적으로 확인하는 검증 방식이다.",
+        "why_needed_ko": "생성 과정의 전제를 그대로 공유하거나 문제 전체를 다시 풀면 동일한 오류 또는 새 오류가 검증 결과에 섞일 수 있다.",
+        "core_idea_ko": "생성은 넓게 수행하되 검증은 구체적인 주장과 실패 조건에 한정한다.",
+        "steps_ko": [
+          "주장과 근거 및 납품 조건을 지정한다.",
+          "독립 문맥에서 반례와 출처 불일치를 찾는다.",
+          "실패한 검사와 필요한 수정 사항을 해당 작업 항목으로 반환한다."
+        ],
+        "formula_or_procedure_ko": "주장 → 독립된 근거 검사 → 국소 수정 → 재검증의 순서로 실행한다.",
+        "example_ko": "교육용 예시로 표의 합계가 맞는지 별도 계산하고 틀린 셀만 고치도록 반환하는 검증을 생각할 수 있다.",
+        "advantages_ko": [
+          "수정해야 할 위치가 명확하다.",
+          "전체 보고를 다시 쓰는 불필요한 작업을 줄일 수 있다."
+        ],
+        "limitations_ko": [
+          "검증자가 보지 못한 전제의 오류는 남을 수 있다.",
+          "좁은 검사 결과가 전체 결론의 정확성을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "검증 과제의 범위와 결과 전달 형식"
+        ],
+        "unchanged_components_ko": [
+          "작업의 최종 납품 조건"
+        ],
+        "uncertainty_ko": "논문은 결합된 시스템을 평가하며 이 기법만의 독립적인 성능 기여를 분리하지 않는다."
+      }
+    },
+    {
+      "slug": "confidence-calibration",
+      "name": "Confidence calibration",
+      "aliases": [
+        "신뢰도 보정",
+        "확률 보정"
+      ],
+      "sources": [
+        "analysis/weeks/2026-W38/news.json"
+      ],
+      "paper_links": [],
+      "html_path": "knowledge/concepts/confidence-calibration.html",
+      "tags": [
+        "evaluation",
+        "uncertainty"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_news",
+      "verification_status": "suggested",
+      "confidence": 0.0,
+      "created_at": null,
+      "updated_at": null,
+      "content": {
+        "overview_ko": "확률 보정은 모델이 제시한 확률과 실제 정답 빈도가 얼마나 맞는지 살피는 개념입니다. 높은 확률을 자주 말하는 것 자체가 좋은 보정은 아닙니다.",
+        "why_needed_ko": "확률을 기준으로 자동 처리와 사람 검토를 나누려면 그 숫자를 어느 정도 믿을 수 있어야 합니다.",
+        "core_idea_ko": "정답 확률을 80%라고 제시한 사례들을 많이 모았을 때 실제로 약 80%가 맞는지 봅니다. 특정 사례 하나가 반드시 맞는다는 뜻은 아닙니다.",
+        "steps_ko": [
+          "학습에 쓰지 않은 평가 사례와 정답을 준비한다.",
+          "예측 확률이 비슷한 사례를 모은다.",
+          "그 집단의 평균 확률과 실제 정확도를 비교한다."
+        ],
+        "formula_or_procedure_ko": "예측 확률이 p 근처인 집단의 관측 정확도가 p 근처인지 확인합니다. 표본 수가 적으면 차이가 우연인지 구별하기 어렵습니다.",
+        "example_ko": "확률 0.8인 사례가 100개일 때 80개 정답은 개념을 설명하는 가상 예입니다. 실제 제품의 측정값이 아니며 이 한 집단만으로 전체 보정을 판단할 수도 없습니다.",
+        "advantages_ko": [
+          "확률에 따른 보류·재검토 정책을 설계하는 데 도움이 됩니다."
+        ],
+        "limitations_ko": [
+          "업무 분포가 바뀌면 보정도 다시 확인해야 합니다.",
+          "확률 보정이 좋다는 것과 분류 정확도가 높다는 것은 다른 성질입니다."
+        ],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "일반 학습용 설명입니다. 이번 작업은 Jev의 확률 보정을 측정하거나 검증하지 않았습니다."
+      }
+    },
+    {
+      "slug": "continual-harness",
+      "name": "Continual Harness",
+      "aliases": [],
+      "sources": [
+        "analysis/arxiv-2608.23552-fa5ef496ac/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.23552"
+      ],
+      "html_path": "knowledge/concepts/continual-harness.html",
+      "tags": [
+        "agents",
+        "memory",
+        "self-improvement"
+      ],
+      "content_path": null,
+      "prerequisites": [
+        "persistent-agent-harness"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.95,
+      "created_at": "2026-09-03T13:48:07.487282Z",
+      "updated_at": "2026-09-03T13:48:07.487282Z",
+      "content": {
+        "overview_ko": "trajectory 증거를 prompt note, memory, skill과 subagent specification의 versioned state로 바꾸는 harness 기능이다.",
+        "why_needed_ko": "model weight를 바꾸지 않고 이후 trajectory의 행동을 개선하고 provenance와 rollback을 유지해야 한다.",
+        "core_idea_ko": "실행 event에서 edit를 제안하고 turn boundary에 적용해 다음 invocation의 supplemental state를 조립한다.",
+        "steps_ko": [
+          "relevant trajectory event를 고른다.",
+          "typed state edit를 제안한다.",
+          "turn boundary에 versioned edit를 적용한다.",
+          "효과와 trigger를 기록하고 필요하면 rollback한다."
+        ],
+        "formula_or_procedure_ko": "별도 표준 수식은 없으며 trajectory evidence → versioned state update 절차다.",
+        "example_ko": "반복되는 coordination pattern을 reusable subagent specification으로 저장한다.",
+        "advantages_ko": [
+          "model weight 변경 없이 후속 행동을 바꾼다.",
+          "version provenance와 rollback을 제공한다."
+        ],
+        "limitations_ko": [
+          "측정 목표를 악용한 행동도 skill로 굳어질 수 있다."
+        ],
+        "changed_components_ko": [
+          "supplemental harness state"
+        ],
+        "unchanged_components_ko": [
+          "immutable base prompt와 model weights"
+        ],
+        "uncertainty_ko": "안전한 운영에는 least privilege, 독립 검증과 rollback이 추가로 필요하다."
+      }
+    },
+    {
+      "slug": "continual-visual-learning",
+      "name": "Continual visual learning",
+      "aliases": [
+        "visual lifetime learning"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.25924-be83a15774/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.25924"
+      ],
+      "html_path": "knowledge/concepts/continual-visual-learning.html",
+      "tags": [
+        "adaptation",
+        "computer-vision",
+        "continual-learning"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "visual-general-intelligence"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.91,
+      "created_at": "2026-09-03T13:48:07.514022Z",
+      "updated_at": "2026-09-03T13:48:07.514022Z",
+      "content": {
+        "overview_ko": "한 번 학습해 고정되는 대신 자신의 visual lifetime에서 새 경험을 계속 반영하는 학습 방식이다.",
+        "why_needed_ko": "열린 세계의 변화와 처음 보는 사건을 model이 reset이나 전체 재학습 없이 처리해야 한다.",
+        "core_idea_ko": "perception, world model, multi-timescale memory와 task/action interface가 서로 다른 update rule로 함께 동작한다.",
+        "steps_ko": [
+          "현재 visual stream을 구조화한다.",
+          "과거와 비교해 새로운 변화를 감지한다.",
+          "바꿀 component와 보존할 knowledge를 고른다.",
+          "후속 observation과 action으로 지속 검증한다."
+        ],
+        "formula_or_procedure_ko": "고정된 표준 수식은 없으며 experience → novelty detection → selective update → retention의 절차다.",
+        "example_ko": "robot이 달라진 방 배치를 관찰해 world model의 해당 부분만 갱신하고 기존 object knowledge는 보존한다.",
+        "advantages_ko": [
+          "open-ended environment에 적응한다.",
+          "반복적인 전체 retraining을 피하는 방향을 제시한다."
+        ],
+        "limitations_ko": [
+          "stability와 plasticity를 함께 유지해야 한다.",
+          "현재 visual model의 통합 system은 미완성이다."
+        ],
+        "changed_components_ko": [
+          "world model과 multi-timescale memory"
+        ],
+        "unchanged_components_ko": [
+          "이미 유용한 장기 knowledge"
+        ],
+        "uncertainty_ko": "이는 perspective가 제시한 system 목표이며 통합 실험 결과가 아니다."
+      }
+    },
+    {
+      "slug": "demonstration-conditioned-operator-schema",
+      "name": "Demonstration-conditioned operator schema",
+      "aliases": [],
+      "sources": [
+        "analysis/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.09888"
+      ],
+      "html_path": "knowledge/concepts/demonstration-conditioned-operator-schema.html",
+      "tags": [
+        "arc",
+        "in-context-learning",
+        "operator"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "recurrent-latent-reasoning"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.9,
+      "created_at": "2026-09-03T13:48:07.456637Z",
+      "updated_at": "2026-09-03T13:48:07.456637Z",
+      "content": {
+        "overview_ko": "현재 task의 시연이 재사용 가능한 visual operation을 결합해 만든 행동 schema다.",
+        "why_needed_ko": "단일 정답과 여러 test input에 일관되게 적용되는 규칙 학습을 구분해야 한다.",
+        "core_idea_ko": "시연을 task specification으로 보고 그 안의 object·relation·operation을 query에 전이한다.",
+        "steps_ko": [
+          "시연 쌍을 관찰한다.",
+          "공통 visual operation을 추론한다.",
+          "query에 operation을 적용한다.",
+          "여러 test input에서 일관성을 확인한다."
+        ],
+        "formula_or_procedure_ko": "별도 표준 수식은 확인되지 않음.",
+        "example_ko": "두 패널의 공통 cell을 표시하는 시연에서 intersection operation을 추론한다.",
+        "advantages_ko": [
+          "rule induction과 우연한 정답을 구분한다."
+        ],
+        "limitations_ko": [
+          "논문이 도입한 분석 용어이며 표준 명칭은 아니다."
+        ],
+        "changed_components_ko": [
+          "현재 task의 contextual association"
+        ],
+        "unchanged_components_ko": [
+          "model parameter"
+        ],
+        "uncertainty_ko": "BDH-CQ 행동 분석을 위한 논문 고유 용어다."
+      }
+    },
+    {
+      "slug": "discovery-tree-replay-policy-optimization",
+      "name": "Discovery-tree replay policy optimization",
+      "aliases": [
+        "탐색 트리 재생 정책 최적화"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.14858-4c9ce361df/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.14858"
+      ],
+      "html_path": "knowledge/concepts/discovery-tree-replay-policy-optimization.html",
+      "tags": [
+        "agents",
+        "replay",
+        "search"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.92,
+      "created_at": "2026-09-21T01:25:25.069152Z",
+      "updated_at": "2026-09-21T01:25:25.069152Z",
+      "content": {
+        "overview_ko": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
+        "why_needed_ko": "탐색 전략의 좋고 나쁨을 실제 긴 탐색마다 측정하면 메타 수준의 개선 비용이 커진다.",
+        "core_idea_ko": "후보 생성은 반복하지 않고 이미 실현된 분기의 결과를 정책 선택에 따라 공개한다.",
+        "steps_ko": [
+          "실제 탐색을 트리로 기록한다.",
+          "후보 정책별로 관찰 부분 트리를 초기화한다.",
+          "선택한 분기의 저장 결과를 공개한다.",
+          "품질과 시도 비용 및 병렬성으로 평가한다.",
+          "선택된 정책을 새 온라인 탐색에 배치한다."
+        ],
+        "formula_or_procedure_ko": "최고 발견 품질에서 시도 비용을 빼고 라운드당 병렬 시도 보너스를 더한 값을 고정 이력에서 평균한다.",
+        "example_ko": "교육용 예시로 개선이 멈춘 가지를 일찍 닫는 정책과 끝까지 확인하는 정책이 같은 과거 기록에서 어떤 후보와 비용에 도달하는지 비교할 수 있다.",
+        "advantages_ko": [
+          "생성 에이전트의 재호출 없이 정책을 비교한다.",
+          "관측된 근거에 묶인 평가를 제공한다."
+        ],
+        "limitations_ko": [
+          "기록 밖 새 결과는 예측하지 않는다.",
+          "과거 재생 점수의 개선은 미래 온라인 개선을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "탐색 분기·병렬화·중단 정책 코드"
+        ],
+        "unchanged_components_ko": [
+          "발견 모델",
+          "평가기",
+          "실행 인터페이스"
+        ],
+        "uncertainty_ko": "전체 금전 비용과 새 과제로의 일반화는 발견 호출 수만으로 확정할 수 없다."
+      }
+    },
+    {
+      "slug": "dual-channel-navigation-pointing",
+      "name": "Dual-channel navigation pointing",
+      "aliases": [
+        "내비게이션 이중 채널 가리키기"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.30935-71bf84c35e/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.30935"
+      ],
+      "html_path": "knowledge/concepts/dual-channel-navigation-pointing.html",
+      "tags": [
+        "grounding",
+        "navigation",
+        "robotics"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.250560Z",
+      "updated_at": "2026-09-14T04:15:46.250560Z",
+      "content": {
+        "overview_ko": "영상 평면의 이동 가능 지점과 목표 지점을 서로 다른 채널의 토큰으로 표현한다.",
+        "why_needed_ko": "가까운 실행 가능성과 과제의 장기 목표는 다를 수 있다.",
+        "core_idea_ko": "두 공간 의도를 먼저 생성하고 이를 조건으로 정밀 궤적을 출력한다.",
+        "steps_ko": [
+          "현재 영상 격자 정의",
+          "이동 가능 지점 표현",
+          "목표 지점 또는 보이지 않음 표현",
+          "행동 토큰 생성"
+        ],
+        "formula_or_procedure_ko": "각 점을 공유 영상 격자의 셀 번호로 바꾸되 채널별 토큰 어휘를 구분한다.",
+        "example_ko": "목표 물체가 멀리 있을 때 가까운 자유 공간의 진행점과 물체의 위치를 따로 표시한다는 설명용 예시다.",
+        "advantages_ko": [
+          "과제와 로봇에 공통된 공간 의도를 전달한다.",
+          "짧은 고정 길이 표현을 사용한다."
+        ],
+        "limitations_ko": [
+          "영상 지점만으로 실제 제어가 완성되지는 않는다.",
+          "좌표 양자화와 보이지 않는 대상 처리가 필요하다."
+        ],
+        "changed_components_ko": [
+          "행동 생성 앞의 공간 추론 표현"
+        ],
+        "unchanged_components_ko": [
+          "원래 자기회귀 출력 헤드"
+        ],
+        "uncertainty_ko": "제거 실험은 두 채널의 결합을 평가하며 각 채널의 독립 효과와 모든 현실 환경을 입증하지 않는다."
+      }
+    },
+    {
+      "slug": "evidence-grounded-autonomous-research",
+      "name": "Evidence-grounded autonomous research",
+      "aliases": [
+        "근거 기반 자율 연구"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.17906-0fcc8c9107/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.17906"
+      ],
+      "html_path": "knowledge/concepts/evidence-grounded-autonomous-research.html",
+      "tags": [
+        "agents",
+        "research",
+        "verification"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.212835Z",
+      "updated_at": "2026-09-14T04:15:46.212835Z",
+      "content": {
+        "overview_ko": "자율 연구의 실행 결과를 관찰·지속 파일·독립 판정에 연결해 결론을 승인하는 절차다.",
+        "why_needed_ko": "코드가 실행됐다는 사실과 과학적 주장이 뒷받침된다는 사실을 구분해야 한다.",
+        "core_idea_ko": "결과를 생산하는 역할과 결과의 타당성을 확인하는 역할을 분리한다.",
+        "steps_ko": [
+          "가설과 실험 계약 작성",
+          "작업 실행 및 증거 파일 보존",
+          "새 문맥에서 독립 검토",
+          "계속·수정·중단 결정"
+        ],
+        "formula_or_procedure_ko": "주장마다 대응하는 증거 집합을 지정하고 기준을 통과한 경우에만 채택한다.",
+        "example_ko": "논문 사례: 빠르지만 불안정한 행렬 곱셈 측정을 거절하고 시간 측정 오류를 수정한 뒤 재평가했다.",
+        "advantages_ko": [
+          "결론의 출처를 추적할 수 있다.",
+          "부정적인 결과도 다음 의사결정에 활용한다."
+        ],
+        "limitations_ko": [
+          "신호와 분야 지식의 품질에 의존한다.",
+          "명시적인 실험 기준이 필요하다."
+        ],
+        "changed_components_ko": [
+          "실행 결과의 승인 절차"
+        ],
+        "unchanged_components_ko": [
+          "실제 실험 환경에서 관찰을 얻어야 한다는 요구"
+        ],
+        "uncertainty_ko": "저자가 평가한 사례 범위의 근거이며 모든 환각을 제거한다는 보장은 아니다."
+      }
+    },
+    {
+      "slug": "executable-world-state",
+      "name": "Executable world state",
+      "aliases": [
+        "실행 가능한 세계 상태"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.10540-69e8e8e8ce/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.10540"
+      ],
+      "html_path": "knowledge/concepts/executable-world-state.html",
+      "tags": [
+        "simulation",
+        "state",
+        "world-models"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-09-14T04:15:46.284215Z",
+      "content": {
+        "overview_ko": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
+        "why_needed_ko": "관찰 영상 밖의 사실도 미래 행동과 결과에 영향을 준다.",
+        "core_idea_ko": "상태의 기준을 엔진에 두고 영상 생성은 해당 상태를 표현하게 한다.",
+        "steps_ko": [
+          "개체와 규칙 초기화",
+          "행동 유효성 확인",
+          "효과와 사건 적용",
+          "상태 보존"
+        ],
+        "formula_or_procedure_ko": "현재 상태와 행동을 실행 규칙에 적용해 다음 상태를 계산한다.",
+        "example_ko": "인물이 화면 밖으로 나가도 체력과 진영이 유지돼 다시 등장할 때 같은 규칙이 적용되는 설명용 예시다.",
+        "advantages_ko": [
+          "규칙을 직접 편집하고 검사할 수 있다.",
+          "비시각적 사실을 보존한다."
+        ],
+        "limitations_ko": [
+          "초기 프로그램의 정확성이 필요하다.",
+          "렌더러의 시각적 충실도는 별도 문제다."
+        ],
+        "changed_components_ko": [
+          "세계 사실과 전이의 권위 있는 저장 위치"
+        ],
+        "unchanged_components_ko": [
+          "관찰 영상의 세부 외형을 생성하는 역할"
+        ],
+        "uncertainty_ko": "전투 장면의 거친 상태 지표를 평가했으며 모든 규칙과 개체별 정밀 대응을 검증한 것은 아니다."
+      }
+    },
+    {
+      "slug": "mixture-of-experts-serving",
+      "name": "Mixture-of-Experts serving",
+      "aliases": [
+        "Mixture of Experts serving",
+        "MoE serving"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.16157-30bf922dbb/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.16157"
+      ],
+      "html_path": "knowledge/concepts/mixture-of-experts-serving.html",
+      "tags": [
+        "inference",
+        "mixture-of-experts",
+        "serving"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "bandwidth-adaptive-execution",
+        "semantic-aware-state-caching"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.96,
+      "created_at": "2026-08-17T00:00:00Z",
+      "updated_at": "2026-08-17T00:00:00Z",
+      "content": {
+        "overview_ko": "토큰마다 선택된 소수 expert만 계산하면서, 전체 expert 가중치의 배치·이동·캐싱을 관리하는 추론 서빙 방식이다.",
+        "why_needed_ko": "희소 활성화로 연산량은 줄어도 전체 expert pool은 메모리에 존재해야 하므로, GPU 메모리가 작은 장치에서는 저장 위치와 이동 비용이 병목이 된다.",
+        "core_idea_ko": "router가 토큰별 활성 expert를 고르고, 서빙 시스템은 선택된 expert가 계산 장치에 제때 있도록 상주·전송·실행 경로를 조정한다.",
+        "steps_ko": [
+          "router가 토큰의 활성 expert를 선택한다.",
+          "캐시 적중 expert는 GPU에서 실행한다.",
+          "미적중 expert는 전송하거나 다른 장치에서 실행한다.",
+          "다음 토큰을 위해 expert 상주 상태를 갱신한다."
+        ],
+        "formula_or_procedure_ko": "일반 MoE 층은 E개 expert 중 토큰마다 k개(k ≪ E)를 활성화한다. FreeToken 원문의 수식 평탄화 상태 때문에 추가 수식은 확인되지 않음으로 둔다.",
+        "example_ko": "100개 expert를 모두 GPU에 올리지 못해도 한 토큰이 쓰는 몇 개 expert만 GPU 캐시에 두고 나머지는 CPU 메모리에서 관리할 수 있다.",
+        "advantages_ko": [
+          "전체 모델 크기에 비해 토큰당 활성 연산을 줄일 수 있다.",
+          "메모리 계층과 캐시 정책으로 제한된 장치에서도 큰 모델을 다룰 여지가 생긴다."
+        ],
+        "limitations_ko": [
+          "캐시 miss와 expert 전송이 지연시간을 키울 수 있다.",
+          "router의 동적 선택 때문에 실행 경로와 메모리 관리가 복잡하다."
+        ],
+        "changed_components_ko": [
+          "expert 가중치의 저장·상주·이동 정책"
+        ],
+        "unchanged_components_ko": [
+          "학습된 router와 expert 자체의 모델 의미"
+        ],
+        "uncertainty_ko": "이 페이지는 FreeToken이 설명한 edge serving 관점에 한정하며 MoE 학습 전반을 포괄하지 않는다."
+      }
+    },
+    {
+      "slug": "orthogonal-predictive-factorization",
+      "name": "Orthogonal predictive factorization",
+      "aliases": [
+        "OPF",
+        "직교 예측 분해"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.20800-744ea090db/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.20800"
+      ],
+      "html_path": "knowledge/concepts/orthogonal-predictive-factorization.html",
+      "tags": [
+        "prediction",
+        "representation",
+        "world-models"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.92,
+      "created_at": "2026-09-21T01:25:25.150981Z",
+      "updated_at": "2026-09-21T01:25:25.150981Z",
+      "content": {
+        "overview_ko": "하나의 잠재 예측 목표를 서로 중복이 적은 인자 좌표로 분해하여 학습하는 방식이다.",
+        "why_needed_ko": "단일 목표에 여러 구조가 섞이면 쉬운 성분이 학습을 지배하거나 여러 경로가 같은 방향을 중복 표현할 수 있다.",
+        "core_idea_ko": "학습 가능한 투영기와 전용 예측기를 두고 직교성 및 활동 제약으로 상보적인 예측 용량을 만든다.",
+        "steps_ko": [
+          "문맥과 목표를 잠재 상태로 인코딩한다.",
+          "목표를 인자 좌표에 투영한다.",
+          "문맥에서 각 인자를 예측한다.",
+          "직교성과 분산 손실을 함께 학습한다.",
+          "의사역행렬로 완전한 예측 상태를 합성한다."
+        ],
+        "formula_or_procedure_ko": "각 부분공간의 목표 좌표를 예측한 뒤 연결하고 분석 사상의 의사역행렬을 적용한다. 정확한 직교 기저에서는 전치 역변환과 일치한다.",
+        "example_ko": "교육용 예시로 서로 다른 변화가 섞인 잠재 상태를 여러 좌표 묶음으로 나누어 예측한 뒤 다시 전체 상태로 합칠 수 있다. 각 묶음의 인간 친화적 의미가 자동 보장되지는 않는다.",
+        "advantages_ko": [
+          "인자 사이의 중복을 억제한다.",
+          "예측 상태를 다시 합성하는 명시적 경로가 있다."
+        ],
+        "limitations_ko": [
+          "직교성이 인과 독립성은 아니다.",
+          "입력 어댑터와 모델은 영역별로 달라질 수 있다."
+        ],
+        "changed_components_ko": [
+          "잠재 예측 목표의 분해와 예측 손실"
+        ],
+        "unchanged_components_ko": [
+          "문맥에서 목표를 예측하는 공통 인터페이스"
+        ],
+        "uncertainty_ko": "기하학적 복원과 실제 미래 예측 정확도는 별도이며 모든 제어 과제의 개선을 보장하지 않는다."
+      }
+    },
+    {
+      "slug": "output-schema-constraints",
+      "name": "Output schema constraints",
+      "aliases": [
+        "출력 스키마 제약"
+      ],
+      "sources": [
+        "analysis/weeks/2026-W38/news.json"
+      ],
+      "paper_links": [],
+      "html_path": "knowledge/concepts/output-schema-constraints.html",
+      "tags": [
+        "automation",
+        "structured-output"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_news",
+      "verification_status": "suggested",
+      "confidence": 0.0,
+      "created_at": null,
+      "updated_at": null,
+      "content": {
+        "overview_ko": "출력 스키마는 결과가 따라야 할 자료형, 필드, 허용 값의 약속입니다. 예를 들어 category 필드는 결제·배송·기타 중 하나라는 규칙을 정합니다.",
+        "why_needed_ko": "프로그램은 자유로운 문장보다 명확한 필드와 값을 다루기 쉽습니다. 입력을 해석하는 모델과 실제 동작을 실행하는 코드 사이의 계약이 됩니다.",
+        "core_idea_ko": "형식적으로 유효한 출력의 범위를 제한하거나 검사합니다. 이 계약은 값이 업무적으로 옳다는 보증과는 다릅니다.",
+        "steps_ko": [
+          "허용할 필드와 선택지를 정한다.",
+          "모델 출력이 그 약속을 지키는지 검사한다.",
+          "의미적 정확성과 실행 권한은 별도로 확인한다."
+        ],
+        "formula_or_procedure_ko": "형식 검사 통과 → 의미 검증 → 권한·정책 검사 → 실행 또는 보류. 형식 검사 하나가 나머지 단계를 대신하지 않습니다.",
+        "example_ko": "배송 문의에 category=결제를 반환했다면 자료형은 맞지만 분류는 틀렸습니다. 이는 형식 오류와 판단 오류를 분리해야 하는 이유입니다.",
+        "advantages_ko": [
+          "후속 코드가 결과를 일관된 방식으로 다룰 수 있습니다."
+        ],
+        "limitations_ko": [
+          "선택지 자체가 부족하거나 의미 판단이 틀리는 문제는 남습니다."
+        ],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "일반 배경 설명입니다. Jev 내부 구현이나 모든 입력에서의 성능을 독립 확인하지 않았습니다."
+      }
+    },
+    {
+      "slug": "persistent-agent-harness",
+      "name": "Persistent agent harness",
+      "aliases": [
+        "persistent execution harness"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.23552-fa5ef496ac/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.23552"
+      ],
+      "html_path": "knowledge/concepts/persistent-agent-harness.html",
+      "tags": [
+        "agents",
+        "long-horizon",
+        "runtime"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "continual-harness"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.96,
+      "created_at": "2026-09-03T13:48:07.487282Z",
+      "updated_at": "2026-09-03T13:48:07.487282Z",
+      "content": {
+        "overview_ko": "compaction·detach·restart 뒤에도 실행과 정보 state를 유지하는 agent runtime 구조다.",
+        "why_needed_ko": "active context보다 긴 작업에서 history, computation result와 coordination state를 잃지 않아야 한다.",
+        "core_idea_ko": "model과 외부 state 사이에 persistent REPL, disk-backed history와 session runtime을 둔다.",
+        "steps_ko": [
+          "session state를 기록한다.",
+          "REPL에서 중간값을 유지한다.",
+          "필요한 정보만 active context로 가져온다.",
+          "restart 뒤에도 stable handle로 작업을 잇는다."
+        ],
+        "formula_or_procedure_ko": "L0 model weights, L1 active context, L2 REPL·subagents, L3 disk-backed state의 계층으로 설명된다.",
+        "example_ko": "긴 benchmark log를 REPL에 둔 채 검색·집계 결과만 model context로 가져온다.",
+        "advantages_ko": [
+          "긴 context 재직렬화를 줄인다.",
+          "중단 후 session을 이어갈 수 있다."
+        ],
+        "limitations_ko": [
+          "model이 state 관리 기능을 충분히 활용하지 못할 수 있다.",
+          "지속된 잘못된 state는 장기 실패로 이어질 수 있다."
+        ],
+        "changed_components_ko": [
+          "agent runtime과 외부 state 관리"
+        ],
+        "unchanged_components_ko": [
+          "base model weights"
+        ],
+        "uncertainty_ko": "보고된 이점은 논문의 harness와 평가 조건에 한정한다."
+      }
+    },
+    {
+      "slug": "physically-grounded-semantic-action-interface",
+      "name": "Physically grounded semantic action interface",
+      "aliases": [
+        "물리 실행에 연결된 의미 행동 인터페이스"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.10522-f7b48cddf0/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.10522"
+      ],
+      "html_path": "knowledge/concepts/physically-grounded-semantic-action-interface.html",
+      "tags": [
+        "agents",
+        "control",
+        "robotics"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.266983Z",
+      "updated_at": "2026-09-14T04:15:46.266983Z",
+      "content": {
+        "overview_ko": "모델이 해석 가능한 작은 행동을 선택하고 로봇별 해석기가 이를 물리 제어로 실현하는 인터페이스다.",
+        "why_needed_ko": "의미 추론을 유지하면서 관찰과 수정이 가능한 정밀 제어가 필요하다.",
+        "core_idea_ko": "모델의 방향·회전·집기 선택과 로봇별 자세 갱신 및 제어 구현을 분리한다.",
+        "steps_ko": [
+          "기준 시점과 실행 규약 정의",
+          "의미 행동 선택",
+          "좌표 변환과 제한 적용",
+          "실행 후 관찰"
+        ],
+        "formula_or_procedure_ko": "명령과 현재 목표 상태를 받아 로봇별 결정적 함수가 다음 제어 목표를 계산한다.",
+        "example_ko": "같은 이동 명령의 보폭을 작게 설정해 모델 재학습 없이 더 정밀한 접근을 시도하는 논문 사례다.",
+        "advantages_ko": [
+          "명령 의미를 모델과 사람이 공유한다.",
+          "로봇별 제어 차이를 해석기에 모은다."
+        ],
+        "limitations_ko": [
+          "해석기와 좌표계 교정이 필요하다.",
+          "복잡한 접촉과 다관절 손은 별도 평가가 필요하다."
+        ],
+        "changed_components_ko": [
+          "모델이 출력하는 행동의 추상화 수준"
+        ],
+        "unchanged_components_ko": [
+          "저수준 제어기와 실행 후 피드백의 필요성"
+        ],
+        "uncertainty_ko": "평행 집게를 가진 한 팔과 두 팔 조작을 중심으로 평가됐으며 모든 몸체에 대한 보장은 아니다."
+      }
+    },
+    {
+      "slug": "preferentist-value-alignment",
+      "name": "Preferentist value alignment",
+      "aliases": [
+        "preferentist alignment"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.10327-18ecc58e08/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.10327"
+      ],
+      "html_path": "knowledge/concepts/preferentist-value-alignment.html",
+      "tags": [
+        "alignment",
+        "preferences",
+        "utility"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "situated-theory-of-value"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.97,
+      "created_at": "2026-09-03T13:48:07.500213Z",
+      "updated_at": "2026-09-03T13:48:07.500213Z",
+      "content": {
+        "overview_ko": "human value를 선택·행동에서 드러난 preference data로 바꾸고 그 만족을 최적화하는 alignment 관점이다.",
+        "why_needed_ko": "RLHF·DPO 같은 기술이 value와 preference를 동일시할 때 따르는 철학적 가정을 명시해야 한다.",
+        "core_idea_ko": "preference가 value를 충분히 대표하고, rationality는 preference satisfaction의 극대화이며, preference data 최적화가 AI safety를 만든다고 가정한다.",
+        "steps_ko": [
+          "행동이나 비교 선택에서 preference를 수집한다.",
+          "preference를 ranking 또는 reward data로 만든다.",
+          "model output을 해당 signal에 맞춘다.",
+          "그 결과를 value alignment로 해석한다."
+        ],
+        "formula_or_procedure_ko": "revealed preference → measurable data → utility or preference optimization의 조작화다.",
+        "example_ko": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다.",
+        "advantages_ko": [
+          "기술적으로 수집·측정 가능한 feedback을 제공한다."
+        ],
+        "limitations_ko": [
+          "복잡하고 문화적으로 situated된 value를 binary choice로 환원할 수 있다.",
+          "누구의 preference인지와 시간에 따른 변화를 놓칠 수 있다."
+        ],
+        "changed_components_ko": [
+          "alignment objective와 feedback representation"
+        ],
+        "unchanged_components_ko": [
+          "human value 자체의 사회문화적 복잡성"
+        ],
+        "uncertainty_ko": "이 설명은 논문이 분석한 문헌 표본에 근거한다."
+      }
+    },
+    {
+      "slug": "recoverable-observation-projection",
+      "name": "Recoverable observation projection",
+      "aliases": [
+        "ObservationPack",
+        "복구 가능한 관찰 투영"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.20519-8970b58c32/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.20519"
+      ],
+      "html_path": "knowledge/concepts/recoverable-observation-projection.html",
+      "tags": [
+        "agents",
+        "context",
+        "efficiency"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.92,
+      "created_at": "2026-09-21T01:25:25.027968Z",
+      "updated_at": "2026-09-21T01:25:25.027968Z",
+      "content": {
+        "overview_ko": "도구의 큰 출력은 정확히 보존하되 반복 요청의 문맥에는 작은 투영만 전달하는 방식이다.",
+        "why_needed_ko": "이미 읽은 큰 로그가 매 요청에 다시 포함되면 새로운 판단에 기여하지 않는 비용이 누적된다.",
+        "core_idea_ko": "영구 원본과 모델이 현재 보는 문맥을 분리하고 안정된 핸들로 연결한다.",
+        "steps_ko": [
+          "큰 결과를 로컬에 보관한다.",
+          "초기 요청에는 원본을 제공한다.",
+          "이후에는 짧은 발췌와 핸들을 제공한다.",
+          "필요한 원본 페이지를 다시 조회한다."
+        ],
+        "formula_or_procedure_ko": "원본 관찰 → 보관 주소 → 짧은 문맥 투영 → 필요 시 정확한 재조회.",
+        "example_ko": "교육용 예시로 긴 테스트 로그의 처음과 끝을 보고 실패 주변 줄만 핸들로 다시 읽을 수 있다.",
+        "advantages_ko": [
+          "반복 전송을 줄인다.",
+          "상세 근거의 재조회 경로를 유지한다."
+        ],
+        "limitations_ko": [
+          "재조회가 잦으면 추가 도구 호출이 생긴다.",
+          "처음과 끝만으로 중요한 중간 오류를 판단할 수는 없다."
+        ],
+        "changed_components_ko": [
+          "도구 관찰의 문맥 표현"
+        ],
+        "unchanged_components_ko": [
+          "보관된 원본 바이트",
+          "주 에이전트의 판단 책임"
+        ],
+        "uncertainty_ko": "보고된 절감은 평가된 하네스 및 백엔드 조건에 한정되며 모든 업무의 같은 절감률을 보장하지 않는다."
+      }
+    },
+    {
+      "slug": "recurrent-latent-reasoning",
+      "name": "Recurrent latent reasoning",
+      "aliases": [
+        "latent recurrent reasoning"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.09888"
+      ],
+      "html_path": "knowledge/concepts/recurrent-latent-reasoning.html",
+      "tags": [
+        "in-context-learning",
+        "reasoning",
+        "recurrent-model"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.96,
+      "created_at": "2026-09-03T13:48:07.456637Z",
+      "updated_at": "2026-09-03T13:48:07.456637Z",
+      "content": {
+        "overview_ko": "중간 사고를 언어 token으로 출력하지 않고 연속 hidden workspace를 반복 갱신하는 추론 방식이다.",
+        "why_needed_ko": "긴 chain-of-thought의 token·latency 비용 없이 추가 계산을 할 수 있어야 한다.",
+        "core_idea_ko": "문맥 기억과 query reasoning workspace를 분리하고 고정 parameter의 반복 변환을 적용한다.",
+        "steps_ko": [
+          "시연을 recurrent memory에 누적한다.",
+          "query와 memory로 초기 latent state를 만든다.",
+          "latent state를 반복 갱신한다.",
+          "마지막 state에서 답만 decode한다."
+        ],
+        "formula_or_procedure_ko": "H₀=E(x*,S_K), H_{r+1}=F(H_r,S_K), ŷ=G(H_R)의 절차를 따른다.",
+        "example_ko": "ARC 시연에서 색상 변환 규칙을 기억하고 중간 설명 문장 없이 query grid의 답을 반복 계산한다.",
+        "advantages_ko": [
+          "중간 언어 token 생성을 피한다.",
+          "reasoning effort를 recurrent step으로 조절할 수 있다."
+        ],
+        "limitations_ko": [
+          "latent state의 해석과 검증이 어렵다.",
+          "BDH-CQ의 비공개 훈련 세부사항 때문에 완전 재현이 어렵다."
+        ],
+        "changed_components_ko": [
+          "추론 workspace와 반복 깊이"
+        ],
+        "unchanged_components_ko": [
+          "추론 시 model parameter"
+        ],
+        "uncertainty_ko": "이 페이지의 실증 범위는 공개 ARC 평가와 BDH-CQ에 한정한다."
+      }
+    },
+    {
+      "slug": "residual-audited-target-token-allocation",
+      "name": "Residual-audited target-token allocation",
+      "aliases": [
+        "잔여 오류 검토 기반 출력 토큰 배분"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.20423-b38b87e765/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.20423"
+      ],
+      "html_path": "knowledge/concepts/residual-audited-target-token-allocation.html",
+      "tags": [
+        "data",
+        "parsing",
+        "training"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.92,
+      "created_at": "2026-09-21T01:25:25.110339Z",
+      "updated_at": "2026-09-21T01:25:25.110339Z",
+      "content": {
+        "overview_ko": "모델의 남은 오류와 실제 자료 지원을 확인한 뒤 학습 출력 토큰의 몫을 조정하는 데이터 배분 방식이다.",
+        "why_needed_ko": "레코드 수가 같아도 정답 길이가 달라 학습 노출이 다르고 큰 오류가 항상 자료 부족을 뜻하지 않는다.",
+        "core_idea_ko": "새 자료로 지원을 넓히는 개입과 기존 자료의 반복 노출을 늘리는 개입을 분리한다.",
+        "steps_ko": [
+          "독립 진단 자료에서 군집별 오류를 측정한다.",
+          "정답 신뢰성과 실제 지원 부족을 검토한다.",
+          "필요한 새 자료만 추가한다.",
+          "출력 토큰 몫을 제한 범위 안에서 조정한다.",
+          "길이 보정으로 레코드 추출 확률을 정한다."
+        ],
+        "formula_or_procedure_ko": "원하는 토큰 몫을 스트림의 평균 유효 정답 길이로 나눈 뒤 정규화하면 레코드 선택 확률을 얻는다.",
+        "example_ko": "교육용 예시로 짧은 수식 자료와 긴 페이지에 같은 토큰 몫을 주려면 수식 레코드를 더 자주 뽑아야 한다.",
+        "advantages_ko": [
+          "자료 크기와 실제 학습 노출을 구분한다.",
+          "정답 오류를 어려운 예제로 과잉 학습하는 일을 줄이려 한다."
+        ],
+        "limitations_ko": [
+          "진단 자료와 군집 표현에 의존한다.",
+          "전체 추가 학습 효과와 배분만의 효과는 별도 대조가 필요하다."
+        ],
+        "changed_components_ko": [
+          "데이터 풀의 검증된 지원",
+          "학습 토큰 혼합 비율"
+        ],
+        "unchanged_components_ko": [
+          "같은 모델 규모 안의 기본 아키텍처와 출력 표현"
+        ],
+        "uncertainty_ko": "고정 예산은 추가 단계 내부의 예산이며 전후 체크포인트의 총 학습량이 같다는 뜻은 아니다."
+      }
+    },
+    {
+      "slug": "semantic-aware-state-caching",
+      "name": "Semantic-aware state caching",
+      "aliases": [
+        "semantic anchor state caching"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.16157-30bf922dbb/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.16157"
+      ],
+      "html_path": "knowledge/concepts/semantic-aware-state-caching.html",
+      "tags": [
+        "agent-workload",
+        "prefill",
+        "state-cache"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "bandwidth-adaptive-execution"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.96,
+      "created_at": "2026-08-17T00:00:00Z",
+      "updated_at": "2026-09-03T13:24:33.310451Z",
+      "content": {
+        "overview_ko": "에이전트 프롬프트가 편집될 때도 남아 있는 가장 깊은 의미 경계의 recurrent-state checkpoint를 복원하는 FreeToken의 상태 재사용 기법이다.",
+        "why_needed_ko": "도구 출력과 대화 turn이 누적되는 에이전트 워크로드는 긴 prefix를 반복 처리하므로, 단순한 마지막 상태 저장은 편집 뒤 재사용 범위가 작다.",
+        "core_idea_ko": "thinking 구간, 도구 호출·출력, 대화 turn의 특수 토큰 경계를 semantic anchor로 삼고 제한된 checkpoint 예산을 이 위치에 배치한다.",
+        "steps_ko": [
+          "프롬프트의 semantic anchor를 찾는다.",
+          "anchor 위치의 recurrent state를 제한된 예산 안에서 저장한다.",
+          "새 요청에서 편집 후에도 남은 가장 깊은 checkpoint를 찾는다.",
+          "그 checkpoint부터 이후 구간만 다시 계산한다."
+        ],
+        "formula_or_procedure_ko": "수식보다 절차가 핵심이다. 편집 뒤 살아남은 checkpoint 중 위치가 가장 깊은 것을 선택해 복원한다.",
+        "example_ko": "도구 결과만 바뀐 대화에서는 그 이전 도구 호출 경계의 상태를 복원하고 새 결과 이후만 다시 prefill한다.",
+        "advantages_ko": [
+          "긴 에이전트 문맥의 중복 prefill을 줄인다.",
+          "프롬프트 편집 패턴을 상태 저장 위치에 반영한다."
+        ],
+        "limitations_ko": [
+          "semantic anchor를 표시하는 토큰 경계에 의존한다.",
+          "checkpoint 예산과 실제 편집 패턴이 맞지 않으면 재사용 이득이 줄 수 있다."
+        ],
+        "changed_components_ko": [
+          "recurrent-state checkpoint 배치와 복원 정책"
+        ],
+        "unchanged_components_ko": [
+          "모델 가중치",
+          "router의 expert 선택"
+        ],
+        "uncertainty_ko": "논문이 정의한 FreeToken 고유 기법명으로 저장했으며, 범용 표준 용어로 일반화하지 않는다."
+      }
+    },
+    {
+      "slug": "situated-theory-of-value",
+      "name": "Situated theory of value",
+      "aliases": [
+        "situated values"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.10327-18ecc58e08/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.10327"
+      ],
+      "html_path": "knowledge/concepts/situated-theory-of-value.html",
+      "tags": [
+        "alignment",
+        "anthropology",
+        "values"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "preferentist-value-alignment"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-09-03T13:48:07.500213Z",
+      "updated_at": "2026-09-03T13:48:07.500213Z",
+      "content": {
+        "overview_ko": "value의 의미, 실현 방식과 우선순위가 개인이 놓인 사회문화적 상황에 따라 구성된다고 보는 관점이다.",
+        "why_needed_ko": "추상적이고 보편적인 utility로는 문화·관계·역사 속 human value의 변이를 충분히 표현하지 못한다.",
+        "core_idea_ko": "value를 고정된 보유물이 아니라 특정 상황에서 행위와 사회적으로 인정된 형식이 만드는 의미로 본다.",
+        "steps_ko": [
+          "대상 인간과 문화적 맥락을 특정한다.",
+          "실제 value practice를 관찰한다.",
+          "상황별 해석과 실현 방식을 기록한다.",
+          "변화와 복수의 가치 충돌을 보존한다."
+        ],
+        "formula_or_procedure_ko": "단일 표준 수식이 아니라 contextual interpretation과 social practice를 포함하는 연구 관점이다.",
+        "example_ko": "동일한 fairness 원칙도 지역 공동체와 적용 상황에 따라 구체적 의미와 우선순위가 달라질 수 있다.",
+        "advantages_ko": [
+          "whose values라는 질문을 드러낸다.",
+          "dynamic하고 plural한 value를 표현한다."
+        ],
+        "limitations_ko": [
+          "단일 scalar objective로 조작화하기 어렵다.",
+          "맥락 수집과 참여 절차가 필요하다."
+        ],
+        "changed_components_ko": [
+          "value representation과 평가 참여 방식"
+        ],
+        "unchanged_components_ko": [
+          "가치 판단이 필요한 alignment 문제"
+        ],
+        "uncertainty_ko": "논문은 구체적 alignment algorithm보다 후속 연구 관점을 제안한다."
+      }
+    },
+    {
+      "slug": "state-augmented-box-control-compilation",
+      "name": "State-augmented box control compilation",
+      "aliases": [
+        "상태 확장 상자 제어 컴파일"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.10540-69e8e8e8ce/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.10540"
+      ],
+      "html_path": "knowledge/concepts/state-augmented-box-control-compilation.html",
+      "tags": [
+        "geometry",
+        "rendering",
+        "world-models"
+      ],
+      "content_path": null,
+      "prerequisites": [
+        "executable-world-state"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-09-14T04:15:46.284215Z",
+      "content": {
+        "overview_ko": "방향성 입체 상자와 개체 속성을 카메라에 맞는 식별·의미·운동 맵으로 변환하는 절차다.",
+        "why_needed_ko": "프로그램이 다루기 쉬운 세계 좌표의 기록을 영상 모델이 사용할 공간 조건으로 연결해야 한다.",
+        "core_idea_ko": "투영과 가시성은 결정적으로 계산하고 세부 외형은 생성 모델에 맡긴다.",
+        "steps_ko": [
+          "대상 카메라 지정",
+          "입체 상자 투영",
+          "가시성 처리",
+          "식별·의미·운동 맵 구성"
+        ],
+        "formula_or_procedure_ko": "갱신된 상태와 카메라를 입력받아 상태를 변경하지 않고 제어 맵을 출력한다.",
+        "example_ko": "카메라 이동 때문에 화면에서 움직이는 정지 물체에도 정지 방향 상태를 유지하는 논문 예시다.",
+        "advantages_ko": [
+          "개체 운동과 카메라 운동을 구분한다.",
+          "간단한 상태 표현으로 공간 제어를 제공한다."
+        ],
+        "limitations_ko": [
+          "상자는 자세와 변형의 모든 세부를 표현하지 않는다.",
+          "영상 모델이 조건을 완벽하게 따르는 것은 아니다."
+        ],
+        "changed_components_ko": [
+          "상태에서 렌더링 조건으로의 변환"
+        ],
+        "unchanged_components_ko": [
+          "엔진이 관리하는 원래 세계 상태"
+        ],
+        "uncertainty_ko": "세계 상태를 이해하기 위한 배경 관계는 개념적 의존성 제안이며 외부 독립 검증 관계가 아니다."
+      }
+    },
+    {
+      "slug": "task-routed-audio-distillation",
+      "name": "Task-routed audio distillation",
+      "aliases": [
+        "작업별 분기 음성 증류"
+      ],
+      "sources": [
+        "analysis/arxiv-2609.08936-c24f687cd9/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2609.08936"
+      ],
+      "html_path": "knowledge/concepts/task-routed-audio-distillation.html",
+      "tags": [
+        "audio",
+        "distillation",
+        "flow-matching"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "created_at": "2026-09-14T04:15:46.232863Z",
+      "updated_at": "2026-09-14T04:15:46.232863Z",
+      "content": {
+        "overview_ko": "음성 생성 모델을 증류할 때 과제 성격에 따라 출력 분포 증류와 정답 감독을 나누는 절차다.",
+        "why_needed_ko": "분포상 그럴듯한 소리를 선호하는 교사의 방향이 정확한 음원 분리와 충돌할 수 있다.",
+        "core_idea_ko": "분리 자료는 깨끗한 정답 잠재표현에 회귀하고 나머지 자료는 분리된 분포 증류를 적용한다.",
+        "steps_ko": [
+          "일관성 증류로 학생 초기화",
+          "과제 라벨로 분리 자료 식별",
+          "분리 자료의 감독 회귀",
+          "나머지 자료의 분포 증류"
+        ],
+        "formula_or_procedure_ko": "분리 자료는 학생의 정답 잠재 오차만 최적화하고 가짜 점수 모델 갱신에서는 제외한다.",
+        "example_ko": "혼합된 두 화자 중 한 명만 남겨야 하는 요청에서 혼합 음성으로 되돌아가는 오류를 막으려는 논문 사례다.",
+        "advantages_ko": [
+          "과제에 필요한 입력 충실도를 명시적으로 반영한다.",
+          "적은 단계 추론과 폭넓은 과제를 함께 추구한다."
+        ],
+        "limitations_ko": [
+          "정답 잠재표현과 과제 라벨이 필요하다.",
+          "모든 새로운 편집 과제에 같은 분기가 최적인지는 확인되지 않았다."
+        ],
+        "changed_components_ko": [
+          "학생과 가짜 점수 모델의 과제별 학습 목적"
+        ],
+        "unchanged_components_ko": [
+          "공통 음향 잠재공간과 추론 인터페이스"
+        ],
+        "uncertainty_ko": "분포 불일치는 관찰된 분리 성능 저하에 대한 저자의 해석이며 독립적인 재현은 수행하지 않았다."
+      }
+    },
+    {
+      "slug": "visual-general-intelligence",
+      "name": "Visual General Intelligence",
+      "aliases": [
+        "VGI"
+      ],
+      "sources": [
+        "analysis/arxiv-2608.25924-be83a15774/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2608.25924"
+      ],
+      "html_path": "knowledge/concepts/visual-general-intelligence.html",
+      "tags": [
+        "computer-vision",
+        "general-intelligence",
+        "world-model"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [
+        "continual-visual-learning"
+      ],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-09-03T13:48:07.514022Z",
+      "updated_at": "2026-09-03T13:48:07.514022Z",
+      "content": {
+        "overview_ko": "visual experience에서 world structure를 학습·유지하고 새로운 관찰에 적응해 prediction, discovery와 action으로 일반화하는 연구 agenda다.",
+        "why_needed_ko": "intelligence의 abstraction과 reasoning을 language에만 귀속하지 않고 geometry, motion, persistence와 physical interaction의 역할을 연구해야 한다.",
+        "core_idea_ko": "단일 model보다 generation, reconstruction, spatial memory, continual learning, embodiment와 active perception의 결합 가능성을 탐색한다.",
+        "steps_ko": [
+          "다양한 visual experience에서 structure를 학습한다.",
+          "persistent world knowledge를 유지·수정한다.",
+          "불확실할 때 능동적으로 관찰한다.",
+          "새 환경의 prediction·discovery·action으로 transfer한다."
+        ],
+        "formula_or_procedure_ko": "표준 수식이나 단일 architecture는 제시되지 않으며 복수 연구 경로의 agenda다.",
+        "example_ko": "새 공간에서 필요한 부분을 선택해 관찰하고 3D structure를 갱신한 뒤 안전한 action을 계획한다.",
+        "advantages_ko": [
+          "language로 포착되지 않은 physical structure를 다룬다.",
+          "고정 task를 넘어 continual adaptation을 목표로 한다."
+        ],
+        "limitations_ko": [
+          "통합된 general visual system은 아직 제시되지 않았다.",
+          "단일 benchmark나 합의된 정의가 없다."
+        ],
+        "changed_components_ko": [
+          "visual learning objective, memory, perception-action evaluation"
+        ],
+        "unchanged_components_ko": [
+          "language를 포함한 다른 modality의 유용성"
+        ],
+        "uncertainty_ko": "VGI가 AGI의 경로가 되는지는 열린 연구 질문이다."
+      }
+    }
+  ]
+}

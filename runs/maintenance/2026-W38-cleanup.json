@@ -1,0 +1,241 @@
+{
+  "week": "2026-W38",
+  "retained_completed_weeks": "2026-W31..2026-W38",
+  "http_cutoff_utc_date": "2026-07-27",
+  "initial_project_kib": 203892,
+  "previous_week_final_kib": 203864,
+  "before_cleanup_kib": {
+    ".": 234408,
+    ".DS_Store": 12,
+    ".git": 1328,
+    ".gitignore": 8,
+    ".idea": 28,
+    ".mypy_cache": 18316,
+    ".pytest_cache": 20,
+    ".python-version": 4,
+    ".ruff_cache": 20,
+    ".venv": 136432,
+    "AGENTS.md": 4,
+    "PROJECT_PLAN.md": 28,
+    "README.md": 16,
+    "WEEKLY_RUN.md": 8,
+    "analysis": 2472,
+    "cache": 69084,
+    "catalog": 712,
+    "config": 4,
+    "knowledge": 148,
+    "prompts": 16,
+    "pyproject.toml": 4,
+    "reports": 2044,
+    "runs": 2052,
+    "schemas": 44,
+    "src": 956,
+    "tests": 520,
+    "uv.lock": 128
+  },
+  "after_cleanup_kib": {
+    ".": 215824,
+    ".git": 1328,
+    ".gitignore": 8,
+    ".idea": 28,
+    ".python-version": 4,
+    ".venv": 136432,
+    "AGENTS.md": 4,
+    "PROJECT_PLAN.md": 28,
+    "README.md": 16,
+    "WEEKLY_RUN.md": 8,
+    "analysis": 2456,
+    "cache": 69084,
+    "catalog": 712,
+    "config": 4,
+    "knowledge": 148,
+    "prompts": 16,
+    "pyproject.toml": 4,
+    "reports": 2044,
+    "runs": 1852,
+    "schemas": 44,
+    "src": 956,
+    "tests": 520,
+    "uv.lock": 128
+  },
+  "reclaimed_kib": 18584,
+  "deleted": [
+    {
+      "path": ".DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": ".mypy_cache/.gitignore",
+      "bytes": 34
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.0.db",
+      "bytes": 860160
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.1.db",
+      "bytes": 1220608
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.10.db",
+      "bytes": 958464
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.11.db",
+      "bytes": 782336
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.12.db",
+      "bytes": 573440
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.13.db",
+      "bytes": 946176
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.14.db",
+      "bytes": 925696
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.15.db",
+      "bytes": 589824
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.2.db",
+      "bytes": 987136
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.3.db",
+      "bytes": 696320
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.4.db",
+      "bytes": 1286144
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.5.db",
+      "bytes": 1110016
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.6.db",
+      "bytes": 1183744
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.7.db",
+      "bytes": 614400
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.8.db",
+      "bytes": 684032
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.9.db",
+      "bytes": 1474560
+    },
+    {
+      "path": ".mypy_cache/CACHEDIR.TAG",
+      "bytes": 190
+    },
+    {
+      "path": ".mypy_cache/missing_stubs",
+      "bytes": 52
+    },
+    {
+      "path": ".pytest_cache/.gitignore",
+      "bytes": 37
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "bytes": 191
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "bytes": 302
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "bytes": 6280
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "bytes": 35
+    },
+    {
+      "path": ".ruff_cache/0.16.5/11388345984127646119",
+      "bytes": 956
+    },
+    {
+      "path": ".ruff_cache/0.16.5/11585046676263606439",
+      "bytes": 188
+    },
+    {
+      "path": ".ruff_cache/0.16.5/3429581144275536231",
+      "bytes": 2700
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "bytes": 43
+    },
+    {
+      "path": "analysis/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "analysis/weeks/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/maintenance/author-w38/apodex.yaml",
+      "bytes": 28494
+    },
+    {
+      "path": "runs/maintenance/author-w38/audit.py",
+      "bytes": 5529
+    },
+    {
+      "path": "runs/maintenance/author-w38/dream.yaml",
+      "bytes": 28540
+    },
+    {
+      "path": "runs/maintenance/author-w38/jepa.yaml",
+      "bytes": 29566
+    },
+    {
+      "path": "runs/maintenance/author-w38/resume-before.json",
+      "bytes": 20104
+    },
+    {
+      "path": "runs/maintenance/author-w38/serialize.py",
+      "bytes": 6818
+    },
+    {
+      "path": "runs/maintenance/author-w38/solpi.yaml",
+      "bytes": 28787
+    },
+    {
+      "path": "runs/maintenance/author-w38/validate_build.py",
+      "bytes": 1025
+    },
+    {
+      "path": "runs/maintenance/author-w38/weekly.py",
+      "bytes": 7070
+    },
+    {
+      "path": "runs/maintenance/author-w38/wevis.yaml",
+      "bytes": 28993
+    }
+  ],
+  "expired_http_entries": 0,
+  "expired_interim_reports": [],
+  "unfinished_runs": [],
+  "preserved_uncertain": [],
+  "retained": {
+    "venv": "uv execution environment",
+    "cache/documents": "original source, provenance and normalized documents",
+    "cache/analysis": "validation and resume cache",
+    "cache/http": "retrieved_at is within the last eight completed-week retention window",
+    "formal_artifacts": "analysis, catalogs, knowledge, formal reports/runs and source/config/schema/fixtures preserved"
+  },
+  "over_1gb": false,
+  "increase_over_200mb": false
+}

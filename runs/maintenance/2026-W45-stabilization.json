@@ -1,0 +1,7 @@
+{
+  "first_repeat_changed": [
+    "reports/2026-W45/index.html",
+    "runs/2026-W45.json"
+  ],
+  "reason": "첫 통합 재실행에서 뉴스가 추가한 개념이 주간 index의 전체 개념 목록에 포함됐고 그 출력 해시가 실행 기록에 반영됐어. 다음 --resume에서는 947개 파일 해시가 모두 동일해."
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.39633",
+  "analysis_sha256": "40f028d9869515194b17e51787c933b3b6d57dc584bca84d4a602c2902f194a8",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Intrinsic feature-moment regularization",
+      "aliases": [
+        "내부 특징 모멘트 정규화"
+      ],
+      "tags": [
+        "generation",
+        "distillation"
+      ],
+      "content": {
+        "overview_ko": "생성기의 평균 가중치 사본에서 얻은 특징 평균과 표준편차를 참조 자료에 맞추는 훈련 제약이다.",
+        "why_needed_ko": "학습된 점수 근사만으로 유한 훈련에서 모든 통계가 충분히 맞춰지지 않을 수 있다.",
+        "core_idea_ko": "전체 분포 정합 신호를 유지한 채 명시적인 특징 통계를 보완한다.",
+        "steps_ko": [
+          "현재 특징과 과거 큐를 모은다.",
+          "평균과 좌표별 표준편차 차이를 계산한다.",
+          "현재 표본 경로로 생성기를 갱신한다."
+        ],
+        "formula_or_procedure_ko": "특징 평균 차이의 제곱과 좌표별 표준편차 차이의 제곱을 합한다.",
+        "example_ko": "학습용 예시로 생성 특징의 중심이 참조보다 치우치거나 퍼짐이 좁을 때 두 항이 서로 다른 보정 신호를 제공한다.",
+        "advantages_ko": [
+          "외부 특징 인코더를 추가하지 않는다.",
+          "추론에 훈련용 큐를 쓰지 않는다."
+        ],
+        "limitations_ko": [
+          "전체 분포나 모든 조건의 통계를 맞추지 않는다.",
+          "과거 큐에 시간 차이가 있다."
+        ],
+        "changed_components_ko": [
+          "훈련 목적",
+          "특징 통계 큐"
+        ],
+        "unchanged_components_ko": [
+          "전체 DMD 보정 유지"
+        ],
+        "uncertainty_ko": "이론의 가우스 성분을 직접 추정하는 손실로 해석하면 안 된다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Implication for training.",
+          "source": "huggingface_markdown",
+          "excerpt": "Exact DMD already contains both components. In practice, its learned score estimates and finite training need not align all statistics accurately. The decomposition identifies moments as quantities that can be constrained explicitly, while the residual explains why moment matching alone is insufficient. We therefore keep the full DMD correction and add a loss on feature means and standard deviations. Features from the generator’s EMA copy provide a shared representation without introducing an external encoder. This is an additional feature-space objective motivated by the decomposition, not a separate estimate of its sample-space Gaussian or residual component. The ablations in [](https://arxiv.org/html/2610.39633#S5.SS3 \"5.3 Key Ablations ‣ 5 Experiments ‣ Intrinsic Distribution Matching\") test whether this explicit constraint improves generation.",
+          "line_start": 122,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Matching feature moments.",
+          "source": "huggingface_markdown",
+          "excerpt": "This is the squared 2-Wasserstein distance between the diagonal Gaussians \\mathcal{N}(\\mu_{i}^{\\phi},\\diag(\\nu_{i}^{\\phi})); it is non-negative and vanishes exactly when their feature means and per-coordinate standard deviations match. At the feature level, the mean term shifts the average toward the reference mean, while the standard-deviation term adjusts the spread around that average. These roles are explicit in the empirical gradient in [Prop. B.20](https://arxiv.org/html/2610.39633#A2.Thmtheorem20 \"Proposition B.20 (Gradient of the Feature-Moment Loss) . ‣ Fixed-feature updates. ‣ B.6 Gradient of the Feature-Moment Loss ‣ Appendix B Theoretical Proofs ‣ Intrinsic Distribution Matching\"). Their effect on images is mediated by the fixed EMA feature Jacobian and the generator, so the objective does not prescribe a pixel-wise correction. A nonlinear feature map can capture properties not determined by raw-sample means and covariances. Matching its moments therefore constrains statistics in a learned representation. The loss still uses only pooled feature means and per-coordinate st",
+          "line_start": 171,
+          "line_end": 180,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "전체 점수 보정에 내부 특징의 저차 통계 정합을 추가한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

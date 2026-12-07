@@ -1,0 +1,185 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.33439",
+  "analysis_sha256": "6f91236bd016f999adf23993fdc98d9648b3938edf4d2ac88a85bd57c202ce6d",
+  "problem": {
+    "value": "long-horizon agent execution",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Raven, The Harness Of Harnesses , an open-source multi-agent ecosystem that treats each executable model–harness pair as a unit of composition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 623,
+        "line_end": 787,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "method": {
+    "value": "host-mediated harness composition",
+    "evidence": [
+      {
+        "section_order": 23,
+        "section_title": "3 Multi-Agent Collaboration",
+        "source": "arxiv_html",
+        "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 1641,
+        "line_end": 1705,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "research_type": {
+    "value": "agent harness system",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Raven, The Harness Of Harnesses , an open-source multi-agent ecosystem that treats each executable model–harness pair as a unit of composition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 623,
+        "line_end": 787,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "agent orchestration",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "scientific task execution",
+      "evidence": [
+        {
+          "section_order": 146,
+          "section_title": "Higher Task Success with Lower Resource Use.",
+          "source": "arxiv_html",
+          "excerpt": "Raven-Oncall solves 14 of the 17 scientific tasks with Claude Opus 5 , compared with 11 for Claude Code",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5884,
+          "line_end": 5901,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "artifact dependency graph",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "harness evolution",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "4 Agent Harness Self-Evolution",
+          "source": "arxiv_html",
+          "excerpt": "Harness self-evolution seeks to improve the execution policy surrounding a frozen language model.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2695,
+          "line_end": 2723,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "MAOB",
+      "evidence": [
+        {
+          "section_order": 99,
+          "section_title": "7.1.1 The Multi-Agent Orchestration Benchmark",
+          "source": "arxiv_html",
+          "excerpt": "a suite of 140 140 requests modeled on occupational tasks",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 4706,
+          "line_end": 4715,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Exact Match",
+      "evidence": [
+        {
+          "section_order": 116,
+          "section_title": "Exact Graph Agreement.",
+          "source": "arxiv_html",
+          "excerpt": "Raven achieves an Exact Match rate of 0.711 0.711 , compared with 0.607 0.607 for the strongest baseline, a 10.4 10.4 -percentage-point improvement.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5135,
+          "line_end": 5149,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "planning-only orchestration evaluation",
+      "evidence": [
+        {
+          "section_order": 112,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "The submitted graph is captured and scored without dispatching workers.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5086,
+          "line_end": 5096,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ]
+}

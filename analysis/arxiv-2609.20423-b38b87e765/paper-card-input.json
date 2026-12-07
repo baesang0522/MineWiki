@@ -1,0 +1,278 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.20423",
+  "analysis_sha256": "1373d386c18b42c2b2d600397a3eb7b32a884d231bebe536310c70a1b7e0574a",
+  "problem": {
+    "value": "문서 파서의 데이터 범위와 잔여 약점의 불일치",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Expanding empirical support and increasing exposure to existing support are distinct interventions. Collecting, retrieving, or synthesizing records expands empirical support, whereas replaying or reweighting existing records changes their exposure.",
+        "line_start": 341,
+        "line_end": 362,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 35,
+        "section_title": "Coverage and residual diagnosis.",
+        "source": "arxiv_html",
+        "excerpt": "New data require an audited failure pattern and insufficient existing supervision; groups with enough data but persistent errors may instead need more training.",
+        "line_start": 795,
+        "line_end": 840,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "method": {
+    "value": "Residual-audited target-token allocation",
+    "evidence": [
+      {
+        "section_order": 28,
+        "section_title": "3.3 Stage II: Capability Diagnosis and Targeted Refinement",
+        "source": "arxiv_html",
+        "excerpt": "A held-out allocation probe, 𝒟 probe \\mathcal{D}_{\\mathrm{probe}} , estimates group-level weaknesses and is excluded from training, mining, and final benchmark evaluation. Pages and derived crops stay within the same content split.",
+        "line_start": 702,
+        "line_end": 716,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 35,
+        "section_title": "Coverage and residual diagnosis.",
+        "source": "arxiv_html",
+        "excerpt": "New data require an audited failure pattern and insufficient existing supervision; groups with enough data but persistent errors may instead need more training.",
+        "line_start": 795,
+        "line_end": 840,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 18,
+        "section_title": "Source allocation and token accounting.",
+        "source": "arxiv_html",
+        "excerpt": "Thus a stream of shorter targets requires more record draws to supply the same token share.",
+        "line_start": 544,
+        "line_end": 575,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "문서 파싱 학습 알고리즘",
+    "evidence": [
+      {
+        "section_order": 45,
+        "section_title": "3.4.2 Backbones, Output Representation, and Training Controls",
+        "source": "arxiv_html",
+        "excerpt": "Stage I updates the full model, whereas Stage II freezes the visual encoder and refines the language model from a Stage I checkpoint of the same model size.",
+        "line_start": 987,
+        "line_end": 1040,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "End-to-end document parsing",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "WeVisDoc-4B establishes a new state of the art among the compared end-to-end specialists, achieving 95.38 Overall and improving the previous leading result by 0.64 points.",
+          "line_start": 1108,
+          "line_end": 2434,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Fixed visual-structural clusters",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "Visual–structural representation.",
+          "source": "arxiv_html",
+          "excerpt": "After fitting, clusters are indexed by k k and their centers and transform are frozen. Training, probe, and new records are assigned to the nearest center without refitting.",
+          "line_start": 776,
+          "line_end": 794,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "Semantic HTML compiler",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "Dual compilation from semantic HTML.",
+          "source": "arxiv_html",
+          "excerpt": "One compilation path renders the image and node geometry, while another traverses the same tree to produce element labels, reading-order Markdown, HTML tables, and source LaTeX. Shared identifiers align image regions and structured targets, yielding exact supervision from the generating source.",
+          "line_start": 630,
+          "line_end": 643,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "OmniDocBench",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "WeVisDoc-4B establishes a new state of the art among the compared end-to-end specialists, achieving 95.38 Overall and improving the previous leading result by 0.64 points.",
+          "line_start": 1108,
+          "line_end": 2434,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "PureDocBench",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "WeVisDoc-4B establishes the highest reported Avg 3 \\mathrm{Avg}_{3} at 75.54, exceeding the leading broad-domain baseline, Qwen3.5-122B-A10B, by 1.43 points. It also achieves the highest Overall scores on Clean (79.81) and Digital Degraded (77.74), while its 69.08 on Real Degraded advances the previous end-to-end state of the art by 1.44 points.",
+          "line_start": 1108,
+          "line_end": 2434,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [
+    {
+      "value": "Stage I",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.3 Effect of Stage II Capability-Aware Refinement",
+          "source": "arxiv_html",
+          "excerpt": "4B Stage I: broad coverage 94.22 79.32 75.19 65.05 73.19 4B Stage II: capability-aware refinement 95.38 79.81 77.74 69.08 75.54",
+          "line_start": 2435,
+          "line_end": 2517,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Overall",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "WeVisDoc-4B establishes a new state of the art among the compared end-to-end specialists, achieving 95.38 Overall and improving the previous leading result by 0.64 points.",
+          "line_start": 1108,
+          "line_end": 2434,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "ROEdit",
+      "evidence": [
+        {
+          "section_order": 51,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "ROEdit is reported separately and does not enter Overall.",
+          "line_start": 1076,
+          "line_end": 1099,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "추가 정제 단계 전체가 두 평가의 보고 점수를 높인다.",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.3 Effect of Stage II Capability-Aware Refinement",
+          "source": "arxiv_html",
+          "excerpt": "4B Stage I: broad coverage 94.22 79.32 75.19 65.05 73.19 4B Stage II: capability-aware refinement 95.38 79.81 77.74 69.08 75.54",
+          "line_start": 2435,
+          "line_end": 2517,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "개별 자료 개입의 효과를 분리하지 않았다.",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.3 Effect of Stage II Capability-Aware Refinement",
+          "source": "arxiv_html",
+          "excerpt": "Stage II nevertheless combines continued optimization, residual-aware allocation, curated hard examples, targeted additions, and replay, so this comparison does not isolate the contribution of any individual component.",
+          "line_start": 2435,
+          "line_end": 2517,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ]
+}

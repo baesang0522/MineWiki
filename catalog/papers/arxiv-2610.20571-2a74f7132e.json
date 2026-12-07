@@ -1,0 +1,274 @@
+{
+  "stable_id": "arxiv:2610.20571",
+  "title": "Any Time, Any Space: A World-State-Centric Framework for Agentic Video Generation",
+  "problem": "비연속 영상의 공간·시간 연속성",
+  "method": "장면·사건 기억 조회 및 검증 후 상태 반영",
+  "components": [
+    "scene-event memory"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "conclusions": [
+    "재시도 감소와 총시간 증가의 절충"
+  ],
+  "limitations": [
+    "동기화 목표 영상 없는 사건 평가"
+  ],
+  "concept_ids": [
+    "validation-gated-scene-event-memory"
+  ],
+  "referenced_dois": [
+    "10.1109/34.88573",
+    "10.1109/cvpr52729.2023.02161",
+    "10.1109/cvpr52733.2024.00698",
+    "10.1109/cvpr52733.2024.02060",
+    "10.1109/cvpr52734.2025.00245",
+    "10.1109/cvpr52734.2025.01757",
+    "10.1109/iccv51070.2023.01462",
+    "10.1145/3610548.3618184",
+    "10.1145/3680528.3687614",
+    "10.48550/arxiv.2204.03458",
+    "10.48550/arxiv.2205.15868",
+    "10.48550/arxiv.2209.14792",
+    "10.48550/arxiv.2210.02303",
+    "10.48550/arxiv.2305.14330",
+    "10.48550/arxiv.2309.15091",
+    "10.48550/arxiv.2310.12190",
+    "10.48550/arxiv.2311.16933",
+    "10.48550/arxiv.2312.14125",
+    "10.48550/arxiv.2403.13248",
+    "10.48550/arxiv.2406.16260",
+    "10.48550/arxiv.2408.06072",
+    "10.48550/arxiv.2408.11788",
+    "10.48550/arxiv.2410.13720",
+    "10.48550/arxiv.2505.24862",
+    "10.48550/arxiv.2512.07802",
+    "10.48550/arxiv.2601.03655"
+  ],
+  "referenced_arxiv_ids": [
+    "2012.02190",
+    "2103.15595",
+    "2204.03458",
+    "2205.15868",
+    "2209.14792",
+    "2210.02303",
+    "2210.03629",
+    "2303.13439",
+    "2304.08818",
+    "2305.14330",
+    "2305.18247",
+    "2305.18264",
+    "2308.04079",
+    "2309.15091",
+    "2310.12190",
+    "2311.16933",
+    "2311.17982",
+    "2312.14125",
+    "2401.01256",
+    "2401.09047",
+    "2401.12945",
+    "2403.13248",
+    "2403.14773",
+    "2406.09394",
+    "2406.16260",
+    "2408.06072",
+    "2408.09787",
+    "2408.11788",
+    "2409.02048",
+    "2410.13720",
+    "2412.02259",
+    "2501.12387",
+    "2503.03751",
+    "2503.07314",
+    "2503.11651",
+    "2504.04907",
+    "2505.23734",
+    "2505.24862",
+    "2506.05284",
+    "2506.05327",
+    "2507.07982",
+    "2509.15130",
+    "2509.19297",
+    "2509.21657",
+    "2509.23402",
+    "2510.01183",
+    "2512.07802",
+    "2512.15716",
+    "2512.19539",
+    "2601.03655",
+    "2601.05172",
+    "2604.14025",
+    "2604.14268",
+    "2604.21915",
+    "2604.24764",
+    "2605.26115",
+    "2605.26525",
+    "2606.09828",
+    "2606.11129",
+    "2608.19567",
+    "2609.01740"
+  ],
+  "evidence_locations": [
+    "Appendix C Memory Construction and Query (318-333)",
+    "Experimental Setup (137-154)",
+    "Main Results (155-174)",
+    "Observation Registration and State Update (106-128)",
+    "Source-grounded Diagnostic Evaluator (274-285)",
+    "Two-Stage Memory: Scene and Event Memory (79-97)"
+  ],
+  "published_date": "2026-10-14",
+  "doi": null,
+  "arxiv_id": "2610.20571",
+  "tasks": [
+    "historical event recapture"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.20571-2a74f7132e/paper-analysis.json",
+  "html_path": "reports/2026-W42/papers/arxiv-2610.20571-2a74f7132e.html",
+  "source_analysis_sha256": "8aa9f1b30cbc9265c411b527bce55aafaff4bda7adcaade6d46ce9123681a23f",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "영상 생성 에이전트 시스템 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 18,
+        "section_title": "Source-grounded Diagnostic Evaluator",
+        "source": "huggingface_markdown",
+        "excerpt": "It does not receive a synchronized target video.",
+        "line_start": 274,
+        "line_end": 285,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 5,
+        "section_title": "Two-Stage Memory: Scene and Event Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "Later accepted observations are registered to that frame and merged as static point-cloud evidence with dynamic regions excluded.",
+        "line_start": 79,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "Two-Stage Memory: Scene and Event Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "The memory retains frame-local dynamic evidence rather than an identity-resolved motion model",
+        "line_start": 79,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 11,
+        "section_title": "Main Results",
+        "source": "huggingface_markdown",
+        "excerpt": "retries fall from 1.00 to 0.54 per shot and retry-adjusted delivery time declines from 359 to 339 seconds per shot. Per-story runtime rises from 51.9 to 64.9 minutes, memory overhead reaches 98 seconds per shot, and throughput falls from 7.28 to 6.21 shots per hour.",
+        "line_start": 155,
+        "line_end": 174,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 18,
+        "section_title": "Source-grounded Diagnostic Evaluator",
+        "source": "huggingface_markdown",
+        "excerpt": "It does not receive a synchronized target video.",
+        "line_start": 274,
+        "line_end": 285,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 23,
+        "section_title": "Appendix C Memory Construction and Query",
+        "source": "huggingface_markdown",
+        "excerpt": "Merging them into a single undifferentiated history would make a visually similar frame eligible even when it belongs to the wrong occurrence.",
+        "line_start": 318,
+        "line_end": 333,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 5,
+        "section_title": "Two-Stage Memory: Scene and Event Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "Later accepted observations are registered to that frame and merged as static point-cloud evidence with dynamic regions excluded.",
+        "line_start": 79,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "Two-Stage Memory: Scene and Event Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "The memory retains frame-local dynamic evidence rather than an identity-resolved motion model",
+        "line_start": 79,
+        "line_end": 97,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "Observation Registration and State Update",
+        "source": "huggingface_markdown",
+        "excerpt": "If registration fails, the clip remains usable as film but cannot update state.",
+        "line_start": 106,
+        "line_end": 128,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 10,
+        "section_title": "Experimental Setup",
+        "source": "huggingface_markdown",
+        "excerpt": "Methods within each backbone block share the generator, prompt package, duration budget, and aggregation protocol.",
+        "line_start": 137,
+        "line_end": 154,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  }
+}

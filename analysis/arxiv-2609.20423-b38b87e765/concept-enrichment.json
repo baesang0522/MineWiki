@@ -1,0 +1,106 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.20423",
+  "analysis_sha256": "1373d386c18b42c2b2d600397a3eb7b32a884d231bebe536310c70a1b7e0574a",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Residual-audited target-token allocation",
+      "aliases": [
+        "잔여 오류 검토 기반 출력 토큰 배분"
+      ],
+      "tags": [
+        "data",
+        "parsing",
+        "training"
+      ],
+      "content": {
+        "overview_ko": "모델의 남은 오류와 실제 자료 지원을 확인한 뒤 학습 출력 토큰의 몫을 조정하는 데이터 배분 방식이다.",
+        "why_needed_ko": "레코드 수가 같아도 정답 길이가 달라 학습 노출이 다르고 큰 오류가 항상 자료 부족을 뜻하지 않는다.",
+        "core_idea_ko": "새 자료로 지원을 넓히는 개입과 기존 자료의 반복 노출을 늘리는 개입을 분리한다.",
+        "steps_ko": [
+          "독립 진단 자료에서 군집별 오류를 측정한다.",
+          "정답 신뢰성과 실제 지원 부족을 검토한다.",
+          "필요한 새 자료만 추가한다.",
+          "출력 토큰 몫을 제한 범위 안에서 조정한다.",
+          "길이 보정으로 레코드 추출 확률을 정한다."
+        ],
+        "formula_or_procedure_ko": "원하는 토큰 몫을 스트림의 평균 유효 정답 길이로 나눈 뒤 정규화하면 레코드 선택 확률을 얻는다.",
+        "example_ko": "교육용 예시로 짧은 수식 자료와 긴 페이지에 같은 토큰 몫을 주려면 수식 레코드를 더 자주 뽑아야 한다.",
+        "advantages_ko": [
+          "자료 크기와 실제 학습 노출을 구분한다.",
+          "정답 오류를 어려운 예제로 과잉 학습하는 일을 줄이려 한다."
+        ],
+        "limitations_ko": [
+          "진단 자료와 군집 표현에 의존한다.",
+          "전체 추가 학습 효과와 배분만의 효과는 별도 대조가 필요하다."
+        ],
+        "changed_components_ko": [
+          "데이터 풀의 검증된 지원",
+          "학습 토큰 혼합 비율"
+        ],
+        "unchanged_components_ko": [
+          "같은 모델 규모 안의 기본 아키텍처와 출력 표현"
+        ],
+        "uncertainty_ko": "고정 예산은 추가 단계 내부의 예산이며 전후 체크포인트의 총 학습량이 같다는 뜻은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "Coverage and residual diagnosis.",
+          "source": "arxiv_html",
+          "excerpt": "New data require an audited failure pattern and insufficient existing supervision; groups with enough data but persistent errors may instead need more training.",
+          "line_start": 795,
+          "line_end": 840,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Supervision and training exposure.",
+          "source": "arxiv_html",
+          "excerpt": "Only target tokens included in the loss count toward L i L_{i} ; input tokens, padding, and discarded target positions do not.",
+          "line_start": 438,
+          "line_end": 468,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "Source allocation and token accounting.",
+          "source": "arxiv_html",
+          "excerpt": "Thus a stream of shorter targets requires more record draws to supply the same token share.",
+          "line_start": 544,
+          "line_end": 575,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "3.3.4 Training Rebalancing after Targeted Data Addition",
+          "source": "arxiv_html",
+          "excerpt": "Reallocation holds the Stage II token budget B 2 B_{2} fixed, not the cumulative training of both checkpoints. Stage-wise experiments assess the complete Stage II training procedure rather than isolating rebalancing under equal total training budgets.",
+          "line_start": 885,
+          "line_end": 949,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "confidence": 0.92,
+      "paper_relation": "introduces",
+      "paper_relation_description": "데이터 부족 여부를 검토한 잔여 오류를 출력 토큰 배분과 연결한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

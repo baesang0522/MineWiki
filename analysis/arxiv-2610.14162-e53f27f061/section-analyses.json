@@ -1,0 +1,291 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 7,
+          "section_title": "3 Next-Concept Modeling",
+          "summary_ko": "이 논문의 개념은 사람이 문장에 붙인 주제나 지식 그래프 노드가 아니다. 코드 계층의 거친 부분이 전달하는 정보라는 정의를 사용한다. 따라서 어떤 코드가 특정 의미와 완벽히 대응한다는 해석은 별도 분석이 필요하다. 텍스트를 복원하는 토크나이저를 먼저 배우고 생성기를 나중에 학습한다는 순서도 이 정의와 맞물린다. 해석 가능한 개념 라벨을 출력하는 모델이라고 생각하면 논문의 목적을 잘못 이해하게 된다. 핵심은 의미 이름을 찾는 것이 아니라 적은 단계로 생성하기 좋은 표현의 계층을 만드는 데 있다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3 Next-Concept Modeling",
+              "source": "huggingface_markdown",
+              "excerpt": "The term _concept_ here refers to the information carried by the coarse levels of the hierarchy.",
+              "line_start": 78,
+              "line_end": 83,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "3 Next-Concept Modeling",
+              "source": "huggingface_markdown",
+              "excerpt": "We first train a multiscale residual VQ tokenizer to represent text at progressively finer levels of detail, then freeze it and train a transformer to generate the hierarchy.",
+              "line_start": 78,
+              "line_end": 83,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 Multiscale Residual Tokenization",
+          "summary_ko": "앞층이 이미 설명한 정보는 누적 복원에 남고 다음 층은 아직 설명되지 않은 차이를 맡는다. 그래서 모든 층이 같은 문장을 독립적으로 재생성하는 방식이 아니다. 층마다 길이가 달라 거친 정보와 세밀한 정보의 역할이 나뉘고, 각 기여는 전체 길이로 변환돼 합쳐진다. 이 과정의 성공에는 코드북이 충분한 표현력을 갖고 디코더가 부분 복원을 잘 사용할 수 있어야 한다. 완벽한 무손실 압축을 가정하지 않기 때문에 토크나이저 품질을 별도의 실험으로 확인하는 것이 필요하다. 생성기의 성능만으로 모든 오류 원인을 설명할 수 없다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "3.3 Multiscale Residual Tokenization",
+              "source": "huggingface_markdown",
+              "excerpt": "Starting from z^{(0)}=z and \\hat{z}^{(0)}=0, each level quantizes the residual left by the preceding levels.",
+              "line_start": 114,
+              "line_end": 131,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 61,
+              "section_title": "Tokenizer Failure Cases.",
+              "source": "huggingface_markdown",
+              "excerpt": "summarizes representative errors, including substitutions of named entities and numerals, as well as errors in diacritics, usernames, markup, and word boundaries.",
+              "line_start": 551,
+              "line_end": 556,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "Nested dropout.",
+          "summary_ko": "뒤의 정밀한 코드가 모든 정보를 맡을 수 있다면 앞층은 생성 과정에서 별 도움이 되지 않을 수 있다. 중첩 드롭아웃은 앞의 일부 층만 남긴 상태에서도 복원을 요구해 이런 편중을 줄인다. 임의의 코드 몇 개를 독립적으로 지우는 규칙과 달리 계층의 앞부분이라는 구조를 유지한다. 이 때문에 앞층부터 진행하는 생성 순서와 표현 학습 목표가 연결된다. 다만 유용한 부분 표현을 유도한다는 목적과 모든 앞층이 인간에게 자연스러운 문장으로 해석된다는 보장은 다르다. 중간 출력을 볼 때도 완성 문장과 같은 품질 기준을 곧바로 적용하지 않는 편이 정확하다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "Nested dropout.",
+              "source": "huggingface_markdown",
+              "excerpt": "This encourages earlier levels to capture meaningful information rather than relying on finer levels to carry it.",
+              "line_start": 132,
+              "line_end": 139,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "3 Next-Concept Modeling",
+              "source": "huggingface_markdown",
+              "excerpt": "At each level, the transformer predicts all codes in parallel, conditioned on the cumulative reconstruction of earlier levels.",
+              "line_start": 78,
+              "line_end": 83,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "3 Next-Concept Modeling",
+              "source": "huggingface_markdown",
+              "excerpt": "The term _concept_ here refers to the information carried by the coarse levels of the hierarchy.",
+              "line_start": 78,
+              "line_end": 83,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 13,
+          "section_title": "Conditioning Corruption.",
+          "summary_ko": "학습에서 정답 앞층만 보고 배운 생성기는 실제 생성에서 앞층 코드가 틀렸을 때 쉽게 흔들릴 수 있다. 조건 코드 일부를 다른 코드로 바꾸는 학습은 이 차이를 줄이려는 장치다. 중요한 구분은 예측해야 할 레이블은 그대로 두고 입력 조건을 손상시킨다는 점이다. 모델에게 틀린 답을 정답처럼 가르치는 과정이 아니다. 이런 교란의 수준은 너무 약해도 강해도 문제가 될 수 있어 구성요소 실험으로 확인할 대상이다. 오류 누적을 줄이는 목적이 있지만 모든 잘못된 거친 계획을 뒷층이 반드시 고친다는 보증은 없다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "Conditioning Corruption.",
+              "source": "huggingface_markdown",
+              "excerpt": "To improve robustness to accumulating VQ code errors during generation, we train with a fraction of conditioning codes replaced by other codes from the same level’s codebook, keeping the ground-truth codes intact as labels.",
+              "line_start": 144,
+              "line_end": 153,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 63,
+              "section_title": "Appendix I Limitations & Future Work",
+              "source": "huggingface_markdown",
+              "excerpt": "Generations are generally fluent but exhibit occasional artifacts at coarse-level transitions, presenting another opportunity to further improve NCM.",
+              "line_start": 581,
+              "line_end": 584,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 17,
+          "section_title": "4.2 Unconditional Generation",
+          "summary_ko": "생성 퍼플렉서티는 참조 언어 모델이 출력 문장을 얼마나 그럴듯하게 보는지에 관한 지표다. 빈번하고 평범한 표현만 내면 값이 좋아질 수 있어 다양성 지표를 함께 확인한다. 이 논문도 단어 엔트로피를 같이 보고 유사한 다양성의 기준 모델과 비교한다. 따라서 낮은 값 하나만 가져와 문장의 사실성이나 유용성이 완전히 우월하다고 결론 내리면 안 된다. 참조 모델과 데이터 분포에 따라 평가가 달라질 수 있고, 번역이나 요약의 사용자 목적은 별도 조건 지표로 확인해야 한다. 지표의 정의와 비교 조건을 보존하는 것이 숫자 자체보다 중요할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 17,
+              "section_title": "4.2 Unconditional Generation",
+              "source": "huggingface_markdown",
+              "excerpt": "We report mean per-sample unigram entropy (H) alongside Gen. PPL, since lower Gen. PPL can be obtained by reducing sample diversity",
+              "line_start": 182,
+              "line_end": 187,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 15,
+              "section_title": "4 Experiments",
+              "source": "huggingface_markdown",
+              "excerpt": "We train a separate tokenizer and generator for each dataset.",
+              "line_start": 158,
+              "line_end": 175,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 19,
+          "section_title": "4.4 Reasoning",
+          "summary_ko": "스도쿠에서는 모든 칸이 행·열·상자의 규칙을 동시에 만족해야 완성된 답이다. 앞에서 맞아 보이는 선택이 뒤의 제약을 막을 수 있어서 전역 구조를 반복적으로 다듬는 생성 경로가 유리할 가능성이 있다. 저자는 완성 보드 비율로 결과를 보고하므로 일부 칸을 맞혔다고 성공 처리하지 않는다. 그러나 이것은 특정 전용 자료와 모델 규모에서 수행한 실험이다. 자연어 추론이나 도구 사용의 장기 계획까지 같은 성능 관계가 유지되는지는 별도의 질문이다. 이 절의 가치는 병렬 계층 생성이 어떤 종류의 제약 문제에 맞을 수 있는지 보여 주는 데 있다.",
+          "evidence": [
+            {
+              "section_order": 19,
+              "section_title": "4.4 Reasoning",
+              "source": "huggingface_markdown",
+              "excerpt": "We evaluate NCM on Sudoku, a reasoning task in which every cell of the solution must satisfy the row, column, and box constraints at once.",
+              "line_start": 211,
+              "line_end": 218,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 19,
+              "section_title": "4.4 Reasoning",
+              "source": "huggingface_markdown",
+              "excerpt": "Ours NCM 25M 12 99.5 96.5 86.1",
+              "line_start": 211,
+              "line_end": 218,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 63,
+              "section_title": "Appendix I Limitations & Future Work",
+              "source": "huggingface_markdown",
+              "excerpt": "Our main experiments use generators of roughly 100 M parameters, and our scaling study extends to 725 M parameters on LM1B.",
+              "line_start": 581,
+              "line_end": 584,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 24,
+          "section_title": "Inference Efficiency.",
+          "summary_ko": "모델 한 번 호출의 비용은 입력 위치 수와 구조에 따라 다르다. NCM의 초기 층은 적은 코드만 처리하므로 호출 횟수 감소 외에도 단계당 비용 감소가 있다. 반대로 별도 복원기와 선택 절차의 비용을 무시하면 효율을 과장할 수 있다. 논문은 실제 장비에서 배치 생성 시간을 측정해 호출 수 지표를 보완한다. 이 장비 조건과 배치 크기가 바뀌면 상대적인 가속도 달라질 수 있다. 또한 다중 후보를 만들어 선택하는 설정은 기본 샘플링보다 계산을 더 쓰므로 품질 향상과 비용을 같은 행에서 읽어야 한다.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "Inference Efficiency.",
+              "source": "huggingface_markdown",
+              "excerpt": "NCM, on the other hand, processes very few tokens at the coarse levels of its hierarchy, saving compute at these early steps.",
+              "line_start": 239,
+              "line_end": 242,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 24,
+              "section_title": "Inference Efficiency.",
+              "source": "huggingface_markdown",
+              "excerpt": "We benchmark end-to-end wall-clock time for generating 1{,}024 sequences at batch size 16 on a single NVIDIA H100 SXM 80GB GPU",
+              "line_start": 239,
+              "line_end": 242,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 22,
+              "section_title": "Test-Time Scaling.",
+              "source": "huggingface_markdown",
+              "excerpt": "We generate multiple candidates and use minimum Bayes risk (MBR) decoding",
+              "line_start": 227,
+              "line_end": 236,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2611.08376",
+  "analysis_sha256": "e1cbad0be2ca96c0f4839f3143ce506d0216036a9c81d34cb7125d761da96762",
+  "problem": {
+    "value": "고정 크기 기억에서는 행별 에너지 불균형과 기록 간 간섭이 유효한 검색 능력을 제한한다.",
+    "evidence": [
+      {
+        "section_order": 12,
+        "section_title": "Proposition 3.4(Stationary row-energy law).",
+        "source": "huggingface_markdown",
+        "excerpt": "Under the standard (unweighted) readout {\\bm{o}}_{t}={\\bm{q}}_{t}{\\bm{S}}_{t}, rows with large stationary RMS {\\rho}_{j} dominate the inner product with {\\bm{q}}_{t} and mask low-energy, fast-decaying channels. To characterize how a per-channel query gain {\\bm{\\gamma}}_{t}\\in\\mathbb{R}^{1\\times{d_{k}}} remedies this imbalance, consider an associative retrieval setting in which a key-value pair ({\\bm{k}}_{t-\\ell},\\hat{\\bm{v}}_{t-\\ell}) was written at timestep t-\\ell and the model queries {\\bm{S}}_{t} at timestep t along {\\bm{q}}_{t}={\\bm{k}}_{t-\\ell} to recover \\hat{\\bm{v}}_{t-\\ell}; we refer to the elapsed timestep count \\ell\\geq 1 as the _retrieval lag_.",
+        "line_start": 114,
+        "line_end": 125,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "method": {
+    "value": "게이트 민감도에 따라 저차원 용량을 배정하고 질의별 읽기 가중치로 상태 행의 기여를 조절한다.",
+    "evidence": [
+      {
+        "section_order": 22,
+        "section_title": "4.1 Low-Rank Gating and Matched-Filter Readout",
+        "source": "huggingface_markdown",
+        "excerpt": "While GDN-2 already parameterizes the decay and output gates (f,g) in low rank, it uses dense d\\times d matrices for the erase and write gates (b,w) to provide full channel-wise flexibility. However, [Propositions 3.1](https://arxiv.org/html/2611.08376#S3.Thmtheorem1 \"Proposition 3.1 (State sensitivity to erase and write gates). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\") and[3.3](https://arxiv.org/html/2611.08376#S3.Thmtheorem3 \"Remark 3.3 (Regularization of oblique erase variance by low-rank projections). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\") establish that a low-rank bottleneck on {\\bm{b}}_{t} suffices to preserve the channel-wise erase control of GDN-2 along the active key subspace while projecting out the oblique erase variance \\|{\\bm{s}}_{t}\\|_{2}^{2} that inflates the state-transition spectral norm above 1, wh",
+        "line_start": 212,
+        "line_end": 227,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      },
+      {
+        "section_order": 23,
+        "section_title": "Rank Allocation and Hardware Alignment.",
+        "source": "huggingface_markdown",
+        "excerpt": "We set the bottleneck ranks (r_{f},r_{b},r_{g},r_{w},r_{q}) in ([9](https://arxiv.org/html/2611.08376#S4.E9 \"Equation 9 ‣ 4.1 Low-Rank Gating and Matched-Filter Readout ‣ 4 Muir ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) to satisfy two constraints: (i) motivated by the sensitivity asymmetry in [Proposition 3.1](https://arxiv.org/html/2611.08376#S3.Thmtheorem1 \"Proposition 3.1 (State sensitivity to erase and write gates). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\"), the gates that modulate full-dimensional vectors directly (output gate g, write gate w, and query readout gain q) receive twice the rank of the gates governing state decay and key-contracted erasure (decay f and erase gate b), and (ii) the total rank R_{\\mathrm{tot}} is an exact multiple of the 256-column TPU7x MXU tile width. Setting (r_{f},r_{b},r_{g},r_{w},r_{q})=(64,64,128,128,128) gives R_{\\mathrm{tot}}=512=2\\times 256.2 2 2 In ablations that",
+        "line_start": 228,
+        "line_end": 233,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "선형 어텐션과 학습 커널 공동 설계",
+    "evidence": [
+      {
+        "section_order": 21,
+        "section_title": "4 Muir",
+        "source": "huggingface_markdown",
+        "excerpt": "In this section, we translate our theoretical findings in §[3](https://arxiv.org/html/2611.08376#S3 \"3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\") into the Muir architecture ([Figure 3](https://arxiv.org/html/2611.08376#S4.F3 \"In 4 Muir ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) and its TPU-efficient chunkwise training algorithm ([Figure 4](https://arxiv.org/html/2611.08376#S4.F4 \"In Custom Backward Pass. ‣ 4.2 Boundary-Pivoted Chunkwise Kernel ‣ 4 Muir ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")).1 1 1 We name _Muir_ (pronounced _mewr_) after Muir Woods National Monument and its ancient coastal redwoods, whose rings preserve centuries of history, echoing long-horizon state memory. Following [Propositions 3.4](https://arxiv.org/html/2611.08376#S3.Thmtheorem4 \"Proposition 3.4 (Stationary row-energy law). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attent",
+        "line_start": 200,
+        "line_end": 211,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "language modeling and associative recall",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Across 166\\text{M}\\text{--}1.34\\text{B} parameters, Muir lowers perplexity by 1.8\\text{--}2.0\\% over GDN-2 and 2.5\\text{--}3.6\\% over Transformer, raises commonsense accuracy by up to 1.9 points, and improves extractive recall over GDN-2. At 1.34\\text{B}, Muir outperforms both baselines on multi-hop and multi-needle recall, extrapolates 2{,}560\\times from its 4\\text{K} training length to 10\\text{M}-token streams without perplexity drift, and maintains near-100\\% passkey retrieval to 1\\text{M} tokens with static readout. Muir achieves these gains while matching GDN-2 throughput, reaching its 100\\text{B}-token validation loss 1.2\\times faster, and training 2.7\\times faster than Transformer at 32\\text{K}.",
+          "line_start": 12,
+          "line_end": 15,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "matched-filter readout",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "4.1 Low-Rank Gating and Matched-Filter Readout",
+          "source": "huggingface_markdown",
+          "excerpt": "For the readout gain {\\bm{\\gamma}}_{t}, we initialize {\\bm{\\gamma}}^{\\mathrm{stat}}={\\bm{1}} and {\\bm{W}}_{q\\uparrow}={\\bm{0}} (with {\\bm{c}}_{q}={\\bm{0}}) so that 2\\sigma({\\bm{z}}^{q}_{t})={\\bm{1}} and {\\bm{\\gamma}}_{t}={\\bm{1}} at initialization. Scaling the sigmoid into (0,2) centers the dynamic multiplier at 1 so each query can either attenuate (<\\!1) or amplify (>\\!1) state rows relative to {\\gamma}_{j}^{\\mathrm{stat}} in {\\bm{o}}_{t}=\\sum_{j=1}^{d_{k}}{\\gamma}_{t,j}{q}_{t,j}{\\bm{S}}_{t,j,:}, whereas an unscaled sigmoid in (0,1) could only damp {\\gamma}_{j}^{\\mathrm{stat}}. This factored form lets {\\bm{\\gamma}}^{\\mathrm{stat}} learn the horizon-marginalized power-law profile ([Corollary 3.8](https://arxiv.org/html/2611.08376#S3.Thmtheorem8 \"Corollary 3.8 (Horizon-marginalized static gain and fractional power law). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) and 2\\sigma({\\bm{z}}^{q}_{t}) learn the lag-dependent matched filter ([Proposition 3.6](htt",
+          "line_start": 212,
+          "line_end": 227,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "FineWeb-Edu",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Pretraining Recipe.",
+          "source": "huggingface_markdown",
+          "excerpt": "Following [Hatamizadeh et al. (2026)](https://arxiv.org/html/2611.08376#bib.bib42), we pretrain all models from scratch on 100\\text{B} tokens sampled from FineWeb-Edu ([Penedo et al., 2024](https://arxiv.org/html/2611.08376#bib.bib82)), tokenized with the 32{,}000-token Llama-2 SentencePiece tokenizer ([Touvron et al., 2023](https://arxiv.org/html/2611.08376#bib.bib114)) and presented in identical token order across all runs. We optimize all models using AdamW ([Loshchilov and Hutter, 2017](https://arxiv.org/html/2611.08376#bib.bib69)) (\\beta_{1}=0.9,\\beta_{2}=0.999) with weight decay 0.1 on weight matrices (0.0 on additive biases, a_{\\log}, and {\\bm{\\gamma}}^{\\mathrm{stat}}), global gradient norm clipping at 1.0, and a 1\\text{B}-token (1\\%) linear warmup to a peak learning rate of 4\\times 10^{-4} followed by cosine decay to 4\\times 10^{-5} (0.1\\times peak). Training runs on 8 TPU7x chips in bfloat16 mixed precision (with float32 master weights, recurrent state {\\bm{S}}_{t}, and cumulative log-decay {\\bm{\\Lambda}}_{t}) at sequence length T=4{,}096 and a global batch size of 524{,}288",
+          "line_start": 328,
+          "line_end": 331,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "validation NLL",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Pretraining and Scaling Dynamics.",
+          "source": "huggingface_markdown",
+          "excerpt": "Across all four scales, Muir reaches the 100\\text{B}-token validation NLL of GDN-2 by roughly 85\\text{B} tokens (1.2\\times faster), and at 1.34\\text{B} ([Table 1](https://arxiv.org/html/2611.08376#S5.T1 \"In Pretraining and Scaling Dynamics. ‣ 5.2.1 Language Modeling and Commonsense Reasoning ‣ 5.2 Results ‣ 5 Experiments ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")), full Muir lowers final validation NLL by 20.4\\text{ mnats} relative to GDN-2 and by 36.2\\text{ mnats} relative to Transformer, with matched-filter readout accounting for 3.3\\text{ mnats} of the improvement over Muir (no {\\bm{\\gamma}}).\n\n![Image 5: Refer to caption](https://arxiv.org/html/2611.08376v1/figs/fig5_nll_curves.png)\n\nFigure 5: Muir consistently lowers validation NLL relative to GDN-2 and Transformer throughout \\bm{100\\text{B}}-token pretraining. Held-out FineWeb-Edu validation token NLL difference relative to GDN-2 across 166\\text{M}\\text{--}1.34\\text{B} parameters as a function of training tokens. All three Muir variants improve over GDN-2 within the first 10\\text{B} ",
+          "line_start": 348,
+          "line_end": 357,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "가장 큰 실험 규모의 상식 과제 평균은 GDN-2보다 1.38점 높았다.",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "Short-Context Parametric Knowledge and Context-Dependent Readout.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 1.34\\text{B}, Muir outperforms GDN-2 on all eight zero-shot tasks and raises the 8-task average by +1.38 points over GDN-2 (+1.79 over Transformer), while the three Muir variants remain within single-checkpoint sampling noise (0.4\\text{--}0.7 points) at smaller scales.\n\nBy contrast, tasks that require resolving predictions from extended context isolate the readout filter. On LAMBADA word-level perplexity (predicting the final word of a passage from the preceding context) and on 5-shot WinoGrande and closed-book TriviaQA (extracting task formatting and entity-answer patterns across five in-context demonstrations while suppressing interference from earlier examples), FFN expansion alone (Muir no {\\bm{\\gamma}}) provides almost no gain over GDN-2 at 1.34\\text{B} (10.26 vs. 10.38 on LAMBADA perplexity; 16.52\\% vs. 16.48\\% on 5-shot TriviaQA). Introducing the dynamic readout gain {\\bm{\\gamma}}_{t} drives the improvement on these context-sensitive evaluations, lowering 1.34\\text{B} LAMBADA perplexity to 10.00 (achieving the lowest perplexity at 166\\text{M},834\\text{M}, and 1.34\\text{B})7",
+          "line_start": 358,
+          "line_end": 367,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "고정 게이트 예산에서 정적 읽기와 동적 읽기는 먼 단일 기억 보존과 여러 거리 적응 사이에 절충이 있다.",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "7 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Our results also reveal two remaining limitations. First, under a fixed gate-rank budget, static and dynamic readout trade single-horizon retention against multi-lag adaptability. On passkey lookup, a static filter suffices for a single query lag and preserves write rank for near-perfect recall to 1\\text{M} tokens, whereas halving write rank to fund dynamic readout limits single-needle retention beyond 32\\text{K}. Conversely, static readout cannot match varying lags on multi-hop and extractive tasks, and drifts on continuous text as slow-row energy accumulates, whereas dynamic readout adapts per token to resolve multi-lag queries and hold flat perplexity across 10\\text{M}-token streams. Second, while our pure-JAX kernel matches GDN-2 throughput and trains 2.74\\times faster than Transformer at 32\\text{K}, Splash Attention remains faster at short contexts (<\\!11\\text{K}) because its Pallas kernel fuses masking and block contractions in VMEM while XLA materializes chunk temporaries in HBM.\n\nThese limitations suggest several directions for future work. Parameterizing dynamic readout thro",
+          "line_start": 495,
+          "line_end": 502,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ]
+}

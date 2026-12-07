@@ -1,0 +1,156 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2610.23839",
+  "analysis_sha256": "4021cd7e5d4d65797bba947c6d440cbbc026cefb092ea925db7c84bfc0cf05cb",
+  "problem": {
+    "value": "가설 발전 평가를 학습 이력에 연결하기",
+    "evidence": [
+      {
+        "section_order": 15,
+        "section_title": "Allocating contributor credit.",
+        "source": "huggingface_markdown",
+        "excerpt": "Unsupported shares remain unallocated; ancestry or participation alone earns no credit.",
+        "line_start": 126,
+        "line_end": 133,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "method": {
+    "value": "근거 있는 가설 기여 배분과 재생",
+    "evidence": [
+      {
+        "section_order": 15,
+        "section_title": "Allocating contributor credit.",
+        "source": "huggingface_markdown",
+        "excerpt": "Unsupported shares remain unallocated; ancestry or participation alone earns no credit.",
+        "line_start": 126,
+        "line_end": 133,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "3.4 Harness Replay",
+        "source": "huggingface_markdown",
+        "excerpt": "Replay uses recorded observations and continuations; an unrecorded alternative requires execution from a compatible restored state.",
+        "line_start": 142,
+        "line_end": 152,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "과학 에이전트 및 가설 평가 연구",
+    "evidence": [
+      {
+        "section_order": 34,
+        "section_title": "Evaluation.",
+        "source": "huggingface_markdown",
+        "excerpt": "Human assessment covers 292 proposals reviewed by 27 participants with biomedical or clinical research backgrounds under three senior supervisors.",
+        "line_start": 260,
+        "line_end": 267,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "research hypothesis development",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "Definition 1 (Valuable and testable research hypothesis)",
+          "source": "huggingface_markdown",
+          "excerpt": "These requirements assess a proposed research opportunity; they do not establish that the claim is true.",
+          "line_start": 60,
+          "line_end": 71,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "hypothesis contribution credit",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Allocating contributor credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "Unsupported shares remain unallocated; ancestry or participation alone earns no credit.",
+          "line_start": 126,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    {
+      "value": "자동 가설 품질 개선과 축별 손익",
+      "evidence": [
+        {
+          "section_order": 38,
+          "section_title": "Hypothesis quality rises with each round of self-improvement.",
+          "source": "huggingface_markdown",
+          "excerpt": "Mean automated hypothesis quality increases from 4.86 for the base model to 5.18 after the first research round and 5.39 after the second",
+          "line_start": 276,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "Improvements concentrate on the specification of testable investigations.",
+          "source": "huggingface_markdown",
+          "excerpt": "importance declines from 6.48 to 6.04 and novelty from 4.87 to 4.58.",
+          "line_start": 284,
+          "line_end": 287,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "실제 조사와 독립 검증 필요",
+      "evidence": [
+        {
+          "section_order": 51,
+          "section_title": "9 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "The present work reaches concrete hypotheses and compiled investigation plans.",
+          "line_start": 352,
+          "line_end": 355,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ]
+}

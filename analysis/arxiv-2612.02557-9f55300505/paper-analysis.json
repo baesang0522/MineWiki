@@ -1,0 +1,441 @@
+{
+  "one_sentence_summary": "Neso는 검증 가능한 조작 진행도와 트리형 교육과정으로 언어모델의 로봇 도구 사용을 학습하고 성공 궤적을 작은 모델에 전달한다.",
+  "abstract_ko": "언어모델이 지시, 화면과 로봇 상태를 읽고 말단 위치·회전·그리퍼 명령을 내리는 로봇 사용 에이전트다. 초기 성공이 드문 강화학습을 돕기 위해 시뮬레이터의 물리 상태로 부분 진행을 측정하고 결정 턴의 기여도를 보정한다. 쉬운 하위 기술부터 시작해 실제 성공 기준을 만족하면 상위 과제를 연다. 이후 문맥을 줄이고 턴별 보정을 제거해 학습 비용과 대리 보상 의존을 조정한다. 큰 모델의 성공 기록으로 작은 모델을 증류하고 추가 강화학습한다. 학습 영역의 높은 성공과 다른 로봇·현실로의 제한적인 전이를 보고하지만 작은 모델의 영역 밖 일반화와 빠른 접촉 제어는 여전히 약점이다.",
+  "problem_motivation": "실패만 반복하는 초기 로봇 학습에서 최종 성공 보상만으로는 어떤 행동이 유익했는지 배우기 어렵다.",
+  "contributions": [
+    {
+      "text": "검증 가능한 진행도와 성공 기준으로 강화학습의 탐색을 돕는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Progress-Guided Policy Optimization",
+          "source": "huggingface_markdown",
+          "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+          "line_start": 103,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Tree-Structured Curriculum Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+          "line_start": 141,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Tree-Structured Curriculum Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "By requiring verified task completion across distinct initial configurations rather than relying on intermediate progress rewards",
+          "line_start": 141,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 4,
+      "section_title": "2.1 Progress-Guided Policy Optimization",
+      "summary_ko": "물리 진행도로 궤적 보상과 턴 기여도를 보정한다.",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Progress-Guided Policy Optimization",
+          "source": "huggingface_markdown",
+          "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+          "line_start": 103,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 5,
+      "section_title": "2.2 Tree-Structured Curriculum Learning",
+      "summary_ko": "하위 과제 성공이 확인되면 상위 과제를 연다.",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.2 Tree-Structured Curriculum Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+          "line_start": 141,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 6,
+      "section_title": "2.3 Staged Annealing Strategy",
+      "summary_ko": "문맥과 학습 지원을 단계적으로 줄인다.",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.3 Staged Annealing Strategy",
+          "source": "huggingface_markdown",
+          "excerpt": "we tighten the context budget while retaining full turn-level progress supervision.",
+          "line_start": 155,
+          "line_end": 166,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 7,
+      "section_title": "2.4 Policy Transfer to a Smaller Model",
+      "summary_ko": "작은 모델도 자신의 행동 결과로 추가 학습한다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.4 Policy Transfer to a Smaller Model",
+          "source": "huggingface_markdown",
+          "excerpt": "The model now generates its own trajectories in simulation and learns from the outcomes of its own actions to yield the final Neso-4B policy.",
+          "line_start": 167,
+          "line_end": 172,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "3.1 Implementation Details",
+      "summary_ko": "기본 입력과 실행 인터페이스의 범위를 명시한다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Implementation Details",
+          "source": "huggingface_markdown",
+          "excerpt": "The core Neso configuration uses no depth inputs, camera calibration, external perception models, or external action policies.",
+          "line_start": 175,
+          "line_end": 186,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "3.3 Cross-Scenario Performance",
+      "summary_ko": "실제 로봇의 전이는 제한된 성공 사례로 평가한다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Cross-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, Neso-27B achieves 30% success (12/40) and 38.8% average progress",
+          "line_start": 237,
+          "line_end": 257,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 23,
+      "section_title": "5 Limitations and Future Horizons",
+      "summary_ko": "다중 턴 추론의 지연이 빠른 제어를 제한한다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "5 Limitations and Future Horizons",
+          "source": "huggingface_markdown",
+          "excerpt": "Multi-turn reasoning incurs inference latency that limits reactivity in fast or contact-rich interactions.",
+          "line_start": 336,
+          "line_end": 345,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "진행도 차이를 턴별 신호로 쓰고 후기에는 턴 보정을 제거하되 궤적 최고 진행도를 사용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Progress-Guided Policy Optimization",
+          "source": "huggingface_markdown",
+          "excerpt": "turn-level progress differences sum strictly to the net progress change across the episode",
+          "line_start": 103,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.3 Staged Annealing Strategy",
+          "source": "huggingface_markdown",
+          "excerpt": "remove the turn-level advantage correction",
+          "line_start": 155,
+          "line_end": 166,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.3 Staged Annealing Strategy",
+          "source": "huggingface_markdown",
+          "excerpt": "We also replace final task progress with the maximum progress achieved across the trajectory",
+          "line_start": 155,
+          "line_end": 166,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "시뮬레이션으로 후학습하고 다른 로봇 및 실제 작업의 전이를 평가한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Implementation Details",
+          "source": "huggingface_markdown",
+          "excerpt": "All robot post-training data come from simulation tasks derived from LIBERO-Spatial.",
+          "line_start": 175,
+          "line_end": 186,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.3 Cross-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, Neso-27B achieves 30% success (12/40) and 38.8% average progress",
+          "line_start": 237,
+          "line_end": 257,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "학습 영역에서 큰 모델 70.6%, 작은 모델 71.6% 성공률을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 In-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "70.6% for Neso-27B and 71.6% for Neso-4B",
+          "line_start": 191,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "실제 로봇에서는 12/40 성공을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Cross-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, Neso-27B achieves 30% success (12/40) and 38.8% average progress",
+          "line_start": 237,
+          "line_end": 257,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "단일 과제 모음 학습과 추론 지연, 작은 모델의 영역 밖 성능 저하가 남는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "5 Limitations and Future Horizons",
+          "source": "huggingface_markdown",
+          "excerpt": "our exploration is limited to training on a single task suite.",
+          "line_start": 336,
+          "line_end": 345,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "5 Limitations and Future Horizons",
+          "source": "huggingface_markdown",
+          "excerpt": "Multi-turn reasoning incurs inference latency that limits reactivity in fast or contact-rich interactions.",
+          "line_start": 336,
+          "line_end": 345,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.3 Cross-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "8.7% on General Pick-up (2.9% average SR)",
+          "line_start": 237,
+          "line_end": 257,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "검증 가능한 진행도와 성공 기준으로 강화학습의 탐색을 돕는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Progress-Guided Policy Optimization",
+          "source": "huggingface_markdown",
+          "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+          "line_start": 103,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Tree-Structured Curriculum Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+          "line_start": 141,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Tree-Structured Curriculum Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "By requiring verified task completion across distinct initial configurations rather than relying on intermediate progress rewards",
+          "line_start": 141,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "학습 영역에서 큰 모델 70.6%, 작은 모델 71.6% 성공률을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 In-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "70.6% for Neso-27B and 71.6% for Neso-4B",
+          "line_start": 191,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "실제 로봇에서는 12/40 성공을 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Cross-Scenario Performance",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, Neso-27B achieves 30% success (12/40) and 38.8% average progress",
+          "line_start": 237,
+          "line_end": 257,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "로봇 제어와 학습을 실행하지 않았으며 안전성·성능을 독립 검증하지 않았다.",
+    "진행도 계산은 정책에 보이지 않는 시뮬레이터 상태를 사용한다. 실제 배포에서 같은 보상을 자동 계산할 수 있다는 주장은 아니다.",
+    "실제 로봇 평가 표의 모델별 시행 횟수가 다르며 작은 표본의 결과다."
+  ],
+  "conflicts": []
+}

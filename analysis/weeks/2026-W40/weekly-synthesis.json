@@ -1,0 +1,119 @@
+{
+  "schema_version": "weekly-synthesis-v1",
+  "reference_week": "2026-W40",
+  "input_sha256": "6b2cf02bb545b8ea2c9e0f670f30d902402fb709a0ebc796fe5d191c863a5ff5",
+  "papers": [
+    {
+      "stable_id": "arxiv:2609.18063",
+      "summary_ko": "Edge0는 전문가를 SSD에서 가져오는 지연을 학습한 라우팅 예측과 선반입으로 다룬다. 캐시 적중과 같은 예측 문제로만 보지 않고 메모리 예산·장치 조건·실제 처리량을 함께 읽는다.",
+      "topic": "제한 자원의 실행"
+    },
+    {
+      "stable_id": "arxiv:2609.33325",
+      "summary_ko": "VisionHOPE는 시각 백본 내부의 기억과 학습 동역학을 입력에 맞춰 바꾸고 자기 참조 갱신의 안정성을 제어한다. 파라미터 적응, 상태 유지와 평가 조건을 구분한다.",
+      "topic": "적응하는 시각 상태"
+    },
+    {
+      "stable_id": "arxiv:2609.33439",
+      "summary_ko": "Raven은 모델과 하네스의 쌍을 의존성 그래프와 산출물 계약으로 연결한다. 계획 그래프 일치율은 실제 작업자 실행 성공률이 아니며 런타임 완료 판정도 객관적 정답 보증과 다르다.",
+      "topic": "에이전트 실행과 개선"
+    },
+    {
+      "stable_id": "arxiv:2609.37725",
+      "summary_ko": "CLM은 모델이 현재 문맥 파일을 직접 편집하도록 하고 성공을 유지하면서 계산을 줄이는 정책을 학습한다. 접미 캐시 재사용은 편집 전 내부 상태를 남기는 근사이며 정확한 재계산과 구분한다.",
+      "topic": "에이전트 실행과 개선"
+    },
+    {
+      "stable_id": "arxiv:2609.24972",
+      "summary_ko": "RRSI는 하네스 후보의 제안과 채택을 규제해 개발 과제 과적합과 비용 누적을 줄인다. 초록과 상세 표의 일부 수치가 달라 표별 조건을 보존했고 초기 하네스보다 무조건 싸다는 결론은 피했다.",
+      "topic": "에이전트 실행과 개선"
+    },
+    {
+      "stable_id": "arxiv:2609.28813",
+      "summary_ko": "CinematicVQA는 기법·지각·서사 연결을 평가한다. 긴 추론은 평균적으로 도움이 되지 않을 수 있고 미세조정도 기법 인식을 모두 개선하지 않는다. 원본 영상 단위 분리 여부는 추가 확인이 필요하다.",
+      "topic": "영상 근거와 평가"
+    },
+    {
+      "stable_id": "arxiv:2610.01762",
+      "summary_ko": "OneStreamer는 최근 영상과 시간 정렬 캡션 기억을 결합하고 출력 시작·상태 지속을 선택적으로 지도한다. 손실 마스킹은 입력 삭제가 아니며 응답 지연과 온라인 기억 생성 비용은 다른 측정이다.",
+      "topic": "영상 근거와 평가"
+    }
+  ],
+  "topic_groups": {
+    "제한 자원의 실행": [
+      "arxiv:2609.18063"
+    ],
+    "적응하는 시각 상태": [
+      "arxiv:2609.33325"
+    ],
+    "에이전트 실행과 개선": [
+      "arxiv:2609.33439",
+      "arxiv:2609.37725",
+      "arxiv:2609.24972"
+    ],
+    "영상 근거와 평가": [
+      "arxiv:2609.28813",
+      "arxiv:2610.01762"
+    ]
+  },
+  "common_threads_ko": [
+    "이번 주의 공통 관심은 모델 크기만 늘리기보다 기억, 문맥, 실행 경계와 검증 절차를 조정하는 것이다. 이것은 편집적 묶음이며 논문 사이의 직접 계승 관계를 입증하지 않는다.",
+    "기억은 표현마다 다른 비용과 오류를 가진다. SSD 전문가 선반입, 자기 참조 시각 상태, 활성 문맥 편집, 시간 정렬 캡션은 서로 다른 층위이므로 동일 알고리즘으로 묶지 않는다.",
+    "평가 단위의 구분이 중요하다. 계획 일치, 과제 성공, 계산량, 첫 토큰 지연, 정답 선택과 상태 지도 비율은 서로 대체할 수 없다."
+  ],
+  "independent_threads_ko": [
+    "CinematicVQA의 서사 해석은 주석의 다의성과 객관식 형식의 한계를 다룬다. 에이전트 실행 정책의 성능과 직접 비교하지 않는다.",
+    "VisionHOPE의 상태 안정성 분석은 Raven의 계약 신뢰성이나 RRSI의 탐색 정규화와 수학적으로 동일한 보장이 아니다.",
+    "Edge0의 장치 조건과 SSD 대역폭은 하네스 논문의 정책 토큰 비용과 다른 자원 제약이다."
+  ],
+  "reading_order": [
+    {
+      "stable_id": "arxiv:2609.33439",
+      "reason_ko": "하네스와 실행 경계의 기본 개념부터 잡는다."
+    },
+    {
+      "stable_id": "arxiv:2609.24972",
+      "reason_ko": "실행 정책을 바꿀 때 전이와 비용을 어떻게 검증하는지 이어서 읽는다."
+    },
+    {
+      "stable_id": "arxiv:2609.37725",
+      "reason_ko": "하네스의 문맥 관리를 모델 행동으로 옮기는 구체적 개입을 본다."
+    },
+    {
+      "stable_id": "arxiv:2610.01762",
+      "reason_ko": "같은 기억 문제를 시간 제약이 있는 영상에서 비교한다."
+    },
+    {
+      "stable_id": "arxiv:2609.28813",
+      "reason_ko": "영상 설명의 유창함과 근거 있는 판단을 분리하는 평가를 읽는다."
+    },
+    {
+      "stable_id": "arxiv:2609.33325",
+      "reason_ko": "입력 안에서 바뀌는 시각 상태와 안정성 조건을 더 깊게 살펴본다."
+    },
+    {
+      "stable_id": "arxiv:2609.18063",
+      "reason_ko": "마지막으로 실행 자원의 물리적 병목과 측정 조건을 확인한다."
+    }
+  ],
+  "concept_updates": [
+    "Prediction as routing prefetch",
+    "Stability-matched self-referential memory",
+    "Contract-aware harness composition",
+    "Model-editable live context",
+    "Regularized harness evolution",
+    "Technique-perception-narrative graph",
+    "Evidence-timed caption memory"
+  ],
+  "relation_summary_ko": [
+    "7편의 원문 근거를 가진 paper→concept introduces 연결을 반영했다.",
+    "현재 구조화 카드의 결정적 shortlist에는 논문 간 후보가 없다. 유사한 주제만으로 extends·improves 같은 직접 관계나 개념 간 계승 간선을 추가하지 않았다.",
+    "Holo4 뉴스의 Raven·RRSI 링크는 탐색 경로이며 입증된 연구 관계가 아니다."
+  ],
+  "unverified": [
+    "논문 실험과 뉴스의 제품 성능은 독립 재현하지 않았다.",
+    "RRSI의 초록·본문 수치 차이, CinematicVQA의 원본 영상 분할, OneStreamer의 지표별 예외를 각 상세 페이지에 남겼다.",
+    "이번 작업은 로컬 분석과 공개 자료 조사이며 외부 모델 API를 호출하지 않았다.",
+    "초기 할당은 HF 5·Google Research 1·DeepMind 1이었으나 DeepMind의 Economic Policy for AGI는 지원되는 arXiv 원문이 없어 추출에 실패했다. 기존 통합 보충 규칙으로 OneStreamer를 넣어 최종 비율은 HF 6·Google Research 1·DeepMind 0이다."
+  ]
+}

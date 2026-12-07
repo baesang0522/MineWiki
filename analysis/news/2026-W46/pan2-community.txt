@@ -1,0 +1,240 @@
+GitHub - UnlimitedEditing/ComfyUI-PAN2: ComfyUI nodes for IFM/PAN2 (29B MMDiT video model): pure PyTorch, fp8 + block swap · GitHub (https://github.com/UnlimitedEditing/ComfyUI-PAN2)
+citeturn12view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://github.com/UnlimitedEditing/ComfyUI-PAN2","lineno":null}); Total lines: 238
+L0: 【0†Skip to content】
+L1: ## Navigation Menu
+L2: 
+L3:   * Products
+L4: 
+L5:     *       * 【1†GitHub Repository hosting, code review, and collaboration】
+L6:       * 【2†Copilot AI coding agent for tasks, projects, and automated work】
+L7: 
+L8:     * Build & Ship
+L9:       * 【3†Actions CI/CD and automation】
+L10:       * 【4†Code Quality Quality analysis, fixes, and enforcement】
+L11:       * 【5†Codespaces Cloud development environments】
+L12:     * Secure
+L13:       * 【6†Code Security Vulnerability detection and remediation】
+L14:       * 【7†Secret Protection Secret scanning and leak prevention】
+L15: 
+L16: 【8†All Features】
+L17: 
+L18:   * Developers
+L19: 
+L20:     * Learn
+L21:       * 【9†Documentation†docs.github.com】
+L22:       * 【10†Training†learn.github.com】
+L23:       * 【11†Certifications†learn.github.com】
+L24: 
+L25:     * Build
+L26:       * 【12†Build with Copilot】
+L27:       * 【13†Customize Copilot†docs.github.com】
+L28:       * 【14†Integrations】
+L29:     * Explore
+L30:       * 【15†Trending repos】
+L31:       * 【16†GitHub Sponsors】
+L32:       * 【17†Developer articles】
+L33: 
+L34:     *       * 【18†Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.†github.blog】
+L35: 
+L36:   * Businesses
+L37: 
+L38:     * By Stage
+L39:       * 【19†Enterprises】
+L40:       * 【20†Team】
+L41:       * 【21†Startups】
+L42:       * 【22†Nonprofits】
+L43:     * By Industry
+L44:       * 【23†Healthcare】
+L45:       * 【24†Financial services】
+L46:       * 【25†Manufacturing】
+L47:       * 【26†Government】
+L48:       * 【27†See all industries】
+L49: 
+L50:     * Evaluate GitHub
+L51:       * 【28†Why GitHub】
+L52:       * 【29†Customer Stories】
+L53:       * 【30†Business insights】
+L54:       * 【31†Trust Center】
+L55: 
+L56:     * Add-ons
+L57:       * 【32†GitHub Advanced Security Enterprise-grade code security】
+L58:       * 【33†Copilot for business Enterprise-grade AI features】
+L59:       * 【34†Premium Support Enterprise-grade 24/7 support】
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【37†Events & webinars】
+L67:       * 【38†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【39†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【40†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【41†About】
+L78:       * 【42†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【43†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【44†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【45†Sign in】
+L87: 
+L88: 【46†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【47†UnlimitedEditing】
+L94:   2. 【48†ComfyUI-PAN2】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【48†Code】
+L98:   * 【49†Issues】
+L99:   * 【50†Pull requests】
+L100:   * 【51†Actions】
+L101:   * 【52†Projects】
+L102:   * 【53†Security and quality】
+L103:   * 【54†Insights】
+L104: 
+L105: More items
+L106: 
+L107: 【55†Image: UnlimitedEditing†avatars.githubusercontent.com】
+L108: 
+L109: 【48†ComfyUI-PAN2】
+L110: 
+L111: Public
+L112: 
+L113:   * 【56†Notifications】You must be signed in to change notification settings
+L114:   * 【56†Fork 0 (0)】
+L115:   * 【56†Star 0 (0)】You must be signed in to star a repository
+L116: ## About
+L117: 
+L118: ComfyUI nodes for IFM/PAN2 (29B MMDiT video model): pure PyTorch, fp8 + block swap
+L119: 
+L120: ### Resources
+L121: 
+L122: 【57†Readme】
+L123: 
+L124: 【58†Activity】
+L125: 
+L126: ### Stars
+L127: 
+L128: 0 stars
+L129: 
+L130: ### Watchers
+L131: 
+L132: 0 watching
+L133: 
+L134: ### Forks
+L135: 
+L136: 【59†0 forks】
+L137: 
+L138: 【60†Report repository】
+L139: 
+L140: main
+L141: 
+L142: 【61†Branches】【62†Tags】
+L143: 
+L144: [Input: Go to file]
+L145: 
+L146: Go to file
+L147: 
+L148: Code
+L149: 
+L150: Open more actions menu
+L151: 
+L152: ## Latest commit
+L153: 
+L154: 
+L155: 
+L156: ## History
+L157: 
+L158: 5 Commits
+L159: ## Folders and files
+L160: 
+L161: Name  | Name  | Last commit message  | Last commit date
+L162: --- | --- | --- | ---
+L163: 【63†assets】  | 【63†assets】  |    |
+L164: 【64†tests】  | 【64†tests】  |    |
+L165: 【65†.gitignore】  | 【65†.gitignore】  |    |
+L166: 【66†README.md】  | 【66†README.md】  |    |
+L167: 【67†__init__.py】  | 【67†__init__.py】  |    |
+L168: 【68†nodes.py】  | 【68†nodes.py】  |    |
+L169: 【69†pan2_model.py】  | 【69†pan2_model.py】  |    |
+L170: 【70†prompt_builder.py】  | 【70†prompt_builder.py】  |    |
+L171: ## Repository files navigation
+L172: 
+L173:   *   * 【71†README】
+L174: 
+L175: More items
+L176: 
+L177: # ComfyUI-PAN2
+L178: 
+L179: ComfyUI nodes for 【72†IFM/PAN2†huggingface.co】 (29B MMDiT video/world model, t2v + i2v, Apache-2.0). Pure PyTorch (SDPA attention): no flash-attn-4 / triton / quack, so it runs on Windows.
+L180: ## Weights
+L181: 
+L182:   * `models/diffusion_models/PAN2-fp8/` = 【73†zombothe26/pan2-fp8†huggingface.co】 (33.7 GB), or the original bf16 `IFM/PAN2/transformer` folder. Both are the diffusers layout and load directly, no conversion step. (Measured: fp8 and bf16 give the same latent statistics and frames.)
+L183:   * VAE: stock ComfyUI Wan 2.2 VAE (`vae/wan2.2_vae.safetensors`).
+L184:   * Text encoder: `Qwen/Qwen3.5-9B` (HF id or a local folder such as `llm/Qwen3.5-9B` under `models/`; needs a `transformers` that knows `qwen3_5`).
+L185: ## Prompts matter (read this)
+L186: PAN 2 was trained on structured JSON captions with time ranges, and its default negative is a JSON template whose `time_range_sec` fields are stamped with the clip duration. A one-line prompt with an empty negative gives blown-out, mushy multi-frame clips; a structured prompt + the official negative gives clean ones. `PAN2 Prompt Builder` builds both from a short description:
+L187: 
+L188:     `scene ;; event ;; subject ;; lighting ;; viewpoint ;; style        (only the scene is required)
+L189:     `
+L190: e.g. `A small red fishing boat floats on calm water at sunrise. ;; rocks gently on the swell ;; Fishing boat: red hull, white cabin ;; low golden sun`. With a subject, write the event as what it does. `camera` picks one of the 16 official camera tags (0 = static). Time ranges use `(frames - 1) / 24` seconds, as the official code does.
+L191: ## Nodes
+L192: 
+L193: `PAN2 Model Loader` + `PAN2 Prompt Builder` -> `PAN2 Text Encode (Qwen3.5)` -> `PAN2 Sampler` -> core `VAE Decode` (Wan2.2 VAE) -> `Create Video` @ 24 fps. For i2v, give the sampler a `start_image` and the Wan2.2 `vae`. Defaults match the official ones (50 steps, CFG 2.5, shift 9, 704x1248, 241 frames); 16 steps already gives a clean clip at small sizes.
+L194: ## Memory
+L195: 
+L196: `placement = blocks_on_cpu` (auto when the weights do not fit) keeps the weights in RAM and moves each of the 44 blocks to the GPU only while it runs (needs ~34 GB RAM for fp8). CFG runs as one batch of 2 (the ~1480-token negative included), so activations are the limit at full 704x1248x241: start small (e.g. 448x256, 13 frames) and scale up.
+L197: ## Tests
+L198: 
+L199:   * `tests/test_prompt_builder.py`: pure Python.
+L200:   * `tests/test_selfcontained.py`: tiny random model; shapes, block swap, padding mask, bf16, fp8.
+L201:   * `tests/test_equivalence.py`: port vs the OFFICIAL model class on tiny weights (needs `PAN2_SRC`, a checkout of ifm-ai/PAN2); passes to 1e-7 in fp32.
+L202: ## Status
+L203: 
+L204: Verified on Graydient (fp8, 448x256, 13 frames, 16 steps): coherent clip in ~65 s (5090) / ~129 s (4090) of execution. Not yet measured: 50 steps, native 704x1248, long clips within the 180 s budget; the i2v path is wired but lightly tested.
+L205: 
+L206: ## About
+L207: 
+L208: ComfyUI nodes for IFM/PAN2 (29B MMDiT video model): pure PyTorch, fp8 + block swap
+L209: 
+L210: ### Resources
+L211: 
+L212: 【57†Readme】
+L213: 
+L214: 【58†Activity】
+L215: 
+L216: ### Stars
+L217: 
+L218: 0 stars
+L219: 
+L220: ### Watchers
+L221: 
+L222: 0 watching
+L223: 
+L224: ### Forks
+L225: 
+L226: 【59†0 forks】
+L227: 
+L228: 【60†Report repository】
+L229: 
+L230: ## Releases
+L231: 
+L232: ## Packages
+L233: ## Contributors
+L234: 
+L235: ## Languages
+L236: 
+L237: You can’t perform that action at this time.

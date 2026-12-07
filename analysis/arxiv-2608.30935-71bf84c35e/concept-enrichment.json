@@ -1,0 +1,68 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2608.30935",
+  "analysis_sha256": "d653f661a37d9f6d19869dc466e7de4d0a5066ab30c0f9be04168c446543c45c",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Dual-channel navigation pointing",
+      "aliases": [
+        "내비게이션 이중 채널 가리키기"
+      ],
+      "tags": [
+        "robotics",
+        "navigation",
+        "grounding"
+      ],
+      "content": {
+        "overview_ko": "영상 평면의 이동 가능 지점과 목표 지점을 서로 다른 채널의 토큰으로 표현한다.",
+        "why_needed_ko": "가까운 실행 가능성과 과제의 장기 목표는 다를 수 있다.",
+        "core_idea_ko": "두 공간 의도를 먼저 생성하고 이를 조건으로 정밀 궤적을 출력한다.",
+        "steps_ko": [
+          "현재 영상 격자 정의",
+          "이동 가능 지점 표현",
+          "목표 지점 또는 보이지 않음 표현",
+          "행동 토큰 생성"
+        ],
+        "formula_or_procedure_ko": "각 점을 공유 영상 격자의 셀 번호로 바꾸되 채널별 토큰 어휘를 구분한다.",
+        "example_ko": "목표 물체가 멀리 있을 때 가까운 자유 공간의 진행점과 물체의 위치를 따로 표시한다는 설명용 예시다.",
+        "advantages_ko": [
+          "과제와 로봇에 공통된 공간 의도를 전달한다.",
+          "짧은 고정 길이 표현을 사용한다."
+        ],
+        "limitations_ko": [
+          "영상 지점만으로 실제 제어가 완성되지는 않는다.",
+          "좌표 양자화와 보이지 않는 대상 처리가 필요하다."
+        ],
+        "changed_components_ko": [
+          "행동 생성 앞의 공간 추론 표현"
+        ],
+        "unchanged_components_ko": [
+          "원래 자기회귀 출력 헤드"
+        ],
+        "uncertainty_ko": "제거 실험은 두 채널의 결합을 평가하며 각 채널의 독립 효과와 모든 현실 환경을 입증하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "III-C Dual-Channel Pointing as Latent Spatial Reasoning",
+          "source": "arxiv_html",
+          "excerpt": "III-C Dual-Channel Pointing as Latent Spatial Reasoning A VLM represents visual evidence on a 2D token lattice, whereas navigation requires geometrically precise actions in metric space. We therefore encode each projected point as one channel-specific image-grid token rather than as separate horizontal and vertical coordinate tokens. Let the current view be partitioned into H g H_{g} rows and W g W_{g} columns. A projected point 𝐩 = ( u , v ) ∈ [ 0 , 1 ] 2 \\mathbf{p}=(u,v)\\in[0,1]^{2} is assigned a flattened grid index r ⁡ ( 𝐩 ) \\displaystyle r(\\mathbf{p}) = min ⁡ { H g − 1 , ⌊ H g ​ v ⌋ } \\displaystyle=\\min\\!\\left\\{H_{g}-1,\\left\\lfloor H_{g}v\\right\\rfloor\\right\\} (3) c ⁡ ( 𝐩 ) \\displaystyle c(\\mathbf{p}) = min ⁡ { W g − 1 , ⌊ W g ​ u ⌋ } \\displaystyle=\\min\\!\\left\\{W_{g}-1,\\left\\lfloor W_{g}u\\right\\rfloor\\right\\} i ⁡ ( 𝐩 ) \\displaystyle i(\\mathbf{p}) = r ⁡ ( 𝐩 ) ​ W g + c ⁡ ( 𝐩 ) \\displaystyle=r(\\mathbf{p})W_{g}+c(\\mathbf{p}) The affordance and object channels use distinct token families indexed over this shared lattice. An affordance point 𝐩 a \\mathbf{p}^{a} is encoded directly as t",
+          "line_start": 519,
+          "line_end": 563,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "confidence": 0.93,
+      "paper_relation": "introduces",
+      "paper_relation_description": "LightNav-0에서 이동 가능한 공간과 과제 목표를 분리해 행동 생성에 전달하는 중간 표현이다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

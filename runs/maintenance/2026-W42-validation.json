@@ -1,0 +1,223 @@
+{
+  "status": "passed",
+  "html_pages": 223,
+  "local_links_and_assets": 1536,
+  "link_errors": [],
+  "news_concept_bilateral": [
+    "intent-to-layout-specification"
+  ],
+  "study_guides": [
+    {
+      "stable_id": "arxiv:2610.14224",
+      "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.14224",
+      "korean_characters": 5414,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 4,
+        "paper_supported": 25,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "11.5",
+        "55 / 95",
+        "77.5 / 74.4"
+      ],
+      "section_orders": [
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        30
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.23374",
+      "title": "MOSS-Image Technical Report",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.23374",
+      "korean_characters": 5246,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 3,
+        "paper_supported": 26,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "1698.70 / 1844.35",
+        "1807.34",
+        "96.3"
+      ],
+      "section_orders": [
+        8,
+        11,
+        12,
+        18,
+        35,
+        37,
+        91,
+        99
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.22471",
+      "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.22471",
+      "korean_characters": 5284,
+      "explanation_blocks": 31,
+      "provenance_counts": {
+        "model_background": 3,
+        "paper_supported": 27,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "0/3 / 3/3",
+        "17/18 / 0/11",
+        "54.17% / 19.335",
+        "70.8% / 90.8%"
+      ],
+      "section_orders": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        11,
+        12,
+        19
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.20571",
+      "title": "Any Time, Any Space: A World-State-Centric Framework for Agentic Video Generation",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.20571",
+      "korean_characters": 5259,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 4,
+        "paper_supported": 25,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "0.688 / 0.700",
+        "1.00 / 0.54 / 51.9 / 64.9",
+        "15.968 / 0.385 / 0.284"
+      ],
+      "section_orders": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        18,
+        24
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.13912",
+      "title": "RSI-Anything: Unlocking Recursive Self-Improvement with World Models",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.13912",
+      "korean_characters": 5334,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 4,
+        "paper_supported": 25,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "21.80 / 46.01",
+        "26.3 / 29.2 / 31.2",
+        "96.15 / 82.16 / 40"
+      ],
+      "section_orders": [
+        4,
+        5,
+        7,
+        10,
+        11,
+        13,
+        14,
+        23
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.23839",
+      "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.23839",
+      "korean_characters": 5139,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 4,
+        "paper_supported": 25,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "4.86 / 5.18 / 5.39",
+        "41% / 47% / 12%",
+        "74 / 1,176 / 6.3%"
+      ],
+      "section_orders": [
+        4,
+        9,
+        12,
+        15,
+        16,
+        17,
+        39,
+        46
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.23787",
+      "title": "DLite: History-free Speculative Decoding for Agentic AI",
+      "source": "huggingface_markdown",
+      "source_url": "https://huggingface.co/papers/2610.23787",
+      "korean_characters": 5115,
+      "explanation_blocks": 30,
+      "provenance_counts": {
+        "model_background": 4,
+        "paper_supported": 25,
+        "synthesis": 1
+      },
+      "covered_result_markers": [
+        "3.16 / 3.30 / 3.33",
+        "50 / 40K–64K",
+        "960 / 3.97"
+      ],
+      "section_orders": [
+        3,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        22
+      ]
+    }
+  ],
+  "source_and_test_changes_this_run": [],
+  "git_candidate_files_scanned": 573,
+  "git_candidate_issues": [],
+  "secret_scan_scope": "private keys / AWS access IDs / GitHub tokens / OpenAI project keys; heuristic, no exhaustive guarantee",
+  "ruff": "passed ruff check --no-cache .",
+  "mypy": "passed 50 source files",
+  "pytest": "86 passed",
+  "api_token_usage": 0,
+  "git_diff_check": "passed",
+  "screenshots_visually_reviewed": [
+    "paper-390.png",
+    "news-390.png",
+    "weekly-1440.png",
+    "map-1440.png"
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "one_sentence_summary": "Drex는 요청마다 주어진 선택지의 확률을 직접 반환하며 공유 상태 포인터와 질문별 양방향 읽기 사이의 정확도·비용 절충을 비교하는 결정 모델 계열이야.",
+  "abstract_ko": "많은 운영 과제는 긴 답변 생성보다 주어진 후보 중 선택이나 점수 판단을 요구해. Drex는 상태와 질문 및 선택지 목록을 받아 자기회귀 텍스트 생성 없이 후보별 확률을 직접 반환하는 모델 계열이야. 포인터 변형은 상태를 한 번 인코딩하고 여러 질문이 공유하면서 다른 질문을 보지 않게 분리해. Max는 질문마다 문맥을 다시 인코딩하고 일부 어텐션 층을 양방향으로 바꿔 선택지 코드에 대응하는 점수를 읽어. 학습은 감독 학습과 조정된 피드백, 순서 일관성 손실, 이미지 단계 등을 조합해. 여러 결정 벤치마크와 보정 및 순서 변경 평가에서 개선을 보고하지만 구조와 데이터가 함께 바뀌므로 Max의 우위를 출력 헤드 하나의 효과로 단정할 수 없어. 제공된 선택지만 출력한다는 구조적 성질과 정확한 확률 및 순서 불변성은 별개이며 후자는 실제 데이터에서 검증해야 해.",
+  "problem_motivation": "요청마다 다른 후보 집합을 갖는 판단 과제에서 텍스트 생성과 파싱 없이 확률을 직접 얻고 싶다.",
+  "contributions": [
+    {
+      "text": "공유 문맥의 질문별 포인터 점수 또는 질문별 양방향 인코딩의 코드별 읽기로 선택지 분포를 반환한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "5 Drex Max: a dense multimodal decision model",
+          "source": "huggingface_markdown",
+          "excerpt": "Figure 2: Two ways to score the options of a question. Each small square is one token, colored by its type as in [Figure 1](https://arxiv.org/html/2611.07854#S4.F1 \"In 4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\"); the legend at the bottom lists the token types. (a) The pointer models (DLM, v1.5, and v2.0) encode one sequence per request: the state S, followed by one question block per question. Each question block attends to the state but not to other question blocks, so the state is encoded once and shared by all questions. The pointer head scores each option as the scaled dot product of the hidden state at the option’s </opt> token (the key) and the hidden state at the <decide> token of its question block (the query). (b) Drex Max encodes each question as its own sequence: the image tokens that an image encoder (ViT) produces from the input images, the state S, the instruction, the options, and a final answer marker, the single token <ans>. Each option is written after its option code (A, B, …), which is a single token, and a colon. The 48 Gated DeltaNet laye",
+          "line_start": 128,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 7,
+      "section_title": "Definition 1(Decision request).",
+      "summary_ko": "상태와 여러 질문으로 요청을 구성하고 각 질문은 타입과 지시 및 후보 목록을 가져. 선택 문제는 후보별 확률을, 이진 문제는 긍정 확률을, 순서 점수는 각 수준의 분포와 기댓값을 제공해. 기댓값이 소수라고 연속적인 새 라벨을 생성한 것은 아니며 정해진 수준들의 확률을 요약한 값이야. 인터페이스의 신뢰도 공식도 문제 종류에 따라 다르므로 모든 필드를 그대로 정답 확률로 읽으면 안 돼. 모델이 답할 수 있는 범위를 요청 형식에서 정한다는 점이 이후 구조와 평가의 공통 출발점이야.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Definition 1(Decision request).",
+          "source": "huggingface_markdown",
+          "excerpt": "A request is a tuple (S,\\mathcal{I},\\{q_{k}\\}_{k=1}^{Q}) where S is the _state_ (text, or JSON rendered as indented text), \\mathcal{I} is an optional, possibly empty set of images, and each question q_{k}=(\\tau_{k},u_{k},O_{k}) has a type \\tau_{k}\\in\\{\\texttt{choice},\\texttt{noul},\\texttt{score}\\}, an instruction u_{k}, and an ordered option list O_{k}=(o_{k,1},\\dots,o_{k,K_{k}}) with K_{k}\\leq 255. A decision model returns, for every k, a distribution p_{k}\\in\\Delta^{K_{k}-1}.\n\nThe three question types all return a probability distribution over a finite list of options; they differ in how the user specifies the options and in how the answer is reported. A choice question lists named options, with K\\leq 255, and the model returns a probability for each option together with the most probable option. A noul question is a yes/no question: it is a question with two options, O=(\\text{no},\\text{yes}), for which the user may supply definitions of what “yes” and “no” mean, and the output is p(\\text{yes}). We provide it as a separate type so that the user does not have to write out the two op",
+          "line_start": 77,
+          "line_end": 84,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "Packing and attention.",
+      "summary_ko": "상태 다음에 질문 블록을 배치하되 각 질문이 다른 질문의 토큰을 보지 못하게 해. 어텐션 전용 모델은 마스크를 쓰고 혼합 기반은 별도 질문 순서를 실행하면서 앞 상태 계산을 재사용해. 질문의 위치 식별자까지 상태 직후로 맞춰 질문 순서를 바꿔도 같은 계산 문맥을 만들려는 설계야. 여기서 얻는 독립성은 다른 질문에 대한 것이고 같은 질문 안의 후보 순서에 대한 것이 아니야. 이 둘을 혼동하면 공유 상태로 효율을 얻었다는 사실을 순서에 무조건 강하다는 주장으로 잘못 확대할 수 있어.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Packing and attention.",
+          "source": "huggingface_markdown",
+          "excerpt": "A request is serialized, or _packed_, into one token sequence that consists of a state segment followed by one _question block_ per question. Each question block is a contiguous block of text that contains the instruction, the options, and a final <decide> token, in this order; each option is enclosed between an opening tag <opt> and a closing tag </opt>. These tags and the other delimiters are special tokens, which do not appear in the text supplied by the user ([Eq.16](https://arxiv.org/html/2611.07854#A3.E16 \"In C.1 Packing ‣ Appendix C Pointer architecture details ‣ Towards Foundation Decision Models: Drex\")). On attention-only backbones, the sequence is encoded under a block-causal mask ([Figure 10](https://arxiv.org/html/2611.07854#A3.F10 \"In Option isolation. ‣ C.2 Segment-masked attention ‣ Appendix C Pointer architecture details ‣ Towards Foundation Decision Models: Drex\"), Appendix [Eq.17](https://arxiv.org/html/2611.07854#A3.E17 \"In C.2 Segment-masked attention ‣ Appendix C Pointer architecture details ‣ Towards Foundation Decision Models: Drex\")): every token of a questio",
+          "line_start": 114,
+          "line_end": 117,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 14,
+      "section_title": "5.2 Readout head",
+      "summary_ko": "Max는 이미지와 상태 및 질문과 후보 코드를 하나의 시퀀스로 넣고 마지막 답 마커의 표현을 코드별 로짓으로 바꿔. 실제 후보에 해당하는 로짓만 남겨 정규화하므로 지원되는 출력 집합을 벗어나는 문자열이 생기지 않아. 코드와 후보 문장의 대응은 기반 모델이 학습해야 하며 후보 순서를 바꾸면 이 대응도 바뀌어. 온도는 로짓을 같은 비율로 조절하므로 가장 높은 후보는 그대로 두고 분포의 날카로움만 바꿔. 출력 형식의 확정성과 후보 선택의 정확성 및 확률 보정은 이처럼 서로 다른 층위의 성질이야.",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "5.2 Readout head",
+          "source": "huggingface_markdown",
+          "excerpt": "In Drex Max, each question k is encoded as one sequence\n\nx_{k}\\;=\\;\\bigl[\\,\\mathcal{I};\\;S;\\;u_{k};\\;\\gamma_{1}{:}\\,o_{k,1};\\;\\dots;\\;\\gamma_{K_{k}}{:}\\,o_{k,K_{k}};\\;\\texttt{<ans>}\\,\\bigr],(4)\n\nwhere semicolons separate consecutive parts of the sequence: the images \\mathcal{I}, the state S, the instruction u_{k}, the options, and a final answer marker <ans>. The notation \\gamma_{j}{:}\\,o_{k,j} means that the text of option j is written after its option code \\gamma_{j} and a colon, for example “A: refund request”. The option codes \\gamma_{1},\\dots,\\gamma_{255}=\\texttt{A},\\dots,\\texttt{Z},\\texttt{AA},\\dots are each a single token in the vocabulary, and <ans> is a fixed special token that ends the sequence; the answer is read from the hidden state at its position. Let h_{k}\\in\\mathbb{R}^{d} be the final-layer hidden state at the last position of x_{k}. The readout head is a bias-free linear layer W_{r}\\in\\mathbb{R}^{255\\times d} that maps h_{k} to a vector of 255 logits, one for each option code; only the first K_{k} logits, which belong to the K_{k} options of the question, are kept:\n",
+          "line_start": 143,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 20,
+      "section_title": "6.2 Supervised fine-tuning",
+      "summary_ko": "기본 손실은 정답 분포에 맞추는 것이고 점수 문제에서는 가까운 수준과 먼 수준의 차이를 반영하는 누적 분포 항을 추가해. 후보를 섞은 뒤 원래 순서로 대응시킨 분포가 일치하도록 하는 손실과 상태 표현 순서의 변화에 대한 손실도 있어. 이들은 학습이 선호하도록 하는 방향이지 모든 입력에서 변하지 않도록 강제하는 구조적 증명은 아니야. 따라서 결과에서 순서 변경률이 남아 있는 것은 설계 설명과 모순되지 않아. 각 손실을 제거한 비교가 평균 정확도뿐 아니라 순서 안정성에 어떤 영향을 주는지 봐야 기여를 이해할 수 있어.",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "6.2 Supervised fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "For an example with predicted logits z\\in\\mathbb{R}^{K} (pointer logits, or the first K readout logits for Drex Max), target t\\in\\Delta^{K-1} (one-hot, or a teacher distribution when one is available), and index y of the correct level (if the question is a score question), the per-question loss is\n\n\\ell_{\\mathrm{sup}}(z)=-\\sum_{j}t_{j}\\log p_{j}\\;+\\;\\lambda_{\\mathrm{ord}}\\,\\mathds{1}[\\tau{=}\\texttt{score}]\\,\\mathrm{D}_{\\mathrm{C}}^{2}(p,e_{y}),(6)\n\nwith p=\\operatorname{softmax}(z) and levels indexed from 1 and \\mathrm{D}_{\\mathrm{C}}^{2}(p,e_{y}) is the squared Cramér distance between p and e_{y}, where e_{y} is the one-hot distribution on level y, whose cumulative distribution is \\mathds{1}[i\\geq y]. Given two distributions p,q\\in\\Delta^{K-1} over integers, the squared _Cramér distance_[[6](https://arxiv.org/html/2611.07854#bib.bib67)] between p and q is\n\n\\mathrm{D}_{\\mathrm{C}}^{2}(p,q)=\\frac{1}{K-1}\\sum_{i=1}^{K-1}\\Bigl(\\textstyle\\sum_{j\\leq i}p_{j}-\\sum_{j\\leq i}q_{j}\\Bigr)^{2}.(7)\n\nThis second term penalizes a prediction whose cumulative distribution differs from that of the cor",
+          "line_start": 181,
+          "line_end": 200,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 25,
+      "section_title": "When the judge overrides the verified answer.",
+      "summary_ko": "Max의 보상은 검증 답에 주는 항과 판정 모델의 로그 확률 항을 더해 만들어. 판정 모델이 틀린 후보에 충분히 강한 확률을 주면 최적 분포의 최상위 후보도 틀릴 수 있다고 저자들이 명시해. 검증 정답을 사용한다는 말만 듣고 정답이 항상 우선하는 강제 제약이라고 생각하면 안 돼. 계수 변경이나 확률 완화가 대응 방법이 될 수 있지만 실제 발생 빈도와 과신에 대한 기여는 이번 보고서에서 측정하지 않았어. 이 절은 학습 목표의 한계를 투명하게 드러내므로 중요한 미검증 항목으로 남겨야 해.",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "When the judge overrides the verified answer.",
+          "source": "huggingface_markdown",
+          "excerpt": "The optimal policy does not always have the verified answer as the most probable option, since the reward function, in [Eq.12](https://arxiv.org/html/2611.07854#S6.E12 \"In 6.5 RLAF for Drex Max ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\"), is the sum of two terms: the first computed from the verified answer and the second from the judge. In theory, the contribution from the judge can override the contribution from the verified answer. A judge that places sufficient probability on the wrong option will cause the optimal policy to likewise have the same wrong option as the most probable. A larger \\rho or smoothing q^{J} would prevent this. We have not measured how often this occurs in our training. For Drex Max we use \\rho=0.2 and \\eta=0.05 ([Table 11](https://arxiv.org/html/2611.07854#A4.T11 \"In D.1 Cost and caching ‣ Appendix D Drex Max: cost and training configuration ‣ Towards Foundation Decision Models: Drex\")).\n\nTwo consequences are testable but untested. The first is that if the judge’s predictions align with the verified answer, it can effectively sharpen the optim",
+          "line_start": 237,
+          "line_end": 242,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 41,
+      "section_title": "Calibration by model.",
+      "summary_ko": "배포 상태에서 Max는 높은 정확도를 보이지만 평균 확신이 실제 정확도보다 높은 과신을 나타내. 다른 변형은 정확도가 낮아도 보정 오차가 더 작을 수 있어 두 순위가 같은 개념이 아님을 보여줘. 별도 자료에서 온도를 맞추면 보정이 개선될 수 있지만 전체에 같은 조절을 주는 방식은 분야별 과신과 저신뢰가 섞인 문제를 모두 해결하지 못해. 특히 로그 손실을 최소화한 온도가 모든 보정 지표도 동시에 개선한다고 보장할 수 없어. 새로운 업무에서는 배포 기본값을 그대로 신뢰하기보다 그 분포에서 평가해야 해.",
+      "evidence": [
+        {
+          "section_order": 41,
+          "section_title": "Calibration by model.",
+          "source": "huggingface_markdown",
+          "excerpt": "Among the deployed models, Drex v2.0 is the best calibrated, with an ECE of 1.37% at 86.0% accuracy. Its mean confidence is slightly below its accuracy, so the model is slightly under-confident. Fitting the temperature on a subset of Decision Index gives T^{\\star}=0.91; because T^{\\star}<1, dividing the logits by T^{\\star} results in sharpened output distributions (i.e., more peaked), which raises the confidence of the model and reduces its ECE on the evaluation subset to 0.79% ([Table 4](https://arxiv.org/html/2611.07854#S8.T4 \"In Protocol. ‣ 8.4 Calibration results ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\"), [Figure 7](https://arxiv.org/html/2611.07854#S8.F7 \"In Protocol. ‣ 8.4 Calibration results ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\")a). An earlier measurement on Decision Index 0.2.1, which contains a different set of benchmarks, gave a similarly low ECE for v2.0 of 1.05% [0.90, 1.27] on 118,305 decisions, with the same tuned temperature T^{\\star}=0.91.\n\nDrex Max is the most accurate model (87.9%) and is mildly over-confident: at its deployed temper",
+          "line_start": 360,
+          "line_end": 367,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 53,
+      "section_title": "Effect of the consistency loss terms.",
+      "summary_ko": "일관성 항을 뺀 모델은 평균 지수 점수가 비슷하지만 후보 순서를 바꿀 때 답이 바뀌는 비율은 높아져. 이는 정확도 하나로는 사용자 경험의 일관성을 충분히 판단하기 어렵다는 근거야. 후보가 많은 부분집합에서도 같은 방향을 보였지만 표본이 작아 차이가 통계적으로 확실하지 않다는 제한이 붙어. 판정 모델의 선호가 전파될 가능성을 논의하는 대목도 두 학습 단계가 함께 다른 비교라 원인을 확정하지 않아. 통제된 요소 제거 결과와 아직 분리하지 못한 원인 가설을 같은 강도로 요약하지 않는 것이 중요해.",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "Effect of the consistency loss terms.",
+          "source": "huggingface_markdown",
+          "excerpt": "We find that the consistency terms in the loss function matter for the robustness of the model to the ordering of the options, but not for its accuracy. Without these terms, the model after RLAF reaches nearly the same Decision Index score (66.4 vs. 66.9, which is within the variation between repeated evaluations of the same model) and nearly the same accuracy as the model trained with these terms. However, its flip rate rises from 4.2% to 6.3% (about 67 vs. 100 of the 1,591 decisions). On the decisions with K\\geq 6 options, the flip rate is also higher for the model trained without the consistency terms (from 13.0% to 17.8%), but this subset is too small for the difference to be statistically significant. The model trained without the consistency terms in either stage also has a higher flip rate than the model trained with SFT alone with the terms (6.3% vs. 5.3%). This may be due to the judge’s preferences for specific orderings being distilled into the target model during RLAF. However, these two models differ in both training stages, so this comparison does not properly isolate th",
+          "line_start": 422,
+          "line_end": 425,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "공유 문맥의 질문별 포인터 점수 또는 질문별 양방향 인코딩의 코드별 읽기로 선택지 분포를 반환한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "5 Drex Max: a dense multimodal decision model",
+          "source": "huggingface_markdown",
+          "excerpt": "Figure 2: Two ways to score the options of a question. Each small square is one token, colored by its type as in [Figure 1](https://arxiv.org/html/2611.07854#S4.F1 \"In 4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\"); the legend at the bottom lists the token types. (a) The pointer models (DLM, v1.5, and v2.0) encode one sequence per request: the state S, followed by one question block per question. Each question block attends to the state but not to other question blocks, so the state is encoded once and shared by all questions. The pointer head scores each option as the scaled dot product of the hidden state at the option’s </opt> token (the key) and the hidden state at the <decide> token of its question block (the query). (b) Drex Max encodes each question as its own sequence: the image tokens that an image encoder (ViT) produces from the input images, the state S, the instruction, the options, and a final answer marker, the single token <ans>. Each option is written after its option code (A, B, …), which is a single token, and a colon. The 48 Gated DeltaNet laye",
+          "line_start": 128,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "결정 벤치마크, 보정 오차, 선택지 순서 변경과 통제 학습 비교를 함께 평가한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 40,
+          "section_title": "Protocol.",
+          "source": "huggingface_markdown",
+          "excerpt": "To measure the calibration of each model, we evaluate the model on Decision Index 0.4.1 and use every choice decision with gold labels, which yields about 230k decisions in 108k requests per model (retrieval decisions scored by nDCG have no single gold option and are excluded). We additionally aim to compare the effect of task-specific temperature tuning on calibration. To do so, the requests are partitioned into two equal subsets uniformly at random with a fixed seed; the temperature T^{\\star} is fitted with [Eq.14](https://arxiv.org/html/2611.07854#S6.E14 \"In 6.6 Calibration ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\") on one subset and we evaluate calibration on the other, so each model is evaluated on about 115k decisions. Each model is evaluated at its deployed temperature T_{\\mathrm{dep}} ([Section 6.6](https://arxiv.org/html/2611.07854#S6.SS6 \"6.6 Calibration ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\")) and at T^{\\star}. ECE is defined in [Eq.15](https://arxiv.org/html/2611.07854#A2.E15 \"In Metrics. ‣ Appendix B Question types and metrics ‣ Towards F",
+          "line_start": 352,
+          "line_end": 359,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 44,
+          "section_title": "Protocol.",
+          "source": "huggingface_markdown",
+          "excerpt": "We drew a sample of requests from the 37 benchmarks of the public index of Decision Index 0.4.1, stratified by benchmark: we sampled from each benchmark separately, so that no benchmark contributes more than 40 requests. From each benchmark, we kept only the requests in which every question is a choice question with at least one gold label that is a string, the state has at most 12,000 characters, and there are at most 16 questions. We then shuffled these requests with a fixed random seed and took the first 40 (or all of them, if the benchmark has fewer), which gives 1,175 requests ([Appendix L](https://arxiv.org/html/2611.07854#A12 \"Appendix L Order-robustness protocol ‣ Towards Foundation Decision Models: Drex\")). We gave each request to four models, Drex Max, Drex v2.0, Drex v1.5, and Jev 1.14.0, through public APIs. Each request was given three times: with the original ordering of the options, with the reversed ordering, and with a random permutation of the options of every question. Of the 1,175 sampled requests, 1,040 were answered by all four models under all three orderings. ",
+          "line_start": 376,
+          "line_end": 379,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 51,
+          "section_title": "8.8 Controlled ablations on Drex Max",
+          "source": "huggingface_markdown",
+          "excerpt": "We compare variants of Drex Max that share the backbone, the training data, and the training schedule of the released model, but each of which differs from it in one training component ([Table 7](https://arxiv.org/html/2611.07854#S8.T7 \"In 8.8 Controlled ablations on Drex Max ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\")): (1) a model trained without RLAF, (2) a model trained without the consistency terms in the loss function in both SFT and RLAF, and (3) a model trained without the vision training stage. The models trained without RLAF and without the vision training stage are intermediate checkpoints that were saved during the training of the released model. The model trained without the consistency terms \\ell_{\\pi} and \\ell_{s} was trained separately, with SFT and then RLAF, from the same base model, with \\lambda_{\\pi}=\\lambda_{s}=0 and otherwise with the hyperparameters listed in [Table 11](https://arxiv.org/html/2611.07854#A4.T11 \"In D.1 Cost and caching ‣ Appendix D Drex Max: cost and training configuration ‣ Towards Foundation Decision Models: Drex\") in the Appendix",
+          "line_start": 412,
+          "line_end": 417,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "일관성 손실을 뺀 통제 비교에서 순서 변경률이 4.2%에서 6.3%로 높아졌다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "Effect of the consistency loss terms.",
+          "source": "huggingface_markdown",
+          "excerpt": "We find that the consistency terms in the loss function matter for the robustness of the model to the ordering of the options, but not for its accuracy. Without these terms, the model after RLAF reaches nearly the same Decision Index score (66.4 vs. 66.9, which is within the variation between repeated evaluations of the same model) and nearly the same accuracy as the model trained with these terms. However, its flip rate rises from 4.2% to 6.3% (about 67 vs. 100 of the 1,591 decisions). On the decisions with K\\geq 6 options, the flip rate is also higher for the model trained without the consistency terms (from 13.0% to 17.8%), but this subset is too small for the difference to be statistically significant. The model trained without the consistency terms in either stage also has a higher flip rate than the model trained with SFT alone with the terms (6.3% vs. 5.3%). This may be due to the judge’s preferences for specific orderings being distilled into the target model during RLAF. However, these two models differ in both training stages, so this comparison does not properly isolate th",
+          "line_start": 422,
+          "line_end": 425,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "Max의 구조·데이터·모델 규모가 함께 바뀌어 개별 구조의 인과적 기여는 분리되지 않았다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 63,
+          "section_title": "Pointer and readout heads.",
+          "source": "huggingface_markdown",
+          "excerpt": "Because Drex Max also differs from the pointer models in its attention mask, its dense 27B backbone, and its training data, isolating the contribution of each of these components is future work. One such study would compare two decision models that use the same Qwen3.8-27B backbone and the same training data: one with a pointer head whose query and key projections are 256-dimensional ([Section 4](https://arxiv.org/html/2611.07854#S4 \"4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\")), and one with a readout head, each trained with and without the non-causal attention mask.",
+          "line_start": 466,
+          "line_end": 469,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "공유 문맥의 질문별 포인터 점수 또는 질문별 양방향 인코딩의 코드별 읽기로 선택지 분포를 반환한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "5 Drex Max: a dense multimodal decision model",
+          "source": "huggingface_markdown",
+          "excerpt": "Figure 2: Two ways to score the options of a question. Each small square is one token, colored by its type as in [Figure 1](https://arxiv.org/html/2611.07854#S4.F1 \"In 4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\"); the legend at the bottom lists the token types. (a) The pointer models (DLM, v1.5, and v2.0) encode one sequence per request: the state S, followed by one question block per question. Each question block attends to the state but not to other question blocks, so the state is encoded once and shared by all questions. The pointer head scores each option as the scaled dot product of the hidden state at the option’s </opt> token (the key) and the hidden state at the <decide> token of its question block (the query). (b) Drex Max encodes each question as its own sequence: the image tokens that an image encoder (ViT) produces from the input images, the state S, the instruction, the options, and a final answer marker, the single token <ans>. Each option is written after its option code (A, B, …), which is a single token, and a colon. The 48 Gated DeltaNet laye",
+          "line_start": 128,
+          "line_end": 133,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "일관성 손실을 뺀 통제 비교에서 순서 변경률이 4.2%에서 6.3%로 높아졌다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "Effect of the consistency loss terms.",
+          "source": "huggingface_markdown",
+          "excerpt": "We find that the consistency terms in the loss function matter for the robustness of the model to the ordering of the options, but not for its accuracy. Without these terms, the model after RLAF reaches nearly the same Decision Index score (66.4 vs. 66.9, which is within the variation between repeated evaluations of the same model) and nearly the same accuracy as the model trained with these terms. However, its flip rate rises from 4.2% to 6.3% (about 67 vs. 100 of the 1,591 decisions). On the decisions with K\\geq 6 options, the flip rate is also higher for the model trained without the consistency terms (from 13.0% to 17.8%), but this subset is too small for the difference to be statistically significant. The model trained without the consistency terms in either stage also has a higher flip rate than the model trained with SFT alone with the terms (6.3% vs. 5.3%). This may be due to the judge’s preferences for specific orderings being distilled into the target model during RLAF. However, these two models differ in both training stages, so this comparison does not properly isolate th",
+          "line_start": 422,
+          "line_end": 425,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "모델 훈련과 공개 API 평가를 직접 재현하지 않았어.",
+    "판정 모델이 검증 정답을 압도하는 빈도는 원문에서도 측정하지 않았어."
+  ],
+  "conflicts": []
+}

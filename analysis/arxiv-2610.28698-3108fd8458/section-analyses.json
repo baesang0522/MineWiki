@@ -1,0 +1,319 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Data construction",
+          "summary_ko": "현재 관찰과 이력에서 실행 가능한 행동 텍스트를 만들어 장치 명령으로 바꾸는 구조는 여러 게임의 경험을 한 형식에 담는다. 과거 행동이 이후 입력에 보이므로 모델은 자기 행동과 화면 변화의 맥락을 함께 학습할 수 있다. 그러나 형식의 공통성과 세계의 규칙 공통성은 다른 문제다. 같은 마우스 이동도 시점 조작과 커서 이동에서 역할이 다를 수 있다. 초기 형식 손실 개선을 곧바로 모든 게임의 전략 학습으로 해석하면 안 되는 이유다. 이 절의 구성은 행동 표현을 맞추는 준비와 실제 과제 능력의 검증을 구분하도록 만든다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "3.1 Data construction",
+              "source": "huggingface_markdown",
+              "excerpt": "The mandatory a_{t} is structured text chunks that are parsed into low-level device commands, which further changes the environment.",
+              "line_start": 52,
+              "line_end": 69,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "3.1 Data construction",
+              "source": "huggingface_markdown",
+              "excerpt": "History is modeled as interleaved image–action turns.",
+              "line_start": 52,
+              "line_end": 69,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "This cross world improvement indicates that the model gradually acquires shared formats, representations and action patterns that can transfer across games.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Training and Evaluation",
+          "summary_ko": "새 장면이나 새 과제라는 이유만으로 모두 먼 분포라고 볼 수 없다. 탐색·조준·상호작용의 의미가 훈련 자료와 비슷하면 관련 세계로 묶인다. 더 다른 화면과 물리 및 조작 목표를 가진 세계는 별도로 평가한다. 이 구분은 학습 세계를 외우지 않았다는 검증과 정말 새로운 규칙을 다룬다는 검증 사이의 차이를 드러낸다. 학습과 평가를 한 줄의 평균 점수로만 합치면 가까운 전이의 이득이 먼 전이의 부진을 가릴 수 있다. 모델 일반성을 말할 때는 어떤 종류의 거리를 넘어섰는지 함께 적어야 한다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.2 Training and Evaluation",
+              "source": "huggingface_markdown",
+              "excerpt": "Although their scenes and tasks are absent from training, action primitives such as navigation, aiming, jumping, shooting, and interaction have semantic counterparts in the training corpus.",
+              "line_start": 70,
+              "line_end": 75,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "4.1 Data Scaling",
+          "summary_ko": "초기 자료로 행동 형식과 기본 조작을 익히면 여러 세계의 손실이 함께 낮아질 수 있다. 이후에는 특정 세계의 경험이 충분히 포함돼야 추가 개선이 이어진다. 이는 계속 학습의 효과가 처음과 끝에서 같은 종류라고 가정할 수 없다는 뜻이다. 총 데이터를 늘렸다는 정보만으로 일반화가 좋아졌다고 결론 내리지 말고 학습 곡선과 거리별 성능을 살펴야 한다. 특히 큰 모델이 특정 세계에 잘 적응하는 능력이 다른 세계에서는 기존 능력을 약화시키는 방향으로 나타날 수 있다. 데이터 증가는 어떤 분포를 더 많이 보는지와 분리할 수 없다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "This cross world improvement indicates that the model gradually acquires shared formats, representations and action patterns that can transfer across games.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 9,
+              "section_title": "4.3 Model Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Under single-game training (S1), the late-stage degradation in OOD performance is most severe for the largest model.",
+              "line_start": 96,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 8,
+          "section_title": "4.2 Diversity Scaling",
+          "summary_ko": "여러 게임을 섞은 학습은 단일 게임보다 관련 새 세계의 행동을 더 잘 수행하게 할 수 있다. 그러나 제한된 총 예산에서 목표 게임의 비중을 줄이면 그 게임의 전문성에는 손해가 날 수 있다. 따라서 게임 개수를 늘리는 것 자체를 최적화 목표로 삼기 어렵다. 연구는 목표 평가 영역과 학습 혼합을 맞추는 것이 중요하다고 설명한다. 다양성이 효과가 있다는 관측과 어떤 혼합이 모든 평가에서 최선이라는 주장은 다르다. 실제 자료 구성에서는 목표 세계의 유사성뿐 아니라 충분한 조작 사례와 실패 복구 경험이 들어 있는지도 따로 확인할 필요가 있다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "4.2 Diversity Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "At 1,600 hours, the mean OGA score across S2–S5 is roughly 2.8 times that of S1, with all 16 mixed configurations outperforming S1 at matched model scales.",
+              "line_start": 90,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 8,
+              "section_title": "4.2 Diversity Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Under a limited data budget, our results suggest matching the training distribution to the target evaluation domain rather than blindly expanding game diversity.",
+              "line_start": 90,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "4.4 An Empirical Three-Factor Scaling Law on CPT Loss",
+          "summary_ko": "규모식은 모델 크기와 게임 시간 및 혼합 비율에 따라 검증 손실이 어떻게 움직이는지 경험적으로 맞춘 식이다. 학습 안의 세계에서 잘 들어맞는다고 그 식을 먼 세계 점수까지 연장할 수는 없다. 논문은 분포 밖 손실이 같은 방식의 지속 개선을 따르지 않는다고 구분한다. 또한 토큰 예측 손실과 게임 과제의 성공은 단위가 다른 측정이다. 식의 적합도가 높다는 사실을 일반 지능이 계속 향상된다는 증거로 바꾸면 안 된다. 어느 분포의 어느 손실을 설명하는지 명확히 하는 것이 수학적 형태의 복잡함보다 중요하다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "4.4 An Empirical Three-Factor Scaling Law on CPT Loss",
+              "source": "huggingface_markdown",
+              "excerpt": "The empirical scaling laws yield strong fits for training, Minecraft, and in-corpus losses, achieving R^{2} values of 0.980, 0.982, and 0.995, with RMSE of 0.0041, 0.0020, and 0.0012, respectively.",
+              "line_start": 102,
+              "line_end": 111,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 10,
+              "section_title": "4.4 An Empirical Three-Factor Scaling Law on CPT Loss",
+              "source": "huggingface_markdown",
+              "excerpt": "OOD loss, in contrast, does not follow a scaling law.",
+              "line_start": 102,
+              "line_end": 111,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "6.2 Games Require Both Ability and Speed",
+          "summary_ko": "환경을 정지한 상태에서는 늦더라도 좋은 판단을 할 시간을 얻지만 실시간 환경에서는 판단 대상 자체가 변한다. 이전 화면에서 옳았던 행동이 실행 시점에는 위험하거나 무의미할 수 있다. 이 때문에 큰 모델이 높은 정지 점수를 얻어도 실제 반응형 과제에서는 작은 모델보다 못할 수 있다. 다만 연구진 장비와 외부 서비스의 배포 경로가 다르므로 실시간 결과를 내부 알고리즘 속도만의 비교로 표현하면 안 된다. 응답 시간과 실행 환경을 점수 옆에 함께 공개해야 사용자가 결과를 자신의 배포에 맞게 해석할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 25,
+              "section_title": "B.2 Evaluation Protocol",
+              "source": "huggingface_markdown",
+              "excerpt": "Under real-time interaction, the difference is that the world advances while the model reasons.",
+              "line_start": 301,
+              "line_end": 308,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 14,
+              "section_title": "6.2 Games Require Both Ability and Speed",
+              "source": "huggingface_markdown",
+              "excerpt": "Under real-time evaluation, GameScaling-9B-S3 achieves an average score of 25.3 across the four benchmarks, outperforming the best-tested frontier model (19.2)",
+              "line_start": 138,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 14,
+              "section_title": "6.2 Games Require Both Ability and Speed",
+              "source": "huggingface_markdown",
+              "excerpt": "GameScaling uses vLLM API endpoints on our H200 cluster, whereas frontier models incur network latency via provider APIs.",
+              "line_start": 138,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "6.3 Toward a General Game Model",
+          "summary_ko": "기록된 행동을 맞히는 학습은 실행 결과의 성공과 실패를 직접 보상으로 받지 않는다. 그러므로 새로운 세계에서 잘못된 행동을 해 보고 고치는 경험이 충분히 생기지 않을 수 있다. 저자는 이것과 세계 자료의 부족을 일반화 한계의 가능한 원인으로 제시한다. 어느 하나가 확정 원인인 것은 아니고, 온라인 피드백과 자료 다양성을 따로 또는 함께 바꿔야 검증할 수 있다. 이 절은 범용 모델이라는 이름보다 먼 세계 평가의 유지가 중요함을 보여 준다. 관련 세계의 성공을 축하하면서 평가가 어려운 영역을 빼면 연구 질문 자체를 놓치게 된다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "6.3 Toward a General Game Model",
+              "source": "huggingface_markdown",
+              "excerpt": "CPT relies on behavior cloning from recorded actions, lacking direct environmental feedback regarding task success or failure.",
+              "line_start": 142,
+              "line_end": 145,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 15,
+              "section_title": "6.3 Toward a General Game Model",
+              "source": "huggingface_markdown",
+              "excerpt": "The observed generalization gap may stem from this imitation-based objective, insufficient game coverage, or a combination of both.",
+              "line_start": 142,
+              "line_end": 145,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "4.1 Data Scaling",
+              "source": "huggingface_markdown",
+              "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+              "line_start": 84,
+              "line_end": 89,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

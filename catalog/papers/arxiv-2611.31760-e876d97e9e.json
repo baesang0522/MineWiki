@@ -1,0 +1,197 @@
+{
+  "stable_id": "arxiv:2611.31760",
+  "title": "The Visibility VC-Dimension of Simple Polygons is Six",
+  "problem": "단순 다각형 가시성 VC 차원의 정확한 상한",
+  "method": "기하 환원과 명제 반박 인증서",
+  "components": [
+    "convex hull case split",
+    "SAT refutation"
+  ],
+  "datasets": [],
+  "metrics": [
+    "visibility VC dimension"
+  ],
+  "conclusions": [
+    "기존 하한과 일치하는 상한을 증명한다."
+  ],
+  "limitations": [
+    "단순 다각형 가정과 형식화 인터페이스"
+  ],
+  "concept_ids": [
+    "visibility-enclosure-to-certified-boolean-refutation"
+  ],
+  "referenced_dois": [
+    "10.1007/3-540-55611-7",
+    "10.1007/978-3-031-57246-3˙5",
+    "10.1007/978-3-319-09284-3˙31",
+    "10.1007/bf02187876",
+    "10.1007/bf02760925",
+    "10.1007/bf02897056",
+    "10.1016/j.comgeo.2013.08.012",
+    "10.1109/tpami.2004.1273987"
+  ],
+  "referenced_arxiv_ids": [],
+  "evidence_locations": [
+    "5 Proof of the main theorem (2381-2383)",
+    "Abstract (236-256)",
+    "Lean formalization. (2458-2485)",
+    "Step 3. Exit edges and hull cases. (468-492)",
+    "Step 4. A Boolean formula excludes each case. (493-509)"
+  ],
+  "published_date": "2026-11-24",
+  "doi": null,
+  "arxiv_id": "2611.31760",
+  "tasks": [
+    "visibility shattering"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2611.31760-e876d97e9e/paper-analysis.json",
+  "html_path": "reports/2026-W48/papers/arxiv-2611.31760-e876d97e9e.html",
+  "source_analysis_sha256": "8252a804b5bb94ed292fd1f9a37c181fb0f0516eca2af99de1057cd957e21cb1",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "계산기하 이론 증명",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "We\nprove that no simple polygon shatters seven targets.",
+        "line_start": 236,
+        "line_end": 256,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 9,
+        "section_title": "Step 3. Exit edges and hull cases.",
+        "source": "arxiv_html",
+        "excerpt": "there are 74 74 cases",
+        "line_start": 468,
+        "line_end": 492,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "Step 4. A Boolean formula excludes each case.",
+        "source": "arxiv_html",
+        "excerpt": "All 74 74 resulting formulas\nare unsatisfiable",
+        "line_start": 493,
+        "line_end": 509,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 85,
+        "section_title": "5 Proof of the main theorem",
+        "source": "arxiv_html",
+        "excerpt": "some simple polygon\nshatters six targets in strictly convex position.",
+        "line_start": 2381,
+        "line_end": 2383,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 85,
+        "section_title": "5 Proof of the main theorem",
+        "source": "arxiv_html",
+        "excerpt": "some simple polygon\nshatters six targets in strictly convex position.",
+        "line_start": 2381,
+        "line_end": 2383,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 91,
+        "section_title": "Lean formalization.",
+        "source": "arxiv_html",
+        "excerpt": "an axiomatic\ninterface bundling general position, open witness neighborhoods, and\npolygonal enclosure.",
+        "line_start": 2458,
+        "line_end": 2485,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "We\nprove that no simple polygon shatters seven targets.",
+        "line_start": 236,
+        "line_end": 256,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 9,
+        "section_title": "Step 3. Exit edges and hull cases.",
+        "source": "arxiv_html",
+        "excerpt": "there are 74 74 cases",
+        "line_start": 468,
+        "line_end": 492,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "Step 4. A Boolean formula excludes each case.",
+        "source": "arxiv_html",
+        "excerpt": "All 74 74 resulting formulas\nare unsatisfiable",
+        "line_start": 493,
+        "line_end": 509,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 85,
+        "section_title": "5 Proof of the main theorem",
+        "source": "arxiv_html",
+        "excerpt": "some simple polygon\nshatters six targets in strictly convex position.",
+        "line_start": 2381,
+        "line_end": 2383,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

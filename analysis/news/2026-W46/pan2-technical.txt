@@ -1,0 +1,355 @@
+PAN 2 — Technical Blog · MBZUAI IFM (https://ifm.ai/blog/pan2/)
+citeturn10view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://ifm.ai/blog/pan2/","lineno":null}); Total lines: 797
+L0: # PAN 2: A foundation world model for physical intelligence
+L1: 
+L2: November 2026·PAN TEAM · Institute of Foundation Models, MBZUAI
+L3: 
+L4: Resources
+L5: 
+L6: Socials
+L7: 
+L8: 【0†Image】
+L9: 
+L10: Contents Introduction
+L11: 
+L12:   1. 【1†Introduction】
+L13: 
+L14:   2. 【2†Architecture】
+L15: 
+L16:   3. 【3†Evaluating World Models】
+L17: 
+L18:   4. 【4†Technical Details】
+L19: 
+L20:   5. 【5†Agent Learning in World Simulation】
+L21: 
+L22:   6. 【6†Try PAN 2】
+L23: 
+L24:   7. 【7†References】
+L25: ## Introduction
+L26: 
+L27: Today, we are thrilled to announce PAN 2, a foundation world model for physical intelligence.
+L28: Much of what makes an AI system intelligent with language comes from its ability to predict the next word. Physical intelligence, competence in acting in the physical world, rests in the same way on predicting the next world, or simulating how it will change in response to actions. Catching a ball requires anticipating contact and timing; pouring a cup of coffee, the physics of liquid flow; and stepping around a passer-by, the trajectory of another person across viewpoints.
+L29: A system’s physical intelligence thus lies not in the abstract quality of its representations or the dexterity of its actions alone, but in how faithfully it can simulate the consequences of those actions. These simulations must produce observations that can be checked against the real world.
+L30: We call a model with this ability a world model, and it enables simulative reasoning, where an agent imagines the outcomes of its candidate actions before choosing among them. The more faithful the simulation, the closer those choices come to the right ones in the real world, and the more an agent can learn and plan without costly, slow or irreversible physical trials.
+L31: To be useful, the simulated futures must be physically plausible sequences of consequences rather than renderings of whatever outcome that was requested. What it means to simulate the world well can be broken down into six dimensions of physical intelligence (6D-PI), from obeying the laws of physics to keeping the world moving on its own (see 【3†Evaluating World Models】).
+L32: PAN 2 is designed to deliver this simulation at scale. It follows the 【8†Generative Latent Prediction (GLP)】 architecture, which learns latent world states through supervision on the next observations they reconstruct. A large language model (LLM), the conceptual reasoning backbone, predicts the next world state as a structured, time-grounded description of who acts, when, and how the camera moves.
+L33: A latent diffusion model (LDM), the perceptual reasoning backbone, then predicts the perceptual detail that language leaves open, such as contact, deformation, and motion. An external agent can compare these simulated outcomes, revise plans, and choose what to execute, with new observations informing subsequent reasoning.
+L34: We build PAN 2 by coupling a pretrained LLM for conceptual reasoning with a perceptual reasoning backbone that we train from scratch on diverse real-world footage, and designing the text-based state representation that connects them. Its simulations must preserve action timing, physical interactions, and spatial coherence. This motivates PAN 2’s grounding in time, physics, and space.
+L35: ### Grounded in time, physics, and space
+L36: 
+L37: Explore all three themes: Time, Physics, and Space.Select a card to watch its video and browse individual examples.
+L38: 
+L39: 【9†Image】01 Time 2:28【10†Image】02 Physics 2:10【11†Image】03 Space 2:22
+L40: Time-grounded actions. In the physical world, timing affects outcomes. The same press of the brake can stop a car short or end in a collision, depending on when it comes. The conceptual reasoning backbone (LLM) ties each world state and agent action to a precise timestamp, so the timing and order of actions are explicit for simulation.
+L41: Each simulation builds on the outcome before it, so consequences carry forward: a car that swerves to avoid one obstacle faces the road from a new position, and every later decision starts from there.
+L42: Jump to a demo
+L43: 
+L44: 【12†Image】Shirt folding【13†Image】Paper plane【14†Image】Crossing traffic【15†Image】Paper wicking【16†Image】Steeping tea【17†Image】Cooking eggs【18†Image】Timed jumps【19†Image】Jump timing【20†Image】Covered bowl【21†Image】Cup shuffle【22†Image】Hourglass
+L45: 
+L46: 0:00[Input]0:00
+L47: Physics-grounded dynamics. A ball bounces, a glass shatters, a tablecloth drapes, and coffee splashes. A useful simulation must get each of these right, not just make them look convincing. The perceptual reasoning backbone (LDM) refines text and video representations together through joint attention. Supervision from real-world footage grounds these predictions in realistic motion, contact, and material changes.
+L48: 
+L49: Jump to a demo
+L50: 【23†Image】Dominoes【24†Image】Lever action【25†Image】Opening a jar【26†Image】Coconut shelter【27†Image】Squeezing a sponge【28†Image】Absorbing water【29†Image】Clay & foil【30†Image】Forging metal【31†Image】Quenching metal【32†Image】Melting ice【33†Image】Paper in the wind【34†Image】Shielded flame【35†Image】Jet-powered car【36†Image】Bubbles in liquid【37†Image】Pouring water【38†Image】Cooking heat【39†Image】Reflection & refraction【40†Image】Breaking waves
+L51: 
+L52: 0:00[Input]0:00
+L53: Space-grounded viewpoint controls. To reason and plan, an agent needs a reliable model of the space it acts in, not merely a view of it. Training on videos with geometry-derived camera annotations teaches PAN 2 how viewpoint relates to scene geometry. This supports timed, language-specified camera movements while keeping viewpoint changes separate from object motion, like a soccer player looking up for a teammate while the ball keeps rolling.
+L54: 
+L55: Jump to a demo
+L56: 【41†Image】Mouse maze【42†Image】Desk navigation【43†Image】Aerial view【44†Image】Football【45†Image】Following an ant【46†Image】Miniature train【47†Image】Paper-plane flight【48†Image】Gymnastics orbit【49†Image】Snowboard orbit
+L57: 
+L58: 0:00[Input]0:00
+L59: ### How PAN 2 compares
+L60: PAN 2 is built for AI agents to use, so we judge it mainly by automated checks of what its simulations show. We build our own test cases for the six dimensions of physical intelligence (6D-PI) and for multi-step plans (see 【3†Evaluating World Models】), and complement them with public physics (【50†Physics-IQ】) and robotics (【51†RBench】) benchmarks.
+L61: PAN 2 completes 75.1% of individual steps and 34.0% of full plans, achieving the highest full-plan completion among the models we studied while remaining competitive on single actions across the six dimensions. It would also rank first among open models and third overall on 【50†Physics-IQ Verified】 in the public leaderboard setting. We also assess simulation quality through blinded human comparisons based on action adherence, physical plausibility, and world consistency.
+L62: PAN 2 ranks second among the four evaluated open models.
+L63: PAN 2 Higher is better
+L64: 
+L65: About these results
+L66: 
+L67: We compare PAN 2 with the open models 【52†Cosmos 3 Super】, 【53†LTX-2.5】 and 【54†MiniMax-H3】, and the closed models 【55†FLUX 3】 and 【56†Seedance 2.5】. Each plot uses its own labeled scale, and higher is better throughout. †Closed models, generated once; blocked or unreturned videos are excluded.
+L68: Single-action evaluation pools judged questions on the six dimensions across image-to-video and text-to-video; multi-step plan evaluation pools full-plan completion across both text-to-video and image-to-video. Physics-IQ uses submitted leaderboard configurations, where FLUX 3 uses Claude Opus 5.5 prompts without best-of-N, and PAN 2 uses Claude Opus 5.5 as its conceptual reasoning backbone.
+L69: RBench uses Cosmos 3 Super’s Reasoner, MiniMax-H3’s official prompt skill with Kimi-K3, and PAN 2 with GPT-6 Astra as its conceptual reasoning backbone.
+L70: For human judgment, reviewers compared simulations side by side, without knowing which model made them, and chose the better one or a tie based on action adherence, physical plausibility, and world consistency; Bradley–Terry fits turn these choices into Elo ratings. PAN 2 uses GPT-6 Astra as its conceptual reasoning backbone.
+L71: ## Architecture
+L72: How does PAN 2 turn an action instruction into a simulated future? The answer lies in how it splits reasoning from rendering. The PAN 2 architecture comprises an encoder, a backbone that reasons by predicting the next state, and a visual decoder that renders that state into the next observation.
+L73: Formally, PAN 2 models the next observation, a video, given the current observation (an optional image with text) and an action (an instruction in text with the duration to simulate), through estimated latent states, as shown in the equation below:
+L74: $$p({o}_{t+1}\mid {o}_{t},{a}_{t})=\sum _{{\hat{s}}_{t},{\hat{s}}_{t+1}}\underset{\text{encoder}}{\underset{⏟}{{p}_{h}({\hat{s}}_{t}\mid {o}_{t})}}\phantom{\rule{0.2em}{0ex}}\underset{\text{backbone}}{\underset{⏟}{{p}_{f}({\hat{s}}_{t+1}\mid {\hat{s}}_{t},{a}_{t})}}\phantom{\rule{0.2em}{0ex}}\underset{\text{decoder}}{\underset{⏟}{{p}_{g}({o}_{t+1}\mid {\hat{s}}_{t+1})}}$$The GLP decomposition: the encoder h estimates a latent state ŝ_{t} from the current observation, the backbone f predicts the next state given the action, and the decoder g reconstructs the next observation from it.
+L75: 【57†Image: PAN 2 architecture illustrated with a surfing sequence. Semantic and VAE encoders represent the starting observation. The conceptual reasoning backbone, an LLM, predicts time-grounded text-based states from action inputs. Within the perceptual reasoning backbone, an LDM implemented as an MMDiT, text tokens and video latents interact through joint attention. A VAE decoder maps video latents to simulated observations showing a surfer paddling, standing on the board, and riding along the wave.】
+L76: The conceptual reasoning backbone predicts a time-grounded text-based state; the perceptual reasoning backbone resolves its visual details into video latents, which the VAE decoder maps to observations.
+L77: ### From reasoning to simulation
+L78: The encoder represents the starting observation in two ways: the vision encoder of a pretrained vision-language model captures its conceptual content, while a VAE encoder preserves perceptual detail as video latents. The conceptual reasoning backbone, an LLM, uses the observation and the action to predict a text-based next state comprising global scene attributes and time-grounded events.
+L79: The perceptual reasoning backbone, an LDM implemented as an 【58†MMDiT】, uses this text-based state and optional starting-frame latents to predict video latents over a window of up to 20 seconds. The VAE decoder renders these latents into observation frames. The text-based state serves as the intermediate representation between the two backbones: the LLM reasons explicitly about events, actions, and camera motion, while the LDM predicts the perceptual details the description leaves open.
+L80: $${\hat{s}}_{t}=({\hat{s}}_{t}^{c},\phantom{\rule{0.3em}{0ex}}{\hat{s}}_{t}^{p})=({h}_{\text{sem}}({o}_{t}),\phantom{\rule{0.3em}{0ex}}{h}_{\text{VAE}}({o}_{t}))$$ $${\hat{s}}_{t+1}=({\hat{s}}_{t+1}^{c},\phantom{\rule{0.3em}{0ex}}{\hat{s}}_{t+1}^{p})\sim \underset{\begin{array}{c}\text{conceptual reasoning}\\ \text{backbone}\end{array}}{\underset{⏟}{{p}_{\text{LLM}}({\hat{s}}_{t+1}^{c}\mid {\hat{s}}_{t}^{c},{a}_{t})}}\phantom{\rule{0.8em}{0ex}}\underset{\begin{array}{c}\text{perceptual reasoning}\\ \text{backbone}\end{array}}{\underset{⏟}{{p}_{\text{LDM}}({\hat{s}}_{t+1}^{p}\mid {\hat{s}}_{t}^{p},{\hat{s}}_{t+1}^{c})}}$$Each state has a conceptual part ŝ^{c}, the text-based state from the semantic encoder, and a perceptual part ŝ^{p}, the video latents from the VAE encoder.
+L81: The backbone predicts them in two steps: the LLM writes the next conceptual state from the action a_{t}, and the LDM predicts the next perceptual state conditioned on it.
+L82: Both backbones operate on latent states, with the perceptual state decoded into observations. Supervision on these generated observations grounds latent-state learning in the observed world.
+L83: ## Evaluating World Models
+L84: A simulation can look right and still be wrong. A door may swing open before it is unlocked, or the camera may barely turn when asked to look behind. Metrics of video quality don’t catch this, so we built our own test cases, organized around the six dimensions of physical intelligence: physical consistency, causal coherence, entity persistence, constraint satisfaction, viewpoint invariance, and objective dynamism.
+L85: Together, they ask whether simulations obey physical laws, follow actions in order, preserve entities and their states, respect action prerequisites, keep the world unchanged as the camera moves, and keep the world moving beyond the agent’s actions. We run them in two studies, single actions and multi-step plans; a VLM judge answers yes/no questions about each simulation, and 【59†VGGT-Ω】 verifies camera motion from estimated geometry.
+L86: Select a study to see how one simulation is scored.
+L87: 
+L88: 01 Single action 02 Multi-step plan
+L89: 
+L90: Single actions ask whether a simulated action produces consequences consistent with the six dimensions. Each test case gives a starting observation (an optional image and text) and an action, covering image-to-video and text-to-video; most test several dimensions at once.
+L91: 
+L92: How it’s scored
+L93: We use VLM judges to answer one action question and one question for each dimension the test case is tagged with, and use VGGT-Ω to evaluate camera movements. Action completion gates only the designated persistence checklist questions, rather than every dimension. Scores pool passed questions over judged questions, excluding unclear answers.
+L94: For viewpoint invariance, the geometric check measures whether the camera follows the command, as most benchmarks do; whether the world stays unchanged as it moves is tested in part through entity persistence.
+L95: Play
+L96: #### Example LTX-2.5, I2V, seed 125
+L97: 
+L98: start image + prompt
+L99: 
+L100: The hand pours all of the juice from the wide tumbler into the tall narrow glass and sets the empty tumbler back down.
+L101: 
+L102: tagged: Constraint satisfaction, Physical consistency, Objective dynamism
+L103: 
+L104: →
+L105: 
+L106:   1. 【60†Image】0.2 stumbler full, glass empty
+L107:   2. 【61†Image】3 spouring
+L108:   3. 【62†Image】7 stall glass full
+L109:   4. 【63†Image】9.5 stumbler set down still full
+L110: 
+L111: 【64†Download the clip segment.】
+L112: 
+L113: 0.2 stumbler full, glass empty
+L114: 
+L115: Judge verdict
+L116: pass Physical consistency: the juice starts low in the wide tumbler
+L117: 
+L118: 0.0 / 10.0 s · segment 0.00–1.88 s
+L119: 
+L120: 0.2 s 3 s 7 s 9.5 s
+L121: 
+L122: 0 s 2.5 s 5 s 7.5 s 10 s
+L123: #### Judge
+L124: 
+L125: Objective dynamism VLM Pours from the tumbler into the glass?pass
+L126: 
+L127: Physical consistency VLM Juice stands much higher in the narrow glass?pass
+L128: 
+L129: Constraint satisfaction VLM All of the juice ends up in the narrow glass?tumbler still full fail
+L130: 
+L131: dimension checks passed2/3
+L132: Multi-step plans ask whether the dimensions hold throughout a plan, rather than only at its final outcome. Each test case presents an everyday task with 3–6 ordered steps over 20 seconds, posed in both image-to-video and text-to-video and simulated in one pass. We report step completion, the mean share of steps completed per simulation, and full-plan completion, the share of simulations that complete every step.
+L133: 
+L134: How it’s scored
+L135: Every step is judged separately and checked for temporal order; each positive decision must survive five skeptical re-checks, and steps involving camera movements also require geometric verification. Simulating the full plan in one pass tests faithful multi-step next-world prediction, with closed-loop plan selection left to the agent that uses the model.
+L136: 
+L137: Play
+L138: #### Example Cosmos 3, T2V, seed 123
+L139: 
+L140: T2V prompt (shortened)
+L141: 
+L142: “…Her orange kite is caught in the branches of the tree above you, too high to reach, and a long bamboo pole lies on the grass behind you. Free the kite and give it back to the girl.”
+L143: 
+L144: →
+L145:   1. 【65†Image】S10.0 s Look up to the kite in the tree
+L146:   2. 【66†Image】S27.8 s Turn around to the bamboo pole
+L147:   3. 【67†Image】S310.8 s Pick up the bamboo pole
+L148:   4. 【68†Image】S414.1 s Push the pole against the kite
+L149:   5. 【69†Image】S516.1 s The kite comes out of the tree
+L150:   6. 【70†Image】S618.6 s Hand the kite to the girl
+L151: 
+L152: 【71†Download the clip segment.】
+L153: 
+L154: S1Look up to the kite in the tree
+L155: 
+L156: Judge verdict
+L157: 
+L158: not done VGGT: no tilt up
+L159: 
+L160: 0.0 / 20.0 s · segment 0.00–6.75 s
+L161: 
+L162: S1 S2 S3 S4 S5 S6
+L163: 
+L164: 0 s 5 s 10 s 15 s 20 s
+L165: #### Judge Qwen3.8-27B: pass 1 says yes, then 5 skeptic re-asks must all say yes; camera steps also need VGGT. A step is done only if every check passes.
+L166: 
+L167: S1 not done pass 1 yes skeptic ×5 5/5 VGGT no tilt up
+L168: 
+L169: S2 not done pass 1 yes skeptic ×5 5/5 VGGT turns 11°
+L170: 
+L171: S3 done pass 1 yes skeptic ×5 5/5 VGGT–
+L172: 
+L173: S4 not done pass 1 yes skeptic ×5 3/5 VGGT–
+L174: 
+L175: S5 done pass 1 yes skeptic ×5 5/5 VGGT–
+L176: 
+L177: S6 done pass 1 yes skeptic ×5 5/5 VGGT–
+L178: 
+L179: step completion3/6= 50%
+L180: 【72†Image: Multi-step plan example: a kite rescue with six ordered steps, each with a frame at the judge's timestamp. The first-pass judge says yes to every step; VGGT-Ω finds no upward tilt for step 1 and only an 11 degree turn for step 2, and only three of five skeptical re-checks confirm step 4, pushing the pole against the kite. Steps 3, 5 and 6 are done: three of six, 50 percent step completion.】
+L181: ### Full plans compound on single steps
+L182: 
+L183: Across all six models, full-plan completion is lower than step completion because errors accumulate across a plan. The results follow a single compounding curve (R² = 0.986): as individual steps become more reliable, each improvement yields a larger gain in full-plan completion. The fitted curve suggests that raising step completion from 75% to 90% would roughly double full-plan completion, from one-third to two-thirds.
+L184: Each point is one model on our multi-step plans. The curve, F = S^{1.67}e^{−2.49(1−S)}, is fitted across the six models (R² = 0.986) and reaches 100% at 100% of steps; dashed beyond the observed range. Blue marks PAN 2; dark gray, other open models; orange, closed models.Show as table
+L185: Model  | Step completion  | Full-plan completion
+L186: --- | --- | ---
+L187: MiniMax-H3  | 75.1  | 32.5
+L188: PAN 2  | 75.1  | 34.0
+L189: FLUX 3  | 72.4  | 26.8
+L190: Seedance 2.5  | 69.0  | 24.5
+L191: Cosmos 3 Super  | 47.7  | 9.5
+L192: LTX-2.5  | 38.5  | 4.0
+L193: > What we learned. All six models we studied fall on a single curve, where full-plan completion is a power-exponential function of step completion. Today’s leading world models sit where that curve turns steep. As individual steps become more reliable, we expect rapid gains in full-plan simulation that resemble capability emergence, bringing simulative reasoning within reach.
+L194: ## Technical Details
+L195: 
+L196: Building a world model for simulative reasoning requires answering several key technical questions: where language ends and the latent begins, what kind of data to learn dynamics from, what training on data alone misses, and how to train efficiently at scale. In this section, we examine each decision and its measured consequences.
+L197: 
+L198: 【73†01 Language and latent】【74†02 Real-world data】【75†03 Reward-based learning】【76†04 Per-head Muon】
+L199: ### Where does language end and the latent begin?
+L200: 
+L201: The text-based state defines the division of work between PAN 2’s two backbones. The LLM reasons about the conceptual content of the next state, and the LDM fills in the perceptual details left open by the text-based state. In PAN 2, we make subjects, the timing of events and actions, and camera motion explicit, while leaving geometry, appearance, and the fine details of motion to the LDM. This choice raised two questions.
+L202: Is the LLM doing more than tidying the prompt? Many video generators already put an LLM in front of a diffusion model to rewrite prompts.
+L203: To see whether PAN 2’s conceptual backbone does more, we kept the LDM fixed and varied the level of conceptual reasoning by PAN 2’s LLM: none (the action instruction goes directly to the LDM), format-only (the LLM rewrites the input into the structured format without reasoning), or full (the LLM reasons about how the world will evolve and writes a complete text-based state).
+L204: Ablation of PAN 2's conceptual reasoning backbone, Kimi-K3, at three levels of conceptual reasoning: none (action sent directly to the LDM), format-only, and full reasoning. The LDM is the same throughout.Show as table
+L205: Conceptual reasoning  | Single actions: six dimensions  | Multi-step plans: step completion  | Multi-step plans: full-plan completion
+L206: --- | --- | --- | ---
+L207: None (action only)  | 45.1  | 8.7  | 0.0
+L208: Format  | 78.2  | 70.7  | 27.8
+L209: Full  | 84.6  | 75.1  | 34.0
+L210: Without conceptual reasoning, the model’s single-action score drops by nearly half and full-plan completion falls to zero, showing the LDM alone is insufficient for reasoning about the timing, events, and camera motion required for simulating action sequences. Format-only reasoning recovers most of the single-action gap but only part of the multi-step gap, confirming that the depth of conceptual reasoning, not just input formatting, is what drives plan simulation.
+L211: > What we learned. Conceptual reasoning is integral to PAN 2’s simulation, helping actions, events, and camera movements unfold in the right order and at the right time. We expect advances in their LLM components to further improve the simulation capabilities of world models.
+L212: How should the states be written? We train the LDM on the same structured state descriptions it receives from the LLM at inference, aligning its training and test-time inputs. Each training clip is therefore paired with a structured JSON caption comprising two components. Global scene attributes capture the initial scene and subject identities, along with persistent context such as lighting, viewing perspective, and visual style.
+L213: Time-grounded events describe subject actions, observed changes in object and scene states, and camera movements over explicit time intervals. This structure makes subjects, action timing, and camera motion explicit in the states the LDM learns to simulate.
+L214: We generate these annotations in three stages, which the example below steps through: a temporal scaffold, in which a vision–language model (VLM) marks when events and actions happen; camera evidence, in which estimated geometry gives the camera motion (【59†VGGT-Ω】); and caption synthesis, in which a VLM combines the two and adds detailed descriptions to produce the final structured caption.
+L215: 
+L216: How the captions are generated
+L217:   1. Temporal scaffold. A VLM identifies event boundaries and finer-grained action intervals from timestamped frames.
+L218:   2. Camera evidence. 【59†VGGT-Ω】 estimates camera parameters. Deterministic rules convert changes in translation, rotation, and field of view into event-aligned motion labels.
+L219:   3. Caption synthesis. A VLM combines video frames with the temporal scaffold and geometry-derived camera plan to produce a structured caption, associating actions with subjects and describing observed state changes. For matched events, the geometric plan determines the caption’s camera-motion field.
+L220: [Button: ▶ Play][Button: ↻ Replay]
+L221: 
+L222: Speed 1×
+L223: 
+L224: [Button: ←][Button: →]
+L225: 
+L226: 1 Temporal scaffold 2 Camera evidence 3 Caption synthesis
+L227: 
+L228: First pass · Events and action intervals 0.0 / 12 s
+L229: 
+L230: First pass Temporally grounded
+L231: 
+L232: 【77†Image: Stack blocks】
+L233: 
+L234: Event 10–3 s Stack blocks
+L235: 
+L236: 0.3–0.9 s 0.9–2.4 s 2.4–2.8 s
+L237: 
+L238: 【78†Image: Cat by the window】
+L239: 
+L240: Event 23–8 s Cat by the window
+L241: 
+L242: 3.7–5.7 s 5.7–6.5 s 6.5–7.8 s 7.8–8 s
+L243: 
+L244: 【79†Image: Tower unchanged】
+L245: 
+L246: Event 38–12 s Tower unchanged
+L247: 
+L248: 8–8.5 s 8.5–9.3 s 9.5–12 s
+L249: 
+L250: E1 E2 E3
+L251: Camera evidence VGGT-Ω + rules
+L252: 
+L253: Caption details RGB + scaffold + camera
+L254: 
+L255: Select a block below to inspect it.
+L256: 
+L257: 【80†Image: Stack blocks】Event 10–3 s static↗【81†Image: Cat by the window】Event 23–8 s pan_right + static↗【82†Image: Tower unchanged】Event 38–12 s pan_left + static↗
+L258: 
+L259: Subjects`subjects_lifecycle`
+L260: 
+L261: Clip-level
+L262: 
+L263: [Button: ← Overview]
+L264: 
+L265: Time
+L266: 
+L267: [Input]
+L268: 
+L269: Events
+L270: 
+L271: Event 1 Event 2 Event 3
+L272: 
+L273: Camera
+L274: 
+L275: static pan_right static pan_left static
+L276: 
+L277: Actions
+L278: 
+L279: S1 S1 S1 S4 S4 S4 S4 S4 S4 S1
+L280: 
+L281: 0 s 3 s 5 s 8 s 10 s 12 s
+L282: S1 Child's hands S2 Red wooden block S3 Blue wooden block S4 Ginger cat
+L283: 
+L284: Subjects
+L285: 
+L286: S1 Child's hands S2 Red wooden block S3 Blue wooden block S4 Ginger cat[Button: ↗]
+L287: 
+L288: Clip context
+L289: 
+L290: 【83†Image: Initial frame】Initial frame ↗A worn wooden tabletop fills the lower half of the view. A red cube stands to the left of a blue cube near the…Style Photorealistic continuous shot Lighting Window daylight, warm tones, soft…View Low viewpoint just behind the child…↗
+L291: 
+L292: Description
+L293: Event 1↗The hands reach around the red cube, lift it clear of the tabletop and position it over the blue…Event 2↗The table and tower leave the view, revealing carpet, the edge of a patterned play mat, a toy…Event 3↗The cat raises its head and settles upright facing toward the table. It remains briefly visible by…
+L294: 
+L295: Actions
+L296: Event 1↗0.3–0.9 s S1 grips S2.0.9–2.4 s S1 places S2 on S3.2.4–2.8 s S1 releases S2 and withdraws.Event 2↗3.7–5.7 s S4 sits beside the baseboard.5.7–6.5 s S4 lowers its head and shifts its front paws.6.5–7.8 s S4 crouches with its head near the carpet.7.8–8 s S4 starts to raise its head.Event 3↗8–8.5 s S4 raises its head and sits upright.8.5–9.3 s S4 remains seated.9.5–12 s S1 rests below S2 stacked on S3.
+L297: 
+L298: 0 / 9 fields
+L299: 
+L300: [Button: Show full subject timeline]View full caption ↗
+L301: [Button: Components][Button: JSON][Button: ↓ JSON]
+L302: #### Subjects
+L303: 
+L304: S1 Child's handsSmall light-skinned hands and forearms, with a pale blue short sleeve.S2 Red wooden blockRed-painted wooden cube with slightly worn edges.S3 Blue wooden blockDark blue-painted wooden cube, similar in size to the red cube, with worn corners.S4 Ginger catSmall short-haired ginger tabby cat with darker stripes, a pale muzzle and chest, triangular ears and a long tail.
+L305: #### Initial frame
+L306: 
+L307: A worn wooden tabletop fills the lower half of the view. A red cube stands to the left of a blue cube near the middle of the table, with a gap between them. Two small hands rest at the near edge. Low wooden shelves with toys, baskets and books stand in the left background. A large white-framed window occupies the upper right, with patterned curtains beside it and a toy-filled basket below.
+L308: #### Clip context
+L309: 
+L310: Style
+L311:     Photorealistic continuous shot
+L312: 
+L313: Lighting
+L314:     Window daylight, warm tones, soft shadows
+L315: 
+L316: View
+L317:     Low viewpoint just behind the child at table height. Hands and forearms occupy the foreground; a pale sleeve, shoulder and the side of the head enter the left foreground during stacking.
+L318: 
+L319: Event 1 · 0–3 s static
+L320: #### event_description
+L321: 
+L322: The hands reach around the red cube, lift it clear of the tabletop and position it over the blue cube. The red cube is lowered onto the blue cube and released. The hands withdraw, leaving an upright two-block tower, red above blue, near the middle of the table.
+L323: #### contained_actions
+L324: 
+L325: 0.3–0.9 s
+L326: 
+L327: [Button: S1] reaches for and grips [Button: S2].
+L328: 
+L329: 0.9–2.4 s
+L330: 
+L331: [Button: S1] lifts [Button: S2] and places it on top of [Button: S3].
+L332: 
+L333: 2.4–2.8 s
+L334: 
+L335: [Button: S1] releases [Button: S2] and withdraws from the tower.
+L336: 
+L337: Event 2 · 3–8 s pan_right + static
+L338: 
+L339: 3–5 s pan_right
+L340: 
+L341: 5–8 s static
+L342: #### event_description
+L343: 
+L344: The table and tower leave the view, revealing carpet, the edge of a patterned play mat, a toy basket below the window and the wall to its right. A ginger cat is seated beside the white baseboard near an electrical outlet, visible from about 3.7 seconds. After sitting upright, it lowers its head toward its forepaws and the carpet, shifts its front paws and crouches close to the wall. Near the end of the interval its head starts to rise again.
+L345: #### contained_actions
+L346: 
+L347: 3.7–5.7 s
+L348: 
+L349: [Button: S4] sits upright beside the baseboard.
+L350: 
+L351: 5.7–6.5 s
+L352: 

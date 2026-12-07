@@ -1,0 +1,1254 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2610.22471",
+  "document_sha256": "969983e6c06524afd640639cdb538ea7d58236389cdf84247c995608a395e68e",
+  "analysis_sha256": "200e5b9ec9022686d0cde202b6560bb51edf02fed3fb3b8429fbf5d399ae5cba",
+  "paper_card_sha256": "0ede7316b06ef057f9ea769b3d1062d296c66c05ebf126466a0cb86c57c446bb",
+  "concept_catalog_sha256": "2118af3d35d7d4db6a656740a4d95308848a73603a35155aa6389129df6eeedb",
+  "paper_type": "system",
+  "intended_audience": "범용 모델의 로봇 제어 평가를 비판적으로 읽으려는 독자",
+  "assumed_prerequisites": [
+    "로봇의 관찰·행동 폐루프",
+    "시뮬레이션과 실제 하드웨어의 차이"
+  ],
+  "quick_read": {
+    "title": "제목의 질문에 대한 조건부 답",
+    "body_ko": "이 보고서는 범용 모델이 로봇 조작과 이동을 얼마나 수행하는지, 그 성공이 실제 배포를 뜻하는지 묻는다. 훈련 데모를 문맥으로 공부한 지식 패키지와 늘어난 행동 예산을 사용하면 여러 시뮬레이션 성과가 높아진다. 그러나 실제 로봇에서는 정밀 접촉과 가려진 관찰, 되돌릴 수 없는 실패와 지연이 크게 남는다. 저자의 능력 도약 해석과 실용성의 한계를 함께 보아야 하며, 이 자료를 사람 감독 없는 로봇 배포의 안전성 증거로 읽어서는 안 된다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Protocol",
+        "source": "huggingface_markdown",
+        "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+        "line_start": 44,
+        "line_end": 61,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 12,
+        "section_title": "4.2 Findings",
+        "source": "huggingface_markdown",
+        "excerpt": "plug insertion: 0/11 across three platforms",
+        "line_start": 194,
+        "line_end": 209,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.3 What Changes in the Real World",
+        "source": "huggingface_markdown",
+        "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+        "line_start": 210,
+        "line_end": 217,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "4.1 Setting: The Real-World Variant",
+        "source": "huggingface_markdown",
+        "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+        "line_start": 184,
+        "line_end": 193,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "문맥 학습과 가중치 학습",
+      "body_ko": "문맥 학습은 모델의 내부 가중치를 바꾸지 않고 예시와 지침을 입력으로 제공해 행동을 바꾸는 방식이다. 데모를 읽어 코드와 참고 경로를 만들어 보관할 수도 있다. 그러므로 가중치가 고정됐다고 해서 과제에 관한 준비 자료가 전혀 없다는 뜻은 아니다. 평가에서는 어떤 데모를 봤는지, 준비한 자료가 테스트 전에 고정됐는지, 시험 간 경험이 이동하는지를 확인해야 한다. 이 조건이 다르면 같은 모델 이름의 성능도 다른 질문에 답한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "행동 단계와 실제 시간",
+      "body_ko": "로봇 제어에서 행동 단계 수는 명령이나 환경 갱신 횟수를 나타낸다. 모델이 다음 행동을 생각하는 시간까지 그 수에 들어가는 것은 아니다. 환경이 생각하는 동안 멈추면 느린 판단도 단계 예산 안에서는 무료로 보일 수 있다. 실제 세계에서는 열과 액체와 사람의 움직임이 계속 진행한다. 따라서 늦게 내린 올바른 명령도 실행될 때는 이미 틀린 행동일 수 있다. 처리 속도는 편의 기능이 아니라 물리 과제 성능의 일부다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "벤치마크 포화 뒤에 남는 문제",
+      "body_ko": "개별 과제의 성공률이 높아지면 그 모델이 새로운 장비와 상황에서도 안정적으로 일하는지 묻게 된다. 이 연구는 같은 모델을 여러 형태의 로봇과 과제에 연결하되, 먼저 데모 활용과 복구 예산의 영향을 분리한다. 이후 실제 장비에서 데모가 없고 물리적 실패와 시간이 비용을 만드는 경우를 살핀다. 관찰한 시각적 상태가 실제 접촉이나 지지 상태와 다를 수 있다는 점도 중요하다. 능력의 상한을 찾는 평가와 운영 가능한 시스템을 확인하는 평가는 서로 보완하는 다른 질문이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Visual plausibility and self-reported progress can therefore diverge from the task’s actual completion conditions",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.3 What Changes in the Real World",
+          "source": "huggingface_markdown",
+          "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+          "line_start": 210,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "직접 제어와 저수준 제어기 협력",
+      "body_ko": "고수준 추론 모델이 행동을 직접 정하는 방식과 낮은 수준의 정책이 제안한 동작을 검토하는 방식을 비교한다. 저수준 정책이 제안한 관절 동작을 말단 장치의 움직임으로 변환하면 고수준 모델이 수락하거나 고치거나 거절할 수 있다. 이 폐루프 협력은 하위 목표만 전달하고 그대로 실행하게 하는 방식보다 관찰과 수정을 더 자주 연결한다. 하지만 매 행동을 검토하면 토큰과 시간이 많이 든다. 제어 분담의 효과는 성공률과 검토 비용을 함께 보아야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "closed-loop collaboration, where the VLA proposes actions that are converted into candidate EEF motions through forward kinematics, allowing GPT to accept, modify, or reject them before execution.",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "Combining ICL with closed-loop VLA achieves the highest success rate of 54.17%",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "consumes 19.335 million tokens",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "수행 능력의 상한과 실용적 배포를 분리한다",
+      "body_ko": "연구의 핵심은 데모를 공부하고 충분히 재시도할 때의 수행 능력과, 실제 장비에서 시간과 물리 제약 아래 일하는 능력이 다르다는 것이다. 시뮬레이션에서는 작업별 지식 패키지를 고정해 평가하고 행동 단계 예산을 늘려 복구 기회를 준다. 실제 로봇에서는 사람의 구조화된 맥락과 안전 감독, 실제 경과 시간이 중요한 조건이 된다. 높은 벤치마크 성공률이 관측 가림이나 접촉 오류와 장기 진행 보존을 모두 해결했다는 뜻은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Extending Interaction Budget",
+          "source": "huggingface_markdown",
+          "excerpt": "1\\times and 10\\times denote maximum action-step budgets, not token or time budgets.",
+          "line_start": 94,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "In place of the knowledge package, GPT-6-Astra receives context written by a human.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "훈련 데모로 준비하고 시험 전에 고정한다",
+      "body_ko": "각 작업의 허용된 훈련 데모를 모델이 읽고 지침과 움직임 참조, 시각 예시 및 실행 보조 코드를 준비한다. 이 지식 패키지는 평가 전에 고정하고 보류된 테스트나 평가기 비공개 정보는 준비에서 제외한다. 각 시험은 새 격리 세션에서 같은 패키지를 받는다. 시험 중에는 모델 가중치와 패키지를 갱신하지 않고 다른 시험으로 경험도 넘기지 않는다. 따라서 시험 중 온라인 학습을 했다거나 순수 무데모 평가라는 설명은 둘 다 맞지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "Neither the knowledge package nor the model weights are updated during testing, and information from one test episode is not transferred to another.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "같은 에피소드의 예산을 늘려 복구를 관찰한다",
+      "body_ko": "표준 단계 예산에서의 결과를 별도 보고한 뒤 추가 행동을 허용한다. 연장은 환경을 초기화한 새 시도가 아니라 같은 상태와 대화 이력을 이어가는 과정이다. 흘린 물체나 어긋난 배치 같은 누적 결과가 남고, 성공 또는 종결 실패가 나면 최대 예산 전에 끝난다. 그래서 행동 상한을 늘린 비율이 실제 토큰 사용과 경과 시간의 증가 비율과 같지 않다. 복구 경로가 남은 과제에서 더 많은 상호작용이 도움이 되는지 확인하는 실험으로 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "An extension continues the same episode, preserving its interaction history and accumulated environmental consequences; additional attempts occur within that episode rather than through resets.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Extending Interaction Budget",
+          "source": "huggingface_markdown",
+          "excerpt": "1\\times and 10\\times denote maximum action-step budgets, not token or time budgets.",
+          "line_start": 94,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Additional budget therefore helps only when a recovery path still exists",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "협력 검토의 주기를 조절한다",
+      "body_ko": "낮은 수준의 정책은 후보 동작을 내고 높은 수준의 모델이 관찰과 함께 검토한다. 한 동작씩 검토할지 여러 동작을 묶어 검토할지에 따라 비용과 피드백 빈도가 달라진다. 묶음이 길면 판단 호출은 줄어도 중간 오류를 늦게 볼 수 있다. 고정 묶음과 적응적인 묶음 및 행동 표현을 비교하는 이유는 모델이 이해하기 쉬운 인터페이스가 실제 제어 품질에 영향을 주기 때문이다. 최고의 성공 조건이 가장 저렴한 조건이라는 가정은 하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "closed-loop collaboration, where the VLA proposes actions that are converted into candidate EEF motions through forward kinematics, allowing GPT to accept, modify, or reject them before execution.",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "Combining ICL with closed-loop VLA achieves the highest success rate of 54.17%",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "consumes 19.335 million tokens",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "실제 로봇에서는 시간과 물리 결과로 판단한다",
+      "body_ko": "실제 장비 평가에서는 데모 패키지 대신 도구 스키마와 관절 한계 및 카메라 위치 같은 사람의 맥락을 제공한다. 일부 플랫폼에는 잡기 안내도 있으므로 무데모라는 말을 무지원과 같게 쓰지 않는다. 시험은 실제 시간으로 제한하고 사람이 물리 결과를 보고 성공을 판단하며 비상 정지를 맡는다. 가려진 접촉 영역을 보려면 시점 자체를 움직여야 할 수도 있다. 이 평가가 보여주는 것은 느린 피드백 감독 아래의 가능성이지 신뢰할 수 있는 실시간 자율 제어의 완성이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "In place of the knowledge package, GPT-6-Astra receives context written by a human.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "The difference is _active vision_: the viewpoint becomes part of the action space.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "prepare",
+      "label_ko": "데모 준비",
+      "description_ko": "허용된 훈련 자료로 작업 패키지를 만든다."
+    },
+    {
+      "node_id": "test",
+      "label_ko": "격리 시험",
+      "description_ko": "고정 패키지와 모델로 표준 예산을 실행한다."
+    },
+    {
+      "node_id": "extend",
+      "label_ko": "같은 상태에서 복구",
+      "description_ko": "초기화 없이 행동 예산을 늘려 결과를 본다."
+    },
+    {
+      "node_id": "real",
+      "label_ko": "물리 환경 검증",
+      "description_ko": "시간·관찰·안전·실제 결과의 경계를 확인한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "prepare",
+      "target_id": "test",
+      "label_ko": "평가 전 고정"
+    },
+    {
+      "source_id": "test",
+      "target_id": "extend",
+      "label_ko": "누적 상태 유지"
+    },
+    {
+      "source_id": "extend",
+      "target_id": "real",
+      "label_ko": "능력 상한과 배포 한계 비교"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "서로 다른 정보 조건을 표시한다",
+      "body_ko": "시뮬레이션의 문맥 학습은 작업 관련 훈련 데모를 활용하며 표준 및 확장 예산을 따로 평가한다. 실제 로봇은 데모 없이 사람 작성 맥락을 쓰므로 정보 조건과 시간 제약이 다르다. 장비별 성공 기준도 완전히 같지 않아서 천 접기 같은 변형 물체 과제의 성공을 공통 품질 수준으로 비교할 수 없다. 작은 실제 시도 수와 사람 개입 및 장비 오류도 유지해야 한다. 이들을 합친 단일 성공률이나 일반적인 인간 수준 지능 판정은 논문의 평가 설계가 제공하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "In place of the knowledge package, GPT-6-Astra receives context written by a human.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "their success rates indicate that the task was carried through rather than a common level of quality.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "데모 문맥의 기여",
+      "reported_value": "70.8% / 90.8%",
+      "condition_ko": "SIMPLE의 공통 네 과제에서 표준 예산의 무예시와 작업별 문맥 학습 성공률 비교다.",
+      "meaning_ko": "데모를 이용한 준비가 수행에 기여한다는 근거다. 모든 과제에서 데모 없이 같은 성과를 내거나 패키지가 다른 과제로 그대로 전이된다는 뜻은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 In-context Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "task-level ICL raises standard-budget success on the four common tasks from 70.8% to 90.8%",
+          "line_start": 62,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    },
+    {
+      "label": "높은 협력 성공과 토큰 비용",
+      "reported_value": "54.17% / 19.335",
+      "condition_ko": "문맥 학습과 폐루프 저수준 정책 협력을 합친 설정의 성공률과 백만 단위 토큰 사용량이다.",
+      "meaning_ko": "성공률 개선이 큰 검토 비용을 동반한다. 해당 상한 조건의 성과를 비용 없는 모델 능력으로 표현하지 않고 운영 가능한 검토 빈도와 비교해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "Combining ICL with closed-loop VLA achieves the highest success rate of 54.17%",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "consumes 19.335 million tokens",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    },
+    {
+      "label": "실제 작업의 편차",
+      "reported_value": "17/18 / 0/11",
+      "condition_ko": "본문에서 요약한 강체 집기·놓기와 세 플랫폼의 플러그 삽입 성공·시도 수다.",
+      "meaning_ko": "같은 모델이 다양한 장비를 다뤄도 정밀 접촉의 어려움은 남는다. 작은 표본의 특정 작업 결과이며 모든 강체 작업이나 모든 삽입의 보편적 성공률은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "rigid pick-and-place is reliable (17/18 trials)",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "plug insertion: 0/11 across three platforms",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    },
+    {
+      "label": "사람 작성 잡기 안내의 영향",
+      "reported_value": "0/3 / 3/3",
+      "condition_ko": "해당 손 플랫폼에서 미리 정의한 잡기 동작이 없을 때와 사람 작성 동작이 있을 때의 보고된 비교다.",
+      "meaning_ko": "무데모라는 표현만으로 맥락 지원의 차이를 지워서는 안 된다. 이 작은 비교는 지원 정보의 중요성을 보여주지만 개별 구성요소의 일반적인 인과 효과를 확정하지는 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "4.3 What Changes in the Real World",
+          "source": "huggingface_markdown",
+          "excerpt": "without predefined grasp primitives GPT-6-Astra did not complete a single grasp (0/3), whereas with human-written grasp primitives it succeeded in 3/3.",
+          "line_start": 210,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "성공을 어떤 시간에 평가하는가",
+      "prior_approach_ko": "추론 중 환경이 멈추고 행동 단계로 예산을 세면 판단 지연의 물리적 결과가 평가에서 빠질 수 있다.",
+      "proposed_approach_ko": "현실적 평가 방향은 생각하는 동안도 세계 시간이 진행하고, 전체 경로와 뒤늦은 결과를 확인하는 것이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Extending Interaction Budget",
+          "source": "huggingface_markdown",
+          "excerpt": "1\\times and 10\\times denote maximum action-step budgets, not token or time budgets.",
+          "line_start": 94,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.3 What Changes in the Real World",
+          "source": "huggingface_markdown",
+          "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+          "line_start": 210,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.2 A Household Proof of Concept",
+          "source": "huggingface_markdown",
+          "excerpt": "The model reasons as though the world waits for it, which in the simulators",
+          "line_start": 244,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "실용적 신체 지능까지의 간격",
+    "body_ko": "저자들은 준비된 하네스와 충분한 실행 예산이 여러 개별 벤치마크에서 높은 능력을 이끌어낸다고 해석한다. 동시에 과제 간 전이, 실제 상태 검증, 되돌릴 수 없는 실패에서의 복구, 장기 진행 보존과 시간·비용 제약이 남는다고 본다. 제목의 질문에 대한 답은 단순한 달성 선언이 아니다. 느린 감독하의 가능성과 실제 환경에서 신뢰할 수 있는 효율적 운영을 구분해야 하며, 작은 가정 환경 사례는 후속 평가 방향을 제시하는 정성 근거다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 12,
+        "section_title": "4.2 Findings",
+        "source": "huggingface_markdown",
+        "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+        "line_start": 194,
+        "line_end": 209,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 19,
+        "section_title": "5.2 A Household Proof of Concept",
+        "source": "huggingface_markdown",
+        "excerpt": "These episodes are few and qualitative",
+        "line_start": 244,
+        "line_end": 265,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.3 What Changes in the Real World",
+        "source": "huggingface_markdown",
+        "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+        "line_start": 210,
+        "line_end": 217,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "성공 상태보다 성공의 유지도 중요하다",
+    "body_ko": "배포 관점에서는 모델이 한때 목표 상태에 도달했는지뿐 아니라 이후 행동으로 그것을 망가뜨리지 않았는지도 중요하다. 판단 중 세계가 변하면 과거 관찰에 맞는 계획이 실행 시점에는 틀릴 수 있다. 따라서 시스템 평가는 지연과 관찰 범위, 실제 접촉 조건 및 이전 단계의 유지 여부를 포함해야 한다. 이는 논문에서 얻은 설계 해석이며 어떤 모델이나 로봇의 자율 배포를 승인하는 판단은 아니다. 실험의 감독과 맥락 조건을 그대로 기록하는 것이 우선이다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 6,
+        "section_title": "2.4 Limitations and Failure Modes",
+        "source": "huggingface_markdown",
+        "excerpt": "Visual plausibility and self-reported progress can therefore diverge from the task’s actual completion conditions",
+        "line_start": 106,
+        "line_end": 125,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.3 What Changes in the Real World",
+        "source": "huggingface_markdown",
+        "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+        "line_start": 210,
+        "line_end": 217,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 12,
+        "section_title": "4.2 Findings",
+        "source": "huggingface_markdown",
+        "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+        "line_start": 194,
+        "line_end": 209,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "복구 예산으로 해결되지 않는 실패",
+      "body_ko": "추가 행동은 회복 경로가 있을 때만 유용하다. 물체가 닿지 않는 곳으로 떨어지거나 실제 장비가 보호 정지하면 같은 행동을 오래 반복하는 것이 해결책이 아니다. 시각적으로 물체가 겹친 모습도 접촉이나 지지가 성립했다는 증거는 아닐 수 있다. 성공했다고 말하는 모델의 자기보고 대신 실제 물리 조건을 확인해야 한다. 보고된 확장 예산 성과를 모든 현실 실패를 충분한 추론으로 해결할 수 있다는 주장으로 확대하지 않았다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Additional budget therefore helps only when a recovery path still exists",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Visual plausibility and self-reported progress can therefore diverge from the task’s actual completion conditions",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    },
+    {
+      "title": "실제 장비와 새 평가의 표본 한계",
+      "body_ko": "실제 로봇 시험은 장비별 맥락과 행동 인터페이스가 다르고 일부 성공 기준도 공통 품질 척도가 아니다. 새 가정 환경 사례는 적은 수의 정성 관찰이다. 멈추지 않는 세계를 평가하려면 시뮬레이션의 물리 정확성과 서비스 지연 및 하드웨어 조건이 점수에 영향을 준다. 이는 더 현실적인 평가의 장점인 동시에 반복성과 비교의 어려움이다. 이번 작업은 원문과 결과 설명을 검토했으며 로봇을 실행하거나 실험 영상을 모두 독립 재평가하지 않았다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "their success rates indicate that the task was carried through rather than a common level of quality.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.2 A Household Proof of Concept",
+          "source": "huggingface_markdown",
+          "excerpt": "These episodes are few and qualitative",
+          "line_start": 244,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "5.3 Open Challenges",
+          "source": "huggingface_markdown",
+          "excerpt": "scores then depend on latency, hardware and service load",
+          "line_start": 266,
+          "line_end": 269,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "시험 전 고정과 시험 간 격리",
+      "body_ko": "준비 단계에서 데모를 읽고 만든 지식 패키지는 테스트 전에 고정된다. 각 시험은 새 세션에서 시작하며 가중치와 패키지는 갱신하지 않는다. 같은 에피소드 안의 이력은 복구에 사용하지만 다른 시험으로 옮기지 않는다. 이 세 경계를 구분하면 평가가 무엇을 측정하는지 명확해진다. 가중치를 학습하지 않았다는 말은 작업별 준비가 없다는 뜻이 아니고, 이력이 있다는 말은 시험 간 지속 학습을 했다는 뜻도 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "Neither the knowledge package nor the model weights are updated during testing, and information from one test episode is not transferred to another.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "An extension continues the same episode, preserving its interaction history and accumulated environmental consequences; additional attempts occur within that episode rather than through resets.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2.1 Protocol",
+      "display_title_ko": "시험 전 고정과 시험 간 격리"
+    },
+    {
+      "title": "문맥 패키지의 실제 역할",
+      "body_ko": "패키지는 단순한 자연어 힌트만이 아니라 움직임 참조와 실행 코드 및 확인·복구 안내를 포함할 수 있다. 그래서 모델은 데모를 그대로 재생하기보다 현재 관찰과 비교해 참조를 수정해 사용한다. 특정 과제와 장비를 잘 덮는 자료가 있으면 큰 효과가 날 수 있지만 낯선 과제로의 전이는 별도 문제다. 여기서 보고된 표준 예산 비교는 데모 문맥의 기여를 보여준다. 모든 준비 요소 각각의 인과적 기여까지 분리한 실험으로 읽지는 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 In-context Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "task-level ICL raises standard-budget success on the four common tasks from 70.8% to 90.8%",
+          "line_start": 62,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "2.2 In-context Learning",
+      "display_title_ko": "문맥 패키지의 실제 역할"
+    },
+    {
+      "title": "예산 확대는 리셋 반복이 아니다",
+      "body_ko": "추가 예산은 이전 행동의 결과가 남은 같은 에피소드에서 사용한다. 이미 실수한 상태를 버리고 깨끗한 시작점에서 여러 번 운을 보는 평가가 아니다. 최대 행동 단계 상한과 실제 실행 시간 및 토큰은 다르며 성공이나 종결 실패로 일찍 끝날 수 있다. 따라서 확대 비율만 보고 비용이 정확히 같은 배수로 늘었다고 계산하면 틀린다. 표준 예산 성과와 확장 성과를 별도 남겨야 원래 벤치마크 조건과의 비교도 유지된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "An extension continues the same episode, preserving its interaction history and accumulated environmental consequences; additional attempts occur within that episode rather than through resets.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Extending Interaction Budget",
+          "source": "huggingface_markdown",
+          "excerpt": "1\\times and 10\\times denote maximum action-step budgets, not token or time budgets.",
+          "line_start": 94,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "2.3 Extending Interaction Budget",
+      "display_title_ko": "예산 확대는 리셋 반복이 아니다"
+    },
+    {
+      "title": "완료처럼 보이는 것과 실제 완료",
+      "body_ko": "영상에서 물체가 겹치거나 손가락이 닫힌 모습은 실제로 걸렸거나 잡혔다는 충분한 근거가 아닐 수 있다. 모델이 미완료를 알아도 어떤 접촉 조건이 부족한지 파악하지 못하면 교정을 반복하다 진행을 잃을 수 있다. 또한 이미 성공한 부분을 나중에 건드려 망가뜨릴 수 있어 완료한 하위 목표를 영구 사실로 취급하면 안 된다. 이 절은 물리 검증과 회복 가능성 및 장기 상태 유지가 단순한 더 긴 추론과 다른 문제임을 보여준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Visual plausibility and self-reported progress can therefore diverge from the task’s actual completion conditions",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Additional budget therefore helps only when a recovery path still exists",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "2.4 Limitations and Failure Modes",
+      "display_title_ko": "완료처럼 보이는 것과 실제 완료"
+    },
+    {
+      "title": "폐루프 협력의 가격",
+      "body_ko": "하위 정책이 제안한 동작을 고수준 모델이 실행 전에 검토하면 실제 결과와 다음 행동을 더 긴밀하게 연결할 수 있다. 하지만 검토를 자주 할수록 비용이 증가한다. 여러 행동을 묶어 검토하는 방법과 데모 문맥을 결합한 방법은 다른 성공·비용 절충을 만든다. 최고 성공률 조건의 토큰 사용량을 함께 적어야 단지 모델 두 개를 연결하면 싸고 안정적이라는 오해를 피할 수 있다. 협력 프로토콜 자체가 중요한 설계 변수다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "closed-loop collaboration, where the VLA proposes actions that are converted into candidate EEF motions through forward kinematics, allowing GPT to accept, modify, or reject them before execution.",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "Combining ICL with closed-loop VLA achieves the highest success rate of 54.17%",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 System 1–System 2 Collaboration",
+          "source": "huggingface_markdown",
+          "excerpt": "consumes 19.335 million tokens",
+          "line_start": 150,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "3.1 System 1–System 2 Collaboration",
+      "display_title_ko": "폐루프 협력의 가격"
+    },
+    {
+      "title": "무데모와 무지원의 차이",
+      "body_ko": "실제 장비에는 훈련 데모 패키지가 없지만 사람 작성 맥락이 제공된다. 도구 스키마와 관절 한계뿐 아니라 일부 플랫폼의 작업 안내도 결과에 영향을 줄 수 있다. 사람이 비상 정지를 맡고 물리 결과를 판정한다는 점도 중요한 조건이다. 따라서 무데모 결과를 사람 준비나 감독이 전혀 없는 자율 실행으로 부르면 안 된다. 변형 물체 과제의 성공 기준이 장비마다 다를 수 있으므로 서로 다른 시도 수를 합쳐 단일 품질 점수로 만드는 것도 조심해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "In place of the knowledge package, GPT-6-Astra receives context written by a human.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "their success rates indicate that the task was carried through rather than a common level of quality.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "4.1 Setting: The Real-World Variant",
+      "display_title_ko": "무데모와 무지원의 차이"
+    },
+    {
+      "title": "관찰 가능한 영역이 행동을 제한한다",
+      "body_ko": "정밀 작업이 결정되는 위치를 카메라가 보지 못하면 좋은 추론도 잘못된 상태 추정에서 출발한다. 자유로운 다른 팔로 시점을 바꿔 가림을 해소한 사례는 관찰 자체가 행동의 일부가 될 수 있음을 보여준다. 그러나 사례 성공은 일반적인 능동 시각 정책의 안정성을 입증하는 대규모 실험이 아니다. 동일 모델의 강체 조작과 정밀 접촉 성과가 크게 다른 결과도 관찰과 제어 조건을 함께 보아야 이해할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "The difference is _active vision_: the viewpoint becomes part of the action space.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "rigid pick-and-place is reliable (17/18 trials)",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "plug insertion: 0/11 across three platforms",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 12,
+      "section_title": "4.2 Findings",
+      "display_title_ko": "관찰 가능한 영역이 행동을 제한한다"
+    },
+    {
+      "title": "생각하는 동안에도 변하는 세계",
+      "body_ko": "가정 시제품에서는 모델이 판단하는 동안 물리 세계가 계속 변하므로 관찰 시점과 행동 시점이 어긋날 수 있다. 지금은 적절한 판단도 명령이 나갈 때는 늦을 수 있고, 최종 상태만 보면 중간에 방치한 문제를 놓칠 수 있다. 그래서 전체 경로와 기한을 포함한 평가가 필요하다는 방향을 제시한다. 다만 사례 수가 적고 정성적이므로 새로운 벤치마크의 확정 순위나 통계적 일반 실패율처럼 설명하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "5.2 A Household Proof of Concept",
+          "source": "huggingface_markdown",
+          "excerpt": "The model reasons as though the world waits for it, which in the simulators",
+          "line_start": 244,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.2 A Household Proof of Concept",
+          "source": "huggingface_markdown",
+          "excerpt": "These episodes are few and qualitative",
+          "line_start": 244,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.3 What Changes in the Real World",
+          "source": "huggingface_markdown",
+          "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+          "line_start": 210,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "section_order": 19,
+      "section_title": "5.2 A Household Proof of Concept",
+      "display_title_ko": "생각하는 동안에도 변하는 세계"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "폐루프",
+      "explanation_ko": "행동 결과를 다시 관찰해 다음 결정을 수정하는 제어 방식이다. 처음 정한 명령을 끝까지 실행하는 개방 루프와 다르다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "능동 시각",
+      "explanation_ko": "필요한 정보를 보기 위해 로봇이나 카메라의 시점을 행동으로 바꾸는 방식이다. 관찰의 가림을 줄이는 것이 목적이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "The difference is _active vision_: the viewpoint becomes part of the action space.",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    },
+    {
+      "term": "물리적 완료 판정",
+      "explanation_ko": "모델이 끝났다고 말했는지가 아니라 접촉·지지·정렬 등 과제의 실제 조건이 충족됐는지를 확인하는 판단이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.4 Limitations and Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Visual plausibility and self-reported progress can therefore diverge from the task’s actual completion conditions",
+          "line_start": 106,
+          "line_end": 125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "행동 예산 확대는 새 에피소드 반복인가?",
+      "answer_ko": "아니다. 같은 상태와 누적 결과를 유지한 채 이어 간다."
+    },
+    {
+      "question_ko": "실제 로봇의 무데모 결과에는 사람 지원이 없는가?",
+      "answer_ko": "아니다. 사람 작성 맥락과 일부 동작 안내 및 비상 정지 감독이 있으며 장비별 차이가 있다."
+    },
+    {
+      "question_ko": "단계 수가 같으면 현실 비용도 같나?",
+      "answer_ko": "아니다. 추론 지연 동안도 실제 시간과 물리적 부담이 누적된다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "world-clock-embodied-evaluation",
+      "name": "World-clock embodied evaluation",
+      "reason_ko": "행동 단계 예산과 실제 세계 시간의 차이, 전체 경로의 의무를 평가하는 방향을 정리한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "모델 호출·로봇 실행·평가를 독립 재현하지 않았다.",
+    "하드웨어별 시도 수와 성공 기준이 달라 하나의 일반 성공률로 통합하지 않았다.",
+    "원문이 제시한 능력 도약은 저자 해석이며 무감독 실시간 배포의 인증이 아니다."
+  ]
+}

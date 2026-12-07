@@ -1,0 +1,243 @@
+{
+  "stable_id": "arxiv:2612.02018",
+  "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+  "problem": "영상 제작 단계별 오류 원인과 제어·사실감의 구분",
+  "method": "Stage-grounded proxy and end-to-end evaluation",
+  "components": [
+    "Blender proxy levels",
+    "frame-grounded evaluation"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "conclusions": [
+    "과제 모호성을 해소하는 곳에만 세부 기하를 배분한다."
+  ],
+  "limitations": [
+    "현재 생성기의 제어와 사실감 교환 및 평가 모델의 판정 오차"
+  ],
+  "concept_ids": [
+    "stage-scoped-creative-control-evaluation"
+  ],
+  "referenced_dois": [
+    "10.1007/978-3-031-73024-5%5f18",
+    "10.1109/cvpr52733.2024.01536",
+    "10.1145/3641519.3657518",
+    "10.18653/v1/2025.findings-acl.241"
+  ],
+  "referenced_arxiv_ids": [
+    "2403.01248",
+    "2404.02101",
+    "2404.17672",
+    "2406.03520",
+    "2410.06940",
+    "2412.07759",
+    "2501.01423",
+    "2502.02492",
+    "2503.20314",
+    "2505.16792",
+    "2505.23656",
+    "2506.09113",
+    "2511.20562",
+    "2512.16776",
+    "2603.09094",
+    "2605.18396",
+    "2606.01057",
+    "2607.27380",
+    "2609.15478",
+    "2609.24308",
+    "2610.12374",
+    "2610.16577",
+    "2610.23986",
+    "2610.28630",
+    "2611.09017",
+    "2611.09894"
+  ],
+  "evidence_locations": [
+    "3.1 Task Definition (76-83)",
+    "3.2.2 Three Levels of Detail (106-115)",
+    "3.4 Rubric Construction (130-135)",
+    "4 Generation and Evaluation Protocol (136-141)",
+    "4.2 Proxy-to-Video: Evaluating Reference-Conditioned Generation (160-175)",
+    "4.3 End-to-End: Evaluating the Realized Creative Task (176-183)",
+    "5.1 Agent Capability at Each Level (188-197)",
+    "5.2 Balancing Reference Control and Realism (248-289)",
+    "5.3 Does Previsualization Improve the Final Video? (290-323)",
+    "D.2 Proxy-to-Video Generation (510-523)"
+  ],
+  "published_date": "2026-12-01",
+  "doi": null,
+  "arxiv_id": "2612.02018",
+  "tasks": [],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2612.02018-c5f2a59a23/paper-analysis.json",
+  "html_path": "reports/2026-W49/papers/arxiv-2612.02018-c5f2a59a23.html",
+  "source_analysis_sha256": "fdd02ba5374d09487bc482a21474cd5e57363939d14567a31c0b81e57f4d0d9b",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "agentic video creation benchmark",
+  "field_evidence": {
+    "tasks": [],
+    "components": [
+      {
+        "section_order": 15,
+        "section_title": "3.2.2 Three Levels of Detail",
+        "source": "huggingface_markdown",
+        "excerpt": "_Blockout_ (L1) uses minimal functional masses to retain coarse layout, global trajectories, key occlusions, support relationships, and camera staging.",
+        "line_start": 106,
+        "line_end": 115,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 15,
+        "section_title": "3.2.2 Three Levels of Detail",
+        "source": "huggingface_markdown",
+        "excerpt": "_Detailed_ (L3) adds recognizable silhouettes, local part structure, fine contact geometry, and relevant deformation.",
+        "line_start": 106,
+        "line_end": 115,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 24,
+        "section_title": "4.2 Proxy-to-Video: Evaluating Reference-Conditioned Generation",
+        "source": "huggingface_markdown",
+        "excerpt": "an underlying execution engine strictly verifies that all referenced frames and timestamps exist in the source video.",
+        "line_start": 160,
+        "line_end": 175,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 32,
+        "section_title": "5.3 Does Previsualization Improve the Final Video?",
+        "source": "huggingface_markdown",
+        "excerpt": "allocate 3D detail strictly where it resolves a task ambiguity, and let the video model complete the remaining appearance and performance.",
+        "line_start": 290,
+        "line_end": 323,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 31,
+        "section_title": "5.2 Balancing Reference Control and Realism",
+        "source": "huggingface_markdown",
+        "excerpt": "mean fidelity increases from 3.97 at L1 to 4.11 at L2 and 4.17 at L3, while Perceptual Realism falls from 3.95 to 3.53 and 2.96",
+        "line_start": 248,
+        "line_end": 289,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 55,
+        "section_title": "D.2 Proxy-to-Video Generation",
+        "source": "huggingface_markdown",
+        "excerpt": "Directional agreement on comparisons where both human and harness express a non-tie preference reaches 69.79%, 80.95%, and 75.28%",
+        "line_start": 510,
+        "line_end": 523,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 20,
+        "section_title": "4 Generation and Evaluation Protocol",
+        "source": "huggingface_markdown",
+        "excerpt": "faithfully reproducing a proxy error can preserve conditioning fidelity while failing the task.",
+        "line_start": 136,
+        "line_end": 141,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 31,
+        "section_title": "5.2 Balancing Reference Control and Realism",
+        "source": "huggingface_markdown",
+        "excerpt": "mean fidelity increases from 3.97 at L1 to 4.11 at L2 and 4.17 at L3, while Perceptual Realism falls from 3.95 to 3.53 and 2.96",
+        "line_start": 248,
+        "line_end": 289,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 19,
+        "section_title": "3.4 Rubric Construction",
+        "source": "huggingface_markdown",
+        "excerpt": "Grounding each rubric strictly in the inputs of its corresponding stage allows us to trace where creative intent is preserved, refined, or lost across the pipeline.",
+        "line_start": 130,
+        "line_end": 135,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 25,
+        "section_title": "4.3 End-to-End: Evaluating the Realized Creative Task",
+        "source": "huggingface_markdown",
+        "excerpt": "Both the intermediate 3D proxy and all system identities are strictly withheld.",
+        "line_start": 176,
+        "line_end": 183,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 9,
+        "section_title": "3.1 Task Definition",
+        "source": "huggingface_markdown",
+        "excerpt": "the proxy request q_{i}^{\\ell} varies in granularity while the final creative objective b_{i} is held strictly fixed.",
+        "line_start": 76,
+        "line_end": 83,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 27,
+        "section_title": "5.1 Agent Capability at Each Level",
+        "source": "huggingface_markdown",
+        "excerpt": "GPT-6 Astra achieved the highest overall accuracy (58.94%)",
+        "line_start": 188,
+        "line_end": 197,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1096 @@
+{
+  "status": "passed",
+  "engine": "isolated headless Chrome / Playwright",
+  "pages": 50,
+  "viewports": [
+    390,
+    1440
+  ],
+  "console_errors": [],
+  "results": [
+    {
+      "path": "reports/2026-W41/index.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "reports/2026-W41/papers/01-arxiv-2609.33757-d9bad10ffd.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/02-arxiv-2610.08699-7c8883bc38.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/03-arxiv-2610.05608-e1c4efc266.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/04-arxiv-2609.38597-58c8f8ac96.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/05-arxiv-2609.15818-dc37a18818.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/06-arxiv-2610.12126-e35e7e5722.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/07-arxiv-2610.12374-ed5ecb5a1a.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": true,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/news/2026-W41.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/bandwidth-adaptive-execution.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/claim-scoped-asymmetric-verification.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/confidence-calibration.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/continual-harness.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/continual-visual-learning.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/contract-aware-harness-composition.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/demonstration-conditioned-operator-schema.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/device-local-scoped-authorization.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/discovery-tree-replay-policy-optimization.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/dual-channel-navigation-pointing.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/evidence-grounded-autonomous-research.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/evidence-timed-caption-memory.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/exact-replay-history-learning.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/executable-world-state.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/mixture-of-experts-serving.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/modality-routed-audiovisual-alignment.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/model-editable-live-context.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/orthogonal-predictive-factorization.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/outcome-linked-agent-experience.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/output-schema-constraints.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/persistent-agent-harness.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/physically-grounded-semantic-action-interface.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/prediction-as-routing-prefetch.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/preferentist-value-alignment.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/progressive-musical-commitment.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/raw-pixel-multimodal-interface.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/recoverable-observation-projection.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/recurrent-latent-reasoning.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/regularized-harness-evolution.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/residual-audited-target-token-allocation.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/semantic-aware-state-caching.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/situated-theory-of-value.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/stability-matched-self-referential-memory.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/state-augmented-box-control-compilation.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/task-routed-audio-distillation.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/technique-perception-narrative-graph.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/verifier-gated-task-synthesis.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/visual-general-intelligence.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/visual-point-navigation-interface.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/index.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/research-map.html",
+      "viewport": 390,
+      "scroll": 390,
+      "client": 390,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "reports/2026-W41/index.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "reports/2026-W41/papers/01-arxiv-2609.33757-d9bad10ffd.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/02-arxiv-2610.08699-7c8883bc38.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/03-arxiv-2610.05608-e1c4efc266.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/04-arxiv-2609.38597-58c8f8ac96.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/05-arxiv-2609.15818-dc37a18818.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/06-arxiv-2610.12126-e35e7e5722.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/2026-W41/papers/07-arxiv-2610.12374-ed5ecb5a1a.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": [
+        {
+          "overflow": false,
+          "scrollable": true,
+          "css": "auto"
+        }
+      ]
+    },
+    {
+      "path": "reports/news/2026-W41.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": true,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/bandwidth-adaptive-execution.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/claim-scoped-asymmetric-verification.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/confidence-calibration.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/continual-harness.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/continual-visual-learning.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/contract-aware-harness-composition.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/demonstration-conditioned-operator-schema.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/device-local-scoped-authorization.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/discovery-tree-replay-policy-optimization.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/dual-channel-navigation-pointing.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/evidence-grounded-autonomous-research.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/evidence-timed-caption-memory.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/exact-replay-history-learning.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/executable-world-state.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/mixture-of-experts-serving.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/modality-routed-audiovisual-alignment.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/model-editable-live-context.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/orthogonal-predictive-factorization.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/outcome-linked-agent-experience.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/output-schema-constraints.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/persistent-agent-harness.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/physically-grounded-semantic-action-interface.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/prediction-as-routing-prefetch.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/preferentist-value-alignment.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/progressive-musical-commitment.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/raw-pixel-multimodal-interface.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/recoverable-observation-projection.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/recurrent-latent-reasoning.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/regularized-harness-evolution.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/residual-audited-target-token-allocation.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/semantic-aware-state-caching.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/situated-theory-of-value.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/stability-matched-self-referential-memory.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/state-augmented-box-control-compilation.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/task-routed-audio-distillation.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/technique-perception-narrative-graph.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/verifier-gated-task-synthesis.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/visual-general-intelligence.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/concepts/visual-point-navigation-interface.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": true,
+      "evidence": true,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/index.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    },
+    {
+      "path": "knowledge/research-map.html",
+      "viewport": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "details": false,
+      "evidence": false,
+      "toc": false,
+      "tables": []
+    }
+  ]
+}

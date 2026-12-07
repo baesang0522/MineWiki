@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "summary_ko": "이미지·트라이맵·잡음 알파 토큰을 같은 공간 좌표로 정렬한다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "Conditioning through the patch embedding.",
+              "source": "huggingface_markdown",
+              "excerpt": "The segments share the same spatial grid, so corresponding tokens at position (i,j) receive identical spatial rotary coordinates.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 65,
+              "line_end": 72
+            },
+            {
+              "section_order": 8,
+              "section_title": "Conditioning through the patch embedding.",
+              "source": "huggingface_markdown",
+              "excerpt": "our formulation requires no separate condition encoder or adapter.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 65,
+              "line_end": 72
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "Two-stage fine-tuning.",
+          "summary_ko": "합성 자료로 학습한 뒤 실제 자료를 섞어 적응한다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "Two-stage fine-tuning.",
+              "source": "huggingface_markdown",
+              "excerpt": "The synthetic stage uses the synthetic composite training set of RenderMatte",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 84,
+              "line_end": 87
+            },
+            {
+              "section_order": 11,
+              "section_title": "Two-stage fine-tuning.",
+              "source": "huggingface_markdown",
+              "excerpt": "the shorter real-data stage retains synthetic composites for 75% of the samples and draws the remaining 25%",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 84,
+              "line_end": 87
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "One-step inference.",
+          "summary_ko": "고정 잡음 시드에서 한 번의 순전파로 알파를 추정한다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "One-step inference.",
+              "source": "huggingface_markdown",
+              "excerpt": "At test time we set \\sigma=1, draw one noise field from a fixed seed, and obtain the matte from a single forward pass",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 88,
+              "line_end": 95
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "summary_ko": "백본을 고정하고 층별 작은 벡터로 알파 수준을 보정한다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+              "source": "huggingface_markdown",
+              "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 108,
+              "line_end": 115
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+          "summary_ko": "잔차의 지역 평균을 제거해 국소 경계 보정을 유도한다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+              "source": "huggingface_markdown",
+              "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 116,
+              "line_end": 127
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 24,
+          "section_title": "Component ablation.",
+          "summary_ko": "두 모듈 결합의 SAD 개선을 보고한다.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "Component ablation.",
+              "source": "huggingface_markdown",
+              "excerpt": "LayerShift reduces the RM-2K SAD from 3.74 to 3.66 with only 147K trainable parameters, and the High-Pass Refiner alone reaches 3.38. Combining both modules reduces SAD to 3.31",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 168,
+              "line_end": 171
+            }
+          ]
+        },
+        {
+          "section_order": 29,
+          "section_title": "Limitations.",
+          "summary_ko": "투명 재료와 포화 영역의 잔여 오류를 인정한다.",
+          "evidence": [
+            {
+              "section_order": 29,
+              "section_title": "Limitations.",
+              "source": "huggingface_markdown",
+              "excerpt": "we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 188,
+              "line_end": 191
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "engine": "Chrome/156.0.8078.80",
+  "method": "headless Chrome DevTools pipe; real mouse clicks; TOC anchor navigation",
+  "pages": 1,
+  "viewports": [
+    390,
+    1440
+  ],
+  "console_errors": [],
+  "results": [
+    {
+      "path": "reports/2026-W45/index.html",
+      "viewport": 390,
+      "clicks": {},
+      "tables": [],
+      "scroll": 390,
+      "client": 390
+    },
+    {
+      "path": "reports/2026-W45/index.html",
+      "viewport": 1440,
+      "clicks": {},
+      "tables": [],
+      "scroll": 1440,
+      "client": 1440
+    }
+  ]
+}

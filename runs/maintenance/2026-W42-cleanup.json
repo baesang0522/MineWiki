@@ -1,0 +1,299 @@
+{
+  "retention_weeks": [
+    "2026-W35",
+    "2026-W42"
+  ],
+  "http_cutoff": "2026-08-24",
+  "http_entries": 516,
+  "http_delete_count": 0,
+  "older_transient_weeks": [],
+  "incomplete_week_runs": [],
+  "before_kib": 287960,
+  "before_top_level_kib": {
+    "PROJECT_PLAN.md": 28,
+    "analysis": 5448,
+    "cache": 106336,
+    "uv.lock": 128,
+    ".pytest_cache": 20,
+    "config": 4,
+    ".ruff_cache": 16,
+    "catalog": 3332,
+    "pyproject.toml": 4,
+    "tests": 572,
+    "schemas": 56,
+    "README.md": 20,
+    ".mypy_cache": 18380,
+    ".gitignore": 8,
+    "knowledge": 288,
+    ".venv": 136432,
+    ".python-version": 4,
+    "prompts": 16,
+    "AGENTS.md": 4,
+    ".git": 1724,
+    "runs": 8964,
+    "WEEKLY_RUN.md": 12,
+    "reports": 5092,
+    ".idea": 28,
+    "src": 1044
+  },
+  "files": [
+    {
+      "path": ".mypy_cache/missing_stubs",
+      "bytes": 52,
+      "sha256": "5f3570a38198d694496b36ed1310b086895276cd75625d0ab67b95fab2ec26d6"
+    },
+    {
+      "path": ".mypy_cache/CACHEDIR.TAG",
+      "bytes": 190,
+      "sha256": "f1c13afc555358c9033b0f1f30aaa177fe88bda40f4b8a24598400d547876adc"
+    },
+    {
+      "path": ".mypy_cache/.gitignore",
+      "bytes": 34,
+      "sha256": "6a69da670d11530d37f0f0cfdc7bed30b78ea6434e24f7a73208b982e29d322c"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.5.db",
+      "bytes": 1110016,
+      "sha256": "0364fdac87446ed72ba3cadcc944ff9172a5edf2a3417daad10982059e507d1b"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.1.db",
+      "bytes": 1224704,
+      "sha256": "4413acc4b3341ca1be0121dd94ed327b246b3b9edc1903e5210a5fba27c8e6df"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.0.db",
+      "bytes": 860160,
+      "sha256": "e93ef34d3e33d06ed4df71a5bdf837d2bf398a1bc3c9f7025e442d30da9fda86"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.4.db",
+      "bytes": 1286144,
+      "sha256": "9ccdcd07030d905c795fcf3b7e62a979d25024050e0fe96cc0025a016f6447b6"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.12.db",
+      "bytes": 573440,
+      "sha256": "f7b6813ebef64a0ed756eefb733ed8d2518981b33b0bb87ca3e10549b752cbfc"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.13.db",
+      "bytes": 946176,
+      "sha256": "13522a0de480af56c6c6768c590be90f102bd5044a291e8dd7636624fdbc5d6d"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.10.db",
+      "bytes": 954368,
+      "sha256": "ad4de34421120f8baf1b88386e3925cea61aca0e99a647e8c9f157e0ef4a109f"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.9.db",
+      "bytes": 1478656,
+      "sha256": "7e977128b373bb070e83b0296172de4d64c2a1e962b294cc36caefe2d4159bcf"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.14.db",
+      "bytes": 925696,
+      "sha256": "f1a12ecc0daca59670ef53fdd63aa7ff6f71f5c2b73be9e1b11e0444fadd99f8"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.15.db",
+      "bytes": 589824,
+      "sha256": "debee08bd26714c230703da404bf4d774c38e0f3e63d5578dd1ebe150cba7496"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.11.db",
+      "bytes": 778240,
+      "sha256": "8998f361b1432b1b033f6df0d44c2b3abf90581b2df93049f535d363ba5edddd"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.8.db",
+      "bytes": 741376,
+      "sha256": "ecc1179fabfb061d651cf3d409c82b88c63b86c60004a0bba3a7e8f92a688097"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.3.db",
+      "bytes": 696320,
+      "sha256": "ffa2a16afa647167915362a839101c6c0be754f462d421cce53c7d8c412c7d5c"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.7.db",
+      "bytes": 614400,
+      "sha256": "5c1d2c023ec5e44727ec93e91da4afff79e1f9d3267a93520f6886b05f669766"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.6.db",
+      "bytes": 1179648,
+      "sha256": "a3739654152ca5892e82fa9bfb7e5592f3fdbfbc551cae572ecb0677d2bc7ecd"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.2.db",
+      "bytes": 987136,
+      "sha256": "c8688b3642dcf46a02bb18e643ba9b8d3043df6601a79dccfa44da9cde7ad9c0"
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "bytes": 302,
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+    },
+    {
+      "path": ".pytest_cache/.gitignore",
+      "bytes": 37,
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "bytes": 6993,
+      "sha256": "d3c3bb74fb046ac065938137a67bf2a276725d9f6b839c86dd2a41baf1ec2e4c"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "bytes": 43,
+      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "bytes": 35,
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316"
+    },
+    {
+      "path": ".ruff_cache/0.16.5/3429581144275536231",
+      "bytes": 2876,
+      "sha256": "61055b628dcad65b5b79859d5c81c33cb6b3d25280cbdf08927f9896193a97f5"
+    },
+    {
+      "path": ".ruff_cache/0.16.5/11388345984127646119",
+      "bytes": 1004,
+      "sha256": "b359b2b99624a14cc340041a188ff03921c96cb3c773d945074cd8bdfe2ae343"
+    },
+    {
+      "path": "runs/maintenance/__pycache__/w42_author.cpython-313.pyc",
+      "bytes": 9899,
+      "sha256": "e50dc20035b04cf01e9b51c96da3389babd3d10b89de0c886c25de442656a745"
+    },
+    {
+      "path": "runs/maintenance/w42_author.py",
+      "bytes": 7244,
+      "sha256": "781fbe9c659f87ea6750ec1500e55e4f4485f0fa1f44b83f1b59a24b57c3aad2"
+    },
+    {
+      "path": "runs/maintenance/w42_embodied.py",
+      "bytes": 26824,
+      "sha256": "86d939b11364680a53997f17adeea885025aca2162f834e6cbcdb13b7ba2b027"
+    },
+    {
+      "path": "runs/maintenance/w42_dlite.py",
+      "bytes": 24653,
+      "sha256": "e75a9a4df218161e40edb28d17e6b818ef12152d8d0e9adcdca3ab36c56da2f7"
+    },
+    {
+      "path": "runs/maintenance/w42_atas.py",
+      "bytes": 25571,
+      "sha256": "0421a99a3db7c4dccc64218d67392fa5d8db531a03753ec7bba28f8c7bf04576"
+    },
+    {
+      "path": "runs/maintenance/w42_moss.py",
+      "bytes": 26049,
+      "sha256": "c760aa285386f9c858c0e39713da40a2b5ab959b4ca9100e7a31f991656163c5"
+    },
+    {
+      "path": "runs/maintenance/w42_rsi.py",
+      "bytes": 26718,
+      "sha256": "714b0fcd4e4ed04ae2e305337fa766f824f07a53b00b4a1ed7ff85383c9adb49"
+    },
+    {
+      "path": "runs/maintenance/w42_finish.py",
+      "bytes": 18856,
+      "sha256": "7b1a205a54622c2d9c52088db03aad26fce091d3e147424ee780fec648af9bec"
+    },
+    {
+      "path": "runs/maintenance/w42_harness.py",
+      "bytes": 26378,
+      "sha256": "ba685b83e2b46af24c622c9070cf568f2b7a067743dfc5c68e64d3c4e6597e00"
+    },
+    {
+      "path": "runs/maintenance/w42_discovery.py",
+      "bytes": 26172,
+      "sha256": "5fe66869f7a64b57f308659b23bb56275346af2118d6b8d3a218dc511c29efbb"
+    }
+  ],
+  "directories": [
+    ".pytest_cache/v/cache",
+    "runs/maintenance/__pycache__",
+    ".mypy_cache/3.13",
+    ".pytest_cache/v",
+    ".ruff_cache/0.16.5",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache"
+  ],
+  "status": "completed",
+  "removed_files": 37,
+  "removed_bytes": 15176425,
+  "after_kib": 269320,
+  "after_top_level_kib": {
+    "PROJECT_PLAN.md": 28,
+    "analysis": 5448,
+    "cache": 106336,
+    "uv.lock": 128,
+    "config": 4,
+    "catalog": 3332,
+    "pyproject.toml": 4,
+    "tests": 572,
+    "schemas": 56,
+    "README.md": 20,
+    ".gitignore": 8,
+    "knowledge": 288,
+    ".venv": 136432,
+    ".python-version": 4,
+    "prompts": 16,
+    "AGENTS.md": 4,
+    ".git": 1724,
+    "runs": 8740,
+    "WEEKLY_RUN.md": 12,
+    "reports": 5092,
+    ".idea": 28,
+    "src": 1044
+  },
+  "preserved": [
+    ".venv",
+    "cache/documents",
+    "cache/analysis",
+    "cache/http",
+    "analysis/news",
+    "reports/2026-W42"
+  ],
+  "final_project_kib": 269344,
+  "final_top_level_kib": {
+    "PROJECT_PLAN.md": 28,
+    "analysis": 5448,
+    "cache": 106336,
+    "uv.lock": 128,
+    "config": 4,
+    "catalog": 3332,
+    "pyproject.toml": 4,
+    "tests": 572,
+    "schemas": 56,
+    "README.md": 20,
+    ".gitignore": 8,
+    "knowledge": 288,
+    ".venv": 136432,
+    ".python-version": 4,
+    "prompts": 16,
+    "AGENTS.md": 4,
+    ".git": 1724,
+    "runs": 8764,
+    "WEEKLY_RUN.md": 12,
+    "reports": 5092,
+    ".idea": 28,
+    "src": 1044
+  },
+  "growth_since_start_kib": 12292,
+  "thresholds_exceeded": false
+}

@@ -1,0 +1,185 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 5,
+          "section_title": "2.1 Task Definition",
+          "summary_ko": "과제 성공은 종료 상태의 평가 결과로 정의한다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "2.1 Task Definition",
+              "source": "huggingface_markdown",
+              "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 447,
+              "line_end": 452
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "2.2.1 Environment Initialization",
+          "summary_ko": "플랫폼 기준 상태를 복원하고 과제별 데이터와 앱 배치를 준비한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "2.2.1 Environment Initialization",
+              "source": "huggingface_markdown",
+              "excerpt": "OS-Omni first restores a platform baseline, then materializes task-specific data, and finally arranges the applications that the agent will observe.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 457,
+              "line_end": 462
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "2.3 Observation Space",
+          "summary_ko": "주 실험은 화면 이미지로 관측 조건을 통일한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "2.3 Observation Space",
+              "source": "huggingface_markdown",
+              "excerpt": "Therefore, all experiments reported in this paper use screenshot-only observation unless otherwise stated.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 471,
+              "line_end": 474
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 16,
+          "section_title": "3.3 Live Benchmark and Versioned Releases",
+          "summary_ko": "고정 버전별로 공개하여 같은 과제 집합끼리 비교한다.",
+          "evidence": [
+            {
+              "section_order": 16,
+              "section_title": "3.3 Live Benchmark and Versioned Releases",
+              "source": "huggingface_markdown",
+              "excerpt": "Each release is a fixed task set, and results are reported together with the release version so that comparisons are always made on the same tasks.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 501,
+              "line_end": 506
+            }
+          ]
+        },
+        {
+          "section_order": 18,
+          "section_title": "3.5 Task Annotation Pipeline",
+          "summary_ko": "정답 궤적뿐 아니라 실패 상태를 넣어 평가기가 거부하는지 검사한다.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "3.5 Task Annotation Pipeline",
+              "source": "huggingface_markdown",
+              "excerpt": "(5) Failure-State Testing and Final Revision. To further test evaluator robustness, we examine representative failed cases and verify that the evaluator rejects incorrect solutions.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 511,
+              "line_end": 520
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "summary_ko": "플랫폼별 평균과 과제별 평균에 따라 상위 모델의 상대 위치가 달라진다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "4.2 Main Results",
+              "source": "huggingface_markdown",
+              "excerpt": "68.5%, 8.8 points below the 77.3% human average",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 561,
+              "line_end": 566
+            },
+            {
+              "section_order": 23,
+              "section_title": "4.2 Main Results",
+              "source": "huggingface_markdown",
+              "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 561,
+              "line_end": 566
+            }
+          ]
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.3 Analysis",
+          "summary_ko": "긴 실행의 상태 추적과 저장 실패, 작은 교차 기기 표본을 해석한다.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "4.3 Analysis",
+              "source": "huggingface_markdown",
+              "excerpt": "Third, _persistence errors_ occur when the visible interface looks correct but the durable final state is not saved or committed in the format expected by the evaluator.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 567,
+              "line_end": 574
+            },
+            {
+              "section_order": 24,
+              "section_title": "4.3 Analysis",
+              "source": "huggingface_markdown",
+              "excerpt": "Because the split contains only 12 workflows, each task changes the success rate by 8.3 points, so these differences should be read with caution.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 567,
+              "line_end": 574
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

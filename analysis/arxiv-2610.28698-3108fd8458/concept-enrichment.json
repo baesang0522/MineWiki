@@ -1,0 +1,90 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.28698",
+  "analysis_sha256": "147b42f64d8342aba0bd73cd7b651b4b75d389943d809abaa8962cc53286891a",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Interface-to-world transfer phases",
+      "aliases": [
+        "인터페이스 적응과 세계 특화 단계"
+      ],
+      "tags": [
+        "embodied",
+        "scaling",
+        "generalization"
+      ],
+      "content": {
+        "overview_ko": "게임 계속 학습의 초기 공통 조작 적응과 이후 세계별 성능 개선을 구분하는 경험적 관점이다.",
+        "why_needed_ko": "초기 전이를 자료 확대에 따른 끝없는 범용성 향상으로 오해하지 않기 위해 필요하다.",
+        "core_idea_ko": "학습량의 효과를 평가 세계의 거리와 자료 혼합에 조건지어 읽는다.",
+        "steps_ko": [
+          "공통 행동 형식을 학습한다.",
+          "초기 거리별 개선을 측정한다.",
+          "후기 세계 특화와 전이 저하를 나눈다.",
+          "혼합과 규모를 목표 세계에 맞춰 검증한다."
+        ],
+        "formula_or_procedure_ko": "초기 조작 적응 → 세계별 경험 축적 → 거리별 전이 검증.",
+        "example_ko": "이동과 조준이 비슷한 새 게임의 개선을 화면과 규칙이 다른 게임의 개선과 구분한다.",
+        "advantages_ko": [
+          "자료 증가와 일반화의 관계를 더 세밀하게 설명한다."
+        ],
+        "limitations_ko": [
+          "모든 학습에 적용되는 보편 단계 법칙은 아니다."
+        ],
+        "changed_components_ko": [
+          "학습 결과의 평가 구분"
+        ],
+        "unchanged_components_ko": [
+          "기록 행동을 예측하는 계속 학습 목적"
+        ],
+        "uncertainty_ko": "먼 세계 한계의 원인은 학습 목적과 자료 범위를 추가 실험해야 구분할 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "4.1 Data Scaling",
+          "source": "huggingface_markdown",
+          "excerpt": "This cross world improvement indicates that the model gradually acquires shared formats, representations and action patterns that can transfer across games.",
+          "line_start": 84,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "4.1 Data Scaling",
+          "source": "huggingface_markdown",
+          "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+          "line_start": 84,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "6.3 Toward a General Game Model",
+          "source": "huggingface_markdown",
+          "excerpt": "The observed generalization gap may stem from this imitation-based objective, insufficient game coverage, or a combination of both.",
+          "line_start": 142,
+          "line_end": 145,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "초기 인터페이스 단계와 후기 세계 단계를 통제 실험으로 구분한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

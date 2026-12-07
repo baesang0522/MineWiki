@@ -1,0 +1,260 @@
+{
+  "stable_id": "arxiv:2612.04209",
+  "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing",
+  "problem": "변형된 페이지의 레이아웃 오류와 희귀 내용 인식 오류",
+  "method": "Quadrilateral layout and local-global reading-order decoding",
+  "components": [
+    "PP-DocLayoutV4",
+    "dual-relation reading order"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "conclusions": [
+    "레이아웃과 자료 개선으로 소형 인식기 성능을 높인다."
+  ],
+  "limitations": [
+    "처리량 계측 범위와 기본 기능 설정의 조건부 결과"
+  ],
+  "concept_ids": [
+    "local-successor-and-global-precedence-document-ordering"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "2503.17213",
+    "2507.05595",
+    "2510.14528",
+    "2510.18234",
+    "2511.19575",
+    "2601.20552",
+    "2601.21957",
+    "2603.04205",
+    "2603.10910",
+    "2603.23885",
+    "2603.28130",
+    "2604.04771",
+    "2605.07492",
+    "2605.22100",
+    "2605.24973",
+    "2606.03264",
+    "2606.23344",
+    "2607.04884",
+    "2607.07836",
+    "2607.11562",
+    "2608.12898",
+    "2609.36136",
+    "2609.37712",
+    "2610.33066",
+    "2610.39308"
+  ],
+  "evidence_locations": [
+    "2.1 Overall Framework (63-68)",
+    "2.2.1 Quadrilateral Representation (90-105)",
+    "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order (151-164)",
+    "3.3 Targeted Synthesis for Coverage Gaps (237-246)",
+    "5.1 Inference Bottlenecks and Optimizations (405-423)",
+    "Local–global structural decoding. (177-184)",
+    "PaddleOCR-VL-1.8-0.9B. (69-72)",
+    "Rectification policy at inference. (133-150)",
+    "Setup. (426-433)"
+  ],
+  "published_date": "2026-12-02",
+  "doi": null,
+  "arxiv_id": "2612.04209",
+  "tasks": [],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2612.04209-6917e53060/paper-analysis.json",
+  "html_path": "reports/2026-W49/papers/arxiv-2612.04209-6917e53060.html",
+  "source_analysis_sha256": "100db52b26c897df34db2ec02774f8c38eff616c9a96b7c2b4a91ea29b20d658",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "document parsing system",
+  "field_evidence": {
+    "tasks": [],
+    "components": [
+      {
+        "section_order": 6,
+        "section_title": "2.2.1 Quadrilateral Representation",
+        "source": "huggingface_markdown",
+        "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+        "line_start": 90,
+        "line_end": 105,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+        "source": "huggingface_markdown",
+        "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+        "line_start": 151,
+        "line_end": 164,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Overall Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+        "line_start": 63,
+        "line_end": 68,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "PaddleOCR-VL-1.8-0.9B.",
+        "source": "huggingface_markdown",
+        "excerpt": "All recognition gains in 1.8 come from new data and training",
+        "line_start": 69,
+        "line_end": 72,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 45,
+        "section_title": "Setup.",
+        "source": "huggingface_markdown",
+        "excerpt": "Inputs are pre-rendered page images; timing covers image reading, request transfer, model inference, post-processing assembly and result output, and excludes PDF rendering, service start-up and warm-up.",
+        "line_start": 426,
+        "line_end": 433,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "Rectification policy at inference.",
+        "source": "huggingface_markdown",
+        "excerpt": "Page rectification is _off by default_.",
+        "line_start": 133,
+        "line_end": 150,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 3,
+        "section_title": "2.1 Overall Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "Chart and seal recognition are off by default, and those regions are kept as images.",
+        "line_start": 63,
+        "line_end": 68,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 6,
+        "section_title": "2.2.1 Quadrilateral Representation",
+        "source": "huggingface_markdown",
+        "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+        "line_start": 90,
+        "line_end": 105,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 23,
+        "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+        "source": "huggingface_markdown",
+        "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+        "line_start": 237,
+        "line_end": 246,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 6,
+        "section_title": "2.2.1 Quadrilateral Representation",
+        "source": "huggingface_markdown",
+        "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+        "line_start": 90,
+        "line_end": 105,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+        "source": "huggingface_markdown",
+        "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+        "line_start": 151,
+        "line_end": 164,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "Local–global structural decoding.",
+        "source": "huggingface_markdown",
+        "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+        "line_start": 177,
+        "line_end": 184,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Overall Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+        "line_start": 63,
+        "line_end": 68,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 43,
+        "section_title": "5.1 Inference Bottlenecks and Optimizations",
+        "source": "huggingface_markdown",
+        "excerpt": "an asynchronous pipeline whose stages are decoupled by bounded queues",
+        "line_start": 405,
+        "line_end": 423,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1003 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.34923",
+  "document_sha256": "665b95bcc0581a9104f123405fd1343b7cdf1bb4e40ef0fa9f3bb1021388c61c",
+  "analysis_sha256": "dea5902a129a4204466de554238ad6ec3659c049580bdf85dfe5cbb093d668d0",
+  "paper_card_sha256": "6cace6905f85a2421450b8a6994f1804ca495314798c8a362805adb2b15661e8",
+  "concept_catalog_sha256": "a92c6fbad62366abbfb7f8db3fb1266ef06d71f92f01f9299dbc3eb265487c1a",
+  "paper_type": "model_algorithm",
+  "intended_audience": "반복형 언어 모델의 정보 흐름과 추론 비용을 이해하려는 개발자",
+  "assumed_prerequisites": [
+    "트랜스포머 어텐션",
+    "KV 캐시",
+    "자기회귀 언어 모델"
+  ],
+  "quick_read": {
+    "title": "반복 횟수보다 전달 경로를 보자",
+    "body_ko": "MoLT가 던지는 질문은 같은 층을 몇 번 쓸지가 아니라 반복 사이에 무엇을 넘길지다. 이전 반복의 현재 토큰 상태를 그대로 넘기면 다음 반복은 그 계산이 끝나기를 기다려야 한다. 반면 이미 완성된 앞 위치의 기억만 읽게 하면 현재 토큰의 계산을 다르게 배치할 수 있다. 논문은 이 차이를 바탕으로 잔차 유지형, 기억 재시작형과 인코더·디코더 분리형을 나눈다. 서로 다른 변형의 가장 좋은 수치를 한 모델의 성능처럼 합치지 않는 것이 첫 번째 읽기 원칙이다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 6,
+        "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+        "source": "arxiv_pdf",
+        "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 7,
+        "page_end": 7,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "Embedding LM head",
+        "source": "arxiv_pdf",
+        "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 9,
+        "page_end": 9,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 9,
+        "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+        "source": "arxiv_pdf",
+        "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 10,
+        "page_end": 10,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "가중치 공유와 계산 공유는 다르다",
+      "body_ko": "같은 층을 반복하면 저장할 가중치 수는 늘지 않아도 그 층을 실행하는 연산은 반복된다. 메모리에 모델을 올리는 비용과 입력을 처리하는 비용이 다른 이유다. 또한 이전 실행의 중간 표현을 저장하면 가중치 외의 캐시 비용이 생긴다. 그러므로 파라미터 수가 같다는 조건만으로 같은 예산의 비교라고 말할 수 없다. 학습 토큰, 계산량, 벽시계 시간과 추론 캐시를 각각 기록해야 반복 모델의 이득이 무엇을 대가로 얻어졌는지 알 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "엄격한 과거 참조",
+      "body_ko": "자기회귀 모델에서 현재 위치는 앞으로 생성할 정답을 보지 않아야 한다. 여기서 엄격한 과거는 현재 위치 자체도 제외한 앞선 위치만 뜻한다. 이 제한을 반복 기억에 적용하면 현재 토큰의 이전 반복 상태를 직접 읽지 않는다. 대신 현재 토큰의 입력은 임베딩과 현재 반복의 지역 경로에서 얻는다. 이처럼 금지한 연결과 허용한 연결을 같이 봐야 정보가 사라졌다는 오해를 피할 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "프리필과 디코딩의 차이",
+      "body_ko": "프리필은 이미 주어진 프롬프트를 한꺼번에 처리해 이후 생성에 쓸 기억을 준비하는 단계다. 디코딩은 새 토큰을 순서대로 받아 다음 토큰을 예측하는 단계다. 긴 프롬프트를 굳이 한 토큰씩 처리하면 각 단계가 싸더라도 전체 지연은 커질 수 있다. 따라서 생성 단계의 순회 횟수만 줄여서는 요청 전체가 빨라졌다고 보장할 수 없다. 프롬프트 길이와 생성 길이에 따라 두 단계의 비중이 바뀌는 점을 함께 고려해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "하나의 상태로 모든 정보를 넘기는 부담",
+      "body_ko": "일반적인 잔차 반복은 앞선 계산을 하나의 상태에 계속 담아 다음 반복으로 넘긴다. MoLT는 중간 층의 키와 값도 직접 읽을 수 있게 하여 깊이 방향의 정보를 선택적으로 재사용한다. 다만 잔차 연결을 유지하는 변형은 현재 토큰의 반복 순서 제약이 남는다. 효율을 우선하는 변형은 아예 임베딩에서 다시 시작하고 앞 위치의 기억으로 문맥을 전달한다. 두 설계는 단순한 이름 차이가 아니라 표현력과 실행 의존성의 선택이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "C4",
+          "source": "arxiv_pdf",
+          "excerpt": "What should be passed as a Transformer loops?",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 2,
+          "page_end": 2,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+          "source": "arxiv_pdf",
+          "excerpt": "The query therefore determines how much each source contributes, with no separate learned gate over loops.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "source": "arxiv_pdf",
+          "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "기억을 만드는 일과 답을 읽는 일",
+      "body_ko": "일반 깊은 층은 현재 다음 토큰을 잘 예측하면서도 미래 토큰이 읽을 유용한 기억을 남겨야 한다. U-MoLT는 이 역할을 인코더와 디코더로 나눈다. 디코더 상태가 미래 토큰의 키와 값을 공급하지 않고 인코더로 되돌아가지 않게 하면 예측을 위해서만 필요한 계산을 일부 생략할 수 있다. 이것은 단순히 네트워크를 반으로 자르는 것과 다르다. 어느 부분이 미래 상태를 바꿀 수 있는지가 생략의 정당성을 결정한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Table 9Quick-reference comparison of the three MoLT variants.Costs compare anL-layer stack withN",
+          "source": "arxiv_pdf",
+          "excerpt": "hidden states in the cross-only MoLT Decoder never supply KV for future tokens and never feed back into the encoder.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 20,
+          "page_end": 20,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "source": "arxiv_pdf",
+          "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "같은 위치의 반복 의존성을 없앤다",
+      "body_ko": "임베딩 재시작은 현재 토큰의 이전 잔차 상태를 입력에서 제거한다. 엄격한 과거 마스크는 기억 읽기에서도 그 위치를 제외한다. 둘을 함께 적용해야 같은 위치의 이전 반복 계산이 필요 없어진다. 현재 반복에서 계산한 지역 키와 값은 읽을 수 있으므로 현재 입력 정보까지 없애는 방식은 아니다. 이 구조에서 앞 토큰의 완성된 기억을 읽고 새 기억을 덧붙이면 토큰별 단일 순회 일정을 구성할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "source": "arxiv_pdf",
+          "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+          "source": "arxiv_pdf",
+          "excerpt": "The query therefore determines how much each source contributes, with no separate learned gate over loops.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "전달할 기억 원천을 정한다",
+      "body_ko": "잔차를 유지할지 임베딩에서 재시작할지 먼저 선택한다. 효율 중심 변형에서는 현재 토큰의 이전 반복 상태를 제외하고 앞 위치의 기억만 읽는다. 현재 입력은 별도의 지역 경로로 유지한다. 이 선택이 이후 실행 순서를 결정하므로 단순한 캐시 구현 세부가 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "source": "arxiv_pdf",
+          "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "기억을 하나의 어텐션에서 읽는다",
+      "body_ko": "토큰 순서 방향의 기억과 현재 위치의 깊이 방향 정보를 함께 읽는다. 질의가 각 원천에 줄 비중을 같은 정규화 안에서 결정한다. 반복별로 별도 문을 하나 더 학습하는 구조로 설명하면 원문과 다르다. 어떤 키가 어디에서 만들어져 어느 시점에 읽히는지 추적하는 것이 핵심이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+          "source": "arxiv_pdf",
+          "excerpt": "The query therefore determines how much each source contributes, with no separate learned gate over loops.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "각 반복의 예측을 감독한다",
+      "body_ko": "반복마다 다음 토큰 예측을 감독하여 앞 반복과 뒤 반복의 표현이 사용 가능한 상태가 되게 한다. 피드백 반복은 앞 반복의 과거 기억을 사용해 토큰 위치별로 병렬 학습한다. 실제 생성의 순차 기억과 학습의 병렬 기억 사이에는 차이가 있으므로 일정 변경 뒤 품질을 별도 평가해야 한다. 반복 감독이 있다고 모든 실행 일정이 동등해지는 것은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "each feedback loop trains in parallel across tokens from the preceding loop’s strict-prefix memory KV rather than from sequentially decoded prefixes",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "4.4 MoL Decoding: Quality and Efficiency",
+          "source": "arxiv_pdf",
+          "excerpt": "We score 8 fixed windows, each with a 128-token prompt used only as context.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "프롬프트와 생성을 다른 일정으로 처리한다",
+      "body_ko": "프롬프트는 고정 반복으로 병렬 처리하고 생성 단계는 완성된 과거 기억을 읽는 단일 순회로 진행한다. U자 구조에서는 필요 없는 중간 디코더 실행도 생략한다. 순차적으로 프롬프트 전체를 처리하는 방식과 비교하면 긴 입력에서 큰 차이가 날 수 있다. 전체 요청 지연을 측정할 때는 두 단계의 시간을 모두 포함해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "source": "arxiv_pdf",
+          "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Table 7Prefill and decoding latency for short and long prompts.Times are reported in seconds for prompt",
+          "source": "arxiv_pdf",
+          "excerpt": "Times are reported in seconds for prompt prefill followed by 64 single-token decoding steps.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "재시작",
+      "description_ko": "현재 토큰 임베딩과 앞 위치 기억을 준비한다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "기억 생성",
+      "description_ko": "지역·문맥 키와 값을 읽어 인코더 상태를 만든다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "예측",
+      "description_ko": "피드백 밖의 디코더가 다음 토큰을 읽어 낸다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 단계"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 단계"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "품질과 지연의 실험 크기를 구분한다",
+      "body_ko": "큰 규모 실험은 최종 반복의 예측으로 여러 과제와 텍스트 영역의 품질을 비교한다. 디코딩 일정별 지연과 품질 비교는 훨씬 작은 모델과 고정된 이어쓰기 구간에서 수행된다. 두 결과를 연결할 수는 있지만 큰 모델에서 같은 지연과 품질을 동시에 입증했다고 말할 수는 없다. 또한 학습 토큰을 덜 써서 같은 손실에 도달했다는 결과는 토큰당 반복 연산을 포함한 총 계산이 덜 들었다는 뜻이 아니다. 논문에 적힌 추가 연산 비용을 같이 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "source": "arxiv_pdf",
+          "excerpt": "a reduction in mean PPL from 13.99 to 13.24 for the MoE model.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "4.4 MoL Decoding: Quality and Efficiency",
+          "source": "arxiv_pdf",
+          "excerpt": "We score 8 fixed windows, each with a 128-token prompt used only as context.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT matches OLMo3’s 400B-token mean validation CE at 232.8B tokens",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Component Ablations",
+          "source": "arxiv_pdf",
+          "excerpt": "The 2-loop recipe doubles logical training FLOPs and increases update time from 494 to 942 ms.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 13,
+          "page_end": 13,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "MoE 검증 PPL",
+      "reported_value": "13.99 → 13.24",
+      "condition_ko": "동일 입력 토큰 예산의 최종 체크포인트에서 여러 텍스트 영역의 평균이다.",
+      "meaning_ko": "낮을수록 예측 분포가 정답 토큰을 더 잘 설명한다. 추가 반복 계산이 있으므로 같은 연산량의 승리로 단정하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "source": "arxiv_pdf",
+          "excerpt": "a reduction in mean PPL from 13.99 to 13.24 for the MoE model.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "계속 사전학습 평균 CE",
+      "reported_value": "2.496 → 2.480",
+      "condition_ko": "같은 입력 토큰 예산의 원래 백본과 적응 모델을 비교한다.",
+      "meaning_ko": "개선 폭과 별개로 혼합 층의 의존성 때문에 일부 추론 생략 규칙은 그대로 성립하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT1 reduces the equal-domain mean from 2.496 to 2.480, and U-MoLT-CT2 reaches 2.483",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "작은 모델 요청 지연",
+      "reported_value": "0.9966 / 1.0006",
+      "condition_ko": "작은 모델에서 긴 프리필과 정해진 생성 단계 수를 포함한 초 단위 표의 값이다.",
+      "meaning_ko": "큰 규모 품질 실험의 모델이 이 속도를 냈다는 뜻이 아니다. 장치와 입력 길이가 달라지면 다시 측정해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Table 7Prefill and decoding latency for short and long prompts.Times are reported in seconds for prompt",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT MoL-Hybrid-2 0.0268 0.9675 0.9944 0.0265 0.9701 0.9966",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Table 7Prefill and decoding latency for short and long prompts.Times are reported in seconds for prompt",
+          "source": "arxiv_pdf",
+          "excerpt": "OLMo3 Fixed 1-loop 0.0129 0.9776 0.9905 0.0181 0.9825 1.0006",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Table 7Prefill and decoding latency for short and long prompts.Times are reported in seconds for prompt",
+          "source": "arxiv_pdf",
+          "excerpt": "Times are reported in seconds for prompt prefill followed by 64 single-token decoding steps.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "피드백 형태",
+      "prior_approach_ko": "잔차 반복은 현재 토큰의 이전 반복 출력을 기다려야 한다.",
+      "proposed_approach_ko": "임베딩 재시작과 엄격한 과거 기억으로 같은 위치 의존성을 제거한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "source": "arxiv_pdf",
+          "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "axis": "예측 경로",
+      "prior_approach_ko": "예측 상태가 미래 기억도 담당하면 생략 가능한 계산이 제한된다.",
+      "proposed_approach_ko": "디코더를 기억 피드백 밖에 두고 필요한 읽기만 수행한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Table 9Quick-reference comparison of the three MoLT variants.Costs compare anL-layer stack withN",
+          "source": "arxiv_pdf",
+          "excerpt": "hidden states in the cross-only MoLT Decoder never supply KV for future tokens and never feed back into the encoder.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 20,
+          "page_end": 20,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "source": "arxiv_pdf",
+          "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "명시적인 기억 재사용의 가능성",
+    "body_ko": "저자는 반복 사이의 키와 값 재사용이 계산 깊이를 활용하는 유용한 구조라고 결론짓는다. 여러 모델 크기와 계속 사전학습에서 품질 개선을 보고하고 병렬 프리필을 결합한 일정의 지연 이득을 보여 준다. 동시에 더 큰 규모와 더 많은 학습 예산에서의 이득은 열린 문제로 남긴다. 따라서 논문의 결론은 반복이 모든 상황에서 최선이라는 선언이 아니라 정보 전달 경로를 설계할 가치가 있다는 근거로 읽는 편이 정확하다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 14,
+        "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+        "source": "arxiv_pdf",
+        "excerpt": "a reduction in mean PPL from 13.99 to 13.24 for the MoE model.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 15,
+        "page_end": 15,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 18,
+        "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+        "source": "arxiv_pdf",
+        "excerpt": "U-MoLT-CT1 reduces the equal-domain mean from 2.496 to 2.480, and U-MoLT-CT2 reaches 2.483",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 19,
+        "page_end": 19,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 9,
+        "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+        "source": "arxiv_pdf",
+        "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 10,
+        "page_end": 10,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 20,
+        "section_title": "Scaling to larger modelsComputational constraints have limited our scaling experiments to 700M and 1.5B",
+        "source": "arxiv_pdf",
+        "excerpt": "How the gains from loop reuse evolve with larger model capacity and training budgets remains an open question.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 21,
+        "page_end": 21,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "생략 가능한 계산을 먼저 증명하기",
+    "body_ko": "내 해석으로는 가장 중요한 시스템 관점이 계산 횟수 감소보다 의존성의 명시다. 미래 토큰이 디코더의 이전 상태를 읽지 않는다는 구조가 있어야 일부 읽기 계산을 생략해도 요청된 예측을 유지할 수 있다. 반대로 순환이나 합성곱이 섞인 백본에서는 그 전제가 깨질 수 있다. 다른 모델에 적용할 때 이름이나 층 수만 따라 하지 말고 실제 캐시와 상태의 쓰기·읽기 경로를 확인해야 한다. 이 해석은 새 모델에 대한 검증 결과가 아니다. 특히 캐시에 쓰는 값과 화면에 내보내는 예측을 구별하면 생략 가능한 연산을 찾기 쉽다. 예측에만 쓰이고 이후 상태를 바꾸지 않는 계산은 필요한 위치에서만 수행할 수 있지만, 미래 토큰이 참조하는 상태를 만드는 계산은 같은 이유로 건너뛸 수 없다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "Table 9Quick-reference comparison of the three MoLT variants.Costs compare anL-layer stack withN",
+        "source": "arxiv_pdf",
+        "excerpt": "hidden states in the cross-only MoLT Decoder never supply KV for future tokens and never feed back into the encoder.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 20,
+        "page_end": 20,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "Embedding LM head",
+        "source": "arxiv_pdf",
+        "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 9,
+        "page_end": 9,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 18,
+        "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+        "source": "arxiv_pdf",
+        "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 19,
+        "page_end": 19,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "근접한 품질과 정확히 같은 계산",
+      "body_ko": "불필요한 디코더 순회를 생략해 같은 예측을 얻는 주장과, 고정 반복을 단일 순회 일정으로 바꿔 비슷한 품질을 얻는 주장은 서로 다르다. 후자는 일반적인 출력 동일성을 뜻하지 않는다. 혼합 백본에서는 위치 간 디코더 의존성이 남아 단일 위치만 읽는 최적화도 그대로 적용되지 않는다. 더 큰 모델의 효율, 자유 생성 품질과 긴 상호작용의 안정성은 별도 검증이 필요하다. 이 세션은 학습이나 생성 실험을 재실행하지 않았다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "source": "arxiv_pdf",
+          "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "4.4 MoL Decoding: Quality and Efficiency",
+          "source": "arxiv_pdf",
+          "excerpt": "We score 8 fixed windows, each with a 128-token prompt used only as context.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "Scaling to larger modelsComputational constraints have limited our scaling experiments to 700M and 1.5B",
+          "source": "arxiv_pdf",
+          "excerpt": "How the gains from loop reuse evolve with larger model capacity and training budgets remains an open question.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 21,
+          "page_end": 21,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "임베딩 재시작의 의미",
+      "body_ko": "재시작은 지금까지 읽은 문맥을 모두 잊는다는 뜻이 아니다. 현재 토큰의 잔차 시작점은 임베딩으로 되돌리지만 앞 토큰의 계산은 기억 키와 값으로 제공한다. 같은 위치의 이전 반복을 제거하는 것이 목적이며 그 대신 현재 반복의 지역 정보 경로는 유지한다. 따라서 기억 없는 단일 층 모델과도 다르고 모든 반복 결과를 무조건 이어 붙이는 모델과도 다르다. 의존성을 제한해 실행 가능성을 바꾸는 설계다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "source": "arxiv_pdf",
+          "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+      "display_title_ko": "임베딩 재시작의 의미"
+    },
+    {
+      "title": "깊이와 순서를 함께 읽기",
+      "body_ko": "어텐션의 원천은 앞 토큰의 문맥과 현재 토큰의 여러 층 표현으로 나뉜다. 두 집합은 하나의 분포 안에서 경쟁하므로 질의가 필요한 정보를 선택할 수 있다. 별도 반복 선택 게이트를 가정할 필요가 없다. 다만 서로 다른 원천의 점수 규모가 맞아야 한쪽이 무조건 지배하지 않으므로 정규화와 위치 처리도 설계의 일부다. 이름에 혼합이 들어간다고 전문가 라우팅과 같은 구조로 받아들이면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+          "source": "arxiv_pdf",
+          "excerpt": "The query therefore determines how much each source contributes, with no separate learned gate over loops.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 7,
+      "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+      "display_title_ko": "깊이와 순서를 함께 읽기"
+    },
+    {
+      "title": "읽기 전용 디코더",
+      "body_ko": "디코더는 인코더의 기억을 읽어 현재 예측을 만들지만 그 상태를 미래 기억이나 다음 인코더 반복에 다시 쓰지 않는다. 이런 방향성이 있어야 필요하지 않은 위치나 중간 반복의 디코더 계산을 생략할 수 있다. 인코더와 디코더를 분리했다는 외형보다 데이터가 되돌아가는 경로가 없다는 성질이 중요하다. 다른 시퀀스 연산이 들어가 이 성질이 사라지면 동일한 최적화를 적용할 수 없다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "source": "arxiv_pdf",
+          "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Table 9Quick-reference comparison of the three MoLT variants.Costs compare anL-layer stack withN",
+          "source": "arxiv_pdf",
+          "excerpt": "hidden states in the cross-only MoLT Decoder never supply KV for future tokens and never feed back into the encoder.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 20,
+          "page_end": 20,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "Embedding LM head",
+      "display_title_ko": "읽기 전용 디코더"
+    },
+    {
+      "title": "학습 일정과 사용 일정",
+      "body_ko": "반복 감독은 여러 반복의 출력을 같은 정답에 연결한다. 사용 시에는 고정 반복, 처음부터 순차 처리하는 단일 순회, 병렬 프리필과 단일 순회를 결합한 방식이 가능하다. 이들은 프롬프트 기억을 만드는 방법이 다르다. 따라서 순회 수가 같더라도 초기 문맥과 총 지연이 같다고 볼 수 없다. 논문은 이를 별도 일정으로 평가하며 결과가 비슷한 범위를 실험적으로 확인한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "each feedback loop trains in parallel across tokens from the preceding loop’s strict-prefix memory KV rather than from sequentially decoded prefixes",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "source": "arxiv_pdf",
+          "excerpt": "Fixed-loop decodingFixed-loop prefill executes N traversals of the shared network",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+      "display_title_ko": "학습 일정과 사용 일정"
+    },
+    {
+      "title": "추가 계산의 대가",
+      "body_ko": "기본 제거 실험에서 같은 가중치 수로 반복을 늘리면 품질이 좋아지지만 학습 연산량과 업데이트 시간이 함께 증가한다. 그러므로 파라미터 효율 개선을 총 비용 개선으로 바꾸어 말하면 안 된다. 같은 토큰 예산의 비교는 한 질문에 답하고, 같은 연산량의 비교는 다른 질문에 답한다. 반복 경로와 깊이 읽기의 효과를 논할 때 각 기준선을 정확히 맞추는 것이 필요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Component Ablations",
+          "source": "arxiv_pdf",
+          "excerpt": "The 2-loop recipe doubles logical training FLOPs and increases update time from 494 to 942 ms.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 13,
+          "page_end": 13,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 12,
+      "section_title": "4.2 Component Ablations",
+      "display_title_ko": "추가 계산의 대가"
+    },
+    {
+      "title": "토큰 효율 수치",
+      "body_ko": "모델이 같은 검증 손실에 더 적은 입력 토큰으로 도달했다면 데이터 사용 효율이 좋아졌다고 해석할 수 있다. 그러나 토큰당 더 많은 반복 연산을 사용했다면 계산 절약은 별도 계산이 필요하다. 또한 최종 과제 정확도와 검증 손실은 같은 측정치가 아니다. 논문은 여러 영역의 평균을 제시하므로 특정 사용 분야의 이득은 개별 영역 결과도 함께 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT matches OLMo3’s 400B-token mean validation CE at 232.8B tokens",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "source": "arxiv_pdf",
+          "excerpt": "a reduction in mean PPL from 13.99 to 13.24 for the MoE model.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Component Ablations",
+          "source": "arxiv_pdf",
+          "excerpt": "The 2-loop recipe doubles logical training FLOPs and increases update time from 494 to 942 ms.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 13,
+          "page_end": 13,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 14,
+      "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+      "display_title_ko": "토큰 효율 수치"
+    },
+    {
+      "title": "혼합 백본으로 옮길 때",
+      "body_ko": "기존 모델에 반복 구조를 적용한 계속 사전학습에서도 평균 손실 개선이 보고된다. 다만 혼합 시퀀스 층에 남아 있는 위치 간 의존성이 순수 어텐션 구조의 생략 조건을 깨뜨릴 수 있다. 이는 이식 자체가 실패했다는 뜻이 아니라 품질 이득과 계산 생략의 보장이 서로 다른 주장임을 보여 준다. 재사용할 때는 원래 백본의 상태 갱신 규칙을 함께 분석해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT1 reduces the equal-domain mean from 2.496 to 2.480, and U-MoLT-CT2 reaches 2.483",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "source": "arxiv_pdf",
+          "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 18,
+      "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+      "display_title_ko": "혼합 백본으로 옮길 때"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "교차 엔트로피",
+      "explanation_ko": "모델이 정답 토큰에 부여한 확률의 로그 손실이다. 데이터와 토크나이저가 달라지면 값 자체를 바로 비교하기 어렵다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "퍼플렉시티",
+      "explanation_ko": "교차 엔트로피를 지수 형태로 바꾼 예측 난이도 지표다. 낮을수록 좋지만 실제 작업 성공률과 동일하지 않다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "순회",
+      "explanation_ko": "공유된 층 묶음을 한 번 통과하는 계산을 뜻한다. 층 수가 다른 인코더와 디코더의 순회를 무조건 같은 비용으로 세면 안 된다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "같은 가중치를 두 번 쓰면 계산도 같은가?",
+      "answer_ko": "아니다. 저장 파라미터는 같을 수 있지만 연산과 캐시, 지연은 증가할 수 있다."
+    },
+    {
+      "question_ko": "왜 현재 위치를 이전 반복 기억에서 제외할까?",
+      "answer_ko": "현재 토큰이 자기 이전 반복의 완료를 기다리는 의존성을 제거하기 위해서다."
+    },
+    {
+      "question_ko": "디코더 생략과 단일 순회 품질 근접성은 같은 주장일까?",
+      "answer_ko": "아니다. 하나는 구조상 불필요한 계산을 없애는 주장이고 다른 하나는 실행 일정을 바꾼 뒤 측정한 품질 비교다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "strict-prefix-loop-memory-with-separated-readout",
+      "name": "Strict-prefix loop memory with separated readout",
+      "reason_ko": "반복의 비용을 결정하는 정보 의존성과 읽기 경로를 정리할 수 있다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "공개 실험과 증명을 독립 재현하지 않았다.",
+    "단일 순회 방식과 고정 반복 방식의 출력이 일반적으로 완전히 같다는 뜻으로 해석하지 않았다.",
+    "PDF에서 추출된 페이지별 구간 제목을 원문 위치 식별자로 보존했으며 수식 추출의 불완전함은 설명으로 보완했다."
+  ]
+}

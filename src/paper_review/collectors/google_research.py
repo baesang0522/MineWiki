@@ -120,6 +120,7 @@ class GoogleResearchCollector:
                     expected_content_types=("text/html",),
                     suffix="html",
                     parser_version=PARSER_VERSION,
+                    use_cache=False,  # Publication listings change between weekly runs.
                 )
                 cache_hits.append(response.cache_hit)
                 links = parse_google_research_list(response.text())

@@ -1,0 +1,1766 @@
+{
+  "cutoff": "2026-10-05T00:00:00+00:00",
+  "retained_weeks": "2026-W41..2026-W48",
+  "incomplete": [],
+  "pending_paths": [],
+  "http_expired": 7,
+  "http_kept": 484,
+  "files": [
+    {
+      "path": ".mypy_cache/missing_stubs",
+      "reason": "tool_or_browser_cache",
+      "bytes": 52,
+      "sha256": "5f3570a38198d694496b36ed1310b086895276cd75625d0ab67b95fab2ec26d6"
+    },
+    {
+      "path": ".mypy_cache/CACHEDIR.TAG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 190,
+      "sha256": "f1c13afc555358c9033b0f1f30aaa177fe88bda40f4b8a24598400d547876adc"
+    },
+    {
+      "path": ".mypy_cache/.gitignore",
+      "reason": "tool_or_browser_cache",
+      "bytes": 34,
+      "sha256": "6a69da670d11530d37f0f0cfdc7bed30b78ea6434e24f7a73208b982e29d322c"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.5.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1110016,
+      "sha256": "9bae76c4d78fb7f95e7c78ad724bc89fea778d4a88b8ccd82e2857daeb28c750"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.1.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1224704,
+      "sha256": "b08c429aa1065419b15b5c1501c52a9502a6ff19f50d1cc8a893763ab2857805"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.0.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 860160,
+      "sha256": "0a1a70457d7f470f3c65904b3db3949249102247c9aeead54cc302255f02b420"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.4.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1286144,
+      "sha256": "2087a5728be91c302814fa77457313772679bc36c3b18277e145ee57fca4148c"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.12.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 573440,
+      "sha256": "e915dbfcea6aa7fc1ad8fdb4c1c81b262bfb836ebbb03f60f964322f0a3968f5"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.13.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 946176,
+      "sha256": "79b93c53242ef5cc5b5a0ff834b23eca05c9552abb980ff0369be43aac9d8948"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.10.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 954368,
+      "sha256": "98c38790df0d0226059081c1374c0fd62f6537d4afb535d47f4bd6f30cab3d31"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.9.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1478656,
+      "sha256": "e87cb9e74ec9ae1ef4bd9df4dab16bf5090eb559abfbf3d4f1b89d9a88674c89"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.14.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 925696,
+      "sha256": "0bc99342bae0d6ab6dae207e4201289cf7a6067f238a6d3532a4cc215b08df40"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.15.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 589824,
+      "sha256": "c7c46b9e32e4dcbac350a7424a7d77c72684dc7e3c3e5f44ee4ee1bbb8e9c660"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.11.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 778240,
+      "sha256": "1347497db36e191365df213350fe4f18cd2b97f926b930dcd4c52ac545865695"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.8.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 741376,
+      "sha256": "6591cb257c2de86fd9f2c63323b879a24254846e15a1a0562952f7ab27cac31b"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.3.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 696320,
+      "sha256": "27058db6727d85c69e7974181c8de0245988cb94b98fe1362bd9452451ffe7e4"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.7.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 614400,
+      "sha256": "5526daebb3ed945e74c5babcd20a862485bf3b16e84c17a0f8e133b869abae13"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.6.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1179648,
+      "sha256": "98d8d8655c6f555216bf9c2578dc7d8467acc99de8243775c47dfae5f22476dc"
+    },
+    {
+      "path": ".mypy_cache/3.13/cache.2.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 987136,
+      "sha256": "beaf05e9672e8266f397b452893e9e1c8ff0d727ac82e26364f23141fd3dd994"
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 191,
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "reason": "tool_or_browser_cache",
+      "bytes": 302,
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+    },
+    {
+      "path": ".pytest_cache/.gitignore",
+      "reason": "tool_or_browser_cache",
+      "bytes": 37,
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "reason": "tool_or_browser_cache",
+      "bytes": 6993,
+      "sha256": "d3c3bb74fb046ac065938137a67bf2a276725d9f6b839c86dd2a41baf1ec2e4c"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 43,
+      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "reason": "tool_or_browser_cache",
+      "bytes": 35,
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316"
+    },
+    {
+      "path": ".ruff_cache/0.16.5/3429581144275536231",
+      "reason": "tool_or_browser_cache",
+      "bytes": 2876,
+      "sha256": "964599176e51faeca420ac49585c629f6d0f881d2ff94cd2c78d71c3ded82e78"
+    },
+    {
+      "path": ".ruff_cache/0.16.5/11388345984127646119",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1004,
+      "sha256": "951e0c0c5ad7110c4bd74f4d2f12d3e725d09dac1470e635e2db27656da84827"
+    },
+    {
+      "path": ".weekly-w48-browser/VariationsSeedV2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 11,
+      "sha256": "b4cc4174735c28360b9081be3c3d0552d8a4b3cdb54431ac00ed0d622bab6296"
+    },
+    {
+      "path": ".weekly-w48-browser/ChromeFeatureState",
+      "reason": "tool_or_browser_cache",
+      "bytes": 277,
+      "sha256": "32a57afb1616340d02c291bc788420b3ba59857c074040f9ade113afae69f876"
+    },
+    {
+      "path": ".weekly-w48-browser/Last Version",
+      "reason": "tool_or_browser_cache",
+      "bytes": 13,
+      "sha256": "5fc5855291771b34f2f6f7e03b16318604a021cb91aa017154d7f748e86c2a4b"
+    },
+    {
+      "path": ".weekly-w48-browser/VariationsSafeSeedV2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 19,
+      "sha256": "1560b22b2264f7cb6b7f6910164813f76c5e8a06fb1acf85b375e687ee49c1ad"
+    },
+    {
+      "path": ".weekly-w48-browser/Variations",
+      "reason": "tool_or_browser_cache",
+      "bytes": 85,
+      "sha256": "b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557"
+    },
+    {
+      "path": ".weekly-w48-browser/Local State",
+      "reason": "tool_or_browser_cache",
+      "bytes": 3183,
+      "sha256": "a5dc65297a5dac17137e182399a550febd18f530282fa298007a9438c872b10a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Reporting and NEL-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Preferences",
+      "reason": "tool_or_browser_cache",
+      "bytes": 7889,
+      "sha256": "bac496a4aecfdbc6cba04ab6636852b77fffaafb472e08a01495b99a99a90791"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/ServerCertificate-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Favicons",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20480,
+      "sha256": "9317a4120de3d7fbb1c3692a784ac61cd046d78351706f38b98b4966a721e8ad"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Device Bound Sessions-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Web Data",
+      "reason": "tool_or_browser_cache",
+      "bytes": 161792,
+      "sha256": "f885100b67fd3525e91193f1d6d7b71d260e6da8d2eaf5d61c3ce88ddf386d48"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Login Data",
+      "reason": "tool_or_browser_cache",
+      "bytes": 40960,
+      "sha256": "7febca9b080aeca89a3f715530932f420a9ed57624e2e77205e33338834ffafd"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/declarative_performance_observer.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 32768,
+      "sha256": "5acd4d739143fee3e37c87af22f0a06d720f93a1432fc9f131b6da59f9d10a36"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Favicons-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Device Bound Sessions",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20480,
+      "sha256": "144c738e0698299310bdfe4ea64b582bd114d067222046b204fdd6d38d5fa0fc"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/declarative_performance_observer.db-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Reporting and NEL",
+      "reason": "tool_or_browser_cache",
+      "bytes": 36864,
+      "sha256": "8faacf8dec0d27c1462b49f959f6730ef62c4d0e0db86056a8dc5c48cc245a69"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Affiliation Database-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/ServerCertificate",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20480,
+      "sha256": "bc9f245118d71ee193fb657cdfada3462ab90750761fc45101a0de13fec604a2"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Account Web Data-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/History-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 78488,
+      "sha256": "fa82f5a9a20460d0ee1e0e16acd2ce3d41b73c1ba1b64e94199a9d4330cfffb1"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/README",
+      "reason": "tool_or_browser_cache",
+      "bytes": 180,
+      "sha256": "c43668eec4a8d88a5b3a06a84f8846853fe33e54293c2db56899a5a5dfb4d944"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Login Data For Account-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Affiliation Database",
+      "reason": "tool_or_browser_cache",
+      "bytes": 53248,
+      "sha256": "3c577b89e5b53f01b3f0500588d4ce981233cd767b77d65a91569a640baf1ec8"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Account Web Data",
+      "reason": "tool_or_browser_cache",
+      "bytes": 75776,
+      "sha256": "4d5dfd9153715116e3102402edbc3fcec0e9477f36a357815e6458378d0610bc"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/History",
+      "reason": "tool_or_browser_cache",
+      "bytes": 212992,
+      "sha256": "aeb77e109f01a4fe4f313f59856a3075d8f0922e3b1bc9dbb6606edfd04cd8cf"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Secure Preferences",
+      "reason": "tool_or_browser_cache",
+      "bytes": 15350,
+      "sha256": "fbf577eeec08ebd77821621af7609a707da388962415495803850c0245558f92"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Trust Tokens-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Login Data For Account",
+      "reason": "tool_or_browser_cache",
+      "bytes": 40960,
+      "sha256": "7febca9b080aeca89a3f715530932f420a9ed57624e2e77205e33338834ffafd"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Trust Tokens",
+      "reason": "tool_or_browser_cache",
+      "bytes": 36864,
+      "sha256": "e0c184149738cf7275ab0bf33005719f786fbe0b9585a5b261b801c468f1cfb4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Web Data-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Top Sites-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Top Sites",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20480,
+      "sha256": "9e71957eb0e8937d87253edf3b6c9b7c8c44d1618ecd9023ebb066274eb22c44"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Login Data-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cookies",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20480,
+      "sha256": "6e5ff2f3319cb711f2f1b965788b6f1ef8bf5bdaf8384e88bf18bfb79f1f1043"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cookies-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnGraphiteCache/data_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 270336,
+      "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnGraphiteCache/data_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnGraphiteCache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 262512,
+      "sha256": "6f756d8b9ccdfd2491a6d7b965fca25cfd21b3771873e5675c0198d58b250a81"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnGraphiteCache/data_2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnGraphiteCache/data_3",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Session Storage/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 30,
+      "sha256": "ace9875fef7e1426d3590993377bc2e4af93c1c323a00266cdca240e91c0c82a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Session Storage/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Session Storage/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Session Storage/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Session Storage/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 301,
+      "sha256": "84636353a49b7d9500270437a877e2774a89ac01b2acfa01dd68abdf8d717ebc"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/GPUCache/data_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 270336,
+      "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/GPUCache/data_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/GPUCache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 262512,
+      "sha256": "6e1c727841e1f8b0227c0776f1e24b3a03d5884a973eb16aed9e6ca4862795bf"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/GPUCache/data_2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/GPUCache/data_3",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/chrome_cart_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/chrome_cart_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/chrome_cart_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/WebStorage/QuotaManager-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16928,
+      "sha256": "acf7fe7cfc782d547ae81475a94e1f1ce93031434a1b96c88986cd4f1c559900"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/WebStorage/QuotaManager",
+      "reason": "tool_or_browser_cache",
+      "bytes": 40960,
+      "sha256": "f836e71a639f7501e22ec9e74768cc2c1fcaab449fa6bbb27545f524f9e9f06d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 40,
+      "sha256": "f096bc366a931fba656bdcd77b24af15a5f29fc53281a727c79f82c608ecfab8"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 371,
+      "sha256": "777a967b7be83d702fb7dabd14080543dd787e47cd2e9a5daba81ad62964202b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Site Characteristics Database/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 329,
+      "sha256": "298da96360c83999194107d5b2da23d593d8e65444f1acffa239d142bc3bb8e1"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/cef6d28a0fde15fe_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 2917,
+      "sha256": "68ae45c613674db864c7aa4ca353bb2745a825f9e7c74233814f31a86b32775f"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/10e001344cc6c46a_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41887,
+      "sha256": "11b361800a077354a4f628c6b43d66bbee23553e7835f89d511f8fbfc4f51b33"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/c2cc068b186967ae_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 9441,
+      "sha256": "0c82dfbd77526fc2ade4e574bf00fa082bf1a5ac528b43ace2573194113cf9fe"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/2aaf7c1b08c49d44_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 84358,
+      "sha256": "81de04b70fd02d33132609a0d978b45eb1480e34ed02b9d80ddd868d1aa443d9"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/Cache_Data/index-dir/the-real-index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 144,
+      "sha256": "dcc233fa59bd4e64617705cfd47ab83d27d0361f4e5d40ee3e6426fa0cca243a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/No_Vary_Search/journal.baj",
+      "reason": "tool_or_browser_cache",
+      "bytes": 4,
+      "sha256": "9c169428d852e25bd59b27652ed533d2a1f09f96e4c329fa5e06f47e16731543"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Cache/No_Vary_Search/snapshot.baf",
+      "reason": "tool_or_browser_cache",
+      "bytes": 20,
+      "sha256": "0c2dd377ed0cc66161e9db8f89f7d8bcb3ad8c06c4a054bdcba214ab05f58c9a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/PersistentOriginTrials/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/PersistentOriginTrials/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/PersistentOriginTrials/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions_Encrypted/Session_13440476208871852",
+      "reason": "tool_or_browser_cache",
+      "bytes": 100455,
+      "sha256": "947e3355db18c5284c5172a3ef9aee05fa3d748071cae5165dbb1fee83ef593b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions_Encrypted/Session_13440476216376839",
+      "reason": "tool_or_browser_cache",
+      "bytes": 13308,
+      "sha256": "d418b5b8d75a0dacce5a6217e25644ad84b1e2048389156aa11b942731640713"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions_Encrypted/Session_13440474742143697",
+      "reason": "tool_or_browser_cache",
+      "bytes": 13388,
+      "sha256": "a717e7f477106208e4ff0f8863c44b8945ed6e47d0a2e569b8651475f7b1a97b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Scripts/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 76,
+      "sha256": "cc5dacf370f324b77b50dddf5d995fd3c7b7a587cb2f55ac9f24c929d0cd531a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Scripts/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Scripts/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Scripts/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Scripts/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 305,
+      "sha256": "e5309f5a17a8dee048632626b7a1642e7970be99c2ae74359d938337230a2417"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Rules/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 76,
+      "sha256": "cc5dacf370f324b77b50dddf5d995fd3c7b7a587cb2f55ac9f24c929d0cd531a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Rules/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Rules/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Rules/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension Rules/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 301,
+      "sha256": "ff51d4864370316636e72d3e38d20788d3bf6281a529db66ae1c7c843c182953"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 3224,
+      "sha256": "f5d63a9006f8b989ab4d48e57b0d2a16495097d584ccbee7cc35c7a25512aa47"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 359,
+      "sha256": "210f689e1129e356a6d116ce7cc043e3c3bd8276d8373c0f5a5955a742f99e4a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/Database/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 317,
+      "sha256": "a8ea1bfee3758bfc2f1909250857520245694f2a541091dcc51b455dd415174f"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/4cb013792b196a35_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 2777,
+      "sha256": "1b0dc0428e5a8b207639d98e4edba46eb0fc55518da9374919450ae0706acd7b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/f1cdccba37924bda_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 472,
+      "sha256": "e77ba134b788fd5fffe684efba4b1b76dbfce82b33dbec1d8074a3eaf30947a3"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/2cc80dabc69f58b6_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 6449,
+      "sha256": "77b44c39d6bd684a1c77b8069da8db268fa42bc46bbef9c96bb4c977e8d1aca7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/ba23d8ecda68de77_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 7513,
+      "sha256": "8634d0c7c37a759e7a3bc40cebfc7908cce67042dda123090e2172fbab42b2ae"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/2cc80dabc69f58b6_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 6962,
+      "sha256": "c34788b1f6553b416bc9756d1e27e84675593708f5d3d210d0154301e3517aa7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/ba23d8ecda68de77_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 10387,
+      "sha256": "a888410f15c3984fb2f3bd563141239f263f0fd6f7bba8963379d8a3e9360de5"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Service Worker/ScriptCache/index-dir/the-real-index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 72,
+      "sha256": "9cda03371999b27ccdd754d1a30a1951388af049128a95edb91217d40a663c35"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discounts_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discounts_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discounts_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Shared Dictionary/db-journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Shared Dictionary/db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 45056,
+      "sha256": "b70cde273375df155f9a80446b4c3d98898f9957a1264d3b3ce2726037a5ed06"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Shared Dictionary/cache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Shared Dictionary/cache/index-dir/the-real-index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 48,
+      "sha256": "9b01c72939e222b0582514207a1eff3527d73c58c06161959f96844b23b4d9c1"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 152,
+      "sha256": "fbcbaf8740cb027ff6a147c013b6745071cf2a1fde4450ab2a7a04fbc401f0c9"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 343,
+      "sha256": "67ea51d5f8bf662a3c165fc508b6b3052abf8d3c5a86b931fe9c35ebba8db70a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Extension State/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 301,
+      "sha256": "015c61dfcb3132a8f12657353f3a0d296fb936699b420f82d42afc2590c44263"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/commerce_subscription_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/commerce_subscription_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/commerce_subscription_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discount_infos_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discount_infos_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/discount_infos_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions/Session_13440474742143422",
+      "reason": "tool_or_browser_cache",
+      "bytes": 12992,
+      "sha256": "ae1564a39d060e7f80084eee24a9eaf92351097deac14d8293585769b046471b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions/Session_13440476216376413",
+      "reason": "tool_or_browser_cache",
+      "bytes": 12904,
+      "sha256": "6f88b0f8603878d9f2f9f775b440d66fceeb619fdbc4755213bf5341022686f6"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sessions/Session_13440476208870925",
+      "reason": "tool_or_browser_cache",
+      "bytes": 96123,
+      "sha256": "c1c1edeb5d3fe6c5357c9f3bec486b5bf9b531c34e66bfa5b249532eeb78e9dc"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16815,
+      "sha256": "ea63ab5524803876c2eb8e6e2fd6de2c3d546dac069d8fbbe9315f013a882bbc"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 343,
+      "sha256": "7e4f0eec0874982a6fe201eb867f067f1608e502b700d4a8a2bfa7d235fa37a7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 301,
+      "sha256": "d63c5ffb14d3c5a8ff1ae4d9f633adc6d2cfaff8b8e590c9e81efcd5d094599e"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 740,
+      "sha256": "fae8e776621407d44df1c69020351429ff29f74afb0f55fc07fbef709fed685a"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 361,
+      "sha256": "4d787efe0a8851cf3750e8c0588ac84cf93b5ce64afcd4dbf0cf1cf4292408d1"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/shared_proto_db/metadata/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 319,
+      "sha256": "d54a0bae6565447b02493c57c1415c7c65e52a7fc8223768c6175ee5f7de0c57"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 118,
+      "sha256": "b201e50dd759e0c41786332abd0c141372955e9489cf632cc09100d1f46b3ac7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 347,
+      "sha256": "af8bfc7a3fd98e9c143a28a988c1eefb39ebfb29b7b8add3c1ed0cc2960c42f0"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Sync Data/LevelDB/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 305,
+      "sha256": "10e4530e5189427c3498733f68e78b4fe802e7d5a12e77c7d4ba265df8368b59"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnWebGPUCache/data_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 270336,
+      "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnWebGPUCache/data_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnWebGPUCache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 262512,
+      "sha256": "cdffe380784e93080e5540912e0d92a4ad4f1a5dd3efcea1d55a5f321e2aebab"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnWebGPUCache/data_2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/DawnWebGPUCache/data_3",
+      "reason": "tool_or_browser_cache",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Code Cache/js/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Code Cache/js/index-dir/the-real-index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 48,
+      "sha256": "945253d33737e2a964242c22463534ea3a13f4daea167e91c5e6d62bece80dbb"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Code Cache/wasm/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Code Cache/wasm/index-dir/the-real-index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 48,
+      "sha256": "efbe20df707a63c7a2fc66f1d58dd2a956f1af777ca3e59eb496bc6ce4d9a2bb"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/ClientCertificates/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/ClientCertificates/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/ClientCertificates/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/000003.log",
+      "reason": "tool_or_browser_cache",
+      "bytes": 30,
+      "sha256": "8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/MANIFEST-000001",
+      "reason": "tool_or_browser_cache",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/CURRENT",
+      "reason": "tool_or_browser_cache",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 355,
+      "sha256": "c324bf6bd04069777da8f549aa474fc47456af0e69f587c75023a661ad8e4f6d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Local Storage/leveldb/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 313,
+      "sha256": "0657816e9cf5568059ef339fdcd6fe8b7dbd23c5698a027111ac23ded5d6b04d"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/parcel_tracking_db/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/parcel_tracking_db/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/parcel_tracking_db/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SegmentInfoDB/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SegmentInfoDB/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SegmentInfoDB/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalStorageConfigDB/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalStorageConfigDB/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalStorageConfigDB/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalDB/LOCK",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalDB/LOG",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/Default/Segmentation Platform/SignalDB/LOG.old",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/GraphiteDawnCache/data_1",
+      "reason": "tool_or_browser_cache",
+      "bytes": 270336,
+      "sha256": "1613ed24f306c7e38ff8ed4db5fd93f958d1191ea3e5002d1af08a345a81e63e"
+    },
+    {
+      "path": ".weekly-w48-browser/GraphiteDawnCache/data_0",
+      "reason": "tool_or_browser_cache",
+      "bytes": 45056,
+      "sha256": "9ee1372f44637e3ecf37c55efe319fbb0f50762a7f9eaca5e1ceb441cff32ee9"
+    },
+    {
+      "path": ".weekly-w48-browser/GraphiteDawnCache/index",
+      "reason": "tool_or_browser_cache",
+      "bytes": 262512,
+      "sha256": "5b49903f1c5a4e1bf386e7bccb512d9d4c32b4dd8c025664a239090dc6f0055b"
+    },
+    {
+      "path": ".weekly-w48-browser/GraphiteDawnCache/data_2",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1056768,
+      "sha256": "58ebcb70678e67c1e370e6b3dd4dc6e3d47e416d385d7352b0909f87b46cf902"
+    },
+    {
+      "path": ".weekly-w48-browser/GraphiteDawnCache/data_3",
+      "reason": "tool_or_browser_cache",
+      "bytes": 4202496,
+      "sha256": "a0f512cff31cb4a768ace030eee2a5b046edf65489503c38981ecc6838e8839d"
+    },
+    {
+      "path": ".weekly-w48-browser/GPUPersistentCache/GPUCache/T3FIDLVOSYU5HYDEHAQXFG7ZACUHH4SP/cache.journal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/GPUPersistentCache/GPUCache/T3FIDLVOSYU5HYDEHAQXFG7ZACUHH4SP/cache.db-wal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/GPUPersistentCache/GPUCache/T3FIDLVOSYU5HYDEHAQXFG7ZACUHH4SP/cache.db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".weekly-w48-browser/segmentation_platform/ukm_db-wal",
+      "reason": "tool_or_browser_cache",
+      "bytes": 1643912,
+      "sha256": "0a72f9db8d7f09a34cce4a4fc8732494b315a5d49f7ec46c0e7832f6a79a861e"
+    },
+    {
+      "path": ".weekly-w48-browser/segmentation_platform/ukm_db",
+      "reason": "tool_or_browser_cache",
+      "bytes": 4096,
+      "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362"
+    },
+    {
+      "path": ".weekly-w48-browser/component_crx_cache/metadata.json",
+      "reason": "tool_or_browser_cache",
+      "bytes": 13,
+      "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+    },
+    {
+      "path": ".weekly-w48-paper7.py",
+      "reason": "session_temporary",
+      "bytes": 24443,
+      "sha256": "834d1880c94752ddbd3e31793ff7c9f9065abf9615e3c83232e49e299486e892"
+    },
+    {
+      "path": ".weekly-w48-cleanup.py",
+      "reason": "session_temporary",
+      "bytes": 5543,
+      "sha256": "0830de0963d30b74996b03a1a4739e107e6a90073f26559ae5798c98cc94f1f7"
+    },
+    {
+      "path": ".weekly-w48-paper3.py",
+      "reason": "session_temporary",
+      "bytes": 24531,
+      "sha256": "e267a7d3961ff9616544b17158fb309f18086c97a1b74d39d60d84d6ece67e9e"
+    },
+    {
+      "path": ".weekly-w48-ui.cjs",
+      "reason": "session_temporary",
+      "bytes": 5508,
+      "sha256": "d17be27cce5fab9af3315e29a1289eaeae574364f19f9ed3ccacdd5fc39a8a18"
+    },
+    {
+      "path": ".weekly-w48-paper2.py",
+      "reason": "session_temporary",
+      "bytes": 24354,
+      "sha256": "fbc0f64ab91be7c05352a98c86a35b21f10d9c0ed43f53994e0ad7e1000695ac"
+    },
+    {
+      "path": ".weekly-w48-paper6.py",
+      "reason": "session_temporary",
+      "bytes": 22761,
+      "sha256": "72cf2e3461597bf9ef76d9df17f4fb8fbdbed68569bb21589487f7ff4cf64e94"
+    },
+    {
+      "path": ".weekly-w48-author.py",
+      "reason": "session_temporary",
+      "bytes": 8461,
+      "sha256": "2c3b450efcdd681af9d5d3f8ff93e184ae73d34ba3f9a038282ad9ec145b9877"
+    },
+    {
+      "path": ".weekly-w48-paper1.py",
+      "reason": "session_temporary",
+      "bytes": 24264,
+      "sha256": "1295256a91f1b2c63c8ca1bbb112b574939e8bd2a2b405e475a7064f5b5c5727"
+    },
+    {
+      "path": ".weekly-w48-paper5.py",
+      "reason": "session_temporary",
+      "bytes": 24206,
+      "sha256": "6942102f4d1b704cacd0b214b6a4c91020a68cb84d23bbe93db833615ee5200f"
+    },
+    {
+      "path": ".weekly-w48-final.py",
+      "reason": "session_temporary",
+      "bytes": 16539,
+      "sha256": "d499ed71c3859e2e86e296b912c9b0b6c92c023bb469ce01088bb1ca4a10bb0e"
+    },
+    {
+      "path": ".weekly-w48-paper4.py",
+      "reason": "session_temporary",
+      "bytes": 24308,
+      "sha256": "9da8a90591e896a3100c0996e809545721739121d917fcbbf2d8eb524fe8dae2"
+    },
+    {
+      "path": ".weekly-w48-check.py",
+      "reason": "session_temporary",
+      "bytes": 3957,
+      "sha256": "f56ff0f15b05f03ae7bfa1cdd9c958fce1dd6d1fe1fc7a8ecad1c25cd2e7496f"
+    },
+    {
+      "path": "cache/http/huggingface/3edd3e7a3be20382f3aa957f/metadata.json",
+      "reason": "expired_http",
+      "bytes": 285,
+      "sha256": "9d4610a1da6955dfdc6609ebe83ee355954373dd4ab0dbef7eac9839fb7e6128"
+    },
+    {
+      "path": "cache/http/huggingface/3edd3e7a3be20382f3aa957f/body.json",
+      "reason": "expired_http",
+      "bytes": 93184,
+      "sha256": "dbab1e29fe154daecf9a8509f72804aac899f68388fff83166d1ffb017c38cae"
+    },
+    {
+      "path": "cache/http/huggingface/b1fe58a49bfc8a1549a17ffc/metadata.json",
+      "reason": "expired_http",
+      "bytes": 285,
+      "sha256": "7df2f85c01cc74d142e9da4b46524125fe344307cd48ce44274bcc24556011bb"
+    },
+    {
+      "path": "cache/http/huggingface/b1fe58a49bfc8a1549a17ffc/body.json",
+      "reason": "expired_http",
+      "bytes": 94243,
+      "sha256": "47863b9c5aa310fe9e56dbaf33d6534409ace7134919d139eefb2e03ece4ff78"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/2893e3ac1b217e454049d155/body.html",
+      "reason": "expired_http",
+      "bytes": 272059,
+      "sha256": "1437f3b505ef15d4e97ab111154475f0fb3c20550f8215a273ede5d4466e5fe4"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/2893e3ac1b217e454049d155/metadata.json",
+      "reason": "expired_http",
+      "bytes": 294,
+      "sha256": "2230dccbddd38747cb6fda54e01991713ca2eab3bc5a085844dade532dbd6f45"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/a4459b0424666a5651c1d43c/body.html",
+      "reason": "expired_http",
+      "bytes": 388288,
+      "sha256": "501dcfb2ea29bfeaa5fa8e5743b7edde41c55c0040a75b47829b834ab7031953"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/a4459b0424666a5651c1d43c/metadata.json",
+      "reason": "expired_http",
+      "bytes": 294,
+      "sha256": "6820ab849e0b456b60c32d7bafa71ffd8607fffc24ab3d4f73b38b0997f41e66"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/b0d20e6de1a68588928fb5a9/body.html",
+      "reason": "expired_http",
+      "bytes": 677294,
+      "sha256": "a6fdfc11a5d22e46eeda35a9ddf2e46c11f41e03465828dc75d0464009ae6034"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/b0d20e6de1a68588928fb5a9/metadata.json",
+      "reason": "expired_http",
+      "bytes": 294,
+      "sha256": "2a83f3a8f9147d9b04f3972fbdf4e31aec9d7f2a1cf608ce1a544c3498665958"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/e7509958f2f97f8e1b8a1a25/body.html",
+      "reason": "expired_http",
+      "bytes": 681528,
+      "sha256": "a0977d8a2a906f12332cedfeba9b30546b2e3b45c20ca409ac03c81e90933f83"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/e7509958f2f97f8e1b8a1a25/metadata.json",
+      "reason": "expired_http",
+      "bytes": 294,
+      "sha256": "a1eab26c7ab0ff4ffee3cf001731ce699249913b3487ed7c7329ac2c0eec3a54"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/ef62bf5cc3dd1fc91e285f2e/body.html",
+      "reason": "expired_http",
+      "bytes": 2145517,
+      "sha256": "47c94e404db74649df55ef643e1b08b6a4117517661368d9d79a86d5e21da6db"
+    },
+    {
+      "path": "cache/http/arxiv_document_html/ef62bf5cc3dd1fc91e285f2e/metadata.json",
+      "reason": "expired_http",
+      "bytes": 294,
+      "sha256": "6ba7667a3970d9b1ed02867381be0712b67725bf36b6c98394b261df268857d9"
+    },
+    {
+      "path": "reports/preview/2026-W40/index.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 7013,
+      "sha256": "66a8dad6d81190e5f0ffc1092d118860b4e661313bfee8b7eb039dd54d4df10d"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/03-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 2896,
+      "sha256": "720ccd3c5747dfa1bcbdb8f7b32cb56d28225a8a84e421a7194b718593affc8f"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/06-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 1469,
+      "sha256": "94a332e2254d3129ed5967f9bd6caa672f6cd1fcfb2578196ef119ee8c2e6948"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/01-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 2596,
+      "sha256": "56fe2c4014cc61c194d439f473884ed8c4e982341985d5cb4a5539a0167b8315"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/04-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 2806,
+      "sha256": "ca3c4c33c2bc5f9edd179bb29d83761bd465741c5726236eb07967ab7b0dc5b7"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/07-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 2068,
+      "sha256": "bb146307c87eeba65f8c2c403b9361e8553648e7acdebdec4a1141f56844ae59"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/02-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 3193,
+      "sha256": "6edbf37592e465b9a32f40a7f18beafdc15104d53eba38ba1abe947bcce97a38"
+    },
+    {
+      "path": "reports/preview/2026-W40/papers/05-paper.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 3129,
+      "sha256": "9abca47def0dbffc3a7fbd5b8668bc5ac53742db1c3e37c1522de6ebe46deeca"
+    },
+    {
+      "path": "reports/preview/2026-W40/assets/style.css",
+      "reason": "completed_old_intermediate",
+      "bytes": 8782,
+      "sha256": "25764d60982484989434d49ac43629a4bacdb655890380f54859e359e31aea1d"
+    },
+    {
+      "path": "reports/extraction/2026-W40/index.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 4627,
+      "sha256": "bf8443bec23adb69ec1a23fc77b268bd66b8186b706951e062d5e7a533d042e3"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.33325-65ecb40fc0.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 54925,
+      "sha256": "92aecbb6f03ff8e4a0531db15aab3bc58c5cc6938b30933013b71ca455a0f997"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.28813-df9f2619d0.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 16665,
+      "sha256": "6c243fa76e3e979cc4f1e0e7c4accc361d17ef9eca3b0ffbbe78b601ec24335c"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.24972-45ace70a3c.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 44396,
+      "sha256": "b1be1c9c807529cee3e417ac0ff9d0f7a89fdd40e8b0771601329fbe3da0edf6"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.37725-7b7beb1eb8.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 46696,
+      "sha256": "3e2f2f45bb9f4bd3aa531738769c545af81dff692f7953293ca980cd05df7e94"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.18063-d26068d6a3.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 34046,
+      "sha256": "3623b9fd0b2c70aefaf021fda8cb59c0ed1353bf3a1d61094719b4169a357df1"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2609.33439-f4d3180f03.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 182468,
+      "sha256": "6819b4348f41f55e90b5f6a6c092c86a63a1f6b80ca13a1134d4f55b9b9432c7"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2610.01762-1a803981b2.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 33116,
+      "sha256": "24887af44dadc2e50cd457e01d2841c20ca534a2dc4054898b119102a2b89088"
+    },
+    {
+      "path": "reports/extraction/2026-W40/papers/arxiv-2610.02193-fe242b9a83.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 46850,
+      "sha256": "e96dba0305ef27ac73e459d6892e65b7fd9bd4b77d0fa6eaf896b52e7caa4769"
+    },
+    {
+      "path": "reports/extraction/2026-W40/assets/style.css",
+      "reason": "completed_old_intermediate",
+      "bytes": 8782,
+      "sha256": "25764d60982484989434d49ac43629a4bacdb655890380f54859e359e31aea1d"
+    },
+    {
+      "path": "reports/analysis/2026-W40/index.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 938,
+      "sha256": "abb7acb4497cf027a9e27b105c4058d3ac2d024d9a094213b38f8449fdc8b925"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.33325-65ecb40fc0.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 18932,
+      "sha256": "7413c37c741f608e2027dcbf80316f0072d2987bcc272071d6e70ad291bd1824"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.28813-df9f2619d0.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 18447,
+      "sha256": "877af7fce70c05ee307145e8c830d51af162e9be3ffb17fc241708e8eaeef97d"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.24972-45ace70a3c.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 20276,
+      "sha256": "faaf64eaa19b9123a481043cec76d7a0b58ec20141b91ae3f0fd2a5f9007b5bb"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.37725-7b7beb1eb8.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 22314,
+      "sha256": "18ba357b4a7f9a066fc43b19fc82d688cb3394ef676a5fa775b070bf575e6017"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.18063-d26068d6a3.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 19776,
+      "sha256": "8de716c7ad25e596271e04731f3946eeef016cd034fcfccd4fc6180c0da755b8"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2609.33439-f4d3180f03.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 19958,
+      "sha256": "8b7f7f1be826dc464df78f4ee9141882e3ca256cbc88b8dbffc393dd23cf5acf"
+    },
+    {
+      "path": "reports/analysis/2026-W40/papers/arxiv-2610.01762-1a803981b2.html",
+      "reason": "completed_old_intermediate",
+      "bytes": 21078,
+      "sha256": "01ec49170a37e7ba87ad4199835df340c868c5683d98e611d55205f4791b1ffa"
+    },
+    {
+      "path": "reports/analysis/2026-W40/assets/style.css",
+      "reason": "completed_old_intermediate",
+      "bytes": 8782,
+      "sha256": "25764d60982484989434d49ac43629a4bacdb655890380f54859e359e31aea1d"
+    },
+    {
+      "path": "runs/preview/2026-W40.json",
+      "reason": "completed_old_intermediate",
+      "bytes": 3470,
+      "sha256": "3c20d7b6632baf58c0dbd96b6705bdada67cf6384c9f228e0c26aa9e2cf9a68c"
+    },
+    {
+      "path": "runs/extraction/2026-W40.json",
+      "reason": "completed_old_intermediate",
+      "bytes": 1255679,
+      "sha256": "70400fed39af29a4fd794578a9d679edc1361234556d2ffb740d7befe7879985"
+    },
+    {
+      "path": "runs/analysis/2026-W40.json",
+      "reason": "completed_old_intermediate",
+      "bytes": 633,
+      "sha256": "17dc6decdccb915572e5931b927d3d91052ba5b0fae8a5f3a602eb6eceaf81a8"
+    }
+  ],
+  "symlinks": [
+    {
+      "path": ".weekly-w48-browser/RunningChromeVersion",
+      "target": "158.0.8127.38:1"
+    },
+    {
+      "path": ".weekly-w48-browser/SingletonSocket",
+      "target": "/var/folders/vx/fgxqktlx7kv51d6s7jpb14b00000gn/T/com.google.Chrome.Ts1xwL/SingletonSocket"
+    },
+    {
+      "path": ".weekly-w48-browser/SingletonCookie",
+      "target": "16347657260287391362"
+    },
+    {
+      "path": ".weekly-w48-browser/SingletonLock",
+      "target": "Sanghyunui-MacBookPro.local-7366"
+    }
+  ],
+  "directories": [
+    ".weekly-w48-browser/Default/Shared Dictionary/cache/index-dir",
+    ".weekly-w48-browser/Default/Service Worker/ScriptCache/index-dir",
+    ".weekly-w48-browser/Default/Code Cache/wasm/index-dir",
+    ".weekly-w48-browser/Default/Code Cache/js/index-dir",
+    ".weekly-w48-browser/Default/Cache/Cache_Data/index-dir",
+    "reports/preview/2026-W40/papers",
+    "reports/preview/2026-W40/assets",
+    "reports/extraction/2026-W40/papers",
+    "reports/extraction/2026-W40/assets",
+    "reports/analysis/2026-W40/papers",
+    "reports/analysis/2026-W40/assets",
+    "cache/http/huggingface/b1fe58a49bfc8a1549a17ffc",
+    "cache/http/huggingface/3edd3e7a3be20382f3aa957f",
+    "cache/http/arxiv_document_html/ef62bf5cc3dd1fc91e285f2e",
+    "cache/http/arxiv_document_html/e7509958f2f97f8e1b8a1a25",
+    "cache/http/arxiv_document_html/b0d20e6de1a68588928fb5a9",
+    "cache/http/arxiv_document_html/a4459b0424666a5651c1d43c",
+    "cache/http/arxiv_document_html/2893e3ac1b217e454049d155",
+    ".weekly-w48-browser/GPUPersistentCache/GPUCache/T3FIDLVOSYU5HYDEHAQXFG7ZACUHH4SP",
+    ".weekly-w48-browser/Default/shared_proto_db/metadata",
+    ".weekly-w48-browser/Default/Sync Data/LevelDB",
+    ".weekly-w48-browser/Default/Service Worker/ScriptCache",
+    ".weekly-w48-browser/Default/Service Worker/Database",
+    ".weekly-w48-browser/Default/Segmentation Platform/SignalStorageConfigDB",
+    ".weekly-w48-browser/Default/Segmentation Platform/SignalDB",
+    ".weekly-w48-browser/Default/Segmentation Platform/SegmentInfoDB",
+    ".weekly-w48-browser/Default/Local Storage/leveldb",
+    ".weekly-w48-browser/Default/Code Cache/wasm",
+    ".weekly-w48-browser/Default/Code Cache/js",
+    ".weekly-w48-browser/Default/Cache/No_Vary_Search",
+    ".weekly-w48-browser/Default/Cache/Cache_Data",
+    "reports/preview/2026-W40",
+    "reports/extraction/2026-W40",
+    "reports/analysis/2026-W40",
+    "cache/http/huggingface",
+    "cache/http/arxiv_document_html",
+    ".weekly-w48-browser/GPUPersistentCache/GPUCache",
+    ".weekly-w48-browser/Default/shared_proto_db",
+    ".weekly-w48-browser/Default/parcel_tracking_db",
+    ".weekly-w48-browser/Default/discounts_db",
+    ".weekly-w48-browser/Default/discount_infos_db",
+    ".weekly-w48-browser/Default/commerce_subscription_db",
+    ".weekly-w48-browser/Default/chrome_cart_db",
+    ".weekly-w48-browser/Default/WebStorage",
+    ".weekly-w48-browser/Default/Sync Data",
+    ".weekly-w48-browser/Default/Site Characteristics Database",
+    ".weekly-w48-browser/Default/Shared Dictionary",
+    ".weekly-w48-browser/Default/Sessions_Encrypted",
+    ".weekly-w48-browser/Default/Sessions",
+    ".weekly-w48-browser/Default/Session Storage",
+    ".weekly-w48-browser/Default/Service Worker",
+    ".weekly-w48-browser/Default/Segmentation Platform",
+    ".weekly-w48-browser/Default/PersistentOriginTrials",
+    ".weekly-w48-browser/Default/Local Storage",
+    ".weekly-w48-browser/Default/GPUCache",
+    ".weekly-w48-browser/Default/Extension State",
+    ".weekly-w48-browser/Default/Extension Scripts",
+    ".weekly-w48-browser/Default/Extension Rules",
+    ".weekly-w48-browser/Default/DawnWebGPUCache",
+    ".weekly-w48-browser/Default/DawnGraphiteCache",
+    ".weekly-w48-browser/Default/Code Cache",
+    ".weekly-w48-browser/Default/ClientCertificates",
+    ".weekly-w48-browser/Default/Cache",
+    "runs/preview",
+    "runs/extraction",
+    "runs/analysis",
+    "reports/preview",
+    "reports/extraction",
+    "reports/analysis",
+    "cache/http",
+    ".weekly-w48-browser/segmentation_platform",
+    ".weekly-w48-browser/component_crx_cache",
+    ".weekly-w48-browser/GraphiteDawnCache",
+    ".weekly-w48-browser/GPUPersistentCache",
+    ".weekly-w48-browser/Default",
+    ".ruff_cache/0.16.5",
+    ".mypy_cache/3.13",
+    ".weekly-w48-browser",
+    ".ruff_cache",
+    ".pytest_cache",
+    ".mypy_cache"
+  ],
+  "space_before": {
+    ".": 376316,
+    ".git": 1724,
+    ".gitignore": 8,
+    ".idea": 28,
+    ".mypy_cache": 18380,
+    ".pytest_cache": 20,
+    ".python-version": 4,
+    ".ruff_cache": 16,
+    ".venv": 136432,
+    ".weekly-w48-author.py": 12,
+    ".weekly-w48-browser": 11308,
+    ".weekly-w48-check.py": 4,
+    ".weekly-w48-cleanup.py": 8,
+    ".weekly-w48-final.py": 20,
+    ".weekly-w48-paper1.py": 24,
+    ".weekly-w48-paper2.py": 24,
+    ".weekly-w48-paper3.py": 24,
+    ".weekly-w48-paper4.py": 24,
+    ".weekly-w48-paper5.py": 24,
+    ".weekly-w48-paper6.py": 24,
+    ".weekly-w48-paper7.py": 24,
+    ".weekly-w48-ui.cjs": 8,
+    "AGENTS.md": 4,
+    "PROJECT_PLAN.md": 28,
+    "README.md": 20,
+    "WEEKLY_RUN.md": 12,
+    "analysis": 11368,
+    "cache": 155872,
+    "catalog": 10916,
+    "config": 4,
+    "knowledge": 532,
+    "prompts": 16,
+    "pyproject.toml": 4,
+    "reports": 8200,
+    "runs": 19400,
+    "schemas": 56,
+    "src": 1044,
+    "tests": 572,
+    "uv.lock": 128
+  }
+}

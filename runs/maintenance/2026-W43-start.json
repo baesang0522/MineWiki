@@ -1,0 +1,36 @@
+{
+  "reference_week": "2026-W43",
+  "collection_start": "2026-09-28",
+  "collection_end": "2026-10-25",
+  "before_kib": 269344,
+  "before_top_level_kib": {
+    "PROJECT_PLAN.md": 28,
+    "analysis": 5448,
+    "cache": 106336,
+    "uv.lock": 128,
+    "config": 4,
+    "catalog": 3332,
+    "pyproject.toml": 4,
+    "tests": 572,
+    "schemas": 56,
+    "README.md": 20,
+    ".gitignore": 8,
+    "knowledge": 288,
+    ".venv": 136432,
+    ".python-version": 4,
+    "prompts": 16,
+    "AGENTS.md": 4,
+    ".git": 1724,
+    "runs": 8764,
+    "WEEKLY_RUN.md": 12,
+    "reports": 5092,
+    ".idea": 28,
+    "src": 1044
+  },
+  "baseline_matches_previous_final": true,
+  "source_changes_preexisting": [
+    "src/paper_review/collectors/google_deepmind.py",
+    "src/paper_review/collectors/google_research.py",
+    "tests/test_collectors.py"
+  ]
+}

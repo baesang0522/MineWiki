@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "html_files": 331,
+  "local_links": 2656,
+  "errors": [],
+  "news_wiki_bidirectional": true,
+  "after_cleanup": {
+    "status": "passed",
+    "html_files": 313,
+    "local_links": 2607,
+    "errors": []
+  }
+}

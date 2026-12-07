@@ -1,0 +1,20 @@
+{
+  "reference_week": "2026-W41",
+  "stable_id": "arxiv:2610.12374",
+  "analysis_sha256": "98f29122d38bdeaafe352f06133097321a12a93afd8a0bd66502a2f387315756",
+  "concept_artifact_sha256": "e939af7870314ae19e4b9761e79c050c16401d133d61a83ba387aea771c90858",
+  "created_concepts": [],
+  "merged_concepts": [
+    "exact-replay-history-learning"
+  ],
+  "skipped_concepts": {},
+  "ambiguous_concepts": {},
+  "relations_created": 0,
+  "relations_reused": 1,
+  "paper_relation_candidates": 1,
+  "paper_relation_candidate_reason": "식별자 또는 구조화 필드가 겹침",
+  "changed_files": [],
+  "idempotent": true,
+  "warnings": [],
+  "api_token_usage": 0
+}

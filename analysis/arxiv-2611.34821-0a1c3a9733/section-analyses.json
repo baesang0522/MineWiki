@@ -1,0 +1,236 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 3,
+          "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+          "summary_ko": "저장 파라미터·연산·캐시를 별도로 맞추며 반복은 추가 연산을 요구한다.",
+          "evidence": [
+            {
+              "section_order": 3,
+              "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+              "source": "huggingface_markdown",
+              "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 42,
+              "line_end": 55
+            },
+            {
+              "section_order": 3,
+              "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+              "source": "huggingface_markdown",
+              "excerpt": "A revisited layer counts toward compute and cache at each visit.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 42,
+              "line_end": 55
+            }
+          ]
+        },
+        {
+          "section_order": 4,
+          "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+          "summary_ko": "모양과 잔차 설정을 맞춘 뒤 공유 여부만 비교한다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+              "source": "huggingface_markdown",
+              "excerpt": "They differ in whether middle layers share parameters.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 56,
+              "line_end": 61
+            },
+            {
+              "section_order": 4,
+              "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+              "source": "huggingface_markdown",
+              "excerpt": "Six extra attention blocks give the non-revisit control 1.1% more parameters, favoring it.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 56,
+              "line_end": 61
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 6,
+          "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+          "summary_ko": "학습 설정과 시드 잡음 기준을 명시한다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+              "source": "huggingface_markdown",
+              "excerpt": "The main setting uses 1.3B stored parameters (0.2B active) and 5B tokens.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 66,
+              "line_end": 75
+            },
+            {
+              "section_order": 6,
+              "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+              "source": "huggingface_markdown",
+              "excerpt": "A difference below two standard errors",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 66,
+              "line_end": 75
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+          "summary_ko": "동일 예산의 이득 대부분은 모양과 잔차 설정에서 나온다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+              "source": "huggingface_markdown",
+              "excerpt": "The recipe’s gain comes from the shape change and, under AdamW, residual scaling.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 76,
+              "line_end": 93
+            },
+            {
+              "section_order": 7,
+              "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+              "source": "huggingface_markdown",
+              "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 76,
+              "line_end": 93
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+          "summary_ko": "잔차 축소의 유효 학습률 해석과 정확한 동등성의 조건을 구분한다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+              "source": "huggingface_markdown",
+              "excerpt": "Residual scaling changes how the scaled output projections are trained, not what the model can represent.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 94,
+              "line_end": 113
+            },
+            {
+              "section_order": 8,
+              "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+              "source": "huggingface_markdown",
+              "excerpt": "Our gradient-norm clipping also breaks exact equivalence",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 94,
+              "line_end": 113
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+          "summary_ko": "추가 연산의 대부분은 독립 깊이로 회수하지만 작은 반복 이득은 남는다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+              "source": "huggingface_markdown",
+              "excerpt": "The deeper control gains 10.4 mBPB over MoE-12, 90.2% of the visit’s gain",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 114,
+              "line_end": 129
+            },
+            {
+              "section_order": 9,
+              "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+              "source": "huggingface_markdown",
+              "excerpt": "This difference is beyond noise, about a tenth of the visit’s gain.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 114,
+              "line_end": 129
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+          "summary_ko": "강한 기준선의 품질과 실제 학습 시간을 구분한다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+              "source": "huggingface_markdown",
+              "excerpt": "Under Muon, LoopTitan-Base matches the state-of-the-art looped MoE without revisit or residual scaling.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 130,
+              "line_end": 143
+            },
+            {
+              "section_order": 10,
+              "section_title": "\\nostruts 6\\nostruts LoopTitan-Base",
+              "source": "huggingface_markdown",
+              "excerpt": "At matched compute, MoE-18 takes longer to train than MoE-12",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "line_start": 130,
+              "line_end": 143
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

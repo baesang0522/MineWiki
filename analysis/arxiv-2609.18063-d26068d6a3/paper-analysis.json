@@ -1,0 +1,523 @@
+{
+  "one_sentence_summary": "Edge0는 다음 토큰의 전문가 선택을 미리 결정하고 SSD 읽기와 계산을 겹쳐, 양자화된 MoE를 작은 활성 메모리로 실행하는 시스템이다.",
+  "abstract_ko": "소비자 장비에서 전문가 혼합 모델의 추론은 가중치 메모리의 제약을 받는다. 35B급 모델은 4비트에서도 19.5 GB이며 희소성은 토큰당 계산량만 줄인다. 단순히 SSD로 옮기면 다음 층의 전문가가 결정될 때까지 읽기를 시작할 수 없다. 저자는 층별 예측기가 다음 토큰의 다음 층 라우팅을 먼저 만들고 그 예측 자체를 실제 라우팅으로 사용하는 Edge0를 제안한다. 준비된 전문가와 실제 선택한 전문가가 같으므로 준비 누락이 없으며, 학생 실행 경로에서 학습한 병합하지 않는 복구용 LoRA로 양자화와 라우팅 교체의 품질 손실을 보완한다. 저자는 24 GB 장비에서 35B 모델을 약 20 tok/s와 3 GiB 이내 활성 메모리로 실행하고 다섯 공개 벤치마크의 평균 차이를 원래 fp16 모델 대비 몇 점 이내로 보고한다. 같은 프레임워크의 8B 구성과 체크포인트·어댑터도 공개했다고 설명한다.",
+  "problem_motivation": "희소하게 계산하는 것과 모든 전문가를 메모리에 보관하는 것은 다른 문제다. SSD 저장 계층을 활용하되 읽기 대기를 계산 뒤에 숨길 수 있는 시간적 여유를 만들려는 시스템 연구다.",
+  "section_summaries": [
+    {
+      "section_order": 1,
+      "section_title": "1 Introduction",
+      "summary_ko": "도입부는 문맥에 따라 자라는 상태와 학습 후 고정되는 가중치를 나눈다. 상태를 압축하는 기법이 성공해도 전문가 가중치 전체를 보관하는 문제는 남을 수 있다. 희소 모델은 계산할 전문가를 적게 고르므로 연산량은 줄지만, 다음 토큰에서 다른 전문가가 필요할 수 있어 파일 전체가 없어지지는 않는다. 이 구분은 로컬 장비에 모델이 들어가는지를 판단할 때 중요하다. 저자는 저장 장치로 가중치를 옮기는 선택을 중심에 놓고, 이후 절에서 그 대가인 읽기 지연과 품질 손실을 각각 다룬다. 도입의 강한 수사는 모든 낮은 비트 양자화 기법을 배제하는 증명으로 받아들이기보다 이 구현이 선택한 운용 조건으로 읽는 편이 정확하다.",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "MoE sparsity helps on a different axis: a 35B MoE activates about 3B parameters per token, which shrinks what you _compute_, not what you _store_.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 16,
+          "line_end": 41,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 11,
+      "section_title": "Executor paths.",
+      "summary_ko": "이 절은 전문가 파일을 읽었다는 사실만으로 빠른 계산이 완성되지 않는다는 점을 설명한다. 커널이 소비할 텐서를 만들고 인덱스를 정리하는 비용도 존재하므로, 자주 유지되는 전문가 슬롯은 그대로 두고 교체되는 부분만 갱신한다. 예를 들어 연속된 생성 단계에서 일부 전문가가 같다면 전체 묶음을 다시 조립할 이유가 없다. 다만 이 예시는 재사용의 의미를 설명하기 위한 것이며 항상 같은 전문가가 선택된다는 뜻은 아니다. 입력을 한꺼번에 처리하는 단계에서는 더 많은 전문가가 사용될 수 있어 층 단위 읽기가 유리할 수 있다. 실행 경로를 구분하는 목적은 동일한 계산 계약을 유지하면서 접근 패턴에 맞는 데이터 준비 방식을 고르는 데 있다.",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Executor paths.",
+          "source": "huggingface_markdown",
+          "excerpt": "persistent sticky-slot tensors are updated in place (incr_stack) so a step rewrites only the experts that changed instead of rebuilding the layer’s nine stacked tensors",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 15,
+      "section_title": "Motivation.",
+      "summary_ko": "이 절의 핵심은 예측기의 정확도보다 의존성의 시점을 먼저 보는 것이다. 현재 토큰의 한 층에서 관찰한 상태가 다음 토큰의 다음 층에 필요한 전문가를 정한다. 층 번호와 토큰 번호가 함께 이동하므로 일반적인 다음 층 예측과 혼동하기 쉽다. 이런 시간적 이동을 통해 현재 계산 동안 읽기를 진행할 여유가 생긴다. 반면 아주 짧은 층 사이에 예측과 동기화를 끼워 넣으면 그 관리 비용이 숨길 수 있는 읽기 지연보다 클 수 있다. 따라서 더 촘촘한 동기화가 항상 더 나은 예측 실행을 뜻하지 않는다. 좋은 스케줄은 데이터가 필요해지는 시점과 준비가 완료되는 시점 사이의 실제 시간을 고려해야 한다.",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Motivation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The prerouter breaks the dependency with a double shift: the head owned by layer N runs at token t on layer N’s post-attention norm output and predicts layer N{+}1’s routing at token t{+}1.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 102,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 17,
+      "section_title": "Prediction-as-routing.",
+      "summary_ko": "예측을 라우팅으로 사용한다는 문장은 논문을 이해하는 기준점이다. 준비된 전문가가 원래 라우터의 선택과 얼마나 일치하는지 확인한 뒤 누락분을 읽는 구조가 아니다. 준비한 집합이 곧 실행할 집합이므로 실행 중 집합 불일치가 사라진다. 대신 원래 모델과 달라진 선택은 근사 오차가 되어 언어 품질 평가의 대상이 된다. 이 두 정확성을 구별해야 한다. 실행기 계약의 정확성은 지정된 전문가를 빠짐없이 계산한다는 뜻이고, 모델 품질은 그 지정이 좋은 답을 만드는지의 문제다. 전자가 성립하더라도 후자는 학습 자료와 평가 업무에 따라 나빠질 수 있다.",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Prediction-as-routing.",
+          "source": "huggingface_markdown",
+          "excerpt": "Because the routed set _is_ the predicted set, the staged slots map exactly and there is nothing to drop:",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 112,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 20,
+      "section_title": "3.3 Recovery LoRA: Unmerged by Design",
+      "summary_ko": "복구용 어댑터는 양자화와 라우팅 교체가 함께 만든 손실을 보정한다. 작은 델타를 기본 행렬에 먼저 합친 뒤 다시 낮은 정밀도로 저장하면 델타가 양자화 간격 안에서 사라질 수 있다. 이 때문에 배포에서는 기본 계산 결과에 별도 어댑터 계산을 더하는 방식을 유지한다. 이는 학습된 보정의 수치적 효과를 보존하려는 선택이다. 어댑터 파일 교체로 새 복구 구성을 배포할 수 있다는 운영상 이점도 있지만, 핵심 이유는 재양자화에 의한 소실이다. 저자의 추가 메모리와 지연 측정은 이 구현에서의 비용이며 다른 장치의 성능 보증은 아니다.",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.3 Recovery LoRA: Unmerged by Design",
+          "source": "huggingface_markdown",
+          "excerpt": "The unmerged path costs 42 MB of adapter weights and no measurable decode time, and it is strictly more faithful.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 124,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 27,
+      "section_title": "5.1 Setup",
+      "summary_ko": "성능 절은 모든 숫자를 같은 실험으로 합치지 말아야 함을 보여 준다. 최종 제품 구성의 속도는 충분히 큰 단일 장비에서, 선인출의 효과는 가중치 전체가 들어가지 않는 더 작은 장비에서 살핀다. 두 조건은 캐시 여유와 저장 장치 대기 비중이 다르다. 저자는 실행 순서를 번갈아 바꾸고 동일 토큰열을 사용하여 비교하며, 여러 번의 결과에서 중앙값을 취한다. 독자는 처리량 숫자를 인용할 때 이러한 조건을 같이 전달해야 한다. 단발 측정이 더 좋아 보인다는 이유만으로 다른 세션의 결과를 나누어 가속 배율을 만들면 실험 설계가 통제하려던 변동을 다시 끌어들이게 된다.",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "5.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "each arm runs in its own process, the arm order rotates every round, both arms replay the same sampled token sequence, and every number we report is a median over repeated runs.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 152,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 28,
+      "section_title": "5.2 Quality",
+      "summary_ko": "품질 비교는 양자화된 모델, 교체된 라우팅, 복구 어댑터를 모두 합친 최종 학생과 원래 교사를 비교한다. 평균 격차가 작다는 결과는 여러 변경을 함께 적용한 시스템의 관찰이며, 각 변경이 개별적으로 무해하다는 증거는 아니다. 또한 평균은 업무별 손실을 가릴 수 있다. 한계 절은 긴 추론에서 더 큰 차이가 남는다고 명시하므로 복잡한 추론 업무를 주로 수행할 사용자는 그 부분을 별도로 확인해야 한다. 저자가 품질이 비슷하다고 부르는 판단과 독자의 업무 요구는 다를 수 있다. 따라서 평균값과 과제별 결과, 실제 출력 검토를 연결해서 읽는 것이 바람직하다.",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "5.2 Quality",
+          "source": "huggingface_markdown",
+          "excerpt": "Mean per-benchmark gap 3.9 (35b) and 2.8 (8b) points.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Quality loss concentrates in long-chain reasoning: 6.1 points on AIME for the 35B tier and 10.0 for the 8B tier;",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "section_order": 37,
+      "section_title": "6 Limitations",
+      "summary_ko": "마지막 한계는 동시 요청, 실행기 관리 비용, 저장 장치 환경, 품질 손실을 분리한다. 단일 요청 프로파일은 여러 요청을 묶었을 때 선택 전문가가 넓어지는 현상을 검증하지 않는다. 저장 장치 대기를 숨긴 후에는 그래프 구성 같은 다른 비용이 바닥을 만들 수 있으므로 더 빠른 SSD만으로 계속 개선되지 않는다. 캐시가 이미 뜨거우면 선인출의 이익도 작아질 수 있다. 또 백엔드 추상화가 있다는 사실과 실제로 다른 가속기 구현이 존재한다는 사실은 다르다. 이 절은 성공 수치를 취소하는 부록이 아니라 그 수치를 어떤 환경에 적용할 수 있는지 정하는 사용 설명으로 읽어야 한다.",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 serves one request at a time, FIFO-serialized.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "The MLX backend is the one implementation; the backend facade is the abstraction, and the CUDA slot is architecture, not code.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Quality loss concentrates in long-chain reasoning: 6.1 points on AIME for the 35B tier and 10.0 for the 8B tier;",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "저자 측정의 독립 재현은 수행하지 않았다.",
+    "Markdown 추출본에서 일부 표의 본문이 빠져 있어 수치는 본문과 캡션에서 확인된 것만 사용한다.",
+    "짧은 문맥의 활성 할당량은 운영체제 페이지 캐시·RSS·긴 문맥 KV 메모리를 합친 전체 사용량이 아니다."
+  ],
+  "conflicts": [],
+  "contributions": [
+    {
+      "text": "다음 토큰의 라우팅 예측을 실제 전문가 선택으로 채택해 미리 읽은 집합과 실행 집합을 일치시킨다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Motivation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The prerouter breaks the dependency with a double shift: the head owned by layer N runs at token t on layer N’s post-attention norm output and predicts layer N{+}1’s routing at token t{+}1.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 102,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 17,
+          "section_title": "Prediction-as-routing.",
+          "source": "huggingface_markdown",
+          "excerpt": "Because the routed set _is_ the predicted set, the staged slots map exactly and there is nothing to drop:",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 112,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "text": "복구 어댑터를 양자화 가중치에 병합하지 않고 별도 델타로 실행한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.3 Recovery LoRA: Unmerged by Design",
+          "source": "huggingface_markdown",
+          "excerpt": "The unmerged path costs 42 MB of adapter weights and no measurable decode time, and it is strictly more faithful.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 124,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "학생 경로의 지도 미세조정 후 학생이 생성한 텍스트를 교사가 평가하는 증류를 수행한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "Phase 2: SFT on the student path.",
+          "source": "huggingface_markdown",
+          "excerpt": "This is the phase that makes the approximation usable: in our runs, distillation-only checkpoints with student routing produce repetitive, collapsed text, while the same heads plus SFT produce coherent output at identical speed and memory.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 138,
+          "line_end": 141,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 24,
+          "section_title": "Phase 3: on-policy distillation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Phase 2 trains on text the teacher wrote; Phase 3 trains on the student’s own generations.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 142,
+          "line_end": 145,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "같은 세션에서 실행 순서를 교대하고 동일 토큰열을 재생하며 반복 측정의 중앙값을 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "5.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "each arm runs in its own process, the arm order rotates every round, both arms replay the same sampled token sequence, and every number we report is a median over repeated runs.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 152,
+          "line_end": 157,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "평균 벤치마크 격차는 큰 구성에서 3.9점, 작은 구성에서 2.8점이다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "5.2 Quality",
+          "source": "huggingface_markdown",
+          "excerpt": "Mean per-benchmark gap 3.9 (35b) and 2.8 (8b) points.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "text": "활성 메모리는 2.9 GiB이며 생성 처리량은 20.4 tok/s로 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Peak active memory is 2.9 GiB for the 35B tier against a 19.5 GB checkpoint",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 occupies one-sixth to one-seventh of what the resident server holds and decodes at 20.4 tok/s",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "요청은 직렬 처리되며 긴 추론 문제에서 품질 손실이 집중된다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 serves one request at a time, FIFO-serialized.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Quality loss concentrates in long-chain reasoning: 6.1 points on AIME for the 35B tier and 10.0 for the 8B tier;",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "text": "구현된 실행 백엔드는 MLX이며 CUDA 구현은 없다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "The MLX backend is the one implementation; the backend facade is the abstraction, and the CUDA slot is architecture, not code.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "다음 토큰의 라우팅 예측을 실제 전문가 선택으로 채택해 미리 읽은 집합과 실행 집합을 일치시킨다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Motivation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The prerouter breaks the dependency with a double shift: the head owned by layer N runs at token t on layer N’s post-attention norm output and predicts layer N{+}1’s routing at token t{+}1.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 102,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 17,
+          "section_title": "Prediction-as-routing.",
+          "source": "huggingface_markdown",
+          "excerpt": "Because the routed set _is_ the predicted set, the staged slots map exactly and there is nothing to drop:",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 112,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "text": "복구 어댑터를 양자화 가중치에 병합하지 않고 별도 델타로 실행한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.3 Recovery LoRA: Unmerged by Design",
+          "source": "huggingface_markdown",
+          "excerpt": "The unmerged path costs 42 MB of adapter weights and no measurable decode time, and it is strictly more faithful.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 124,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "평균 벤치마크 격차는 큰 구성에서 3.9점, 작은 구성에서 2.8점이다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "5.2 Quality",
+          "source": "huggingface_markdown",
+          "excerpt": "Mean per-benchmark gap 3.9 (35b) and 2.8 (8b) points.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "text": "활성 메모리는 2.9 GiB이며 생성 처리량은 20.4 tok/s로 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Peak active memory is 2.9 GiB for the 35B tier against a 19.5 GB checkpoint",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 occupies one-sixth to one-seventh of what the resident server holds and decodes at 20.4 tok/s",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "해석: 이 사례는 시스템 병목을 푸는 과정에서 모델이 허용하는 실행 계약까지 조정할 수 있음을 보여 준다. 하지만 시스템이 원하는 전문가를 쓰도록 모델을 적응시키는 접근은 원래 체크포인트의 정확한 동작을 보존해야 하는 사용처와 요구가 다르다. 활용 여부를 판단하려면 최종 업무의 품질 허용치와 문맥 길이를 먼저 정하고, 그 조건에서 전체 메모리와 지연을 다시 측정하는 편이 타당하다. 평균 점수의 작은 차이가 어려운 일부 업무에서도 작다는 보장은 없기 때문이다. 교육적으로는 저장량, 임계 경로, 근사 오차라는 서로 다른 축을 하나의 속도 숫자로 합치지 않는 사례로 가치가 있다.",
+      "category": "model_interpretation",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ]
+}

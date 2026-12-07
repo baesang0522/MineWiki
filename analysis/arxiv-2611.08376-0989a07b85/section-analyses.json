@@ -1,0 +1,242 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Channel-Wise Gated Delta Rule",
+          "summary_ko": "기존 어텐션은 과거 토큰의 키와 값을 길이에 따라 보관하지만 선형 모델은 그 관계를 크기가 일정한 행렬 상태로 압축해. 델타 갱신은 현재 키의 기존 예측과 새 값의 차이를 반영한다는 점에서 단순한 누적 합과 달라. 키의 정규화와 값의 크기 보존도 서로 다른 역할을 맡아 뒤의 민감도 차이를 이해하는 출발점이 돼. 일정한 메모리는 긴 입력 처리에 유리하지만 정보를 압축한 만큼 키 사이 간섭과 덮어쓰기가 남아. 이 절은 효율의 구조를 설명하며 정보 손실 없는 무한 기억을 약속하는 절이 아니야.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "2.1 Channel-Wise Gated Delta Rule",
+              "source": "huggingface_markdown",
+              "excerpt": "Given an input sequence {\\bm{x}}_{1},\\dotsc,{\\bm{x}}_{T}\\in\\mathbb{R}^{1\\times{d}}, linear-time sequence models avoid the {\\mathcal{O}}(T^{2}) training cost and {\\mathcal{O}}(T) key-value cache of softmax attention by compressing the token history into a fixed-size associative memory {\\bm{S}}_{t}\\in\\mathbb{R}^{d_{k}\\times d_{v}} per head across N_{h} heads of dimension d_{k}=d_{v}=d/N_{h} (typically d_{k}=d_{v}=128). Following standard practice in modern linear attention models, where local feature mixing before state updates is critical for in-context recall ([Gu and Dao, 2023](https://arxiv.org/html/2611.08376#bib.bib39); [Arora et al., 2023a](https://arxiv.org/html/2611.08376#bib.bib3); [Yang et al., 2024](https://arxiv.org/html/2611.08376#bib.bib125); [Allen-Zhu, 2025](https://arxiv.org/html/2611.08376#bib.bib1)), each token {\\bm{x}}_{t} is projected by {\\bm{W}}_{q},{\\bm{W}}_{k},{\\bm{W}}_{v}\\in\\mathbb{R}^{d\\times d}, passed through a depthwise causal convolution and \\mathrm{SiLU} activation, and partitioned into N_{h} heads. Within each head, queries and keys are \\ell_{2}-normali",
+              "line_start": 36,
+              "line_end": 39,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 11,
+          "section_title": "Proposition 3.1(State sensitivity to erase and write gates).",
+          "summary_ko": "상태 갱신을 게이트의 작은 변화에 대해 살펴보면 삭제의 영향은 키와 기존 상태의 조합을 거치고 쓰기의 영향은 값 채널을 직접 통과해. 단위 길이 키의 에너지가 일부 채널에 몰리는 실제 관찰은 삭제 경로에 더 작은 병목을 둘 동기가 돼. 다만 국소 민감도 식만으로 모든 학습 분포에서 삭제가 항상 중요하지 않다고 결론 내릴 수는 없어. 본문은 학습된 모델의 게이트 고정과 순위 절단 실험으로 이런 방향을 보완해. 뒤의 정상 상태 분석에 들어가는 독립성과 정상성 가정은 이 단일 단계 미분과 구분해서 읽어야 해.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "Proposition 3.1(State sensitivity to erase and write gates).",
+              "source": "huggingface_markdown",
+              "excerpt": "Consider the GDN-2 state update ([1](https://arxiv.org/html/2611.08376#S2.E1 \"Equation 1 ‣ Gated DeltaNet-2. ‣ 2.1 Channel-Wise Gated Delta Rule ‣ 2 Preliminaries ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) at step t as a function {\\bm{S}}_{t}({\\bm{b}}_{t},{\\bm{w}}_{t}) of the erase gate {\\bm{b}}_{t} and write gate {\\bm{w}}_{t}, with decayed prior state \\hat{\\bm{S}}_{t}=\\Diag({\\bm{\\alpha}}_{t}){\\bm{S}}_{t-1}.\n\n1.   (i)For any perturbations \\delta{\\bm{b}} and \\delta{\\bm{w}}, the directional derivatives of {\\bm{S}}_{t} with respect to {\\bm{b}}_{t} and {\\bm{w}}_{t} are\n\n\\mathrm{D}_{{\\bm{b}}}{\\bm{S}}_{t}[\\delta{\\bm{b}}]=-{\\bm{k}}_{t}^{\\top}\\big((\\delta{\\bm{b}}\\odot{\\bm{k}}_{t})\\hat{\\bm{S}}_{t}\\big),\\qquad\\mathrm{D}_{{\\bm{w}}}{\\bm{S}}_{t}[\\delta{\\bm{w}}]={\\bm{k}}_{t}^{\\top}(\\delta{\\bm{w}}\\odot{\\bm{v}}_{t}).(2) \n2.   (ii)Conditioned on ({\\bm{k}}_{t},{\\bm{v}}_{t},\\hat{\\bm{S}}_{t}), the expected squared Frobenius sensitivities under isotropic perturbations \\delta{\\bm{b}}\\sim{\\mathcal{N}}({\\bm{0}},\\mathbf{I}_{d_{k}}) and \\delta{\\bm{w}}\\sim{\\mathcal",
+              "line_start": 92,
+              "line_end": 113,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "Proposition 3.4(Stationary row-energy law).",
+          "summary_ko": "천천히 감쇠하는 행은 오래 남는 기록이 누적되어 평균 제곱 크기가 커질 수 있어. 정상 입력과 상관에 대한 근사를 두면 감쇠와 삭제가 각 행의 유효 기억 시간을 어떻게 바꾸는지 식으로 표현할 수 있어. 큰 행이 무가중 읽기를 지배한다는 해석은 왜 읽기 단계의 조절이 필요한지 설명해. 그러나 이 에너지 식은 모든 언어 데이터에서 정확히 성립하는 항등식이 아니라 명시된 가정과 근사를 사용하는 모델이야. 실제 상태의 통계와 얼마나 맞는지는 실험적 진단으로 확인해야 하며 행 크기를 균일하게 만드는 것 자체가 최종 목적은 아니야.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Proposition 3.4(Stationary row-energy law).",
+              "source": "huggingface_markdown",
+              "excerpt": "Let {m}_{t,j}\\mathrel{\\mathchoice{\\vbox{\\hbox{$\\displaystyle:$}}}{\\vbox{\\hbox{$\\textstyle:$}}}{\\vbox{\\hbox{$\\scriptstyle:$}}}{\\vbox{\\hbox{$\\scriptscriptstyle:$}}}{=}}\\mathbb{E}[\\|{\\bm{S}}_{t,j,:}\\|_{2}^{2}] denote the expected energy of state row j\\in\\{1,\\dotsc,d_{k}\\} at timestep t. Under the stationary stream above, the uncorrelated-row condition \\mathbb{E}[\\langle{\\bm{S}}_{t-1,i,:},{\\bm{S}}_{t-1,j,:}\\rangle]=\\delta_{ij}{m}_{t-1,j}, and the second-order closures \\mathbb{E}[{k}_{t,i}^{2}{k}_{t,j}^{2}]\\approx{c}_{i}{c}_{j} and \\mathbb{E}[{b}_{t,i}^{2}]\\approx\\bar{b}_{i}^{2}, the row energy {m}_{t,j} of ([1](https://arxiv.org/html/2611.08376#S2.E1 \"Equation 1 ‣ Gated DeltaNet-2. ‣ 2.1 Channel-Wise Gated Delta Rule ‣ 2 Preliminaries ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) evolves according to the linear recurrence\n\n{m}_{t,j}={\\lambda}_{j}(1-2\\bar{b}_{j}{c}_{j})\\,{m}_{t-1,j}+{c}_{j}\\sum_{i=1}^{d_{k}}\\bar{b}_{i}^{2}{c}_{i}{\\lambda}_{i}\\,{m}_{t-1,i}+{c}_{j}{\\sigma}_{v}^{2}.(4)\n\nBecause the cross-row sum \\sum_{i=1}^{d_{k}}\\bar{b}_{i}^{2}{c}_",
+              "line_start": 114,
+              "line_end": 125,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [
+        {
+          "section_order": 22,
+          "section_title": "4.1 Low-Rank Gating and Matched-Filter Readout",
+          "summary_ko": "읽기 가중치는 학습되는 정적 기준에 현재 입력의 배율을 곱해 구성해. 배율은 기준보다 약하게도 강하게도 만들 수 있고 초기에는 중립이어서 원래 읽기에서 출발해. 정적 부분은 여러 거리의 평균적인 절충을, 동적 부분은 현재 질의에 맞는 조절을 맡도록 설계한 것이야. 이는 이론의 최적 필터를 매번 정확히 계산해 넣는 방식과 구분돼. 키의 정규화는 그대로 두고 질의에만 가중치를 적용하므로 기록과 읽기의 역할도 분리해. 어떤 검색에 유리한지는 이 구조 자체보다 거리별 과제와 용량 배분의 결과를 함께 봐야 해.",
+          "evidence": [
+            {
+              "section_order": 22,
+              "section_title": "4.1 Low-Rank Gating and Matched-Filter Readout",
+              "source": "huggingface_markdown",
+              "excerpt": "For the readout gain {\\bm{\\gamma}}_{t}, we initialize {\\bm{\\gamma}}^{\\mathrm{stat}}={\\bm{1}} and {\\bm{W}}_{q\\uparrow}={\\bm{0}} (with {\\bm{c}}_{q}={\\bm{0}}) so that 2\\sigma({\\bm{z}}^{q}_{t})={\\bm{1}} and {\\bm{\\gamma}}_{t}={\\bm{1}} at initialization. Scaling the sigmoid into (0,2) centers the dynamic multiplier at 1 so each query can either attenuate (<\\!1) or amplify (>\\!1) state rows relative to {\\gamma}_{j}^{\\mathrm{stat}} in {\\bm{o}}_{t}=\\sum_{j=1}^{d_{k}}{\\gamma}_{t,j}{q}_{t,j}{\\bm{S}}_{t,j,:}, whereas an unscaled sigmoid in (0,1) could only damp {\\gamma}_{j}^{\\mathrm{stat}}. This factored form lets {\\bm{\\gamma}}^{\\mathrm{stat}} learn the horizon-marginalized power-law profile ([Corollary 3.8](https://arxiv.org/html/2611.08376#S3.Thmtheorem8 \"Corollary 3.8 (Horizon-marginalized static gain and fractional power law). ‣ 3.1 Gate Sensitivity and Readout Dynamics ‣ 3 Channel-Wise Gated Delta Memory Dynamics ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) and 2\\sigma({\\bm{z}}^{q}_{t}) learn the lag-dependent matched filter ([Proposition 3.6](htt",
+              "line_start": 212,
+              "line_end": 227,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        },
+        {
+          "section_order": 24,
+          "section_title": "Iso-Parameter FFN Reallocation.",
+          "summary_ko": "게이트 행렬을 저차원으로 바꾸면 필요한 매개변수와 선형 연산이 줄어. 이 이득을 그대로 두면 모델이 작아지지만 주 비교에서는 순방향 신경망을 넓히는 데 사용해 같은 전체 예산을 유지해. 따라서 게이트만의 압축 비율을 모델 전체의 크기 감소율처럼 보고하면 틀려. 더 넓은 신경망은 짧은 문항의 지식 표현에도 영향을 줄 수 있어 읽기 게이트의 효과와 구별해야 해. 본문의 독립적인 폭 변경 실험은 이런 원인을 분리하려는 시도이며 모든 개선을 하나의 새 부품에 몰아주는 설명보다 설득력 있는 근거가 돼.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "Iso-Parameter FFN Reallocation.",
+              "source": "huggingface_markdown",
+              "excerpt": "The fused low-rank gate projection ([9](https://arxiv.org/html/2611.08376#S4.E9 \"Equation 9 ‣ 4.1 Low-Rank Gating and Matched-Filter Readout ‣ 4 Muir ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) uses only \\sum_{m}2dr_{m}=2dR_{\\mathrm{tot}} parameters instead of 2d^{2}+512d in GDN-2. Under the 12d^{2} per-layer non-embedding parameter budget of the Transformer, setting d_{\\mathrm{ffn}}(R_{\\mathrm{tot}})=4d-R_{\\mathrm{tot}} gives 4d^{2}+2dR_{\\mathrm{tot}}+2d(4d-R_{\\mathrm{tot}})=12d^{2} for every d and R_{\\mathrm{tot}}, expanding the FFN width relative to GDN-2 (d_{\\mathrm{ffn}}=3d-256) by \\Delta d_{\\mathrm{ffn}}=d-256 channels at R_{\\mathrm{tot}}=512. At d=2{,}048 and R_{\\mathrm{tot}}=512, replacing the gate projections in GDN-2 (9.44\\text{M} parameters) with ([9](https://arxiv.org/html/2611.08376#S4.E9 \"Equation 9 ‣ 4.1 Low-Rank Gating and Matched-Filter Readout ‣ 4 Muir ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")) (2.10\\text{M} parameters) reduces gate-projection parameters and FLOPs by 4.5\\times",
+              "line_start": 234,
+              "line_end": 237,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 5,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 6,
+      "section_summaries": [
+        {
+          "section_order": 41,
+          "section_title": "5.2.3 Length Extrapolation",
+          "summary_ko": "긴 스트림에서 다음 토큰 손실이 흔들리지 않는지와 아주 먼 곳에 넣은 특정 값을 찾는지는 다른 시험이야. 동적 읽기는 여러 거리의 정보가 필요한 스트림에서 유리하지만 고정 예산에서 쓰기 용량을 나눠 쓰는 대가가 있어. 정적 읽기는 하나의 먼 값을 묻는 설정에서 더 넓은 쓰기 경로를 유지해 강한 결과를 내. 또한 긴 문맥으로 추가 학습한 뒤의 결과와 처음 짧은 길이만 학습한 결과도 구분해야 해. 가장 좋은 숫자를 서로 다른 변형에서 골라 하나의 모델이 동시에 달성한 것처럼 소개하면 이 절의 중요한 절충을 지워 버리게 돼.",
+          "evidence": [
+            {
+              "section_order": 41,
+              "section_title": "5.2.3 Length Extrapolation",
+              "source": "huggingface_markdown",
+              "excerpt": "evaluate length extrapolation up to 10\\text{M}-token language-modeling streams and 1\\text{M}-token passkey retrieval at 1.34\\text{B} parameters (full tables in [Section H.3](https://arxiv.org/html/2611.08376#A8.SS3 \"H.3 Length Extrapolation ‣ Appendix H Evaluation Protocols and Supplementary Results ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")). In zero-shot language modeling (Figure [7 a,c](https://arxiv.org/html/2611.08376#S5.F7 \"Figure 7 ‣ Depth Horizon and Real-World Extractive Recall. ‣ 5.2.2 Associative Recall ‣ 5.2 Results ‣ 5 Experiments ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")), Dynamic YaRN slows Transformer divergence past 4\\text{K}, but perplexity rises past 8\\text{K} and unchunked evaluation exceeds HBM at \\geq\\!128\\text{K}; even if chunked, a 10\\text{M}-token KV cache needs 2.1\\text{ TB} in bfloat16, or 0.32\\text{ TB} at 2.5 bits ([Zandieh et al., 2026](https://arxiv.org/html/2611.08376#bib.bib127)), compared to a 25\\text{ MB}float32 state across all 24 layers. Whereas EOS-separate",
+              "line_start": 386,
+              "line_end": 395,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 7,
+      "section_summaries": [
+        {
+          "section_order": 44,
+          "section_title": "Numerical Stability.",
+          "summary_ko": "상대 감쇠는 정상 범위의 값이지만 이를 매우 작은 누적 값의 나눗셈으로 만들면 중간 키가 넘쳐 무한대가 될 수 있어. 경계 기준 분해는 두 감쇠 인자를 모두 안전한 범위에 두어 이 경로를 제거해. 하지만 삼각 시스템을 푸는 저정밀 근사에는 조건수가 커지면 오차가 늘어나는 별도 한계가 있어. 논문은 학습된 체크포인트에서 그 조건이 안정 범위에 있었다는 점과 인위적으로 어려운 조건에서는 오차가 커지는 점을 함께 보여줘. 특정 오버플로를 막았다는 사실을 모든 가능한 상태에서 수치 오차가 사라진다는 보장으로 읽으면 안 돼.",
+          "evidence": [
+            {
+              "section_order": 44,
+              "section_title": "Numerical Stability.",
+              "source": "huggingface_markdown",
+              "excerpt": "verifies the numerical accuracy and conditioning of the boundary-pivoted chunkwise kernel (full tables in [Section F.3](https://arxiv.org/html/2611.08376#A6.SS3 \"F.3 Training Throughput and Numerical Stability ‣ Appendix F Chunkwise Kernel Analysis ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\")). In Figure [9 a](https://arxiv.org/html/2611.08376#S5.F9 \"Figure 9 ‣ Training Throughput. ‣ 5.2.4 Training Throughput and Numerical Stability ‣ 5.2 Results ‣ 5 Experiments ‣ Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout\"), forming {\\bm{L}}_{\\mathrm{strict}} and {\\bm{M}} via the unpivoted split {\\bm{\\pi}}_{t,s}={\\bm{\\pi}}_{t}\\oslash{\\bm{\\pi}}_{s} divides keys by prefix decay {\\bm{\\pi}}_{s}=\\exp({\\bm{\\Lambda}}_{s}) in {\\bm{K}}_{\\oslash\\pi}; on fast-decaying channels (25\\% of heads) where {\\Lambda}_{s,j}<-\\ln(\\mathrm{FLT\\_MAX})\\approx-88.7,{\\bm{K}}_{\\oslash\\pi} overflows float32 to \\pm\\infty, producing NaN in \\hat{\\bm{K}}_{\\odot\\pi}{\\bm{K}}_{\\oslash\\pi}^{\\top} even though every relative decay {\\bm{\\pi}}_{t,s}=\\exp({\\b",
+              "line_start": 408,
+              "line_end": 415,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 8,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 9,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 해설은 주요 분석 절에 한정돼. 참고문헌 전체의 주장과 부록 실험을 독립 검증한 것은 아니야."
+      ],
+      "conflicts": []
+    }
+  ]
+}

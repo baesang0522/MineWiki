@@ -1,0 +1,268 @@
+{
+  "week": "2026-W40",
+  "status": "passed",
+  "quality": [
+    {
+      "stable_id": "arxiv:2609.28813",
+      "korean_characters": 5419,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "4.36 / 4.07",
+        "42.83 → 49.81",
+        "60.45% / 29.12%"
+      ],
+      "section_orders": [
+        7,
+        8,
+        9,
+        11,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "stable_id": "arxiv:2609.37725",
+      "korean_characters": 5621,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "42.5%; 1.34 / 2.19 PFLOPs",
+        "59.4%",
+        "65.0%"
+      ],
+      "section_orders": [
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        31
+      ]
+    },
+    {
+      "stable_id": "arxiv:2609.18063",
+      "korean_characters": 5574,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "2.9 GiB",
+        "20.4 tok/s",
+        "3.9"
+      ],
+      "section_orders": [
+        1,
+        11,
+        15,
+        17,
+        20,
+        27,
+        28,
+        37
+      ]
+    },
+    {
+      "stable_id": "arxiv:2609.33439",
+      "korean_characters": 5480,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "0.711 / 0.607",
+        "0.867 / 0.762",
+        "14 / 17"
+      ],
+      "section_orders": [
+        2,
+        23,
+        30,
+        34,
+        52,
+        69,
+        86,
+        98
+      ]
+    },
+    {
+      "stable_id": "arxiv:2609.24972",
+      "korean_characters": 5411,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "2.42 / 3.80 million",
+        "43.6 / 40.3",
+        "43.6 / 43.7"
+      ],
+      "section_orders": [
+        6,
+        7,
+        10,
+        11,
+        13,
+        16,
+        17,
+        49
+      ]
+    },
+    {
+      "stable_id": "arxiv:2610.01762",
+      "korean_characters": 5648,
+      "explanation_blocks": 28,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 23
+      },
+      "covered_result_markers": [
+        "0.636 s",
+        "27.5%; 41.6",
+        "63.5 → 71.6"
+      ],
+      "section_orders": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        14,
+        15,
+        24,
+        39
+      ]
+    },
+    {
+      "stable_id": "arxiv:2609.33325",
+      "korean_characters": 5412,
+      "explanation_blocks": 27,
+      "provenance_counts": {
+        "model_background": 5,
+        "paper_supported": 22
+      },
+      "covered_result_markers": [
+        "47.9 / 43.1",
+        "49.4",
+        "85.2"
+      ],
+      "section_orders": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        15,
+        18,
+        24
+      ]
+    }
+  ],
+  "html_files": 62,
+  "local_links": 733,
+  "html_errors": [],
+  "resume": {
+    "files": 215,
+    "changed_files": []
+  },
+  "repository_scan": {
+    "files": 390,
+    "over_20mb": [],
+    "pdf_or_cache": [],
+    "secret_pattern_files": []
+  },
+  "source_statuses": [
+    {
+      "source": "huggingface",
+      "status": "succeeded",
+      "cache_used": true,
+      "candidate_count": 400,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "google_research",
+      "status": "succeeded",
+      "cache_used": false,
+      "candidate_count": 222,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "google_deepmind",
+      "status": "succeeded",
+      "cache_used": false,
+      "candidate_count": 1,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "arxiv_metadata",
+      "status": "succeeded",
+      "cache_used": false,
+      "candidate_count": 623,
+      "excluded_count": 0,
+      "error": null
+    },
+    {
+      "source": "openalex",
+      "status": "succeeded",
+      "cache_used": false,
+      "candidate_count": 623,
+      "excluded_count": 0,
+      "error": null
+    }
+  ],
+  "initial_selection": {
+    "huggingface": 5,
+    "google_research": 1,
+    "google_deepmind": 1,
+    "arxiv": 0
+  },
+  "extraction_failures": [
+    {
+      "attempt_order": 7,
+      "stable_id": "url:https://deepmind.google/research/publications/260459",
+      "title": "Economic Policy for AGI",
+      "error": "candidate has no arXiv full-text source"
+    }
+  ],
+  "actual_selection": {
+    "huggingface": 6,
+    "google_research": 1,
+    "google_deepmind": 0
+  },
+  "api_calls": {
+    "external_llm": false,
+    "openai": false,
+    "pipeline_token_usage": 0
+  },
+  "checks": {
+    "pytest": "86 passed",
+    "ruff_check": "repository-wide passed after cleanup; --no-cache",
+    "ruff_format": "75 repository files already formatted after cleanup; --no-cache",
+    "mypy": "51 source files passed",
+    "git_diff_check": "passed",
+    "ui": "43 pages × 390px/1440px passed; 7 overflowing tables scroll inside wrappers"
+  },
+  "ui_artifact": "runs/maintenance/2026-W40-ui.json",
+  "recovery_notes": [
+    "뉴스 개념 변경 전 스냅샷 보존을 추가하고 변경 이전의 원본 bytes 보존과 반복 불변성을 테스트했다.",
+    "이미 누락된 이번 주 카탈로그 스냅샷은 새 뉴스 개념만 제외한 직전 모델 직렬화의 SHA가 가이드의 잠긴 SHA와 정확히 일치함을 확인한 뒤 복구했다."
+  ],
+  "ui": "passed"
+}

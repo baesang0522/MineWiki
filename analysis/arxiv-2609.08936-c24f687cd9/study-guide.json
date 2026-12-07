@@ -1,0 +1,950 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2609.08936",
+  "document_sha256": "c1c0fc5bcbde792014f5b414e9b45b4a7132bdeaccab4b92fae05fea4cfa1e0b",
+  "analysis_sha256": "5fdd7ecd04d4cb76869a52911aebbb13a4f6b25940b066ac1935649f35980cfe",
+  "paper_card_sha256": "cd114374bfaec8c33f87c53eb34841ec802f3f3e638bdf11ae2c8ce8232ad1ff",
+  "concept_catalog_sha256": "409fa62ddadae43ed3ad4d3f4854fd477022ffda9de2b5f6e0504f5d27322d32",
+  "paper_type": "model_algorithm",
+  "intended_audience": "기본적인 머신러닝 지식이 있는 연구자와 시스템 구현 Agent",
+  "assumed_prerequisites": [
+    "조건부 생성",
+    "잠재표현과 자동인코더",
+    "선호 학습"
+  ],
+  "quick_read": {
+    "title": "30초 요약",
+    "body_ko": "AuK는 자연어 지시와 선택적 참고 음성을 받아 음성 생성·편집·복원을 수행하는 통합 모델이며, 의미와 음향 조건을 함께 처리하고 작업별 후학습과 증류로 품질과 추론 비용을 조절한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We introduce AuK, an open-source foundational model that unifies speech generation and editing through a common interface of natural-language instructions and audio context.",
+        "line_start": 6,
+        "line_end": 13,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "의미와 음향은 서로 다른 정보를 담는다",
+      "body_ko": "음성에는 무엇을 말하는지에 해당하는 언어 내용과 누가 어떤 목소리로 말하는지에 해당하는 음향 특성이 함께 들어 있다. 의미 표현은 문장과 지시를 이해하는 데 유리하지만 파형의 세밀한 질감을 모두 보존하지는 않는다. 반대로 음향 잠재표현은 파형을 짧은 수치열로 압축해 복원에 필요한 정보를 유지하지만 어떤 특성을 바꾸라는 요청인지는 별도로 해석해야 한다. 생성과 편집을 통합하려면 바꿀 특성뿐 아니라 보존해야 할 특성도 조건으로 전달해야 한다. 소리를 그럴듯하게 만드는 것만으로 요청을 정확히 수행했다고 볼 수 없는 이유다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "흐름 맞춤과 적은 단계의 생성",
+      "body_ko": "흐름 맞춤은 잡음에서 목표 자료로 이동하는 방향을 학습하는 생성 방식이다. 학습 때는 중간 상태와 그 상태가 이동해야 할 방향을 알려 주고, 생성 때는 예측한 방향을 여러 번 따라가 목표에 가까워진다. 반복 횟수를 줄이면 계산은 줄지만 같은 품질이 자동으로 유지되지는 않는다. 증류는 많은 단계를 수행하는 교사의 동작이나 출력 분포를 적은 단계의 학생에게 가르치는 과정이다. 교사가 좋아하는 그럴듯한 소리와 특정 입력에서 정확하게 분리한 소리가 다를 수 있으므로 작업의 성격에 맞는 학습 기준이 필요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "통합의 어려움은 출력 보존 조건에 있다",
+      "body_ko": "새로운 문장을 말하게 하는 생성과 기존 문장 일부를 고치는 편집은 같은 출력 파형을 만들더라도 요구가 다르다. 내용 편집은 지정한 구간 밖의 화자와 운율을 유지해야 하며, 감정 편집은 발화 내용을 바꾸면 안 된다. 잡음 제거도 모든 소리를 없애는 문제가 아니라 요청한 성분만 제거하는 문제일 수 있다. 저자들은 이 차이를 별도 모델을 늘리는 방식 대신 공통 입력 형식과 다양한 감독 자료로 다룬다. 따라서 이 연구의 범용성은 무엇이든 생성한다는 뜻보다 서로 다른 보존 계약을 하나의 모델이 학습한다는 의미에 가깝다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 2,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "First, their output constraints differ fundamentally: generation creates new speech, content editing changes only selected regions, paralinguistic and acoustic editing must preserve linguistic content, and enhancement or separation must retain only the scene components specified by the instruction.",
+          "line_start": 63,
+          "line_end": 74,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "전용 모델을 연결하는 대신 공통 파형 출력을 학습",
+      "body_ko": "기존 음성 기술은 음성 복제, 스타일 제어, 내용 수정과 신호 복원처럼 과제별로 발전해 왔다. 실제 요청은 이 기능을 넘나들기 때문에 모델을 따로 붙이면 입력 형식과 처리 경로가 달라진다. AuK는 자연어 지시와 선택적인 입력 음성을 받아 목표 파형을 만드는 형식으로 이를 묶는다. 그렇다고 과제 차이를 없애지는 않는다. 자료를 만드는 방식과 후학습 보상, 증류 시 분기에는 각 과제의 요구를 남긴다. 통합된 추론 모델과 동일한 학습 절차는 같은 뜻이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 2,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "Supporting such requests with separate task-specific models fragments the user experience and duplicates modeling effort.",
+          "line_start": 63,
+          "line_end": 74,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "두 조건 흐름을 유지한 뒤 합친다",
+      "body_ko": "다중모달 언어 모델은 지시와 참고 음성의 의미를 해석하고, 변분 자동인코더는 참고 음성의 세밀한 음향 정보를 압축한다. 초기 Transformer 블록은 두 흐름이 주의를 주고받게 하면서 각각의 잔차 경로를 유지한다. 뒤의 블록은 두 흐름을 하나로 이어 붙여 목표 잠재표현의 이동 방향을 예측한다. 참고 음성이 없는 생성에서는 음향 참고 분기만 비워 두고 같은 구조를 사용한다. 이 설계는 의미 이해와 파형 보존을 너무 일찍 같은 표현으로 섞지 않으면서 최종 생성에서는 함께 활용하려는 선택이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "3 Model Design",
+          "source": "huggingface_markdown",
+          "excerpt": "![Image 4: Refer to caption](https://arxiv.org/html/2609.08936v1/model.png)\n\nFigure 4: Architecture of AuK. (a) The framework maps a user instruction and optional input audio to complementary semantic and acoustic conditioning streams. A multimodal language model encodes the instruction and audio context, and a learnable weighted sum of its layer-wise hidden states forms the semantic condition. In parallel, the VAE maps input audio, when present, to reference latents, which are combined with noisy target latents to form the acoustic condition. The two streams exchange information through M dual-stream MMDiT blocks before being concatenated and refined by N single-stream DiT blocks. The predicted latent is decoded by the VAE to produce the output audio. (b) Each MMDiT block performs joint attention over semantic and acoustic tokens while preserving stream-specific residual pathways. (c) Each DiT block applies self-attention to the fused token sequence. The symbols + and c denote addition and concatenation, respectively; snowflakes denote frozen modules.",
+          "line_start": 165,
+          "line_end": 170,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Dual-Stream MMDiT Block.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first M blocks jointly update the semantic and acoustic streams:\n\n\\left(\\mathbf{s}^{(M)},\\mathbf{a}^{(M)}\\right)=\\operatorname{MMDiT}^{M}\\left(\\mathbf{s}^{(0)},\\mathbf{a}^{(0)};\\mathbf{e}_{t}\\right).(6)\n\nHere, \\mathbf{e}_{t} is the projected flow-time embedding, \\operatorname{MMDiT}^{M} denotes the stack of M MMDiT blocks, and \\mathbf{s}^{(M)} and \\mathbf{a}^{(M)} are its semantic and acoustic outputs. Each block uses stream-specific query, key, value, and residual projections. RoPE [[61](https://arxiv.org/html/2609.08936#bib.bib2)] is applied according to the positions of each stream before their attention tensors are concatenated for joint attention, enabling bidirectional semantic–acoustic interaction while preserving separate residual pathways.",
+          "line_start": 221,
+          "line_end": 228,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 28,
+          "section_title": "Single-Stream DiT Block.",
+          "source": "huggingface_markdown",
+          "excerpt": "The updated streams are concatenated and processed by the subsequent N DiT blocks to predict the flow velocity:\n\n\\widehat{\\mathbf{v}}_{t}=\\mathcal{P}_{\\mathrm{out}}\\left(\\operatorname{DiT}^{N}\\left([\\mathbf{s}^{(M)};\\mathbf{a}^{(M)}];\\mathbf{e}_{t}\\right)_{\\mathrm{tgt}}\\right).(7)\n\nHere, \\operatorname{DiT}^{N} denotes the stack of N DiT blocks, the subscript \\mathrm{tgt} selects the target-latent positions from its output, \\mathcal{P}_{\\mathrm{out}} is the final output projection, and \\widehat{\\mathbf{v}}_{t} is the predicted flow velocity. Both MMDiT and DiT blocks apply RMSNorm-based [[76](https://arxiv.org/html/2609.08936#bib.bib13)] QK-Norm before RoPE and use zero-initialized, time-conditioned AdaLN [[50](https://arxiv.org/html/2609.08936#bib.bib7)] to modulate their attention and SwiGLU feed-forward networks [[57](https://arxiv.org/html/2609.08936#bib.bib4)].",
+          "line_start": 229,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "요청에 맞는 감독 쌍을 구성한다",
+      "body_ko": "학습 자료는 입력 음성과 요청, 원하는 결과 음성의 관계를 명시한다. 속도나 높낮이 같은 음향 편집은 신호 처리로 결과를 만들고, 내용 편집은 단어의 시간 위치를 맞춘 뒤 해당 구간만 가려 채운다. 향상 과제에서는 잡음이나 잔향을 제거할 수도 있지만 지시와 관계없는 성분은 의도적으로 남기는 사례도 만든다. 이런 자료는 변경할 속성과 보존할 속성을 함께 가르친다. 합성 과정에 인식과 정렬, 다른 생성 모델이 쓰이므로 자료 품질 관리가 모델 구조만큼 중요한 입력 조건이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.2 Acoustic Editing",
+          "source": "huggingface_markdown",
+          "excerpt": "Acoustic editing teaches the model to control low-level speaking attributes, including speaking rate, pitch, and loudness, while preserving linguistic content, speaker identity, and all non-target characteristics. We generate paired supervision using deterministic signal-processing transformations.\n\nFor each source utterance, we create targets at five speaking-rate multipliers (0.5\\times, 0.75\\times, 1.25\\times, 1.5\\times, and 2.0\\times), six loudness offsets (\\pm 5, \\pm 10, and \\pm 15 dB), and six pitch shifts (\\pm 1, \\pm 2, and \\pm 3 semitones). Speaking rate is modified using pitch-preserving time stretching, pitch using duration-preserving pitch shifting, and loudness using waveform gain. Each transformed waveform is paired with its source and a natural-language instruction specifying the attribute and requested magnitude. We validate every transformation and apply peak protection when necessary to prevent clipping.",
+          "line_start": 97,
+          "line_end": 102,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Speech Content Editing.",
+          "source": "huggingface_markdown",
+          "excerpt": "Starting from high-quality transcribed speech, we use a large language model (LLM) to generate operator-specific annotations and target transcripts for insertion, deletion, and substitution. Each operation is applied independently, yielding examples with an explicit edit type and a well-defined target transcript.\n\nWe synthesize the target waveform through localized masked infilling. Qwen3-ForcedAligner [[59](https://arxiv.org/html/2609.08936#bib.bib29)] first provides word-level alignments between the source waveform and transcript, allowing each edited span to be mapped to its temporal interval. We mask only these intervals and condition F5-TTS [[6](https://arxiv.org/html/2609.08936#bib.bib10)] on the masked source waveform and target transcript to generate the requested content. This construction modifies only the designated region while preserving speaker identity, prosody, and acoustic context elsewhere. We transcribe each synthesized waveform and compare it with the target transcript for quality control, and retain only samples with low word error rate.",
+          "line_start": 131,
+          "line_end": 136,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 18,
+          "section_title": "Speech Enhancement.",
+          "source": "huggingface_markdown",
+          "excerpt": "We construct speech-enhancement examples by applying independently sampled degradations to quality-filtered speech. Candidate non-speech recordings are first transcribed with an ASR system, and clips containing intelligible words are discarded before the remaining audio is mixed as sustained background noise or localized acoustic events. Reverberation is introduced using both measured room impulse responses and simulated rooms with randomized geometry, reverberation time, source locations, and microphone locations. We additionally apply channel degradations, including bandwidth limitation, clipping, signal dropout, telephone and megaphone coloration, underwater-like filtering, and DC offset. Randomizing the type, severity, and combination of these degradations prevents the model from associating an instruction with a single acoustic signature.\n\nTraining targets are not limited to fully clean speech. In addition to recovering the original signal, we create selective targets that remove only the corruption named by the instruction. For example, a denoising target may retain reverberati",
+          "line_start": 147,
+          "line_end": 152,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "의미 표현과 참고 파형을 인코딩한다",
+      "body_ko": "의미 인코더는 마지막 층 하나만 쓰지 않고 여러 층의 표현을 정규화한 뒤 학습 가능한 가중치로 합친다. 층마다 언어와 음향, 교차 모달 정보가 다르게 나타날 수 있기 때문이다. 참고 음성이 있으면 같은 음성이 음향 인코더에도 들어가 복원에 쓸 잠재표현을 만든다. 두 표현의 역할을 구분하면 문장을 이해하는 경로와 소리의 질감을 유지하는 경로를 추적할 수 있다. 참고 음성이 없는 경우에는 문장 조건과 목표 잡음만으로 생성을 시작한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3.2 MLLM Semantic Condition",
+          "source": "huggingface_markdown",
+          "excerpt": "A fixed output layer of a multimodal language model may not provide optimal conditioning across diverse audio generation and editing tasks, since representations at different depths capture complementary linguistic, acoustic, and cross-modal cues. To retain this information, AuK uses Qwen2.5-Omni [[69](https://arxiv.org/html/2609.08936#bib.bib5)] as its semantic encoder and aggregates its layer-wise hidden states.\n\nLet \\mathbf{t} denote the tokenized user instruction and \\mathcal{E}_{\\mathrm{aud}}(\\mathbf{x}_{\\mathrm{ref}}) denote the audio encoder extracted from an optional reference waveform. The hidden state at MLLM layer \\ell is\n\n\\mathbf{h}^{(\\ell)}=\\begin{cases}\\operatorname{MLLM}^{(\\ell)}\\!\\left(\\mathbf{t},\\mathcal{E}_{\\mathrm{aud}}(\\mathbf{x}_{\\mathrm{ref}})\\right),&\\text{with reference audio},\\\\\n\\operatorname{MLLM}^{(\\ell)}(\\mathbf{t}),&\\text{otherwise}.\\end{cases}(1)\n\nThus, audio-conditioned tasks encode the instruction and reference audio jointly, whereas text-only tasks derive their semantic representation solely from the instruction.\n\nThe layer-wise representations are ag",
+          "line_start": 177,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 24,
+          "section_title": "3.3 VAE Acoustic Condition and Reconstruction",
+          "source": "huggingface_markdown",
+          "excerpt": "We employ a flow-augmented audio VAE [[77](https://arxiv.org/html/2609.08936#bib.bib8)] to provide a shared latent space for reference-audio conditioning and waveform reconstruction. Its non-causal encoder \\mathcal{E}_{\\mathrm{enc}} maps a 24 kHz waveform to a sequence of 64-dimensional latents at 50 Hz, while its causal decoder \\mathcal{E}_{\\mathrm{dec}} maps a latent sequence back to audio. A normalizing flow regularizes the latent distribution during VAE training.\n\nFor a reference waveform \\mathbf{x}_{\\mathrm{ref}}, the encoder produces posterior parameters and a latent sample\n\n(\\boldsymbol{\\mu}_{\\mathrm{ref}},\\log\\boldsymbol{\\sigma}_{\\mathrm{ref}})=\\mathcal{E}_{\\mathrm{enc}}(\\mathbf{x}_{\\mathrm{ref}}),\\qquad\\mathbf{z}_{\\mathrm{ref}}=\\boldsymbol{\\mu}_{\\mathrm{ref}}+\\boldsymbol{\\epsilon}\\odot\\boldsymbol{\\sigma}_{\\mathrm{ref}},\\quad\\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}).(3)\n\nThe acoustic condition is the VAE-encoder latent itself:\n\n\\mathbf{c}_{\\mathrm{ac}}=\\begin{cases}\\mathbf{z}_{\\mathrm{ref}},&\\text{if reference audio is available},\\\\\n\\varnothing,&\\text{otherw",
+          "line_start": 194,
+          "line_end": 208,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "생성부터 공동 학습으로 확장한다",
+      "body_ko": "처음에는 생성 과제만 사용해 문장과 음성의 대응 및 기본 합성 품질을 안정화한다. 그 체크포인트에서 생성과 편집을 함께 학습하며 같은 흐름 맞춤 목적을 사용한다. 의미 인코더와 음향 자동인코더는 고정하고 생성 본체와 층 결합 가중치를 갱신한다. 잡음과 깨끗한 목표 사이의 중간 잠재 상태에서 이동 방향을 예측하도록 학습하므로 서로 다른 과제도 같은 출력 손실을 공유할 수 있다. 다만 공통 손실만으로 주관적인 편집 만족도까지 충분히 표현되지는 않아 다음 후학습이 필요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "4.2 Unified Pre-Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Unified pre-training follows a two-stage curriculum. The first stage establishes basic speech-generation capability using only generation tasks, while the second stage jointly optimizes generation and editing with a shared rectified-flow objective, condition-dropout strategy, and task mixture. Throughout both stages, the MLLM semantic encoder and audio VAE remain frozen; only the Transformer backbone and layer-fusion parameters are updated.",
+          "line_start": 269,
+          "line_end": 272,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 36,
+          "section_title": "Training Curriculum.",
+          "source": "huggingface_markdown",
+          "excerpt": "In the first stage, we train exclusively on speech-generation tasks for 50 k updates. This generation-only warm-start establishes stable text-to-speech alignment and basic synthesis quality before the model is exposed to heterogeneous editing objectives. The second stage initializes from this checkpoint and jointly trains on generation and editing tasks for a further 600 k updates. The five-family sampling mixture reported below applies to this second stage.",
+          "line_start": 277,
+          "line_end": 280,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 37,
+          "section_title": "Flow-Matching Objective.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathbf{z}_{1} denote the clean target latent produced by the frozen VAE encoder and let \\mathbf{z}_{0}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}) denote Gaussian noise. For a sampled flow time t\\in[0,1], we construct the linear interpolation and target velocity as\n\n\\mathbf{z}_{t}=(1-t)\\mathbf{z}_{0}+t\\mathbf{z}_{1},\\qquad\\mathbf{v}_{t}=\\mathbf{z}_{1}-\\mathbf{z}_{0}.(10)\n\nThe model predicts \\widehat{\\mathbf{v}}_{t} from \\mathbf{z}_{t}, the flow-time embedding, and the available semantic and acoustic conditions. Training minimizes a masked mean-squared error over valid, non-padding latent frames:\n\n\\mathcal{L}_{\\mathrm{FM}}=\\frac{\\left\\|\\mathbf{m}\\odot(\\widehat{\\mathbf{v}}_{t}-\\mathbf{v}_{t})\\right\\|_{2}^{2}}{\\sum_{i}m_{i}},(11)\n\nwhere \\mathbf{m} is the validity mask. We sample t=\\sigma(u) with u\\sim\\mathcal{N}(-0.8,0.8^{2}), biasing training toward smaller t, corresponding to noisier states closer to the Gaussian-noise endpoint, while retaining support over the full trajectory. At inference, the learned velocity field is integrated with a deterministic ODE solver.",
+          "line_start": 281,
+          "line_end": 292,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "편집과 생성을 다른 피드백으로 보정한다",
+      "body_ko": "편집은 요청 달성도와 자연스러움, 바꾸지 않은 특성의 보존을 사람이 평가해 순서가 있는 선호 자료로 만든다. 생성은 음성 인식의 내용 정확도와 화자 유사도, 지시한 스타일과의 일치도를 자동 보상으로 사용한다. 이 순서는 편집 중심 최적화가 생성 품질에 줄 수 있는 영향을 후속 생성 학습에서 완화하려는 목적도 갖는다. 특히 내용이 틀렸는데 화자 유사도만 높여 보상을 얻는 경로를 막도록 보상 계산을 조건화한다. 여러 좋은 지표의 단순 합이 올바른 과제 성공을 뜻하지 않는다는 점이 드러난다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 41,
+          "section_title": "4.3 Post-Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Post-training consists of two complementary stages. First, editing preference optimization uses human feedback to align diverse editing behaviors with subjective judgments of task completion and perceptual quality. Second, generation reinforcement learning uses automatic reward models to improve zero-shot and instruction-following speech generation. Both stages update only the Transformer backbone; the Qwen2.5-Omni encoder and audio VAE remain frozen.",
+          "line_start": 309,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 43,
+          "section_title": "Human Preference Data.",
+          "source": "huggingface_markdown",
+          "excerpt": "Editing tasks are judged by more subjective criteria than generation tasks. Whether a result is acceptable often depends on hard-to-quantify judgments of naturalness, degree of transformation, and contextual appropriateness, unlike the content correctness and speaker similarity in speech generation, which can be reliably measured by a single automatic metric. Moreover, for the diverse set of editing tasks we cover, neither a sufficiently broad preference dataset nor a ready-made reward model exists. We therefore collect human feedback directly and optimize editing behavior with preference learning.\n\nFor each editing instruction, we sample 10 or 20 candidate outputs from the pre-trained model. Annotators rate each candidate on a three-level ordinal scale s_{i}\\in\\{0,1,2\\}, corresponding to failure, partial completion, and successful completion. Groups in which all 20 candidates receive the same rating are discarded because they provide no preference signal. After filtering the dataset contains 818 informative groups and 9{,}080 rated candidates.",
+          "line_start": 315,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 46,
+          "section_title": "4.3.2 Generation Reinforcement Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "Generation reinforcement learning improves two task families with different reward structures. For zero-shot TTS, we optimize content correctness and speaker similarity using off-the-shelf ASR and speaker-verification models. For instruction TTS, we optimize agreement with the requested speaking style using a dedicated style-consistency model. This second stage also mitigates the generation-quality trade-off introduced by editing-oriented preference optimization.",
+          "line_start": 333,
+          "line_end": 336,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 49,
+          "section_title": "Reward Design.",
+          "source": "huggingface_markdown",
+          "excerpt": "For zero-shot TTS, content correctness is judged by off-the-shelf speech recognition models. Errors caused by Chinese homophones cannot be removed by reinforcement learning, so we distinguish a tolerant error rate E from a strict error rate E^{\\text{s}}. A homophone substitution does not indicate a pronunciation failure, so the tolerant rate decides whether a candidate counts as fully correct, while the strict rate provides a finer-grained ranking signal among candidates that already pass this check, and is fused with the negative log-likelihood of the target text into a content score R_{i}^{\\mathrm{content}}. Let \\gamma\\in[0,1] denote the interpolation weight between the two terms and \\tau>0 a temperature controlling the sensitivity of the error term:\n\nR_{i}^{\\mathrm{content}}=(1-\\gamma)\\Big(1+4e^{-E_{i}^{\\text{s}}/\\tau}\\Big)+\\gamma\\Big(1+4e^{-\\text{NLL}_{i}}\\Big).(13)\n\nSpeaker similarity is measured as the cosine similarity between the speaker embeddings of the candidate and reference audio, where \\psi(\\cdot) denotes the speaker encoder:\n\nR_{i}^{\\mathrm{spk}}=\\cos\\big(\\psi(y_{i}),\\",
+          "line_start": 345,
+          "line_end": 362,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 4
+    },
+    {
+      "title": "분리 과제는 증류 경로를 다르게 둔다",
+      "body_ko": "먼저 교사의 서로 가까운 잡음 상태에서 같은 끝점을 예측하도록 일관성 학습을 해 적은 단계 생성의 출발점을 만든다. 이어 교사의 조건 유도와 출력 분포를 학생에게 옮긴다. 그러나 분리 과제에 같은 증류를 적용하면 처리 전 혼합 음성으로 돌아가는 현상이 관찰돼, 해당 자료는 정답 잠재표현에 대한 감독 회귀로 보낸다. 이 사례는 분포상 그럴듯함과 입력에서 지정한 음원만 남기는 정확성이 충돌할 수 있음을 보여준다. 분기는 학생뿐 아니라 가짜 점수 모델의 학습에서도 적용된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 51,
+          "section_title": "5 Model Acceleration",
+          "source": "huggingface_markdown",
+          "excerpt": "The full post-trained model requires iterative flow sampling and classifier-free guidance (CFG)[[21](https://arxiv.org/html/2609.08936#bib.bib50)], making inference expensive across its broad generation and editing capabilities. We therefore distill it into a four-step, CFG-free student through two stages: consistency initialization provides a stable few-step starting point, and task-routed Decoupled DMD improves distribution matching while preserving separation ability. Both stages use data sampled from the same distribution as unified pre-training. The full post-trained model serves as the teacher throughout acceleration.",
+          "line_start": 367,
+          "line_end": 370,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 52,
+          "section_title": "Consistency Initialization.",
+          "source": "huggingface_markdown",
+          "excerpt": "Following the common practice in few-step video diffusion distillation of initializing the student before distribution matching stage [[82](https://arxiv.org/html/2609.08936#bib.bib23), [84](https://arxiv.org/html/2609.08936#bib.bib24), [35](https://arxiv.org/html/2609.08936#bib.bib25), [74](https://arxiv.org/html/2609.08936#bib.bib26)], we initialize the student from the teacher and perform trajectory-level consistency distillation[[60](https://arxiv.org/html/2609.08936#bib.bib51)] under teacher guidance. The student is trained to map any noisy state \\mathbf{z}_{t} directly to the endpoint \\mathbf{z}_{1} of its sampling trajectory: for neighboring timesteps t<t^{\\prime}, the frozen teacher first advances \\mathbf{z}_{t} to \\mathbf{z}_{t^{\\prime}} with a single CFG-guided velocity step, and the student’s predictions of \\mathbf{z}_{1} from \\mathbf{z}_{t} and from \\mathbf{z}_{t^{\\prime}} are matched, with a stop-gradient on the latter so that gradients flow only through the prediction at t. This stage adapts the student to few-step flow integration, yielding a stable initialization with",
+          "line_start": 371,
+          "line_end": 374,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 54,
+          "section_title": "Task-Routed Decoupled DMD.",
+          "source": "huggingface_markdown",
+          "excerpt": "We empirically observe that applying Decoupled DMD uniformly across tasks degrades multi-speaker and vocal separation, with some student outputs regressing toward the unprocessed mixture. We attribute this behavior to a distribution mismatch: re-noised erroneous separation outputs can fall outside the teacher’s training distribution, causing the teacher field to favor globally plausible but insufficiently separated audio. To preserve separation ability, we route separation examples to a supervised clean-prediction objective and exclude them from both sides of the DMD update.\n\nFor sample i with task label \\tau_{i}, let \\widehat{\\mathbf{z}}_{1,i} denote the student’s clean-endpoint prediction and \\mathbf{z}_{1,i} the ground-truth clean latent. The routed objectives are\n\n\\left(\\mathcal{L}_{\\theta}^{(i)},\\mathcal{L}_{\\phi}^{(i)}\\right)=\\begin{cases}\\left(\\left\\|\\widehat{\\mathbf{z}}_{1,i}-\\mathbf{z}_{1,i}\\right\\|_{2}^{2},0\\right),&\\tau_{i}\\in\\mathcal{S},\\\\[3.0pt]\n\\left(\\mathcal{L}_{\\mathrm{DMD}}^{(i)},\\mathcal{L}_{\\mathrm{fake}}^{(i)}\\right),&\\tau_{i}\\notin\\mathcal{S},\\end{cases}(16)\n\nwhe",
+          "line_start": 381,
+          "line_end": 391,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 5
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "요청 정리",
+      "description_ko": "과제와 보존 조건을 명시하고 필요한 음성을 준비한다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "의미·음향 인코딩",
+      "description_ko": "지시 이해와 참고 파형의 세부 정보를 별도로 표현한다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "흐름 생성",
+      "description_ko": "조건을 결합해 잡음에서 목표 잠재표현으로 이동한다."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "파형 복원",
+      "description_ko": "음향 디코더로 잠재열을 소리로 바꾼다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "의미·음향 인코딩"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "흐름 생성"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "파형 복원"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "생성·편집·복원의 지표를 분리해서 읽는다",
+      "body_ko": "생성 평가는 발화 내용의 오류와 화자 유사도를 보고, 편집 평가는 요청한 변경의 성공과 요청하지 않은 속성의 보존을 함께 본다. 신호 복원은 예측 청감 품질과 언어 내용, 화자 정체성을 각각 확인한다. 한 지표에서 학생 모델이 더 좋다고 모든 조건에서 교사를 넘어섰다고 볼 수는 없다. 모든 편집 판정 기준을 동시에 만족하는 비율은 평균적인 지시 이행 점수보다 훨씬 낮을 수 있다. 생성 벤치마크에서는 별도의 지시 향상을 추가하지 않고 정해진 템플릿과 길이 추정을 사용했다는 조건도 함께 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 63,
+          "section_title": "7.2 Generation Ability",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate two complementary generation capabilities: zero-shot voice cloning on Seed-TTS-Eval [[1](https://arxiv.org/html/2609.08936#bib.bib30)] and instruction-controlled synthesis on InstructTTSEval [[25](https://arxiv.org/html/2609.08936#bib.bib69)]. Seed-TTS-Eval measures linguistic accuracy and speaker preservation across English, Chinese, and Chinese hard-text subsets, while InstructTTSEval evaluates control over acoustic parameters, descriptive styles, and role-playing instructions in both languages. For both benchmarks, inference uses only benchmark-specific instruction templates and output-duration estimation, without additional prompt enhancement. We run each evaluation three times and report the mean score.",
+          "line_start": 509,
+          "line_end": 512,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 66,
+          "section_title": "7.3 Editing Ability",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate editing-related capabilities in two complementary regimes. The first tests whether a model can execute natural-language editing instructions while preserving attributes outside the requested change. The second regime evaluates signal-level processing using DNS Challenge 2020 [[53](https://arxiv.org/html/2609.08936#bib.bib65)] and CHiME-4 [[5](https://arxiv.org/html/2609.08936#bib.bib66)] for enhancement, Libri2Mix [[8](https://arxiv.org/html/2609.08936#bib.bib67)] for two-speaker separation, and VCTK-SR [[71](https://arxiv.org/html/2609.08936#bib.bib68)] for speech super-resolution.",
+          "line_start": 521,
+          "line_end": 524,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 68,
+          "section_title": "MMAE-Speech.",
+          "source": "huggingface_markdown",
+          "excerpt": "IFR measures the average success rate on instruction-following rubrics, CR measures consistency on attributes unrelated to the requested edit, and EMR is the percentage of samples that satisfy all instruction-following and consistency rubrics. AuK achieves the highest IFR and CR scores, reaching 48.23% and 88.11%, respectively, while AuK-Flash achieves the highest EMR of 13.85%. Relative to Step-Audio-EditX [[73](https://arxiv.org/html/2609.08936#bib.bib48)], the strongest prior baseline on IFR and CR, AuK improves the two metrics by 4.71 and 10.84 percentage points, respectively. Relative to Ming-UniAudio [[72](https://arxiv.org/html/2609.08936#bib.bib47)], AuK-Flash improves EMR from 7.04% to 13.85%. These results show that the full model performs better on average instruction following and preservation, while the Flash variant more frequently satisfies all evaluation rubrics simultaneously.",
+          "line_start": 529,
+          "line_end": 532,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 71,
+          "section_title": "7.3.2 Speech Enhancement and Separation",
+          "source": "huggingface_markdown",
+          "excerpt": "The evaluation covers representative task-specific systems, including Resemble-Enhance [[54](https://arxiv.org/html/2609.08936#bib.bib59)], DaSheng [[62](https://arxiv.org/html/2609.08936#bib.bib58)], MossFormer2-SS [[83](https://arxiv.org/html/2609.08936#bib.bib60)], and AudioSR [[39](https://arxiv.org/html/2609.08936#bib.bib61)], as well as unified or general-purpose systems such as Ming-UniAudio [[72](https://arxiv.org/html/2609.08936#bib.bib47)], SAM-Audio-Large [[58](https://arxiv.org/html/2609.08936#bib.bib62)], AnyEnhance [[80](https://arxiv.org/html/2609.08936#bib.bib57)], RE-USE [[15](https://arxiv.org/html/2609.08936#bib.bib56)], and Sidon [[47](https://arxiv.org/html/2609.08936#bib.bib63)]. The main results are summarized in [Table 3](https://arxiv.org/html/2609.08936#S7.T3 \"In 7 Performance ‣ AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing\"), with complete metrics reported in [Tables 11](https://arxiv.org/html/2609.08936#A1.T11 \"In A.3 Speech Enhancement and Separation Benchmarks ‣ Appendix A Detailed Evaluation Results ‣ AuK Tech",
+          "line_start": 543,
+          "line_end": 546,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "음성 복제 평균 인식 오류와 화자 유사도",
+      "reported_value": "2.65% / 0.795",
+      "condition_ko": "Seed-TTS-Eval의 언어 및 어려운 문장 하위 집합을 평균한 저자 보고다.",
+      "meaning_ko": "인식 오류는 낮을수록, 화자 유사도는 높을수록 좋으며 청감의 모든 측면을 대체하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 64,
+          "section_title": "Zero-Shot TTS.",
+          "source": "huggingface_markdown",
+          "excerpt": "AuK achieves the lowest average recognition error and the highest average speaker similarity among the compared systems, with an average error of 2.65% and a SIM of 0.795.",
+          "line_start": 513,
+          "line_end": 516,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "label": "편집 평균 지시 이행 및 속성 보존",
+      "reported_value": "48.23% / 88.11%",
+      "condition_ko": "MMAE-Speech의 요청 수행 및 비대상 속성 보존 판정이다.",
+      "meaning_ko": "평균적인 판정 성공과 모든 조건을 동시에 만족하는 완전 성공은 서로 다른 지표다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 68,
+          "section_title": "MMAE-Speech.",
+          "source": "huggingface_markdown",
+          "excerpt": "AuK achieves the highest IFR and CR scores, reaching 48.23% and 88.11%, respectively, while AuK-Flash achieves the highest EMR of 13.85%.",
+          "line_start": 529,
+          "line_end": 532,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "label": "Flash 완전 편집 성공",
+      "reported_value": "13.85%",
+      "condition_ko": "모든 지시 이행 및 보존 기준을 같은 사례에서 충족한 비율이다.",
+      "meaning_ko": "비교 모델보다 높다는 사실과 대부분의 복합 편집이 완전히 성공한다는 주장은 다르다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 68,
+          "section_title": "MMAE-Speech.",
+          "source": "huggingface_markdown",
+          "excerpt": "AuK achieves the highest IFR and CR scores, reaching 48.23% and 88.11%, respectively, while AuK-Flash achieves the highest EMR of 13.85%.",
+          "line_start": 529,
+          "line_end": 532,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "label": "동일 조건 추론 가속",
+      "reported_value": "4.5",
+      "condition_ko": "동일 하드웨어·출력 길이·배치에서 네 단계 무유도 학생과 유도를 쓰는 교사 샘플러를 비교했다.",
+      "meaning_ko": "샘플러 비교이며 자유 요청 전처리를 포함한 모든 환경의 전체 지연이 같은 배수로 줄어든다는 보장은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 60,
+          "section_title": "6.2 Inference Strategy and Configuration",
+          "source": "huggingface_markdown",
+          "excerpt": "The reported 4.5\\times speedup compares the four-step, CFG-free AuK-Flash sampler against the 32-NFE, CFG-2.0 AuK sampler under the same hardware, output duration, and batch size.",
+          "line_start": 423,
+          "line_end": 432,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "전용 편집 모델과 통합 모델",
+      "prior_approach_ko": "작업마다 모델과 입력 경로가 달라 사용자 요청이 여러 기능을 넘나들 때 연결이 필요하다.",
+      "proposed_approach_ko": "지시와 선택적 음성에서 목표 파형을 생성하는 형식을 공유하되 감독과 후학습은 작업 성격에 맞춘다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 2,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "Recent speech generation systems have advanced from conventional text-to-speech toward zero-shot voice cloning [[10](https://arxiv.org/html/2609.08936#bib.bib53), [12](https://arxiv.org/html/2609.08936#bib.bib54), [11](https://arxiv.org/html/2609.08936#bib.bib55), [6](https://arxiv.org/html/2609.08936#bib.bib10), [68](https://arxiv.org/html/2609.08936#bib.bib79), [86](https://arxiv.org/html/2609.08936#bib.bib52), [29](https://arxiv.org/html/2609.08936#bib.bib80), [1](https://arxiv.org/html/2609.08936#bib.bib30), [28](https://arxiv.org/html/2609.08936#bib.bib81), [51](https://arxiv.org/html/2609.08936#bib.bib82), [88](https://arxiv.org/html/2609.08936#bib.bib71)], instruction-controlled synthesis [[22](https://arxiv.org/html/2609.08936#bib.bib70), [78](https://arxiv.org/html/2609.08936#bib.bib72), [23](https://arxiv.org/html/2609.08936#bib.bib83), [87](https://arxiv.org/html/2609.08936#bib.bib84), [19](https://arxiv.org/html/2609.08936#bib.bib86), [38](https://arxiv.org/html/2609.08936#bib.bib87), [24](https://arxiv.org/html/2609.08936#bib.bib73)], and increasingly flexible speech edi",
+          "line_start": 63,
+          "line_end": 74,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 41,
+          "section_title": "4.3 Post-Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Post-training consists of two complementary stages. First, editing preference optimization uses human feedback to align diverse editing behaviors with subjective judgments of task completion and perceptual quality. Second, generation reinforcement learning uses automatic reward models to improve zero-shot and instruction-following speech generation. Both stages update only the Transformer backbone; the Qwen2.5-Omni encoder and audio VAE remain frozen.",
+          "line_start": 309,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자의 결론",
+    "body_ko": "저자들은 하나의 음성 생성 인터페이스에서 폭넓은 생성과 편집 능력을 확보하고, 작업별 후학습과 증류를 통해 성능과 추론 효율을 개선했다고 정리한다. 여러 과제와 언어 사이에서 학습 능력이 이전되는 정성적 관찰도 제시한다. 동시에 제약 없는 편집 요청의 본래 의미를 안정적으로 이해하는 능력은 충분하지 않으며 명시적인 작업 분류와 지시 향상이 여전히 도움이 된다고 인정한다. 공개 코드와 가중치는 후속 연구의 기반이지만 이 문서를 작성하면서 모델을 실행하거나 보고된 실험을 재현한 것은 아니다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 79,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We presented AuK, an open-source foundational model that unifies speech generation and editing through a common instruction-conditioned waveform generation interface. Its training corpus spans five task families and contains approximately 3.03 billion instruction–audio instances and 1.95 million hours of effective supervision. A multimodal language model provides semantic conditioning, an audio VAE jointly trained on speech, general audio, and music provides a shared acoustic latent space, and a flex-style Transformer for latent diffusion. Generation-only warm-up, joint generation–editing pre-training, human-feedback preference optimization for open-ended editing, and reward-based reinforcement learning for generation together align the model across this heterogeneous capability set. Task-routed distillation further produces AuK-Flash, which retains broad capability with four-step inference, no classifier-free guidance, and a 4.5\\times wall-clock speedup.\n\nExperiments show leading performance on zero-shot and vocie-design speech generation and general instruction-guided editing, toge",
+        "line_start": 577,
+        "line_end": 582,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex 해석 — 통합 모델 밖의 계약도 중요하다",
+    "body_ko": "이 보고서에서 실무적으로 눈에 띄는 부분은 모델의 폭넓은 능력과 그 능력을 정확하게 호출하는 인터페이스 사이의 간극이다. 전처리기는 요청을 지원 범위로 바꾸고 파라미터를 검증하며, 증류기는 분리 과제에 다른 손실을 적용한다. 따라서 시스템의 성능을 생성 본체 하나의 능력으로만 설명하면 중요한 조건을 빠뜨리게 된다. 에이전트 도구를 설계할 때도 자유로운 요청을 입력 계약으로 변환한 결과를 검증하고, 바꿀 대상과 보존할 대상을 명확히 하는 구조가 유용하다는 해석을 도출할 수 있다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 54,
+        "section_title": "Task-Routed Decoupled DMD.",
+        "source": "huggingface_markdown",
+        "excerpt": "We empirically observe that applying Decoupled DMD uniformly across tasks degrades multi-speaker and vocal separation, with some student outputs regressing toward the unprocessed mixture. We attribute this behavior to a distribution mismatch: re-noised erroneous separation outputs can fall outside the teacher’s training distribution, causing the teacher field to favor globally plausible but insufficiently separated audio. To preserve separation ability, we route separation examples to a supervised clean-prediction objective and exclude them from both sides of the DMD update.\n\nFor sample i with task label \\tau_{i}, let \\widehat{\\mathbf{z}}_{1,i} denote the student’s clean-endpoint prediction and \\mathbf{z}_{1,i} the ground-truth clean latent. The routed objectives are\n\n\\left(\\mathcal{L}_{\\theta}^{(i)},\\mathcal{L}_{\\phi}^{(i)}\\right)=\\begin{cases}\\left(\\left\\|\\widehat{\\mathbf{z}}_{1,i}-\\mathbf{z}_{1,i}\\right\\|_{2}^{2},0\\right),&\\tau_{i}\\in\\mathcal{S},\\\\[3.0pt]\n\\left(\\mathcal{L}_{\\mathrm{DMD}}^{(i)},\\mathcal{L}_{\\mathrm{fake}}^{(i)}\\right),&\\tau_{i}\\notin\\mathcal{S},\\end{cases}(16)\n\nwhe",
+        "line_start": 381,
+        "line_end": 391,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 58,
+        "section_title": "Task Routing and Instruction Rewriting.",
+        "source": "huggingface_markdown",
+        "excerpt": "Given a request q and optional input audio a, PE obtains an ASR transcript and language prediction when audio is available. The request, audio, and ASR context are then processed by a capable language model [[64](https://arxiv.org/html/2609.08936#bib.bib12), [9](https://arxiv.org/html/2609.08936#bib.bib28), [48](https://arxiv.org/html/2609.08936#bib.bib49)] to identify the target task and extract its arguments and control parameters. Audio-derived context helps resolve implicit references, distinguish operations with similar wording, and support duration estimation.\n\nThe extracted parameters are validated against the ranges represented during training. Colloquial or continuous descriptions of speaking rate, loudness, and pitch are mapped to supported discrete values, while invalid or unsupported requests are rejected before acoustic inference. PE then renders the validated request using a task-specific template or a curated instruction formulation. User-provided synthesis text and replacement content are preserved, while task descriptions may be lightly rewritten or expanded. Text no",
+        "line_start": 404,
+        "line_end": 409,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 78,
+        "section_title": "Limits of Native Free-Form Instruction Following.",
+        "source": "huggingface_markdown",
+        "excerpt": "We also explored an agent-based data pipeline modified from Audio-Oscar [[13](https://arxiv.org/html/2609.08936#bib.bib74)] for free-form audio-editing SFT pairs. Although this pipeline increased the linguistic diversity of editing instructions, it did not produce sufficiently robust generalization to arbitrary user requests. In practice, reaching the model’s capability ceiling still requires the Prompt Enhancer to identify the intended task, normalize control parameters, and rewrite the request toward the training distribution. A similar dependence on prompt rewriting is commonly observed in image, video, and audio-visual generation systems, indicating a broader gap between possessing a capability and invoking it reliably through unconstrained language. Improving native instruction grounding and compositional generalization, while reducing reliance on explicit task routing and prompt enhancement, remains an important direction for future work.",
+        "line_start": 573,
+        "line_end": 576,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "자유로운 조합 지시와 정성적 이전의 경계",
+      "body_ko": "중국어 악센트 편집에서 영어로의 이전이나 편집에서 생성으로의 능력 이전은 흥미로운 관찰이지만 포괄적 벤치마크를 대신하지 않는다. 자유로운 사용자 요청을 더 다양하게 만든 자료만으로 안정적인 일반화가 충분히 확보되지 않았다는 설명도 있다. 요청을 훈련 분포에 가까운 문장으로 다시 쓰는 전처리를 제거하면 실제 사용 성능이 달라질 수 있다. 따라서 지원 과제 목록의 길이보다 처음 보는 조합 요청에서 변경과 보존을 얼마나 정확하게 수행하는지가 남은 중요한 평가 문제다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 77,
+          "section_title": "Emergent Cross-Task and Cross-Lingual Transfer.",
+          "source": "huggingface_markdown",
+          "excerpt": "We qualitatively observe capabilities that are not explicitly represented by matched training tasks. First, our whisper data contains only normal-to-whisper or whisper-to-normal editing pairs. Nevertheless, the jointly trained model can also synthesize whispered speech directly from text and a style instruction, suggesting that a transformation learned through editing can transfer to generation. Second, our de-accenting supervision covers Chinese dialects and regional accents only, yet the model can reduce accents in English speech, including English spoken with Indian or Japanese accents, while largely preserving speaker identity. These observations are not substitutes for comprehensive benchmark evaluation, but they suggest that unified training can factorize certain acoustic transformations from the language and task through which they are supervised.",
+          "line_start": 569,
+          "line_end": 572,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 78,
+          "section_title": "Limits of Native Free-Form Instruction Following.",
+          "source": "huggingface_markdown",
+          "excerpt": "We also explored an agent-based data pipeline modified from Audio-Oscar [[13](https://arxiv.org/html/2609.08936#bib.bib74)] for free-form audio-editing SFT pairs. Although this pipeline increased the linguistic diversity of editing instructions, it did not produce sufficiently robust generalization to arbitrary user requests. In practice, reaching the model’s capability ceiling still requires the Prompt Enhancer to identify the intended task, normalize control parameters, and rewrite the request toward the training distribution. A similar dependence on prompt rewriting is commonly observed in image, video, and audio-visual generation systems, indicating a broader gap between possessing a capability and invoking it reliably through unconstrained language. Improving native instruction grounding and compositional generalization, while reducing reliance on explicit task routing and prompt enhancement, remains an important direction for future work.",
+          "line_start": 573,
+          "line_end": 576,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "자료 구성 — 유효 감독 시간의 의미",
+      "body_ko": "자료 규모는 지시와 음성의 조합 사례 및 유효 감독 시간으로 제시된다. 같은 화자의 서로 다른 발화를 참고와 목표로 짝지으면 원본 녹음 하나가 여러 학습 사례에 참여할 수 있다. 따라서 이 수치를 서로 독립적인 원본 녹음 시간으로 해석하면 안 된다. 교차 발화 구성은 같은 녹음의 앞뒤를 잘라 쓰는 방식보다 발화 내용과 화자 특성을 분리하도록 유도한다. 모델 사용자가 참고 발화의 정답 문장을 직접 준비하지 않아도 되는 인터페이스가 여기서 연결된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2 Data Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "As summarized in [Fig.3](https://arxiv.org/html/2609.08936#S2.F3 \"In 2 Data Construction ‣ AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing\"), we organize the pre-training corpus into five task families: speech generation, acoustic editing, paralinguistic editing, content editing, and enhancement and separation. Despite their different objectives, all tasks share a unified interface consisting of a natural-language instruction, optional input audio, and a target waveform. This formulation allows a single model to learn generation, restoration, separation, and editing from approximately 3.03 billion instruction–audio instances, with a total of 1.95 million hours of effective audio supervision.\n\n![Image 3: Refer to caption](https://arxiv.org/html/2609.08936v1/fig/pretrain_data_sunburst_hierarchical.png)\n\nFigure 3: Overview of the pre-training corpus. The inner ring groups tasks into five capability families, while the outer rings summarize their instruction-level operations. The surrounding panels illustrate representative tasks and their intend",
+          "line_start": 75,
+          "line_end": 82,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Zero-Shot TTS.",
+          "source": "huggingface_markdown",
+          "excerpt": "We build a large-scale bilingual corpus through a multi-stage curation pipeline. Source separation and speech enhancement are first applied to improve signal quality, followed by MOS-based quality filtering, speaker-identity verification, and cross-validation with multiple ASR systems to remove noisy or inconsistent utterances.\n\nConventional zero-shot TTS often requires both a reference utterance and its transcript, making deployment dependent on an additional ASR system. We instead formulate zero-shot TTS as transcript-free in-context learning. For a speaker with n distinct utterances, we enumerate all C_{n}^{2} unordered pairs and assign each utterance in a pair once as the acoustic prompt and once as the synthesis target, yielding n\\times(n-1) bidirectional training instances. Each instance contains only the prompt speech and target text; the prompt transcript is never provided. At inference time, the model can therefore clone a speaker from either a complete reference utterance or a randomly cropped segment without requiring a transcription.",
+          "line_start": 87,
+          "line_end": 92,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2 Data Construction",
+      "display_title_ko": "자료 구성 — 유효 감독 시간의 의미"
+    },
+    {
+      "title": "의미 조건 — 여러 층의 표현 결합",
+      "body_ko": "깊이가 다른 언어 모델 층은 같은 입력에서도 서로 다른 수준의 정보를 보유할 수 있다. AuK는 각 층 표현의 크기를 정규화하고 학습 가능한 스칼라로 가중 합을 만든다. 이는 특정 층이 모든 음성 과제에 최적이라는 가정을 피하려는 설계다. 인코더 전체를 다시 학습하는 것이 아니라 고정된 표현을 어떻게 조합할지를 학습한다는 점을 구분해야 한다. 의미 조건이 만들어진 뒤에도 참고 음향 잠재표현은 별도의 경로로 생성 본체에 전달된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3.2 MLLM Semantic Condition",
+          "source": "huggingface_markdown",
+          "excerpt": "A fixed output layer of a multimodal language model may not provide optimal conditioning across diverse audio generation and editing tasks, since representations at different depths capture complementary linguistic, acoustic, and cross-modal cues. To retain this information, AuK uses Qwen2.5-Omni [[69](https://arxiv.org/html/2609.08936#bib.bib5)] as its semantic encoder and aggregates its layer-wise hidden states.\n\nLet \\mathbf{t} denote the tokenized user instruction and \\mathcal{E}_{\\mathrm{aud}}(\\mathbf{x}_{\\mathrm{ref}}) denote the audio encoder extracted from an optional reference waveform. The hidden state at MLLM layer \\ell is\n\n\\mathbf{h}^{(\\ell)}=\\begin{cases}\\operatorname{MLLM}^{(\\ell)}\\!\\left(\\mathbf{t},\\mathcal{E}_{\\mathrm{aud}}(\\mathbf{x}_{\\mathrm{ref}})\\right),&\\text{with reference audio},\\\\\n\\operatorname{MLLM}^{(\\ell)}(\\mathbf{t}),&\\text{otherwise}.\\end{cases}(1)\n\nThus, audio-conditioned tasks encode the instruction and reference audio jointly, whereas text-only tasks derive their semantic representation solely from the instruction.\n\nThe layer-wise representations are ag",
+          "line_start": 177,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 23,
+      "section_title": "3.2 MLLM Semantic Condition",
+      "display_title_ko": "의미 조건 — 여러 층의 표현 결합"
+    },
+    {
+      "title": "음향 표현 — 압축과 복원은 별도 학습",
+      "body_ko": "음향 자동인코더는 파형을 낮은 시간 해상도의 잠재열로 압축하고 다시 파형으로 복원한다. 생성 본체가 파형의 모든 샘플을 직접 예측할 필요를 줄이는 역할이다. 학습 중 잠재분포를 정규화하는 흐름 모듈은 참고 음향 조건과 최종 복원에 사용하는 본래 잠재공간과 구분된다. 또한 디코더의 인과 구조가 곧 전체 시스템의 실시간 스트리밍을 보장하지는 않는다. 앞단 의미 처리와 목표 길이 추정, 반복 잠재 생성의 비용도 포함해 판단해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "3.3 VAE Acoustic Condition and Reconstruction",
+          "source": "huggingface_markdown",
+          "excerpt": "We employ a flow-augmented audio VAE [[77](https://arxiv.org/html/2609.08936#bib.bib8)] to provide a shared latent space for reference-audio conditioning and waveform reconstruction. Its non-causal encoder \\mathcal{E}_{\\mathrm{enc}} maps a 24 kHz waveform to a sequence of 64-dimensional latents at 50 Hz, while its causal decoder \\mathcal{E}_{\\mathrm{dec}} maps a latent sequence back to audio. A normalizing flow regularizes the latent distribution during VAE training.\n\nFor a reference waveform \\mathbf{x}_{\\mathrm{ref}}, the encoder produces posterior parameters and a latent sample\n\n(\\boldsymbol{\\mu}_{\\mathrm{ref}},\\log\\boldsymbol{\\sigma}_{\\mathrm{ref}})=\\mathcal{E}_{\\mathrm{enc}}(\\mathbf{x}_{\\mathrm{ref}}),\\qquad\\mathbf{z}_{\\mathrm{ref}}=\\boldsymbol{\\mu}_{\\mathrm{ref}}+\\boldsymbol{\\epsilon}\\odot\\boldsymbol{\\sigma}_{\\mathrm{ref}},\\quad\\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}).(3)\n\nThe acoustic condition is the VAE-encoder latent itself:\n\n\\mathbf{c}_{\\mathrm{ac}}=\\begin{cases}\\mathbf{z}_{\\mathrm{ref}},&\\text{if reference audio is available},\\\\\n\\varnothing,&\\text{otherw",
+          "line_start": 194,
+          "line_end": 208,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 31,
+          "section_title": "Architecture Configuration.",
+          "source": "huggingface_markdown",
+          "excerpt": "The AuK-VAE operates on 24 kHz mono waveforms. The encoder first projects the waveform to 12 channels with a convolution of kernel size 3, followed by six downsampling blocks with strides (2,2,2,3,4,5) and channel widths 12\\rightarrow 24\\rightarrow 48\\rightarrow 96\\rightarrow 192\\rightarrow 384\\rightarrow 768. Each block contains a strided convolution whose kernel size is twice its stride, six residual units with kernel size 3 and dilation rates (1,2,4,8,16,32), and a final LeakyReLU activation. A final convolution with kernel size 3 produces 128 channels, which parameterize a 64-dimensional posterior mean and log standard deviation. The overall downsampling factor is 480, yielding a latent frame rate of 50 Hz. All encoder convolutions use weight normalization.\n\nA normalizing flow \\mathcal{F}, composed of four residual coupling layers interleaved with channel flips, maps the posterior sample \\mathbf{z} to \\mathbf{z}_{p}=\\mathcal{F}(\\mathbf{z}) for latent regularization. The flow is used only during VAE training; acoustic conditioning and waveform reconstruction operate in the origina",
+          "line_start": 243,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 24,
+      "section_title": "3.3 VAE Acoustic Condition and Reconstruction",
+      "display_title_ko": "음향 표현 — 압축과 복원은 별도 학습"
+    },
+    {
+      "title": "선호 학습 — 판정 단계와 그룹 정규화",
+      "body_ko": "사람은 같은 요청으로 생성한 후보들을 실패, 일부 수행, 성공이라는 순서 있는 단계로 평가한다. 모든 후보가 같은 평가를 받으면 상대적 선호 신호가 없어 제외한다. 서로 다른 판정 단계 사이의 비교를 먼저 평균하고 그 관계들을 가중 결합해 후보 수가 많은 그룹이 무조건 더 큰 영향을 주지 않게 한다. 여기서 선호 데이터의 크기만큼 중요한 것은 어떤 차이를 학습 신호로 취급하는지다. 지각적 자연스러움과 편집 달성도는 자동 인식 점수 하나로 대체하기 어렵다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 43,
+          "section_title": "Human Preference Data.",
+          "source": "huggingface_markdown",
+          "excerpt": "Editing tasks are judged by more subjective criteria than generation tasks. Whether a result is acceptable often depends on hard-to-quantify judgments of naturalness, degree of transformation, and contextual appropriateness, unlike the content correctness and speaker similarity in speech generation, which can be reliably measured by a single automatic metric. Moreover, for the diverse set of editing tasks we cover, neither a sufficiently broad preference dataset nor a ready-made reward model exists. We therefore collect human feedback directly and optimize editing behavior with preference learning.\n\nFor each editing instruction, we sample 10 or 20 candidate outputs from the pre-trained model. Annotators rate each candidate on a three-level ordinal scale s_{i}\\in\\{0,1,2\\}, corresponding to failure, partial completion, and successful completion. Groups in which all 20 candidates receive the same rating are discarded because they provide no preference signal. After filtering the dataset contains 818 informative groups and 9{,}080 rated candidates.",
+          "line_start": 315,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Ordinal Listwise Objective.",
+          "source": "huggingface_markdown",
+          "excerpt": "We optimize the ordinal feedback with the listwise formulation of LiPO [[42](https://arxiv.org/html/2609.08936#bib.bib37)], where R_{i}^{\\mathrm{pref}} is the implicit preference score defined above. Let \\mathcal{I}_{q}^{+} and \\mathcal{I}_{q}^{-} denote the higher- and lower-rated candidate sets for relation q\\in\\{1\\succ 0,2\\succ 0,2\\succ 1\\}, and let \\Delta R_{ij}=R_{i}^{\\mathrm{pref}}-R_{j}^{\\mathrm{pref}} for a pair (i,j). Each preference pair is penalized by a label-smoothed logistic loss (\\epsilon=0.05), reduced in two levels: first averaged within each relation, then combined across relations with confidence weights:\n\n\\mathcal{L}_{q}=\\frac{1}{|\\mathcal{I}_{q}^{+}||\\mathcal{I}_{q}^{-}|}\\sum_{i\\in\\mathcal{I}_{q}^{+}}\\sum_{j\\in\\mathcal{I}_{q}^{-}}\\ell(\\Delta R_{ij}),\\qquad\\mathcal{L}_{g}=\\frac{\\sum_{q\\in\\mathcal{A}_{g}}\\omega_{q}\\mathcal{L}_{q}}{\\sum_{q\\in\\mathcal{A}_{g}}\\omega_{q}},(12)\n\nwhere \\mathcal{A}_{g} is the set of rating relations present in group g, \\omega_{2\\succ 0}=1, and the other relation weights are 0.5. This two-level reduction makes the contribution of a group d",
+          "line_start": 325,
+          "line_end": 332,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 43,
+      "section_title": "Human Preference Data.",
+      "display_title_ko": "선호 학습 — 판정 단계와 그룹 정규화"
+    },
+    {
+      "title": "보상 설계 — 화자 유사도로 내용 오류를 보상하지 않는다",
+      "body_ko": "발화 내용이 잘못됐는데 목소리만 비슷한 출력은 음성 복제 과제를 제대로 수행한 결과가 아니다. 저자들은 내용 보상과 화자 보상을 계산하는 집단을 다르게 구성해 이런 보상 우회 경로를 줄인다. 동음어 때문에 발생하는 인식기 오류와 실제 발음 실패도 구분한다. 이는 자동 보상이 정답의 완전한 대리물이 아니라 측정기의 성질을 고려해 설계해야 하는 도구임을 보여준다. 보상 값이 높다는 사실을 사람이 들었을 때 모든 측면이 좋아졌다는 뜻으로 해석하지 않아야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "Reward Design.",
+          "source": "huggingface_markdown",
+          "excerpt": "To prevent high speaker similarity from compensating for incorrect content,",
+          "line_start": 345,
+          "line_end": 362,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 49,
+      "section_title": "Reward Design.",
+      "display_title_ko": "보상 설계 — 화자 유사도로 내용 오류를 보상하지 않는다"
+    },
+    {
+      "title": "작업별 증류 — 분포 일치의 실패를 감독 신호로 보정",
+      "body_ko": "분리 출력에 오류가 남은 상태를 다시 잡음화하면 교사가 학습한 조건부 분포 밖에 놓일 수 있다는 것이 저자의 설명이다. 이때 교사의 방향은 분리가 덜 돼도 전체적으로 그럴듯한 소리를 선호할 수 있다. 분리 자료에 대해서는 깨끗한 정답 잠재표현을 직접 맞추고 분포 증류와 가짜 점수 학습 양쪽에서 제외한다. 따라서 모든 과제에 하나의 증류 목적을 그대로 적용하는 방식보다 자료의 의미에 맞춘 경로 선택이 필요했다. 이는 실험에서 관찰한 현상과 이를 설명하는 저자의 해석을 함께 제시한 부분이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "Task-Routed Decoupled DMD.",
+          "source": "huggingface_markdown",
+          "excerpt": "We empirically observe that applying Decoupled DMD uniformly across tasks degrades multi-speaker and vocal separation, with some student outputs regressing toward the unprocessed mixture. We attribute this behavior to a distribution mismatch: re-noised erroneous separation outputs can fall outside the teacher’s training distribution, causing the teacher field to favor globally plausible but insufficiently separated audio. To preserve separation ability, we route separation examples to a supervised clean-prediction objective and exclude them from both sides of the DMD update.\n\nFor sample i with task label \\tau_{i}, let \\widehat{\\mathbf{z}}_{1,i} denote the student’s clean-endpoint prediction and \\mathbf{z}_{1,i} the ground-truth clean latent. The routed objectives are\n\n\\left(\\mathcal{L}_{\\theta}^{(i)},\\mathcal{L}_{\\phi}^{(i)}\\right)=\\begin{cases}\\left(\\left\\|\\widehat{\\mathbf{z}}_{1,i}-\\mathbf{z}_{1,i}\\right\\|_{2}^{2},0\\right),&\\tau_{i}\\in\\mathcal{S},\\\\[3.0pt]\n\\left(\\mathcal{L}_{\\mathrm{DMD}}^{(i)},\\mathcal{L}_{\\mathrm{fake}}^{(i)}\\right),&\\tau_{i}\\notin\\mathcal{S},\\end{cases}(16)\n\nwhe",
+          "line_start": 381,
+          "line_end": 391,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 54,
+      "section_title": "Task-Routed Decoupled DMD.",
+      "display_title_ko": "작업별 증류 — 분포 일치의 실패를 감독 신호로 보정"
+    },
+    {
+      "title": "추론 — 전처리와 생성기의 경계",
+      "body_ko": "자유로운 요청은 작업 분류, 인자 추출, 지원 범위 검증과 문장 재작성 단계를 거친다. 원래 사용자가 말하게 하거나 교체하려는 내용은 보존하면서 작업 설명을 모델이 학습한 형식에 가깝게 만든다. 이후 목표 길이를 추정하고 그 길이의 잡음 잠재열에서 생성을 시작한다. 이미 지원 형식에 맞는 요청은 전처리를 건너뛸 수 있다. 따라서 자연어 인터페이스를 지원한다는 말과 어떤 문장이든 본 모델이 직접 정확히 이해한다는 말은 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 56,
+          "section_title": "6 Model Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "The inference pipeline contains two stages. For free-form user requests, a Prompt Enhancer (PE) identifies the task, rewrites the request into a model-oriented instruction, prepares optional input audio, and estimates the output duration. The resulting instruction and optional audio context are then passed to AuK for conditional flow sampling. Canonical instructions that already follow the supported format can bypass PE and be provided directly to the model.",
+          "line_start": 396,
+          "line_end": 399,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 58,
+          "section_title": "Task Routing and Instruction Rewriting.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given a request q and optional input audio a, PE obtains an ASR transcript and language prediction when audio is available. The request, audio, and ASR context are then processed by a capable language model [[64](https://arxiv.org/html/2609.08936#bib.bib12), [9](https://arxiv.org/html/2609.08936#bib.bib28), [48](https://arxiv.org/html/2609.08936#bib.bib49)] to identify the target task and extract its arguments and control parameters. Audio-derived context helps resolve implicit references, distinguish operations with similar wording, and support duration estimation.\n\nThe extracted parameters are validated against the ranges represented during training. Colloquial or continuous descriptions of speaking rate, loudness, and pitch are mapped to supported discrete values, while invalid or unsupported requests are rejected before acoustic inference. PE then renders the validated request using a task-specific template or a curated instruction formulation. User-provided synthesis text and replacement content are preserved, while task descriptions may be lightly rewritten or expanded. Text no",
+          "line_start": 404,
+          "line_end": 409,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 60,
+          "section_title": "6.2 Inference Strategy and Configuration",
+          "source": "huggingface_markdown",
+          "excerpt": "When input audio is provided, it is converted to mono, resampled to 24 kHz, and encoded by the VAE as an acoustic reference. In parallel, the MLLM jointly processes the enhanced instruction and input audio to construct the semantic condition. For text-only generation, the semantic condition is derived from the instruction alone and no acoustic reference is used. The estimated duration determines the target latent length at the VAE rate of 50 Hz. Sampling starts from Gaussian noise of this length, and the generated latent is decoded by the VAE into the output waveform.\n\nAll evaluation-time settings for AuK and AuK-Flash are consolidated in [Tab.2](https://arxiv.org/html/2609.08936#S6.T2 \"In 6.2 Inference Strategy and Configuration ‣ 6 Model Inference ‣ AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing\"). Both variants use the same prompt enhancement, audio preparation, duration estimation, latent representation, and VAE decoder. The full model uses its EMA checkpoint with classifier-free guidance, whereas the Flash variant uses the task-routed d",
+          "line_start": 423,
+          "line_end": 432,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 56,
+      "section_title": "6 Model Inference",
+      "display_title_ko": "추론 — 전처리와 생성기의 경계"
+    },
+    {
+      "title": "결과 해석 — 평균 성공과 전부 성공은 다르다",
+      "body_ko": "편집 평가의 평균 지시 이행 비율과 변경 외 속성 보존 비율은 각각 어느 정도 자주 조건을 만족하는지 보여준다. 반면 완전 일치 비율은 한 사례의 모든 조건을 동시에 통과해야 올라간다. 여러 평균 점수가 좋아도 완전 성공은 낮을 수 있으며 본 모델과 증류 모델의 순위도 지표마다 달라진다. 편집 도구를 실제로 사용할 때는 바꾸려는 항목이 수정됐는지와 다른 항목이 보존됐는지를 같은 사례에서 함께 확인하는 평가가 중요하다는 점을 이 결과가 드러낸다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 68,
+          "section_title": "MMAE-Speech.",
+          "source": "huggingface_markdown",
+          "excerpt": "IFR measures the average success rate on instruction-following rubrics, CR measures consistency on attributes unrelated to the requested edit, and EMR is the percentage of samples that satisfy all instruction-following and consistency rubrics. AuK achieves the highest IFR and CR scores, reaching 48.23% and 88.11%, respectively, while AuK-Flash achieves the highest EMR of 13.85%. Relative to Step-Audio-EditX [[73](https://arxiv.org/html/2609.08936#bib.bib48)], the strongest prior baseline on IFR and CR, AuK improves the two metrics by 4.71 and 10.84 percentage points, respectively. Relative to Ming-UniAudio [[72](https://arxiv.org/html/2609.08936#bib.bib47)], AuK-Flash improves EMR from 7.04% to 13.85%. These results show that the full model performs better on average instruction following and preservation, while the Flash variant more frequently satisfies all evaluation rubrics simultaneously.",
+          "line_start": 529,
+          "line_end": 532,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 68,
+      "section_title": "MMAE-Speech.",
+      "display_title_ko": "결과 해석 — 평균 성공과 전부 성공은 다르다"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "변분 자동인코더",
+      "explanation_ko": "입력을 확률적인 잠재표현으로 압축하고 다시 복원하도록 학습하는 모델이다. 생성기는 이 압축 공간에서 움직여 파형 전체를 직접 예측하는 부담을 줄일 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "분류기 없는 유도",
+      "explanation_ko": "조건을 준 예측과 조건 없는 예측을 조합해 요청을 더 강하게 따르게 하는 기법이다. 조건 이행이 개선될 수 있지만 추가 추론 비용과 과도한 유도의 부작용을 함께 고려해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "단어 오류율",
+      "explanation_ko": "인식한 문장이 정답 문장과 얼마나 다른지 삽입·삭제·대체 오류로 평가한 비율이다. 사용한 음성 인식기가 달라지거나 언어별 단위가 달라지면 해석 조건도 달라진다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "왜 분리 자료는 다른 증류 경로를 사용하는가",
+      "answer_ko": "그럴듯한 전체 음성 분포를 따르는 것과 입력에서 지정한 음원만 정확하게 남기는 것이 충돌할 수 있기 때문이다."
+    },
+    {
+      "question_ko": "참고 문장 없이 복제한다는 의미",
+      "answer_ko": "사용자가 참고 음성의 전사문을 제공할 필요가 없다는 뜻이다. 전체 추론 전처리에서 내부 음성 인식이 전혀 없다는 뜻은 아니다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "task-routed-audio-distillation",
+      "name": "Task-routed audio distillation",
+      "reason_ko": "AuK-Flash가 분리 과제를 감독 회귀로 분기해 적은 단계 추론에서도 작업 충실도를 유지하려는 이유를 설명한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "원 모델 학습과 실험을 재현하지 않았다.",
+    "교차 언어·과제 이전의 일부 관찰은 정성적이다.",
+    "자유로운 조합 지시에 대한 일반화는 미완성이다."
+  ]
+}

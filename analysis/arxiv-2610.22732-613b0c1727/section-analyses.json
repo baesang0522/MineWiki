@@ -1,0 +1,205 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 10,
+          "section_title": "Proposal and evidence collection.",
+          "summary_ko": "마이크로 스킬은 긴 경험담이 아니라 실행 가능한 상황 판별과 짝지어진 운영 지침이야. 범위 검출기는 이번 작업이 지침의 적용 상황을 실제로 겪었는지 확인하고, 반증 검출기는 그 지침과 충돌하는 실행 결과를 찾으며, 필요 검출기는 지침이 막으려던 낭비가 있었거나 관련 사실을 사용했는지 확인해. 예를 들어 특정 패키지가 설치돼 있다는 지침은 그 패키지를 전혀 쓰지 않은 작업에서 검증됐다고 볼 수 없어. 범위에 들어온 작업에서 가져오기 오류가 발생하면 반증이고, 이미 설치된 패키지를 다시 설치했다면 필요성을 보여주는 기록이 돼. 이 분리는 자주 등장한다는 것과 사실이라는 것, 사실이라는 것과 보여줄 가치가 있다는 것을 혼동하지 않기 위해 필요해. 검출 규칙은 실제 명령과 출력을 읽으므로 제안 모델의 자신감만으로 활성 상태가 되지 않아.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "Proposal and evidence collection.",
+              "source": "huggingface_markdown",
+              "excerpt": "The controller periodically condenses a bounded window of completed trajectories into compact digests of operational evidence, such as command templates, test invocations, edited file names, and encountered errors. From these digests, an LLM _proposer_ drafts a few candidate micro-skills; its tokens, like those of the controller’s other LLM calls, are charged to the task that triggers the call. Each candidate f pairs a simple operational instruction with executable detectors, which are regular expressions or built-in predicates that test the skill against the actual task trajectory. After each task \\tau_{i}, the controller runs these detectors on the shell commands and outputs in its trajectory \\xi_{i}. A _scope_ detector checks whether \\xi_{i}_exercises_ the skill, that is, whether the situation it addresses arose at all; a skill on reproducing issues, for example, is exercised only if the agent attempts to write a reproduction script. An exercised task _contradicts_ the skill if it shows the instruction was wrong, such as an import error for a package the skill says is installed, a",
+              "line_start": 93,
+              "line_end": 96,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "Activation and retirement.",
+          "summary_ko": "후보 지침은 수정 파일이 겹치지 않는 여러 작업에서 확인돼야 활성화될 수 있어. 같은 문제를 반복한 사례만 모으면 특정 이슈의 우연한 해결책을 저장소 전체 규칙으로 잘못 일반화할 수 있기 때문이야. 필요성이 낮아진 확인된 스킬은 일단 숨길 수 있고, 반증이 쌓여 지지도가 무너진 스킬은 폐기돼. 오래된 긍정 기록의 영향은 감쇠하며 반증에는 더 큰 가중치를 줘서 틀린 지침이 매번 비용을 만들지 않게 해. 같은 식별자로 폐기한 스킬을 되살리지 않더라도 새로운 증거에서 새 후보를 제안할 수 있으므로 복구 가능성을 완전히 막지는 않아. 여기서 보수적인 폐기가 유리하다는 설명은 저자의 비용 설계 판단이야. 모든 환경에서 같은 감쇠 계수와 벌점이 최적이라는 이론적 보장으로 읽으면 안 돼.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "Activation and retirement.",
+              "source": "huggingface_markdown",
+              "excerpt": "A candidate is activated, entering \\Delta P_{i}, only while two conditions hold. It must have been confirmed on several tasks whose edited file sets do not overlap, so that its evidence reflects repository-level rather than issue-local recurrence. Its need rate, the fraction of exercising trajectories that needed it, must also stay at or above a threshold. The first condition asks whether a skill is reliable, the second whether repeatedly presenting it is worthwhile. The support of f at task i is\n\nq_{i}(f)=\\sum_{j<i}\\gamma^{\\,i-j}\\Bigl(\\bm{1}[\\xi_{j}\\ \\text{confirms}\\ f]-\\lambda\\,\\bm{1}[\\xi_{j}\\ \\text{contradicts}\\ f]\\Bigr),(2)\n\nwhere \\bm{1}[\\cdot] is the indicator, the decay \\gamma<1 discounts older evidence, and the weight \\lambda>1 lets one contradiction outweigh one confirmation. A skill that has met the confirmation condition retires once q_{i}(f)<0, and its identifier is never activated again. The asymmetry is deliberate, because the two errors are not symmetric in cost: a skill that should have been retired is re-billed on every later prefix, whereas a skill retired too eagerl",
+              "line_start": 97,
+              "line_end": 104,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.2 Meta-strategy II: Tool Pruning",
+          "summary_ko": "도구는 호출할 때만 비용을 만드는 것이 아니라 설명과 입력 형식이 모델 문맥에 들어갈 때도 비용을 만들 수 있어. 그래서 한동안 호출되지 않은 도구와 현재 작업에 불필요하다고 판단한 도구를 제외해 제공 목록을 줄여. 다만 파일 읽기·수정과 셸 실행처럼 작업의 기본 능력을 이루는 도구는 유지해. 관련성을 판단하는 모델에는 저장소의 이슈나 수정 링크를 가려서 특정 정답 경로가 판단을 오염시키지 않도록 해. 제거 기준이 완벽하지 않으므로 일정 간격으로 전체 목록을 복원해 재점검하고, 그때 실제 호출된 도구는 다시 가리지 않아. 이는 과거의 미사용을 영구적인 무용성으로 취급하지 않는 설계야. 실제 적용에서는 도구가 보이지 않아 호출되지 않은 상황과, 보여줬는데도 쓸모없었던 상황을 구별하는 관찰 기회가 필요하다는 점을 배울 수 있어.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "3.2 Meta-strategy II: Tool Pruning",
+              "source": "huggingface_markdown",
+              "excerpt": "Tool pruning reduces the recurring cost of the agent’s tool interface by omitting schemas unlikely to help with the current task. The controller always retains core tools for shell execution and file reading, writing, and editing. Other tools are removed after a fixed number of consecutive completed tasks have left them uncalled. In addition, an LLM judge assesses the relevance of each never-called tool not yet removed, using the tool’s description and the description of \\tau_{i}, in which links to the repository’s pull requests, issues, commits, and files are masked. A tool is removed when it meets the unused-history criterion or the judge deems it irrelevant; the remaining tools form \\mathcal{U}_{i} and are loaded for task \\tau_{i}. To recover from mistaken exclusions, the controller periodically restores the full tool catalog for a re-audit. A tool called during a re-audit is never masked again, since only never-called tools are masked.",
+              "line_start": 105,
+              "line_end": 108,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 상세 분석 범위는 section_summaries에 명시된 절이다. 참고문헌은 인용 목록이며 독립 검증하지 않았다."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 13,
+          "section_title": "3.3 Meta-strategy III: Failure-loop Intervention",
+          "summary_ko": "이전 성공 작업의 턴 수 분포에서 높은 분위수에 여유를 붙여 예산을 정해. 이 값은 자동 종료 시각이 아니라 비정상적으로 긴 실행을 검토하는 참고선이야. 오류 첫 줄의 반복과 오류 출력의 밀도 같은 저렴한 규칙 검사를 먼저 수행하고, 의심되는 경우에만 최근 행동 요약을 판단 모델에 보내. 막혔다는 판단이 확실하면 방향 전환을 먼저 시도하고 같은 실패가 반복될 때 종료를 고려해. 생산적이거나 불확실한 경우에는 기준 예산을 넘어 계속하도록 허용하지만, 별도의 강제 종료 조건도 존재해. 따라서 이 장치는 실패를 완벽히 예언하는 분류기가 아니라 비용과 복구 가능성 사이의 운영 정책이야. 긴 실행을 모두 낭비로 보는 것도 틀리고, 오류가 반복된다고 계속 무제한 실행하는 것도 실제 비용 관리에는 적절하지 않다는 긴장을 드러내.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "3.3 Meta-strategy III: Failure-loop Intervention",
+              "source": "huggingface_markdown",
+              "excerpt": "The controller also derives a repository-specific turn budget from prior trajectories. Let |\\xi_{j}| denote the number of turns in trajectory \\xi_{j}, and let y_{j}\\in\\{0,1\\} indicate whether task \\tau_{j} succeeded. Let Q_{p} denote the empirical p-th percentile of the turn counts of successful prior tasks. The budget for \\tau_{i} is\n\nB_{i}=\\beta\\cdot Q_{p}\\bigl(\\{|\\xi_{j}|:j<i,\\ y_{j}=1\\}\\bigr),(3)\n\nwith p high and a margin \\beta>1. Here y_{j} comes from the benchmark grader, but in realistic settings any comparable success signal can be used. The budget is a reference for identifying unusually long trajectories, not by itself a stopping point. After each tool call, a rule-based check looks for repeated failure signatures, dense error output, or a trajectory that has exceeded B_{i}, without making a model call. When triggered, an LLM judge reviews a compact digest of recent actions and running counters, including commands, edited file names, and error signatures, to distinguish an unproductive loop from a difficult task that is still progressing. A confident stuck verdict first red",
+              "line_start": 109,
+              "line_end": 118,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            },
+            {
+              "section_order": 13,
+              "section_title": "3.3 Meta-strategy III: Failure-loop Intervention",
+              "source": "huggingface_markdown",
+              "excerpt": "When triggered, an LLM judge reviews a compact digest of recent actions and running counters, including commands, edited file names, and error signatures, to distinguish an unproductive loop from a difficult task that is still progressing. A confident stuck verdict first redirects the agent with a summary of its recent actions and a request to try a different approach. If the failure pattern recurs and the judge again finds the agent stuck, the controller terminates the rollout. Productive or uncertain verdicts let it continue past B_{i}, up to the forced stop below. As a backstop that the judge cannot veto, a forced stop ends the rollout once it reaches \\kappa B_{i} turns, for a fixed \\kappa>1, provided a strict stall rule holds: edit churn, dense errors, and a repeated failure signature at once ([Appendix F](https://arxiv.org/html/2610.22732#A6 \"Appendix F Additional Meta-strategy Details ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")).\n\n[Appendix C](https://arxiv.org/html/2610.22732#A3 \"Appendix C Controller Configuration ‣ TokenEconomizer: Experie",
+              "line_start": 109,
+              "line_end": 118,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        },
+        {
+          "section_order": 18,
+          "section_title": "4.2 SWE-Bench Results",
+          "summary_ko": "보고된 평균 비용 절감은 제어기의 추가 호출을 포함한 캐시 인지 비용 기준이야. 단순한 출력 토큰 감소와 혼동하면 안 되고, 성공률이 조금 내려간 설정도 있다는 점을 함께 봐야 해. 저자들은 추론 강도를 낮추는 비교군보다 비용과 성공 사이의 균형이 유리한 점들을 제시하지만, 모든 설정에서 성공률이 반드시 상승했다고 주장하지는 않아. 같은 작업과 같은 기본 실행을 기준으로 상대 비용 변화를 비교하며 성공률은 절대 비율로 읽어야 해. 고정 전략과의 조합이 추가 이득을 줄 수 있다는 결과도 있으나, 그 사실이 다른 저장소에서도 조합의 효과가 단순 합산된다는 뜻은 아니야. 정책들이 같은 낭비를 줄이면 서로 중복될 수 있고, 추가 문맥이 또 다른 비용을 만들 수 있으므로 조합 전체를 다시 평가해야 해.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "4.2 SWE-Bench Results",
+              "source": "huggingface_markdown",
+              "excerpt": "[Table 1](https://arxiv.org/html/2610.22732#S4.T1 \"In 4.2 SWE-Bench Results ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") shows that TokenEconomizer alone reduces mean cache-aware cost by 18.4–30.9% across all five settings. Pass@1 improves in four settings and only falls by 1.0 percentage point on Opus 4.8. Lowered reasoning effort instead reduces Pass@1 by 1.8–10.3 percentage points, and RTK or RepoMap alone saves inconsistently. TokenEconomizer can also be combined with either: both combinations reduce cost in all five settings, and on Claude Code with Opus 4.8, adding RTK raises the saving from 30.9% to 33.2% with Pass@1 above default.\n\nTable 1: SWE-Bench cost and Pass@1 by method. Cost is the paired relative change from high-effort default execution and includes all controller overhead; Pass@1 is the absolute rate. Every setting runs the full six-repository set with three seeds. All values are percentages; subscripts give the standard deviation across the three seeds. Bold marks, per setting, the highest Pass@1 and the lowest cos",
+              "line_start": 133,
+              "line_end": 144,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            },
+            {
+              "section_order": 17,
+              "section_title": "Evaluation metrics.",
+              "source": "huggingface_markdown",
+              "excerpt": "Our quality metric is Pass@1 under the official grader on SWE-Bench, cumulative Pass@2 on Web-Bench, as recommended by the original benchmark, and detection F1 on the security benchmarks (more details are included in [Appendix D](https://arxiv.org/html/2610.22732#A4 \"Appendix D Task and Stream Selection ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")); efficiency is mean cache-aware cost ([Appendix E](https://arxiv.org/html/2610.22732#A5 \"Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\"), [Eq.4](https://arxiv.org/html/2610.22732#A5.E4 \"In Cost attribution and objective. ‣ Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")), which charges every auxiliary controller call to the task that triggered it. [Appendix C](https://arxiv.org/html/2610.22732#A3 \"Appendix C Controller Configuration ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") lists the controller co",
+              "line_start": 129,
+              "line_end": 132,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        },
+        {
+          "section_order": 21,
+          "section_title": "Savings accumulate over the task stream.",
+          "summary_ko": "경험 기반 제어는 처음에 활용할 이력이 없으므로 관찰과 제안 비용이 절감보다 클 수 있어. 논문에서 저장소별 누적 비용을 따로 그린 이유는 충분한 작업 뒤의 평균만 보면 이 초기 부담을 놓치기 때문이야. 단발성 작업 사용자와 같은 저장소를 계속 관리하는 사용자의 이득이 달라질 수 있다는 의미야. 결과에서는 일부 초기 구간에 비용 증가가 있었고 작업이 쌓이면서 누적 절감으로 전환됐어. 이를 모든 프로젝트에서 일정 작업 수가 지나면 손익분기를 넘는다는 보편 법칙으로 해석하면 안 돼. 재사용할 구조가 적거나 저장소가 계속 크게 바뀌는 경우에는 학습한 지침이 빨리 낡아 비용을 회수하지 못할 수 있어. 논문이 측정한 시간순 흐름과 실제 팀의 개발 흐름이 얼마나 비슷한지 확인하는 것이 도입 판단의 출발점이야.",
+          "evidence": [
+            {
+              "section_order": 21,
+              "section_title": "Savings accumulate over the task stream.",
+              "source": "huggingface_markdown",
+              "excerpt": "TokenEconomizer begins each repository without prior traces, so its benefit may take several tasks to emerge. [Fig.5(b)](https://arxiv.org/html/2610.22732#S4.F5.sf2 \"In Fig. 5 ‣ 4.2 SWE-Bench Results ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") plots the cumulative cost change of TokenEconomizer (without integrations) relative to default execution within each repository, averaged over the two Claude Code settings. All repositories except xarray initially cost more under TokenEconomizer, but all become cheaper by the sixth task and remain cheaper thereafter, ending with cumulative savings of 16.9–32.0%.",
+              "line_start": 153,
+              "line_end": 156,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "4.3 Generalization to Diverse Task Structures",
+          "summary_ko": "웹 개발은 같은 프로젝트의 상태가 이어지므로 운영 지식을 재사용할 여지가 있어. 반면 보안 감사 실험에서는 매번 다른 저장소를 조사하므로 저장소별 스킬을 다음 동일 환경에 적용할 기회가 없어 해당 기능을 비활성화해. 남은 도구 제어와 실패 개입은 공통 감사 절차의 반복성에 기대어 작동해. 이 차이를 무시하고 모든 벤치마크에서 똑같은 구성으로 전이됐다고 적으면 연구 내용을 왜곡하게 돼. 취약점 감사처럼 실행이 짧은 작업은 제거할 낭비 자체가 적어 절감 여지도 작았어. 다른 분야로 옮길 때 중요한 것은 분야 이름보다 과거 경험의 어느 부분이 다시 쓰이는가라는 구조적 질문이야. 또한 감사 비용 감소는 취약점 판별의 신뢰성이 무조건 높아졌다는 뜻이 아니며 탐지 품질 지표를 별도로 확인해야 해.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "4.3 Generalization to Diverse Task Structures",
+              "source": "huggingface_markdown",
+              "excerpt": "To assess generalization beyond SWE-Bench, we evaluate TokenEconomizer on sequential web development (Web-Bench) and two security-auditing benchmarks (CredData and ReposVul). Web-Bench typically involves smaller codebases and workspaces than SWE-Bench, but its tasks remain within one continuous project and naturally inherit earlier workspace changes. In the security benchmarks, each task targets a different repository under a fixed audit prompt, so the procedure recurs without repository continuity. Because no repository recurs, we disable repository-specific micro-skill injection, leaving only two meta-strategies active.\n\n[Table 2(b)](https://arxiv.org/html/2610.22732#S4.T2.st2 \"In Table 2 ‣ 4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") shows cost reductions of 16.0–21.2% on Web-Bench and 16.5–19.6% on CredData. The latter result shows that the remaining meta-strategies can still achieve substantial savings across new repositories under a shared audit procedure. Reductions are much smalle",
+              "line_start": 161,
+              "line_end": 172,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            },
+            {
+              "section_order": 23,
+              "section_title": "4.3 Generalization to Diverse Task Structures",
+              "source": "huggingface_markdown",
+              "excerpt": "[Table 2(b)](https://arxiv.org/html/2610.22732#S4.T2.st2 \"In Table 2 ‣ 4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") shows cost reductions of 16.0–21.2% on Web-Bench and 16.5–19.6% on CredData. The latter result shows that the remaining meta-strategies can still achieve substantial savings across new repositories under a shared audit procedure. Reductions are much smaller on ReposVul, at 6.4–9.3%, where shorter trajectories leave less removable cost. The savings thus generalize across these workloads, while their magnitude varies with the reusable structure and cost-reduction headroom within the trajectories.\n\nTable 2: Cost and quality relative to default execution (%); subscripts are standard deviations over three seeds. (a) Each meta-strategy alone and the full stack on SWE-Bench with Claude Code. (b) TokenEconomizer (TE) on Web-Bench (102 tasks; tasks after an early stop fail; cost paired over tasks both arms reached) and the security benchmarks (100 tasks each); Claude Code averages So",
+              "line_start": 161,
+              "line_end": 172,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 상세 분석 범위는 section_summaries에 명시된 절이다. 참고문헌은 인용 목록이며 독립 검증하지 않았다."
+      ],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [
+        "이 배치의 상세 분석 범위는 section_summaries에 명시된 절이다. 참고문헌은 인용 목록이며 독립 검증하지 않았다."
+      ],
+      "conflicts": []
+    }
+  ]
+}

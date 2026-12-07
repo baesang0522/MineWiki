@@ -1,0 +1,202 @@
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from paper_review.config import AppSettings
+from paper_review.models import ConceptsCatalog
+from paper_review.news_models import NewsArtifact, load_news
+from paper_review.news_pipeline import run_news
+from paper_review.storage.json_store import load_model
+from paper_review.wiki_pipeline import WikiPipelineError
+
+
+def workspace(root: Path) -> dict[str, object]:
+    shutil.copytree(
+        Path("src/paper_review/rendering/templates"), root / "src/paper_review/rendering/templates"
+    )
+    (root / "catalog/papers").mkdir(parents=True)
+    (root / "catalog/concepts.json").write_text('{"concepts": []}')
+    (root / "catalog/relations.json").write_text('{"relations": []}')
+    snapshot = root / "analysis/news/sources/example.txt"
+    snapshot.parent.mkdir(parents=True)
+    snapshot.write_text("This system returns typed decisions with confidence scores.")
+    block = {
+        "title": "출력 형식과 판단의 정확성",
+        "body_ko": (
+            "출력 형식을 제한하면 프로그램이 결과를 읽기 쉬워집니다. "
+            "하지만 정해진 선택지 중 잘못된 선택을 할 수 있으므로 형식 보장과 "
+            "내용의 정확성을 구분해야 합니다. 실제 사용에서는 검증과 오류 처리도 필요합니다."
+        ),
+        "provenance": "official_claim",
+        "evidence": [{"source_id": "official", "excerpt": snapshot.read_text()}],
+    }
+    content = {
+        key: "개념의 배경과 예시를 설명합니다."
+        for key in (
+            "overview_ko",
+            "why_needed_ko",
+            "core_idea_ko",
+            "formula_or_procedure_ko",
+            "example_ko",
+            "uncertainty_ko",
+        )
+    }
+    return {
+        "reference_week": "2026-W38",
+        "search_summary_ko": "테스트용 조사",
+        "items": [
+            {
+                "event_key": "example-v1-launch",
+                "title": "Example <script>alert(1)</script>",
+                "announcement_url": "https://example.org/launch?utm_source=test",
+                "published_date": "2026-09-15",
+                "label": "noteworthy",
+                "selection_reason_ko": "공식 기술 자료로 확인한 학습 가치",
+                "sources": [
+                    {
+                        "id": "official",
+                        "title": "공식 발표",
+                        "url": "https://example.org/launch",
+                        "kind": "official",
+                        "retrieved_at": "2026-09-24T00:00:00Z",
+                        "snapshot_path": str(snapshot.relative_to(root)),
+                        "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                    }
+                ],
+                "sections": [
+                    {"key": key, "title": key, "blocks": [block]}
+                    for key in (
+                        "announcement",
+                        "background",
+                        "mechanism",
+                        "comparison",
+                        "evaluation",
+                        "applications",
+                        "limitations",
+                        "interpretation",
+                    )
+                ],
+                "concepts": [
+                    {
+                        "canonical_name": "Typed decision",
+                        "aliases": ["형식 있는 판단"],
+                        "content": content,
+                        "explanation": block,
+                    }
+                ],
+            }
+        ],
+    }
+
+
+def save(root: Path, payload: dict[str, object]) -> None:
+    path = root / "analysis/weeks" / str(payload["reference_week"]) / "news.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False))
+
+
+def hashes(root: Path) -> dict[str, str]:
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for folder in ("catalog", "knowledge", "reports", "runs")
+        for p in (root / folder).rglob("*")
+        if p.is_file()
+    }
+
+
+def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path) -> None:
+    payload = workspace(tmp_path)
+    save(tmp_path, payload)
+    settings = AppSettings()
+    original = (tmp_path / "catalog/concepts.json").read_bytes()
+    report = run_news(tmp_path, settings, "2026-W38")
+    snapshot = tmp_path / "catalog/snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
+    assert snapshot.read_bytes() == original
+    assert "&lt;script&gt;" in report.read_text()
+    first = hashes(tmp_path)
+    run_news(tmp_path, settings, "2026-W38")
+    assert hashes(tmp_path) == first
+    concept_path = tmp_path / "catalog/concepts.json"
+    catalog = load_model(concept_path, ConceptsCatalog)
+    catalog.concepts[0].creation_method = "human"
+    catalog.concepts[0].content.overview_ko = "사람이 작성한 설명"  # type: ignore[union-attr]
+    concept_path.write_text(catalog.model_dump_json())
+    next_week = json.loads(json.dumps(payload))
+    next_week["reference_week"] = "2026-W39"
+    next_week["items"][0]["event_key"] = "example-v2-launch"
+    next_week["items"][0]["announcement_url"] = "https://example.org/v2"
+    next_week["items"][0]["sources"][0]["url"] = "https://example.org/v2"
+    save(tmp_path, next_week)
+    run_news(tmp_path, settings, "2026-W39")
+    assert len(load_news(tmp_path, settings).records) == 2
+    updated = load_model(concept_path, ConceptsCatalog)
+    assert len(updated.concepts) == 1
+    assert updated.concepts[0].content.overview_ko == "사람이 작성한 설명"  # type: ignore[union-attr]
+    html = (tmp_path / "knowledge/concepts/typed-decision.html").read_text()
+    assert "2026-W38.html#" in html and "2026-W39.html#" in html
+    duplicate = json.loads(json.dumps(payload))
+    duplicate["reference_week"] = "2026-W40"
+    save(tmp_path, duplicate)
+    run_news(tmp_path, settings, "2026-W40")
+    assert len(load_news(tmp_path, settings).records) == 2
+
+
+@pytest.mark.parametrize("fault", ["sha", "excerpt", "unsafe_url", "outside", "attribution", "hot"])
+def test_invalid_news_does_not_commit(tmp_path: Path, fault: str) -> None:
+    payload = workspace(tmp_path)
+    data = json.loads(json.dumps(payload))
+    item = data["items"][0]
+    if fault == "sha":
+        item["sources"][0]["sha256"] = "0" * 64
+    elif fault == "excerpt":
+        item["sections"][0]["blocks"][0]["evidence"][0]["excerpt"] = "not present in source"
+    elif fault == "unsafe_url":
+        item["sources"][0]["url"] = "javascript:alert(1)"
+    elif fault == "outside":
+        item["sources"][0]["snapshot_path"] = "../outside.txt"
+    elif fault == "attribution":
+        item["sections"][0]["blocks"][0]["provenance"] = "independent_evaluation"
+    else:
+        item["label"] = "hot"
+    save(tmp_path, data)
+    before = hashes(tmp_path)
+    with pytest.raises((ValueError, RuntimeError)):
+        run_news(tmp_path, AppSettings(), "2026-W38")
+    assert hashes(tmp_path) == before
+
+
+def test_empty_news_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    payload = workspace(tmp_path)
+    save(tmp_path, payload)
+    before = hashes(tmp_path)
+    import paper_review.news_pipeline as pipeline
+    from paper_review.wiki_pipeline import commit_staged
+
+    def fail_commit(stage: Path, root: Path, files: list[Path]) -> None:
+        import os
+
+        calls = 0
+
+        def replace(source: Path, target: Path) -> None:
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("injected failure")
+            os.replace(source, target)
+
+        commit_staged(stage, root, files, replace=replace)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(pipeline, "commit_staged", fail_commit)
+        with pytest.raises(WikiPipelineError):
+            run_news(tmp_path, AppSettings(), "2026-W38")
+    assert hashes(tmp_path) == before
+    payload["items"] = []
+    save(tmp_path, payload)
+    report = run_news(tmp_path, AppSettings(), "2026-W38")
+    assert "선정할 새로운 기술 동향이 없습니다" in report.read_text()
+    assert not load_news(tmp_path, AppSettings()).records
+    assert NewsArtifact.model_json_schema()["additionalProperties"] is False
