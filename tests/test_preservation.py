@@ -134,3 +134,48 @@ def test_scan_rejects_missing_section_batches(
 
     assert main(["scan"]) == 1
     assert json.loads(capsys.readouterr().out)["issues"] == [f"분석 배치 인덱스 오류: {path}"]
+
+
+def test_compare_detects_missing_preserved_analysis_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    path = f"cache/analysis/{PAPER}/manifest.json"
+    _write(tmp_path, path, '{"fixture": true}')
+    monkeypatch.chdir(tmp_path)
+    assert main(["scan"]) == 0
+    baseline = capsys.readouterr().out
+    data = json.loads(baseline)
+    assert path in data["files"]
+    assert data["bytes_by_directory"]["cache/analysis"] == (tmp_path / path).stat().st_size
+    (tmp_path / path).unlink()
+    monkeypatch.setattr("sys.stdin", io.StringIO(baseline))
+    assert main(["compare"]) == 1
+    assert json.loads(capsys.readouterr().out)["missing"] == [path]
+
+
+@pytest.mark.parametrize("tracking", ["lost", "unknown", "added"])
+def test_compare_preserves_known_git_tracking(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tracking: str,
+) -> None:
+    _workspace(tmp_path)
+    path = "catalog/concepts.json"
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=30)
+    if tracking != "added":
+        subprocess.run(["git", "add", "--", path], cwd=tmp_path, check=True, timeout=30)
+    monkeypatch.chdir(tmp_path)
+    assert main(["scan"]) == 0
+    baseline = capsys.readouterr().out
+    if tracking == "lost":
+        subprocess.run(["git", "rm", "--cached", "--", path], cwd=tmp_path, check=True, timeout=30)
+    elif tracking == "unknown":
+        (tmp_path / ".git").rename(tmp_path / "backup-git")
+    else:
+        subprocess.run(["git", "add", "--", path], cwd=tmp_path, check=True, timeout=30)
+    monkeypatch.setattr("sys.stdin", io.StringIO(baseline))
+    assert main(["compare"]) == (1 if tracking == "lost" else 0)
+    result = json.loads(capsys.readouterr().out)
+    assert result["changed"] == ([path] if tracking == "lost" else [])

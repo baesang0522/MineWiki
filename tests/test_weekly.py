@@ -377,3 +377,45 @@ def test_canonical_renderer_escapes_candidate_text(tmp_path: Path) -> None:
     page = next((root / "reports/2026-W35/papers").glob("01-*.html")).read_text()
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
     assert "<script>alert(1)</script>" not in page
+
+
+@pytest.mark.parametrize("damage", ["duplicate", "missing"])
+def test_scan_matches_weekly_cover_to_selected_reports(completed_week: Path, damage: str) -> None:
+    from bs4 import BeautifulSoup
+
+    cover = "reports/2026-W35/index.html"
+    path = completed_week / cover
+    before = scan(completed_week)
+    soup = BeautifulSoup(path.read_text(), "html.parser")
+    links = soup.select(".paper-list a.button")
+    assert len(links) == 5
+    missing = f"reports/2026-W35/{links[0]['href']}"
+    if damage == "duplicate":
+        links[0]["href"] = links[1]["href"]
+    else:
+        links[0].decompose()
+    path.write_text(str(soup))
+    issues = set(scan(completed_week).issues) - set(before.issues)
+    assert f"주간 상세 링크 누락: {cover} -> {missing}" in issues
+    if damage == "duplicate":
+        assert any(issue.startswith(f"주간 상세 링크 중복: {cover}") for issue in issues)
+
+
+@pytest.mark.parametrize("change_analysis", [False, True])
+def test_scan_checks_recorded_weekly_synthesis_output_hash(
+    completed_week: Path, change_analysis: bool
+) -> None:
+    path = completed_week / "analysis/weeks/2026-W35/weekly-synthesis.json"
+    before = scan(completed_week)
+    payload = json.loads(path.read_text())
+    payload["papers"][0]["summary_ko"] += " 변경"
+    path.write_text(json.dumps(payload))
+    if change_analysis:
+        analysis = completed_week / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-card-input.json"
+        analysis.write_bytes(analysis.read_bytes() + b"\n")
+    issues = set(scan(completed_week).issues) - set(before.issues)
+    assert (
+        "SHA-256 불일치: runs/2026-W35.json -> analysis/weeks/2026-W35/weekly-synthesis.json"
+        in issues
+    )
+    assert not any(issue.startswith("주간 종합 입력 SHA-256 불일치:") for issue in issues)

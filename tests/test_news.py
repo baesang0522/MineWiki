@@ -200,3 +200,74 @@ def test_empty_news_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     assert "선정할 새로운 기술 동향이 없습니다" in report.read_text()
     assert not load_news(tmp_path, AppSettings()).records
     assert NewsArtifact.model_json_schema()["additionalProperties"] is False
+
+
+def test_preservation_detects_removed_published_news_and_allows_duplicate_skip(
+    tmp_path: Path,
+) -> None:
+    from paper_review.preservation import scan
+
+    payload = workspace(tmp_path)
+    (tmp_path / "catalog/processed_items.json").write_text('{"items": []}')
+    save(tmp_path, payload)
+    run_news(tmp_path, AppSettings(), "2026-W38")
+    payload["reference_week"] = "2026-W39"
+    save(tmp_path, payload)
+    run_news(tmp_path, AppSettings(), "2026-W39")
+    assert not scan(tmp_path).issues
+    (tmp_path / "catalog/news.json").write_text('{"records": []}')
+    issues = scan(tmp_path).issues
+    assert any("발행 뉴스 카탈로그 누락: runs/news/2026-W38.json" in issue for issue in issues)
+    assert any("발행 뉴스 카탈로그 누락: runs/news/2026-W39.json" in issue for issue in issues)
+
+
+def test_preservation_checks_news_evidence_despite_unrelated_symlink(tmp_path: Path) -> None:
+    from paper_review.preservation import scan
+
+    payload = json.loads(json.dumps(workspace(tmp_path)))
+    payload["items"][0]["sections"][0]["blocks"][0]["evidence"][0]["excerpt"] = "absent text"
+    save(tmp_path, payload)
+    issue = "뉴스 근거 또는 참조 오류: analysis/weeks/2026-W38/news.json"
+    assert issue in scan(tmp_path).issues
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "safe.html").write_text("safe")
+    (reports / "shortcut.html").symlink_to("safe.html")
+    issues = scan(tmp_path).issues
+    assert "symlink: reports/shortcut.html" in issues
+    assert issue in issues
+
+
+@pytest.mark.parametrize(
+    "linked", ["catalog", "catalog/papers", "catalog/papers/linked.json", "source"]
+)
+def test_preservation_does_not_read_news_symlink_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, linked: str
+) -> None:
+    from paper_review.preservation import scan
+
+    root = tmp_path / "workspace"
+    payload = workspace(root)
+    save(root, payload)
+    if linked == "source":
+        linked = "analysis/news/sources/example.txt"
+    path = root / linked
+    outside = tmp_path / "outside"
+    if path.exists():
+        path.rename(outside)
+    else:
+        outside.write_text("not a paper")
+    path.symlink_to(outside, target_is_directory=outside.is_dir())
+    read_bytes, read_text = Path.read_bytes, Path.read_text
+
+    def safe_bytes(path: Path) -> bytes:
+        assert not path.resolve().is_relative_to(outside)
+        return read_bytes(path)
+
+    def safe_text(path: Path, *args: object, **kwargs: object) -> str:
+        assert not path.resolve().is_relative_to(outside)
+        return read_text(path, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(Path, "read_bytes", safe_bytes)
+    monkeypatch.setattr(Path, "read_text", safe_text)
+    assert f"symlink: {linked}" in scan(root).issues

@@ -49,7 +49,7 @@ from paper_review.weekly_pipeline import (
 )
 from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
 
-ROOTS = ("catalog", "analysis", "cache/documents", "knowledge", "reports", "runs")
+ROOTS = ("catalog", "analysis", "cache/documents", "cache/analysis", "knowledge", "reports", "runs")
 ARTIFACTS: dict[str, type[BaseModel]] = {
     "section-analyses.json": SectionAnalysisCollection,
     "paper-card-input.json": PaperCardInput,
@@ -125,12 +125,14 @@ class Inventory:
         self.files: dict[str, FileRecord] = {}
         self.references: dict[str, set[str]] = {}
         self.issues: list[str] = []
+        self.symlinks: set[str] = set()
         self.sizes: Counter[str] = Counter()
         tracked = _tracked_files(self.root)
         for directory in ROOTS:
             path = self.root / directory
             if any(parent.is_symlink() for parent in [path, *path.parents] if parent != self.root):
                 self.issues.append(f"symlink: {directory}")
+                self.symlinks.add(directory)
                 continue
             if path.exists() and not path.is_dir():
                 self.issues.append(f"디렉터리 필요: {directory}")
@@ -141,6 +143,7 @@ class Inventory:
                     key = child.relative_to(self.root).as_posix()
                     if child.is_symlink():
                         self.issues.append(f"symlink: {key}")
+                        self.symlinks.add(key)
                     elif child.is_file():
                         size = child.stat().st_size
                         self.files[key] = FileRecord(
@@ -307,17 +310,28 @@ def _paper(
     return document
 
 
-def _weekly_cover(inv: Inventory, owner: str, path: str) -> None:
+def _weekly_cover(inv: Inventory, owner: str, path: str, expected: set[str]) -> None:
     if not inv.file(owner, path):
         return
     cover = BeautifulSoup(
         (inv.root / path).read_text(encoding="utf-8", errors="replace"), "html.parser"
     )
+    targets: Counter[str] = Counter()
     for link in cover.select(".paper-list a.button, a[href^='papers/']"):
         href = link.get_attribute_list("href")[0] or ""
         filename, _, anchor = href.partition("#")
         target = Path(path).parent / unquote(filename.partition("?")[0])
+        targets[str(target)] += 1
         inv.html(path, f"{target}#{anchor}" if anchor else str(target))
+    inv.issues.extend(
+        f"주간 상세 링크 누락: {path} -> {target}" for target in expected - targets.keys()
+    )
+    inv.issues.extend(
+        f"주간 상세 링크 중복: {path} -> {target}" for target, count in targets.items() if count > 1
+    )
+    inv.issues.extend(
+        f"주간 상세 링크 대상 오류: {path} -> {target}" for target in targets.keys() - expected
+    )
 
 
 def _completed_stages(inv: Inventory, path: str, run: WeeklyPipelineRun) -> None:
@@ -337,6 +351,12 @@ def _completed_stages(inv: Inventory, path: str, run: WeeklyPipelineRun) -> None
         }
     )
     for stage in run.stages:
+        if stage.name == "weekly_synthesis" and stage.output_sha256 is not None:
+            inv.file(
+                path,
+                f"analysis/weeks/{run.reference_week}/weekly-synthesis.json",
+                stage.output_sha256,
+            )
         if stage.name == "analysis_artifacts":
             recorded = stage.output_sha256
         elif stage.name in {"analysis_validation", "paper_cards"}:
@@ -345,7 +365,6 @@ def _completed_stages(inv: Inventory, path: str, run: WeeklyPipelineRun) -> None
             continue
         if recorded is not None and recorded != digest:
             inv.issues.append(f"주간 분석 파일 SHA-256 불일치: {path}")
-            break
 
 
 def scan(root: Path) -> Snapshot:
@@ -413,6 +432,29 @@ def scan(root: Path) -> Snapshot:
 
     stages: dict[str, dict[str, str]] = {}
     news_paths = {path for path in filenames if Path(path).match("analysis/weeks/*/news.json")}
+    for path in filenames:
+        if not Path(path).match("runs/news/*.json"):
+            continue
+        published = inv.model(path, NewsArtifact)
+        if published is None:
+            continue
+        week = published.reference_week
+        if week != Path(path).stem:
+            inv.issues.append(f"뉴스 발행 기록 주차 불일치: {path}")
+        artifact_path = f"analysis/weeks/{week}/news.json"
+        inv.file(path, artifact_path)
+        inv.file(path, f"reports/news/{week}.html")
+        news_paths.add(artifact_path)
+        for published_item in published.items:
+            if not any(
+                record.week <= week
+                and (
+                    record.item.announcement_url == published_item.announcement_url
+                    or record.item.event_key == published_item.event_key
+                )
+                for record in news.records
+            ):
+                inv.issues.append(f"발행 뉴스 카탈로그 누락: {path} -> {published_item.event_key}")
     for entry in news.records:
         owner = f"news:{entry.id}"
         inv.file(owner, "catalog/news.json")
@@ -424,6 +466,11 @@ def scan(root: Path) -> Snapshot:
         inv.ids(owner, "paper", entry.item.related_paper_ids, paper_ids)
         for source in entry.item.sources:
             inv.file(owner, source.snapshot_path, source.sha256)
+    # validate_news also reads every direct paper JSON, not only the news snapshots.
+    unsafe_news_papers = any(
+        path in {"catalog", "catalog/papers"} or Path(path).match("catalog/papers/*.json")
+        for path in inv.symlinks
+    )
     for path in sorted(news_paths):
         artifact = inv.model(path, NewsArtifact)
         if artifact and artifact.reference_week != Path(path).parent.name:
@@ -437,7 +484,7 @@ def scan(root: Path) -> Snapshot:
             if (
                 all(readable)
                 and all(source.snapshot_path.startswith("analysis/news/") for source in sources)
-                and not any(issue.startswith("symlink: ") for issue in inv.issues)
+                and not unsafe_news_papers
             ):
                 try:
                     validate_news(inv.root, AppSettings(), artifact)
@@ -456,7 +503,6 @@ def scan(root: Path) -> Snapshot:
         }
     ):
         owner = f"week:{week}"
-        _weekly_cover(inv, owner, f"reports/{week}/index.html")
         run_path = f"runs/{week}.json"
         inv.file(owner, run_path)
         run = inv.model(run_path, WeeklyPipelineRun)
@@ -469,6 +515,12 @@ def scan(root: Path) -> Snapshot:
                 _completed_stages(inv, run_path, run)
             if run.report_path:
                 inv.file(run_path, run.report_path)
+        expected_reports = {
+            item.report_path for item in processed.items if item.processed_week == week
+        }
+        if run:
+            expected_reports.update(reports[key] for key in run.selected_ids if key in reports)
+        _weekly_cover(inv, owner, f"reports/{week}/index.html", expected_reports)
         synthesis_path = f"analysis/weeks/{week}/weekly-synthesis.json"
         relation_path = f"analysis/weeks/{week}/research-relations.json"
         inv.file(owner, synthesis_path)
@@ -568,7 +620,7 @@ def scan(root: Path) -> Snapshot:
 
 
 def compare(baseline: Snapshot, current: Snapshot) -> dict[str, list[str]]:
-    """Identify lost or changed baseline bytes while allowing additional files."""
+    """Identify missing or changed bytes and lost Git tracking, allowing additional files."""
     before, after = baseline.files, current.files
     return {
         "missing": sorted(before.keys() - after.keys()),
@@ -576,6 +628,7 @@ def compare(baseline: Snapshot, current: Snapshot) -> dict[str, list[str]]:
             path
             for path in before.keys() & after.keys()
             if before[path].sha256 != after[path].sha256
+            or (before[path].git_tracked is True and after[path].git_tracked is False)
         ),
         "added": sorted(after.keys() - before.keys()),
         "issues": sorted(set(current.issues) - set(baseline.issues)),
