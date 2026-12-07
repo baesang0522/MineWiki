@@ -40,6 +40,7 @@ from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import StorageError, load_model
 from paper_review.study_guide import file_sha256
+from paper_review.weekly_pipeline import weekly_synthesis_input_sha256
 from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
 
 ROOTS = ("catalog", "analysis", "cache/documents", "knowledge", "reports", "runs")
@@ -258,6 +259,11 @@ def _paper(
         if artifact is not None:
             models[path] = artifact
     for path, model in models.items():
+        if isinstance(model, SectionAnalysisCollection):
+            indices = sorted(item.batch_index for item in model.items)
+            # shortcut: no historic batch count, check the final index once counts are recorded.
+            if not indices or indices != list(range(len(indices))):
+                inventory.issues.append(f"분석 배치 인덱스 오류: {path}")
         if isinstance(model, (PaperCardInput, ConceptEnrichmentArtifact, StudyGuide)):
             if model.stable_id != card.stable_id:
                 inventory.issues.append(f"artifact ID 불일치: {path}")
@@ -419,6 +425,7 @@ def scan(root: Path) -> Snapshot:
         inv.file(owner, synthesis_path)
         inv.file(owner, relation_path)
         synthesis = inv.model(synthesis_path, WeeklySynthesis)
+        weekly_relations = inv.model(relation_path, ResearchRelationsArtifact)
         if synthesis:
             ids = [item.stable_id for item in synthesis.papers]
             inv.ids(
@@ -433,7 +440,26 @@ def scan(root: Path) -> Snapshot:
                 run and sorted(ids) != sorted(run.selected_ids)
             ):
                 inv.issues.append(f"주간 종합 주차 또는 논문 목록 오류: {synthesis_path}")
-        weekly_relations = inv.model(relation_path, ResearchRelationsArtifact)
+            selected_ids = set(run.selected_ids if run else ids)
+            analysis_hashes = {}
+            weekly_cards = {}
+            inv.file(synthesis_path, relation_path)
+            for stable_id in sorted(selected_ids):
+                slug = stable_path_slug(stable_id)
+                analysis_path = f"analysis/{slug}/paper-analysis.json"
+                if analysis_record := inv.file(synthesis_path, analysis_path):
+                    analysis_hashes[stable_id] = analysis_record.sha256
+                card_path = f"catalog/papers/{slug}.json"
+                inv.file(synthesis_path, card_path)
+                if (selected_card := cards.get(card_path)) and selected_card.stable_id == stable_id:
+                    weekly_cards[stable_id] = selected_card
+            if (
+                weekly_relations
+                and analysis_hashes.keys() == weekly_cards.keys() == selected_ids
+                and synthesis.input_sha256
+                != weekly_synthesis_input_sha256(analysis_hashes, weekly_cards, weekly_relations)
+            ):
+                inv.issues.append(f"주간 종합 입력 SHA-256 불일치: {synthesis_path}")
         if weekly_relations:
             relation_groups[relation_path] = weekly_relations.relations
             if weekly_relations.reference_week != week:

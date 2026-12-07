@@ -110,3 +110,27 @@ def test_rejects_external_symlink_and_keeps_existing_issues_visible(
     monkeypatch.setattr("sys.stdin", io.StringIO(baseline))
     assert main(["compare"]) == 0
     assert json.loads(capsys.readouterr().out)["known_issues"] == decoded["issues"]
+
+
+@pytest.mark.parametrize("remaining_indices", [[], [1], [0, 2]])
+def test_scan_rejects_missing_section_batches(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    remaining_indices: list[int],
+) -> None:
+    _workspace(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    assert main(["scan"]) == 0
+    capsys.readouterr()
+
+    path = f"analysis/{PAPER}/section-analyses.json"
+    original = json.loads((tmp_path / path).read_text())["items"][0]
+    _write(
+        tmp_path,
+        path,
+        json.dumps({"items": [dict(original, batch_index=index) for index in remaining_indices]}),
+    )
+
+    assert main(["scan"]) == 1
+    assert json.loads(capsys.readouterr().out)["issues"] == [f"분석 배치 인덱스 오류: {path}"]

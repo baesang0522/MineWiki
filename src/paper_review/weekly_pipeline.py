@@ -92,6 +92,21 @@ def _payload_sha(value: object) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def weekly_synthesis_input_sha256(
+    analysis_hashes: dict[str, str],
+    cards: dict[str, PaperCard],
+    relations: ResearchRelationsArtifact,
+) -> str:
+    """Hash the selected analyses, cards and relations in the weekly synthesis format."""
+    return _payload_sha(
+        {
+            "analyses": analysis_hashes,
+            "cards": {key: value.model_dump(mode="json") for key, value in cards.items()},
+            "relations": relations.model_dump(mode="json"),
+        }
+    )
+
+
 def _stages(
     statuses: dict[str, StageStatus],
     errors: dict[str, str] | None = None,
@@ -412,22 +427,20 @@ def run_weekly(
         for path in sorted(resolve_in_workspace(root, settings.paths.papers).glob("*.json"))
     ]
     validate_relation_endpoints(combined_relations, concepts.concepts, all_cards)
-    synthesis_input_sha = _payload_sha(
+    synthesis_input_sha = weekly_synthesis_input_sha256(
         {
-            "analyses": {
-                key: _sha(
-                    resolve_in_workspace(
-                        root,
-                        settings.paths.analysis_artifacts
-                        / stable_path_slug(key)
-                        / "paper-analysis.json",
-                    )
+            key: _sha(
+                resolve_in_workspace(
+                    root,
+                    settings.paths.analysis_artifacts
+                    / stable_path_slug(key)
+                    / "paper-analysis.json",
                 )
-                for key in sorted(analyses)
-            },
-            "cards": {key: value.model_dump(mode="json") for key, value in sorted(cards.items())},
-            "relations": relation_artifact.model_dump(mode="json"),
-        }
+            )
+            for key in sorted(analyses)
+        },
+        cards,
+        relation_artifact,
     )
     synthesis = load_model(synthesis_path, WeeklySynthesis)
     if synthesis.reference_week != week or synthesis.input_sha256 != synthesis_input_sha:

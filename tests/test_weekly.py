@@ -10,6 +10,7 @@ import pytest
 from paper_review.config import load_settings
 from paper_review.models import ProcessedCatalog
 from paper_review.news_models import NewsArtifact
+from paper_review.preservation import main as scan_preservation
 from paper_review.rendering.refresh import refresh_html
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
@@ -95,6 +96,36 @@ def _report_hashes(root: Path) -> dict[str, str]:
         for path in sorted((root / "reports/2026-W35").rglob("*"))
         if path.is_file()
     }
+
+
+@pytest.mark.parametrize("change_input", [False, True])
+def test_preservation_scan_verifies_weekly_synthesis_input_hash(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    change_input: bool,
+) -> None:
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    monkeypatch.chdir(root)
+    synthesis_path = "analysis/weeks/2026-W35/weekly-synthesis.json"
+    issue = f"주간 종합 입력 SHA-256 불일치: {synthesis_path}"
+
+    scan_preservation(["scan"])
+    assert issue not in json.loads(capsys.readouterr().out)["issues"]
+
+    if change_input:
+        analysis = root / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json"
+        analysis.write_bytes(analysis.read_bytes() + b"\n")
+    else:
+        path = root / synthesis_path
+        synthesis = json.loads(path.read_text())
+        synthesis["input_sha256"] = "0" * 64
+        path.write_text(json.dumps(synthesis))
+
+    assert scan_preservation(["scan"]) == 1
+    assert issue in json.loads(capsys.readouterr().out)["issues"]
 
 
 def _validate_html(path: Path) -> None:
