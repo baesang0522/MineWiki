@@ -80,27 +80,47 @@ def test_recent_concept_uses_creation_week(linked_home: BeautifulSoup) -> None:
     assert linked_home.select_one('#results [data-kind="개념"] time').text == "2026-W49"
 
 
-def test_recent_three_concepts_follow_creation_time(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("timestamps", "week"),
+    [
+        (
+            [
+                "2026-12-07T01:49:00+01:00",
+                "2026-12-07T00:55:00",
+                "2026-12-07T01:03:00Z",
+                "2026-12-07T01:09:00Z",
+            ],
+            "2026-W50",
+        ),
+        (
+            [
+                "2026-12-07T00:01:00+01:00",
+                "2026-12-07T00:02:00+01:00",
+                "2026-12-07T00:03:00+01:00",
+                "2026-12-06T23:55:00Z",
+            ],
+            "2026-W49",
+        ),
+    ],
+    ids=["same-week", "utc-week-boundary"],
+)
+def test_recent_three_concepts_follow_creation_time(
+    tmp_path: Path, timestamps: list[str], week: str
+) -> None:
     settings = AppSettings()
     shutil.copytree(settings.paths.templates, tmp_path / settings.paths.templates)
     concepts = []
-    for name, time in [
-        ("alpha", "01:49:00+01:00"),
-        ("beta", "00:55:00"),
-        ("gamma", "01:03:00Z"),
-        ("zeta", "01:09:00Z"),
-    ]:
+    for name, timestamp in zip(("alpha", "beta", "gamma", "zeta"), timestamps, strict=True):
         path = f"{name}.html"
         (tmp_path / path).touch()
-        concepts.append(
-            {"slug": name, "name": name, "html_path": path, "created_at": f"2026-12-07T{time}"}
-        )
+        concepts.append({"slug": name, "name": name, "html_path": path, "created_at": timestamp})
     catalog = tmp_path / settings.paths.concepts
     catalog.parent.mkdir()
     catalog.write_text(json.dumps({"concepts": concepts}))
     build_home(tmp_path, settings)
     home = BeautifulSoup((tmp_path / "index.html").read_bytes(), "html.parser")
     assert [a.text for a in home.select(".recent a")] == ["zeta", "gamma", "beta"]
+    assert {t.text for t in home.select('#results [data-kind="개념"] time')} == {week}
 
 
 def test_versioned_paper_inherits_card_search_terms(linked_home: BeautifulSoup) -> None:

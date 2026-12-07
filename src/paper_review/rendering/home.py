@@ -126,8 +126,8 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
             ]
             origins = sorted({pair for entry in linked for pair in entry.origins})
             created_at = concept.created_at
-            if created_at and created_at.tzinfo is None:
-                created_at = created_at.replace(tzinfo=UTC)
+            if created_at:
+                created_at = created_at.replace(tzinfo=created_at.tzinfo or UTC).astimezone(UTC)
             added_week = (
                 iso_week_label(created_at.date())
                 if created_at
