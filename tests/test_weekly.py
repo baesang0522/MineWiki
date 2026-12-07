@@ -73,18 +73,17 @@ class HtmlContractParser(HTMLParser):
 
 
 def _workspace(tmp_path: Path) -> Path:
-    """Copy only the cached W35 inputs needed for an offline weekly run."""
+    """Copy the tracked W35 inputs needed for an offline weekly run."""
     source = Path.cwd()
     for relative in [
         "config",
         "analysis",
-        "cache/documents",
         "catalog",
         "knowledge",
-        "runs/extraction",
         "src/paper_review/rendering/templates",
     ]:
         shutil.copytree(source / relative, tmp_path / relative, dirs_exist_ok=True)
+    shutil.copytree(Path(__file__).parent / "fixtures/w35", tmp_path, dirs_exist_ok=True)
     processed = tmp_path / "catalog/processed_items.json"
     processed.write_text(ProcessedCatalog().model_dump_json(indent=2) + "\n")
     return tmp_path

@@ -1,0 +1,17 @@
+{
+  "stable_id": "arxiv:2608.25924",
+  "source_url": "https://arxiv.org/html/2608.25924",
+  "source": "arxiv_html",
+  "retrieved_at": "2026-09-03T11:27:11.954909Z",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "etag": "\"CM/3nKHNv5YDEAE=\"",
+  "last_modified": "Thu, 27 Aug 2026 00:58:06 GMT",
+  "source_sha256": "48f5a492730d33b8569442e8b582ae28c434026e0d958453d0369b5b48eb2dc3",
+  "source_bytes": 294928,
+  "parser_name": "arxiv_html_parser",
+  "parser_version": "document-sections-v2",
+  "extraction_warnings": [
+    "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+  ]
+}

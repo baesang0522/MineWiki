@@ -65,11 +65,10 @@ def _workspace(tmp_path: Path, *, empty_catalogs: bool = True) -> Path:
     for relative in [
         "config",
         "analysis",
-        "cache/documents",
-        "runs/extraction",
         "src/paper_review/rendering/templates",
     ]:
         shutil.copytree(root / relative, tmp_path / relative, dirs_exist_ok=True)
+    shutil.copytree(Path(__file__).parent / "fixtures/w35", tmp_path, dirs_exist_ok=True)
     shutil.copytree(root / "catalog", tmp_path / "catalog", dirs_exist_ok=True)
     if empty_catalogs:
         (tmp_path / "catalog/concepts.json").write_text(
