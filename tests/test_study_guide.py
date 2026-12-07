@@ -21,10 +21,11 @@ from paper_review.study_guide import (
 )
 
 PROJECT_ROOT = Path(__file__).parents[1]
+W35_FIXTURES = Path(__file__).parent / "fixtures/w35"
 
 
 def _guides() -> list[tuple[StudyGuide, ExtractedPaperRecord, Path]]:
-    extraction = load_model(PROJECT_ROOT / "runs/extraction/2026-W35.json", ExtractionRunRecord)
+    extraction = load_model(W35_FIXTURES / "runs/extraction/2026-W35.json", ExtractionRunRecord)
     values: list[tuple[StudyGuide, ExtractedPaperRecord, Path]] = []
     for extracted in extraction.successful:
         safe_id = stable_path_slug(extracted.document.stable_id)
@@ -38,7 +39,7 @@ def _validate(guide: StudyGuide, extracted: ExtractedPaperRecord, base: Path) ->
     concepts = load_model(PROJECT_ROOT / "catalog/concepts.json", ConceptsCatalog)
     validate_study_guide(
         guide,
-        document_path=PROJECT_ROOT / f"cache/documents/{safe_id}/document.json",
+        document_path=W35_FIXTURES / f"cache/documents/{safe_id}/document.json",
         analysis_path=base / "paper-analysis.json",
         paper_card_path=PROJECT_ROOT / f"catalog/papers/{safe_id}.json",
         concept_catalog_path=PROJECT_ROOT / "catalog/concepts.json",
@@ -54,7 +55,7 @@ def test_all_five_canonical_guides_validate_with_distinct_types() -> None:
     for guide, extracted, base in values:
         quality = validate_study_guide(
             guide,
-            document_path=PROJECT_ROOT
+            document_path=W35_FIXTURES
             / f"cache/documents/{stable_path_slug(guide.stable_id)}/document.json",
             analysis_path=base / "paper-analysis.json",
             paper_card_path=PROJECT_ROOT
@@ -171,7 +172,7 @@ def test_catalog_snapshot_is_hash_checked(tmp_path: Path) -> None:
     def validate() -> None:
         validate_study_guide(
             guide,
-            document_path=Path(extracted.document_path),
+            document_path=W35_FIXTURES / extracted.document_path,
             analysis_path=base / "paper-analysis.json",
             paper_card_path=PROJECT_ROOT
             / "catalog/papers"
