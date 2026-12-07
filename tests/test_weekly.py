@@ -288,6 +288,9 @@ def test_resume_commits_five_once_is_deterministic_and_no_open_is_honored(
     assert (root / "catalog/processed_items.json").read_bytes() == first_processed
     processed = json.loads(first_processed)["items"]
     assert len(processed) == 5
+    home = (root / "index.html").read_text()
+    assert all(item["report_path"] in home for item in processed)
+    assert 'href="reports/2026-W35/index.html"' in home
     assert len({item["arxiv_id"] for item in processed}) == 5
     run_record = json.loads((root / "runs/2026-W35.json").read_text())
     assert run_record["api_token_usage"] == 0

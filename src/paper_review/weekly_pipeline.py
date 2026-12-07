@@ -35,6 +35,7 @@ from paper_review.models import (
 )
 from paper_review.news_models import NewsArtifact
 from paper_review.news_pipeline import run_news, validate_news
+from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
@@ -585,12 +586,20 @@ def run_weekly(
             processed_count=len(extraction.successful),
         )
         atomic_write_model(staged / run_relative, run_record)
+        stage_home(root, settings, staged)
         relative_rendered = [path.relative_to(staged) for path in rendered]
         shutil_file = report_relative / "assets" / "style.css"
         commit_staged(
             staged,
             root,
-            [processed_path, relations_path, *relative_rendered, shutil_file, run_relative],
+            [
+                processed_path,
+                relations_path,
+                *relative_rendered,
+                shutil_file,
+                run_relative,
+                Path("index.html"),
+            ],
         )
     index_path = resolve_in_workspace(root, report_relative / "index.html")
     if news_path.exists():

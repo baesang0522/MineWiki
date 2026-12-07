@@ -46,6 +46,7 @@ from paper_review.models import (
     WikiRunRecord,
 )
 from paper_review.news_models import load_news
+from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
@@ -503,6 +504,8 @@ def run_wiki(
                 list(ambiguous.values()),
                 news=load_news(root, settings).records,
             )
+            stage_home(root, settings, staged)
+            desired_files.append(Path("index.html"))
             changed_files = [
                 path
                 for path in desired_files

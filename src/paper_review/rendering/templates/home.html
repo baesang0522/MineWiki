@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MineWiki · 연구 자료실</title>
+  <style>{% include 'home.css' %}</style>
+</head>
+<body>
+<a class="skip" href="#library">자료 검색으로 건너뛰기</a>
+<header>
+  <b class="brand" lang="en">MineWiki</b>
+  <nav aria-label="주요 탐색">
+    <a href="#library">자료 검색</a><a href="#archive-list">전체 주차</a>
+    {% if wiki %}<a href="{{ wiki }}">개념 위키</a>{% endif %}
+  </nav>
+</header>
+<main>
+  <h1>연구 자료실</h1>
+  <div class="overview">
+    {% if reports %}
+    {% set latest = reports|max %}
+    <section class="feature">
+      <h2>최신 주간 리뷰</h2>
+      <strong lang="en">{{ latest }}</strong>
+      <a id="latest" href="{{ reports[latest] }}">주간 리뷰 읽기 <span aria-hidden="true">↗</span></a>
+    </section>
+    {% endif %}
+    <section class="recent">
+      <h2>최근 추가 자료</h2>
+      <ul>
+      {% for e in entries[:3] %}
+        <li><small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a></li>
+      {% else %}<li>아직 발행된 자료가 없습니다.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+  <section id="archive">
+    <details>
+      <summary id="archive-list">전체 주차 <small>{{ archive|length }}주</small></summary>
+      <ul class="weeks">
+      {% for week in archive %}
+        <li><b>{{ week }}</b>
+          {% if week in reports %}<a href="{{ reports[week] }}" aria-label="{{ week }} 주간 리뷰">주간 리뷰</a>{% endif %}
+          {% if week in bulletins %}<a href="{{ bulletins[week] }}" aria-label="{{ week }} 기술 뉴스">기술 뉴스</a>{% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </details>
+  </section>
+  <section id="library">
+    <h2>통합 검색</h2>
+    <form role="search" id="search" hidden>
+      <label>검색어<input type="search" id="query" placeholder="제목, 개념, 키워드 검색"></label>
+      <label>주차<select id="week"><option value="">전체 주차</option>{% for w in weeks %}<option>{{ w }}</option>{% endfor %}</select></label>
+      <label>자료 유형<select id="kind"><option value="">전체 유형</option><option>논문</option><option>개념</option><option>뉴스</option></select></label>
+      <label>출처<select id="source"><option value="">전체 출처</option>{% for s in sources %}<option>{{ s }}</option>{% endfor %}</select></label>
+      <button type="reset">초기화</button>
+    </form>
+    <p id="count" role="status">자료 {{ entries|length }}건</p>
+    <ul id="results">
+    {% for e in entries %}
+      <li data-kind="{{ e.kind }}" data-origins='{{ e.origins|tojson }}' data-terms="{{ e.keywords }}">
+        <small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a><time>{{ e.added_week }}</time>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+</main>
+<script>
+const form = document.querySelector("#search");
+const rows = Array.from(document.querySelectorAll("#results li"), row => {
+  const origins = JSON.parse(row.dataset.origins);
+  const sources = origins.map(([, source]) => source).join(" ");
+  const text = (row.textContent + " " + row.dataset.terms + " " + sources).normalize("NFKC").toLowerCase();
+  return {row, text, origins};
+});
+function filter() {
+  const terms = form.querySelector("#query").value.trim().normalize("NFKC").toLowerCase().split(/\s+/);
+  const week = form.querySelector("#week").value;
+  const kind = form.querySelector("#kind").value;
+  const source = form.querySelector("#source").value;
+  let count = 0;
+  for (const {row, text, origins} of rows) {
+    const matchesOrigin = (!week && !source) || origins.some(([w, s]) => (!week || w === week) && (!source || s === source));
+    row.hidden = !(matchesOrigin && (!kind || kind === row.dataset.kind) && terms.every(t => text.includes(t)));
+    if (!row.hidden) count++;
+  }
+  document.querySelector("#count").textContent = count ? `자료 ${count}건` : "검색 결과가 없습니다.";
+}
+document.querySelector('nav a[href="#archive-list"]').addEventListener("click", () => {
+  document.querySelector("#archive details").open = true;
+});
+form.hidden = false;
+form.addEventListener("input", filter);
+form.addEventListener("reset", () => queueMicrotask(filter));
+form.addEventListener("submit", event => event.preventDefault());
+window.addEventListener("pageshow", filter);
+</script>
+</body>
+</html>
