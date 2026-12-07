@@ -64,12 +64,43 @@ def test_concept_index_preserves_week_source_pairs(linked_home: BeautifulSoup) -
     assert json.loads(row["data-origins"]) == [
         ["2026-W35", "old.example"],
         ["2026-W48", "later.example"],
+        ["2026-W49", ""],
     ]
+
+
+def test_displayed_week_is_selectable_without_a_source(linked_home: BeautifulSoup) -> None:
+    row = linked_home.select_one('#results [data-kind="개념"]')
+    displayed = row.time.text
+    assert displayed in [option.text for option in linked_home.select("#week option")]
+    assert [source for week, source in json.loads(row["data-origins"]) if week == displayed] == [""]
 
 
 def test_recent_concept_uses_creation_week(linked_home: BeautifulSoup) -> None:
     assert linked_home.select_one(".recent a")["href"] == "concept.html"
     assert linked_home.select_one('#results [data-kind="개념"] time').text == "2026-W49"
+
+
+def test_recent_three_concepts_follow_creation_time(tmp_path: Path) -> None:
+    settings = AppSettings()
+    shutil.copytree(settings.paths.templates, tmp_path / settings.paths.templates)
+    concepts = []
+    for name, time in [
+        ("alpha", "01:49:00+01:00"),
+        ("beta", "00:55:00"),
+        ("gamma", "01:03:00Z"),
+        ("zeta", "01:09:00Z"),
+    ]:
+        path = f"{name}.html"
+        (tmp_path / path).touch()
+        concepts.append(
+            {"slug": name, "name": name, "html_path": path, "created_at": f"2026-12-07T{time}"}
+        )
+    catalog = tmp_path / settings.paths.concepts
+    catalog.parent.mkdir()
+    catalog.write_text(json.dumps({"concepts": concepts}))
+    build_home(tmp_path, settings)
+    home = BeautifulSoup((tmp_path / "index.html").read_bytes(), "html.parser")
+    assert [a.text for a in home.select(".recent a")] == ["zeta", "gamma", "beta"]
 
 
 def test_versioned_paper_inherits_card_search_terms(linked_home: BeautifulSoup) -> None:

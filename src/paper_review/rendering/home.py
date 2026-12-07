@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -22,6 +23,7 @@ class Entry:
     origins: list[tuple[str, str]]
     keywords: str
     added_week: str
+    created_at: datetime | None = None
 
 
 def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
@@ -123,13 +125,16 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
                 paper_origins[key] for key in concept.paper_links if key in paper_origins
             ]
             origins = sorted({pair for entry in linked for pair in entry.origins})
+            created_at = concept.created_at
+            if created_at and created_at.tzinfo is None:
+                created_at = created_at.replace(tzinfo=UTC)
             added_week = (
-                iso_week_label(concept.created_at.date())
-                if concept.created_at
+                iso_week_label(created_at.date())
+                if created_at
                 else min((week for week, _ in origins), default="")
             )
-            if not origins and added_week:
-                origins = [(added_week, "")]
+            if added_week and all(week != added_week for week, _ in origins):
+                origins.append((added_week, ""))
             entries.append(
                 Entry(
                     "개념",
@@ -145,11 +150,13 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
                         ]
                     ),
                     added_week,
+                    created_at,
                 )
             )
 
     entries.sort(key=lambda e: e.title.casefold())
-    entries.sort(key=lambda e: e.added_week, reverse=True)
+    earliest = datetime.min.replace(tzinfo=UTC)
+    entries.sort(key=lambda e: (e.added_week, e.created_at or earliest), reverse=True)
     template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
         "home.html"
     )
