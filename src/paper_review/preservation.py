@@ -11,7 +11,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from time import perf_counter
 from typing import Literal
+from urllib.parse import unquote
 
+from bs4 import BeautifulSoup
 from pydantic import BaseModel, ValidationError
 
 from paper_review.config import AppSettings
@@ -40,7 +42,11 @@ from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import StorageError, load_model
 from paper_review.study_guide import file_sha256
-from paper_review.weekly_pipeline import weekly_synthesis_input_sha256
+from paper_review.weekly_pipeline import (
+    WEEKLY_STAGE_NAMES,
+    analysis_artifacts_sha256,
+    weekly_synthesis_input_sha256,
+)
 from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
 
 ROOTS = ("catalog", "analysis", "cache/documents", "knowledge", "reports", "runs")
@@ -301,6 +307,47 @@ def _paper(
     return document
 
 
+def _weekly_cover(inv: Inventory, owner: str, path: str) -> None:
+    if not inv.file(owner, path):
+        return
+    cover = BeautifulSoup(
+        (inv.root / path).read_text(encoding="utf-8", errors="replace"), "html.parser"
+    )
+    for link in cover.select(".paper-list a.button, a[href^='papers/']"):
+        href = link.get_attribute_list("href")[0] or ""
+        filename, _, anchor = href.partition("#")
+        target = Path(path).parent / unquote(filename.partition("?")[0])
+        inv.html(path, f"{target}#{anchor}" if anchor else str(target))
+
+
+def _completed_stages(inv: Inventory, path: str, run: WeeklyPipelineRun) -> None:
+    for name in WEEKLY_STAGE_NAMES:
+        statuses = [stage.status for stage in run.stages if stage.name == name]
+        if name == "browser_open" and statuses in ([], ["skipped"]):
+            continue
+        if statuses != ["succeeded"]:
+            inv.issues.append(f"주간 실행 단계 오류: {path} -> {name}")
+
+    directories = {f"analysis/{stable_path_slug(key)}" for key in run.selected_ids}
+    digest = analysis_artifacts_sha256(
+        {
+            name: record.sha256
+            for name, record in inv.files.items()
+            if name.endswith(".json") and name.rpartition("/")[0] in directories
+        }
+    )
+    for stage in run.stages:
+        if stage.name == "analysis_artifacts":
+            recorded = stage.output_sha256
+        elif stage.name in {"analysis_validation", "paper_cards"}:
+            recorded = stage.input_sha256
+        else:
+            continue
+        if recorded is not None and recorded != digest:
+            inv.issues.append(f"주간 분석 파일 SHA-256 불일치: {path}")
+            break
+
+
 def scan(root: Path) -> Snapshot:
     """Read known data paths and return integrity issues, dependencies and size metrics."""
     started = perf_counter()
@@ -409,7 +456,7 @@ def scan(root: Path) -> Snapshot:
         }
     ):
         owner = f"week:{week}"
-        inv.file(owner, f"reports/{week}/index.html")
+        _weekly_cover(inv, owner, f"reports/{week}/index.html")
         run_path = f"runs/{week}.json"
         inv.file(owner, run_path)
         run = inv.model(run_path, WeeklyPipelineRun)
@@ -418,6 +465,8 @@ def scan(root: Path) -> Snapshot:
             inv.ids(run_path, "paper", run.selected_ids, paper_ids)
             if run.reference_week != week or run.status != "succeeded":
                 inv.issues.append(f"정식 주간 실행 주차 또는 상태 오류: {run_path}")
+            if run.status == "succeeded":
+                _completed_stages(inv, run_path, run)
             if run.report_path:
                 inv.file(run_path, run.report_path)
         synthesis_path = f"analysis/weeks/{week}/weekly-synthesis.json"

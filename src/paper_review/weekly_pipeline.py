@@ -42,7 +42,7 @@ from paper_review.study_guide import StudyGuideError, validate_study_guide
 from paper_review.wiki_pipeline import commit_staged, run_wiki, validate_relation_endpoints
 
 ACTION_REQUIRED_EXIT_CODE = 2
-_STAGE_NAMES = [
+WEEKLY_STAGE_NAMES = [
     "collection",
     "selection",
     "extraction",
@@ -92,6 +92,11 @@ def _payload_sha(value: object) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def analysis_artifacts_sha256(file_hashes: dict[str, str]) -> str:
+    """Hash the relative JSON paths and file digests recorded for the selected papers."""
+    return _payload_sha(file_hashes)
+
+
 def weekly_synthesis_input_sha256(
     analysis_hashes: dict[str, str],
     cards: dict[str, PaperCard],
@@ -121,7 +126,7 @@ def _stages(
             error=errors.get(name),
             **details.get(name, {}),
         )
-        for name in _STAGE_NAMES
+        for name in WEEKLY_STAGE_NAMES
     ]
 
 
@@ -495,7 +500,7 @@ def run_weekly(
             )
         atomic_write_model(staged / processed_path, ProcessedCatalog(items=list(by_id.values())))
         atomic_write_model(staged / relations_path, RelationsCatalog(relations=combined_relations))
-        statuses: dict[str, StageStatus] = {name: "succeeded" for name in _STAGE_NAMES}
+        statuses: dict[str, StageStatus] = {name: "succeeded" for name in WEEKLY_STAGE_NAMES}
         statuses["browser_open"] = "skipped" if no_open else "succeeded"
         artifact_hashes = {
             str(path.relative_to(root)): _sha(path)
@@ -507,6 +512,7 @@ def run_weekly(
                 ).glob("*.json")
             )
         }
+        artifacts_sha = analysis_artifacts_sha256(artifact_hashes)
         cards_sha = _payload_sha(
             {key: value.model_dump(mode="json") for key, value in sorted(cards.items())}
         )
@@ -527,15 +533,15 @@ def run_weekly(
             },
             "analysis_artifacts": {
                 "input_sha256": extraction_sha,
-                "output_sha256": _payload_sha(artifact_hashes),
+                "output_sha256": artifacts_sha,
                 "cache_path": str(settings.paths.analysis_artifacts),
             },
             "analysis_validation": {
-                "input_sha256": _payload_sha(artifact_hashes),
+                "input_sha256": artifacts_sha,
                 "output_sha256": _payload_sha(sorted(analyses)),
             },
             "paper_cards": {
-                "input_sha256": _payload_sha(artifact_hashes),
+                "input_sha256": artifacts_sha,
                 "output_sha256": cards_sha,
                 "cache_path": str(settings.paths.papers),
             },

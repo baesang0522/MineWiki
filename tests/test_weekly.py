@@ -11,6 +11,7 @@ from paper_review.config import load_settings
 from paper_review.models import ProcessedCatalog
 from paper_review.news_models import NewsArtifact
 from paper_review.preservation import main as scan_preservation
+from paper_review.preservation import scan
 from paper_review.rendering.refresh import refresh_html
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
@@ -126,6 +127,63 @@ def test_preservation_scan_verifies_weekly_synthesis_input_hash(
 
     assert scan_preservation(["scan"]) == 1
     assert issue in json.loads(capsys.readouterr().out)["issues"]
+
+
+@pytest.fixture
+def completed_week(tmp_path: Path) -> Path:
+    root = _workspace(tmp_path)
+    run_weekly(
+        root,
+        load_settings(root / "config/settings.yaml"),
+        "2026-W35",
+        5,
+        4,
+        resume=True,
+        no_open=True,
+    )
+    return root
+
+
+def test_scan_reports_broken_detail_link_on_weekly_cover(completed_week: Path) -> None:
+    cover = "reports/2026-W35/index.html"
+    path = completed_week / cover
+    detail = next((path.parent / "papers").glob("01-*.html"))
+    original = path.read_text()
+    href = f'href="papers/{detail.name}"'
+    assert href in original
+    assert detail.relative_to(completed_week).as_posix() in scan(completed_week).references[cover]
+    path.write_text(original.replace(href, 'href="papers/missing.html"'))
+    issues = scan(completed_week).issues
+    assert f"파일 참조 누락: {cover} -> reports/2026-W35/papers/missing.html" in issues
+
+
+@pytest.mark.parametrize("damage", ["failed", "missing"])
+def test_scan_checks_required_stage_of_completed_week(completed_week: Path, damage: str) -> None:
+    assert not any(
+        issue.startswith("주간 실행 단계 오류:") for issue in scan(completed_week).issues
+    )
+    path = completed_week / "runs/2026-W35.json"
+    record = json.loads(path.read_text())
+    stage = next(stage for stage in record["stages"] if stage["name"] == "analysis_validation")
+    if damage == "missing":
+        record["stages"].remove(stage)
+    else:
+        stage["status"] = "failed"
+    path.write_text(json.dumps(record))
+    assert (
+        "주간 실행 단계 오류: runs/2026-W35.json -> analysis_validation"
+        in scan(completed_week).issues
+    )
+
+
+def test_scan_checks_recorded_weekly_analysis_artifact_hash(completed_week: Path) -> None:
+    issue = "주간 분석 파일 SHA-256 불일치: runs/2026-W35.json"
+    assert issue not in scan(completed_week).issues
+    path = completed_week / "analysis/arxiv-2608.09888-f0c77a8a0f/paper-card-input.json"
+    artifact = json.loads(path.read_text())
+    artifact["problem"]["value"] += " 변경"
+    path.write_text(json.dumps(artifact))
+    assert issue in scan(completed_week).issues
 
 
 def _validate_html(path: Path) -> None:
