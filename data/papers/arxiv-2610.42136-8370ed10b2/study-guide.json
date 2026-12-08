@@ -1,0 +1,839 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2610.42136",
+  "document_sha256": "6ed2cbad62454120f9a2701819107f5428ff945b30f27832cc78190bdab78d81",
+  "analysis_sha256": "a3386e971a275ec65648bb0aea2761b9f475eadfa0e03d5cf30d9b0b1123fdd8",
+  "paper_card_sha256": "875b997d42fde338d32c6d45b6de2246db35bda3d484542bae574b14c78a0aff",
+  "concept_catalog_sha256": "ece77f6adf60c1f62eb3cc01c63ce9869e868f941f3bde01d8f084543a400f34",
+  "paper_type": "model_algorithm",
+  "intended_audience": "원문을 읽기 전 방법과 평가 조건을 이해하려는 개발자와 연구자",
+  "assumed_prerequisites": [
+    "영상 점 추적",
+    "깊이와 카메라 좌표 변환"
+  ],
+  "quick_read": {
+    "title": "좋은 앞단을 활용하고 남은 오류에 집중한다",
+    "body_ko": "ReLift는 영상에서 모든 움직임과 깊이를 처음부터 한 모델로 함께 배우는 대신 이미 잘 작동하는 추적기와 기하 모델을 앞단으로 사용해. 그 출력으로 만든 궤적을 그대로 정답으로 믿지 않고 수리해야 하는 초안으로 취급해. 보정기는 영상 픽셀을 다시 읽기보다 위치와 시선 방향과 관측 가능 여부를 보고 시간적 불일치와 이웃 궤적의 움직임을 활용해. 이 분리는 부족한 시공간 지도 자료를 궤적 수정에 집중하고 앞단 모델이 좋아지면 같은 보정기를 다시 사용할 가능성을 열어 줘.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "Given a monocular video, we recover dense 3D trajectories in the camera coordinates of the reference frame I_{0}. Frozen pretrained models supply 2D tracks, depth and camera estimates, which we combine into lifted trajectories (Sec.[3.1](https://arxiv.org/html/2610.42136#S3.SS1 \"3.1 Lifting Tracks into 3D ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). The lift is accurate where tracking and depth are reliable. We use predicted visibility to mask observations, leaving gaps to complete. Retained observations may still be corrupted by missed occlusions, depth errors or tracking drift, and therefore require repair.\n\nOur corrector model uses positions, viewing rays and availability masks (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). We hypothesize that temporal inconsistencies and disagreements between tracks provide cues for repair, while observations before and after gaps, together with related motion, can guide completion. We therefore use alternating attent",
+        "line_start": 65,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "Our corrector model uses positions, viewing rays and availability masks (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). We hypothesize that temporal inconsistencies and disagreements between tracks provide cues for repair, while observations before and after gaps, together with related motion, can guide completion. We therefore use alternating attention along and across tracks to aggregate these cues and predict 3D residual corrections (Sec.[3.3](https://arxiv.org/html/2610.42136#S3.SS3 \"3.3 Trajectory Corrector ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Temporal chunking and batched track groups enable efficient feed-forward correction over all reference pixels (Fig.[2](https://arxiv.org/html/2610.42136#S3.F2 \"Figure 2 ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")).\n\nBecause the corrector uses only geometry, we train it on simulated lifts constructed directly from clean 3D trajectory annotations, without rendering images or running",
+        "line_start": 65,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "Training for transfer.",
+        "source": "huggingface_markdown",
+        "excerpt": "To encourage transfer across trackers and geometry models, we vary the parameters of these corruption processes across training examples, following domain randomization in robotics([Tobin et al., 2017](https://arxiv.org/html/2610.42136#bib.bib45); [Peng et al., 2018](https://arxiv.org/html/2610.42136#bib.bib46)). We sample quantities such as noise strengths, temporal correlation coefficients and outlier rates from fixed distributions (Appendix[A.3](https://arxiv.org/html/2610.42136#A1.SS3.SSS0.Px2 \"Corruption processes. ‣ A.3 Training Details ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). This exposes the corrector to diverse patterns of lifting errors without using provider-generated training inputs. The same trained corrector improves the initialized lifts of all six evaluated tracker–geometry combinations (Fig.[3](https://arxiv.org/html/2610.42136#S4.F3 \"Figure 3 ‣ Efficiency. ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")).",
+        "line_start": 139,
+        "line_end": 142,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "화면에서 맞는 점도 공간에서는 틀릴 수 있다",
+      "body_ko": "이차원 추적은 같은 점이 화면의 어디로 이동했는지 찾는 문제야. 그 점의 실제 삼차원 위치를 얻으려면 깊이와 카메라 방향도 알아야 해. 학습용 예시로 움직이는 사람의 손이 다른 사람 뒤에 가려졌을 때 화면 위치를 계속 추정하더라도 그 위치의 깊이는 앞사람의 몸을 가리킬 수 있어. 그 깊이를 그대로 쓰면 손이 갑자기 다른 표면으로 이동한 궤적이 돼. 반대로 화면에서 보이는 점이 조금 어긋나면 깊이가 맞아도 공간 방향이 틀릴 수 있어. 따라서 깊이 방향 오류와 화면 대응 오류, 관측 누락은 서로 다른 원인을 갖고 함께 다뤄야 해.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "가림 구간을 단순 결측으로만 보면 부족하다",
+      "body_ko": "가림을 정확히 감지한 경우에는 관측을 비워 두고 앞뒤에서 이어 추론하면 돼. 하지만 가림을 놓치면 잘못된 표면의 위치가 유효한 관측처럼 남아. 이 둘은 빈칸 채우기와 오염된 값 수정이라는 다른 문제야. ReLift는 초기 보간 궤적을 만들면서 어떤 부분이 실제로 유지된 관측인지 별도 마스크로 제공해 모델이 추정치와 관측을 구분하도록 해. 그럼에도 유지한 관측이 항상 맞는 것은 아니므로 보정기는 관측 지점에도 수정량을 예측할 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "We distinguish four common failure patterns in lifted trajectories. _Correspondence errors_ introduced by the 2D tracker perturb the viewing direction. _Depth jitter and drift_ displace points along the viewing ray. Jitter produces rapid frame-to-frame fluctuations in depth error. Drift is a gradual change in the difference between estimated and true depth over successive frames. _Wrong-surface observations_ arise when the sampled depth belongs to another surface, for example near a depth boundary or when a track follows an occluder. _Missing observations_ can arise when a point is occluded or the 2D tracker loses track of it.\n\nWe use the tracker’s predicted visibility to determine observation availability. We retain a lifted position and its ray direction when its range is positive and the tracker’s visibility score exceeds a tracker-specific threshold \\gamma; otherwise, we mask both. The binary mask m_{ti} records this choice, with m_{0i}=1 for valid reference points. Correctly detected occlusions therefore produce gaps, while missed occlusions can leave observations on the occlude",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "We use the tracker’s predicted visibility to determine observation availability. We retain a lifted position and its ray direction when its range is positive and the tracker’s visibility score exceeds a tracker-specific threshold \\gamma; otherwise, we mask both. The binary mask m_{ti} records this choice, with m_{0i}=1 for valid reference points. Correctly detected occlusions therefore produce gaps, while missed occlusions can leave observations on the occluder’s surface. Observations before and after a gap retain the same track index. Preprocessing details are given in Appendix[A.1](https://arxiv.org/html/2610.42136#A1.SS1 \"A.1 Observation Preprocessing ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"), and Appendix[D.2](https://arxiv.org/html/2610.42136#A4.SS2 \"D.2 Ray Masking ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") evaluates the choice to mask ray directions.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Normalization and initialization.",
+          "source": "huggingface_markdown",
+          "excerpt": "We normalize positions and camera centers by the median reference depth s and initialize each trajectory with the normalized lift, \\bar{\\mathbf{x}}_{ti}=\\mathbf{y}_{ti}/s, at available observations. Missing segments are filled by linear interpolation between observations; after the last observation, we hold its position.",
+          "line_start": 91,
+          "line_end": 94,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "A prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "공동 학습 대신 기능을 분해한다",
+      "body_ko": "전용 삼차원 추적기는 대응점과 기하와 가림 움직임을 함께 학습하려 할 수 있어. 이 연구는 강한 이차원 추적과 기하 제공 모델을 조합한 단순한 기준도 상당히 좋은 결과를 낸다는 관찰에서 출발해. 따라서 새 보정기의 가치를 평가하려면 오래된 약한 기준만 비교하지 말고 같은 기하를 제공한 전용 모델 및 보정 전 리프트와 비교해야 해. 앞단의 기하가 더 좋아져 얻은 점수와 보정기 자체의 이득을 분리하는 것이 연구 설계의 중요한 부분이야.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 26,
+          "section_title": "Combining 2D motion and 3D geometry.",
+          "source": "huggingface_markdown",
+          "excerpt": "To test the decomposition introduced in Sec.[1](https://arxiv.org/html/2610.42136#S1 \"1 Introduction ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"), we compare methods with the same geometry inputs. Even before correction, CoWTracker lifts with initialized gaps and VGGT-\\Omega geometry reach 84.9 mean all-point APD3D (Table[2](https://arxiv.org/html/2610.42136#S4.T2 \"Table 2 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"), first row), compared with 83.9 for TrackCraft3R and 81.1 for DELTAv2 using the same geometry (Table[1](https://arxiv.org/html/2610.42136#S4.T1 \"Table 1 ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). After correction, our method outperforms both in every APD3D column of Table[1](https://arxiv.org/html/2610.42136#S4.T1 \"Table 1 ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"). Given 4RC’s own geometry, our CoWTracker variant improves on 4RC’s mean accuracy by 2.1 (All) and 5.",
+          "line_start": 175,
+          "line_end": 178,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "Baselines.",
+          "source": "huggingface_markdown",
+          "excerpt": "We pair AllTracker([Harley et al., 2025](https://arxiv.org/html/2610.42136#bib.bib2)) or CoWTracker([Lai et al., 2026](https://arxiv.org/html/2610.42136#bib.bib52)) with depth and camera estimates from Depth Anything 3 (DA3)([Lin et al., 2025](https://arxiv.org/html/2610.42136#bib.bib3)) or VGGT-\\Omega([Wang et al., 2026](https://arxiv.org/html/2610.42136#bib.bib40)). TrackCraft3R([Nam et al., 2026](https://arxiv.org/html/2610.42136#bib.bib6)) and DELTAv2([Ngo et al., 2025a](https://arxiv.org/html/2610.42136#bib.bib9)) receive the same estimated depth, cameras and intrinsics as ours. We also pair both 2D trackers with 4RC’s([Luo et al., 2026](https://arxiv.org/html/2610.42136#bib.bib38)) own depth and camera estimates, comparing our tracking and correction pipeline with 4RC’s trajectory predictions under matched geometry. Additional baselines include V-DPM([Sucar et al., 2026](https://arxiv.org/html/2610.42136#bib.bib11)), St4RTrack([Feng et al., 2025](https://arxiv.org/html/2610.42136#bib.bib5)), Any4D([Karhade et al., 2025](https://arxiv.org/html/2610.42136#bib.bib42)), Track4World",
+          "line_start": 163,
+          "line_end": 166,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "시간 정보와 다른 궤적의 정보를 번갈아 쓴다",
+      "body_ko": "한 점의 앞뒤 위치를 보면 갑자기 깊이가 튀거나 가려진 구간의 방향을 추정할 수 있어. 다른 점들의 같은 시점 움직임을 보면 함께 움직이는 물체의 공통 패턴도 참고할 수 있어. 보정기는 시간 방향 어텐션과 궤적 사이 어텐션을 번갈아 수행해 이 두 신호를 모아. 모든 시점과 모든 점을 한꺼번에 완전 연결하는 것보다 계산을 줄이면서 필요한 정보를 전달하려는 선택이야. 최종 출력은 초기 궤적에 더하는 공간 수정량이며 시선 방향으로만 제한하지 않아 대응점 오류도 바꿀 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "We process H with alternating temporal and across-track self-attention, following the factorization of TracksTo4D([Kasten et al., 2024](https://arxiv.org/html/2610.42136#bib.bib29)). Temporal attention connects all N chunks of each track, aggregating evidence across the full sequence along the correspondences supplied by the 2D tracker. Across-track attention connects the P tracks within each temporal chunk, sharing motion information across the group. For fixed feature width, attention costs O(PN^{2}+NP^{2}) per block, compared with O(P^{2}N^{2}) for joint attention over all tokens.\n\nA prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "A prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "추적과 깊이를 공통 좌표로 올린다",
+      "body_ko": "화면의 추적 위치와 깊이 및 카메라 정보를 이용해 기준 프레임의 좌표계에서 점 위치를 계산해. 추적기의 가시성 판단이 낮거나 거리가 유효하지 않으면 위치와 시선 방향을 함께 가려. 모든 관측이 같은 좌표와 단위에 있어야 이후 시간 변화가 실제 움직임인지 좌표 변화인지 구별할 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "For a video \\{I_{t}\\}_{t=0}^{T-1}, a dense 2D tracker provides image trajectories \\mathbf{u}_{ti} and visibility scores v_{ti}\\in[0,1] for pixels i of the reference frame I_{0}. A geometry model provides optical-axis depth maps Z_{t}, intrinsics K_{t} and camera poses. We express geometry in the reference camera coordinate system: R_{t}\\in\\mathrm{SO}(3) rotates from camera t to camera 0, and \\mathbf{o}_{t} is camera t’s center in that coordinate system, with R_{0}=I and \\mathbf{o}_{0}=\\mathbf{0}. For homogeneous image coordinates \\widetilde{\\mathbf{u}}_{ti}=(\\mathbf{u}_{ti},1), let \\mathbf{q}_{ti}=K_{t}^{-1}\\widetilde{\\mathbf{u}}_{ti}. The unit viewing direction, range and lifted position are\n\n\\mathbf{d}_{ti}=\\frac{R_{t}\\,\\mathbf{q}_{ti}}{\\|\\mathbf{q}_{ti}\\|},\\qquad r_{ti}=Z_{t}(\\mathbf{u}_{ti})\\,\\|\\mathbf{q}_{ti}\\|,\\qquad\\mathbf{y}_{ti}=\\mathbf{o}_{t}+r_{ti}\\,\\mathbf{d}_{ti}.(1)\n\nSince \\mathbf{q}_{ti} has third coordinate 1, its norm converts optical-axis depth into distance along the ray.\n\nWe distinguish four common failure patterns in lifted trajectories. _Correspondence errors_ i",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "We use the tracker’s predicted visibility to determine observation availability. We retain a lifted position and its ray direction when its range is positive and the tracker’s visibility score exceeds a tracker-specific threshold \\gamma; otherwise, we mask both. The binary mask m_{ti} records this choice, with m_{0i}=1 for valid reference points. Correctly detected occlusions therefore produce gaps, while missed occlusions can leave observations on the occluder’s surface. Observations before and after a gap retain the same track index. Preprocessing details are given in Appendix[A.1](https://arxiv.org/html/2610.42136#A1.SS1 \"A.1 Observation Preprocessing ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"), and Appendix[D.2](https://arxiv.org/html/2610.42136#A4.SS2 \"D.2 Ray Masking ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") evaluates the choice to mask ray directions.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "초안과 관측의 구별을 보존한다",
+      "body_ko": "보이는 구간은 리프팅한 위치를 사용하고 중간 빈 구간은 보간하며 마지막 관측 뒤에는 위치를 유지해 초기 궤적을 만든다. 모델에는 이 초안뿐 아니라 유지된 관측만의 값과 관측 마스크 및 가까운 관측까지의 시간 거리를 함께 줘. 따라서 빈 구간의 초기값을 실제 측정처럼 오해하지 않고 보정할 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Normalization and initialization.",
+          "source": "huggingface_markdown",
+          "excerpt": "We normalize positions and camera centers by the median reference depth s and initialize each trajectory with the normalized lift, \\bar{\\mathbf{x}}_{ti}=\\mathbf{y}_{ti}/s, at available observations. Missing segments are filled by linear interpolation between observations; after the last observation, we hold its position.",
+          "line_start": 91,
+          "line_end": 94,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Ray–point tokenization.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first displacement provides an estimate at every frame, including gaps. The second exposes only retained observations: it equals \\bar{\\mathbf{x}}_{ti}-\\mathbf{a}_{i} when m_{ti}=1 and is zero otherwise. The mask indicates whether an observation is available, while g_{ti} measures the temporal distance to the nearest available observation. The ray identifies the direction of range errors and is masked inside gaps; the camera center supplies its origin.\n\nFor efficiency, we concatenate non-overlapping chunks of C consecutive ray–point tokens from each track and project each chunk into a single _tracklet token_ for attention. This gives N=\\lceil T/C\\rceil tokens per track, padding the final chunk when necessary. For the frame indices \\mathcal{T}_{n} of chunk n,\n\n\\mathbf{h}_{ni}=W_{\\mathrm{in}}\\bigl[\\bm{\\phi}_{ti}\\bigr]_{t\\in\\mathcal{T}_{n}}+\\mathbf{p}_{n}+\\bm{\\psi}(\\mathbf{a}_{i})\\in\\mathbb{R}^{D}.(3)\n\nHere W_{\\mathrm{in}}\\in\\mathbb{R}^{D\\times 14C} projects the concatenated features to width D, and \\mathbf{p}_{n} encodes the chunk’s temporal position. The anchor embedding \\bm{\\psi}(",
+          "line_start": 95,
+          "line_end": 108,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "모의 오류에서 배운 수정량을 더한다",
+      "body_ko": "깨끗한 공간 궤적에 방향·거리·결측 오류를 모의해 보정기를 훈련해. 실제 입력에서는 시간과 궤적 사이 단서를 모아 프레임별 공간 잔차를 예측하고 초기 궤적에 더해. 추적기가 준 가시성 점수 자체는 바꾸지 않으므로 위치 보정과 가시성 추정의 책임이 분리돼 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "The rotation Q_{ti}\\in\\mathrm{SO}(3) applies small angular perturbations to approximate _correspondence errors_ introduced by the 2D tracker. The log-range perturbation \\varepsilon_{ti} uses independent noise to model _depth jitter_ and temporally correlated offsets to approximate _depth drift_. Occasional large offsets additionally approximate _wrong-surface observations_. The exponential converts these log-range offsets to multiplicative range changes. Camera centers remain unchanged; we do not explicitly simulate camera-pose errors or persistent switches to another object’s trajectory.\n\nTo generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulat",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "To generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulated observations undergo the same normalization, initialization and tokenization as at inference (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), with scale and anchors computed from the corrupted input. Appendix[A.3](https://arxiv.org/html/2610.42136#A1.SS3.SSS0.Px2 \"Corruption processes. ‣ A.3 Training Details ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") specifies the corruption distributions, and Sec.[4.4](https://arxiv.org/html/2610.42136#S4.SS4 ",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "A prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "추적과 기하",
+      "description_ko": "사전학습 모델에서 화면 대응과 깊이·카메라를 얻는다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "궤적 초안",
+      "description_ko": "공통 좌표로 리프팅하고 빈 구간을 초기화한다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "수리와 완성",
+      "description_ko": "시간과 궤적 사이 정보를 모아 공간 수정량을 더한다."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "조밀 결과",
+      "description_ko": "점 그룹별 결과를 원래 픽셀 위치에 모은다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 처리"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 처리"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "다음 처리"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "동일 기하와 보정 전후를 비교한다",
+      "body_ko": "WorldTrack의 실제·합성 자료와 별도의 조밀한 합성 궤적을 이용해 평가해. 동일한 깊이와 카메라를 받는 전용 추적기와 비교하고 보정 전 초기 궤적 대비 개선도 따로 측정해. 전체 점과 움직이는 점의 평가를 나누며 정렬 방식과 화면상의 정확도도 함께 다뤄. 속도 비교에서는 보정기만의 시간이 아니라 앞단 제공 모델의 실행을 포함하는지 확인해야 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "Evaluation Datasets.",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate dense 3D point tracking in world coordinates on the four WorldTrack([Feng et al., 2025](https://arxiv.org/html/2610.42136#bib.bib5)) datasets: the real-world Aria Digital Twin (ADT)([Pan et al., 2023](https://arxiv.org/html/2610.42136#bib.bib47)) and Panoptic Studio (PS)([Joo et al., 2019](https://arxiv.org/html/2610.42136#bib.bib48)) from TAPVid-3D([Koppula et al., 2024](https://arxiv.org/html/2610.42136#bib.bib8)), and the synthetic PointOdyssey (PO)([Zheng et al., 2023](https://arxiv.org/html/2610.42136#bib.bib41)) and Dynamic Replica (DR)([Karaev et al., 2023](https://arxiv.org/html/2610.42136#bib.bib49)). We score dense predictions at the sparse ground-truth trajectories of points visible in the reference frame, over the first 84 frames. We also evaluate on TrackCraft3R’s([Nam et al., 2026](https://arxiv.org/html/2610.42136#bib.bib6)) 50 24-frame Kubric([Greff et al., 2022](https://arxiv.org/html/2610.42136#bib.bib50)) clips, with ground-truth trajectories for every reference pixel (Appendix[C.1](https://arxiv.org/html/2610.42136#A3.SS1 \"C.1 Dense Tracking on Kubric ",
+          "line_start": 155,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 22,
+          "section_title": "Metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "We report the Average Percentage of 3D Points within Delta (APD3D\\uparrow)([Koppula et al., 2024](https://arxiv.org/html/2610.42136#bib.bib8)), averaged over distance thresholds \\delta\\in\\{0.1,0.3,0.5,1.0\\} m. Following 4RC([Luo et al., 2026](https://arxiv.org/html/2610.42136#bib.bib38)), we evaluate all points (_All_) and dynamic points (_Dyn_) after RANSAC Sim(3) alignment, fitted separately to each scoring set. We also evaluate image-plane accuracy using APD2D (Appendix[C.4](https://arxiv.org/html/2610.42136#A3.SS4 \"C.4 Image-Plane Accuracy ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Appendices[B](https://arxiv.org/html/2610.42136#A2 \"Appendix B Evaluation Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") and[C](https://arxiv.org/html/2610.42136#A3 \"Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") provide scoring details, complementary metrics (AJ, OA and EPE), and global-scale alignment results.",
+          "line_start": 159,
+          "line_end": 162,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "Baselines.",
+          "source": "huggingface_markdown",
+          "excerpt": "We pair AllTracker([Harley et al., 2025](https://arxiv.org/html/2610.42136#bib.bib2)) or CoWTracker([Lai et al., 2026](https://arxiv.org/html/2610.42136#bib.bib52)) with depth and camera estimates from Depth Anything 3 (DA3)([Lin et al., 2025](https://arxiv.org/html/2610.42136#bib.bib3)) or VGGT-\\Omega([Wang et al., 2026](https://arxiv.org/html/2610.42136#bib.bib40)). TrackCraft3R([Nam et al., 2026](https://arxiv.org/html/2610.42136#bib.bib6)) and DELTAv2([Ngo et al., 2025a](https://arxiv.org/html/2610.42136#bib.bib9)) receive the same estimated depth, cameras and intrinsics as ours. We also pair both 2D trackers with 4RC’s([Luo et al., 2026](https://arxiv.org/html/2610.42136#bib.bib38)) own depth and camera estimates, comparing our tracking and correction pipeline with 4RC’s trajectory predictions under matched geometry. Additional baselines include V-DPM([Sucar et al., 2026](https://arxiv.org/html/2610.42136#bib.bib11)), St4RTrack([Feng et al., 2025](https://arxiv.org/html/2610.42136#bib.bib5)), Any4D([Karhade et al., 2025](https://arxiv.org/html/2610.42136#bib.bib42)), Track4World",
+          "line_start": 163,
+          "line_end": 166,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Gains from trajectory repair and completion.",
+          "source": "huggingface_markdown",
+          "excerpt": "Accuracy improves across datasets and all six provider combinations, with the largest gains on ground-truth-occluded points. Correction adds 1.6–3.6 points to mean APD3D in Table[2](https://arxiv.org/html/2610.42136#S4.T2 \"Table 2 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"). With CoWTracker and VGGT-\\Omega, all-point APD3D rises from 84.9 to 87.5, and the corrected model surpasses 4RC and V-DPM on all and dynamic points.",
+          "line_start": 179,
+          "line_end": 182,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 29,
+          "section_title": "Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our VGGT-\\Omega configurations offer competitive accuracy while running 2.7–4.4\\times faster than 4RC, including all provider inference (Table[1](https://arxiv.org/html/2610.42136#S4.T1 \"Table 1 ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Using 4RC geometry requires more time but delivers our highest mean accuracy. Appendix[D.4](https://arxiv.org/html/2610.42136#A4.SS4 \"D.4 Run Time and Memory ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") analyzes runtime and memory across resolutions.\n\nFigure 3: Gains from trajectory repair and completion. APD3D gains (%) over the initialized lift (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), per dataset and averaged, for all six tracker–geometry combinations; hatching denotes CoWTracker. _Occluded_ selects ground-truth-occluded point–frames from _All_, retaining the All-point alignment. This subset may differ from the corrector’s masked i",
+          "line_start": 187,
+          "line_end": 192,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "보정 전후",
+      "reported_value": "84.9 / 87.5",
+      "condition_ko": "CoWTracker와 VGGT 기하를 고정한 전체 점 평균 APD3D에서 초기 궤적과 보정 궤적을 비교한다.",
+      "meaning_ko": "같은 앞단에서 보정의 기여를 보여주며 다른 기하 구성의 최고 점수와 혼합하면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Gains from trajectory repair and completion.",
+          "source": "huggingface_markdown",
+          "excerpt": "Accuracy improves across datasets and all six provider combinations, with the largest gains on ground-truth-occluded points. Correction adds 1.6–3.6 points to mean APD3D in Table[2](https://arxiv.org/html/2610.42136#S4.T2 \"Table 2 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"). With CoWTracker and VGGT-\\Omega, all-point APD3D rises from 84.9 to 87.5, and the corrected model surpasses 4RC and V-DPM on all and dynamic points.",
+          "line_start": 179,
+          "line_end": 182,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "학습 입력",
+      "prior_approach_ko": "영상과 특정 제공 모델의 실행으로 추적 오류 자료를 만들 수 있다.",
+      "proposed_approach_ko": "깨끗한 삼차원 궤적에 여러 종류의 리프팅 오류를 직접 모의해 훈련한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Simulated versus provider-generated lifts.",
+          "source": "huggingface_markdown",
+          "excerpt": "We test whether training on provider-generated lifting errors transfers better than training on simulated corruptions. Both approaches use PointOdyssey with the same network and training budget (Fig.[5](https://arxiv.org/html/2610.42136#S4.F5 \"Figure 5 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). A single simulated-lift model improves over the initialized lift on every dataset with both test geometry providers, outperforming models trained on AllTracker+DA3 or AllTracker+VGGT-\\Omega lifts. Both provider-trained models improve on their training scenes (+14.1 and +8.3 APD3D points for DA3 and VGGT-\\Omega, respectively), but these gains transfer inconsistently. DA3-lift training improves accuracy on held-out PointOdyssey scenes, but simulated training yields larger gains. The model trained on VGGT-\\Omega lifts reduces accuracy on every evaluated dataset.\n\nProvider-generated training requires aligning ground-truth targets, and discarding windows with unreliable alignment (Appendix[D.1](https://arxiv.org/h",
+          "line_start": 203,
+          "line_end": 208,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "The rotation Q_{ti}\\in\\mathrm{SO}(3) applies small angular perturbations to approximate _correspondence errors_ introduced by the 2D tracker. The log-range perturbation \\varepsilon_{ti} uses independent noise to model _depth jitter_ and temporally correlated offsets to approximate _depth drift_. Occasional large offsets additionally approximate _wrong-surface observations_. The exponential converts these log-range offsets to multiplicative range changes. Camera centers remain unchanged; we do not explicitly simulate camera-pose errors or persistent switches to another object’s trajectory.\n\nTo generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulat",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자의 결론",
+    "body_ko": "저자들은 강한 사전학습 대응과 기하를 조합한 뒤 궤적 수리와 완성에 지도 자료를 집중하는 것이 효과적이라고 결론 내려. 모의 오류로 학습한 하나의 보정기가 시험한 여러 앞단 조합을 재훈련 없이 개선한 점이 중요한 결과야. 가장 정확한 구성과 더 빠른 구성은 다르므로 최고 정확도와 최고 속도 수치를 같은 설정의 결과처럼 합쳐 말하면 안 돼. 입력 기하의 품질과 지속적인 대응 오류에 대한 강건성은 여전히 중요한 후속 과제야.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 35,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We showed that pretrained 2D tracks lifted with estimated geometry and simple gap initialization already rival dedicated 3D trackers using the same geometry. Building on this observation, ReLift combines these providers with efficient feed-forward trajectory repair and completion for dense monocular 3D tracking. Training on simulated lifting errors enables one corrector to improve all evaluated tracker–geometry combinations without retraining, with the largest gains on occluded points. Our framework achieves state-of-the-art mean accuracy on WorldTrack, while faster configurations retain competitive accuracy at substantially lower runtime than comparably accurate 3D trackers. Performance remains sensitive to input geometry (Appendix[C.1](https://arxiv.org/html/2610.42136#A3.SS1 \"C.1 Dense Tracking on Kubric ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), motivating future work on robustness to geometric and persistent correspondence errors.",
+        "line_start": 221,
+        "line_end": 224,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 29,
+        "section_title": "Efficiency.",
+        "source": "huggingface_markdown",
+        "excerpt": "Our VGGT-\\Omega configurations offer competitive accuracy while running 2.7–4.4\\times faster than 4RC, including all provider inference (Table[1](https://arxiv.org/html/2610.42136#S4.T1 \"Table 1 ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Using 4RC geometry requires more time but delivers our highest mean accuracy. Appendix[D.4](https://arxiv.org/html/2610.42136#A4.SS4 \"D.4 Run Time and Memory ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") analyzes runtime and memory across resolutions.\n\nFigure 3: Gains from trajectory repair and completion. APD3D gains (%) over the initialized lift (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), per dataset and averaged, for all six tracker–geometry combinations; hatching denotes CoWTracker. _Occluded_ selects ground-truth-occluded point–frames from _All_, retaining the All-point alignment. This subset may differ from the corrector’s masked i",
+        "line_start": 187,
+        "line_end": 192,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "재사용 경계가 명확한 모듈 설계",
+    "body_ko": "내 해석으로 이 연구의 설계 가치는 사전학습 모델의 능력을 활용하면서 새 학습이 담당하는 오류 범위를 좁힌 데 있어. 보정기의 입력이 기하로 제한되면 어떤 영상 모델에서 왔는지 덜 의존할 수 있지만, 그 대신 영상의 원래 모양을 직접 확인해 잘못된 대응을 고칠 수 있는 정보도 제한돼. 실제 적용에서는 새로운 앞단의 오류가 훈련에서 모의한 범위를 얼마나 벗어나는지 먼저 확인하는 것이 중요해. 여러 조합에서 잘됐다는 결과는 좋은 재사용 근거지만 모든 미래 모델에서 자동으로 개선된다는 보증은 아니야.",
+    "provenance": "model_background",
+    "evidence": []
+  },
+  "limitations_and_scope": [
+    {
+      "title": "보정기로 해결하지 않은 부분",
+      "body_ko": "모의 오류에서는 카메라 자세 오류나 다른 물체의 궤적으로 오래 바뀌는 현상을 명시적으로 만들지 않아. 잘못된 공통 기하가 들어오면 보정기 역시 영향을 받고, 원래 추적기의 가시성 점수도 그대로 남아. 화면상의 원래 추적기가 삼차원 궤적을 다시 투영한 결과보다 좋은 경우도 있어 공간 보정과 이미지 평면 정확도가 완전히 같은 목표는 아니야. 입력 모델을 바꿀 때 재훈련이 필요 없었던 실험 결과와 모든 오류에 강건하다는 주장은 분리해야 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "The rotation Q_{ti}\\in\\mathrm{SO}(3) applies small angular perturbations to approximate _correspondence errors_ introduced by the 2D tracker. The log-range perturbation \\varepsilon_{ti} uses independent noise to model _depth jitter_ and temporally correlated offsets to approximate _depth drift_. Occasional large offsets additionally approximate _wrong-surface observations_. The exponential converts these log-range offsets to multiplicative range changes. Camera centers remain unchanged; we do not explicitly simulate camera-pose errors or persistent switches to another object’s trajectory.\n\nTo generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulat",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "A prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 28,
+          "section_title": "Image-plane accuracy.",
+          "source": "huggingface_markdown",
+          "excerpt": "Native CoWTracker outperforms the projected trajectories of every evaluated 3D method in APD2D, on each dataset for both all and dynamic points (Table[11](https://arxiv.org/html/2610.42136#A3.T11 \"Table 11 ‣ Cameras for APD2D. ‣ C.4 Image-Plane Accuracy ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), supporting our use of strong pretrained 2D correspondences. Among 3D methods, our CoWTracker with 4RC geometry leads mean all-point APD2D and ranks second on dynamic points, alongside the best mean APD3D on both sets. Our projections remain below native CoWTracker; Appendix[C.4](https://arxiv.org/html/2610.42136#A3.SS4 \"C.4 Image-Plane Accuracy ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") analyzes this gap and the distinction between image-plane and depth accuracy.",
+          "line_start": 183,
+          "line_end": 186,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 35,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We showed that pretrained 2D tracks lifted with estimated geometry and simple gap initialization already rival dedicated 3D trackers using the same geometry. Building on this observation, ReLift combines these providers with efficient feed-forward trajectory repair and completion for dense monocular 3D tracking. Training on simulated lifting errors enables one corrector to improve all evaluated tracker–geometry combinations without retraining, with the largest gains on occluded points. Our framework achieves state-of-the-art mean accuracy on WorldTrack, while faster configurations retain competitive accuracy at substantially lower runtime than comparably accurate 3D trackers. Performance remains sensitive to input geometry (Appendix[C.1](https://arxiv.org/html/2610.42136#A3.SS1 \"C.1 Dense Tracking on Kubric ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), motivating future work on robustness to geometric and persistent correspondence errors.",
+          "line_start": 221,
+          "line_end": 224,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "깊이를 거리로 바꾸는 단계",
+      "body_ko": "깊이 지도에서 읽은 값은 보통 카메라 광축 방향의 깊이이며 카메라에서 점까지의 직선 거리와 같지 않아. 픽셀 위치를 카메라 내부 파라미터로 역투영해 시선 방향을 얻고 그 방향의 길이를 이용해 광축 깊이를 광선상의 거리로 바꿔. 이후 카메라 회전과 중심 위치를 사용해 기준 카메라 좌표로 옮기면 서로 다른 프레임의 점을 같은 공간에서 비교할 수 있어. 이 변환에서 좌표계나 깊이 정의를 혼동하면 움직임이 없는 점도 잘못 이동하는 것처럼 보일 수 있어. 원문이 방향 오류와 거리 오류를 나눠 설명하는 이유도 기하 변환의 서로 다른 부분에서 오류가 생기기 때문이야. 보정 단계의 성능을 보기 전에 앞단이 어떤 깊이와 카메라 정보를 제공하는지 확인해야 같은 방법을 재현할 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "For a video \\{I_{t}\\}_{t=0}^{T-1}, a dense 2D tracker provides image trajectories \\mathbf{u}_{ti} and visibility scores v_{ti}\\in[0,1] for pixels i of the reference frame I_{0}. A geometry model provides optical-axis depth maps Z_{t}, intrinsics K_{t} and camera poses. We express geometry in the reference camera coordinate system: R_{t}\\in\\mathrm{SO}(3) rotates from camera t to camera 0, and \\mathbf{o}_{t} is camera t’s center in that coordinate system, with R_{0}=I and \\mathbf{o}_{0}=\\mathbf{0}. For homogeneous image coordinates \\widetilde{\\mathbf{u}}_{ti}=(\\mathbf{u}_{ti},1), let \\mathbf{q}_{ti}=K_{t}^{-1}\\widetilde{\\mathbf{u}}_{ti}. The unit viewing direction, range and lifted position are\n\n\\mathbf{d}_{ti}=\\frac{R_{t}\\,\\mathbf{q}_{ti}}{\\|\\mathbf{q}_{ti}\\|},\\qquad r_{ti}=Z_{t}(\\mathbf{u}_{ti})\\,\\|\\mathbf{q}_{ti}\\|,\\qquad\\mathbf{y}_{ti}=\\mathbf{o}_{t}+r_{ti}\\,\\mathbf{d}_{ti}.(1)\n\nSince \\mathbf{q}_{ti} has third coordinate 1, its norm converts optical-axis depth into distance along the ray.\n\nWe distinguish four common failure patterns in lifted trajectories. _Correspondence errors_ i",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.1 Lifting Tracks into 3D",
+          "source": "huggingface_markdown",
+          "excerpt": "We distinguish four common failure patterns in lifted trajectories. _Correspondence errors_ introduced by the 2D tracker perturb the viewing direction. _Depth jitter and drift_ displace points along the viewing ray. Jitter produces rapid frame-to-frame fluctuations in depth error. Drift is a gradual change in the difference between estimated and true depth over successive frames. _Wrong-surface observations_ arise when the sampled depth belongs to another surface, for example near a depth boundary or when a track follows an occluder. _Missing observations_ can arise when a point is occluded or the 2D tracker loses track of it.\n\nWe use the tracker’s predicted visibility to determine observation availability. We retain a lifted position and its ray direction when its range is positive and the tracker’s visibility score exceeds a tracker-specific threshold \\gamma; otherwise, we mask both. The binary mask m_{ti} records this choice, with m_{0i}=1 for valid reference points. Correctly detected occlusions therefore produce gaps, while missed occlusions can leave observations on the occlude",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "3.1 Lifting Tracks into 3D",
+      "display_title_ko": "깊이를 거리로 바꾸는 단계"
+    },
+    {
+      "title": "초기 추정과 실제 관측을 함께 넣는다",
+      "body_ko": "빈 구간을 보간하면 모든 프레임에 좌표가 생기지만 그 값이 실제 관측인 것은 아니야. 토큰은 모든 프레임의 초기 변위와 마스크가 적용된 관측 변위를 따로 포함해 이 차이를 보존해. 관측 가능 여부와 가까운 관측까지의 시간 거리도 넣어 빈 구간의 길이에 따른 불확실성을 추론할 단서를 제공해. 시선 방향은 깊이 오류가 생기는 축을 알려 주지만 가림 안에서는 그 방향 자체가 틀릴 수 있어 함께 가려. 카메라 중심은 광선의 시작점을 알려 주고 기준점 위치는 여러 궤적의 공간 관계를 제공해. 이런 구성은 모든 것을 좌표 배열 하나에 넣는 것보다 어떤 값이 관측이고 어떤 값이 초기 추정인지 모델이 구분하도록 만든 명시적 표현 설계야.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Ray–point tokenization.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first displacement provides an estimate at every frame, including gaps. The second exposes only retained observations: it equals \\bar{\\mathbf{x}}_{ti}-\\mathbf{a}_{i} when m_{ti}=1 and is zero otherwise. The mask indicates whether an observation is available, while g_{ti} measures the temporal distance to the nearest available observation. The ray identifies the direction of range errors and is masked inside gaps; the camera center supplies its origin.\n\nFor efficiency, we concatenate non-overlapping chunks of C consecutive ray–point tokens from each track and project each chunk into a single _tracklet token_ for attention. This gives N=\\lceil T/C\\rceil tokens per track, padding the final chunk when necessary. For the frame indices \\mathcal{T}_{n} of chunk n,\n\n\\mathbf{h}_{ni}=W_{\\mathrm{in}}\\bigl[\\bm{\\phi}_{ti}\\bigr]_{t\\in\\mathcal{T}_{n}}+\\mathbf{p}_{n}+\\bm{\\psi}(\\mathbf{a}_{i})\\in\\mathbb{R}^{D}.(3)\n\nHere W_{\\mathrm{in}}\\in\\mathbb{R}^{D\\times 14C} projects the concatenated features to width D, and \\mathbf{p}_{n} encodes the chunk’s temporal position. The anchor embedding \\bm{\\psi}(",
+          "line_start": 95,
+          "line_end": 108,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Ray–point tokenization.",
+          "source": "huggingface_markdown",
+          "excerpt": "For efficiency, we concatenate non-overlapping chunks of C consecutive ray–point tokens from each track and project each chunk into a single _tracklet token_ for attention. This gives N=\\lceil T/C\\rceil tokens per track, padding the final chunk when necessary. For the frame indices \\mathcal{T}_{n} of chunk n,\n\n\\mathbf{h}_{ni}=W_{\\mathrm{in}}\\bigl[\\bm{\\phi}_{ti}\\bigr]_{t\\in\\mathcal{T}_{n}}+\\mathbf{p}_{n}+\\bm{\\psi}(\\mathbf{a}_{i})\\in\\mathbb{R}^{D}.(3)\n\nHere W_{\\mathrm{in}}\\in\\mathbb{R}^{D\\times 14C} projects the concatenated features to width D, and \\mathbf{p}_{n} encodes the chunk’s temporal position. The anchor embedding \\bm{\\psi}(\\mathbf{a}_{i}) encodes the track’s initial 3D location, providing spatial context alongside the anchor-relative displacements. Additional details are in Appendix[A.2](https://arxiv.org/html/2610.42136#A1.SS2 \"A.2 Corrector Implementation ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\").",
+          "line_start": 95,
+          "line_end": 108,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 12,
+      "section_title": "Ray–point tokenization.",
+      "display_title_ko": "초기 추정과 실제 관측을 함께 넣는다"
+    },
+    {
+      "title": "분해된 어텐션의 계산과 역할",
+      "body_ko": "시간 어텐션은 같은 점의 여러 시간 구간을 연결하고 궤적 간 어텐션은 같은 시간 구간의 여러 점을 연결해. 시간만 보면 한 점의 매끄러움을 강요하다 실제 급격한 움직임을 지울 수 있고, 공간만 보면 다른 물체의 움직임을 잘못 섞을 수 있으므로 두 축의 정보를 함께 사용하는 것이 중요해. 원문은 두 축을 번갈아 처리해 모든 점과 시간을 완전 연결하는 비용을 줄여. 마지막 예측은 광선 방향에만 제한하지 않는 공간 잔차이므로 깊이뿐 아니라 이차원 대응의 틀어짐도 수정할 수 있어. 다만 가시성 점수는 변경하지 않아 관측 분류를 다시 학습하는 구조와는 다르다는 책임 경계가 있어. 위치가 좋아졌다고 가림 판단까지 같은 만큼 개선됐다고 말하면 안 되는 이유가 여기에 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "We process H with alternating temporal and across-track self-attention, following the factorization of TracksTo4D([Kasten et al., 2024](https://arxiv.org/html/2610.42136#bib.bib29)). Temporal attention connects all N chunks of each track, aggregating evidence across the full sequence along the correspondences supplied by the 2D tracker. Across-track attention connects the P tracks within each temporal chunk, sharing motion information across the group. For fixed feature width, attention costs O(PN^{2}+NP^{2}) per block, compared with O(P^{2}N^{2}) for joint attention over all tokens.\n\nA prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.3 Trajectory Corrector",
+          "source": "huggingface_markdown",
+          "excerpt": "A prediction head maps each tracklet token to C XYZ residuals \\bm{\\Delta}_{ti}, one per frame. Viewing rays condition these predictions, but the residuals are unrestricted in 3D, allowing correction of range and correspondence errors. We add them to the initialized trajectories and restore the original scale:\n\n\\hat{\\mathbf{x}}_{ti}=s\\,\\bigl(\\bar{\\mathbf{x}}_{ti}+\\bm{\\Delta}_{ti}\\bigr).(4)\n\nWe retain the tracker’s visibility scores v_{ti} unchanged.",
+          "line_start": 109,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 13,
+      "section_title": "3.3 Trajectory Corrector",
+      "display_title_ko": "분해된 어텐션의 계산과 역할"
+    },
+    {
+      "title": "모의 오류는 현실 오류의 가정이다",
+      "body_ko": "학습 자료의 깨끗한 궤적에 작은 방향 회전과 거리 잡음을 넣어 대응 오류와 깊이 흔들림을 흉내 내. 시간적으로 연관된 거리 편향은 서서히 누적되는 깊이 드리프트를 만들고 큰 거리 변화는 잘못된 표면을 읽는 상황을 근사해. 관측을 지우는 가림과 드롭아웃도 만들며 일부 가림 경계에서는 가린 물체 깊이의 관측을 일부러 남겨 잘못된 유효값을 고치는 법을 배우게 해. 이런 모의는 원본 영상을 렌더링하거나 특정 앞단을 계속 실행하지 않아도 학습 입력을 얻는 장점이 있어. 반면 어떤 오류를 넣을지 정한 가정 밖의 실패는 충분히 배울 수 없으므로 카메라 자세 오류나 지속적 물체 전환을 만들지 않았다는 제한이 중요해. 현실 오류를 단순 잡음 하나로 대표하지 않고 종류를 나눈 것이 제거 실험의 해석을 가능하게 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "The rotation Q_{ti}\\in\\mathrm{SO}(3) applies small angular perturbations to approximate _correspondence errors_ introduced by the 2D tracker. The log-range perturbation \\varepsilon_{ti} uses independent noise to model _depth jitter_ and temporally correlated offsets to approximate _depth drift_. Occasional large offsets additionally approximate _wrong-surface observations_. The exponential converts these log-range offsets to multiplicative range changes. Camera centers remain unchanged; we do not explicitly simulate camera-pose errors or persistent switches to another object’s trajectory.\n\nTo generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulat",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Simulated lifting errors.",
+          "source": "huggingface_markdown",
+          "excerpt": "To generate _missing observations_, we initialize the input mask m_{ti} from ground-truth visibility v^{\\star}_{ti} and remove observations using moving geometric occluders and contiguous temporal dropouts. To model wrong-surface observations caused by missed occlusions, we retain some observations near the start or end of a synthetic occlusion (m_{ti}=1) at ranges corresponding to the occluder’s depth. Clean trajectories remain the targets at every frame, including those with m_{ti}=0. The simulated observations undergo the same normalization, initialization and tokenization as at inference (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), with scale and anchors computed from the corrupted input. Appendix[A.3](https://arxiv.org/html/2610.42136#A1.SS3.SSS0.Px2 \"Corruption processes. ‣ A.3 Training Details ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") specifies the corruption distributions, and Sec.[4.4](https://arxiv.org/html/2610.42136#S4.SS4 ",
+          "line_start": 129,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 16,
+      "section_title": "Simulated lifting errors.",
+      "display_title_ko": "모의 오류는 현실 오류의 가정이다"
+    },
+    {
+      "title": "정확한 위치와 자연스러운 변화",
+      "body_ko": "학습 손실은 각 프레임의 위치 오차뿐 아니라 연속 프레임 사이의 이동량 오차도 다뤄. 단순히 궤적을 매끈하게 만드는 것만 목표로 삼으면 실제 동작까지 지워질 수 있으므로 정답 이동량을 따라가게 하는 것이 중요해. 먼 점의 절대 거리 오차가 손실을 압도하지 않도록 기준 거리로 정규화하고 움직이는 궤적과 관측되지 않는 구간에 더 큰 비중을 줘. 이는 쉬운 정지 배경점이 많은 자료에서 어려운 움직임 복원이 묻히는 문제를 줄이려는 설계야. 다만 가중치를 둔 학습 목적과 평가에서 모든 점을 어떻게 평균하는지는 서로 다른 선택이므로 하나의 점수로 모든 움직임 구간의 품질을 대표할 수 없어. 특히 가림 구간은 실제 입력이 없는 추정이라는 점을 결과 해석에서도 유지해야 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Reconstruction objective.",
+          "source": "huggingface_markdown",
+          "excerpt": "Here \\mathbf{e}_{ti}=(\\hat{\\mathbf{x}}_{ti}-\\mathbf{x}_{ti})/(s\\rho_{i}) is the relative position error, with \\rho_{i}=\\max(\\|\\mathbf{a}_{i}\\|,\\rho_{\\min}) the floored reference range in normalized coordinates. This scaling prevents distant points from dominating the objective. The first term supervises positions; the second, weighted by \\lambda, matches predicted and true displacements between consecutive sampled frames, discouraging jitter while preserving the target motion. The weights w_{ti} count moving tracks four times as much as static ones, and unavailable observations twice as much as available ones (Appendix[A.3](https://arxiv.org/html/2610.42136#A1.SS3 \"A.3 Training Details ‣ Appendix A Method Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")).",
+          "line_start": 143,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 18,
+      "section_title": "Reconstruction objective.",
+      "display_title_ko": "정확한 위치와 자연스러운 변화"
+    },
+    {
+      "title": "어떤 비교가 보정의 기여를 보여 주나",
+      "body_ko": "전체 처리 결과가 좋아졌다고 보정기만의 기여가 곧바로 증명되는 것은 아니야. 더 좋은 깊이 모델이나 추적기를 사용한 효과가 섞일 수 있기 때문이야. 원문은 같은 제공 모델 조합에서 보정 전 초기 리프트와 보정 후 결과를 비교하고 여러 조합에서 이득을 확인해. 가려진 점에서 개선이 크다는 결과는 빈 구간 완성과 오염된 관측 수리라는 설계 목표에 맞는 근거야. 다만 평가의 가림 집합은 정답 가시성으로 고르는 반면 모델 입력의 마스크는 추적기의 예측으로 만들어져 두 집합이 항상 같지는 않아. 모든 점과 동적 점의 정렬을 별도로 맞추는 평가 조건도 점수 해석에 영향을 줘. 따라서 측정 단위와 정렬 및 입력 조합을 함께 보존해야 논문의 개선 수치를 정확히 전달할 수 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Gains from trajectory repair and completion.",
+          "source": "huggingface_markdown",
+          "excerpt": "Accuracy improves across datasets and all six provider combinations, with the largest gains on ground-truth-occluded points. Correction adds 1.6–3.6 points to mean APD3D in Table[2](https://arxiv.org/html/2610.42136#S4.T2 \"Table 2 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\"). With CoWTracker and VGGT-\\Omega, all-point APD3D rises from 84.9 to 87.5, and the corrected model surpasses 4RC and V-DPM on all and dynamic points.",
+          "line_start": 179,
+          "line_end": 182,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 22,
+          "section_title": "Metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "We report the Average Percentage of 3D Points within Delta (APD3D\\uparrow)([Koppula et al., 2024](https://arxiv.org/html/2610.42136#bib.bib8)), averaged over distance thresholds \\delta\\in\\{0.1,0.3,0.5,1.0\\} m. Following 4RC([Luo et al., 2026](https://arxiv.org/html/2610.42136#bib.bib38)), we evaluate all points (_All_) and dynamic points (_Dyn_) after RANSAC Sim(3) alignment, fitted separately to each scoring set. We also evaluate image-plane accuracy using APD2D (Appendix[C.4](https://arxiv.org/html/2610.42136#A3.SS4 \"C.4 Image-Plane Accuracy ‣ Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Appendices[B](https://arxiv.org/html/2610.42136#A2 \"Appendix B Evaluation Details ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") and[C](https://arxiv.org/html/2610.42136#A3 \"Appendix C Additional Quantitative Results ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") provide scoring details, complementary metrics (AJ, OA and EPE), and global-scale alignment results.",
+          "line_start": 159,
+          "line_end": 162,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 29,
+          "section_title": "Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our VGGT-\\Omega configurations offer competitive accuracy while running 2.7–4.4\\times faster than 4RC, including all provider inference (Table[1](https://arxiv.org/html/2610.42136#S4.T1 \"Table 1 ‣ 4.2 Quantitative Results ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). Using 4RC geometry requires more time but delivers our highest mean accuracy. Appendix[D.4](https://arxiv.org/html/2610.42136#A4.SS4 \"D.4 Run Time and Memory ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\") analyzes runtime and memory across resolutions.\n\nFigure 3: Gains from trajectory repair and completion. APD3D gains (%) over the initialized lift (Sec.[3.2](https://arxiv.org/html/2610.42136#S3.SS2 \"3.2 Trajectory Representation ‣ 3 Method ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), per dataset and averaged, for all six tracker–geometry combinations; hatching denotes CoWTracker. _Occluded_ selects ground-truth-occluded point–frames from _All_, retaining the All-point alignment. This subset may differ from the corrector’s masked i",
+          "line_start": 187,
+          "line_end": 192,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 27,
+      "section_title": "Gains from trajectory repair and completion.",
+      "display_title_ko": "어떤 비교가 보정의 기여를 보여 주나"
+    },
+    {
+      "title": "실제 앞단 오류로 훈련하는 것보다 나을 수 있나",
+      "body_ko": "직관적으로 실제 제공 모델의 오류를 모아 훈련하면 더 현실적인 보정기가 될 것 같지만, 원문에서는 특정 제공 모델로 만든 입력에 맞춘 훈련이 다른 자료로 일관되게 전이되지 않았어. 모의 오류를 다양하게 바꾸어 학습한 보정기는 더 넓은 오류 범위를 보고 특정 모델의 패턴에 과도하게 맞춰지는 위험을 줄일 수 있어. 실제 제공 출력과 정답 궤적을 맞추려면 정렬이 필요하고 정렬이 불안정한 구간을 버리기 때문에 자료 선택 차이도 비교를 오염시킬 수 있어. 저자들은 같은 남은 구간으로 모의 훈련을 다시 해 이 선택 차이만으로 결과가 설명되는지 확인해. 이 통제가 모의의 장점을 지지하지만 모든 현실 오류가 모의보다 덜 유용하다는 보편 결론은 아니야. 어떤 오류 분포를 얼마나 다양하게 보았는지가 전이 성능을 좌우한다는 사례로 읽는 것이 정확해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Simulated versus provider-generated lifts.",
+          "source": "huggingface_markdown",
+          "excerpt": "We test whether training on provider-generated lifting errors transfers better than training on simulated corruptions. Both approaches use PointOdyssey with the same network and training budget (Fig.[5](https://arxiv.org/html/2610.42136#S4.F5 \"Figure 5 ‣ Chunking and track-group size. ‣ 4.4 Ablation Study ‣ 4 Experiments ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). A single simulated-lift model improves over the initialized lift on every dataset with both test geometry providers, outperforming models trained on AllTracker+DA3 or AllTracker+VGGT-\\Omega lifts. Both provider-trained models improve on their training scenes (+14.1 and +8.3 APD3D points for DA3 and VGGT-\\Omega, respectively), but these gains transfer inconsistently. DA3-lift training improves accuracy on held-out PointOdyssey scenes, but simulated training yields larger gains. The model trained on VGGT-\\Omega lifts reduces accuracy on every evaluated dataset.\n\nProvider-generated training requires aligning ground-truth targets, and discarding windows with unreliable alignment (Appendix[D.1](https://arxiv.org/h",
+          "line_start": 203,
+          "line_end": 208,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 32,
+          "section_title": "Simulated versus provider-generated lifts.",
+          "source": "huggingface_markdown",
+          "excerpt": "Provider-generated training requires aligning ground-truth targets, and discarding windows with unreliable alignment (Appendix[D.1](https://arxiv.org/html/2610.42136#A4.SS1 \"D.1 Training Ablation Settings ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")). To control for this selection, we repeat simulated-lift training on the same windows retained for DA3-lift training. Its advantage persists with both test geometry providers (Fig.[6](https://arxiv.org/html/2610.42136#A4.F6 \"Figure 6 ‣ Simulated versus provider-generated lifts. ‣ D.1 Training Ablation Settings ‣ Appendix D Ablations and Efficiency ‣ ReLift: Dense 3D Tracking as LiftedTrajectory Repair\")), showing that differences in the selected windows alone do not explain the result. Simulation also avoids provider inference and target alignment during data preparation.",
+          "line_start": 203,
+          "line_end": 208,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 32,
+      "section_title": "Simulated versus provider-generated lifts.",
+      "display_title_ko": "실제 앞단 오류로 훈련하는 것보다 나을 수 있나"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "리프팅",
+      "explanation_ko": "화면상의 점과 깊이 및 카메라 정보로 공간의 점을 구성하는 과정이야. 변환 계산이 정확해도 입력 추적이나 깊이가 틀리면 공간 위치는 틀릴 수 있어.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "잔차 보정",
+      "explanation_ko": "초기 결과를 전부 다시 만드는 대신 그 결과에 더할 수정량을 예측하는 방식이야. 좋은 초안을 활용하면서 틀린 부분을 조정할 수 있지만 초기 입력의 심각한 편향은 여전히 문제일 수 있어.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "APD",
+      "explanation_ko": "지정 거리 허용 범위 안에 들어오는 추적점의 비율을 여러 기준에서 평균한 지표야. 정렬 방식과 평가점 집합에 따라 값의 의미가 달라지므로 조건을 함께 기록해야 해.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "가림을 놓치면 단순 보간으로 해결될까?",
+      "answer_ko": "아니야. 잘못된 표면 위치가 유효 관측으로 남으면 빈칸이 아니라 오염된 값을 수정해야 해."
+    },
+    {
+      "question_ko": "가장 빠른 설정이 최고 정확도 설정인가?",
+      "answer_ko": "아니야. 기하 제공 모델이 달라지면 시간과 정확도의 절충이 달라져 각각의 입력 조합을 확인해야 해."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "provider-independent-geometric-trajectory-repair",
+      "name": "Provider-independent geometric trajectory repair",
+      "reason_ko": "좋은 이차원 추적과 깊이를 결합해도 가림과 다른 표면의 깊이 오류가 남는다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "모델 실행과 영상 평가를 재현하지 않았다. 새 기하 모델과 장기 카메라 오류에 대한 강건성은 확인하지 않았다."
+  ]
+}

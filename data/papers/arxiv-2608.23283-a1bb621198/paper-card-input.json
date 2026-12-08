@@ -1,0 +1,300 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2608.23283",
+  "analysis_sha256": "0aea02847ba0f4689e395cb862be4aaf6e3d1b8d40d66f37cf2d71a3e849caf8",
+  "problem": {
+    "value": "검증 가능한 장기 작업 완료",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Completed Work Is the Unit of Agentic Intelligence",
+        "source": "arxiv_html",
+        "excerpt": "A natural-language answer or report can be an artifact in W H W_{H} , but it does not by itself define success.",
+        "line_start": 445,
+        "line_end": 506,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "method": {
+    "value": "Executable environments and trained agent coordination",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+        "line_start": 343,
+        "line_end": 380,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.2 Executable Environments Are a Scaling Surface",
+        "source": "arxiv_html",
+        "excerpt": "File environments teach the model to inspect, transform, and preserve heterogeneous artifacts; search environments teach evidence acquisition and reconciliation under incomplete information; and code environments teach executable transformation, testing, and recovery.",
+        "line_start": 507,
+        "line_end": 519,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "시스템 및 에이전트 학습",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+        "line_start": 343,
+        "line_end": 380,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "장기 연구 납품",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "금융 조사",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Finance Domain.",
+          "source": "arxiv_html",
+          "excerpt": "As shown in Table 3 , Apodex 1.1 reaches 48.7 with ReAct. Agent Team raises the score to 54.3, a gain of 5.6 points, showing that financial research benefits when evidence collection, quantitative analysis, and verification are coordinated across workstreams.",
+          "line_start": 2115,
+          "line_end": 2125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Task Board",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+          "source": "arxiv_html",
+          "excerpt": "Before delegation, the main agent writes its decomposition to a task board whose entries record a bounded objective, dependencies, resolution state, assigned agents, and returned evidence or artifacts.",
+          "line_start": 807,
+          "line_end": 816,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "Asymmetric verification",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "3.2.3 Asymmetric Verification",
+          "source": "arxiv_html",
+          "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+          "line_start": 830,
+          "line_end": 842,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "PIVOT-RL",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "PIVOT-RL: Localized Optimization at Consequential Decisions.",
+          "source": "arxiv_html",
+          "excerpt": "At each pivot, we preserve the useful prefix and construct a localized continuation task with a short corrective hint. The hint provides directional guidance for the local correction, is never a prediction target, and is absent at inference time; for stateful tasks, we also restore the corresponding executable environment state.",
+          "line_start": 1243,
+          "line_end": 1274,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "FrontierFinance",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Finance Domain.",
+          "source": "arxiv_html",
+          "excerpt": "As shown in Table 3 , Apodex 1.1 reaches 48.7 with ReAct. Agent Team raises the score to 54.3, a gain of 5.6 points, showing that financial research benefits when evidence collection, quantitative analysis, and verification are coordinated across workstreams.",
+          "line_start": 2115,
+          "line_end": 2125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "FrontierScience",
+      "evidence": [
+        {
+          "section_order": 47,
+          "section_title": "FrontierScience.",
+          "source": "arxiv_html",
+          "excerpt": "Apodex 1.1 reaches 55.0% with ReAct and 63.3% with Agent Team, an 8.3-point gain from agentic coordination, compared with 28.3% for Apodex 1.0.",
+          "line_start": 2132,
+          "line_end": 2138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "value": "FrontierResearchBench",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [
+    {
+      "value": "ReAct",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "Agent Team.",
+          "source": "arxiv_html",
+          "excerpt": "This setting evaluates the trained ability to decompose tasks, delegate work, integrate results, and revise the shared plan under additional organized computation. Section 3.2.5 is only used for online products and is not included in offline evaluations.",
+          "line_start": 1305,
+          "line_end": 1312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Pass Rate",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "협업 계산을 허용한 실행에서 보고 점수가 개선된다.",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Finance Domain.",
+          "source": "arxiv_html",
+          "excerpt": "As shown in Table 3 , Apodex 1.1 reaches 48.7 with ReAct. Agent Team raises the score to 54.3, a gain of 5.6 points, showing that financial research benefits when evidence collection, quantitative analysis, and verification are coordinated across workstreams.",
+          "line_start": 2115,
+          "line_end": 2125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 47,
+          "section_title": "FrontierScience.",
+          "source": "arxiv_html",
+          "excerpt": "Apodex 1.1 reaches 55.0% with ReAct and 63.3% with Agent Team, an 8.3-point gain from agentic coordination, compared with 28.3% for Apodex 1.0.",
+          "line_start": 2132,
+          "line_end": 2138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "개별 요소의 인과 효과는 분리되지 않는다.",
+      "evidence": [
+        {
+          "section_order": 57,
+          "section_title": "Findings.",
+          "source": "arxiv_html",
+          "excerpt": "HDS6 does not isolate the causal contribution of an individual system component; instead, it localizes where the combined model, environment, coordination, and harness changes become visible in the work process.",
+          "line_start": 2454,
+          "line_end": 2466,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ]
+}

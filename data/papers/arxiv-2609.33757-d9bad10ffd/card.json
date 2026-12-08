@@ -1,0 +1,287 @@
+{
+  "stable_id": "arxiv:2609.33757",
+  "title": "YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality",
+  "problem": "완성 음원을 만들면서 작곡 구조를 사람이 읽고 수정하기 어렵다.",
+  "method": "기호 악보·의미 토큰·음향 잠재표현을 연결하는 AR–NAR MoT",
+  "components": [
+    "AR–NAR MoT",
+    "ABC score"
+  ],
+  "datasets": [],
+  "metrics": [
+    "전문가 전체 품질 선호"
+  ],
+  "conclusions": [
+    "악보 계획이 조건을 맞춘 청취 비교에서 선호된다."
+  ],
+  "limitations": [
+    "악보 충실도와 스타일 적응 사이에 상충이 있다."
+  ],
+  "concept_ids": [
+    "progressive-musical-commitment"
+  ],
+  "referenced_dois": [
+    "10.1007/978-3-540-39900-1_17",
+    "10.1016/j.neucom.2023.127063",
+    "10.1080/09298215.2013.788039",
+    "10.1109/icassp48485.2024.10448314",
+    "10.1109/icassp49660.2025.10890222",
+    "10.1109/iccv51070.2023.02084",
+    "10.1109/mlsp62443.2025.11204339",
+    "10.1109/tsa.2002.800560",
+    "10.1145/1143844.1143891",
+    "10.1145/2506364.2506365",
+    "10.1145/2964284.2973795",
+    "10.18653/v1/2026.findings-acl.1129",
+    "10.18653/v1/p16-1162",
+    "10.21437/interspeech.2024-246",
+    "10.2307/3680940",
+    "10.5281/zenodo.1291834",
+    "10.5281/zenodo.1414996",
+    "10.5281/zenodo.1416474",
+    "10.5281/zenodo.1417549",
+    "10.5281/zenodo.1417647",
+    "10.5281/zenodo.14877491",
+    "10.5281/zenodo.17811497",
+    "10.5281/zenodo.3527870",
+    "10.5334/tismir.43"
+  ],
+  "referenced_arxiv_ids": [
+    "1312.6114",
+    "1412.6980",
+    "1711.00937",
+    "1809.04281",
+    "1910.07467",
+    "2002.05202",
+    "2111.03017",
+    "2112.09312",
+    "2201.03545",
+    "2210.02747",
+    "2210.13438",
+    "2301.11325",
+    "2306.05284",
+    "2311.07069",
+    "2405.07987",
+    "2406.10970",
+    "2407.10759",
+    "2407.14358",
+    "2409.03055",
+    "2409.09214",
+    "2410.17400",
+    "2410.20478",
+    "2501.01108",
+    "2502.05139",
+    "2502.11840",
+    "2502.16936",
+    "2503.08638",
+    "2503.19611",
+    "2505.10793",
+    "2505.14683",
+    "2506.07520",
+    "2506.07634",
+    "2508.01394",
+    "2508.12709",
+    "2509.17765",
+    "2510.02797",
+    "2510.22950",
+    "2510.25955",
+    "2601.10547",
+    "2601.21337",
+    "2602.00744",
+    "2602.19976",
+    "2604.25937",
+    "2606.25713",
+    "2606.30642",
+    "2607.11699",
+    "2607.20253",
+    "2608.25244"
+  ],
+  "evidence_locations": [
+    "2.1 Generation Overview (47-62)",
+    "2.2 Symbolic Composition as a Generative State (63-72)",
+    "2.3 AR–NAR Mixture-of-Transformers (73-86)",
+    "8 Conclusion (447-452)",
+    "Results. (233-252)",
+    "Results. (351-360)"
+  ],
+  "published_date": "2026-09-27",
+  "doi": null,
+  "arxiv_id": "2609.33757",
+  "tasks": [
+    "음악 생성과 악보 편집"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2609.33757-d9bad10ffd/paper-analysis.json",
+  "html_path": "reports/2026-W41/papers/arxiv-2609.33757-d9bad10ffd.html",
+  "source_analysis_sha256": "bc25b8c71bb70410619c85b11c8f67bd366a498fee7ac551a21c28339b2a13cc",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "model_algorithm",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 61,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Explicit composition gives a full-song generator musical decisions that can be inspected and revised before they become sound.",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 7,
+        "section_title": "2.3 AR–NAR Mixture-of-Transformers",
+        "source": "huggingface_markdown",
+        "excerpt": "Discrete predictions cannot read the acoustic target, while acoustic states attend to all text, score, and semantic tokens and communicate across the full latent sequence.",
+        "line_start": 73,
+        "line_end": 86,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "2.2 Symbolic Composition as a Generative State",
+        "source": "huggingface_markdown",
+        "excerpt": "ABC shares the ordinary text tokenizer, while semantic codes occupy a disjoint range. Type-specific output masks prevent the two spans from emitting each other’s symbols. ABC is sampled without grammar constraints.",
+        "line_start": 63,
+        "line_end": 72,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 32,
+        "section_title": "Results.",
+        "source": "huggingface_markdown",
+        "excerpt": "For overall quality, 49.3% of judged responses favor planning and 34.6% favor generation without planning; the rest are ties. The corresponding musicality shares are 45.0% and 29.4%.",
+        "line_start": 233,
+        "line_end": 252,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 32,
+        "section_title": "Results.",
+        "source": "huggingface_markdown",
+        "excerpt": "For overall quality, 49.3% of judged responses favor planning and 34.6% favor generation without planning; the rest are ties. The corresponding musicality shares are 45.0% and 29.4%.",
+        "line_start": 233,
+        "line_end": 252,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 49,
+        "section_title": "Results.",
+        "source": "huggingface_markdown",
+        "excerpt": "Within YuE2, relaxing score conditioning raises alignment and quality scores but reduces work-identity retrieval.",
+        "line_start": 351,
+        "line_end": 360,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Generation Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "YuE2 represents composition explicitly and progressively realizes it through semantic tokens and acoustic latents.",
+        "line_start": 47,
+        "line_end": 62,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 61,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Explicit composition gives a full-song generator musical decisions that can be inspected and revised before they become sound.",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Generation Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "YuE2 represents composition explicitly and progressively realizes it through semantic tokens and acoustic latents.",
+        "line_start": 47,
+        "line_end": 62,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "2.3 AR–NAR Mixture-of-Transformers",
+        "source": "huggingface_markdown",
+        "excerpt": "Discrete predictions cannot read the acoustic target, while acoustic states attend to all text, score, and semantic tokens and communicate across the full latent sequence.",
+        "line_start": 73,
+        "line_end": 86,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Generation Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "YuE2 represents composition explicitly and progressively realizes it through semantic tokens and acoustic latents.",
+        "line_start": 47,
+        "line_end": 62,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "2.3 AR–NAR Mixture-of-Transformers",
+        "source": "huggingface_markdown",
+        "excerpt": "Discrete predictions cannot read the acoustic target, while acoustic states attend to all text, score, and semantic tokens and communicate across the full latent sequence.",
+        "line_start": 73,
+        "line_end": 86,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  }
+}

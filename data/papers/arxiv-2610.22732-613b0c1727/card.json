@@ -1,0 +1,226 @@
+{
+  "stable_id": "arxiv:2610.22732",
+  "title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+  "problem": "반복 개발 작업에서 환경 특유의 토큰 낭비가 누적된다.",
+  "method": "과거 실행으로 마이크로 스킬·도구 제거·실패 개입 정책을 갱신한다.",
+  "components": [],
+  "datasets": [
+    "SWE-Bench",
+    "Web-Bench"
+  ],
+  "metrics": [
+    "Pass@1",
+    "cache-aware cost"
+  ],
+  "conclusions": [
+    "평균 cache-aware cost가 18.4–30.9% 감소했다."
+  ],
+  "limitations": [
+    "오래된 스킬, 잘못 제거한 도구, 생산적인 작업의 중단 위험이 남는다."
+  ],
+  "concept_ids": [
+    "experience-gated-cost-control"
+  ],
+  "referenced_dois": [
+    "10.1609/aaai.v38i17.29936",
+    "10.18653/v1/2025.findings-emnlp.1304"
+  ],
+  "referenced_arxiv_ids": [
+    "2305.05176",
+    "2305.16291",
+    "2310.05736",
+    "2402.01030",
+    "2402.04253",
+    "2406.18665",
+    "2409.07429",
+    "2411.15399",
+    "2504.06821",
+    "2504.07079",
+    "2505.07473",
+    "2505.21055",
+    "2507.00014",
+    "2507.23361",
+    "2509.16941",
+    "2509.23586",
+    "2509.25370",
+    "2602.08316",
+    "2602.11988",
+    "2603.00718",
+    "2603.01012",
+    "2603.25158",
+    "2603.27277",
+    "2604.01687",
+    "2604.04804",
+    "2604.04979",
+    "2605.10999",
+    "2605.14477",
+    "2605.25430",
+    "2606.00198",
+    "2607.06503",
+    "2607.07946",
+    "2608.00155"
+  ],
+  "evidence_locations": [
+    "3 TokenEconomizer (79-90)",
+    "4.2 SWE-Bench Results (133-144)",
+    "Agents, benchmarks, and methods. (125-128)",
+    "Evaluation metrics. (129-132)",
+    "Limitations. (185-188)"
+  ],
+  "published_date": "2026-10-15",
+  "doi": null,
+  "arxiv_id": "2610.22732",
+  "tasks": [
+    "연속 저장소 수정"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.22732-613b0c1727/paper-analysis.json",
+  "html_path": "reports/2026-W44/papers/arxiv-2610.22732-613b0c1727.html",
+  "source_analysis_sha256": "0003c5dc123bdb88c241ffc67a5d53fd80dba03d807ee612701e6514e0ba56c5",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "코딩 에이전트 외부 제어 시스템 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 16,
+        "section_title": "Agents, benchmarks, and methods.",
+        "source": "huggingface_markdown",
+        "excerpt": "We evaluate five agent–model settings: Claude Code with Sonnet 5 and with Opus 4.8, Copilot CLI with Sonnet 5, and Codex with GPT-5.6 Terra and GPT-5.6 Sol. Every setting runs the same 277 SWE-Bench tasks from 6 repositories([Jimenez et al., 2024](https://arxiv.org/html/2610.22732#bib.bib13)): scikit-learn (60), SymPy (60), Django (40), Sphinx (44), Matplotlib (34), and xarray (39). These tasks span both the verified split and harder tasks from the full split. Within a repository, tasks run in chronological order, so the controller only learns from work that came earlier in that repository’s history. Three additional benchmarks assess generalizability to other domains ([Sec.4.3](https://arxiv.org/html/2610.22732#S4.SS3 \"4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")): 102 sequential Web-Bench tasks from 5 projects([Xu et al., 2025](https://arxiv.org/html/2610.22732#bib.bib39)), and 100 security tasks each from [CredData](https://github.com/Samsung/CredData) (credential detection) and ReposV",
+        "line_start": 125,
+        "line_end": 128,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "components": [],
+    "datasets": [
+      {
+        "section_order": 16,
+        "section_title": "Agents, benchmarks, and methods.",
+        "source": "huggingface_markdown",
+        "excerpt": "We evaluate five agent–model settings: Claude Code with Sonnet 5 and with Opus 4.8, Copilot CLI with Sonnet 5, and Codex with GPT-5.6 Terra and GPT-5.6 Sol. Every setting runs the same 277 SWE-Bench tasks from 6 repositories([Jimenez et al., 2024](https://arxiv.org/html/2610.22732#bib.bib13)): scikit-learn (60), SymPy (60), Django (40), Sphinx (44), Matplotlib (34), and xarray (39). These tasks span both the verified split and harder tasks from the full split. Within a repository, tasks run in chronological order, so the controller only learns from work that came earlier in that repository’s history. Three additional benchmarks assess generalizability to other domains ([Sec.4.3](https://arxiv.org/html/2610.22732#S4.SS3 \"4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")): 102 sequential Web-Bench tasks from 5 projects([Xu et al., 2025](https://arxiv.org/html/2610.22732#bib.bib39)), and 100 security tasks each from [CredData](https://github.com/Samsung/CredData) (credential detection) and ReposV",
+        "line_start": 125,
+        "line_end": 128,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "Agents, benchmarks, and methods.",
+        "source": "huggingface_markdown",
+        "excerpt": "We evaluate five agent–model settings: Claude Code with Sonnet 5 and with Opus 4.8, Copilot CLI with Sonnet 5, and Codex with GPT-5.6 Terra and GPT-5.6 Sol. Every setting runs the same 277 SWE-Bench tasks from 6 repositories([Jimenez et al., 2024](https://arxiv.org/html/2610.22732#bib.bib13)): scikit-learn (60), SymPy (60), Django (40), Sphinx (44), Matplotlib (34), and xarray (39). These tasks span both the verified split and harder tasks from the full split. Within a repository, tasks run in chronological order, so the controller only learns from work that came earlier in that repository’s history. Three additional benchmarks assess generalizability to other domains ([Sec.4.3](https://arxiv.org/html/2610.22732#S4.SS3 \"4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")): 102 sequential Web-Bench tasks from 5 projects([Xu et al., 2025](https://arxiv.org/html/2610.22732#bib.bib39)), and 100 security tasks each from [CredData](https://github.com/Samsung/CredData) (credential detection) and ReposV",
+        "line_start": 125,
+        "line_end": 128,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 17,
+        "section_title": "Evaluation metrics.",
+        "source": "huggingface_markdown",
+        "excerpt": "Our quality metric is Pass@1 under the official grader on SWE-Bench, cumulative Pass@2 on Web-Bench, as recommended by the original benchmark, and detection F1 on the security benchmarks (more details are included in [Appendix D](https://arxiv.org/html/2610.22732#A4 \"Appendix D Task and Stream Selection ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")); efficiency is mean cache-aware cost ([Appendix E](https://arxiv.org/html/2610.22732#A5 \"Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\"), [Eq.4](https://arxiv.org/html/2610.22732#A5.E4 \"In Cost attribution and objective. ‣ Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")), which charges every auxiliary controller call to the task that triggered it. [Appendix C](https://arxiv.org/html/2610.22732#A3 \"Appendix C Controller Configuration ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") lists the controller co",
+        "line_start": 129,
+        "line_end": 132,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "Evaluation metrics.",
+        "source": "huggingface_markdown",
+        "excerpt": "Our quality metric is Pass@1 under the official grader on SWE-Bench, cumulative Pass@2 on Web-Bench, as recommended by the original benchmark, and detection F1 on the security benchmarks (more details are included in [Appendix D](https://arxiv.org/html/2610.22732#A4 \"Appendix D Task and Stream Selection ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")); efficiency is mean cache-aware cost ([Appendix E](https://arxiv.org/html/2610.22732#A5 \"Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\"), [Eq.4](https://arxiv.org/html/2610.22732#A5.E4 \"In Cost attribution and objective. ‣ Appendix E Task Stream Formulation and Cost Accounting ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")), which charges every auxiliary controller call to the task that triggered it. [Appendix C](https://arxiv.org/html/2610.22732#A3 \"Appendix C Controller Configuration ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") lists the controller co",
+        "line_start": 129,
+        "line_end": 132,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 18,
+        "section_title": "4.2 SWE-Bench Results",
+        "source": "huggingface_markdown",
+        "excerpt": "[Table 1](https://arxiv.org/html/2610.22732#S4.T1 \"In 4.2 SWE-Bench Results ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\") shows that TokenEconomizer alone reduces mean cache-aware cost by 18.4–30.9% across all five settings. Pass@1 improves in four settings and only falls by 1.0 percentage point on Opus 4.8. Lowered reasoning effort instead reduces Pass@1 by 1.8–10.3 percentage points, and RTK or RepoMap alone saves inconsistently. TokenEconomizer can also be combined with either: both combinations reduce cost in all five settings, and on Claude Code with Opus 4.8, adding RTK raises the saving from 30.9% to 33.2% with Pass@1 above default.\n\nTable 1: SWE-Bench cost and Pass@1 by method. Cost is the paired relative change from high-effort default execution and includes all controller overhead; Pass@1 is the absolute rate. Every setting runs the full six-repository set with three seeds. All values are percentages; subscripts give the standard deviation across the three seeds. Bold marks, per setting, the highest Pass@1 and the lowest cos",
+        "line_start": 133,
+        "line_end": 144,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 28,
+        "section_title": "Limitations.",
+        "source": "huggingface_markdown",
+        "excerpt": "Each meta-strategy can still make an incorrect decision: a micro-skill may become stale, a pruned tool may become necessary, and a difficult but productive task may be mistaken for a failure loop. Each decision, however, comes with a recovery path that limits the damage: a stale skill is retired once a trace contradicts it, a wrongly pruned tool returns at the next re-audit, and the failure-loop intervention redirects before it stops and spares uncertain cases. Our experiments cover three widely used coding agents but not more minimal harnesses such as [Pi](https://github.com/earendil-works/pi); since TokenEconomizer relies only on the prompt, tool configuration, and event stream, supporting such a harness requires an adapter rather than new meta-strategies. Finally, our SWE-Bench streams consist of related but independent fixes rather than actual user sessions. Continuous sessions should offer more reusable experience ([Appendix A](https://arxiv.org/html/2610.22732#A1 \"Appendix A Extended Discussion ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")), so",
+        "line_start": 185,
+        "line_end": 188,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 8,
+        "section_title": "3 TokenEconomizer",
+        "source": "huggingface_markdown",
+        "excerpt": "We introduce TokenEconomizer, an external controller that applies three repository-agnostic meta-strategies to learn repository-specific policies from completed traces. Without modifying the underlying agent, it acts through the instruction prefix, loaded tools, and live event stream to synthesize and selectively activate operational micro-skills, prune unnecessary tools, and intervene in unproductive failure loops ([Fig.4](https://arxiv.org/html/2610.22732#S3.F4 \"In 3 TokenEconomizer ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")). Throughout, a _meta-strategy_ is one of these three environment-agnostic procedures, a _policy_ is the environment-specific decision it learns, and a _fixed strategy_, such as RTK or RepoMap, applies one configuration in every environment.\n\nOur unit of optimization is a chronological task stream \\tau_{1},\\ldots,\\tau_{n} within an environment. By default, an agent runs task \\tau_{i} under an instruction prefix P_{i}, the harness’s system instructions followed by the description of \\tau_{i}, with every tool in the harness’s ",
+        "line_start": 79,
+        "line_end": 90,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 8,
+        "section_title": "3 TokenEconomizer",
+        "source": "huggingface_markdown",
+        "excerpt": "We introduce TokenEconomizer, an external controller that applies three repository-agnostic meta-strategies to learn repository-specific policies from completed traces. Without modifying the underlying agent, it acts through the instruction prefix, loaded tools, and live event stream to synthesize and selectively activate operational micro-skills, prune unnecessary tools, and intervene in unproductive failure loops ([Fig.4](https://arxiv.org/html/2610.22732#S3.F4 \"In 3 TokenEconomizer ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")). Throughout, a _meta-strategy_ is one of these three environment-agnostic procedures, a _policy_ is the environment-specific decision it learns, and a _fixed strategy_, such as RTK or RepoMap, applies one configuration in every environment.\n\nOur unit of optimization is a chronological task stream \\tau_{1},\\ldots,\\tau_{n} within an environment. By default, an agent runs task \\tau_{i} under an instruction prefix P_{i}, the harness’s system instructions followed by the description of \\tau_{i}, with every tool in the harness’s ",
+        "line_start": 79,
+        "line_end": 90,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 16,
+        "section_title": "Agents, benchmarks, and methods.",
+        "source": "huggingface_markdown",
+        "excerpt": "We evaluate five agent–model settings: Claude Code with Sonnet 5 and with Opus 4.8, Copilot CLI with Sonnet 5, and Codex with GPT-5.6 Terra and GPT-5.6 Sol. Every setting runs the same 277 SWE-Bench tasks from 6 repositories([Jimenez et al., 2024](https://arxiv.org/html/2610.22732#bib.bib13)): scikit-learn (60), SymPy (60), Django (40), Sphinx (44), Matplotlib (34), and xarray (39). These tasks span both the verified split and harder tasks from the full split. Within a repository, tasks run in chronological order, so the controller only learns from work that came earlier in that repository’s history. Three additional benchmarks assess generalizability to other domains ([Sec.4.3](https://arxiv.org/html/2610.22732#S4.SS3 \"4.3 Generalization to Diverse Task Structures ‣ 4 Experiments ‣ TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents\")): 102 sequential Web-Bench tasks from 5 projects([Xu et al., 2025](https://arxiv.org/html/2610.22732#bib.bib39)), and 100 security tasks each from [CredData](https://github.com/Samsung/CredData) (credential detection) and ReposV",
+        "line_start": 125,
+        "line_end": 128,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  }
+}

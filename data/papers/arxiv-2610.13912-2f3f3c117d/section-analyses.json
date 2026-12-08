@@ -1,0 +1,311 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Problem formulation",
+          "summary_ko": "한 주기는 갱신 시도와 채택 판단이 끝나는 구간이다. 후보가 통과하지 못해 기존 버전을 유지해도 주기는 진행된다. 따라서 주기 수를 성공적인 개선 횟수로 세면 안 된다. 목적과 평가 기준 및 예산은 실행 중 고정되며 후보와 피드백 및 채택 버전은 변할 수 있다. 이 구분은 스스로 점수 기준을 쉽게 바꿔 얻은 겉보기 개선과 실제 시스템 개선을 나누는 데 필요하다. 기록 축적만으로 수정이 일어났다고 말하지 않는 정의도 같은 맥락이다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "2.1 Problem formulation",
+              "source": "huggingface_markdown",
+              "excerpt": "Within a run, the task objective, state and action definitions, interfaces, scoring criteria, constraints, acceptance and stopping rules, and total budget limits remain fixed.",
+              "line_start": 59,
+              "line_end": 72,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "2.1 Problem formulation",
+              "source": "huggingface_markdown",
+              "excerpt": "Extending the feedback history alone is not a policy or model revision.",
+              "line_start": 59,
+              "line_end": 72,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Predictive foundation",
+          "summary_ko": "세계 모델은 상태와 행동에서 결과를 예측하고 분야별 읽기 모듈이 이를 효용 판단에 사용할 형태로 바꾼다. 단일 단계 선택에 필요한 결과 예측과 여러 단계 계획에 필요한 상태 전이는 다른 인터페이스다. 모든 응용이 완전한 미래 경로를 시뮬레이션하는 것은 아니다. 여러 단계를 상상하더라도 외부 확인 전까지는 예상 상태다. 이 경계를 유지해야 계산된 전망을 관찰 사실로 잘못 인용하거나 예측 정밀도를 과대평가하지 않는다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "2.2 Predictive foundation",
+              "source": "huggingface_markdown",
+              "excerpt": "The propagated s_{t+1} remains a predicted planning state until externally checked.",
+              "line_start": 73,
+              "line_end": 96,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "Evidence and imagined training data.",
+              "source": "huggingface_markdown",
+              "excerpt": "Predicted and observed fields retain their own provenance.",
+              "line_start": 109,
+              "line_end": 119,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "Evidence and imagined training data.",
+          "summary_ko": "실행할 후보를 선택하는 것과 학습 자료로 받아들이는 것은 목적이 다르다. 성과가 불확실한 행동도 정보를 얻기 위해 실행해 볼 수 있지만 그 상상 경로를 정답 학습으로 쓰려면 별도의 적격성 조건이 필요하다. 근거의 출처를 표시하면 규칙 검사만 통과한 경우와 실제 실험으로 확인한 경우를 나눌 수 있다. 출처 수준이 높다고 항상 충분한 학습 근거인 것도 아니므로 자료의 품질과 범위를 해당 응용의 기준으로 확인해야 한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "Evidence and imagined training data.",
+              "source": "huggingface_markdown",
+              "excerpt": "Predicted and observed fields retain their own provenance.",
+              "line_start": 109,
+              "line_end": 119,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 5,
+              "section_title": "2.2 Predictive foundation",
+              "source": "huggingface_markdown",
+              "excerpt": "The propagated s_{t+1} remains a predicted planning state until externally checked.",
+              "line_start": 73,
+              "line_end": 96,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "Conditional world-model adaptation.",
+          "summary_ko": "예측기 평가가 적은 관찰에 근거하면 오류가 없다는 결과도 의미가 약하다. 특히 정책이 선택한 범위 밖의 후보에는 관찰이 부족할 수 있다. 이때 불충분 상태로 남기는 것은 실패가 아니라 정직한 판단이다. 갱신은 불신할 수준의 예측기, 충분한 적응 자료, 남은 비용 조건이 맞을 때 시도한다. 이전 모델이 낸 예측을 현재 모델 오차에 섞지 않아야 버전별 책임을 추적할 수 있다는 운영 원칙도 이 절의 중요한 부분이다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "Conditional world-model adaptation.",
+              "source": "huggingface_markdown",
+              "excerpt": "Insufficient coverage yields an insufficient assessment rather than evidence of reliability and does not activate the adaptation trigger.",
+              "line_start": 135,
+              "line_end": 152,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 7,
+              "section_title": "Evidence and imagined training data.",
+              "source": "huggingface_markdown",
+              "excerpt": "Predicted and observed fields retain their own provenance.",
+              "line_start": 109,
+              "line_end": 119,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 11,
+          "section_title": "2.5 Recursive retention",
+          "summary_ko": "새 정책은 예전 정책이 만들지 않던 후보를 낼 수 있고 새 예측기는 후보의 순위를 바꿀 수 있다. 따라서 각자 좋아진 구성요소를 합치면 자동으로 좋아진다는 가정은 성립하지 않는다. 조합 검사에 실패하면 부분적으로 검증되지 않은 새 조합을 남기지 않고 기존 쌍으로 돌아간다. 학습과 채택 및 최종 감사 자료의 역할도 구분한다. 이 절은 자기 개선을 자유로운 자기 수정이 아니라 제한된 버전 채택 과정으로 이해하게 한다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "2.5 Recursive retention",
+              "source": "huggingface_markdown",
+              "excerpt": "a policy can generate candidates for which an otherwise improved predictor is unreliable, and a predictor can change which candidates are selected.",
+              "line_start": 153,
+              "line_end": 181,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 11,
+              "section_title": "2.5 Recursive retention",
+              "source": "huggingface_markdown",
+              "excerpt": "Failure of a component check retains its current version; failure of the pair check retains the entire current pair.",
+              "line_start": 153,
+              "line_end": 181,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 11,
+              "section_title": "2.5 Recursive retention",
+              "source": "huggingface_markdown",
+              "excerpt": "Update data construct candidate versions, gate data select which versions are retained, and any designated held-out audit set is reserved for final reporting.",
+              "line_start": 153,
+              "line_end": 181,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+          "summary_ko": "같은 코더가 같은 수의 수정 후보를 낸 상태에서 어떤 후보를 시험할지 결정하는 방법을 비교한다. 그러므로 세계 모델을 사용했을 때의 상승은 새 코더의 지능 상승과 분리된다. 고정 예측기로 고르는 조건과 실행 피드백으로 예측기를 바꾸는 조건도 나누어 추가 기여를 본다. 공개 시험은 수리 중 피드백이고 숨겨진 시험은 최종 보고 기준이다. 후보 예산과 시험 사용량을 함께 보는 이유는 더 많이 실행해서 얻은 이득과 선택 효율을 구별하기 위해서다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+              "source": "huggingface_markdown",
+              "excerpt": "All selection methods used the same coder and candidate budget: four revisions were proposed before one was selected for execution.",
+              "line_start": 186,
+              "line_end": 201,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 13,
+              "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+              "source": "huggingface_markdown",
+              "excerpt": "Introducing world-model-guided selection increased final hidden-test success to 29.2\\% (175/600), compared with 26.3\\% for a capacity-matched static verifier",
+              "line_start": 186,
+              "line_end": 201,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 13,
+              "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+              "source": "huggingface_markdown",
+              "excerpt": "RSI-Anything with world-model adaptation reached 31.2\\% hidden-test success, exceeding the fixed-world-model configuration by 2.0 percentage points.",
+              "line_start": 186,
+              "line_end": 201,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "3.2 RSI-Anything improves task completion in GUI environments",
+          "summary_ko": "화면 작업의 중간 적응 설정은 행동 수가 더 적지만 잘못 제출한 사례가 더 많았다. 최종 설정은 약간 더 행동하면서 성공과 제출 오류를 개선한다. 따라서 행동 수만 최소화하는 목적은 실제 업무 품질과 충돌할 수 있다. 성능 설명에는 성공 여부와 반복 클릭 및 잘못된 제출을 함께 보여줘야 한다. 또한 별도 화면 벤치마크의 상대 향상률과 체크박스 과제의 절대 성공률은 다른 지표이므로 수치를 같은 증가 폭처럼 비교하지 않는다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "3.2 RSI-Anything improves task completion in GUI environments",
+              "source": "huggingface_markdown",
+              "excerpt": "The adapted configuration used fewer actions (2.93 per episode) but produced 21 incorrect-submission episodes.",
+              "line_start": 202,
+              "line_end": 213,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 23,
+          "section_title": "5 Discussion",
+          "summary_ko": "이 연구의 여러 응용은 예측이 외부 피드백의 사용처를 고르고, 그 피드백이 이후 버전을 바꾸는 연결을 보여준다. 하지만 모든 응용에서 같은 방식의 학습과 같은 강도의 실증을 한 것은 아니다. 계획 점수는 물리 실행과 다르고 특정 실험계의 최선 수율은 범용 과학 발견률과 다르다. 저자들이 직접 적은 추가 공동 평가 필요성과 가설의 미검증 상태를 남겨야 한다. 넓은 제목보다 응용별 수정 대상과 관측 근거가 실제 결론의 범위를 결정한다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "5 Discussion",
+              "source": "huggingface_markdown",
+              "excerpt": "Joint multiround evaluation is needed to establish sustained mutual improvement of the policy and world model within a single task.",
+              "line_start": 270,
+              "line_end": 277,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 23,
+              "section_title": "5 Discussion",
+              "source": "huggingface_markdown",
+              "excerpt": "The present laboratory results assess protocol-aligned planning; reliable physical execution requires evaluation on the relevant equipment and workflows.",
+              "line_start": 270,
+              "line_end": 277,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            },
+            {
+              "section_order": 23,
+              "section_title": "5 Discussion",
+              "source": "huggingface_markdown",
+              "excerpt": "the therapeutic hypothesis generated in the immune-science application awaits experimental testing.",
+              "line_start": 270,
+              "line_end": 277,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

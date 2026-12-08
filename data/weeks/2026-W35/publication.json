@@ -1,0 +1,91 @@
+{
+  "reference_week": "2026-W35",
+  "window_start": "2026-08-03",
+  "window_end": "2026-08-30",
+  "window_weeks": [
+    "2026-W32",
+    "2026-W33",
+    "2026-W34",
+    "2026-W35"
+  ],
+  "papers": [
+    {
+      "title": "BDH-CQ: In-Context Learning with Recurrent Latent Reasoning",
+      "source_url": "https://arxiv.org/abs/2608.09888",
+      "doi": null,
+      "arxiv_id": "2608.09888",
+      "stable_id": "arxiv:2608.09888",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-10",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution",
+      "source_url": "https://arxiv.org/abs/2608.16157",
+      "doi": null,
+      "arxiv_id": "2608.16157",
+      "stable_id": "arxiv:2608.16157",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-17",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Prime Agent: A Self-Improving RLM Harness",
+      "source_url": "https://arxiv.org/abs/2608.23552",
+      "doi": null,
+      "arxiv_id": "2608.23552",
+      "stable_id": "arxiv:2608.23552",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-24",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Toward a Theory of Value in AI Alignment",
+      "source_url": "https://research.google/pubs/toward-a-theory-of-value-in-ai-alignment",
+      "doi": null,
+      "arxiv_id": "2608.10327",
+      "stable_id": "arxiv:2608.10327",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-08-10",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Visual General Intelligence: A White Paper",
+      "source_url": "https://deepmind.google/research/publications/270149",
+      "doi": null,
+      "arxiv_id": "2608.25924",
+      "stable_id": "arxiv:2608.25924",
+      "source": "google_deepmind",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-08-26",
+      "date_source": "official",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    }
+  ]
+}

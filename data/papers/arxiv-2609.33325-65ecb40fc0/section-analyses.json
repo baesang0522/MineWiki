@@ -1,0 +1,287 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "summary_ko": "도입부는 시각 계산이 입력에 따라 더 유연해진 과정을 설명한다. 지역 필터는 주변을 묶고 어텐션은 멀리 떨어진 위치도 연결하며 상태 공간 모델은 입력에 따라 전이를 달리한다. 저자가 추가하려는 변화는 이러한 적응을 만들어 내는 규칙까지 이미지 내부의 상태로 다루는 것이다. 내용만 업데이트하는 것과 업데이트의 표현 및 속도를 함께 바꾸는 것은 다른 설계 선택이다. 후자는 유연하지만 자기 참조 피드백 때문에 불안정해질 여지도 더 크다. 따라서 논문의 기여는 기억의 수를 늘리는 데서 끝나지 않고 그 결합을 안정적으로 실행할 제어와 이차원 처리 방식을 함께 제시한 데 있다.",
+          "evidence": [
+            {
+              "section_order": 1,
+              "section_title": "1 Introduction",
+              "source": "arxiv_html",
+              "excerpt": "VisionHOPE couples five types of within-image memory: content, key, value, learning rate, and retention.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 310,
+              "line_end": 345,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 1,
+              "section_title": "1 Introduction",
+              "source": "arxiv_html",
+              "excerpt": "Nevertheless, their transition-generation rule remains fixed: each token determines a transition, but the token-to-transition mapping itself does not evolve within the image.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 310,
+              "line_end": 345,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 8,
+              "section_title": "2.1.2 Self-Referential Nested Learning",
+              "source": "arxiv_html",
+              "excerpt": "Because all five states generate quantities used to determine their subsequent updates, stored content, update representations, and learning dynamics evolve as a coupled system.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 446,
+              "line_end": 518,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "Delta Gradient Descent.",
+          "summary_ko": "이 절은 현재 기억이 이미 무엇을 응답하는지 고려한 보정을 소개한다. 비슷한 키가 반복될 때 새 신호를 그대로 더하면 기존 응답과 충돌하거나 지나치게 누적될 수 있다. 잔차 방식은 목표와 현재 응답의 차이를 반영하여 연관을 수정한다. 유지율은 이전 상태의 일부를 남기거나 줄이는 역할을 하고 보폭은 이번 수정의 크기를 조절한다. 중요한 점은 이 규칙이 내부 기억의 갱신식이라는 사실이다. 전체 시각 모델의 학습 과정을 하나의 온라인 회귀로 대체했다는 의미가 아니다. 수식을 읽을 때 이전 상태를 유지하는 항과 새 오류를 고치는 항을 먼저 나누면 뒤의 안정성 제어를 이해하기 쉽다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "Delta Gradient Descent.",
+              "source": "arxiv_html",
+              "excerpt": "Equivalently, it writes the residual",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 402,
+              "line_end": 445,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.1.2 Self-Referential Nested Learning",
+          "summary_ko": "다섯 상태는 모두 같은 종류의 내용을 저장하는 복사본이 아니다. 내용 기억은 출력을 만들고 다른 기억은 키와 값 표현이나 갱신의 크기와 유지 비율을 조절한다. 각 기억의 다음 목표는 자기 현재 상태를 통해 생성되므로 기록 내용과 규칙이 서로 묶인다. 반면 쿼리를 만드는 투영은 외부 학습된 채로 이미지 안에서는 고정된다. 이 구분을 놓치면 자기 수정이라는 표현을 모든 가중치의 임의 변경으로 받아들이기 쉽다. 실제로는 명시된 상태 변수와 미분 가능한 갱신식 안에서 변화가 일어난다. 입력에서 출력까지 무엇이 임시 상태인지 표시하면서 읽는 것이 구조를 가장 빠르게 이해하는 방법이다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "2.1.2 Self-Referential Nested Learning",
+              "source": "arxiv_html",
+              "excerpt": "Because all five states generate quantities used to determine their subsequent updates, stored content, update representations, and learning dynamics evolve as a coupled system.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 446,
+              "line_end": 518,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 8,
+              "section_title": "2.1.2 Self-Referential Nested Learning",
+              "source": "arxiv_html",
+              "excerpt": "The query projection remains outside the self-referential update loop.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 446,
+              "line_end": 518,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "2.1.3 Chunk-Wise Linear Recurrence",
+          "summary_ko": "토큰마다 모든 기억을 즉시 바꾸고 그 결과로 다음 토큰의 갱신량을 만들면 처리 순서가 강하게 직렬화된다. 청크는 이 의존성을 완화하기 위해 시작 상태를 내부 토큰들이 공유하도록 한다. 토큰별 표현과 갱신 재료는 함께 계산할 수 있지만 상태 변화의 누적은 순서에 따른다. 묶음 끝의 상태가 다음 묶음의 시작 상태가 되므로 전체 문맥 흐름은 유지된다. 따라서 완전 순차식과 청크식의 논증이 같다고 가정해서는 안 된다. 특히 안정성을 설명할 때 어느 경계 상태와 비교하는지 확인해야 한다. 구현 효율을 얻기 위한 이 경계 선택은 수학적 설명의 범위에도 영향을 준다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "2.1.3 Chunk-Wise Linear Recurrence",
+              "source": "arxiv_html",
+              "excerpt": "Within each chunk, fixed boundary states generate token-dependent quantities in parallel, while the SR-DGD state updates accumulate in token order.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 519,
+              "line_end": 544,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 10,
+          "section_title": "2.2 Stability-Matched Step-Size Control",
+          "summary_ko": "보폭 제어는 자기 참조 주입이 너무 커지는 문제와 유지 전이가 확대되는 문제를 함께 다룬다. 부드러운 상한은 작은 후보 보폭을 비교적 보존하면서 큰 피드백을 누르고, 스펙트럼 제한은 남겨진 전이의 연산자 크기를 통제한다. 두 조건에 배정한 여유를 더하면 전체 전이의 비확대를 얻는 논리다. 이때 기억 노름이 증가하지 않는다는 것은 내부 상태 크기의 성질이다. 분류가 정답인지, 외부 훈련 손실이 항상 감소하는지, 서로 다른 입력의 차이가 전역적으로 줄어드는지는 별도의 질문이다. 정리의 결론을 그보다 넓은 안정성 주장으로 바꾸지 않는 것이 이 절의 핵심 독해 원칙이다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "2.2 Stability-Matched Step-Size Control",
+              "source": "arxiv_html",
+              "excerpt": "We implement these complementary constraints with a soft injection cap followed by a spectral clamp.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 545,
+              "line_end": 568,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 10,
+              "section_title": "2.2 Stability-Matched Step-Size Control",
+              "source": "arxiv_html",
+              "excerpt": "The corollary establishes non-expansion of memory norms along the token-wise recurrence and is proved in Appendix B.3 .",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 545,
+              "line_end": 568,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 15,
+          "section_title": "Four-directional VisionHOPE operator.",
+          "summary_ko": "이미지는 한 줄의 문장과 달리 가로와 세로의 이웃 관계를 함께 가진다. 네 방향 스캔은 행 우선과 열 우선의 정방향 및 역방향으로 특징 맵을 순서화한다. 청크 경계는 공간의 완전한 행이나 열에 맞추며 방향별 상태는 서로 독립적으로 진화한다. 계산 후에는 순서를 원래 격자로 복원하고 채널별 가중치로 융합한다. 이 과정은 방향 하나만 쓰는 편향을 줄이는 설계이며 이미지마다 상태를 초기화한다. 따라서 방향 간 정보를 공유하는 것은 최종 융합 단계와 공통 외부 학습 구조를 통해 이해해야 하며, 모든 방향이 동일한 내부 기억을 동시에 수정한다고 설명하면 안 된다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "Four-directional VisionHOPE operator.",
+              "source": "arxiv_html",
+              "excerpt": "Each direction runs an independent SRNL instance with the five-memory state defined in Equation",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 646,
+              "line_end": 679,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 15,
+              "section_title": "Four-directional VisionHOPE operator.",
+              "source": "arxiv_html",
+              "excerpt": "initialized from learned values at the beginning of each image.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 646,
+              "line_end": 679,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 25,
+              "section_title": "4 Conclusion",
+              "source": "arxiv_html",
+              "excerpt": "Four directional scans with spatially aligned chunks enable two-dimensional processing with linear scaling in token count.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 1658,
+              "line_end": 1664,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 18,
+          "section_title": "3.1 Image Classification",
+          "summary_ko": "분류 실험은 계층형과 일정 해상도를 유지하는 평면형 백본을 나눠 보고한다. 같은 이름의 크기 구분이라도 매개변수와 연산량이 완전히 같지는 않으므로 정확도 하나만으로 비용까지 우월하다고 결론 낼 수 없다. 저자는 여러 구조 계열과 비교해 경쟁력 있는 상위 정확도를 보고한다. 이는 시각적 내용을 모으는 방식으로 자기 참조 기억이 실용적일 수 있다는 증거다. 다만 작은 차이를 모든 데이터 분포에서 유지되는 보편 순위로 받아들여서는 안 된다. 평가 해상도와 단일 크롭 조건, 외부 학습 설정을 같이 읽고 검출과 분할로 옮겼을 때의 결과도 따로 확인해야 한다.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "3.1 Image Classification",
+              "source": "arxiv_html",
+              "excerpt": "VisionHOPE-S NL 53 9.8 85.2",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 704,
+              "line_end": 1171,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 17,
+              "section_title": "3 Experiments",
+              "source": "arxiv_html",
+              "excerpt": "We evaluate VisionHOPE on ImageNet-1K classification",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 698,
+              "line_end": 703,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 24,
+          "section_title": "3.5 Ablation Study",
+          "summary_ko": "제거 실험은 표현 기억, 동역학 기억, 잔차 보정, 안정화 장치, 스캔 방향을 하나씩 바꿔 본다. 부드러운 주입 상한을 없애면 초기 학습에서 수치 발산이 생기지만 스펙트럼 제한을 없앤 구성은 해당 실험에서 정확도가 유지된다. 저자는 후자의 작동 빈도가 매우 낮다는 점을 연결해 설명한다. 따라서 두 장치가 같은 정도로 정확도를 끌어올렸다고 말하면 표와 맞지 않는다. 동시에 특정 설정에서 작동이 드물다는 사실만으로 이론적 보장이 무의미하다고 단정할 수도 없다. 제거 실험은 그 훈련 조건에서 관찰한 기여를 보여 주며 더 넓은 입력 범위의 충분조건과는 구분된다.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "3.5 Ablation Study",
+              "source": "arxiv_html",
+              "excerpt": "Removing the soft injection cap causes the forward pass to diverge numerically early in training, demonstrating its importance for stable optimization.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 1570,
+              "line_end": 1657,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 24,
+              "section_title": "3.5 Ablation Study",
+              "source": "arxiv_html",
+              "excerpt": "Removing the spectral clamp leaves accuracy unchanged in this setting, which may be related to its extremely low activation rate",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 1570,
+              "line_end": 1657,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "one_sentence_summary": "FreeToken은 CPU 메모리의 전체 MoE expert pool과 탄력적인 GPU 캐시를 결합하고, prefill·decode·에이전트 상태 재사용을 함께 설계해 개인용 하드웨어에서 대형 MoE 모델을 서비스하는 시스템이다.",
+  "abstract_ko": "공개 가중치 최전선 모델이 늘고 있지만 실제 서빙은 여전히 데이터센터를 전제로 한다. FreeToken은 개인용 컴퓨터를 작은 GPU가 아니라 GPU·CPU·호스트 메모리·인터커넥트를 함께 쓰는 탄력적 추론 플랫폼으로 다룬다. 모델 배치와 로딩, expert 상주 정책, CPU–GPU 실행, 에이전트 상태 재사용, 실행 중 메모리 관리를 공동 설계하며, 고정 오프로딩 대신 현재 장치에서 측정한 자원 균형에 맞춰 계산과 상태를 계속 배치한다. 저자들은 이 시스템이 8 GB 노트북 GPU부터 단일 워크스테이션 GPU까지에서 20개가 넘는 MoE 모델과 실제 코딩·도구 사용 에이전트를 지원한다고 보고한다.",
+  "problem_motivation": "MoE는 토큰마다 일부 expert만 활성화하므로 계산량은 줄지만 전체 expert 가중치는 여전히 VRAM을 크게 넘을 수 있다. 긴 에이전트 프롬프트의 prefill은 거의 모든 expert를 거치며 대규모 전송과 반복 계산을 일으키고, decode에서는 변화하는 routing 때문에 캐시 miss가 계속 발생한다. 동시에 개인용 장치의 VRAM, PCIe, CPU와 호스트 메모리 대역폭은 장치마다 다르고 다른 애플리케이션 때문에 실행 중에도 변한다. 논문은 이 세 문제를 고정 배치가 아닌 측정 기반 이기종 실행과 탄력적 상태 관리로 해결하려 한다.",
+  "contributions": [
+    {
+      "text": "CPU의 전체 expert pool을 진실 원본으로 두고 남는 GPU 메모리를 모든 MoE 계층이 공유하는 탄력적 expert 캐시로 구성한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 6, "section_title": "3 FreeToken Design", "source": "arxiv_html", "excerpt": "The CPU-resident expert pool holds the complete routed-expert weights and remains the source of truth, while non-expert weights stay resident on the GPU. FreeToken turns the remaining GPU memory into a single elastic expert cache shared by all MoE layers", "line_start": 424, "line_end": 463, "confidence": 0.99, "rationale": "설계 절이 메모리 계층과 source of truth를 직접 정의한다."}]
+    },
+    {
+      "text": "Prefill에서는 두 개의 전체 계층 버퍼로 다음 계층의 expert 전송과 현재 계층 계산을 겹친다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 7, "section_title": "3.1 Prefill Codesign: Pipelined Loading and Semantic-Aware State Caching", "source": "arxiv_html", "excerpt": "It allocates two full-layer buffers from the global slot pool. While the GPU computes the routed experts of layer l l from one buffer, a dedicated transfer stream simultaneously loads the complete expert set of layer l + 1 l+1 into the other.", "line_start": 464, "line_end": 513, "confidence": 0.99, "rationale": "두 버퍼와 계산·전송 중첩을 직접 설명한다."}]
+    },
+    {
+      "text": "에이전트 문맥 편집 뒤에도 재사용 가능한 recurrent-state checkpoint를 특수 토큰 기반 의미 경계에 배치한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 7, "section_title": "3.1 Prefill Codesign: Pipelined Loading and Semantic-Aware State Caching", "source": "arxiv_html", "excerpt": "FreeToken spends this budget at semantic anchors: the special-token boundaries that mark thinking segments, tool calls and outputs, and conversation turns.", "line_start": 464, "line_end": 513, "confidence": 0.98, "rationale": "checkpoint 배치 기준을 명시한다."}]
+    },
+    {
+      "text": "Decode cache miss를 PCIe cache fill과 CPU 직접 실행으로 나누고 장치에서 측정한 두 대역폭으로 분할량을 정한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "source": "arxiv_html", "excerpt": "FreeToken’s bandwidth-adaptive execution dynamically divides the m m missing experts between PCIe transfer and CPU execution based on the balance of two measured bandwidths: the pinned expert-transfer bandwidth", "line_start": 514, "line_end": 584, "confidence": 0.99, "rationale": "miss 분할의 입력과 실행 경로를 직접 설명한다."}]
+    },
+    {
+      "text": "Scheduler safe point에서 엔진 재시작이나 CPU expert pool 재로딩 없이 GPU expert cache 크기를 다시 구성한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 9, "section_title": "3.3 Elastic Memory Management for Edge-Native Runtimes", "source": "arxiv_html", "excerpt": "At any scheduler safe point, FreeToken can rebuild the GPU expert cache for a revised runtime VRAM budget. This is done without restarting the engine or reloading the CPU-resident expert pool", "line_start": 585, "line_end": 613, "confidence": 0.99, "rationale": "실행 중 메모리 재구성 조건을 직접 기술한다."}]
+    }
+  ],
+  "section_summaries": [
+    {"section_order": 0, "section_title": "Abstract", "summary_ko": "개인용 장치를 통합 탄력 추론 플랫폼으로 다루는 edge-native MoE 서빙 시스템과 지원 범위를 요약한다.", "evidence": []},
+    {"section_order": 1, "section_title": "1 Introduction", "summary_ko": "공개 가중치 접근성과 실제 실행 가능성의 차이를 설명하고 prefill, decode, 자원 변동이라는 세 문제와 대응 원칙을 제시한다.", "evidence": []},
+    {"section_order": 2, "section_title": "2 Challenges in Edge MoE Serving", "summary_ko": "희소 활성화의 기회와 기존 edge engine의 TTFT·decode 성능 부족을 세 하위 문제로 나눈다.", "evidence": []},
+    {"section_order": 3, "section_title": "2.1 Challenges in the Prefill Stage: Transfer and Recomputation Costs", "summary_ko": "긴 prompt가 거의 전체 expert를 활성화해 전송을 키우고 문맥 편집이 recurrent state 재계산을 유발한다고 분석한다.", "evidence": []},
+    {"section_order": 4, "section_title": "2.2 Challenges in the Decode Stage: Cache Misses and Limited CPU Bandwidth", "summary_ko": "정적 expert 배치, 제한된 CPU 메모리 대역폭, 장치별 최적 miss 분할의 차이를 decode 병목으로 지목한다.", "evidence": []},
+    {"section_order": 5, "section_title": "2.3 Challenges in Resource Management: Nothing on the Edge Is Dedicated", "summary_ko": "VRAM과 KV/expert cache 비율이 실행 중 변하고 대형 expert pool 로딩이 잦은 시작 비용이 된다고 설명한다.", "evidence": []},
+    {"section_order": 6, "section_title": "3 FreeToken Design", "summary_ko": "CPU 원본 expert pool, 공유 GPU cache, prefill/decode 공동 설계, 탄력적 메모리 수명주기를 전체 구조로 묶는다.", "evidence": []},
+    {"section_order": 7, "section_title": "3.1 Prefill Codesign: Pipelined Loading and Semantic-Aware State Caching", "summary_ko": "전체 계층 double buffering과 의미 경계 recurrent-state checkpoint로 전송 및 재계산 비용을 줄인다.", "evidence": []},
+    {"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "summary_ko": "공유 LRU cache와 측정 대역폭 기반 miss 분할로 GPU 전송과 CPU 실행을 동시에 진행한다.", "evidence": []},
+    {"section_order": 9, "section_title": "3.3 Elastic Memory Management for Edge-Native Runtimes", "summary_ko": "실행 중 GPU cache 재구성과 cold-cache 시작으로 변동 VRAM 및 부팅 비용에 대응한다.", "evidence": []},
+    {"section_order": 10, "section_title": "4 Implementation", "summary_ko": "SGLang·vLLM 계열 기반 위에 graph-compatible cache와 저장·플랫폼 계층을 구현한다.", "evidence": []},
+    {"section_order": 11, "section_title": "4.1 CUDA-Graph-Compatible LRU Cache", "summary_ko": "routing 제어를 GPU 데이터와 고정 shape buffer로 표현하고 CPU branch까지 CUDA Graph에 포함한다.", "evidence": []},
+    {"section_order": 12, "section_title": "4.2 Expert Storage and Platform Adaptation", "summary_ko": "FTW bank layout, direct I/O, 하드웨어별 kernel 선택과 DMA 불가 환경의 CPU fallback을 설명한다.", "evidence": []},
+    {"section_order": 13, "section_title": "5 Evaluation", "summary_ko": "여섯 장치의 실제 agentic workload에서 유지보수 중인 edge engine과 비교하는 평가 범위를 소개한다.", "evidence": []},
+    {"section_order": 14, "section_title": "5.1 Experimental Setup", "summary_ko": "여섯 GPU 시스템, 세 MoE 모델, 네 agentic workload, 네 baseline과 throughput·TTFT 지표를 정의한다.", "evidence": []},
+    {"section_order": 15, "section_title": "5.2 Main Results", "summary_ko": "RTX 5090에서 두 모델의 decode throughput, agentic 안정성, 평균·최악 TTFT를 보고한다.", "evidence": []},
+    {"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "summary_ko": "prefill 중첩, LRU locality와 여러 장치의 결과를 통해 성능 향상의 원인을 분해한다.", "evidence": []},
+    {"section_order": 17, "section_title": "6 Related Work", "summary_ko": "expert offload/cache, CPU–GPU 실행, 계층 메모리 연구와 비교해 exact miss 처리와 통합 runtime을 차별점으로 둔다.", "evidence": []},
+    {"section_order": 18, "section_title": "7 Conclusion", "summary_ko": "로컬 AI 한계가 하드웨어 용량뿐 아니라 자원을 조합하는 서빙 소프트웨어에도 좌우된다고 결론짓는다.", "evidence": []},
+    {"section_order": 19, "section_title": "Acknowledgements", "summary_ko": "시스템 테스트와 RTX 5090 desktop 구성 기여자를 밝힌다.", "evidence": []}
+  ],
+  "methods": [
+    {
+      "text": "Decode에서는 최근 routing을 따라가는 공유 LRU expert cache를 사용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "source": "arxiv_html", "excerpt": "Rather than pinning experts according to a workload-agnostic placement chosen at load time, it maintains a shared LRU residency space whose contents continuously follow the experts selected by the router.", "line_start": 514, "line_end": 584, "confidence": 0.98, "rationale": "LRU residency 정책을 직접 정의한다."}]
+    },
+    {
+      "text": "Routing-dependent cache 제어와 CPU branch를 정적으로 capture한 CUDA Graph 안에 둔다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 11, "section_title": "4.1 CUDA-Graph-Compatible LRU Cache", "source": "arxiv_html", "excerpt": "To avoid this, FreeToken keeps all routing-dependent control strictly on the GPU. This dynamic control is represented as data inside a statically captured graph.", "line_start": 628, "line_end": 645, "confidence": 0.98, "rationale": "동적 제어의 GPU 상주와 graph 표현을 직접 설명한다."}]
+    },
+    {
+      "text": "FTW 형식은 model-specific checkpoint를 runtime expert bank layout으로 미리 합쳐 시작 시 재배치를 피한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 12, "section_title": "4.2 Expert Storage and Platform Adaptation", "source": "arxiv_html", "excerpt": "FreeToken provides the FreeToken Weight (FTW) format, which stores the expert weights merged into this runtime bank layout ahead of time. During engine launch, this format allows the system to skip tensor discovery and repacking entirely.", "line_start": 646, "line_end": 660, "confidence": 0.99, "rationale": "FTW의 저장 형태와 시작 시 이점을 직접 명시한다."}]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "평가는 소비자 장치 다섯 대와 단일 워크스테이션을 포함한 여섯 시스템에서 수행됐다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 14, "section_title": "5.1 Experimental Setup", "source": "arxiv_html", "excerpt": "Six discrete-GPU systems (Table 1 ): five consumer machines spanning the effective host and PCIe bandwidth range of current edge hardware, and one workstation-class box", "line_start": 672, "line_end": 815, "confidence": 0.99, "rationale": "실험 하드웨어 수와 구성을 직접 기술한다."}]
+    },
+    {
+      "text": "네 workload는 수학 추론, 두 종류의 코딩 agent 실행, 이메일·캘린더 agent로 구성된다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 14, "section_title": "5.1 Experimental Setup", "source": "arxiv_html", "excerpt": "Workloads. Four agentic scenarios. W1, math reasoning : AIME competition problems answered with long chain-of-thought decoding and no tool use—single-turn and decode-dominated. W2, coding agent", "line_start": 672, "line_end": 815, "confidence": 0.96, "rationale": "실험 절의 workload 정의 시작 부분이다."}]
+    },
+    {
+      "text": "Baseline은 llama.cpp, Ollama, KTransformers와 MoE-Infinity이고 주 지표는 decode throughput과 TTFT다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 14, "section_title": "5.1 Experimental Setup", "source": "arxiv_html", "excerpt": "Baselines. llama.cpp, Ollama, KTransformers, and MoE-Infinity", "line_start": 672, "line_end": 815, "confidence": 0.99, "rationale": "baseline 목록을 직접 제시한다."}]
+    }
+  ],
+  "results": [
+    {
+      "text": "FreeToken은 Qwen3.6에서 77–83 tok/s, DeepSeek-V4-Flash에서 22–25 tok/s를 기록했다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 15, "section_title": "5.2 Main Results", "source": "arxiv_html", "excerpt": "FreeToken sustains 77–83 tok/s on Qwen3.6 and 22–25 tok/s on DSV4-Flash", "line_start": 816, "line_end": 859, "confidence": 0.99, "rationale": "두 모델의 decode throughput 수치가 직접 나온다."}]
+    },
+    {
+      "text": "세 agent workload의 decode rate는 단일 turn 값에서 12% 이내로 유지됐다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 15, "section_title": "5.2 Main Results", "source": "arxiv_html", "excerpt": "it stays within 12% of the single-turn W1 value across the three agent workloads", "line_start": 816, "line_end": 859, "confidence": 0.99, "rationale": "agentic workload 안정성 수치를 직접 제시한다."}]
+    },
+    {
+      "text": "모든 cell에서 FreeToken의 최악 turn은 44 s 미만이고 각 baseline은 적어도 한 곳에서 150 s를 넘었다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 15, "section_title": "5.2 Main Results", "source": "arxiv_html", "excerpt": "FreeToken’s worst turn stays below 44 s in every cell, while each baseline crosses 150 s somewhere", "line_start": 816, "line_end": 859, "confidence": 0.99, "rationale": "tail TTFT 비교 수치를 직접 제시한다."}]
+    },
+    {
+      "text": "Prefill overlap을 켜면 8,192-token chunk가 1.19–1.22 s에 처리되고 16k tokens에서 6.7k tok/s에 이르렀다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "source": "arxiv_html", "excerpt": "with overlap on, each 8,192-token prefill chunk completes in 1.19–1.22 s", "line_start": 860, "line_end": 929, "confidence": 0.99, "rationale": "prefill chunk 시간 수치를 직접 제시한다."}, {"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "source": "arxiv_html", "excerpt": "throughput climbs to 6.7k tok/s at 16k tokens", "line_start": 860, "line_end": 929, "confidence": 0.99, "rationale": "긴 prompt에서의 throughput을 직접 제시한다."}]
+    },
+    {
+      "text": "동일 cache capacity에서 FreeToken LRU miss rate는 Qwen3.6에서 16%, DeepSeek-V4-Flash에서 39%였다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "source": "arxiv_html", "excerpt": "FreeToken’s global LRU misses 16% and 39% of decode-time expert reads", "line_start": 860, "line_end": 929, "confidence": 0.98, "rationale": "동일 routing trace 비교의 miss rate를 직접 제시한다."}]
+    },
+    {
+      "text": "NVFP4 laptop build는 8 GB 환경에서 39.3 tok/s를 기록했다고 보고한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "source": "arxiv_html", "excerpt": "the NVFP4 build sustains 39.3 tok/s on an 8 GB", "line_start": 860, "line_end": 929, "confidence": 0.99, "rationale": "노트북 build의 메모리와 throughput을 직접 제시한다."}]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "GPU slot pool이 전체 계층 두 개를 담지 못하면 full-layer double buffering 대신 on-demand prefill loading으로 fallback한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 7, "section_title": "3.1 Prefill Codesign: Pipelined Loading and Semantic-Aware State Caching", "source": "arxiv_html", "excerpt": "When the slot pool cannot spare two full layers, FreeToken falls back to on-demand prefill loading rather than oversubscribing GPU memory.", "line_start": 464, "line_end": 513, "confidence": 0.99, "rationale": "prefill 최적화의 메모리 적용 조건을 직접 밝힌다."}]
+    },
+    {
+      "text": "DMA pin/register가 불가능한 플랫폼의 pure-CPU backend는 배포 가능성을 위해 최대 전송 대역폭을 희생한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 12, "section_title": "4.2 Expert Storage and Platform Adaptation", "source": "arxiv_html", "excerpt": "This path trades peak transfer bandwidth for deployability on platforms where the fast path cannot be established.", "line_start": 646, "line_end": 660, "confidence": 0.99, "rationale": "fallback 경로의 tradeoff를 저자가 직접 명시한다."}]
+    },
+    {
+      "text": "Agent trajectory가 engine마다 달라 cross-engine 전체 wall-clock 시간은 비교하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 14, "section_title": "5.1 Experimental Setup", "source": "arxiv_html", "excerpt": "Agent trajectories diverge across engines so cross-engine wall-clock totals are not compared.", "line_start": 672, "line_end": 815, "confidence": 0.99, "rationale": "평가 설계의 비교 제한을 직접 선언한다."}]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "FreeToken은 20개가 넘는 MoE 모델을 지원한다고 저자들이 주장한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 0, "section_title": "Abstract", "source": "arxiv_html", "excerpt": "FreeToken supports more than 20 MoE models", "line_start": 268, "line_end": 273, "confidence": 0.99, "rationale": "초록에 지원 범위를 직접 주장한다."}]
+    },
+    {
+      "text": "CPU와 GPU partial output을 합치는 실행은 알고리즘 근사 없이 정확한 MoE 출력을 보존한다고 저자들이 주장한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "source": "arxiv_html", "excerpt": "the CPU and GPU compute their respective partial sums and merge them, preserving the exact MoE output without algorithmic approximation.", "line_start": 514, "line_end": 584, "confidence": 0.99, "rationale": "정확성 보존 주장을 직접 인용한다."}]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "RTX PRO 6000에서 GLM-5.2는 FreeToken 14.9 tok/s, llama.cpp 7.3으로 보고됐다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 16, "section_title": "5.3 Breakdown and Cross-Hardware Analysis", "source": "arxiv_html", "excerpt": "FreeToken serves GLM-5.2 on the single RTX PRO 6000 at 14.9 tok/s against llama.cpp’s 7.3", "line_start": 860, "line_end": 929, "confidence": 0.99, "rationale": "워크스테이션 비교 throughput을 직접 제시한다."}]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "FreeToken의 decode 이점은 단순한 CPU offload보다 routing locality를 GPU cache에 반영하고 남은 miss를 두 경로로 병렬 처리하는 결합에서 나온다고 해석된다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [{"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "source": "arxiv_html", "excerpt": "Caching cannot eliminate misses: cold starts, abrupt working-set shifts, and limited capacity still leave some selected experts off the GPU. bandwidth-adaptive execution serves these residual misses", "line_start": 514, "line_end": 584, "confidence": 0.9, "rationale": "논문이 cache locality와 residual miss 실행을 연속된 설계로 제시한다."}]
+    },
+    {
+      "text": "이 결과는 구현이 독립 재현되었다는 뜻은 아니며, 현재 분석은 논문 본문 내부의 주장과 수치 정합성만 확인한다.",
+      "category": "model_interpretation",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "concept_candidates": [
+    {"name": "Mixture-of-Experts serving", "explanation_ko": "토큰마다 일부 expert만 활성화하지만 전체 expert 가중치 저장과 이동은 여전히 해결해야 하는 서빙 구조다.", "provenance": "paper_supported", "evidence": [{"section_order": 2, "section_title": "2 Challenges in Edge MoE Serving", "source": "arxiv_html", "excerpt": "A typical MoE layer stores E E experts but routes each token through only", "line_start": 342, "line_end": 348, "confidence": 0.98, "rationale": "MoE 활성화 특성을 본문이 정의한다."}]},
+    {"name": "Semantic-aware state caching", "explanation_ko": "도구 호출과 대화 turn 같은 문맥 편집 경계에 recurrent-state checkpoint를 두어 살아남는 prefix를 재사용한다.", "provenance": "paper_supported", "evidence": [{"section_order": 7, "section_title": "3.1 Prefill Codesign: Pipelined Loading and Semantic-Aware State Caching", "source": "arxiv_html", "excerpt": "When a new request arrives, it restores from the deepest checkpoint whose position still survives after the prompt is edited.", "line_start": 464, "line_end": 513, "confidence": 0.98, "rationale": "편집 후 checkpoint 복구 동작을 직접 설명한다."}]},
+    {"name": "Bandwidth-adaptive execution", "explanation_ko": "측정한 PCIe 전송 대역폭과 CPU expert 처리 대역폭으로 cache fill과 CPU 실행을 나누는 정책이다.", "provenance": "paper_supported", "evidence": [{"section_order": 8, "section_title": "3.2 Decode Codesign: Semantic-Aware Expert Caching and q ⋆ q\\star Policy", "source": "arxiv_html", "excerpt": "are empirically profiled on the target hardware at deployment.", "line_start": 514, "line_end": 584, "confidence": 0.97, "rationale": "정책 입력이 실제 장치 측정값임을 밝힌다."}]},
+    {"name": "CUDA Graph-resident dynamic control", "explanation_ko": "고정 shape buffer와 device valid count로 동적 routing 결정을 graph 안의 데이터로 표현한다.", "provenance": "paper_supported", "evidence": [{"section_order": 11, "section_title": "4.1 CUDA-Graph-Compatible LRU Cache", "source": "arxiv_html", "excerpt": "This dynamic control is represented as data inside a statically captured graph. Specifically, this data consists of fixed-shape work buffers and device-resident valid counts.", "line_start": 628, "line_end": 645, "confidence": 0.99, "rationale": "graph-compatible 동적 제어 표현을 직접 설명한다."}]},
+    {"name": "대역폭 기반 병렬 경로 균형", "explanation_ko": "병렬 실행 경로의 처리 시간을 대역폭 제약으로 맞추는 일반적인 시스템 설계 관점이다. 이 명칭과 일반화는 이해를 돕기 위한 해석이다.", "provenance": "model_background", "evidence": []}
+  ],
+  "unverified": [
+    "이 분석에서는 FreeToken 코드를 실행하거나 보고된 benchmark를 독립 재현하지 않았다.",
+    "논문에 명시적인 Limitations 절이 없어 적용 조건과 실험 설계 제한만 본문에서 추출했다.",
+    "HTML 추출본은 표와 수식을 평탄화하므로 원래 시각적 구조의 일부가 손실될 수 있다.",
+    "References의 외부 자료 내용과 최신 상태는 별도로 검증하지 않았다."
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.15818",
+  "analysis_sha256": "48796ee1334566ff708cd69ffc54cae0ee178b4bd85037a55ddaab474d722b21",
+  "problem": {
+    "value": "검증 가능한 에이전트 경험을 학습하고 연구 실행과 판단의 역할을 구분하기",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Training Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "Only experience that connects a task to its trajectory, artifacts, and verification evidence is incorporated into the model’s reusable capabilities.",
+        "line_start": 35,
+        "line_end": 42,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "3.2 Autonomy Still Needs Human Judgment",
+        "source": "huggingface_markdown",
+        "excerpt": "A model may therefore become better at the tasks it is trained on without becoming better at developing its successor.",
+        "line_start": 119,
+        "line_end": 124,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "method": {
+    "value": "외부 검증 경험 파이프라인과 개발 작업 기록 관찰",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Training Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "Only experience that connects a task to its trajectory, artifacts, and verification evidence is incorporated into the model’s reusable capabilities.",
+        "line_start": 35,
+        "line_end": 42,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "4 Human–AI Collaboration in Atria Dawn R&D",
+        "source": "huggingface_markdown",
+        "excerpt": "We analyzed 769 task records from 56 participants, alongside agent logs.",
+        "line_start": 125,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "system",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Training Overview",
+        "source": "huggingface_markdown",
+        "excerpt": "Only experience that connects a task to its trajectory, artifacts, and verification evidence is incorporated into the model’s reusable capabilities.",
+        "line_start": 35,
+        "line_end": 42,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "4 Human–AI Collaboration in Atria Dawn R&D",
+        "source": "huggingface_markdown",
+        "excerpt": "We analyzed 769 task records from 56 participants, alongside agent logs.",
+        "line_start": 125,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "연구·개발 에이전트",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "5.1 What technical challenges remain on the path from AI participation in R&D to achieving sustained RSI?",
+          "source": "huggingface_markdown",
+          "excerpt": "AI can now carry out predetermined R&D tasks and draft research plans for clearly defined objectives, but this does not mean it can sustain recursive self-improvement.",
+          "line_start": 179,
+          "line_end": 190,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Verifiable Experience Pipeline",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Training Overview",
+          "source": "huggingface_markdown",
+          "excerpt": "Only experience that connects a task to its trajectory, artifacts, and verification evidence is incorporated into the model’s reusable capabilities.",
+          "line_start": 35,
+          "line_end": 42,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "datasets": [],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "작업 수행 가능성 자기보고",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "4.1 AI Expands the Range of Feasible Tasks",
+          "source": "huggingface_markdown",
+          "excerpt": "Among 455 completed AI-assisted tasks with a usable response, 151 were reported as infeasible without AI, or 33.2%. These tasks came from 27 of the 56 participants.",
+          "line_start": 137,
+          "line_end": 146,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "value": "인간 최종 선택 비율",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "4.2 Role Distribution in Method Proposal and Selection",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, humans made the final choice in 85.5% of method or parameter decisions, including both human-proposed and AI-proposed options, whereas AI made the final choice in 9.2%.",
+          "line_start": 147,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "실행 위임 증가와 최종 판단의 주체는 구분해야 한다.",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4 Human–AI Collaboration in Atria Dawn R&D",
+          "source": "huggingface_markdown",
+          "excerpt": "the daily median ratio rose from 11.0 at the start of the interval to 28.5 at the end.",
+          "line_start": 125,
+          "line_end": 136,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "4.2 Role Distribution in Method Proposal and Selection",
+          "source": "huggingface_markdown",
+          "excerpt": "Overall, humans made the final choice in 85.5% of method or parameter decisions, including both human-proposed and AI-proposed options, whereas AI made the final choice in 9.2%.",
+          "line_start": 147,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "작업 능력 향상이 후속 모델 개발 능력 향상을 뜻하지 않는다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.2 Autonomy Still Needs Human Judgment",
+          "source": "huggingface_markdown",
+          "excerpt": "A model may therefore become better at the tasks it is trained on without becoming better at developing its successor.",
+          "line_start": 119,
+          "line_end": 124,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ]
+}

@@ -288,6 +288,51 @@ class ExtractionRunRecord(StrictModel):
     complete: bool
 
 
+class PublishedPaper(ResearchItem):
+    """Metadata visible on a published paper page, independent of its source cache."""
+
+    stable_id: NonEmptyText
+    source: PaperSource
+    discovered_from: list[PaperSource]
+    published_date: date | None
+    date_source: DateSource | None
+    warnings: list[str]
+
+
+class PublishedWeek(StrictModel):
+    """Ordered inputs to the weekly renderer that are absent from the synthesis."""
+
+    reference_week: NonEmptyText
+    window_start: date
+    window_end: date
+    window_weeks: list[str]
+    papers: list[PublishedPaper]
+
+    @classmethod
+    def from_extraction(cls, run: ExtractionRunRecord) -> "PublishedWeek":
+        return cls(
+            reference_week=run.reference_week,
+            window_start=run.window_start,
+            window_end=run.window_end,
+            window_weeks=run.window_weeks,
+            papers=[
+                PublishedPaper(
+                    stable_id=item.document.stable_id,
+                    title=item.candidate.title,
+                    source_url=item.candidate.source_url,
+                    arxiv_id=item.candidate.arxiv_id,
+                    doi=item.candidate.doi,
+                    source=item.candidate.source,
+                    discovered_from=sorted({s.source for s in item.candidate.discovered_from}),
+                    published_date=item.candidate.published_date,
+                    date_source=item.candidate.date_source,
+                    warnings=item.document.warnings,
+                )
+                for item in run.successful
+            ],
+        )
+
+
 class ClaimCategory(StrEnum):
     """Keep author claims, measurements, and model interpretation distinct."""
 

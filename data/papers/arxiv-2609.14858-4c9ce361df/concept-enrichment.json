@@ -1,0 +1,95 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.14858",
+  "analysis_sha256": "99b6fb20ed6db298e34d0b407e9f97e701cf7059be92c0a89cd8a0a4d3f2b232",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Discovery-tree replay policy optimization",
+      "aliases": [
+        "탐색 트리 재생 정책 최적화"
+      ],
+      "tags": [
+        "agents",
+        "search",
+        "replay"
+      ],
+      "content": {
+        "overview_ko": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
+        "why_needed_ko": "탐색 전략의 좋고 나쁨을 실제 긴 탐색마다 측정하면 메타 수준의 개선 비용이 커진다.",
+        "core_idea_ko": "후보 생성은 반복하지 않고 이미 실현된 분기의 결과를 정책 선택에 따라 공개한다.",
+        "steps_ko": [
+          "실제 탐색을 트리로 기록한다.",
+          "후보 정책별로 관찰 부분 트리를 초기화한다.",
+          "선택한 분기의 저장 결과를 공개한다.",
+          "품질과 시도 비용 및 병렬성으로 평가한다.",
+          "선택된 정책을 새 온라인 탐색에 배치한다."
+        ],
+        "formula_or_procedure_ko": "최고 발견 품질에서 시도 비용을 빼고 라운드당 병렬 시도 보너스를 더한 값을 고정 이력에서 평균한다.",
+        "example_ko": "교육용 예시로 개선이 멈춘 가지를 일찍 닫는 정책과 끝까지 확인하는 정책이 같은 과거 기록에서 어떤 후보와 비용에 도달하는지 비교할 수 있다.",
+        "advantages_ko": [
+          "생성 에이전트의 재호출 없이 정책을 비교한다.",
+          "관측된 근거에 묶인 평가를 제공한다."
+        ],
+        "limitations_ko": [
+          "기록 밖 새 결과는 예측하지 않는다.",
+          "과거 재생 점수의 개선은 미래 온라인 개선을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "탐색 분기·병렬화·중단 정책 코드"
+        ],
+        "unchanged_components_ko": [
+          "발견 모델",
+          "평가기",
+          "실행 인터페이스"
+        ],
+        "uncertainty_ko": "전체 금전 비용과 새 과제로의 일반화는 발견 호출 수만으로 확정할 수 없다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "Replay objective.",
+          "source": "arxiv_html",
+          "excerpt": "The first term measures the best solution quality attained during\nreplay. The second penalizes the\nnumber of attempted generations. For a nonempty replay, the third\nrewards the average number of attempts executed per decision round,\nfavoring policies that batch useful continuations rather than\nexecute them sequentially.",
+          "line_start": 532,
+          "line_end": 559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "confidence": 0.92,
+      "paper_relation": "introduces",
+      "paper_relation_description": "누적된 발견 트리를 재생하여 탐색 정책 코드를 비교하고 갱신한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

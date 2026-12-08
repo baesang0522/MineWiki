@@ -1,0 +1,93 @@
+{
+  "reference_week": "2026-W38",
+  "window_start": "2026-08-24",
+  "window_end": "2026-09-20",
+  "window_weeks": [
+    "2026-W35",
+    "2026-W36",
+    "2026-W37",
+    "2026-W38"
+  ],
+  "papers": [
+    {
+      "title": "Apodex 1.1: Scaling Agentic Intelligence for Complex Work",
+      "source_url": "https://arxiv.org/abs/2608.23283",
+      "doi": null,
+      "arxiv_id": "2608.23283",
+      "stable_id": "arxiv:2608.23283",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-24",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
+      "source_url": "https://arxiv.org/abs/2609.20519",
+      "doi": null,
+      "arxiv_id": "2609.20519",
+      "stable_id": "arxiv:2609.20519",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
+      "source_url": "https://arxiv.org/abs/2609.14858",
+      "doi": null,
+      "arxiv_id": "2609.14858",
+      "stable_id": "arxiv:2609.14858",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-14",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing",
+      "source_url": "https://arxiv.org/abs/2609.20423",
+      "doi": null,
+      "arxiv_id": "2609.20423",
+      "stable_id": "arxiv:2609.20423",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "JEPA-Anything: Learning Predictive Models across Different Worlds",
+      "source_url": "https://arxiv.org/abs/2609.20800",
+      "doi": null,
+      "arxiv_id": "2609.20800",
+      "stable_id": "arxiv:2609.20800",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-17",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    }
+  ]
+}

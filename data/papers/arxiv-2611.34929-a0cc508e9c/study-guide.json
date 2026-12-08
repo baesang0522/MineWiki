@@ -1,0 +1,874 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.34929",
+  "document_sha256": "5220df1ed50a14b0992ef1ccd76ac1cb256a37f6590f785e153533f36b77371a",
+  "analysis_sha256": "39927f9412e4c88176daa0a8092bc2a681816c89872f56b863966cca52b59339",
+  "paper_card_sha256": "5e8b8ccef562e192fbba303ebed077f6531e457ed7f6c3f6cb2a294783ee1b99",
+  "concept_catalog_sha256": "3ff640b3177b5a4981393f918fe03296ecb98498ae52ca9ea63d6fa8a554202f",
+  "paper_type": "model_algorithm",
+  "intended_audience": "이미지 배경 제거와 정밀 경계 예측을 공부하는 개발자",
+  "assumed_prerequisites": [
+    "알파 합성",
+    "픽셀과 잠재 표현",
+    "확산 모델"
+  ],
+  "quick_read": {
+    "title": "잘라내기보다 어려운 투명도 추정",
+    "body_ko": "이 연구의 출력은 물체가 있는지 없는지만 표시하는 이진 마스크가 아니다. 머리카락과 얇은 천, 반투명 물체의 경계에서 전경이 얼마나 기여하는지 나타내는 알파 매트다. PixelMatte는 생성 모델의 시각 지식을 빌리되 압축된 잠재 공간을 거치지 않고 픽셀에서 직접 예측한다. 그 뒤 영역 전체의 불투명도 편차와 경계가 번지는 오류를 별도 모듈로 다룬다. 단순히 큰 생성 모델을 붙였다는 설명보다 입력 정렬, 감독 위치와 보정의 역할 분담을 따라가야 핵심을 이해할 수 있다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 6,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "PixelMatte adapts pretrained pixel-space diffusion transformers to predict and supervise alpha mattes directly in pixel space, without VAE-based reconstruction",
+        "line_start": 53,
+        "line_end": 56,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "Conditioning through the patch embedding.",
+        "source": "huggingface_markdown",
+        "excerpt": "The segments share the same spatial grid, so corresponding tokens at position (i,j) receive identical spatial rotary coordinates.",
+        "line_start": 65,
+        "line_end": 72,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 14,
+        "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+        "source": "huggingface_markdown",
+        "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+        "line_start": 108,
+        "line_end": 115,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 15,
+        "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+        "source": "huggingface_markdown",
+        "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+        "line_start": 116,
+        "line_end": 127,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "알파와 객체 분할의 차이",
+      "body_ko": "객체 분할은 보통 픽셀이 어떤 물체에 속하는지를 결정한다. 알파 매팅은 전경과 배경이 한 픽셀에 얼마나 섞여 있는지 추정한다. 가는 머리카락이나 흐릿한 경계는 전경 또는 배경 중 하나로만 결정하면 합성할 때 테두리가 어색해질 수 있다. 정확한 알파가 있어야 다른 배경 위에 옮겼을 때 자연스러운 혼합을 유지할 수 있다. 다만 알파만 맞는다고 전경 색과 조명까지 자동으로 새 배경에 어울리는 것은 아니다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "트라이맵이 제공하는 정보",
+      "body_ko": "트라이맵은 확실한 전경, 확실한 배경과 아직 모르는 영역을 나눈 입력이다. 모델은 주로 모르는 영역의 연속적인 알파를 추정한다. 따라서 사람이 아무 표시도 하지 않은 사진에서 완전히 자동으로 대상 물체를 고르는 문제와 조건이 다르다. 트라이맵이 얼마나 넓고 정확한지에 따라 어려움도 달라진다. 서로 다른 입력 보조 정보를 받은 방법의 점수를 비교할 때는 이 차이가 성능에 포함되어 있음을 기억해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "고주파와 저주파는 오류의 위치가 다르다",
+      "body_ko": "천천히 변하는 넓은 밝기나 불투명도 편차는 낮은 공간 주파수의 변화로 볼 수 있다. 반면 머리카락과 날카로운 윤곽 주변의 급한 변화는 높은 공간 주파수 성분을 가진다. 경계를 날카롭게 하려면 양쪽에 서로 다른 부호의 수정이 필요할 수 있다. 전체 값을 같은 방향으로 이동시키는 수정만으로는 이런 문제를 해결하기 어렵다. 이 구분은 보정 구조를 설계하는 직관이며 실제 오류가 완벽하게 두 종류로 나뉜다는 정리는 아니다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "압축 복원의 목표와 매팅의 목표",
+      "body_ko": "이미지 생성에서는 시각적으로 자연스러운 복원이 중요하지만 매팅에서는 작은 위치와 투명도 오차도 합성 결과에 크게 드러난다. 압축 표현에서 잃은 가는 구조를 디코더가 그럴듯하게 복원해도 정답 경계와 정확히 일치한다는 보장은 없다. 저자는 이 표현상의 차이를 줄이기 위해 픽셀 공간의 사전학습 모델을 사용한다. 시각 사전 지식은 유지하되 알파 감독과 출력 사이에 별도 압축 디코더가 끼지 않게 만드는 선택이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3 Method",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelMatte adapts pretrained pixel-space diffusion transformers to predict and supervise alpha mattes directly in pixel space, without VAE-based reconstruction",
+          "line_start": 53,
+          "line_end": 56,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "By directly predicting alpha mattes in pixel space, our approach avoids VAE-based reconstruction while retaining the visual priors acquired during generative pretraining.",
+          "line_start": 192,
+          "line_end": 195,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "새 인코더 대신 기존 위치 대응을 사용한다",
+      "body_ko": "입력 이미지와 트라이맵을 처리하려고 별도 인코더나 어댑터를 추가하는 대신 기존 패치 임베딩을 재사용한다. 중요한 것은 세 토큰 집합이 같은 공간 격자를 공유한다는 점이다. 같은 위치의 영상 단서와 트라이맵 조건을 목표 알파 토큰이 직접 연결할 수 있다. 이것은 입력을 아무 순서로나 이어 붙이는 것과 다르다. 위치와 구간의 구분을 유지해야 생성용 사전학습 표현을 정밀 예측에 활용할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "our formulation requires no separate condition encoder or adapter.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "The segments share the same spatial grid, so corresponding tokens at position (i,j) receive identical spatial rotary coordinates.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "수준 보정과 경계 정제를 분담한다",
+      "body_ko": "LayerShift의 작은 벡터는 영상과 공간 위치에 걸쳐 공유되지만 실제 출력 변화는 백본의 활성값에 따라 달라진다. 그러므로 모든 픽셀의 알파에 같은 상수를 더하는 연산으로 이해하면 안 된다. 고역 정제기는 잔차에서 마스크로 정규화한 지역 평균을 빼서 넓게 퍼진 수정보다 국소 수정을 유도한다. 두 모듈은 같은 오류를 두 번 고치는 것이 아니라 다른 양상을 겨냥한다. 다만 저자도 오류 분해를 설명용 도식으로 제시하므로 엄밀한 독립성을 주장해서는 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+          "line_start": 116,
+          "line_end": 127,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Systematic errors of the one-step output.",
+          "source": "huggingface_markdown",
+          "excerpt": "The decomposition is illustrative rather than an assumption of strictly separable errors, and motivates one module for each term.",
+          "line_start": 96,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "조건과 목표를 공간 정렬한다",
+      "body_ko": "이미지와 트라이맵, 잡음이 섞인 알파를 같은 패치 격자로 표현한다. 대응 위치에는 동일한 공간 좌표를 주어 목표 토큰이 필요한 영상 단서를 연결하게 한다. 별도 조건 인코더를 덧붙이지 않고 사전학습된 입력 경로를 사용한다. 공간 정렬은 같은 위치의 의미를 보존하기 위한 조건이지 세 입력이 같은 값이라는 뜻은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "The segments share the same spatial grid, so corresponding tokens at position (i,j) receive identical spatial rotary coordinates.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "our formulation requires no separate condition encoder or adapter.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "합성과 실제 자료로 적응한다",
+      "body_ko": "먼저 정확한 알파 정답을 갖는 합성 자료로 학습한다. 그 뒤 합성 자료를 유지하면서 일부 실제 자료를 섞어 도메인 차이를 줄인다. 추론에서는 고정 시드의 잡음과 입력 조건으로 한 번의 순전파를 수행한다. 한 번이라는 표현은 계산이 공짜라는 뜻이 아니며 백본 크기와 해상도에 따른 비용은 여전히 존재한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Two-stage fine-tuning.",
+          "source": "huggingface_markdown",
+          "excerpt": "The synthetic stage uses the synthetic composite training set of RenderMatte",
+          "line_start": 84,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Two-stage fine-tuning.",
+          "source": "huggingface_markdown",
+          "excerpt": "the shorter real-data stage retains synthetic composites for 75% of the samples and draws the remaining 25%",
+          "line_start": 84,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "One-step inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "At test time we set \\sigma=1, draw one noise field from a fixed seed, and obtain the matte from a single forward pass",
+          "line_start": 88,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "영역 수준을 보정한다",
+      "body_ko": "백본을 고정한 채 층별로 작은 벡터를 학습한다. 미지 영역과 겹치는 목표 토큰에만 이 벡터를 적용해 넓은 불투명도 편차를 조정한다. 벡터 자체는 입력과 위치에 공유되지만 비선형 백본을 통과한 효과는 영상별로 달라질 수 있다. 이것이 픽셀마다 같은 상수를 더하는 후처리와 다른 점이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "국소 경계를 정제한다",
+      "body_ko": "작은 잔차 네트워크가 수정량을 예측하면 그 지역 평균을 빼서 고역 성분을 남긴다. 미지 영역 마스크를 고려해 경계 밖 정보가 평균을 왜곡하지 않도록 한다. 이 잔차를 초기 매트에 더하면 과도하게 넓어진 전이를 조정할 수 있다. 별도 학습된 정제기의 역할은 경계 보정이며 모든 재료의 투명도를 새로 해결하는 것은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+          "line_start": 116,
+          "line_end": 127,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 29,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+          "line_start": 188,
+          "line_end": 191,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "정렬",
+      "description_ko": "이미지·트라이맵·알파 토큰을 같은 격자에 둔다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "예측",
+      "description_ko": "사전학습 백본으로 초기 매트를 얻는다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "보정",
+      "description_ko": "영역 수준과 국소 경계를 따로 조정한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 단계"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 단계"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "실제 자료 적응과 일반화의 범위",
+      "body_ko": "일부 실제 이미지 벤치마크는 실제 자료 적응 단계와 같은 영역에 속한다. 따라서 그 개선을 모든 낯선 영상에 대한 제로샷 일반화라고 부르면 과장이다. 또한 연결성 지표는 표에 따라 구현 정의가 달라서 수치를 한 줄로 합쳐 비교하기 어렵다. 본문은 보정 제거 실험과 입력 이미지 교체 실험도 제공해 어느 모듈이 무엇을 하는지 살핀다. 최종 성능뿐 아니라 같은 백본과 데이터에서 구성요소를 바꾼 비교를 봐야 원인 해석이 가능하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On P3M-500-NP and AM-2K, which are in-domain for our real-data stage",
+          "line_start": 142,
+          "line_end": 145,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Datasets, metrics and baselines.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conn follows the implementation released with RenderMatte for consistency with the published results; the remaining tables use the definition of DIM",
+          "line_start": 136,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Effect of the image input.",
+          "source": "huggingface_markdown",
+          "excerpt": "The refiner thus calibrates boundaries already predicted by the backbone rather than re-estimating the matte from the image",
+          "line_start": 172,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "보정 결합",
+      "reported_value": "3.74 → 3.31",
+      "condition_ko": "HiDream 백본의 RM-2K SAD 비교이며 낮을수록 좋다.",
+      "meaning_ko": "같은 초기 예측에 수준과 경계 보정을 결합한 효과를 보여 준다. 다른 표의 연결성 구현과 섞어 전체 우위를 단정하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Component ablation.",
+          "source": "huggingface_markdown",
+          "excerpt": "LayerShift reduces the RM-2K SAD from 3.74 to 3.66 with only 147K trainable parameters, and the High-Pass Refiner alone reaches 3.38. Combining both modules reduces SAD to 3.31",
+          "line_start": 168,
+          "line_end": 171,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "추론 시간",
+      "reported_value": "0.46 s / 0.64 s",
+      "condition_ko": "단일 H200에서 서로 다른 백본과 해상도의 저자 측정이다.",
+      "meaning_ko": "서로 다른 입력 크기의 결과이므로 두 값을 동일 작업의 순수 모델 속도비로 계산하면 안 된다. 실제 사용 장치에서는 재측정해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Implementation details.",
+          "source": "huggingface_markdown",
+          "excerpt": "On a single H200 GPU, PRX and HiDream take 0.46 s at 1024^{2} and 0.64 s at 2048^{2}, respectively, compared with 0.91 s for RenderMatte at 1024^{2}.",
+          "line_start": 132,
+          "line_end": 135,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "표현 경로",
+      "prior_approach_ko": "압축 잠재 표현을 디코딩한 뒤 알파를 얻으면 작은 경계가 복원 과정의 영향을 받는다.",
+      "proposed_approach_ko": "픽셀 공간에서 목표를 직접 예측하고 감독한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3 Method",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelMatte adapts pretrained pixel-space diffusion transformers to predict and supervise alpha mattes directly in pixel space, without VAE-based reconstruction",
+          "line_start": 53,
+          "line_end": 56,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "axis": "보정 역할",
+      "prior_approach_ko": "한 보정기가 넓은 수준 편차와 경계 전이를 모두 맡으면 역할을 분석하기 어렵다.",
+      "proposed_approach_ko": "층별 이동과 고역 잔차를 분리해 서로 다른 오류를 겨냥한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+          "line_start": 116,
+          "line_end": 127,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "픽셀 생성 지식의 정밀 예측 활용",
+    "body_ko": "저자는 픽셀 공간 생성 모델을 이미지 합성뿐 아니라 정밀한 밀집 예측에 적응시킬 수 있다고 결론짓는다. 알파를 직접 예측하면 압축 복원 단계를 피하면서 시각 사전 지식을 사용할 수 있고 작은 보정 모듈이 이를 보완한다는 주장이다. 이는 모든 잠재 모델이 열등하다는 보편적 결론이 아니다. 서로 다른 백본과 자료, 입력 해상도의 조건이 있으므로 제시한 비교 범위 안에서 효과를 해석해야 한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 30,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "By directly predicting alpha mattes in pixel space, our approach avoids VAE-based reconstruction while retaining the visual priors acquired during generative pretraining.",
+        "line_start": 192,
+        "line_end": 195,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "PixelMatte adapts pretrained pixel-space diffusion transformers to predict and supervise alpha mattes directly in pixel space, without VAE-based reconstruction",
+        "line_start": 53,
+        "line_end": 56,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "표현의 손실을 보정기로 숨기지 않기",
+    "body_ko": "내 해석은 정밀도가 중요한 작업에서는 출력 직전에 큰 정제기를 붙이기보다 원래 표현이 필요한 정보를 보존하는지 먼저 보라는 것이다. 이 논문에서 정제기는 이미 예측된 경계를 조정하는 역할이며 원영상에서 알파를 새로 추정하는 주 모델로 설명되지 않는다. 따라서 잘못된 큰 윤곽을 정제기가 모두 복구할 것이라고 기대하면 안 된다. 작은 모듈의 역할을 구체적으로 한정한 점이 실무적으로 유용하다. 실제 검토에서는 원래 사진, 초기 매트, 각 보정 후 매트와 합성 결과를 나란히 살펴보는 것이 좋다. 밝은 배경에서 잘 보이지 않던 작은 알파 누출이 어두운 배경에서는 드러날 수 있기 때문이다. 이런 교차 확인은 평균 오차를 대체하지 않고 보완한다. 보정이 경계를 날카롭게 만들면서 가는 실제 구조까지 지우지는 않았는지도 함께 봐야 한다. 여기서 제안한 확인 절차는 학습용 해석이며 이번 세션에서 수행한 벤치마크 재현은 아니다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 25,
+        "section_title": "Effect of the image input.",
+        "source": "huggingface_markdown",
+        "excerpt": "The refiner thus calibrates boundaries already predicted by the backbone rather than re-estimating the matte from the image",
+        "line_start": 172,
+        "line_end": 175,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "PixelMatte adapts pretrained pixel-space diffusion transformers to predict and supervise alpha mattes directly in pixel space, without VAE-based reconstruction",
+        "line_start": 53,
+        "line_end": 56,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "투명 재료와 시드 민감성",
+      "body_ko": "픽셀 공간으로 옮겼다고 생성 사전학습의 모든 편향이 사라지는 것은 아니다. 저자는 일부 투명 물체에서 잡음 시드에 따른 결과 변화와 포화 영역의 잔여 알파를 관찰한다. 보정 모듈도 백본마다 따로 학습한다. 따라서 어떤 사전학습 모델에도 같은 가중치를 붙이면 같은 결과가 나온다고 볼 수 없다. 이 세션은 공개된 설명과 수치를 검토했으며 실제 합성 영상을 만들어 눈으로 성능을 재현한 것은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 29,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+          "line_start": 188,
+          "line_end": 191,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "입력 세 종류의 대응",
+      "body_ko": "조건 토큰과 목표 토큰은 같은 공간 좌표를 공유하면서도 각 구간의 역할은 구분된다. 이 구성은 이미지의 특정 위치에 있는 머리카락과 트라이맵의 미지 영역을 대응 알파 토큰이 함께 참조하도록 돕는다. 단순히 입력 채널을 늘리는 선택과도 다르므로 논문의 토큰 결합 방식을 확인해야 한다. 사전학습 경로를 재사용하는 최소한의 변경이지만 정확한 위치 대응은 결과 정밀도에 직접 관련된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "The segments share the same spatial grid, so corresponding tokens at position (i,j) receive identical spatial rotary coordinates.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Conditioning through the patch embedding.",
+          "source": "huggingface_markdown",
+          "excerpt": "our formulation requires no separate condition encoder or adapter.",
+          "line_start": 65,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "Conditioning through the patch embedding.",
+      "display_title_ko": "입력 세 종류의 대응"
+    },
+    {
+      "title": "두 학습 단계의 의미",
+      "body_ko": "합성 자료는 픽셀 수준의 정확한 알파를 얻기 좋지만 실제 사진의 재질과 조명 분포를 모두 대표하지 못한다. 실제 자료를 섞는 다음 단계는 이 차이를 줄이는 목적이다. 이때 합성 자료를 전부 버리는 것이 아니라 계속 섞어 정확한 감독을 유지한다. 실제 평가 자료와 학습 자료의 영역 관계를 표시한 이유도 여기에 있다. 같은 영역에서의 개선과 낯선 영역으로의 이전은 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Two-stage fine-tuning.",
+          "source": "huggingface_markdown",
+          "excerpt": "The synthetic stage uses the synthetic composite training set of RenderMatte",
+          "line_start": 84,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Two-stage fine-tuning.",
+          "source": "huggingface_markdown",
+          "excerpt": "the shorter real-data stage retains synthetic composites for 75% of the samples and draws the remaining 25%",
+          "line_start": 84,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 21,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On P3M-500-NP and AM-2K, which are in-domain for our real-data stage",
+          "line_start": 142,
+          "line_end": 145,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "Two-stage fine-tuning.",
+      "display_title_ko": "두 학습 단계의 의미"
+    },
+    {
+      "title": "한 번의 순전파",
+      "body_ko": "추론은 최대 잡음 상태에서 입력 이미지와 트라이맵에 조건화하여 깨끗한 알파를 직접 예측한다. 따라서 여러 번의 반복 노이즈 제거를 꼭 실행하는 방식과 다르다. 고정 시드는 재현성을 돕지만 다른 시드에서 같은 결과가 나온다는 보장은 아니다. 실제로 투명 물체의 민감성이 남는다. 순전파 횟수와 모델 크기, 해상도와 후처리 비용을 함께 봐야 속도 주장의 의미가 분명해진다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "One-step inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "At test time we set \\sigma=1, draw one noise field from a fixed seed, and obtain the matte from a single forward pass",
+          "line_start": 88,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 29,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+          "line_start": 188,
+          "line_end": 191,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "Implementation details.",
+          "source": "huggingface_markdown",
+          "excerpt": "On a single H200 GPU, PRX and HiDream take 0.46 s at 1024^{2} and 0.64 s at 2048^{2}, respectively, compared with 0.91 s for RenderMatte at 1024^{2}.",
+          "line_start": 132,
+          "line_end": 135,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 12,
+      "section_title": "One-step inference.",
+      "display_title_ko": "한 번의 순전파"
+    },
+    {
+      "title": "공유 벡터의 보정 효과",
+      "body_ko": "LayerShift는 많은 새 파라미터로 전체 모델을 다시 학습하는 대신 고정 백본 내부에 작은 보정 자유도를 추가한다. 벡터는 공간적으로 공유되지만 들어가는 위치의 활성값이 다르므로 출력 변화도 다를 수 있다. 이름에 이동이 들어간다고 단순한 최종 알파 상수 이동으로 번역하면 잘못이다. 넓은 영역의 편차를 겨냥한다는 의도와 실제 입력 의존적인 효과를 함께 이해해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Shared across images and spatial locations, these vectors provide a compact, input-independent parameterization for calibrating regional alpha levels; their effect on the output still depends on the activations of the backbone.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 14,
+      "section_title": "3.3 LayerShift for Alpha-Level Calibration",
+      "display_title_ko": "공유 벡터의 보정 효과"
+    },
+    {
+      "title": "고역 잔차라는 구조적 제약",
+      "body_ko": "정제기는 잔차를 아무렇게나 더하지 않고 지역 평균을 제거한 수정만 통과시킨다. 넓은 범위의 알파 수준을 바꾸기보다 경계 근처의 반대 부호 조정을 유도하는 구조다. 손실 함수에만 역할을 맡기는 대신 네트워크 출력 경로에 제약을 넣은 셈이다. 다만 미지 영역 마스크의 경계를 고려해야 하므로 단순한 전체 영상 샤프닝 필터와 같지 않다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "By subtracting the mask-normalized local mean of D, the operator suppresses slowly varying corrections and retains localized ones, which encourages boundary refinement rather than regional shifts of the alpha level.",
+          "line_start": 116,
+          "line_end": 127,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 15,
+      "section_title": "3.4 High-Pass Refiner for Boundary Calibration",
+      "display_title_ko": "고역 잔차라는 구조적 제약"
+    },
+    {
+      "title": "두 모듈의 기여",
+      "body_ko": "제거 실험에서 수준 보정만 쓸 때와 경계 정제만 쓸 때, 둘을 함께 쓸 때를 비교한다. 결합 결과가 좋다는 사실은 서로 보완되는 역할이라는 해석을 지지하지만 오류가 완전히 독립이라는 증명은 아니다. 이 결과는 특정 백본과 합성 평가 집합의 조건에 묶여 있다. 다른 데이터의 비교 수치나 입력 해상도를 섞지 않고 같은 조건의 변화량을 봐야 보정 자체의 기여를 이해할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Component ablation.",
+          "source": "huggingface_markdown",
+          "excerpt": "LayerShift reduces the RM-2K SAD from 3.74 to 3.66 with only 147K trainable parameters, and the High-Pass Refiner alone reaches 3.38. Combining both modules reduces SAD to 3.31",
+          "line_start": 168,
+          "line_end": 171,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Systematic errors of the one-step output.",
+          "source": "huggingface_markdown",
+          "excerpt": "The decomposition is illustrative rather than an assumption of strictly separable errors, and motivates one module for each term.",
+          "line_start": 96,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 24,
+      "section_title": "Component ablation.",
+      "display_title_ko": "두 모듈의 기여"
+    },
+    {
+      "title": "압축을 제거한 뒤에도 남는 오류",
+      "body_ko": "잠재 디코더를 피하면 표현상의 병목 하나를 줄이지만 투명 재료의 물리와 알파 감독의 한계까지 해결되지는 않는다. 포화 영역에 작은 알파가 남거나 시드에 따라 투명 물체 결과가 달라질 수 있다. 실제 합성에서는 이런 작은 오류가 배경색에 따라 더 눈에 띌 수 있다. 따라서 평균 오차만 보지 말고 재료별 실패와 결과 안정성도 확인해야 한다. 이 해설은 실패 조건을 읽는 방법이며 새 실험 결과를 주장하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 29,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+          "line_start": 188,
+          "line_end": 191,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 29,
+      "section_title": "Limitations.",
+      "display_title_ko": "압축을 제거한 뒤에도 남는 오류"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SAD",
+      "explanation_ko": "정답과 예측 알파의 절대 차이를 합친 오차 지표다. 평가 영역과 정규화 관례를 알아야 데이터셋 사이에서 비교할 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "잔차",
+      "explanation_ko": "기존 예측에 더할 수정량이다. 새 결과 전체를 처음부터 예측하는 것과 역할이 다르다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "미지 영역",
+      "explanation_ko": "트라이맵에서 전경과 배경을 아직 결정하지 않은 부분이다. 보정과 감독이 이 영역을 어떻게 제한하는지 확인해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "알파를 이진 마스크로 만들면 무엇을 잃을까?",
+      "answer_ko": "경계와 반투명 물체에서 전경과 배경이 섞이는 정도를 잃어 새 배경에 합성할 때 거친 테두리가 생길 수 있다."
+    },
+    {
+      "question_ko": "공유 벡터이면 모든 픽셀의 수정도 같을까?",
+      "answer_ko": "아니다. 벡터가 적용되는 백본 활성값과 후속 비선형 처리 때문에 실제 출력 영향은 달라질 수 있다."
+    },
+    {
+      "question_ko": "픽셀 공간이면 모든 투명 재료 문제가 해결될까?",
+      "answer_ko": "아니다. 사전학습과 감독의 한계, 잔여 알파와 시드 민감성이 남는다고 저자가 명시한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "separated-alpha-level-and-boundary-calibration",
+      "name": "Separated alpha-level and boundary calibration",
+      "reason_ko": "매팅 오차의 종류와 두 보정 모듈의 역할을 구별하는 데 도움이 된다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "원문 추출에서 일부 표 본체가 누락되어 본문에 명시된 수치만 사용했다.",
+    "모델 실행, 매트 합성 결과와 시간 측정을 독립 재현하지 않았다.",
+    "오류 분해 도식은 실측 곡선이나 엄밀한 분리 정리가 아니다."
+  ]
+}

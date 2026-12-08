@@ -25,6 +25,7 @@ from paper_review.models import (
     PendingManifest,
     ProcessedCatalog,
     ProcessedItem,
+    PublishedWeek,
     RelationsCatalog,
     ResearchRelationsArtifact,
     SectionAnalysisCollection,
@@ -464,9 +465,12 @@ def run_weekly(
     run_relative = settings.paths.runs / f"{week}.json"
     with tempfile.TemporaryDirectory(dir=root, prefix=".weekly-stage-") as temp_name:
         staged = Path(temp_name)
+        publication = PublishedWeek.from_extraction(extraction)
+        publication_path = settings.paths.analysis_artifacts / "weeks" / week / "publication.json"
+        atomic_write_model(staged / publication_path, publication)
         rendered = WeeklyFinalRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
             staged / report_relative,
-            extraction,
+            publication,
             analyses,
             cards,
             guides,
@@ -598,6 +602,7 @@ def run_weekly(
                 *relative_rendered,
                 shutil_file,
                 run_relative,
+                publication_path,
                 Path("index.html"),
             ],
         )

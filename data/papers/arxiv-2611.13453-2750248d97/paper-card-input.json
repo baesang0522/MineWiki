@@ -1,0 +1,130 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2611.13453",
+  "analysis_sha256": "933bea5b6a5e414def42b3b52e7254158be7c9dab7833b71a77a1f1ec655d72d",
+  "problem": {
+    "value": "혼합 카메라 입력의 삼차원 재구성",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "the heterogeneity in camera models may alter the observations, but not the underlying 3D structures being reconstructed.",
+        "line_start": 242,
+        "line_end": 273,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "method": {
+    "value": "카메라별 저랭크 전문가 선택과 사후 랭크 절단",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "3.2 Extension to Non-Perspective Camera Models",
+        "source": "arxiv_html",
+        "excerpt": "This discrete routing strategy that selects a single LoRA expert is employed instead of the soft mixture over experts",
+        "line_start": 377,
+        "line_end": 474,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.2 Extension to Non-Perspective Camera Models",
+        "source": "arxiv_html",
+        "excerpt": "is chosen such that LoRA experts consume a predetermined parameter budget.",
+        "line_start": 377,
+        "line_end": 474,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "method",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "3 Method",
+        "source": "arxiv_html",
+        "excerpt": "Perspective frames bypass the adaptation, preserving the original behavior of the pretrained backbone.",
+        "line_start": 308,
+        "line_end": 322,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "3D reconstruction",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "arxiv_html",
+          "excerpt": "the heterogeneity in camera models may alter the observations, but not the underlying 3D structures being reconstructed.",
+          "line_start": 242,
+          "line_end": 273,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "camera router",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Extension to Non-Perspective Camera Models",
+          "source": "arxiv_html",
+          "excerpt": "This discrete routing strategy that selects a single LoRA expert is employed instead of the soft mixture over experts",
+          "line_start": 377,
+          "line_end": 474,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "value": "low-rank adaptation",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Extension to Non-Perspective Camera Models",
+          "source": "arxiv_html",
+          "excerpt": "is chosen such that LoRA experts consume a predetermined parameter budget.",
+          "line_start": 377,
+          "line_end": 474,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "datasets": [],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [],
+  "model_families": [],
+  "conclusions": [],
+  "limitations": []
+}

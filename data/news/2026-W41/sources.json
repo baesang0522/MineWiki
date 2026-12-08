@@ -1,0 +1,29 @@
+[
+  {
+    "id": "clef-blog",
+    "title": "Introducing Clef-omni with full multimodality, plus a faster Clef and a cheaper Clef-flash | Cloudflare Blog",
+    "url": "https://blog.cloudflare.com/clef-faster-cheaper-multimodal/",
+    "kind": "official",
+    "retrieved_at": "2026-10-12T01:18:05.077786+00:00",
+    "snapshot_path": "analysis/news/2026-W41/clef-blog.txt",
+    "sha256": "3c649005eea21484d82e0ab041e2fad4e4dfbe5942e686dad647bcb4b8d83ace"
+  },
+  {
+    "id": "clef-model",
+    "title": "Cloudflare/clef-omni · Hugging Face",
+    "url": "https://huggingface.co/Cloudflare/clef-omni",
+    "kind": "official",
+    "retrieved_at": "2026-10-12T01:18:05.703970+00:00",
+    "snapshot_path": "analysis/news/2026-W41/clef-model.txt",
+    "sha256": "9f21ac16ae29db419b70dbb685286c985a84e667bbb9680b1e353d9cef0cf909"
+  },
+  {
+    "id": "clef-mlx",
+    "title": "mlx-community/clef-omni-4bit · Hugging Face",
+    "url": "https://huggingface.co/mlx-community/clef-omni-4bit",
+    "kind": "community",
+    "retrieved_at": "2026-10-12T01:18:06.091622+00:00",
+    "snapshot_path": "analysis/news/2026-W41/clef-mlx.txt",
+    "sha256": "628be653d64ac7c61b2741b7e0d80d5126047fc6273f3b3feac85cce9d2eba71"
+  }
+]

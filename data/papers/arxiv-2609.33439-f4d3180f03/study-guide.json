@@ -1,0 +1,1003 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2609.33439",
+  "document_sha256": "0ae3c4c6c907bac92e17e88394ef44e6786a7748b328a1f9098b70c4c0757879",
+  "analysis_sha256": "6f91236bd016f999adf23993fdc98d9648b3938edf4d2ac88a85bd57c202ce6d",
+  "paper_card_sha256": "5c37f73fc207e16ebef1169c678f569496ff30826f3f60556f6b7bd800557530",
+  "concept_catalog_sha256": "f2602eb56e79b71c7239ea6b10955da21f1d5d58e436c822b6c4e3a37dc75f60",
+  "paper_type": "agent_harness",
+  "intended_audience": "복합 업무 에이전트의 실행·검증·기억 구조를 설계하는 개발자",
+  "assumed_prerequisites": [
+    "DAG 의존성",
+    "상태와 산출물",
+    "조건부 확률"
+  ],
+  "unverified": [
+    "각 실험의 저자 보고 수치를 독립 재현하지 않았다.",
+    "MAOB 계획 일치율은 작업자 실행을 포함한 전체 업무 성공률이 아니다.",
+    "그룹 기억과 여러 장치에 걸친 협업망의 효과는 완료된 실험 결과로 간주하지 않는다.",
+    "반복된 정리·증명 추출은 독립 근거로 중복 계산하지 않았다."
+  ],
+  "quick_read": {
+    "title": "역할보다 실행 가능한 쌍을 연결한다",
+    "body_ko": "Raven의 조합 단위는 연구자나 코더 같은 이름만 붙인 프롬프트가 아니다. 모델과 그 모델을 둘러싼 도구, 문맥 관리, 검증 및 복구 정책을 묶은 실행 가능한 쌍이다. 호스트는 이런 실행기들이 만든 산출물을 명시적인 그래프로 연결한다. 예를 들어 조사 결과가 있어야 구현을 시작할 수 있다면 그 관계를 입력 의존성으로 남긴다. 시스템은 실행 가능한 그래프인지 먼저 검사하고 결과 판정이 끝난 노드만 다음 단계의 입력으로 사용한다. 그러나 그래프가 유효하다는 것과 업무가 정답으로 끝났다는 것은 다르며 논문도 그 차이를 명시한다.",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Raven, The Harness Of Harnesses , an open-source multi-agent ecosystem that treats each executable model–harness pair as a unit of composition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 623,
+        "line_end": 787,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 23,
+        "section_title": "3 Multi-Agent Collaboration",
+        "source": "arxiv_html",
+        "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 1641,
+        "line_end": 1705,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 33,
+        "section_title": "Dependency-Ready Scheduling.",
+        "source": "arxiv_html",
+        "excerpt": "Excluding unsettled predecessors prevents a consumer from reading the output of a call whose completion judgment may still be rejected.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 1979,
+        "line_end": 2014,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 34,
+        "section_title": "Completion Adjudication.",
+        "source": "arxiv_html",
+        "excerpt": "However, the verdict does not certify objective correctness.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 2015,
+        "line_end": 2042,
+        "page_start": null,
+        "page_end": null
+      }
+    ],
+    "provenance": "paper_supported"
+  },
+  "author_conclusion": {
+    "title": "조합 가능한 실행 생태계라는 결론",
+    "body_ko": "저자는 호스트와 전문 실행기, 하네스 진화, 지속 기억, 스킬 재사용을 하나의 생태계로 묶었다. 계획 평가와 전문 분야 실험은 각각의 구성 선택에 대한 실증 근거를 제공하며, 이론은 공통 자원 안에서 조합이 이익을 줄 수 있는 조건을 정리한다. 그러나 앞으로 여러 장치의 Raven 인스턴스를 연결하고 문맥과 진행 상황을 이어 주겠다는 부분은 향후 과제다. 현재 실험의 일부 구성에서 관찰한 이득이 전체 협업망의 연속성까지 입증하지는 않는다. 결론을 읽을 때 이미 측정된 기능과 설계된 선택 기능, 장래 비전을 구분하면 과도한 일반화를 피할 수 있다.",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "arxiv_html",
+        "excerpt": "Raven, The Harness Of Harnesses , an open-source multi-agent ecosystem that treats each executable model–harness pair as a unit of composition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 623,
+        "line_end": 787,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 2,
+        "section_title": "2 Theory",
+        "source": "arxiv_html",
+        "excerpt": "These are sufficient conditions for reliable composition, and their practical applicability depends on whether the implemented agents and host satisfy them.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 788,
+        "line_end": 814,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 158,
+        "section_title": "9 Conclusion and Future Work",
+        "source": "arxiv_html",
+        "excerpt": "End-to-end evaluations will guide this development by measuring task success, continuity of user experience, and coordination cost.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 6329,
+        "line_end": 6384,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 51,
+        "section_title": "Provenance and Limitations.",
+        "source": "arxiv_html",
+        "excerpt": "Group memory is disabled by default and is not evaluated in this report.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 2676,
+        "line_end": 2694,
+        "page_start": null,
+        "page_end": null
+      }
+    ],
+    "provenance": "paper_supported"
+  },
+  "codex_interpretation": {
+    "title": "조합의 가치는 경계에서 확인한다",
+    "body_ko": "해석: 이 시스템에서 재사용할 만한 교훈은 에이전트 수를 늘리는 것보다 작업 경계를 관찰 가능하게 만드는 데 있다. 입력 출처, 산출물 식별자, 완료 판정, 비용, 복구 이력을 남기면 실패가 계획 문제인지 실행 문제인지 추적하기 쉬워진다. 반대로 구조적 검사가 많다는 이유만으로 의미적 정확성까지 얻었다고 믿으면 자동화된 오류가 다음 단계로 전달될 수 있다. 실제 도입에서는 한 작업자의 강한 기준선과 동일 도구·정보·예산 조건을 유지한 전체 업무 비교가 중요하다. 분업이 유용한 경우에도 인계가 늘어나면서 얻는 전문성 이득이 조정 비용을 넘는지 확인해야 한다.",
+    "evidence": [],
+    "provenance": "model_background"
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "DAG와 계약이 설명하는 것",
+      "body_ko": "DAG는 순환이 없는 방향 그래프로 작업의 선후 관계를 표현한다. 화살표는 단지 시간이 먼저라는 표시보다 뒤 작업이 앞 작업의 결과를 필요로 한다는 의미로 쓰일 수 있다. 계약은 입력이 어떤 상태일 때 어떤 결과를 내야 하는지와 자원 범위를 정한 약속이다. 파일 이름이 유효하고 연결이 끊기지 않는 것은 구조적 조건이고 파일의 주장이 근거에 맞는지는 의미적 조건이다. 두 조건을 분리하면 실행기가 책임질 수 있는 검사와 모델 또는 사람의 판단이 필요한 검토가 명확해진다. 많은 역할을 만드는 것만으로 협업 품질이 올라가지 않는 이유도 각 인계마다 새 계약과 비용이 생기기 때문이다.",
+      "evidence": [],
+      "provenance": "model_background"
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "전문화는 연결 문제를 만든다",
+      "body_ko": "한 하네스를 모든 분야에 맞추려 하면 도구와 예외 처리 규칙이 계속 늘어난다. 반대로 분야별 하네스를 나누면 각 실행기의 파일 접근, 대화 지속, 완료 보고 방식이 달라진다. Raven은 이 차이를 없애기보다 어댑터로 공통 호출 인터페이스에 연결하고 실제 능력 정보를 호스트에게 제공한다. 호스트는 최종 산출물에서 거꾸로 필요한 작업을 구성하고 어떤 결과를 누가 소비하는지 지정한다. 기록된 산출물을 통하면 긴 보고서를 매번 말로 다시 요약하는 부담도 줄일 수 있다. 다만 파일 경로만 넘겨도 되는지는 받는 실행기가 그 경로를 읽을 수 있는지에 달려 있어 기능 검사가 필요하다.",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "arxiv_html",
+          "excerpt": "Raven, The Harness Of Harnesses , an open-source multi-agent ecosystem that treats each executable model–harness pair as a unit of composition.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 623,
+          "line_end": 787,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "Admission establishes that the graph can be interpreted consistently.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "같은 프레임워크의 역할 분담을 넘어서",
+      "body_ko": "동일한 메시지 루프 안의 역할 분담은 참여자들의 실행 환경을 비교적 통일하기 쉽다. 서로 다른 하네스를 연결하면 그런 가정을 할 수 없으므로 입력 결합과 실행 상태를 더 명시적으로 관리해야 한다. Raven은 결과를 산출물 기록으로 남기고 선행 노드의 판정이 끝나기 전에는 소비자가 사용하지 못하게 한다. 이는 자유로운 대화보다 엄격한 인계를 제공하지만 전체 의미 검증까지 자동으로 해결하지는 않는다. 원문의 이론은 계약이 실제 호출 조건에서 성립할 때의 충분조건이다. 여러 에이전트가 각각 약점을 가진다는 사실만으로 서로 보완적이거나 조합이 더 강하다고 결론 낼 수 없다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 33,
+          "section_title": "Dependency-Ready Scheduling.",
+          "source": "arxiv_html",
+          "excerpt": "Excluding unsettled predecessors prevents a consumer from reading the output of a call whose completion judgment may still be rejected.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1979,
+          "line_end": 2014,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Theory",
+          "source": "arxiv_html",
+          "excerpt": "These are sufficient conditions for reliable composition, and their practical applicability depends on whether the implemented agents and host satisfy them.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 814,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "However, semantic validation must additionally establish whether the research assignments address the user’s question and whether the coding task has an adequate completion criterion.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "구조적 완료와 객관적 성공을 분리한다",
+      "body_ko": "작업자가 응답을 반환해도 필요한 파일이 없거나 요청한 검증을 하지 않았을 수 있다. Raven은 응답과 실행 기록을 판정기에 보내 완료 여부를 정하고, 미완료 결과는 후속 노드가 소비하지 못하게 한다. 이 장치는 실행 상태를 관리하는 데 유용하지만 판정기 역시 오류를 낼 수 있다. 가용성 우선 경로에서는 판정기가 실패하거나 시간 초과되면 정상 반환된 작업을 완료로 취급한다. 따라서 완료 표시는 후속 스케줄을 위한 관찰 상태이지 객관적 정답 증명이 아니다. 분야별 테스트와 최종 산출물 검토가 별도로 필요한 이유이며 이 구분이 이론과 실제 구현을 연결하는 핵심이다.",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "However, the verdict does not certify objective correctness.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "Under the availability fallback, a normally returned call is treated as accomplished if the judge fails or times out.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 33,
+          "section_title": "Dependency-Ready Scheduling.",
+          "source": "arxiv_html",
+          "excerpt": "Excluding unsettled predecessors prevents a consumer from reading the output of a call whose completion judgment may still be rejected.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1979,
+          "line_end": 2014,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "계획 성능을 전체 성공률로 바꾸지 않는다",
+      "body_ko": "MAOB는 고정된 전문 영역 명단을 두고 요청에 맞는 노드와 의존성을 제안하는 능력을 평가한다. 이때 작업자는 실행하지 않으므로 그래프 일치율이 높아도 최종 보고서나 프로그램이 성공했다는 뜻은 아니다. 저자는 별도로 연구, 코딩, 디자인, 장시간 실행 전문가를 평가하고 하네스 개선과 스킬 재사용 실험도 나눈다. 같은 백본을 맞춘 비교는 하네스 차이를 읽는 데 더 직접적이며 서로 다른 상용 서비스와의 비교는 제품 수준 참고치다. 개발 중 사용한 평가 비용과 최종 추론 비용도 구별해야 한다. 서로 다른 층위의 결과를 하나의 만능 성능 점수로 합치지 않는 것이 이 논문의 평가를 읽는 핵심이다.",
+      "evidence": [
+        {
+          "section_order": 112,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "The submitted graph is captured and scored without dispatching workers.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5086,
+          "line_end": 5096,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 116,
+          "section_title": "Exact Graph Agreement.",
+          "source": "arxiv_html",
+          "excerpt": "Raven achieves an Exact Match rate of 0.711 0.711 , compared with 0.607 0.607 for the strongest baseline, a 10.4 10.4 -percentage-point improvement.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5135,
+          "line_end": 5149,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 124,
+          "section_title": "Setup.",
+          "source": "arxiv_html",
+          "excerpt": "Raven-Research 76.5 2.380 41.6 0.0242",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5267,
+          "line_end": 5397,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 146,
+          "section_title": "Higher Task Success with Lower Resource Use.",
+          "source": "arxiv_html",
+          "excerpt": "Raven-Oncall solves 14 of the 17 scientific tasks with Claude Opus 5 , compared with 11 for Claude Code",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5884,
+          "line_end": 5901,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "limitations_and_scope": [
+    {
+      "title": "판정·기억·통계의 제한",
+      "body_ko": "원문은 판정기 결과가 객관적 정답을 인증하지 않는다고 명시한다. 공유 그룹 기억도 기본 비활성이고 해당 보고에서 효과를 평가하지 않았다. 따라서 사용자 피드백을 기억하면 다음 협업이 자동으로 좋아진다는 주장은 현재 근거보다 강하다. 하네스 탐색에서는 개발 과제를 반복적으로 보며 후보를 고르므로 개별 후보의 통계량을 전체 탐색의 유의성 보장으로 바꿀 수 없다. 스킬의 신뢰도와 검색 순위 역시 성공 확률 자체가 아니다. 이러한 제한은 구현 기능의 유용성과 모순되지 않으며, 어느 결과를 추가로 측정해야 하는지 구체화한다.",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "However, the verdict does not certify objective correctness.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 51,
+          "section_title": "Provenance and Limitations.",
+          "source": "arxiv_html",
+          "excerpt": "Group memory is disabled by default and is not evaluated in this report.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2676,
+          "line_end": 2694,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 67,
+          "section_title": "Complete Search and Final Selection.",
+          "source": "arxiv_html",
+          "excerpt": "Repeated adaptive screening on training tasks guides the search but does not provide a family-wise significance guarantee.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3312,
+          "line_end": 3471,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 86,
+          "section_title": "Resource Resolution and Context Injection.",
+          "source": "arxiv_html",
+          "excerpt": "Selection, resource availability, and actual execution are therefore different events.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 4194,
+          "line_end": 4301,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "order": 1,
+      "title": "요청을 검증 가능한 인계 그래프로 바꾼다",
+      "body_ko": "호스트는 최종 결과에 필요한 전문 작업을 정하고 각 노드의 입력과 출력 형식을 지정한다. 실행기는 식별자 중복, 존재하지 않는 의존성, 순환, 파일 경로, 백엔드 능력을 검사한다. 하나라도 통과하지 못하면 작업자를 시작하기 전에 오류를 돌려준다. 이렇게 하면 일부 작업만 먼저 실행된 상태에서 뒤늦게 구조 오류를 발견하는 일을 줄일 수 있다. 하지만 올바른 전문 질문인지와 완료 기준이 충분한지는 구조 검사 밖의 의미 검토다. 예를 들어 실제 사용자의 비교 기준이 빠진 조사 작업은 형식상 유효해도 최종 목적을 충족하지 못할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "Admission establishes that the graph can be interpreted consistently.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "However, semantic validation must additionally establish whether the research assignments address the user’s question and whether the coding task has an adequate completion criterion.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "order": 2,
+      "title": "의존성이 확정된 작업만 실행한다",
+      "body_ko": "선행 노드가 단순히 반환했는지보다 완료 판정까지 끝났는지를 확인한다. 이미 제출되어 실행 슬롯을 기다리는 작업과 판정 중인 결과를 별도로 추적하면 중복 제출과 이른 소비를 막을 수 있다. 실행 중 문제가 생기면 호스트가 제한된 재시도나 수정 방향을 정한다. 성공한 결과는 고유 식별자와 파일 참조로 남아 다음 그래프에서 재실행 없이 사용할 수 있다. 이 흐름에서는 작업 시간과 산출물의 준비 상태가 다르다. 파일이 디스크에 생겼다는 사실만으로 검증이 끝난 결과라고 취급하지 않는 것이 인계의 신뢰성을 높인다.",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "Dependency-Ready Scheduling.",
+          "source": "arxiv_html",
+          "excerpt": "Excluding unsettled predecessors prevents a consumer from reading the output of a call whose completion judgment may still be rejected.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1979,
+          "line_end": 2014,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "order": 3,
+      "title": "경험과 하네스 개선을 구분한다",
+      "body_ko": "경험 기억은 과거 사건과 사실을 추출해 나중에 검색할 수 있도록 만드는 과정이다. 하네스 진화는 고정된 과제 모델 주위의 실행 정책을 실제로 바꾸고 평가하는 과정이며, 스킬은 재사용 절차를 문맥에 공급하는 별도 경로다. 후보 수정이 실행되었다는 관찰은 필요하지만 그 수정이 성능 향상의 원인이라는 증명은 아니다. 반복적인 개발 집합 탐색과 최종 미관측 과제 평가는 구분해야 한다. 스킬 역시 검색되어 문맥에 들어갔다는 사실, 필요한 리소스가 존재한다는 사실, 실제로 끝까지 실행되었다는 사실을 각각 기록해야 재사용의 효과를 해석할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 69,
+          "section_title": "5.1 Episodic Trace Formation",
+          "source": "arxiv_html",
+          "excerpt": "The narrative explains the decision, while the fact provides a precise retrieval target.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3491,
+          "line_end": 3589,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 52,
+          "section_title": "4 Agent Harness Self-Evolution",
+          "source": "arxiv_html",
+          "excerpt": "Harness self-evolution seeks to improve the execution policy surrounding a frozen language model.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2695,
+          "line_end": 2723,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 65,
+          "section_title": "Validity and Activation.",
+          "source": "arxiv_html",
+          "excerpt": "It neither requires every donor mechanism to execute nor establishes the causal contribution of the newest edit.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3082,
+          "line_end": 3123,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 67,
+          "section_title": "Complete Search and Final Selection.",
+          "source": "arxiv_html",
+          "excerpt": "Repeated adaptive screening on training tasks guides the search but does not provide a family-wise significance guarantee.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3312,
+          "line_end": 3471,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 86,
+          "section_title": "Resource Resolution and Context Injection.",
+          "source": "arxiv_html",
+          "excerpt": "Selection, resource availability, and actual execution are therefore different events.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 4194,
+          "line_end": 4301,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "section_order": 2,
+      "section_title": "2 Theory",
+      "display_title_ko": "이론은 충분조건이다",
+      "title": "이론은 충분조건이다",
+      "body_ko": "이론 절은 동일 자원 예산 아래 과제별 성공 확률을 정의하고 각 호출과 인계가 만족해야 할 계약을 다룬다. 계획, 작업자 계산, 검증, 재시도 모두 비용으로 들어가므로 호스트 조정이 공짜라는 가정은 하지 않는다. 조건부 호출 분포가 실제 실행과 맞아야 지역 성능을 전체 신뢰성에 연결할 수 있다. 독립 실행의 평균 점수만으로 이 전제를 충족했다고 볼 수 없는 이유다. 또한 가능한 구성의 존재를 보였다고 호스트가 제한된 예산 안에서 항상 그 구성을 찾는 것은 아니다. 이 절은 모든 다중 에이전트가 우월하다는 증명이 아니라 어떤 검증 의무를 충족해야 그런 결론이 가능한지 밝히는 틀로 읽어야 한다.",
+      "evidence": [
+        {
+          "section_order": 2,
+          "section_title": "2 Theory",
+          "source": "arxiv_html",
+          "excerpt": "These are sufficient conditions for reliable composition, and their practical applicability depends on whether the implemented agents and host satisfy them.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 814,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Harnessed Agents and Task-Relative Capabilities",
+          "source": "arxiv_html",
+          "excerpt": "For S H S_{H} , cost includes planning, workers, handoffs, runtime verification, and retries.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 815,
+          "line_end": 907,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 23,
+      "section_title": "3 Multi-Agent Collaboration",
+      "display_title_ko": "산출물이 흐르는 협업",
+      "title": "산출물이 흐르는 협업",
+      "body_ko": "협업의 중심은 역할 간 자유 대화보다 명시적 작업 의존성과 기록된 산출물이다. 각 작업은 다음 작업이 요구하는 결과를 만들고 호스트는 그 인계 관계를 관리한다. 긴 결과를 매번 다시 요약해 전달하면 중요한 조건이 누락될 수 있으므로 파일 참조가 유용하다. 다만 받는 실행기의 접근 능력과 입력 인터페이스가 맞아야 한다. 같은 연구자가 여러 노드를 맡을 수 있어도 각 호출은 별도의 입력과 결과를 가진 실행 사건이다. 따라서 역할 이름만 보고 그래프 구조를 판단하지 말고 어떤 결과가 실제로 소비되는지 따라가야 한다. 기록된 인계는 나중의 재사용과 실패 분석에도 기준점을 제공한다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 30,
+      "section_title": "Admission Validation.",
+      "display_title_ko": "실행 전 검사와 의미 검토",
+      "title": "실행 전 검사와 의미 검토",
+      "body_ko": "진입 검사는 잘못된 스키마, 중복 식별자, 해석할 수 없는 입력, 순환, 실행기 능력 불일치를 거른다. 이런 오류는 작업자를 시작하기 전에 찾는 편이 부분 실행과 불필요한 비용을 줄인다. 그러나 구조적으로 완전한 그래프라도 사용자의 질문과 맞지 않는 조사나 불충분한 완료 기준을 포함할 수 있다. 이 문제는 의미적 검토가 따로 다뤄야 한다. 예를 들어 결과 파일의 경로가 올바른 것은 파일 내용의 수치가 원문에 맞는다는 증거가 아니다. 논문이 두 검증을 분리한 점은 시스템 안전성을 이해하는 데 중요하며, 검사 항목 수를 곧 정답 보증 수준으로 바꾸어 해석하면 안 된다.",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "Admission establishes that the graph can be interpreted consistently.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "However, semantic validation must additionally establish whether the research assignments address the user’s question and whether the coding task has an adequate completion criterion.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 34,
+      "section_title": "Completion Adjudication.",
+      "display_title_ko": "완료 판정기의 실제 의미",
+      "title": "완료 판정기의 실제 의미",
+      "body_ko": "작업자의 마지막 응답은 정상 종료, 미완료 설명, 출력 한계 도달 등 여러 상황을 담을 수 있다. 판정기는 요청과 결과 및 실행 기록을 보고 다음 작업이 사용할 수 있는 상태인지 분류한다. 하지만 제한된 기록과 모델 판단은 오류 가능성을 남긴다. 특히 판정기 자체가 실패할 때 가용성을 위해 정상 반환을 완료로 취급하는 경로가 있으므로 상태 이름만으로 정답을 믿을 수 없다. 분야별 실행 테스트와 최종 산출물 확인이 필요한 이유다. 이 절을 이해하면 런타임의 완료 집합과 이론에서 가정하는 객관적 성공 사건을 혼동하지 않을 수 있다.",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "However, the verdict does not certify objective correctness.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "Under the availability fallback, a normally returned call is treated as accomplished if the judge fails or times out.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 52,
+      "section_title": "4 Agent Harness Self-Evolution",
+      "display_title_ko": "모델 밖 정책의 진화",
+      "title": "모델 밖 정책의 진화",
+      "body_ko": "하네스 자기 진화는 과제 모델의 가중치를 고정하고 주변 정책을 변경한다. 기억 구성, 계획 안내, 도구 노출, 행동과 완료 검토 같은 경계가 수정 대상이다. 실패 기록은 후보 개입의 근거가 되지만 원인 진단은 가설이며 실제 평가가 따라야 한다. 후보는 실행 가능한지, 겨냥한 개입이 실제로 작동했는지, 과제 결과가 개선됐는지 차례로 확인한다. 서로 다른 실패 유형에서 유용한 후보를 보관해 재조합할 수 있지만 조합한 정책은 다시 평가해야 한다. 개별 개선량이 자동으로 더해진다고 볼 수 없으며 개발 집합에서 최고였다는 사실은 미관측 과제의 성능 보장과 다르다.",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "4 Agent Harness Self-Evolution",
+          "source": "arxiv_html",
+          "excerpt": "Harness self-evolution seeks to improve the execution policy surrounding a frozen language model.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2695,
+          "line_end": 2723,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 65,
+          "section_title": "Validity and Activation.",
+          "source": "arxiv_html",
+          "excerpt": "It neither requires every donor mechanism to execute nor establishes the causal contribution of the newest edit.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3082,
+          "line_end": 3123,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 67,
+          "section_title": "Complete Search and Final Selection.",
+          "source": "arxiv_html",
+          "excerpt": "Repeated adaptive screening on training tasks guides the search but does not provide a family-wise significance guarantee.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3312,
+          "line_end": 3471,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 69,
+      "section_title": "5.1 Episodic Trace Formation",
+      "display_title_ko": "사건과 사실을 함께 보존한다",
+      "title": "사건과 사실을 함께 보존한다",
+      "body_ko": "기억 형성은 대화 전체를 그대로 복사하거나 짧은 사실만 남기는 선택 사이에서 균형을 잡는다. 사건 서술은 결정의 맥락을 보존하고 원자 사실은 나중에 정확한 질의와 맞출 표적을 제공한다. 추출된 표현은 출처와 소유자, 세션 정보를 갖고 원래 사건과 연결된다. 사용자 선호와 에이전트 실행 절차는 서로 다른 종류의 기억으로 취급한다. 검색 색인은 접근 속도를 돕는 파생 구조이며 보존된 기록으로 재구성할 수 있다. 다만 기록이 남았다는 사실만으로 그 내용의 진실성이나 미래 유용성이 보장되지는 않는다. 경험 추출과 과제 성능 향상을 별도로 평가해야 한다.",
+      "evidence": [
+        {
+          "section_order": 69,
+          "section_title": "5.1 Episodic Trace Formation",
+          "source": "arxiv_html",
+          "excerpt": "The narrative explains the decision, while the fact provides a precise retrieval target.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3491,
+          "line_end": 3589,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 75,
+          "section_title": "5.5 Agent Experience and Cross-Session Reuse",
+          "source": "arxiv_html",
+          "excerpt": "The Markdown records can be used to rebuild the search index.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 3831,
+          "line_end": 3874,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 86,
+      "section_title": "Resource Resolution and Context Injection.",
+      "display_title_ko": "스킬 선택은 실행이 아니다",
+      "title": "스킬 선택은 실행이 아니다",
+      "body_ko": "스킬 검색 결과가 문맥에 주입되어도 필요한 파일이나 도구가 준비되지 않을 수 있다. 실행기는 리소스 경로를 해석하고 허용된 설치를 시도하지만 실패하거나 건너뛴 경우 본문만 남을 수 있다. 따라서 선택된 식별자의 기록은 선택이 일어났다는 증거일 뿐 절차가 끝까지 실행되었다는 증거가 아니다. 학습자는 스킬 검색 적중률, 실제 실행률, 최종 업무 성공률을 분리해서 보는 것이 좋다. 같은 스킬을 줘도 하네스가 실행과 검증을 이어가는 방식에 따라 결과가 달라질 수 있다. 이 절은 재사용 가능한 지침을 가진 것과 그 지침을 유효하게 수행하는 능력이 다르다는 점을 구체적으로 보여 준다.",
+      "evidence": [
+        {
+          "section_order": 86,
+          "section_title": "Resource Resolution and Context Injection.",
+          "source": "arxiv_html",
+          "excerpt": "Selection, resource availability, and actual execution are therefore different events.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 4194,
+          "line_end": 4301,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    },
+    {
+      "section_order": 98,
+      "section_title": "7.1 Multi-Agent Orchestration",
+      "display_title_ko": "계획 평가의 범위",
+      "title": "계획 평가의 범위",
+      "body_ko": "계획 평가는 전문 실행기의 품질을 섞지 않고 호스트의 배정과 의존성 추론을 보려는 실험이다. 작업자를 실제로 호출하지 않으므로 정답 그래프와의 일치가 직접 측정 대상이다. 노드 선택, 축약된 간선, 부분 순서, 완전 일치는 서로 다른 실패를 드러내며 하나의 점수로 합쳐지지 않는다. 기준 그래프와 다른 유효한 계획이 있을 수 있어 일치율은 업무 해결 가능성의 완전한 척도가 아니다. 특히 전문 영역으로 노드를 접어 계산하므로 세부 호출 수나 같은 영역 내부의 분할이 모두 반영되는 것도 아니다. 보고된 향상은 계획 단계의 개선으로 정확히 한정해서 인용해야 한다.",
+      "evidence": [
+        {
+          "section_order": 99,
+          "section_title": "7.1.1 The Multi-Agent Orchestration Benchmark",
+          "source": "arxiv_html",
+          "excerpt": "a suite of 140 140 requests modeled on occupational tasks",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 4706,
+          "line_end": 4715,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 112,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "The submitted graph is captured and scored without dispatching workers.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5086,
+          "line_end": 5096,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 116,
+          "section_title": "Exact Graph Agreement.",
+          "source": "arxiv_html",
+          "excerpt": "Raven achieves an Exact Match rate of 0.711 0.711 , compared with 0.607 0.607 for the strongest baseline, a 10.4 10.4 -percentage-point improvement.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5135,
+          "line_end": 5149,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported"
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "첫 백본의 계획 완전 일치",
+      "reported_value": "0.711 / 0.607",
+      "condition_ko": "MAOB에서 Raven과 가장 강한 기준의 그래프 완전 일치율.",
+      "meaning_ko": "작업자를 실행하지 않은 계획 평가다. 전체 과제 성공률이나 동일 비율의 생산성 향상이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 116,
+          "section_title": "Exact Graph Agreement.",
+          "source": "arxiv_html",
+          "excerpt": "Raven achieves an Exact Match rate of 0.711 0.711 , compared with 0.607 0.607 for the strongest baseline, a 10.4 10.4 -percentage-point improvement.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5135,
+          "line_end": 5149,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "label": "다른 백본의 계획 완전 일치",
+      "reported_value": "0.867 / 0.762",
+      "condition_ko": "동일 요청과 고정된 전문 영역을 사용한 두 번째 백본 비교.",
+      "meaning_ko": "백본이 달라도 계획 개선이 관찰되었지만 더 넓은 실행 환경을 자동으로 포함하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 116,
+          "section_title": "Exact Graph Agreement.",
+          "source": "arxiv_html",
+          "excerpt": "the corresponding rates are 0.867 0.867 and 0.762 0.762 , a 10.5 10.5 -percentage-point improvement.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5135,
+          "line_end": 5149,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "label": "장시간 과학 작업 완료",
+      "reported_value": "14 / 17",
+      "condition_ko": "보고된 특정 백본의 과학 작업에서 완료한 수와 전체 수.",
+      "meaning_ko": "과제별 기준과 근거를 사람이 확인한 결과이며 계획 그래프 일치와 다른 평가다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 146,
+          "section_title": "Higher Task Success with Lower Resource Use.",
+          "source": "arxiv_html",
+          "excerpt": "Raven-Oncall solves 14 of the 17 scientific tasks with Claude Opus 5 , compared with 11 for Claude Code",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 5884,
+          "line_end": 5901,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "완료의 근거",
+      "prior_approach_ko": "작업자가 결과를 반환했다는 사실만으로 후속 실행이 진행될 수 있다.",
+      "proposed_approach_ko": "Raven은 별도 판정을 두지만 그 판정도 객관적 정답 보증과 구분한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "However, the verdict does not certify objective correctness.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 34,
+          "section_title": "Completion Adjudication.",
+          "source": "arxiv_html",
+          "excerpt": "Under the availability fallback, a normally returned call is treated as accomplished if the judge fails or times out.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2015,
+          "line_end": 2042,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "하네스",
+      "explanation_ko": "모델을 실제 작업에 사용하는 도구, 문맥 관리, 실행 정책, 검증 및 복구 루프를 묶은 주변 시스템이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "부분 순서",
+      "explanation_ko": "모든 작업을 하나의 순서로 늘어놓지 않고 반드시 앞서야 하는 관계만 정하는 방식이다. 독립 작업은 서로 순서가 없을 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "인계 계약",
+      "explanation_ko": "이전 작업의 결과를 다음 작업이 어떤 형식과 조건으로 받아야 하는지 정한 약속이다. 내용의 의미와 접근 가능한 인터페이스를 함께 고려한다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "MAOB 정확도가 높으면 실제 복합 업무도 같은 비율로 성공하는가?",
+      "answer_ko": "아니다. MAOB는 작업자를 실행하지 않고 계획 그래프를 평가한다. 실제 실행과 최종 검증은 별도다."
+    },
+    {
+      "question_ko": "후보 수정이 실행된 로그는 인과 효과의 증명인가?",
+      "answer_ko": "아니다. 개입 활성화와 성능 향상의 원인은 다르며 비교 실험과 미관측 과제 평가가 필요하다."
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "plan",
+      "label_ko": "목표와 배정",
+      "description_ko": "전문 실행기와 산출물 의존성을 정한다."
+    },
+    {
+      "node_id": "admit",
+      "label_ko": "실행 전 검사",
+      "description_ko": "구조·능력·환경 조건을 확인한다."
+    },
+    {
+      "node_id": "run",
+      "label_ko": "실행과 판정",
+      "description_ko": "준비된 노드를 실행하고 결과 상태를 확정한다."
+    },
+    {
+      "node_id": "deliver",
+      "label_ko": "통합과 경험",
+      "description_ko": "산출물을 검토하고 재사용할 기록을 보존한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "plan",
+      "target_id": "admit",
+      "label_ko": "명시적 그래프"
+    },
+    {
+      "source_id": "admit",
+      "target_id": "run",
+      "label_ko": "허용된 호출"
+    },
+    {
+      "source_id": "run",
+      "target_id": "deliver",
+      "label_ko": "확정된 산출물"
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "contract-aware-harness-composition",
+      "name": "Contract-aware harness composition",
+      "reason_ko": "구조 검사와 의미적 계약의 차이를 복습한다."
+    }
+  ],
+  "related_papers": []
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.40599",
+  "analysis_sha256": "b0699bc1661c6c162950762ac6ef2b5d82a409e35e420c3afa9aa54ec7f2ab4e",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Card-set geometry and rig generation",
+      "aliases": [
+        "카드 집합 기하·리깅 생성"
+      ],
+      "tags": [
+        "3d",
+        "generation"
+      ],
+      "content": {
+        "overview_ko": "편집 가능한 카드 집합을 생성하고 그 기하에 맞는 관절 체인을 이어 생성한다.",
+        "why_needed_ko": "표면만 비슷한 합쳐진 메시로는 카드별 편집과 움직임 제어를 바로 수행하기 어렵다.",
+        "core_idea_ko": "카드 내부 모양은 압축하고 카드 간 관계는 순서 없는 집합 모델로 다룬다.",
+        "steps_ko": [
+          "카드를 고정 크기 토큰으로 압축한다.",
+          "이미지 조건으로 토큰 집합을 생성한다.",
+          "카드에 조건을 둔 체인과 스키닝을 만든다."
+        ],
+        "formula_or_procedure_ko": "잡음 슬롯을 공동 갱신하고 존재 신호가 있는 슬롯만 카드로 복원한다.",
+        "example_ko": "학습용 예시로 긴 앞머리 카드를 만든 뒤 끝부분이 고개 움직임에 따라 흔들리도록 체인에 연결할 수 있다.",
+        "advantages_ko": [
+          "제작 단위를 유지한다.",
+          "카드 사이 순차 생성을 줄인다."
+        ],
+        "limitations_ko": [
+          "학습 스타일과 슬롯 수의 제한이 남는다.",
+          "텍스처는 별도 작업이다."
+        ],
+        "changed_components_ko": [
+          "카드 표현",
+          "생성 순서",
+          "체인 생성"
+        ],
+        "unchanged_components_ko": [
+          "기하 스키닝과 스프링 본 시뮬레이션 사용"
+        ],
+        "uncertainty_ko": "설명용 개념명이며 실제 제작 환경의 완전 자동화를 검증한 것은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3 Method",
+          "source": "huggingface_markdown",
+          "excerpt": "We propose HairDeck, which generates the cards of a hairstyle and the spring-bone chains to animate them ([Fig.2](https://arxiv.org/html/2610.40599#S2.F2 \"In 2 Related Work ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). Each card is encoded into one continuous token ([Sec.3.1](https://arxiv.org/html/2610.40599#S3.SS1 \"3.1 Hair cards as tokens ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), and a set diffusion transformer (set DiT) generates all card tokens together, conditioned on a single image ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) or on a point cloud ([Sec.3.2](https://arxiv.org/html/2610.40599#S3.SS2 \"3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), the input of CHARM’s benchmark. The card VAE decodes each token back into control points, from which we build the mesh. A second set DiT, the chain DiT, generates the spring-bone ch",
+          "line_start": 71,
+          "line_end": 78,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "Set diffusion transformer.",
+          "source": "huggingface_markdown",
+          "excerpt": "The set DiT, a diffusion transformer[[37](https://arxiv.org/html/2610.40599#bib.bib82)], denoises the N token slots of a hairstyle together ([Fig.3](https://arxiv.org/html/2610.40599#S3.F3 \"In 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\"), bottom). It uses no positional embedding, so it is equivariant to permutations of the slots, and no order of the cards is ever defined. Each block applies self-attention across the slots, cross-attention to the condition tokens \\mathbf{C} and an MLP, all modulated by the timestep and the pooled condition through adaLN-Zero. For a point cloud, \\mathbf{C} is the output of a frozen Dora-VAE encoder[[4](https://arxiv.org/html/2610.40599#bib.bib59)]; for an image, it comes from an image encoder ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")).",
+          "line_start": 99,
+          "line_end": 102,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 22,
+          "section_title": "Chain generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The chain DiT has the same block design as the set DiT and generates the chain tokens of a hairstyle in the head frame with flow matching, cross-attending to its card tokens ([Fig.3](https://arxiv.org/html/2610.40599#S3.F3 \"In 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). It is trained on the ground-truth card tokens and, at test time, reads the generated ones; cards from a point cloud are first mapped into the head frame ([Appendix A](https://arxiv.org/html/2610.40599#A1 \"Appendix A Implementation details ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")).",
+          "line_start": 146,
+          "line_end": 149,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "카드 단위 집합 생성과 조건부 체인 생성을 연결한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

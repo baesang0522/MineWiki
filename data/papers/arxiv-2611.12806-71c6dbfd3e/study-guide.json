@@ -1,0 +1,1064 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.12806",
+  "document_sha256": "2185764d73df891b2d61521acc2eac2c7965b8b987d5a6ecf4e6be3c3a3ecc3f",
+  "analysis_sha256": "26ef6e7f9e9235d4d3c5925cb3145c79e781cd0ea81acf6383eca4cf43e969c8",
+  "paper_card_sha256": "69f9954df0ec27a2b486bb7c6b2f67f50c6c0a233700b11c3cea2dcb08ae8172",
+  "concept_catalog_sha256": "6f898b2fb0bb3a9d8f7d593f3be72adcb0dcf28fefa4745debe5212da6677d73",
+  "paper_type": "model_algorithm",
+  "intended_audience": "여러 촉각 센서를 로봇 정책에 연결하려는 연구자와 개발자",
+  "assumed_prerequisites": [
+    "센서 좌표와 채널 정규화",
+    "자기지도 표현 학습과 제어 정책"
+  ],
+  "quick_read": {
+    "title": "촉각의 공통 언어를 만드는 시도",
+    "body_ko": "같은 물체를 눌러도 자기 센서와 압저항 센서는 다른 숫자를 낸다. LingBot-Touch는 이 차이를 무시하고 배열을 그대로 합치지 않는다. 먼저 어디에서 무엇을 측정했는지 좌표와 채널 범위를 맞추고 센서 계열별 작은 입력 변환 뒤에 공유 인코더를 둔다. 이후 이 인코더가 만든 토큰을 고정해서 여러 로봇 정책에 넣는다. 새 센서에 인코더 가중치를 맞추지 않고도 유용한 표현을 얻었다는 실험이 핵심이지만, 실제 하드웨어의 기하 준비까지 사라진다는 뜻은 아니다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+        "source": "arxiv_pdf",
+        "excerpt": "Canonical fingertip space and token addresses.Taxel indices describe sensor-local ordering but do not identify\ncorresponding physical locations across sensors. We therefore describe where a measurement was taken by a continuous\n3D coordinate and a finger identity, and place the coordinates of every sensor in one canonical fingertip space. Starting\nfrom the geometric assets of each sensor, we align the fingertip with a canonical orientation, then scale and translate it\ninto a shared finger-local coordinate frame with a unit-radius reference geometry (Fig. 3, bottom left):\npi =α ˜pi +b,(1)\nwhere ˜pi is the orientation-aligned position of the taxel associated with tokeni, andα>0 and b∈R 3 are fixed offline\nfor each sensor–finger template. For PaXini and XHand1, we setα= 1/r and b=−o/r , where c andr are the center\nand radius of the minimum enclosing sphere of the taxel positions and reference fingertip geometry. The coordinate\norigin is o= (u x,cy,uz), where u is the designated contact-center anchor andy denotes the finger direction. Sharpa\nWave follows the same height-aligned normalization using its dense surface points, with an addit",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 6,
+        "page_end": 6,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+        "source": "arxiv_pdf",
+        "excerpt": "Finally, signal amplitudes are normalized by fixed channel response bounds associated with each sensor’s measure-\nment range: nonnegative normal responses are mapped to [0,1] and signed tangential responses to [−1,1] . Together\nwith the canonical geometry, these dimensionless amplitudes form the common input interface for multi-source learning.\nModality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile represen",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 6,
+        "page_end": 6,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+        "source": "arxiv_pdf",
+        "excerpt": "Modality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile representations at\nincreasing levels of abstraction. For sensing groupg, we denote the tokenizer together with HaT byE(g)\nθ . The predictor\nP (g)\nϕ follows the same pattern: group-specific input and output projections around a shared prediction Transformer, with\nthe same five-dimensional positional encoding. Predictions and targets are\nˆz=P (g)\nϕ\n\u0010\nE(g)",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 6,
+        "page_end": 6,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+        "source": "arxiv_pdf",
+        "excerpt": "XHand1 inputs follow the\nsame processing pipeline as other magnetic sources: taxel positions are mapped into the canonical fingertip space using\nthe sensor geometry (Sec. 3.2), and the readings are processed by the magnetic tokenizer. No tokenizer or encoder\nparameters are updated to accommodate the new sensor.\nModels.We pretrain two sizes of the Haptic Transformer: LingBot-Touch-Tiny and LingBot-Touch-Small, with\n5.46M and 21.76M parameters, respectively. Both use 12 Transformer layers, with embedding dimensions of 192 and\n384, respectively. Parameter counts include the tokenizers and shared HaT backbone, excluding the pretraining predictor\nand downstream task heads. Unless stated otherwise, results in this section use LingBot-Touch-Small pretrained on\nthe full dataset.\n8",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 8,
+        "page_end": 8,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 14,
+        "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+        "source": "arxiv_pdf",
+        "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 15,
+        "page_end": 15,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "택셀과 잠재 표현",
+      "body_ko": "택셀은 촉각 센서에서 위치별 접촉 신호를 제공하는 측정 단위다. 영상의 픽셀과 비슷한 역할이지만 센서마다 배열과 채널의 물리 의미가 다를 수 있다. 잠재 표현은 이런 원시 수치를 그대로 복사하지 않고 과제에 쓸 수 있는 특징으로 변환한 벡터다. 표현을 고정한 뒤 작은 읽기 모듈만 학습하면 표현 자체에 어떤 정보가 담겼는지 시험할 수 있다. 다만 읽기 모듈의 학습 자료와 능력도 결과에 영향을 주므로 탐침 성능을 곧바로 로봇 제어 성공률로 바꿔 읽지는 않는다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "시야가 가리는 접촉 상태",
+      "body_ko": "손가락이 물체를 가리면 영상만으로 실제 접촉 위치나 누르는 힘을 알기 어렵다. 촉각은 이 정보를 줄 수 있지만 센서별 데이터 형식이 달라 새 장치마다 처음부터 학습하면 자료 비용이 크다. 이 연구는 사람의 촉각 장갑과 원격 조작 로봇 자료를 모아 공통 표현을 학습한다. 힘이나 접촉 시점을 일일이 주석하지 않고 에피소드 수준의 분류까지만 제공된 자료를 사용한다. 따라서 학습 신호가 희소 접촉 구조를 놓치지 않도록 원시 신호 복원보다 잠재 예측을 선택한 이유가 중요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "EMA",
+          "source": "arxiv_pdf",
+          "excerpt": "As summarized in Fig. 2, our multi-source tactile dataset comprises 4,983 hours of recordings, 464,431 interaction\nepisodes, and approximately 1.33 billion frames from piezoresistive, magnetic, and visuotactile tactile sensors. Reaching\nthis scale is hard because every hour requires a sensorized hand physically interacting with the world. We do so by\ncombining two ways of producing such data. Human operators wearing tactile gloves generate the bulk of the corpus. A\nglove needs no robot, so one operator can record hours of everyday manipulation per day in ordinary environments, and\nthe resulting egocentric recordings cover a breadth of objects and behaviors that would be slow to script for a robot. We\nuse piezoresistive and magnetic gloves for these recordings. Teleoperation contributes the remainder: a dual-arm system\nwith Sharpa Wave dexterous hands, whose fingertips carry visuotactile sensors, records the same families of tasks from\nthe hand we later deploy on. Gloves account for two thirds of the corpus and teleoperation for the remaining third.\nThe two sources are matched on behavior, not on hardware. Every episode is assigned t",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 5,
+          "page_end": 5,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Canonical fingertip space and token addresses.Taxel indices describe sensor-local ordering but do not identify\ncorresponding physical locations across sensors. We therefore describe where a measurement was taken by a continuous\n3D coordinate and a finger identity, and place the coordinates of every sensor in one canonical fingertip space. Starting\nfrom the geometric assets of each sensor, we align the fingertip with a canonical orientation, then scale and translate it\ninto a shared finger-local coordinate frame with a unit-radius reference geometry (Fig. 3, bottom left):\npi =α ˜pi +b,(1)\nwhere ˜pi is the orientation-aligned position of the taxel associated with tokeni, andα>0 and b∈R 3 are fixed offline\nfor each sensor–finger template. For PaXini and XHand1, we setα= 1/r and b=−o/r , where c andr are the center\nand radius of the minimum enclosing sphere of the taxel positions and reference fingertip geometry. The coordinate\norigin is o= (u x,cy,uz), where u is the designated contact-center anchor andy denotes the finger direction. Sharpa\nWave follows the same height-aligned normalization using its dense surface points, with an addit",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "Masking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask throughout the clip, so that M\ncontains every token of a masked taxel. The\ncontext encoder therefore cannot read a masked\ntaxel’s response at another time step and must infer\nit from the surrounding taxels and their temporal\nevolution. The final masking ratio is 80% of valid\ntaxels. Tactile signals are sparse, however, and\nthis ratio cannot be applied from the first step. If\ncontact involvesk taxels and masking is uniform,\nall k are hidden with probability about 0.8k, so\nfor the few taxels a fingertip typically presses on,\na large share of clips present the predictor with a\ncontext that contains no contact at all, while its\ntargets, computed from the full clip, do. The loss\nis then dominated by targets that are unpredictable\nfrom the input, and in practice we observe gradient\nexplosions and unstable optimization. We therefore warm up the ratio (Fig. 4): it increases linearly from 40% to 80%\nover the first 300 optimizer steps and stays fixed thereafter. The warm-up spans a negligible fraction of training (we\npretrain LingBot-Touch fo",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "원시 신호를 추가하는 것과 표현을 추가하는 것",
+      "body_ko": "로봇에 센서가 달렸다는 사실만으로 제어 정책이 그 값을 잘 읽는 것은 아니다. 제한된 시연 자료에서 큰 희소 배열을 처음부터 해석하려 하면 기존 입력 활용까지 방해할 수 있다. 논문은 촉각이 없는 정책, 원시 촉각을 추가한 정책, 사전학습 표현을 추가한 정책을 구분한다. 이 대조는 단순히 입력 모달리티가 늘어서 좋아진 것인지 표현의 품질이 도움이 된 것인지 살피기 위한 것이다. 다만 표현 추가가 모든 과제에서 항상 우세하지는 않아 평균과 개별 실패를 함께 봐야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Table 2.Real-robot success rates on Sharpa Wave and XHand1.Success rates are reported in percent over 20 trials per task. For",
+          "source": "arxiv_pdf",
+          "excerpt": "LingBot-Touch is not uniformly better: it falls below the raw-signal configuration in 9 of the 104 pairs, five of them for Diffusion Policy, and below the original policy in 5.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "센서 경계는 남기고 접촉 구조를 공유한다",
+      "body_ko": "모든 센서를 같은 작은 입력 신경망으로 강제로 처리하지 않고 측정 원리에 따라 경계 부분을 나눈다. 공유하는 부분은 시간과 손가락, 공통 공간 좌표를 사용하는 표현 인코더다. 가려진 위치의 원시 신호 대신 전체 입력에서 얻은 잠재 특징을 예측하게 하면 비접촉의 거의 영인 값만 복원하는 쉬운 해에 덜 치우치려는 의도가 생긴다. 여기에 배열 밀도와 위치를 변화시켜 특정 센서의 좌표 집합을 외우는 지름길을 줄인다. 공통화와 센서별 처리가 서로 보완하는 구조다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Modality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile representations at\nincreasing levels of abstraction. For sensing groupg, we denote the tokenizer together with HaT byE(g)\nθ . The predictor\nP (g)\nϕ follows the same pattern: group-specific input and output projections around a shared prediction Transformer, with\nthe same five-dimensional positional encoding. Predictions and targets are\nˆz=P (g)\nϕ\n\u0010\nE(g)",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "Masking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask throughout the clip, so that M\ncontains every token of a masked taxel. The\ncontext encoder therefore cannot read a masked\ntaxel’s response at another time step and must infer\nit from the surrounding taxels and their temporal\nevolution. The final masking ratio is 80% of valid\ntaxels. Tactile signals are sparse, however, and\nthis ratio cannot be applied from the first step. If\ncontact involvesk taxels and masking is uniform,\nall k are hidden with probability about 0.8k, so\nfor the few taxels a fingertip typically presses on,\na large share of clips present the predictor with a\ncontext that contains no contact at all, while its\ntargets, computed from the full clip, do. The loss\nis then dominated by targets that are unpredictable\nfrom the input, and in practice we observe gradient\nexplosions and unstable optimization. We therefore warm up the ratio (Fig. 4): it increases linearly from 40% to 80%\nover the first 300 optimizer steps and stays fixed thereafter. The warm-up spans a negligible fraction of training (we\npretrain LingBot-Touch fo",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+          "source": "arxiv_pdf",
+          "excerpt": "Taxel position perturbation.To discourage shortcuts based on exact coordinate templates, we perturb canonical taxel\npositions by offsets bounded by local spacing:\np′\ni =p i +δi,∥δ i∥2≤0.5d i,(5)\nwhere pi is the canonical coordinate of Eq. (1) anddi is the distance from taxel i to its nearest other valid taxel on\nthe same finger. The bound scales with local sampling density and keeps every displacement inside the taxel’s own\nneighborhood. Offsets are resampled for each training clip and shared by a taxel across all temporal windows and across\nthe context and target branches, so both branches see the same geometry and the target stays consistent with the context.\nThe perturbed coordinates replace pi in the address, giving a′\ni = (ti,fi,p′\ni). The response sequence and its temporal\ncorrespondence are untouched; only the positional encoding sees a nearby but different layout. We report the data\naugmentation ablations in Tab. 1. These results show that data augmentation substantially improves LingBot-Touch’s\nperformance on downstream tactile understanding tasks.\n4 Experiments: Probing the Tactile Representation\nThis section asks whether ",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Training step",
+          "source": "arxiv_pdf",
+          "excerpt": "Because the three losses live in different spaces, we compare the representations only through probing.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 12,
+          "page_end": 12,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "기하와 진폭을 먼저 정렬하기",
+      "body_ko": "센서의 기하 자산으로 손끝 방향을 맞추고 위치를 공통 기준 좌표에 옮긴다. 센서와 손가락 템플릿별 변환은 사전에 정해 여러 시간 창에 재사용한다. 신호 진폭은 측정 가능한 채널 범위로 정규화하므로 서로 다른 장치의 임의 숫자를 같은 뜻으로 취급하지 않는다. 시간과 손가락 식별자, 공간 위치는 위치 부호화에 들어간다. 따라서 센서 가중치 재학습이 없다는 주장과 하드웨어 좌표·범위 설정이 필요하다는 사실은 동시에 성립한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Canonical fingertip space and token addresses.Taxel indices describe sensor-local ordering but do not identify\ncorresponding physical locations across sensors. We therefore describe where a measurement was taken by a continuous\n3D coordinate and a finger identity, and place the coordinates of every sensor in one canonical fingertip space. Starting\nfrom the geometric assets of each sensor, we align the fingertip with a canonical orientation, then scale and translate it\ninto a shared finger-local coordinate frame with a unit-radius reference geometry (Fig. 3, bottom left):\npi =α ˜pi +b,(1)\nwhere ˜pi is the orientation-aligned position of the taxel associated with tokeni, andα>0 and b∈R 3 are fixed offline\nfor each sensor–finger template. For PaXini and XHand1, we setα= 1/r and b=−o/r , where c andr are the center\nand radius of the minimum enclosing sphere of the taxel positions and reference fingertip geometry. The coordinate\norigin is o= (u x,cy,uz), where u is the designated contact-center anchor andy denotes the finger direction. Sharpa\nWave follows the same height-aligned normalization using its dense surface points, with an addit",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Finally, signal amplitudes are normalized by fixed channel response bounds associated with each sensor’s measure-\nment range: nonnegative normal responses are mapped to [0,1] and signed tangential responses to [−1,1] . Together\nwith the canonical geometry, these dimensionless amplitudes form the common input interface for multi-source learning.\nModality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile represen",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "접촉 근거를 남기며 가리기",
+      "body_ko": "부분 입력을 보는 문맥 인코더와 전체 입력을 보는 목표 인코더를 두고 잠재 특징을 맞춘다. 특정 택셀을 가릴 때는 시간 창 전체에서 같은 위치를 가려 옆 시점의 값을 단순히 복사하지 못하게 한다. 그러나 촉각은 접촉하는 위치가 적어 처음부터 너무 많이 가리면 보이는 입력에 접촉 근거가 하나도 없을 수 있다. 그래서 초기에는 가림 비율을 낮게 시작하고 점차 높여 학습을 안정화한다. 목표 인코더는 온라인 쪽의 이동 평균으로 갱신되어 직접적인 목표 역전파와 구별된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "Masking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask throughout the clip, so that M\ncontains every token of a masked taxel. The\ncontext encoder therefore cannot read a masked\ntaxel’s response at another time step and must infer\nit from the surrounding taxels and their temporal\nevolution. The final masking ratio is 80% of valid\ntaxels. Tactile signals are sparse, however, and\nthis ratio cannot be applied from the first step. If\ncontact involvesk taxels and masking is uniform,\nall k are hidden with probability about 0.8k, so\nfor the few taxels a fingertip typically presses on,\na large share of clips present the predictor with a\ncontext that contains no contact at all, while its\ntargets, computed from the full clip, do. The loss\nis then dominated by targets that are unpredictable\nfrom the input, and in practice we observe gradient\nexplosions and unstable optimization. We therefore warm up the ratio (Fig. 4): it increases linearly from 40% to 80%\nover the first 300 optimizer steps and stays fixed thereafter. The warm-up spans a negligible fraction of training (we\npretrain LingBot-Touch fo",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "The context loss aligns predictions at visible positions with targets computed from the complete clip, encouraging the\npreservation of observed contact information. The loss is averaged over sampled clips. Gradients update the online\ntokenizers, HaT, and predictor, including the learnable mask tokens parameterized by ϕ. The target tokenizers and\nencoder are updated exclusively through an EMA of their online counterparts. For downstream tasks, we freeze the\npretrained EMA target tokenizers and encoder. Each input is routed to the appropriate tokenizer branch according\nto its sensor type and processed by the shared HaT backbone. Token features from four selected HaT layers are\nindividually layer-normalized and concatenated along the feature dimension, providing representations at multiple\ndepths for task-specific probes and control policies.\nFigure 4.Spatial mask-ratio warm-up.The masking ratio increases\nlinearly from 40% to 80% over the first 300 training steps, then remains\nfixed. Red and green denote masked and visible taxels.\nMasking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask thro",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "배열 변화와 정책 연결",
+      "body_ko": "사전학습 중 센서의 공간 밀도를 바꾸거나 위치를 작은 범위에서 흔들어 동일 접촉을 다른 배열로 보게 한다. 문맥과 목표 경로에는 일관된 위치 변화를 주고 실제 신호의 시간 대응은 유지한다. 학습이 끝나면 인코더를 고정하고 읽기 모듈이 토큰을 정책 입력 크기로 모은다. 정책은 기존 시각·고유감각과 함께 이 추가 조건을 사용하도록 후속 학습한다. 인코더를 고정했다는 말은 새 정책의 읽기 모듈과 제어 학습까지 전혀 없었다는 뜻이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+          "source": "arxiv_pdf",
+          "excerpt": "Taxel position perturbation.To discourage shortcuts based on exact coordinate templates, we perturb canonical taxel\npositions by offsets bounded by local spacing:\np′\ni =p i +δi,∥δ i∥2≤0.5d i,(5)\nwhere pi is the canonical coordinate of Eq. (1) anddi is the distance from taxel i to its nearest other valid taxel on\nthe same finger. The bound scales with local sampling density and keeps every displacement inside the taxel’s own\nneighborhood. Offsets are resampled for each training clip and shared by a taxel across all temporal windows and across\nthe context and target branches, so both branches see the same geometry and the target stays consistent with the context.\nThe perturbed coordinates replace pi in the address, giving a′\ni = (ti,fi,p′\ni). The response sequence and its temporal\ncorrespondence are untouched; only the positional encoding sees a nearby but different layout. We report the data\naugmentation ablations in Tab. 1. These results show that data augmentation substantially improves LingBot-Touch’s\nperformance on downstream tactile understanding tasks.\n4 Experiments: Probing the Tactile Representation\nThis section asks whether ",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "The context loss aligns predictions at visible positions with targets computed from the complete clip, encouraging the\npreservation of observed contact information. The loss is averaged over sampled clips. Gradients update the online\ntokenizers, HaT, and predictor, including the learnable mask tokens parameterized by ϕ. The target tokenizers and\nencoder are updated exclusively through an EMA of their online counterparts. For downstream tasks, we freeze the\npretrained EMA target tokenizers and encoder. Each input is routed to the appropriate tokenizer branch according\nto its sensor type and processed by the shared HaT backbone. Token features from four selected HaT layers are\nindividually layer-normalized and concatenated along the feature dimension, providing representations at multiple\ndepths for task-specific probes and control policies.\nFigure 4.Spatial mask-ratio warm-up.The masking ratio increases\nlinearly from 40% to 80% over the first 300 training steps, then remains\nfixed. Red and green denote masked and visible taxels.\nMasking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask thro",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "sensor",
+      "label_ko": "센서 좌표와 범위",
+      "description_ko": "측정 위치·손가락·진폭을 공통 입력에 맞춘다."
+    },
+    {
+      "node_id": "latent",
+      "label_ko": "잠재 접촉 예측",
+      "description_ko": "시간 전체의 가림과 일관된 위치 증강으로 공유 특징을 학습한다."
+    },
+    {
+      "node_id": "frozen",
+      "label_ko": "고정 표현 읽기",
+      "description_ko": "인코더를 고정하고 접촉 물리량 탐침으로 점검한다."
+    },
+    {
+      "node_id": "policy",
+      "label_ko": "정책 조건으로 제공",
+      "description_ko": "기존 시각·고유감각에 촉각 토큰을 더해 후속 학습한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "sensor",
+      "target_id": "latent",
+      "label_ko": "센서 계열별 토큰"
+    },
+    {
+      "source_id": "latent",
+      "target_id": "frozen",
+      "label_ko": "사전학습 완료"
+    },
+    {
+      "source_id": "frozen",
+      "target_id": "policy",
+      "label_ko": "학습 가능한 읽기 모듈"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "표현·전이·행동을 서로 다른 실험으로 보기",
+      "body_ko": "접촉 힘과 위치를 읽는 탐침은 인코더가 정보를 담았는지 확인한다. 미학습 센서 모델에서 같은 인코더를 사용하는 실험은 하드웨어 이전을 시험한다. 실제 로봇의 조작 성공과 시뮬레이션 강화학습은 그 정보가 행동에 유용한지 묻는다. 서로 다른 실험은 정책과 입력 창, 자료 규모가 다를 수 있으므로 가장 높은 숫자만 모아 하나의 시스템 성능처럼 쓰면 안 된다. 성분 제거 표의 기본 설정도 최종 모델 설정과 다르다고 원문이 밝혀, 비교는 같은 표 블록 안에서 읽는 것이 안전하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Fingertip Force Recovery(intensity perception)",
+          "source": "arxiv_pdf",
+          "excerpt": "Protocol.Following the V-JEPA evaluation protocol [ 4], we freeze the EMA target tokenizer and target encoder, read\nout the encoder’s concatenated multi-level features, and train one attentive probe per task: a cross-attention pooling\nlayer followed by a linear head. The tokenizer and encoder receive no task supervision. Tab. 5 inAppendixlists dataset\nsizes, inputs, outputs, and metrics for every task, while Tab. 6 inAppendixprovides the detailed probe training budgets\nand hyperparameters.\nTasks.Five taskstest four aspects of contact (Fig. 5). For contact intensity,fingertip force recoveryregresses the\nresultant contact force in newtons from fingertip signals. For spatial structure,contact center estimationlocalizes the\ncenter of pressure, scored by distance error in millimeters, andcontact area estimationpredicts the fraction of the\nfingertip in contact, scored by coverage error in percentage points. For temporal dynamics,future force prediction\nforecasts the resultant force over the next four frames from the tactile history and the future finger joint states. For\ncross-modal correspondence,tactile-to-video retrievalfinds the video",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 9,
+          "page_end": 9,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Fingertip Force Recovery Contact Area Estimation Future Force PredictionContact Center Estimation TactiletoVideoRetrieval",
+          "source": "arxiv_pdf",
+          "excerpt": "On XHand1, with no parameter updated for the sensor, the same encoder reaches 1.32 N, 0.16 mm, 0.43 points, and 1.45 N on the four physical tasks and 47.1% retrieval recall.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 10,
+          "page_end": 10,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "DiffusionPolicy T-Rex LingBot-VLA",
+          "source": "arxiv_pdf",
+          "excerpt": "Averaged equally over tasks, success reaches 69.0%, against 45.6% for CNN features trained with the policy, 38.5% for the raw signal, 30.3% for binary contact, and 21.4% with no touch.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Table 1.LingBot-Touch ablations on Sharpa Wave.We evaluate frozen Tiny encoders pretrained on a 1K-hour data subset",
+          "source": "arxiv_pdf",
+          "excerpt": "The default configuration serves as a common baseline for fair comparison and does not represent our final, best-performing configuration.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 13,
+          "page_end": 13,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "실제 로봇 정책 평균",
+      "reported_value": "48.3% / 73.1%",
+      "condition_ko": "본문에서 여러 실제 조작 과제에 대한 LingBot-VLA의 원래 정책과 표현 추가 정책을 비교한다.",
+      "meaning_ko": "관측된 평균 개선이며 모든 과제가 개선된 것은 아니다. 원시 신호 추가 대조와 과제별 예외를 함께 보아야 표현의 효과를 판단할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Across policies.Averaged over the 26 tasks, LingBot-Touch tokens raise the success rate of Diffusion Policy from\n21.6% to 35.6%, ofπ0.5 from 48.1% to 69.9%, of LingBot-VLA from 48.3% to 73.1%, and of T-Rex from 45.4% to\n68.6%: gains of 13.9, 21.8, 24.8, and 23.2 percentage points for well under a fifth of a percent in parameters. The gain is\nnot confined to a few tasks. LingBot-Touch is the best of the three configurations in 89 of the 104 task-policy pairs\nand at or above the original policy in 99 of them.\n15",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Table 2.Real-robot success rates on Sharpa Wave and XHand1.Success rates are reported in percent over 20 trials per task. For",
+          "source": "arxiv_pdf",
+          "excerpt": "LingBot-Touch is not uniformly better: it falls below the raw-signal configuration in 9 of the 104 pairs, five of them for Diffusion Policy, and below the original policy in 5.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "label": "시뮬레이션 과제 평균",
+      "reported_value": "69.0% / 45.6%",
+      "condition_ko": "각 과제를 같은 비중으로 평균한 표현 조건 정책과 정책 내 학습 CNN 특징의 성공률이다.",
+      "meaning_ko": "실제 로봇 성공률과 합치지 않는다. 접촉 렌더링과 과제 구성에 의존하는 시뮬레이션 결과이며 다른 손으로의 직접적인 성능 보장은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "DiffusionPolicy T-Rex LingBot-VLA",
+          "source": "arxiv_pdf",
+          "excerpt": "Averaged equally over tasks, success reaches 69.0%, against 45.6% for CNN features trained with the policy, 38.5% for the raw signal, 30.3% for binary contact, and 21.4% with no touch.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 17,
+          "page_end": 17,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "촉각 입력 형태",
+      "prior_approach_ko": "원시 배열은 정책이 제한된 시연에서 희소 고차원 신호를 해석해야 한다.",
+      "proposed_approach_ko": "고정된 사전학습 토큰을 읽기 모듈로 모아 조건으로 제공한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Table 2.Real-robot success rates on Sharpa Wave and XHand1.Success rates are reported in percent over 20 trials per task. For",
+          "source": "arxiv_pdf",
+          "excerpt": "LingBot-Touch is not uniformly better: it falls below the raw-signal configuration in 9 of the 104 pairs, five of them for Diffusion Policy, and below the original policy in 5.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "axis": "혼합 자료의 기준",
+      "prior_approach_ko": "자기 센서 자료를 고정하고 추가 자료를 주면 총량도 커진다.",
+      "proposed_approach_ko": "총량을 고정한 비교에서는 단일 센서의 공간 정밀도가 더 좋을 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Which hours, at fixed total budget.We then give each single-source model 1,000 hours of its own sensor and compare\nagainst the same 1,000-hour mixture, in which visuotactile and magnetic data make up 33% and 23% (Fig. 8, bottom).\nNow the single-source model wins on its own sensor on seven of eight pairs: by a wide margin on the spatial tasks\n(contact center 0.34 versus 0.68 mm for visuotactile, 0.33 versus 1.12 mm for magnetic) and by little on temporal\nprediction, where the multi-source model is in fact better for visuotactile (1.49 versus 1.67 N). The two settings say the\nsame thing from opposite sides. Force and dynamics transfer across transducers, so hours from another sensor substitute\nfor a sensor’s own when those are scarce. Spatial precision depends on seeing a sensor’s own layout at its own resolution,\nso at a fixed budget pooling costs some of it, in exchange for one encoder that serves three sensor families.\nThe sensor that contributed nothing.XHand1 appears in none of these corpora, yet it benefits from every knob. Its\nprobing curves follow the Sharpa Wave curves in shape as hours increase, for both model sizes (Fig. 7,",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "더 쉬운 센서로 모은 자료도 도움이 될 수 있다",
+    "body_ko": "저자는 접촉의 세기와 시간 변화가 측정 원리를 넘어 일부 공유되므로 수집하기 쉬운 센서의 자료를 다른 로봇 손의 표현 학습에 활용할 수 있다고 해석한다. 실제로 고정 표현이 여러 종류의 정책에서 원시 신호보다 유용한 평균 성과를 보인다. 하지만 공간적 정밀도에는 해당 센서의 배치와 해상도를 직접 보는 자료가 중요하다. 단일 센서의 충분한 자료와 같은 총예산의 혼합을 비교하면 항상 혼합이 이기는 것은 아니다. 논문이 제시하는 확장 방향은 이 교환 관계까지 포함한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 10,
+        "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+        "source": "arxiv_pdf",
+        "excerpt": "Which hours, at fixed total budget.We then give each single-source model 1,000 hours of its own sensor and compare\nagainst the same 1,000-hour mixture, in which visuotactile and magnetic data make up 33% and 23% (Fig. 8, bottom).\nNow the single-source model wins on its own sensor on seven of eight pairs: by a wide margin on the spatial tasks\n(contact center 0.34 versus 0.68 mm for visuotactile, 0.33 versus 1.12 mm for magnetic) and by little on temporal\nprediction, where the multi-source model is in fact better for visuotactile (1.49 versus 1.67 N). The two settings say the\nsame thing from opposite sides. Force and dynamics transfer across transducers, so hours from another sensor substitute\nfor a sensor’s own when those are scarce. Spatial precision depends on seeing a sensor’s own layout at its own resolution,\nso at a fixed budget pooling costs some of it, in exchange for one encoder that serves three sensor families.\nThe sensor that contributed nothing.XHand1 appears in none of these corpora, yet it benefits from every knob. Its\nprobing curves follow the Sharpa Wave curves in shape as hours increase, for both model sizes (Fig. 7,",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 11,
+        "page_end": 11,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 14,
+        "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+        "source": "arxiv_pdf",
+        "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 15,
+        "page_end": 15,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "DiffusionPolicy T-Rex LingBot-VLA",
+        "source": "arxiv_pdf",
+        "excerpt": "Averaged equally over tasks, success reaches 69.0%, against 45.6% for CNN features trained with the policy, 38.5% for the raw signal, 30.3% for binary contact, and 21.4% with no touch.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 17,
+        "page_end": 17,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 18,
+        "section_title": "+Ours",
+        "source": "arxiv_pdf",
+        "excerpt": "the canonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the fingers underrepresented.",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 19,
+        "page_end": 19,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "공통 표현에도 물리적 준비가 필요하다",
+    "body_ko": "내 해석으로는 이 연구를 실제 시스템에 적용할 때 모델 크기보다 먼저 센서의 주소를 어떻게 정의할지 확인해야 한다. 배열 번호를 공통 좌표로 잘못 옮기거나 채널 범위를 잘못 설정하면 공유 표현의 전제가 깨진다. 또한 새 센서 모델에서의 이전은 기존 측정 계열 안의 결과이며 완전히 새로운 물리 원리까지 입증한 것은 아니다. 고정 인코더를 재사용한다는 장점과 실제 정책의 후속 학습, 손의 기구학·지연·센서 잡음은 별도 운영 문제로 관리하는 것이 타당하다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+        "source": "arxiv_pdf",
+        "excerpt": "Canonical fingertip space and token addresses.Taxel indices describe sensor-local ordering but do not identify\ncorresponding physical locations across sensors. We therefore describe where a measurement was taken by a continuous\n3D coordinate and a finger identity, and place the coordinates of every sensor in one canonical fingertip space. Starting\nfrom the geometric assets of each sensor, we align the fingertip with a canonical orientation, then scale and translate it\ninto a shared finger-local coordinate frame with a unit-radius reference geometry (Fig. 3, bottom left):\npi =α ˜pi +b,(1)\nwhere ˜pi is the orientation-aligned position of the taxel associated with tokeni, andα>0 and b∈R 3 are fixed offline\nfor each sensor–finger template. For PaXini and XHand1, we setα= 1/r and b=−o/r , where c andr are the center\nand radius of the minimum enclosing sphere of the taxel positions and reference fingertip geometry. The coordinate\norigin is o= (u x,cy,uz), where u is the designated contact-center anchor andy denotes the finger direction. Sharpa\nWave follows the same height-aligned normalization using its dense surface points, with an addit",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 6,
+        "page_end": 6,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+        "source": "arxiv_pdf",
+        "excerpt": "Finally, signal amplitudes are normalized by fixed channel response bounds associated with each sensor’s measure-\nment range: nonnegative normal responses are mapped to [0,1] and signed tangential responses to [−1,1] . Together\nwith the canonical geometry, these dimensionless amplitudes form the common input interface for multi-source learning.\nModality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile represen",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 6,
+        "page_end": 6,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+        "source": "arxiv_pdf",
+        "excerpt": "XHand1 inputs follow the\nsame processing pipeline as other magnetic sources: taxel positions are mapped into the canonical fingertip space using\nthe sensor geometry (Sec. 3.2), and the readings are processed by the magnetic tokenizer. No tokenizer or encoder\nparameters are updated to accommodate the new sensor.\nModels.We pretrain two sizes of the Haptic Transformer: LingBot-Touch-Tiny and LingBot-Touch-Small, with\n5.46M and 21.76M parameters, respectively. Both use 12 Transformer layers, with embedding dimensions of 192 and\n384, respectively. Parameter counts include the tokenizers and shared HaT backbone, excluding the pretraining predictor\nand downstream task heads. Unless stated otherwise, results in this section use LingBot-Touch-Small pretrained on\nthe full dataset.\n8",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 8,
+        "page_end": 8,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 14,
+        "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+        "source": "arxiv_pdf",
+        "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 15,
+        "page_end": 15,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 18,
+        "section_title": "+Ours",
+        "source": "arxiv_pdf",
+        "excerpt": "Limitations.First, real-world and simulation experiments need to be conducted using a wider variety of hand\nembodiments. Second, sensor coverage can be extended further. Capacitive sensors are currently absent from\npretraining because the capacitive recordings available to us did not meet our quality requirements. Finally, the\ncanonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the\nfingers underrepresented. Extending layout coverage from the fingertips to the whole hand is an important next step.\n19",
+        "line_start": null,
+        "line_end": null,
+        "page_start": 19,
+        "page_end": 19,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "평균 향상과 전체 손의 이해는 다르다",
+      "body_ko": "작은 인코더는 자료가 늘어도 특정 과제에서 포화하거나 후퇴했고 혼합 자료도 모든 조건에서 단일 센서 자료보다 낫지는 않았다. 실제 조작에서도 표현 추가가 원래 정책보다 나쁜 경우가 남아 있다. 실험의 손 종류와 측정 원리 범위가 제한되어 있으며 손바닥과 손가락 측면의 접촉은 충분히 다루지 않는다. 그러므로 손끝의 여러 센서를 통합한 성과를 일반적인 전신 접촉 이해로 확장해서는 안 된다. 이 해설은 저자의 수치와 범위를 보존하되 로봇에서 직접 안전성과 성능을 검증한 결과로 제시하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Which hours, at fixed total budget.We then give each single-source model 1,000 hours of its own sensor and compare\nagainst the same 1,000-hour mixture, in which visuotactile and magnetic data make up 33% and 23% (Fig. 8, bottom).\nNow the single-source model wins on its own sensor on seven of eight pairs: by a wide margin on the spatial tasks\n(contact center 0.34 versus 0.68 mm for visuotactile, 0.33 versus 1.12 mm for magnetic) and by little on temporal\nprediction, where the multi-source model is in fact better for visuotactile (1.49 versus 1.67 N). The two settings say the\nsame thing from opposite sides. Force and dynamics transfer across transducers, so hours from another sensor substitute\nfor a sensor’s own when those are scarce. Spatial precision depends on seeing a sensor’s own layout at its own resolution,\nso at a fixed budget pooling costs some of it, in exchange for one encoder that serves three sensor families.\nThe sensor that contributed nothing.XHand1 appears in none of these corpora, yet it benefits from every knob. Its\nprobing curves follow the Sharpa Wave curves in shape as hours increase, for both model sizes (Fig. 7,",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Tiny tracks the same curve to about 4K hours and then flattens, and at 5K hours its retrieval recall drops on both hands.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Table 2.Real-robot success rates on Sharpa Wave and XHand1.Success rates are reported in percent over 20 trials per task. For",
+          "source": "arxiv_pdf",
+          "excerpt": "LingBot-Touch is not uniformly better: it falls below the raw-signal configuration in 9 of the 104 pairs, five of them for Diffusion Policy, and below the original policy in 5.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "+Ours",
+          "source": "arxiv_pdf",
+          "excerpt": "Limitations.First, real-world and simulation experiments need to be conducted using a wider variety of hand\nembodiments. Second, sensor coverage can be extended further. Capacitive sensors are currently absent from\npretraining because the capacitive recordings available to us did not meet our quality requirements. Finally, the\ncanonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the\nfingers underrepresented. Extending layout coverage from the fingertips to the whole hand is an important next step.\n19",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "+Ours",
+          "source": "arxiv_pdf",
+          "excerpt": "the canonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the fingers underrepresented.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "자료 규모보다 주석의 경계가 중요하다",
+      "body_ko": "사전학습 자료는 다양한 센서와 조작 행동에서 모았지만 접촉 힘이나 시점을 세밀하게 표시한 정답은 없다. 따라서 큰 자료가 있다는 사실만으로 감독 학습 문제로 바뀌지는 않는다. 공유 인코더는 관측 간 구조에서 유용한 접촉 특징을 배워야 한다. 장갑과 로봇 자료는 하드웨어를 맞춘 쌍이 아니라 행동 범주를 폭넓게 포함하는 자료라는 점도 중요하다. 실제 배포 손의 자료만 늘리는 방식과 다른 센서의 자료를 활용하는 방식은 수집 비용과 공간 정밀도에서 서로 다른 선택이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "EMA",
+          "source": "arxiv_pdf",
+          "excerpt": "As summarized in Fig. 2, our multi-source tactile dataset comprises 4,983 hours of recordings, 464,431 interaction\nepisodes, and approximately 1.33 billion frames from piezoresistive, magnetic, and visuotactile tactile sensors. Reaching\nthis scale is hard because every hour requires a sensorized hand physically interacting with the world. We do so by\ncombining two ways of producing such data. Human operators wearing tactile gloves generate the bulk of the corpus. A\nglove needs no robot, so one operator can record hours of everyday manipulation per day in ordinary environments, and\nthe resulting egocentric recordings cover a breadth of objects and behaviors that would be slow to script for a robot. We\nuse piezoresistive and magnetic gloves for these recordings. Teleoperation contributes the remainder: a dual-arm system\nwith Sharpa Wave dexterous hands, whose fingertips carry visuotactile sensors, records the same families of tasks from\nthe hand we later deploy on. Gloves account for two thirds of the corpus and teleoperation for the remaining third.\nThe two sources are matched on behavior, not on hardware. Every episode is assigned t",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 5,
+          "page_end": 5,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Which hours, at fixed total budget.We then give each single-source model 1,000 hours of its own sensor and compare\nagainst the same 1,000-hour mixture, in which visuotactile and magnetic data make up 33% and 23% (Fig. 8, bottom).\nNow the single-source model wins on its own sensor on seven of eight pairs: by a wide margin on the spatial tasks\n(contact center 0.34 versus 0.68 mm for visuotactile, 0.33 versus 1.12 mm for magnetic) and by little on temporal\nprediction, where the multi-source model is in fact better for visuotactile (1.49 versus 1.67 N). The two settings say the\nsame thing from opposite sides. Force and dynamics transfer across transducers, so hours from another sensor substitute\nfor a sensor’s own when those are scarce. Spatial precision depends on seeing a sensor’s own layout at its own resolution,\nso at a fixed budget pooling costs some of it, in exchange for one encoder that serves three sensor families.\nThe sensor that contributed nothing.XHand1 appears in none of these corpora, yet it benefits from every knob. Its\nprobing curves follow the Sharpa Wave curves in shape as hours increase, for both model sizes (Fig. 7,",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "EMA",
+      "display_title_ko": "자료 규모보다 주석의 경계가 중요하다"
+    },
+    {
+      "title": "공통 주소는 물리 설정을 숨기지 않는다",
+      "body_ko": "이 페이지는 센서 인덱스 대신 실제 측정 위치를 사용하는 이유를 설명한다. 같은 번호의 배열 요소가 다른 센서에서도 손끝의 같은 지점이라는 보장이 없기 때문이다. 공통 좌표를 만들려면 방향 정렬과 크기·이동 보정이 필요하고 진폭도 센서의 응답 범위에 맞춘다. 그 위에 센서 계열별 입력 변환과 공유 신경망을 놓는다. 학습된 어댑터를 새로 맞추지 않았다는 실험을 하드웨어 정보를 전혀 사용하지 않았다고 읽으면 바로 이 준비 과정이 사라진다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Canonical fingertip space and token addresses.Taxel indices describe sensor-local ordering but do not identify\ncorresponding physical locations across sensors. We therefore describe where a measurement was taken by a continuous\n3D coordinate and a finger identity, and place the coordinates of every sensor in one canonical fingertip space. Starting\nfrom the geometric assets of each sensor, we align the fingertip with a canonical orientation, then scale and translate it\ninto a shared finger-local coordinate frame with a unit-radius reference geometry (Fig. 3, bottom left):\npi =α ˜pi +b,(1)\nwhere ˜pi is the orientation-aligned position of the taxel associated with tokeni, andα>0 and b∈R 3 are fixed offline\nfor each sensor–finger template. For PaXini and XHand1, we setα= 1/r and b=−o/r , where c andr are the center\nand radius of the minimum enclosing sphere of the taxel positions and reference fingertip geometry. The coordinate\norigin is o= (u x,cy,uz), where u is the designated contact-center anchor andy denotes the finger direction. Sharpa\nWave follows the same height-aligned normalization using its dense surface points, with an addit",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Finally, signal amplitudes are normalized by fixed channel response bounds associated with each sensor’s measure-\nment range: nonnegative normal responses are mapped to [0,1] and signed tangential responses to [−1,1] . Together\nwith the canonical geometry, these dimensionless amplitudes form the common input interface for multi-source learning.\nModality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile represen",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+          "source": "arxiv_pdf",
+          "excerpt": "Modality-specific tokenizers and a shared Haptic Transformer.Sensor-specific parameters are confined to shallow\nprojections at the boundaries of the network. We use three tokenizers, one each for magnetic, piezoresistive, and\nvisuotactile sensing. Each is a two-layer MLP that embeds two consecutive frames of a single valid taxel, six numbers in\nall, into one token, so tokenization preserves the spatial granularity of the sensor and a clip ofT frames yieldsL=NT/2\ntokens. The tokens then enter the Haptic Transformer (HaT), a Transformer encoder shared across all sources that\nincorporates time, finger identity, and canonical position through the five-axis RoPE above. The tokenizers extract\nshallow features from heterogeneous measurements, while successive HaT layers learn shared tactile representations at\nincreasing levels of abstraction. For sensing groupg, we denote the tokenizer together with HaT byE(g)\nθ . The predictor\nP (g)\nϕ follows the same pattern: group-specific input and output projections around a shared prediction Transformer, with\nthe same five-dimensional positional encoding. Predictions and targets are\nˆz=P (g)\nϕ\n\u0010\nE(g)",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 6,
+          "page_end": 6,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "compares this choice against signal-space reconstruction. Making the scheme work across sensors requires a token",
+      "display_title_ko": "공통 주소는 물리 설정을 숨기지 않는다"
+    },
+    {
+      "title": "희소 입력에 맞춘 예측 과제",
+      "body_ko": "가린 위치의 잠재 특징을 예측하려면 주변에 남은 관측이 목표를 설명할 수 있어야 한다. 촉각에서는 대부분의 위치가 접촉하지 않으므로 무작위로 많이 가리면 유효한 접촉 증거가 모두 사라질 가능성이 높다. 마스킹 비율을 준비 단계에서 올리는 것은 이런 예측 불가능한 입력을 초기에 줄이기 위한 장치다. 시간 전체를 같은 공간 마스크로 묶는 것은 옆 시점 복사라는 쉬운 해를 막는다. 목표 특징도 이동 평균으로 변하므로 학습 손실 곡선의 모양을 원시 신호 복원 손실과 직접 비교할 수 없다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "Masking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask throughout the clip, so that M\ncontains every token of a masked taxel. The\ncontext encoder therefore cannot read a masked\ntaxel’s response at another time step and must infer\nit from the surrounding taxels and their temporal\nevolution. The final masking ratio is 80% of valid\ntaxels. Tactile signals are sparse, however, and\nthis ratio cannot be applied from the first step. If\ncontact involvesk taxels and masking is uniform,\nall k are hidden with probability about 0.8k, so\nfor the few taxels a fingertip typically presses on,\na large share of clips present the predictor with a\ncontext that contains no contact at all, while its\ntargets, computed from the full clip, do. The loss\nis then dominated by targets that are unpredictable\nfrom the input, and in practice we observe gradient\nexplosions and unstable optimization. We therefore warm up the ratio (Fig. 4): it increases linearly from 40% to 80%\nover the first 300 optimizer steps and stays fixed thereafter. The warm-up spans a negligible fraction of training (we\npretrain LingBot-Touch fo",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+          "source": "arxiv_pdf",
+          "excerpt": "The context loss aligns predictions at visible positions with targets computed from the complete clip, encouraging the\npreservation of observed contact information. The loss is averaged over sampled clips. Gradients update the online\ntokenizers, HaT, and predictor, including the learnable mask tokens parameterized by ϕ. The target tokenizers and\nencoder are updated exclusively through an EMA of their online counterparts. For downstream tasks, we freeze the\npretrained EMA target tokenizers and encoder. Each input is routed to the appropriate tokenizer branch according\nto its sensor type and processed by the shared HaT backbone. Token features from four selected HaT layers are\nindividually layer-normalized and concatenated along the feature dimension, providing representations at multiple\ndepths for task-specific probes and control policies.\nFigure 4.Spatial mask-ratio warm-up.The masking ratio increases\nlinearly from 40% to 80% over the first 300 training steps, then remains\nfixed. Red and green denote masked and visible taxels.\nMasking and mask warm-up.We randomly select\nvalid taxels for masking and extend the same\nspatial mask thro",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "Training step",
+          "source": "arxiv_pdf",
+          "excerpt": "Because the three losses live in different spaces, we compare the representations only through probing.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 12,
+          "page_end": 12,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "Targets and objective.Following the multi-level supervision of V-JEPA 2.1 [ 20], the target encoder processes the",
+      "display_title_ko": "희소 입력에 맞춘 예측 과제"
+    },
+    {
+      "title": "좌표를 외우는 지름길 막기",
+      "body_ko": "공통 좌표를 사용해도 학습 중 본 센서 배치가 소수라면 신경망은 그 좌표 집합을 외울 수 있다. 자료 증강은 같은 상호작용을 다른 공간 밀도나 조금 달라진 위치로 보여 주어 이런 의존을 줄인다. 위치 교란은 문맥과 목표에서 같은 방식으로 적용하고 신호의 시간 순서는 유지한다. 이 구분은 중요하다. 측정값을 임의로 다른 위치에 옮기는 것과 위치 부호화만 일관되게 조금 바꾸는 것은 같은 증강이 아니다. 새 센서 평가가 이런 설계의 효과를 확인하는 한 축이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+          "source": "arxiv_pdf",
+          "excerpt": "Taxel position perturbation.To discourage shortcuts based on exact coordinate templates, we perturb canonical taxel\npositions by offsets bounded by local spacing:\np′\ni =p i +δi,∥δ i∥2≤0.5d i,(5)\nwhere pi is the canonical coordinate of Eq. (1) anddi is the distance from taxel i to its nearest other valid taxel on\nthe same finger. The bound scales with local sampling density and keeps every displacement inside the taxel’s own\nneighborhood. Offsets are resampled for each training clip and shared by a taxel across all temporal windows and across\nthe context and target branches, so both branches see the same geometry and the target stays consistent with the context.\nThe perturbed coordinates replace pi in the address, giving a′\ni = (ti,fi,p′\ni). The response sequence and its temporal\ncorrespondence are untouched; only the positional encoding sees a nearby but different layout. We report the data\naugmentation ablations in Tab. 1. These results show that data augmentation substantially improves LingBot-Touch’s\nperformance on downstream tactile understanding tasks.\n4 Experiments: Probing the Tactile Representation\nThis section asks whether ",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+          "source": "arxiv_pdf",
+          "excerpt": "XHand1 inputs follow the\nsame processing pipeline as other magnetic sources: taxel positions are mapped into the canonical fingertip space using\nthe sensor geometry (Sec. 3.2), and the readings are processed by the magnetic tokenizer. No tokenizer or encoder\nparameters are updated to accommodate the new sensor.\nModels.We pretrain two sizes of the Haptic Transformer: LingBot-Touch-Tiny and LingBot-Touch-Small, with\n5.46M and 21.76M parameters, respectively. Both use 12 Transformer layers, with embedding dimensions of 192 and\n384, respectively. Parameter counts include the tokenizers and shared HaT backbone, excluding the pretraining predictor\nand downstream task heads. Unless stated otherwise, results in this section use LingBot-Touch-Small pretrained on\nthe full dataset.\n8",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 8,
+          "page_end": 8,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 7,
+      "section_title": "all taxels on the remaining fingers; lower-resolution views are obtained by resampling the native measurements. For",
+      "display_title_ko": "좌표를 외우는 지름길 막기"
+    },
+    {
+      "title": "센서 혼합은 조건부 이득이다",
+      "body_ko": "자기 센서의 자료 양을 고정한 상태에서 다른 센서 자료를 추가하면 여러 탐침 과제가 좋아진다. 그러나 총 자료 예산을 같게 고정하면 자기 센서만 충분히 본 모델이 공간 정밀도에서 앞서는 경우가 많다. 두 결과는 모순이 아니라 비교에서 고정한 자원이 다르다는 뜻이다. 또한 작은 모델은 더 많은 자료를 모두 흡수하지 못해 포화될 수 있다. 자료 혼합·모델 크기·대상 센서의 정밀도 요구를 함께 봐야 논문의 확장 주장을 제대로 해석할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Which hours, at fixed total budget.We then give each single-source model 1,000 hours of its own sensor and compare\nagainst the same 1,000-hour mixture, in which visuotactile and magnetic data make up 33% and 23% (Fig. 8, bottom).\nNow the single-source model wins on its own sensor on seven of eight pairs: by a wide margin on the spatial tasks\n(contact center 0.34 versus 0.68 mm for visuotactile, 0.33 versus 1.12 mm for magnetic) and by little on temporal\nprediction, where the multi-source model is in fact better for visuotactile (1.49 versus 1.67 N). The two settings say the\nsame thing from opposite sides. Force and dynamics transfer across transducers, so hours from another sensor substitute\nfor a sensor’s own when those are scarce. Spatial precision depends on seeing a sensor’s own layout at its own resolution,\nso at a fixed budget pooling costs some of it, in exchange for one encoder that serves three sensor families.\nThe sensor that contributed nothing.XHand1 appears in none of these corpora, yet it benefits from every knob. Its\nprobing curves follow the Sharpa Wave curves in shape as hours increase, for both model sizes (Fig. 7,",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+          "source": "arxiv_pdf",
+          "excerpt": "Tiny tracks the same curve to about 4K hours and then flattens, and at 5K hours its retrieval recall drops on both hands.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 11,
+          "page_end": 11,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 10,
+      "section_title": "Single-source LingBot-T ouch (Visuotactile)",
+      "display_title_ko": "센서 혼합은 조건부 이득이다"
+    },
+    {
+      "title": "고정 인코더와 학습되는 정책 경계",
+      "body_ko": "로봇 정책에 붙는 촉각 인코더는 고정돼 있지만 그 출력을 모으는 읽기 모듈과 정책 조건 연결은 학습된다. 따라서 전체 제어기가 사전학습 상태로 곧바로 새 과제를 수행하는 평가가 아니다. 실험은 같은 시연 자료에서 원시 촉각과 표현 토큰을 비교하여 입력의 질을 분리하려 한다. 시각으로 접촉이 가려지는 과제에서 이득이 큰 이유도 접촉 정보를 정책이 읽기 쉬운 형태로 제공한다는 관점으로 이해할 수 있다. 개별 실패가 남으므로 평균을 모든 과제의 개선으로 바꾸면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Integration.On the real robots a frozen LingBot-Touch-Tiny encoder, 5.46M parameters, encodes 16-frame tactile\nwindows sampled at 30 Hz for each active hand. Trainable cross-attention readouts aggregate its outputs into 40 tokens\nper hand, which are linearly projected to each policy’s conditioning dimension and enter the policy as an additional\nconditioning input beside vision and proprioception. The encoder adds 0.16%, 0.15%, and 0.13% to the parameter counts\nof T-Rex,π0.5, and LingBot-VLA. In simulation, the same frozen encoder processes eight-frame tactile windows, and\ntrainable cross-attention readouts compress its tokens into features concatenated with non-tactile observations as policy\ninputs (Sec. C.3).\nReal-world protocol.We post-train four policies, Diffusion Policy as an imitation-learning baseline and π0.5, LingBot-\nVLA, and T-Rex as VLA baselines [8, 10, 21, 31], in three configurations each: the original policy without tactile input,\nthe policy with the raw tactile signal added, and the policy with LingBot-Touch tokens added. All three see the same\ndemonstrations, 200 episodes per task and 500 for tasks that need both h",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+          "source": "arxiv_pdf",
+          "excerpt": "Across policies.Averaged over the 26 tasks, LingBot-Touch tokens raise the success rate of Diffusion Policy from\n21.6% to 35.6%, ofπ0.5 from 48.1% to 69.9%, of LingBot-VLA from 48.3% to 73.1%, and of T-Rex from 45.4% to\n68.6%: gains of 13.9, 21.8, 24.8, and 23.2 percentage points for well under a fifth of a percent in parameters. The gain is\nnot confined to a few tasks. LingBot-Touch is the best of the three configurations in 89 of the 104 task-policy pairs\nand at or above the original policy in 99 of them.\n15",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 15,
+          "page_end": 15,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Table 2.Real-robot success rates on Sharpa Wave and XHand1.Success rates are reported in percent over 20 trials per task. For",
+          "source": "arxiv_pdf",
+          "excerpt": "LingBot-Touch is not uniformly better: it falls below the raw-signal configuration in 9 of the 104 pairs, five of them for Diffusion Policy, and below the original policy in 5.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 16,
+          "page_end": 16,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 14,
+      "section_title": "5 Experiments: Robot Learning with Frozen Tactile Tokens",
+      "display_title_ko": "고정 인코더와 학습되는 정책 경계"
+    },
+    {
+      "title": "손끝 범위와 새로운 센서의 한계",
+      "body_ko": "결론은 여러 측정 원리의 접촉 정보를 공유할 수 있음을 강조하지만 범위를 명시한다. 정전용량 센서는 자료 품질 문제로 사전학습에 없고, 기하 정렬과 자료 배치가 손끝에 집중되어 있다. 손바닥이나 손가락의 다른 부위는 같은 표현으로 충분히 다뤄졌다고 말할 수 없다. 더욱 다양한 손 형태와 실험이 필요하다는 한계는 실제 적용에서 중요한 조건이다. 공통 표현의 가능성을 보여 준 성과와 모든 촉각 하드웨어를 지원하는 완성된 인터페이스는 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "+Ours",
+          "source": "arxiv_pdf",
+          "excerpt": "Limitations.First, real-world and simulation experiments need to be conducted using a wider variety of hand\nembodiments. Second, sensor coverage can be extended further. Capacitive sensors are currently absent from\npretraining because the capacitive recordings available to us did not meet our quality requirements. Finally, the\ncanonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the\nfingers underrepresented. Extending layout coverage from the fingertips to the whole hand is an important next step.\n19",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "+Ours",
+          "source": "arxiv_pdf",
+          "excerpt": "the canonical geometry and pretraining layouts focus on the fingertips, leaving contacts on the palm and elsewhere along the fingers underrepresented.",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 19,
+          "page_end": 19,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 18,
+      "section_title": "+Ours",
+      "display_title_ko": "손끝 범위와 새로운 센서의 한계"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "고유감각",
+      "explanation_ko": "로봇이 자신의 관절 위치나 움직임 같은 내부 상태를 측정하는 입력이다. 외부 물체의 접촉을 직접 읽는 촉각과 보완 관계에 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "탐침 평가",
+      "explanation_ko": "표현을 고정하고 작은 읽기 모델로 특정 정보를 복원하는 시험이다. 표현의 유용성을 살피지만 제어 행동 전체의 성공을 대신하지 않는다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "목표 인코더의 이동 평균",
+      "explanation_ko": "온라인 학습 모델의 가중치를 천천히 따라가도록 갱신한 목표 모델이다. 새 학습 목표가 매번 급격히 바뀌는 것을 완화하려는 장치다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "재학습 없이 새 센서로 이전하면 보정도 필요 없나?",
+      "answer_ko": "아니다. 센서 기하와 응답 범위를 공통 입력에 맞추는 준비는 필요하다. 가중치 재학습과 물리 인터페이스 설정은 다른 작업이다."
+    },
+    {
+      "question_ko": "자료를 섞으면 항상 대상 센서 성능이 좋아지나?",
+      "answer_ko": "총량을 늘리는 비교와 같은 총량을 나누는 비교를 구분해야 한다. 원문은 후자에서 공간 정밀도의 손해도 보고한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "geometry-normalized-tactile-latent-prediction",
+      "name": "Geometry-normalized tactile latent prediction",
+      "reason_ko": "센서별 물리 준비와 학습된 공통 접촉 표현의 역할을 분리하여 새 하드웨어 이전의 조건을 이해한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "실제 로봇 조작과 시뮬레이션 실험을 독립 재현하지 않았다.",
+    "공개 코드·체크포인트의 링크가 원문에 있지만 배포 파일을 내려받아 실행하지 않았다.",
+    "본문의 전체 자료 설명과 표의 일부 사전학습 규모를 구분했으며 서로 다른 실험 수치를 합치지 않았다.",
+    "PDF에서 추출한 페이지 단위 제목은 실제 논문 절 제목과 다를 수 있어 해설에는 별도 한국어 제목과 페이지 근거를 사용한다."
+  ]
+}

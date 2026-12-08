@@ -1,0 +1,660 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.04894",
+  "document_sha256": "bfda332ea6fb53bcdd8a2ca4d296636dab86aeeab71d2c63d102d33e2d976e35",
+  "analysis_sha256": "acdbcac3aceb8780dfe8ddccc2d2dfac31579ea566ccf2521465e88204a1ce2d",
+  "paper_card_sha256": "cf7781ed3beeb57806c47fef625cd5eb0a0cdad3e315e49332eb762bcee902d9",
+  "concept_catalog_sha256": "1c951c83b16a2e940c1eb53bf44c77d5ca873a9a69dc83d7f3ced0c1cbb5e64b",
+  "paper_type": "system",
+  "intended_audience": "검색 에이전트의 평가와 시각 근거 관리를 배우려는 개발자",
+  "assumed_prerequisites": [
+    "이미지 이해와 웹 검색",
+    "완전 정답과 부분 정답의 차이"
+  ],
+  "quick_read": {
+    "title": "검색을 했다고 해결한 것은 아니다",
+    "body_ko": "이 연구는 이미지를 보고 대상 이름 하나를 알아맞히는 능력보다 여러 대상을 끝까지 연결하는 능력을 물어. 중간에 찾은 사진이 어느 물체의 것인지, 그 물체의 속성이 현재 조건을 만족하는지, 마지막 목록에서 빠진 대상은 없는지를 함께 관리해야 해. 검색 결과가 풍부해도 이런 연결을 놓치면 최종 답은 틀릴 수 있어. 완전 정답 점수와 부분 결과 점수를 분리한 이유도 여기에 있어. 일부 물체를 잘 찾은 시스템과 전체 요구를 정확히 끝낸 시스템을 같은 성공으로 취급하지 않으려는 거야. 이 차이를 이해하면 모델 순위보다 실패의 구조를 먼저 읽을 수 있어.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 7,
+        "section_title": "3.1 Task Definition and Taxonomy",
+        "source": "arxiv_html",
+        "excerpt": "In VisSearch-Bench, we define visual context as the visual information involved in a task and its connections to object identities, external facts, and search targets. This information may come from input images or from images and webpages found during search. It includes object appearance and local features, as well as the order, positions, and connections of objects. Visual context management refers to organizing, connecting, and using this information to solve a task. This includes checking objects, comparing candidates, filtering results, and combining findings across steps. Based on these requirements, we organize VisSearch-Bench into five task categories. Each category emphasizes a main search requirement. Figure 4 : Domain taxonomy and composition of VisSearch-Bench. The inner ring shows seven primary domains, and the outer ring shows 25 secondary domains. Arc area is proportional to the number of tasks in the 204-question benchmark. The right panel expands the full taxonomy and reports the task count within each category. 1) Set-wise Visual Search. These tasks involve a clear",
+        "line_start": 752,
+        "line_end": 830,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      },
+      {
+        "section_order": 9,
+        "section_title": "3.3 Evaluation Protocol and Metrics",
+        "source": "arxiv_html",
+        "excerpt": "Final-answer accuracy cannot show whether an error comes from the wrong search\nspace, a missed visual candidate, or incorrect evidence\naggregation ( Wu et al., 2026a ) . We therefore also report Process Score (PS) . It measures the correctness and completeness of\nindividual results and answers to subquestions, using the scoring rules defined\nfor each task. Each task i i has m i m_{i} labeled critical states, which all systems report before the\nfinal answer. Let [ m i ] = { 1 , … , m i } [m_{i}]=\\{1,\\ldots,m_{i}\\} index these states. We define the\nset of correctly recovered states as ℛ i = { j ∈ [ m i ] | g ^ i ​ j ≡ τ i ​ j g i ​ j } , \\displaystyle\\mathcal{R}_{i}=\\left\\{j\\in[m_{i}]\\;\\middle|\\;\\hat{g}_{ij}\\equiv_{\\tau_{ij}}g_{ij}\\right\\}, (4) PS = 1 N ​ ∑ i = 1 N | ℛ i | m i . \\displaystyle\\mathrm{PS}=\\frac{1}{N}\\sum_{i=1}^{N}\\frac{|\\mathcal{R}_{i}|}{m_{i}}. (5) Here, g ^ i ​ j ≡ τ i ​ j g i ​ j \\hat{g}_{ij}\\equiv_{\\tau_{ij}}g_{ij} means that predicted state j j matches its reference under the corresponding rule. States are aligned by field labels, and different names for the same en",
+        "line_start": 977,
+        "line_end": 1999,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "시각 문맥과 근거 연결",
+      "body_ko": "시각 문맥은 사진 한 장의 내용만 뜻하지 않아. 이미지 속 물체의 위치와 순서, 다른 이미지에서 발견한 같은 대상, 웹에서 얻은 이름과 사실 사이의 연결까지 포함해. 학습용 예시로 박물관 사진에서 작품을 찾아 전시 이력을 비교한다면, 작품의 외형과 이름을 연결하고 그 이름으로 찾은 기록이 같은 작품의 기록인지 다시 확인해야 해. 검색어가 비슷하다는 사실은 같은 대상이라는 증거가 아니야. 최종 목록을 만들기 전에는 대상별로 어느 이미지와 어느 문서가 판단을 지지하는지 추적할 수 있어야 해. 이렇게 관계를 보존하는 일이 단순한 정보 수집과 구별돼.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "왜 어려운 검색을 따로 만들까",
+      "body_ko": "기존의 일부 과제는 처음 이미지에서 대상을 식별한 뒤 일반 텍스트 검색처럼 진행할 수 있어. 이 경우 이미지 정보를 여러 번 비교하고 결합하는 능력이 낮아도 높은 점수를 받을 수 있지. 저자들은 외형의 세부 차이와 위치 관계가 실제 정답을 바꾸는 과제를 만들고, 핵심 시각 근거를 생략한 지름길이 있는지 검사해. 목적은 모든 검색을 일부러 복잡하게 만드는 것이 아니라 평가하려는 능력이 과제에 반드시 필요하도록 하는 거야. 다만 이렇게 선별한 어려운 과제의 분포가 일상적인 모든 검색 업무를 대표하지는 않으므로 낮은 점수를 일반 검색 능력 전체의 실패로 확대하면 안 돼.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Some search tasks use images mainly to identify an initial\nentity, then rely on text retrieval. These tasks offer limited insight into how\nagents connect information across images, objects, and search steps. We therefore\nfocus on visual context management . This involves organizing and using\nvisual information and linking it to other findings during search.\nVisually intensive tasks require agents to\ncombine object appearance, local details, or spatial relations with external\ninformation.\n\nWe introduce VisSearch-Bench , with 204 human-written tasks across\n7 main domains and 25 subdomains. It covers Set-wise Visual Search, Sequential Visual Search,\nHybrid Wide–Deep Search, Competitive Visual Disambiguation, and\nVisual-Structure-Guided Search. Each task provides a reference answer, traceable\nevidence, and scoring rules. Accuracy measures complete task success,\nwhile Process Score measures the correctness and completeness of\nindividual results and subquestion answers. Across 16 multimodal models, the\nbest system fully solves only 26.47% of tasks, even with search tools. These\nresults hig",
+          "line_start": 279,
+          "line_end": 308,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.2 Dataset Construction",
+          "source": "arxiv_html",
+          "excerpt": "discard tasks that bypass critical visual evidence or allow a shorter\nunintended path. Human reviewers inspect every retained task.",
+          "line_start": 831,
+          "line_end": 976,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "캡션은 이미지의 완전한 대체가 아니다",
+      "body_ko": "캡션은 이미지를 문장으로 설명한 것이므로 정보를 압축하고 읽기 쉽게 만들 수 있어. 하지만 어떤 특징이 나중에 중요해질지 모르는 상태에서 만든 일반 설명은 작은 무늬나 부품 차이를 생략할 수 있어. 본문의 제거 실험은 초기 이미지를 유지한 상태에서 검색된 이미지를 직접 보거나 설명으로 받거나 텍스트 검색만 사용하는 조건을 비교해. 따라서 캡션 조건을 이미지 정보가 전혀 없는 조건으로 해석하면 틀려. 캡션을 만드는 추가 계산도 존재하므로 동일한 비용에서 순수하게 표현 형식만 바꾼 실험으로 단정해서는 안 돼. 정보 압축의 이점과 세부 손실이 함께 작용하는 비교야.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4.3 Ablation Studies",
+          "source": "arxiv_html",
+          "excerpt": "To study the role of different information sources, we compare four\nsettings. Direct Answer receives only the question and its initial\nimages, without external tools. The other three settings use ReAct and\nretain the same initial images. Text provides web search and\nwebpage reading. Caption also provides image search and reverse\nimage search. It uses separate calls to the same vision model to generate\ngeneral descriptions of retrieved images. This retains visual information\nextraction but adds computation. Full allows the agent to inspect\nretrieved images directly and use image cropping.\nTable 5 shows that Full achieves the\nhighest accuracy and Process Score for all three models. Table 6 shows how gains and losses on different\ntasks partly offset each other. Switching from Full to Caption loses\n8 correct answers for Qwen3.6-35B-A3B, 10 for Qwen3.5-397B-A17B, and\n20 for DeepSeek-V4.1-Flash. Caption also correctly answers 6, 8, and\n13 tasks that Full fails, respectively. For tasks with demanding visual\ncontext, the additional description step may reduce the burden of\norganizing image i",
+          "line_start": 2202,
+          "line_end": 2414,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "완전성 자체를 평가하기",
+      "body_ko": "최종 정답은 필요한 항목을 모두 포함하면서 불필요한 항목을 넣지 않아야 해. 순서가 없는 집합은 중복과 순서를 정리해서 비교하지만 순서가 의미 있는 답은 순서를 유지해. 한편 과정 점수는 정해 둔 핵심 상태를 얼마나 정확히 회복했는지 측정해. 실제 내부 사고 과정을 직접 읽거나 올바른 검색 순서를 강요하는 점수가 아니야. 서로 다른 경로로 탐색해도 같은 핵심 상태를 회복하면 같은 점수를 받을 수 있어. 이 정의는 경로의 다양성을 허용하면서도 누락과 잘못된 연결을 분석하게 해 주며, 최종 답만 보고 실패 원인을 추측하는 문제를 줄여.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 Evaluation Protocol and Metrics",
+          "source": "arxiv_html",
+          "excerpt": "Our primary metric is Accuracy (Acc.) . For task i i , let y i y_{i} , y ^ i \\hat{y}_{i} , and σ i \\sigma_{i} denote the reference answer, the predicted\nanswer, and the required answer format. We define a i = 𝕀 [ ℰ σ i ( y ^ i , y i ) = 1 ] , \\displaystyle a_{i}=\\mathbb{I}\\!\\left[\\mathcal{E}_{\\sigma_{i}}(\\hat{y}_{i},y_{i})=1\\right], (2) Acc = 1 N ​ ∑ i = 1 N a i . \\displaystyle\\mathrm{Acc}=\\frac{1}{N}\\sum_{i=1}^{N}a_{i}. (3) where ℰ σ i \\mathcal{E}_{\\sigma_{i}} compares parsed answers under predefined,\ntask-specific rules. It normalizes entity aliases. For unordered sets, it\nremoves duplicates and ignores order. For ordered sequences, it preserves\norder. A task is correct only if the prediction contains all and only the\nrequired content. Model / Backbone Accuracy (Acc., %) Process Score (%) Avg. Cult. Soc. Geo. Life Sci. Tech. Bus. Avg. Cult. Soc. Geo. Life Sci. Tech. Bus. Open-source Models Qwen3.6-35B-A3B 0.98 0.00 0.00 0.00 5.56 0.00 0.00 0.00 9.55 4.19 10.50 9.94 17.48 12.17 6.46 2.92 Qwen3.6-27B 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 5.53 3.22 9.79 6.02 8.46 4.15 2.29 7.02 Qwen",
+          "line_start": 977,
+          "line_end": 1999,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 Evaluation Protocol and Metrics",
+          "source": "arxiv_html",
+          "excerpt": "Different search paths receive the same score if they recover the same critical states. Direct uses no tools but reports the same structured states and is scored in the same way. All tables report both metrics as percentages. Model / Backbone Avg. (204) Set-wise Visual Search (68) Sequential Visual Search (34) Hybrid Wide–Deep Search (34) Competitive Visual Disambiguation (34) Visual-Structure- Guided Search (34) Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Open-source Models Qwen3.6-35B-A3B 0.98 9.55 0.00 10.79 0.00 6.40 0.00 5.42 0.00 0.00 5.88 23.94 Qwen3.6-27B 0.00 5.53 0.00 7.94 0.00 5.44 0.00 1.53 0.00 0.00 0.00 10.31 Qwen3.5-397B-A17B 1.96 12.72 0.00 13.77 0.00 10.48 0.00 11.12 0.00 0.00 11.76 27.17 GLM-4.6V 0.49 9.24 0.00 6.94 0.00 5.29 0.00 10.74 0.00 0.00 2.94 25.53 MiniMax-M3 2.45 9.71 0.00 7.18 0.00 7.38 2.94 4.89 0.00 0.00 11.76 31.61 Qwen3-VL-235B-A22B-Thinking 1.47 11.37 0.00 13.21 0.00 7.28 0.00 7.22 0.00 0.00 8.82 27.27 Qwen3-VL-8B-Instruct 0.49 5.83 0.00 7.15 0.00 2.85 0.00 4.07 0.00 0.00 2.94 13.7",
+          "line_start": 977,
+          "line_end": 1999,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "대상과 사실의 연결을 먼저 고정하기",
+      "body_ko": "문제를 쓰기 전에 공개 자료에서 대상 집합과 이미지 연결, 확인 가능한 사실을 먼저 정해. 이 순서가 필요한 이유는 모델이 우연히 찾은 결과를 정답처럼 받아들이는 순환을 피하려는 거야. 그다음 대상과 이미지, 속성을 근거 구조로 묶고 필요한 중간 노드를 가린 질문을 만들어. 이미 답을 알고 있는 작성자가 임의로 난도를 조절할 위험은 여전히 있으므로 공개 근거와 재계산 가능한 답을 함께 남기는 것이 중요해. 자료 선택이 곧 평가 분포를 결정한다는 점도 기억해야 해. 검색 과제라는 이유만으로 평가 대상이 자동으로 객관적이 되는 것은 아니야.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Dataset Construction",
+          "source": "arxiv_html",
+          "excerpt": "Annotators first select public sources that provide a bounded entity set,\nreliable entity-image links, and independently verifiable factual fields. We\nfix these sources before question writing. The reference answer therefore does\nnot depend on model search results or subjective judgments. Annotators then\norganize the entities, images, factual fields, and candidate sets into a\ntraceable evidence structure. They apply the structural constraints of one\ntask family from Section 3.1 and write a question that hides the intermediate\nnodes and final answer. Automated checks verify source accessibility, field\ncompleteness, set coverage, answer recomputation, and possible shortcuts. We\ndiscard tasks that bypass critical visual evidence or allow a shorter\nunintended path. Human reviewers inspect every retained task.",
+          "line_start": 831,
+          "line_end": 976,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "과제 구조를 구분하기",
+      "body_ko": "집합형 과제는 빠짐없이 여러 대상을 확인해야 하고, 순차형 과제는 앞 단계 결과가 다음 검색을 결정해. 혼합형은 이 둘이 맞물리므로 잘못된 초기 범위가 뒤의 모든 검색을 바꿀 수 있어. 경쟁적 구별은 비슷한 물체의 작은 차이를 보고 정체를 검증하는 것이고 구조 기반 과제는 위치나 순서가 검색 경로를 정해. 이런 구분은 같은 최종 실패라도 필요한 개선이 다름을 드러내. 하나는 대상 누락을 막는 장부가 필요하고 다른 하나는 세부 이미지 비교가 필요할 수 있어. 분류 이름 자체보다 어떤 의존성이 정답에 영향을 주는지를 읽는 것이 핵심이야.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Task Definition and Taxonomy",
+          "source": "arxiv_html",
+          "excerpt": "1) Set-wise Visual Search. These tasks involve a clearly defined\nset of objects. The set may come from a catalog specified in the question or\nconsist of objects shown in the input images. For each object, the agent\ngathers and checks visual information. It then combines this information with\nrelevant facts to filter, compare, or summarize the results. The main challenge\nis to cover all required objects and correctly link the information for each\none. Individual judgments must also remain consistent with the final summary. 2) Sequential Visual Search. These tasks involve multiple search\nsteps that depend on one another. An object, visual clue, or fact found in one\nstep guides later searches. For example, an agent may first identify an\nartwork in an image, then find records about its artist, collection, or\nexhibitions. Different steps may involve image understanding or text search.\nThe focus is on correctly connecting the information found across steps to\nproduce the required answer. 3) Hybrid Wide–Deep Search. These tasks combine sequential search\nwith search over a set of objects. Ea",
+          "line_start": 752,
+          "line_end": 830,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1 Task Definition and Taxonomy",
+          "source": "arxiv_html",
+          "excerpt": "3) Hybrid Wide–Deep Search. These tasks combine sequential search\nwith search over a set of objects. Earlier findings can define the candidate\nset to be checked. Filtering this set can then determine the target of the\nnext stage. For example, an agent may start from one work and identify its\naward and year. It then examines images of works from the same award cycle\nand selects those that meet the given conditions. Further searches gather\ninformation about the selected works. The main challenge is to correctly\nconnect the search scope, individual judgments, and later targets across stages. 4) Competitive Visual Disambiguation. These tasks focus on visual\ntargets that are easily confused with other objects. Candidates may look\nsimilar overall but differ in local shapes, textures, markings, or individual\nparts. The agent compares the input image with retrieved images, descriptions,\nand source records to verify the target’s identity. These tasks assess the\naccuracy of visual detail matching and identity verification. 5) Visual-Structure-Guided Search. These tasks use object order, spatia",
+          "line_start": 752,
+          "line_end": 830,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "제한된 도구 예산 안에서 찾기",
+      "body_ko": "검색 에이전트는 웹 검색과 페이지 읽기, 이미지 검색과 역검색, 자르기 도구를 사용해. 이미지를 자르면 작은 특징을 더 잘 볼 수 있지만 그 결과도 이미지 예산을 차지해. 검색 라운드와 도구 호출 수에 제한을 두고 한도에 도달하면 현재 근거로 최종 답을 내게 해. 이 설정은 무한히 자료를 모아 언젠가 맞히는 능력 대신 제한된 운영 조건에서의 완수 능력을 측정해. 다만 예산이 모델마다 똑같이 유리하지는 않을 수 있으므로 결과는 이 도구 구성과 한도 아래의 성능으로 읽어야 해. 더 많이 호출한 모델이 더 잘했다는 단순한 관계도 보장되지 않아.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "Tools and inference limits.",
+          "source": "arxiv_html",
+          "excerpt": "All ReAct agents have access to five evidence tools: web search, webpage\nreading, text-based image search, reverse image search, and image cropping.\nEach web, image, or reverse-image search returns up to five results.\nRetrieved webpage text is truncated to 12,000 characters. Images shown to\nthe model have a longest side of at most 1,536 pixels. The image budget is\n20 per task, shared by initial images, retrieved images, and crops. Crops\ncan be enlarged by up to four times. Each task allows up to 30 ReAct search\nrounds and 60 evidence-tool calls, with at most four calls per round. If\neither limit is reached, one additional model call is used to submit the\nfinal answer from the available evidence.",
+          "line_start": 2136,
+          "line_end": 2151,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 17,
+          "section_title": "4.3 Ablation Studies",
+          "source": "arxiv_html",
+          "excerpt": "Models differ in their tool choices,\nsearch rounds, and runtime. More tool calls do not always correspond to\nhigher accuracy. Visual tool calls are most frequent in the first 20%\nof the search process. This stage accounts for 41.5%–69.2% of all\nvisual tool calls across models, but these tools are also used in later\nstages. This shows that agents gather and process visual information\nthroughout multiple stages of search, beyond the initial step. There is\nstill much room to improve how agents turn this information into complete\nand correct answers.",
+          "line_start": 2202,
+          "line_end": 2414,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "정답과 핵심 상태를 각각 판정하기",
+      "body_ko": "실행이 끝나면 모델이 낸 구조화된 상태와 최종 답을 미리 정의한 규칙으로 비교해. 같은 대상의 다른 이름을 허용하고 집합과 순서열을 구분해서 표기 차이가 불필요한 오답을 만들지 않도록 해. 과정 점수는 각 과제에서 맞은 상태의 비율을 구한 뒤 과제 전체에 평균해. 그래서 상태가 많은 한 과제가 단순히 항목 수만으로 전체 점수를 지배하는 방식과는 달라. 그러나 이 점수 역시 제출한 상태를 평가하는 것이므로 모델이 그 상태를 실제로 어떤 순서로 얻었는지 전부 증명하지는 않아. 행동 기록 분석과 결과 필드 채점은 구분해야 해.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 Evaluation Protocol and Metrics",
+          "source": "arxiv_html",
+          "excerpt": "States are aligned by field labels, and different names for the same entity are treated as equal. Each match counts as one correct state, so | ℛ i | / m i |\\mathcal{R}_{i}|/m_{i} is the fraction of required states recovered for task i i . We average the process scores across all tasks to obtain the overall Process Score for the benchmark. Different search paths receive the same score if they recover the same critical states. Direct uses no tools but reports the same structured states and is scored in the same way. All tables report both metrics as percentages. Model / Backbone Avg. (204) Set-wise Visual Search (68) Sequential Visual Search (34) Hybrid Wide–Deep Search (34) Competitive Visual Disambiguation (34) Visual-Structure- Guided Search (34) Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Acc. Process Score Open-source Models Qwen3.6-35B-A3B 0.98 9.55 0.00 10.79 0.00 6.40 0.00 5.42 0.00 0.00 5.88 23.94 Qwen3.6-27B 0.00 5.53 0.00 7.94 0.00 5.44 0.00 1.53 0.00 0.00 0.00 10.31 Qwen3.5-397B-A17B 1.96 12.72 0.00 13.77 0.00 10.48 0.00 11",
+          "line_start": 977,
+          "line_end": 1999,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Inference and evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "We evaluate each system once per task from a fresh context and report its first\ncomplete response as Pass@1. The question, initial images, and required\nstate-and-answer schema are identical across settings; framework-specific\ninstructions only define the corresponding tool-use protocol. Forward web and\nimage search use Serper, whereas reverse-image search uses SerpApi.\nWe use the metrics defined in Section 3.3. Accuracy (Acc.) measures whether\nthe final answer is correct. Process Score measures the correctness and\ncompleteness of individual results and answers to subquestions in the final\nresponse, using task-specific scoring rules.",
+          "line_start": 2152,
+          "line_end": 2167,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "공개 근거 구성",
+      "description_ko": "대상·이미지·사실을 연결해."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "제한된 검색",
+      "description_ko": "도구로 필요한 단서를 수집해."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "상태와 답 제출",
+      "description_ko": "핵심 결과와 최종 목록을 기록해."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "분리 채점",
+      "description_ko": "완전 성공과 부분 상태를 비교해."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 단계"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 단계"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "다음 단계"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "동일 모델의 설정 차이를 보기",
+      "body_ko": "도구 없는 직접 답변과 검색 실행기를 붙인 답변을 비교하면 외부 정보 접근이 무엇을 더했는지 볼 수 있어. 본문에서는 같은 모델에서도 실행기에 따라 결과가 달랐고 모든 모델에 가장 좋은 실행기는 없었어. 각 과제는 새로운 문맥에서 한 번 실행한 첫 완전 응답으로 평가했으므로 여러 번 시도한 최고 답을 고르는 설정이 아니야. 이것은 실제 한 번의 실행에 가까운 장점이 있지만 무작위성에 따른 변동을 충분히 추정한 반복 실험은 아니지. 따라서 작은 점수 차이의 안정성까지 확신하기보다는 전반적인 어려움과 부분 성공·전체 성공의 차이를 먼저 읽는 편이 타당해.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Inference and evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "We evaluate each system once per task from a fresh context and report its first\ncomplete response as Pass@1. The question, initial images, and required\nstate-and-answer schema are identical across settings; framework-specific\ninstructions only define the corresponding tool-use protocol. Forward web and\nimage search use Serper, whereas reverse-image search uses SerpApi.\nWe use the metrics defined in Section 3.3. Accuracy (Acc.) measures whether\nthe final answer is correct. Process Score measures the correctness and\ncompleteness of individual results and answers to subquestions in the final\nresponse, using task-specific scoring rules.",
+          "line_start": 2152,
+          "line_end": 2167,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "The effect of the framework also varies across models. For GPT-5.5 and\nQwen3.5-397B-A17B, ReAct outperforms DeerFlow on both metrics. For\nQwen3.6-35B-A3B, however, DeerFlow performs better. It achieves 10.78%\naccuracy and a Process Score of 24.26%, compared with 7.35% and 23.25%\nfor ReAct. No single framework performs best for every model tested with\nboth frameworks.",
+          "line_start": 2168,
+          "line_end": 2201,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "최고 완전 정답률",
+      "reported_value": "26.47%",
+      "condition_ko": "Kimi-K3와 ReAct를 결합한 첫 실행 결과",
+      "meaning_ko": "일부 상태를 맞힌 비율이 아니라 과제 전체를 완수한 비율이야. 이 수치만으로 모든 시각 검색 상황에서의 신뢰도를 추정할 수 없어.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "Table 3 reports the Pass@1 results on VisSearch-Bench.\nIn the Direct Answer setting, no model exceeds 6.37% accuracy. With\nsearch, ReAct with Kimi-K3 achieves the highest accuracy at 26.47%.\nReAct with GPT-5.5 reaches 25.49% accuracy and the highest Process Score\nat 49.52%. The best model therefore differs across the two metrics.\nSuccess on complete tasks does not fully align with performance on\nindividual items and subquestions. Even the system with the highest\naccuracy fully solves only about one quarter of the tasks. There is still\nmuch room to improve how models link information across images, verify\nobjects, and combine results across search steps. In the available paired experiments, both ReAct and DeerFlow improve\naccuracy and Process Score over Direct Answer. For example,\nQwen3.5-397B-A17B achieves 1.96% accuracy without tools. ReAct and\nDeerFlow raise its accuracy to 15.69% and 10.29%, respectively. Its\nProcess Score also increases from 12.72% to 32.43% with ReAct and\n28.37% with DeerFlow. Thus, search improves both complete answers and\nthe correctness and completeness of in",
+          "line_start": 2168,
+          "line_end": 2201,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "label": "최고 과정 점수",
+      "reported_value": "49.52%",
+      "condition_ko": "GPT-5.5와 ReAct의 핵심 상태 회복 평가",
+      "meaning_ko": "완전 정답률의 최고 시스템과 달라. 과정 점수가 높아도 요구한 전체 목록을 맞힌다는 뜻은 아니야.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "Table 3 reports the Pass@1 results on VisSearch-Bench.\nIn the Direct Answer setting, no model exceeds 6.37% accuracy. With\nsearch, ReAct with Kimi-K3 achieves the highest accuracy at 26.47%.\nReAct with GPT-5.5 reaches 25.49% accuracy and the highest Process Score\nat 49.52%. The best model therefore differs across the two metrics.\nSuccess on complete tasks does not fully align with performance on\nindividual items and subquestions. Even the system with the highest\naccuracy fully solves only about one quarter of the tasks. There is still\nmuch room to improve how models link information across images, verify\nobjects, and combine results across search steps. In the available paired experiments, both ReAct and DeerFlow improve\naccuracy and Process Score over Direct Answer. For example,\nQwen3.5-397B-A17B achieves 1.96% accuracy without tools. ReAct and\nDeerFlow raise its accuracy to 15.69% and 10.29%, respectively. Its\nProcess Score also increases from 12.72% to 32.43% with ReAct and\n28.37% with DeerFlow. Thus, search improves both complete answers and\nthe correctness and completeness of in",
+          "line_start": 2168,
+          "line_end": 2201,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "시각 근거 접근",
+      "prior_approach_ko": "일반 캡션은 시각 정보를 문장으로 압축하므로 필요한 세부가 빠질 수 있어.",
+      "proposed_approach_ko": "직접 이미지와 자르기 도구를 사용해 필요한 부분을 다시 확인해. 다만 개별 과제의 이득은 일률적이지 않아.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4.3 Ablation Studies",
+          "source": "arxiv_html",
+          "excerpt": "To study the role of different information sources, we compare four\nsettings. Direct Answer receives only the question and its initial\nimages, without external tools. The other three settings use ReAct and\nretain the same initial images. Text provides web search and\nwebpage reading. Caption also provides image search and reverse\nimage search. It uses separate calls to the same vision model to generate\ngeneral descriptions of retrieved images. This retains visual information\nextraction but adds computation. Full allows the agent to inspect\nretrieved images directly and use image cropping.\nTable 5 shows that Full achieves the\nhighest accuracy and Process Score for all three models. Table 6 shows how gains and losses on different\ntasks partly offset each other. Switching from Full to Caption loses\n8 correct answers for Qwen3.6-35B-A3B, 10 for Qwen3.5-397B-A17B, and\n20 for DeepSeek-V4.1-Flash. Caption also correctly answers 6, 8, and\n13 tasks that Full fails, respectively. For tasks with demanding visual\ncontext, the additional description step may reduce the burden of\norganizing image i",
+          "line_start": 2202,
+          "line_end": 2414,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자가 제시한 결론",
+    "body_ko": "저자들은 검색이 정답과 부분 결과를 개선하지만 여러 시각 대상을 검증하고 연결해 일관된 완전 답을 만드는 일은 여전히 어렵다고 정리해. 특히 집합형 과제는 일부를 제대로 찾더라도 전체 조건을 충족하지 못하는 경우가 많아. 이 벤치마크는 새 검색 알고리즘의 우위를 입증하는 논문이 아니라 그런 실패를 평가할 과제와 채점 규칙을 제공하는 연구야. 따라서 새로운 시스템이 이 점수를 높였다고 주장하려면 같은 도구와 입력 예산, 같은 답안 비교 규칙을 사용했는지 먼저 확인해야 해. 평가 틀의 기여와 향후 해결책의 효과를 구분해서 읽어야 해.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 18,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "We introduced VisSearch-Bench to evaluate visual context management in\nlong-horizon open-web search by multimodal agents. The benchmark contains\n204 human-written tasks across five task categories. These tasks examine how\nagents connect visual observations, object identities, and external information\nto compare candidates, filter results, and combine findings across steps. Each\ntask includes traceable evidence sources, a reference answer, and scoring rules.\nWe use full-answer Accuracy to measure overall task completion. Process Score\nmeasures the correctness and completeness of individual results and answers to\nsubquestions. Our evaluation covers 16 multimodal models. Search improves both\naccuracy and Process Score in the paired comparisons, but the best system still\nfully solves only 26.47% of the tasks. Model strengths also vary across task\ncategories and agent frameworks. Results on Set-wise Visual Search show a clear\ngap between obtaining partially correct results and completing an entire task.\nVerifying multiple objects and combining findings into complete, consistent\nanswers th",
+        "line_start": 2415,
+        "line_end": 2437,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex의 해석",
+    "body_ko": "내 해석으로는 이미지 검색 에이전트에 가장 필요한 상태 중 하나는 대상별 근거 장부야. 어떤 후보가 무엇 때문에 포함되거나 제외됐는지를 기록하면 최종 답을 만들 때 빠진 대상을 찾기 쉬워질 수 있어. 하지만 이 논문은 특정 장부 구현이 성능을 높인다는 실험을 하지 않았으므로 개선안은 가설로 남겨야 해. 실제 적용에서는 장부 작성 비용과 오래된 정보가 남는 문제도 함께 평가해야 해. 단순히 기억을 많이 보존하는 것이 좋은 문맥 관리를 뜻하지는 않아. 잘못 연결한 이름과 이미지를 오래 저장하면 오히려 뒤의 모든 검색을 오염시킬 수 있기 때문이야.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 7,
+        "section_title": "3.1 Task Definition and Taxonomy",
+        "source": "arxiv_html",
+        "excerpt": "Visual context management refers to organizing, connecting, and using this information to solve a task. This includes checking objects, comparing candidates, filtering results, and combining findings across steps. Based on these requirements, we organize VisSearch-Bench into five task categories. Each category emphasizes a main search requirement. Figure 4 : Domain taxonomy and composition of VisSearch-Bench. The inner ring shows seven primary domains, and the outer ring shows 25 secondary domains. Arc area is proportional to the number of tasks in the 204-question benchmark. The right panel expands the full taxonomy and reports the task count within each category. 1) Set-wise Visual Search. These tasks involve a clearly defined\nset of objects. The set may come from a catalog specified in the question or\nconsist of objects shown in the input images. For each object, the agent\ngathers and checks visual information. It then combines this information with\nrelevant facts to filter, compare, or summarize the results. The main challenge\nis to cover all required objects and correctly link t",
+        "line_start": 752,
+        "line_end": 830,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "열린 웹과 관찰 범위",
+      "body_ko": "공개 웹을 쓰는 과제는 시간이 지나면 페이지가 이동하거나 검색 순위가 바뀔 수 있어. 근거가 공개돼 있다는 사실은 영원히 동일한 입력을 얻는다는 뜻이 아니야. 이번 해설은 논문의 구성과 실험을 분석했지만 제공자별 검색 결과를 다시 수집해 변동을 측정하지 않았어. 또한 특정 모델이 완전 정답률에서 앞섰다는 사실만으로 모든 시각 능력이 더 좋다고 할 수 없어. 과정 점수와 분야별 결과가 다르기 때문이야. 운영 환경에서 사용할 때는 대상 분야와 실패 비용에 맞는 작은 별도 평가를 구성해야 하며, 이는 본문 수치의 일반화가 아니라 적용을 위한 추가 과제야.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Dataset Construction",
+          "source": "arxiv_html",
+          "excerpt": "Public Solvability\nand Auditability means that each task uses publicly retrievable evidence and\nhas verifiable critical states and a clear reference answer. Annotators first select public sources that provide a bounded entity set,\nreliable entity-image links, and independently verifiable factual fields. We\nfix these sources before question writing. The reference answer therefore does\nnot depend on model search results or subjective judgments. Annotators then\norganize the entities, images, factual fields, and candidate sets into a\ntraceable evidence structure. They apply the structural constraints of one\ntask family from Section 3.1 and write a question that hides the intermediate\nnodes and final answer. Automated checks verify source accessibility, field\ncompleteness, set coverage, answer recomputation, and possible shortcuts. We\ndiscard tasks that bypass critical visual evidence or allow a shorter\nunintended path. Human reviewers inspect every retained task.",
+          "line_start": 831,
+          "line_end": 976,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "The best model therefore differs across the two metrics.\nSuccess on complete tasks does not fully align with performance on\nindividual items and subquestions. Even the system with the highest\naccuracy fully solves only about one quarter of the tasks. There is still\nmuch room to improve how models link information across images, verify\nobjects, and combine results across search steps. In the available paired experiments, both ReAct and DeerFlow improve\naccuracy and Process Score over Direct Answer. For example,\nQwen3.5-397B-A17B achieves 1.96% accuracy without tools. ReAct and\nDeerFlow raise its accuracy to 15.69% and 10.29%, respectively. Its\nProcess Score also increases from 12.72% to 32.43% with ReAct and\n28.37% with DeerFlow. Thus, search improves both complete answers and\nthe correctness and completeness of individual results and subquestion\nanswers. The effect of the framework also varies across models. For GPT-5.5 and\nQwen3.5-397B-A17B, ReAct outperforms DeerFlow on both metrics. For\nQwen3.6-35B-A3B, however, DeerFlow performs better. It achieves 10.78%\naccuracy and a Process S",
+          "line_start": 2168,
+          "line_end": 2201,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "검색 의존성의 다섯 형태",
+      "body_ko": "이 절은 문제를 이미지의 종류보다 검색 의존성으로 분류해. 집합 검색은 모든 대상을 확인하는 완전성이 중요하고, 순차 검색은 앞서 식별한 대상이 다음 질의의 출발점이 돼. 혼합 검색은 후보 범위를 넓혔다가 조건으로 좁히는 단계를 반복해. 유사 대상 구별은 외형의 미세 차이를 확인하고, 구조 기반 검색은 이미지 안의 순서나 위치를 외부 사실과 연결해. 같은 사진을 보더라도 어떤 과제는 작은 특징이 중요하고 다른 과제는 전체 배열이 중요할 수 있어. 따라서 이미지 이해를 한 번 수행한 고정 설명으로 모든 후속 검색을 대체하기 어렵다는 문제 설정을 이해할 수 있어.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Task Definition and Taxonomy",
+          "source": "arxiv_html",
+          "excerpt": "We study search in open-web environments where visual context plays a central role. Each task provides a natural-language question q q , an optional initial image set ℐ 0 \\mathcal{I}_{0} that is empty for text-initiated tasks, and a target output format σ \\sigma . A multimodal agent interacts with the web through tools for text search, image search, reverse image search, webpage access, and image inspection. At step t t , the agent selects its next action a t + 1 a_{t+1} based on the interaction history h t = ( q , ℐ 0 , ( a 1 , o 1 ) , … , ( a t , o t ) ) h_{t}=\\bigl(q,\\mathcal{I}_{0},(a_{1},o_{1}),\\ldots,(a_{t},o_{t})\\bigr) (1) where o t o_{t} denotes the textual or visual observation returned by a tool. When the interaction ends, the agent produces a predicted answer y ^ \\hat{y} in the required format σ \\sigma . In VisSearch-Bench, we define visual context as the visual information involved in a task and its connections to object identities, external facts, and search targets. This information may come from input images or from images and webpages found during search. It includes ",
+          "line_start": 752,
+          "line_end": 830,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 7,
+      "section_title": "3.1 Task Definition and Taxonomy",
+      "display_title_ko": "검색 의존성의 다섯 형태"
+    },
+    {
+      "title": "사람이 쓰고 프로그램이 확인한 과제",
+      "body_ko": "사람이 먼저 신뢰할 수 있는 공개 출처와 대상 집합을 정하고 질문을 작성하며, 프로그램은 접근 가능성·필드 완전성·집합 범위와 답 재계산을 확인해. 시각 정보를 생략하는 지름길이 있으면 과제를 제외하고 남은 문제는 사람이 다시 검토해. 이것은 자동 검사만으로 좋은 벤치마크가 완성된다는 뜻이 아니야. 어떤 시각 단서가 본질적인지 판단하는 과정에는 작성자와 검토자의 선택이 들어가. 반대로 사람이 썼다는 사실만으로 오류가 없다고 할 수도 없어. 공개된 근거와 채점 규칙은 이러한 선택을 다른 연구자가 검토할 수 있게 하는 장치로 읽어야 해.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Dataset Construction",
+          "source": "arxiv_html",
+          "excerpt": "Figure 3 summarizes our human-led construction\nprocess with program-assisted verification. The process follows three\nprinciples. Visual Indispensability means that critical visual\nevidence cannot be replaced by the question text, webpage titles, captions,\nOCR, or model knowledge. Visual Evidence Integration means that tasks\nrequire agents to connect visual observations with object identities and external\ninformation. Agents use these connections to guide searches, compare candidates,\nfilter objects, or combine results across steps. Public Solvability\nand Auditability means that each task uses publicly retrievable evidence and\nhas verifiable critical states and a clear reference answer. Annotators first select public sources that provide a bounded entity set,\nreliable entity-image links, and independently verifiable factual fields. We\nfix these sources before question writing. The reference answer therefore does\nnot depend on model search results or subjective judgments. Annotators then\norganize the entities, images, factual fields, and candidate sets into a\ntraceable evidence structu",
+          "line_start": 831,
+          "line_end": 976,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "3.2 Dataset Construction",
+      "display_title_ko": "사람이 쓰고 프로그램이 확인한 과제"
+    },
+    {
+      "title": "과정 점수라는 이름의 정확한 뜻",
+      "body_ko": "과정 점수는 모델의 숨은 생각을 평가하지 않고 답변에 보고된 핵심 중간 상태를 채점해. 필드 이름으로 상태를 맞추고 동일 대상의 별칭을 정규화하며, 맞은 상태의 비율을 과제마다 계산해 평균해. 최종 정답은 요구한 내용이 빠짐없이 정확해야 하므로 부분 상태 점수보다 훨씬 엄격할 수 있어. 서로 다른 검색 경로도 같은 상태를 회복하면 같은 점수를 받을 수 있다는 점에서 특정 행동 순서를 강제하지 않아. 이 정의를 놓치면 과정 점수가 높다는 사실을 도구 호출의 적절성이나 검색의 효율성까지 검증한 것으로 오해하게 돼.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 Evaluation Protocol and Metrics",
+          "source": "arxiv_html",
+          "excerpt": "Final-answer accuracy cannot show whether an error comes from the wrong search\nspace, a missed visual candidate, or incorrect evidence\naggregation ( Wu et al., 2026a ) . We therefore also report Process Score (PS) . It measures the correctness and completeness of\nindividual results and answers to subquestions, using the scoring rules defined\nfor each task. Each task i i has m i m_{i} labeled critical states, which all systems report before the\nfinal answer. Let [ m i ] = { 1 , … , m i } [m_{i}]=\\{1,\\ldots,m_{i}\\} index these states. We define the\nset of correctly recovered states as ℛ i = { j ∈ [ m i ] | g ^ i ​ j ≡ τ i ​ j g i ​ j } , \\displaystyle\\mathcal{R}_{i}=\\left\\{j\\in[m_{i}]\\;\\middle|\\;\\hat{g}_{ij}\\equiv_{\\tau_{ij}}g_{ij}\\right\\}, (4) PS = 1 N ​ ∑ i = 1 N | ℛ i | m i . \\displaystyle\\mathrm{PS}=\\frac{1}{N}\\sum_{i=1}^{N}\\frac{|\\mathcal{R}_{i}|}{m_{i}}. (5) Here, g ^ i ​ j ≡ τ i ​ j g i ​ j \\hat{g}_{ij}\\equiv_{\\tau_{ij}}g_{ij} means that predicted state j j matches its reference under the corresponding rule. States are aligned by field labels, and different names for the same en",
+          "line_start": 977,
+          "line_end": 1999,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "3.3 Evaluation Protocol and Metrics",
+      "display_title_ko": "과정 점수라는 이름의 정확한 뜻"
+    },
+    {
+      "title": "과제 분포가 평균에 미치는 영향",
+      "body_ko": "과제는 검색 구조와 내용 분야라는 두 차원으로 분류돼. 집합형 과제의 비중이 다른 개별 유형보다 크고 분야별 개수도 같지 않아. 전체 평균은 이 구성의 영향을 받으므로 어떤 모델이 많이 포함된 유형에 강하면 종합 점수가 올라갈 수 있어. 분야별 점수와 유형별 점수를 함께 읽어야 하는 이유야. 이 분포는 현실 업무의 실제 발생 빈도를 조사한 표가 아니라 연구자가 만든 벤치마크의 구성이라는 점도 구분해야 해. 자신의 서비스가 유사 물체 구별에 집중한다면 종합 평균보다 해당 유형의 결과와 오류 사례가 더 직접적인 정보가 될 수 있어.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.4 Dataset Statistics",
+          "source": "arxiv_html",
+          "excerpt": "VisSearch-Bench contains 204 tasks organized along two dimensions. The first dimension is search structure. It includes five task categories: Set-wise Visual Search, Sequential Visual Search, Hybrid Wide–Deep Search, Competitive Visual Disambiguation, and Visual-Structure-Guided Search. Each category emphasizes a different search requirement. Set-wise Visual Search contains 68 tasks, or 33.3% of the benchmark. Each of the other four families contains 34 tasks, or 16.7%. The second is content domain, with 7 primary domains and 25 secondary domains that measure coverage across knowledge areas and real-world settings. The seven primary domains are Culture (23.5%), Life Sciences (17.6%), Physical Sciences (17.6%), Society (11.8%), Geography (11.8%), Technology (11.8%), and Business (5.9%). Each task is assigned one primary and one secondary domain based on its entities and required knowledge. Figure 4 shows the taxonomy for all 25 secondary domains. Model / Backbone Direct Answer Text Caption Full Full − - Text Full − - Caption Acc. Process Score Acc. Process Score Acc. Process Score Acc",
+          "line_start": 2000,
+          "line_end": 2113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 10,
+      "section_title": "3.4 Dataset Statistics",
+      "display_title_ko": "과제 분포가 평균에 미치는 영향"
+    },
+    {
+      "title": "도구 한도도 실험 조건이다",
+      "body_ko": "각 검색은 반환 결과 수와 페이지 길이, 이미지 크기와 총 이미지 수의 제한을 받아. 자른 이미지도 예산에 포함되므로 세부를 많이 확인할수록 다른 이미지를 볼 여지가 줄어들어. 라운드와 호출 수 한도에 도달하면 남은 근거를 사용해 최종 답을 제출해. 이런 설정은 비용을 제한하고 비교 조건을 명확히 하지만 모델의 절대 능력 상한을 뜻하지는 않아. 검색 도구를 바꾸거나 긴 페이지를 더 많이 읽게 하면 결과가 달라질 수 있어. 따라서 재현할 때는 모델 이름과 프롬프트만 복사하지 말고 도구의 실제 반환 방식까지 함께 고정해야 해.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "Tools and inference limits.",
+          "source": "arxiv_html",
+          "excerpt": "All ReAct agents have access to five evidence tools: web search, webpage\nreading, text-based image search, reverse image search, and image cropping.\nEach web, image, or reverse-image search returns up to five results.\nRetrieved webpage text is truncated to 12,000 characters. Images shown to\nthe model have a longest side of at most 1,536 pixels. The image budget is\n20 per task, shared by initial images, retrieved images, and crops. Crops\ncan be enlarged by up to four times. Each task allows up to 30 ReAct search\nrounds and 60 evidence-tool calls, with at most four calls per round. If\neither limit is reached, one additional model call is used to submit the\nfinal answer from the available evidence.",
+          "line_start": 2136,
+          "line_end": 2151,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 14,
+      "section_title": "Tools and inference limits.",
+      "display_title_ko": "도구 한도도 실험 조건이다"
+    },
+    {
+      "title": "완전 성공과 부분 성공의 순위 차이",
+      "body_ko": "최종 정답률에서 가장 높은 모델과 과정 점수가 가장 높은 모델이 다르다는 결과는 두 지표가 서로 다른 능력을 포착함을 보여줘. 많은 중간 항목을 맞히더라도 마지막 집합에서 하나가 빠지면 완전 실패가 될 수 있고, 소수 과제를 완벽히 해결하는 시스템이 다른 과제에서는 부분 정보를 적게 얻을 수도 있어. 같은 모델에 검색을 붙인 비교는 대체로 개선을 보였지만 실행기 순위는 모델에 따라 달랐어. 따라서 한 실행기의 우수성을 모든 기반 모델로 확대할 근거는 부족해. 실패 사례와 지표 정의를 함께 봐야 점수의 의미가 살아나.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "Table 3 reports the Pass@1 results on VisSearch-Bench.\nIn the Direct Answer setting, no model exceeds 6.37% accuracy. With\nsearch, ReAct with Kimi-K3 achieves the highest accuracy at 26.47%.\nReAct with GPT-5.5 reaches 25.49% accuracy and the highest Process Score\nat 49.52%. The best model therefore differs across the two metrics.\nSuccess on complete tasks does not fully align with performance on\nindividual items and subquestions. Even the system with the highest\naccuracy fully solves only about one quarter of the tasks. There is still\nmuch room to improve how models link information across images, verify\nobjects, and combine results across search steps. In the available paired experiments, both ReAct and DeerFlow improve\naccuracy and Process Score over Direct Answer. For example,\nQwen3.5-397B-A17B achieves 1.96% accuracy without tools. ReAct and\nDeerFlow raise its accuracy to 15.69% and 10.29%, respectively. Its\nProcess Score also increases from 12.72% to 32.43% with ReAct and\n28.37% with DeerFlow. Thus, search improves both complete answers and\nthe correctness and completeness of in",
+          "line_start": 2168,
+          "line_end": 2201,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 16,
+      "section_title": "4.2 Main Results",
+      "display_title_ko": "완전 성공과 부분 성공의 순위 차이"
+    },
+    {
+      "title": "이미지 접근을 줄인 실험 해석",
+      "body_ko": "직접 이미지 확인을 캡션으로 대체하면 일부 과제는 새로 맞고 일부는 틀려. 평균만 보면 정보 손실만 보이지만 개별 변화는 설명 단계가 문맥 부담을 줄여 도움이 되는 경우도 있음을 시사해. 다만 저자들도 이 설명을 가능성으로 제시하며 확정적 원인으로 입증하지는 않아. 전체적으로는 직접 접근이 더 좋은 점수를 얻었고 일반 캡션이 필요한 세부를 빠뜨릴 수 있다는 해석과 맞아. 또 시각 도구가 검색 초반에 집중되더라도 후반에도 사용된다는 관찰은 이미지를 처음 한 번만 읽는 설정이 과제의 요구를 놓칠 수 있음을 보여줘.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4.3 Ablation Studies",
+          "source": "arxiv_html",
+          "excerpt": "To study the role of different information sources, we compare four\nsettings. Direct Answer receives only the question and its initial\nimages, without external tools. The other three settings use ReAct and\nretain the same initial images. Text provides web search and\nwebpage reading. Caption also provides image search and reverse\nimage search. It uses separate calls to the same vision model to generate\ngeneral descriptions of retrieved images. This retains visual information\nextraction but adds computation. Full allows the agent to inspect\nretrieved images directly and use image cropping.\nTable 5 shows that Full achieves the\nhighest accuracy and Process Score for all three models. Table 6 shows how gains and losses on different\ntasks partly offset each other. Switching from Full to Caption loses\n8 correct answers for Qwen3.6-35B-A3B, 10 for Qwen3.5-397B-A17B, and\n20 for DeepSeek-V4.1-Flash. Caption also correctly answers 6, 8, and\n13 tasks that Full fails, respectively. For tasks with demanding visual\ncontext, the additional description step may reduce the burden of\norganizing image i",
+          "line_start": 2202,
+          "line_end": 2414,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "section_order": 17,
+      "section_title": "4.3 Ablation Studies",
+      "display_title_ko": "이미지 접근을 줄인 실험 해석"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "역이미지 검색",
+      "explanation_ko": "이미지 자체를 질의로 사용해 관련 이미지나 출처를 찾는 방식이야. 유사한 사진이 검색됐다는 사실만으로 같은 대상이라고 확정할 수는 없어.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "완전성",
+      "explanation_ko": "요구된 항목이 모두 포함되고 잘못 추가된 항목이 없는 성질이야. 개별 항목의 정확성과 전체 집합의 완전성은 별도로 점검해야 해.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "과정 점수는 숨겨진 사고를 검증할까?",
+      "answer_ko": "아니야. 정해 둔 핵심 상태를 답변에서 얼마나 맞혔는지 측정해."
+    },
+    {
+      "question_ko": "캡션 조건은 시각 정보가 없는 조건일까?",
+      "answer_ko": "아니야. 초기 이미지를 유지하고 검색 이미지도 별도 모델 호출로 설명하므로 시각 정보와 추가 계산이 있어."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "visual-evidence-state-coverage",
+      "name": "Visual evidence state coverage",
+      "reason_ko": "시각 대상별 근거와 완전한 답의 관계를 이해하는 개념이야."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "검색 벤치마크를 독립 재현하지 않았어.",
+    "열린 웹과 검색 제공자의 변화가 재현성에 미치는 영향은 이번 세션에서 측정하지 않았어."
+  ]
+}

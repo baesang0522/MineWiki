@@ -1,0 +1,90 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2611.19937",
+  "analysis_sha256": "6faa6d259a8bf5e8df0f55b849abb7c46527e3fa3a32ee37d412f2d4c2d457b9",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Joint flow portfolio policies",
+      "aliases": [
+        "공동 흐름 포트폴리오 정책"
+      ],
+      "tags": [
+        "flow-matching",
+        "portfolio",
+        "reinforcement-learning"
+      ],
+      "content": {
+        "overview_ko": "시장 문맥을 조건으로 전체 자산의 양수·음수 목표 비중 벡터를 연속적인 흐름으로 생성하는 정책이다.",
+        "why_needed_ko": "독립적인 종목 예측은 겹치는 위험 노출과 배분 크기를 직접 최적화하지 못한다.",
+        "core_idea_ko": "종목을 따로 고른 뒤 합치는 대신 전체 배분 후보를 함께 생성하고 계좌 단위 보상으로 비교한다.",
+        "steps_ko": [
+          "동결 인코더로 시장 기록을 압축한다.",
+          "교사 전략의 목표 비중으로 흐름을 모방학습한다.",
+          "같은 시장 경로에서 완성 후보들을 비교해 개선한다."
+        ],
+        "formula_or_procedure_ko": "잡음에서 조건부 속도장으로 이동한 뒤 평균 성분을 빼 목표 비중의 연속 합을 영으로 맞춘다.",
+        "example_ko": "같은 자산들을 매수·매도하더라도 상대 비중이 다른 두 전체 배분을 같은 가격 경로에서 비교한다.",
+        "advantages_ko": [
+          "시장 표현의 품질과 배분 의사결정의 품질을 분리해 설계할 수 있다."
+        ],
+        "limitations_ko": [
+          "달러 중립이 요인 위험이나 손실 상한을 보장하지 않는다.",
+          "고정 비중 학습 보상과 연속 재조정 장부는 다르다."
+        ],
+        "changed_components_ko": [
+          "학습된 공동 배분 생성기와 정책 개선 목적"
+        ],
+        "unchanged_components_ko": [
+          "동결된 시장 인코더"
+        ],
+        "uncertainty_ko": "원문 백테스트의 독립 재현과 실제 자금 규모별 체결 검증은 수행하지 않았다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2. Imitation learning",
+          "source": "huggingface_markdown",
+          "excerpt": "A continuous generator trained only from financial rewards would have to discover coordinated books through noisy outcomes and trading costs. We therefore initialize the action head randomly and train it by imitation learning on causal strategy decisions w_{t}^{\\star}; only the frozen Kronos encoder starts from pretrained weights. We design our teacher method, named AgenticAlpha, by aggregating effective alphas mined by AlphaGen[[55](https://arxiv.org/html/2611.19937#bib.bib15)] and AlphaSAGE[[6](https://arxiv.org/html/2611.19937#bib.bib16)] to supply the reference demonstrations (the two alpha sets each manage half of the capital; Appendix[B.1](https://arxiv.org/html/2611.19937#A2.SS1 \"B.1. Market context and demonstration construction ‣ Appendix B Implementation and Training Details ‣ AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data\") gives the construction and its leading alphas), while also employing other common teachers to test whether refinement depends on this particular teacher as discussed in Section[5.2](https://arxiv.org/html/2611.19937#S5.SS2 \"5.2. Demonstrations initialize action space; RL",
+          "line_start": 74,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3. Refining joint decisions with portfolio rewards",
+          "source": "huggingface_markdown",
+          "excerpt": "Imitation makes the generated books meaningful, but it cannot tell the policy which deviations improve portfolio outcomes. Flow-GRPO[[29](https://arxiv.org/html/2611.19937#bib.bib26)] therefore compares complete candidate books under the same future market path. For each historical context, the old policy samples G=8 candidates through K=10 stochastic flow transitions. Each is held fixed over the same H=24 forward hourly bars. To compare composition rather than reward a mere increase in leverage, we normalize each decoded candidate to gross exposure g_{0}=0.85 before scoring:\n\n\\widetilde{w}_{i}=g_{0}\\frac{w_{i}}{\\|w_{i}\\|_{1}+\\varepsilon},\\quad p_{i,h}=\\widetilde{w}_{i}^{\\top}r_{t,h},\\quad R_{i}=\\sqrt{8760}\\frac{\\operatorname{mean}_{h=1}^{H}p_{i,h}}{\\operatorname{std}_{h=1}^{H}p_{i,h}+\\varepsilon}.(4)\n\nHere r_{t,h} is the vector of returns h bars ahead. Scoring all candidates of a state on the same path at the same gross exposure makes the reward a controlled comparison of book composition. Stage 2 is thus a contextual bandit over target books: as in standard portfolio RL for liquid markets [[19](https://arxiv.org/html/2611.19937#bi",
+          "line_start": 88,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 35,
+          "section_title": "B.3. Stochastic flow transitions and loss normalization",
+          "source": "huggingface_markdown",
+          "excerpt": "For K transitions, let \\Delta=1/K, \\tau_{k}=k/K, and s_{k}=1-\\tau_{k}, for k=0,\\ldots,K-1. Set d_{k}=\\tau_{k} for k>0, and d_{0}=1/K. With noise coefficient \\nu=0.7, the implemented stochastic flow sampler uses\n\n\\displaystyle\\gamma_{k}\\displaystyle=\\nu\\sqrt{s_{k}/d_{k}},(12)\n\\displaystyle m_{\\theta}(z_{k},\\tau_{k})\\displaystyle=z_{k}\\left(1-\\frac{\\gamma_{k}^{2}\\Delta}{2s_{k}}\\right)+v_{\\theta}(z_{k},\\tau_{k};X)\\left(1+\\frac{\\gamma_{k}^{2}\\tau_{k}}{2s_{k}}\\right)\\Delta,(13)\n\\displaystyle z_{k+1}\\displaystyle=m_{\\theta}(z_{k},\\tau_{k})+\\gamma_{k}\\sqrt{\\Delta}\\,\\xi_{k},\\qquad\\xi_{k}\\sim\\mathcal{N}(0,I).(14)\n\nAll evaluated transitions occur before \\tau=1, avoiding the terminal singularity. Setting \\nu=0 recovers an Euler update. The training sampler uses ten stochastic transitions; deployed inference uses four deterministic Euler transitions conditional on a seeded initial Gaussian latent. Thus deterministic inference refers to repeatability for a given timestamp seed, not zero initial noise.\n\nThe scalar transition statistic is\n\n\\ell_{\\theta}=\\frac{1}{N}\\sum_{j=1}^{N}\\left[-\\frac{(z_{k+1,j}-m_{\\theta,j})^{2}}{2\\gamma_{k}^{2}\\Delta}-\\log",
+          "line_start": 322,
+          "line_end": 354,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "잡음에서 전체 배분 벡터를 함께 생성하고 모방 이후 포트폴리오 보상으로 개선하는 구체적 설계를 제시한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

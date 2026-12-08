@@ -88,6 +88,9 @@
 파이프라인이 최종 성공한 뒤에만 아래 정리를 수행한다. 실행이 실패했거나
 `action_required` 상태라면 복구에 필요한 파일을 삭제하지 않는다.
 
+완료된 주간·뉴스 자료는 `uv run --locked paper-review --migrate-data`로 `data/`에 반영한다.
+`uv run --locked paper-review --build-from-data`로 전체 발행본과 검색을 재생성할 수 있다.
+
 1. 작업 전후에 프로젝트 전체와 최상위 디렉터리별 용량을 확인한다.
 2. `.venv`는 `uv` 실행 환경이므로 삭제하지 않는다.
 3. `cache/documents/`는 선정 논문의 당시 원문, provenance와 정규화 문서이므로

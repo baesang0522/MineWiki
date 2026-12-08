@@ -1,0 +1,115 @@
+comfyui-wiki.com (https://comfyui-wiki.com/en/news/2026-11-10-pan-2)
+citeturn13view0 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://comfyui-wiki.com/en/news/2026-11-10-pan-2","lineno":null}); Total lines: 113
+L0: Follow me on X【0†ComfyUI Wiki†x.com】Community-maintained, non-official ComfyUI Wiki. 【1†Official ComfyUI documentation†docs.comfy.org】 is separate from this site.
+L1: 
+L2: 【2†ComfyUI Wiki】
+L3: 
+L4: 【2†ComfyUI Wiki】
+L5: 
+L6:   * Installation
+L7:   * Interface
+L8:   * Nodes
+L9:   * 【3†Tutorial】
+L10:   * 【4†Models】
+L11:   * 【5†Directory】
+L12:   * 【6†News】
+L13: 
+L14: ## Search ComfyUI Wiki
+L15: 
+L16: Search pages, tutorials, news and nodes.
+L17: 
+L18:   1. 【2†Home】
+L19:   2.   3. 【6†News】
+L20:   4.   5. PAN 2: MBZUAI's 29B World Model in ComfyUI, 20-Second Clips
+L21: # PAN 2: MBZUAI's 29B World Model in ComfyUI, 20-Second Clips
+L22: 
+L23: Last updated: November 10, 2026 ComfyUI Wiki news
+L24: 
+L25: MBZUAI IFM opens PAN 2, a 29B world model that simulates 20-second 704x1248 video from text or a start frame, plus a community ComfyUI node that loads fp8 weights.
+L26: PAN 2 is a 29B world model from the Institute of Foundation Models at MBZUAI. Describe an action in text, optionally hand it a starting frame, and it simulates what happens next as one clip of up to 20 seconds at 704x1248 and 24 fps. It was announced on 10 November with weights, inference code and training configs already in the repository, and a community ComfyUI node appeared the next day.
+L27: 
+L28: 【7†Image: A frame from the PAN 2 demo clip†s.comfyui-wiki.com】
+L29: One frame from the official demo clip. Source: 【8†IFM/PAN2†huggingface.co】
+L30: 
+L31: 26 seconds of the official demo, re-encoded at 1280x720. Source: 【8†IFM/PAN2†huggingface.co】
+L32: ## How it works
+L33: 
+L34: Two models take turns. A frozen LLM, called the conceptual reasoner, rewrites your request as a structured world-state caption: events with time ranges, actions bound to actors, camera moves. The 29B MMDiT then predicts the video latents that fill in the detail the caption leaves open, and a stock Wan 2.2 VAE decodes them.
+L35: 
+L36: The text encoder is Qwen3.5-9B and it stays frozen, so what you tune is the prompt, not the model.
+L37: 【9†Image: PAN 2 architecture: conceptual reasoner, conditioning, 29B MMDiT, Wan 2.2 VAE†s.comfyui-wiki.com】
+L38: 
+L39: The two backbones and the frozen encoder and decoder. Source: 【8†IFM/PAN2†huggingface.co】
+L40: ## In ComfyUI
+L41: 
+L42: There are no official nodes yet, but 【10†ComfyUI-PAN2†github.com】 is a working port published on 11 November: pure PyTorch with SDPA, so it also runs on Windows. It loads the diffusers-layout weights directly.
+L43:   * Diffusion model: bf16 `transformer/` from 【8†IFM/PAN2†huggingface.co】, or the 33.7 GB community fp8 repack 【11†zombothe26/pan2-fp8†huggingface.co】.
+L44:   * VAE: the stock Wan 2.2 VAE in ComfyUI.
+L45:   * Text encoder: `Qwen/Qwen3.5-9B`.
+L46:   * Graph: `PAN2 Model Loader` and `PAN2 Prompt Builder` feed `PAN2 Text Encode (Qwen3.5)`, then `PAN2 Sampler` goes to the core VAE Decode and Create Video at 24 fps.
+L47: Defaults match the official ones: 50 steps, CFG 2.5, shift 9, 704x1248, 241 frames. The node author measured a coherent 448x256, 13-frame, 16-step clip in about 65 s on a 5090 and 129 s on a 4090, with the weights kept in RAM and 44 blocks swapped to the GPU one at a time.
+L48: Prompt formatting is not optional here. PAN 2 was trained on structured captions, and a one-line prompt with an empty negative gives blown-out, mushy clips. Use the bundled `PAN2 Prompt Builder` to write the scene, event, subject, lighting, viewpoint and style fields before sampling.
+L49: ## What the report measures
+L50: 
+L51: The technical report benchmarks six simulation capabilities and multi-step plans, then three public benchmarks: Physics-IQ Verified for image-to-video, PhyGround and RBench. A blind human study adds 1,400 pairwise comparisons over 140 prompts, scored as Elo.
+L52: 
+L53: 【12†Image: PAN 2 capability and multi-step plan results†s.comfyui-wiki.com】
+L54: 
+L55: Capability accuracy and multi-step plan completion, PAN 2 highlighted. Source: 【8†IFM/PAN2†huggingface.co】
+L56: The authors are direct about the weak spot: about two in three simulated multi-step plans contain at least one step the model does not carry out. Each clip is also simulated from at most one starting frame plus text, so appearance drifts across a long sequence.
+L57: 
+L58: 【13†Image: A simulated reasoning example†s.comfyui-wiki.com】
+L59: 
+L60: A simulative-reasoning example from the report. Source: 【8†IFM/PAN2†huggingface.co】
+L61: ## Official path
+L62: 
+L63: Outside ComfyUI, PAN 2 ships a Diffusers pipeline (`pan2`), a vLLM recipe and a `generate.py` that converts the checkpoint once and runs one worker per GPU. The same repository holds the pretrain and SFT configs, so the training recipe is reproducible.
+L64: 
+L65: [Button: Download PAN 2 weights]
+L66: ## Comments
+L67: 
+L68: Sign in with GitHub to join the discussion.
+L69: 
+L70: Sign in with GitHub
+L71: 
+L72: Loading comments…
+L73: 
+L74: 【14†Image: ComfyUI Wiki】ComfyUI Wiki
+L75: 
+L76: Tutorials, Workflows & AI Generation Guides
+L77: 
+L78: Knowledge Documentation
+L79: 
+L80:   * 【15†How to Install ComfyUI】
+L81:   * 【16†ComfyUI Node Manual】
+L82:   * 【17†How to Install Models in ComfyUI】
+L83:   * 【3†ComfyUI Usage Tutorial】
+L84:   * 【18†ComfyUI Workflow Examples】
+L85:   * 【5†ComfyUI Directory】
+L86: 
+L87: Models
+L88:   * 【4†All Models】
+L89:   * 【19†FLUX Models】
+L90:   * 【20†Wan Models】
+L91:   * 【21†Hunyuan Models】
+L92:   * 【22†Qwen-Image Models】
+L93:   * 【23†LTX-Video Models】
+L94:   * 【24†Stable Diffusion Models】
+L95: 
+L96: More
+L97: 
+L98:   * 【25†ComfyUI FAQ】
+L99:   * 【26†Stable Diffusion Term List】
+L100:   * 【6†ComfyUI News】
+L101:   * 【27†Terms of Service】
+L102:   * 【28†Privacy Policy】
+L103:   * 【29†Site Map】
+L104: 
+L105: About
+L106: 
+L107:   * 【30†About】
+L108:   * 【31†Contact】
+L109: 
+L110: Copyright © 2026 ComfyUI Wiki All rights reserved.
+L111: 
+L112: PAN 2: MBZUAI's 29B World Model in ComfyUI, 20-Second Clips | ComfyUI Wiki

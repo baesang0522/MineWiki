@@ -1,0 +1,688 @@
+{
+  "one_sentence_summary": "StartLux-Decision은 선택지 확률을 바로 읽고 불확실한 질문에만 추론을 배분하며, 선택·라우팅 이후의 신뢰도까지 별도로 보정한다.",
+  "abstract_ko": "저자들은 단일 순전파의 빠른 예측과 신뢰도 기반 선택적 추론을 결합한 StartLux-Decision을 소개한다. Instant는 전체 어텐션 층에 양방향 주의를 학습하고, AutoThink는 확신이 낮은 질문에만 명시적 추론을 실행한다. 공통 결정 학습, 변형별 특화, 추론 지도와 강화학습의 단계로 모델을 만든다. RLCD 2는 고정된 모델과 적정 점수 규칙으로 추론 전후의 확률 품질 향상을 평가하고 지나치게 긴 추론에 완만한 비용을 준다. 저자들은 추론 종료율 증가와 길이 감소를 보고하며 Decision Index 공개 부분집합과 프로그램으로 검증 가능한 대조 쌍 벤치마크 DecisionPivot에서 성능을 평가한다. 배포는 여러 추론 엔진과 양자화 형식을 지원한다. 다만 공개 Decision Index는 모델 선택에도 사용됐고, 선택 정책과 분포 이동이 확률 신뢰도에 미치는 영향은 별도로 검증해야 한다.",
+  "problem_motivation": "분류와 정책 판단처럼 정해진 선택지 사이에서 결정하는 작업에서는 매번 긴 답변을 생성하는 비용이 낭비될 수 있다. 반면 일정 충돌이나 조건 계산처럼 실제 연산이 필요한 사례는 즉시 읽은 확률만으로 틀릴 수 있다. 저자들은 두 경우를 하나의 확률 인터페이스로 연결한다. 먼저 상태와 질문을 읽고 불확실성이 큰 경우에만 추론 비용을 추가한다. 이 구조의 목적은 평균 비용을 낮추면서 어려운 판단을 보완하는 것이지, 모든 입력의 지연을 균일하게 줄이는 것은 아니다. 직접 답한 사례와 추론한 사례의 분포가 달라진다는 점도 문제 설정에 포함된다.",
+  "contributions": [
+    {
+      "text": "핵심은 즉시 예측과 추론 후 예측이 같은 선택지 확률 공간을 사용한다는 점이다. 그래서 서로 다른 형태의 답을 억지로 비교하지 않고, 추론을 켤지와 결과를 어떻게 합칠지를 분리할 수 있다. 직접 답할 만큼 확신하면 초기 분포를 반환하고, 그렇지 않으면 추론 후 분포를 구해 초기 분포와 섞는다. 혼합은 추론 결과를 무조건 믿는 대신 기존 신호를 남기는 장치다. 그러나 혼합 비율을 어떤 분포에서 골랐는지가 중요하며, 다른 벤치마크의 정답률만 최대로 만드는 비율과 항상 일치하지 않는다. 확률 품질을 목표로 고른 설정이라는 설명이 성능 비교의 전제가 된다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Shared probability readout.",
+          "source": "huggingface_markdown",
+          "excerpt": "The corresponding logits are extracted at the final prompt position through the existing language-model output projection, without introducing an additional prediction head.",
+          "line_start": 118,
+          "line_end": 121,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "AutoThink models and the default answer.",
+          "source": "huggingface_markdown",
+          "excerpt": "If the maximum predicted probability is at least the confidence threshold g=0.9, the model returns p_{0} without additional reasoning.",
+          "line_start": 126,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Combining Single-Pass and Post-Reasoning Predictions.",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore select the fusion weight by minimizing the default prediction’s Brier score on held-out data.",
+          "line_start": 341,
+          "line_end": 348,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 5,
+      "section_title": "Typed decisions.",
+      "summary_ko": "이 절은 입력 상태와 질문을 분리하고 질문마다 선택지 분포를 내는 작업 정의를 제시한다. 자유 형식 응답을 읽어 사람이 다시 판단하는 구조와 달리 후속 시스템이 직접 사용할 점수 인터페이스를 갖는다. 하지만 선택지가 불완전하면 확률이 아무리 잘 정규화돼도 필요한 행동이 후보에 없을 수 있다. 선택지의 의미와 순서를 안정적으로 정의하는 일이 모델 계산 이전의 전제다. 신뢰도는 이 후보 집합 안에서의 판단이라는 범위를 유지해야 한다. 예컨대 정책상 예외 행동이 빠진 질문을 정확한 확률 판독만으로 복구할 수는 없다.",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "Typed decisions.",
+          "source": "huggingface_markdown",
+          "excerpt": "For each question, the model produces a probability distribution over candidate options, providing both a predicted outcome and a confidence estimate to guide downstream decisions.",
+          "line_start": 102,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 18,
+      "section_title": "Bidirectional Attention over the Prompt.",
+      "summary_ko": "프롬프트 뒤에 오는 선택지를 앞쪽 상태 표현이 참조할 수 있으면 어떤 정보가 결정에 중요한지 더 잘 반영할 수 있다. 이 연구는 그런 연결을 전체 어텐션 층에 학습한다. 기존 언어 모델을 실행할 때 마스크만 바꿔도 같은 효과가 난다는 결과가 아니다. 선택지 로짓 판독은 유지하면서 입력 내부의 정보 흐름을 바꾸는 것이 핵심이다. 따라서 생성 모델의 다음 단어 예측 성능이 그대로 유지된다고 추정해서는 안 된다. 결정용 읽기와 순차 생성은 요구하는 주의 구조가 다르다는 점을 이 절이 보여 준다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Bidirectional Attention over the Prompt.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train the Instant models with bidirectional attention in their full-attention layers, allowing earlier prompt representations to incorporate information from the question and candidate options that follow them.",
+          "line_start": 167,
+          "line_end": 174,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Shared probability readout.",
+          "source": "huggingface_markdown",
+          "excerpt": "The corresponding logits are extracted at the final prompt position through the existing language-model output projection, without introducing an additional prediction head.",
+          "line_start": 118,
+          "line_end": 121,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 23,
+      "section_title": "Proper Scoring Rules.",
+      "summary_ko": "정답 여부만 보상하면 확률이 얼마나 정직한지 알기 어렵다. 적정 점수 규칙은 실제 분포를 보고할 때 기대 보상이 좋아지도록 구성한다. 이 정의는 학습이 완벽히 수렴했다거나 유한 자료에서 모든 집단이 잘 보정된다는 실험 보증과 다르다. 논문은 확률 품질의 개선량을 추론 보상에 사용하므로 정답이 바뀌지 않는 확률 수정에도 의미를 부여한다. 학습 목표의 수학적 성질과 배포 데이터에서 관찰하는 보정 오차를 구분하면 왜 정책별 검증이 추가로 필요한지 이해할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "Proper Scoring Rules.",
+          "source": "huggingface_markdown",
+          "excerpt": "a scoring rule S(p,t) is _proper_ if its expected value is maximized by reporting the true outcome distribution, and _strictly proper_ if this maximizer is unique.",
+          "line_start": 191,
+          "line_end": 204,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 24,
+          "section_title": "Reasoning Reward.",
+          "source": "huggingface_markdown",
+          "excerpt": "The proper-score difference quantifies the change in probabilistic decision quality following reasoning, while the length penalty discourages excessive computation without imposing a hard truncation at B.",
+          "line_start": 205,
+          "line_end": 212,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 27,
+      "section_title": "Reasoning Termination and Efficiency.",
+      "summary_ko": "추론을 시작한 뒤 적절히 멈추는 능력은 정답을 고르는 능력과 별개다. 종료 실패가 많으면 생성 한도까지 토큰을 쓰고도 판단 이득이 없을 수 있다. 저자는 강화학습 뒤 종료율이 올라가고 평균 길이가 줄었다고 보고한다. 평균만 줄어든 것인지 긴 꼬리도 줄어든 것인지, 그리고 정확도는 유지되는지를 함께 읽는 것이 중요하다. 가장 큰 모델은 처음부터 짧게 끝내는 경향이 있어 개선 여지가 작았다. 따라서 작은 규모에서 관찰한 절감 비율을 모든 모델 크기에 곱하는 방식은 이 결과의 범위를 벗어난다.",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 34,
+      "section_title": "4.1 Experimental Setup",
+      "summary_ko": "이 절의 중요한 정보는 점수 그 자체보다 공개 평가가 개발 선택에 관여했다는 사실이다. 같은 공개 문제를 보며 데이터 조합과 모델을 고르면 그 문제에 맞는 선택이 누적될 수 있다. 시험 답안을 직접 학습하지 않았다는 주장과 개발 의사결정에서 독립이었다는 주장은 서로 다르다. 따라서 공개 Decision Index의 우세는 유용한 관측이지만 독립 검증이라는 이름으로 포장하면 안 된다. 논문이 별도로 둔 대조 쌍 평가와 함께 읽어야 하고, 실제 적용 분야의 새 문제로 확인하는 단계는 여전히 남는다.",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "4.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "The public subset of DI also served as the development benchmark. We compared Stage 2 data recipes, prompt attention variants and the seed averages that form the Instant checkpoints by their DI public scores, so these scores reflect model selection and are not independent test results.",
+          "line_start": 273,
+          "line_end": 276,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 36,
+          "section_title": "4.3 DecisionPivot",
+          "source": "huggingface_markdown",
+          "excerpt": "Pair accuracy requires both examples to be answered correctly and is averaged across the 13 families.",
+          "line_start": 291,
+          "line_end": 298,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 50,
+      "section_title": "5.4 Policy-Induced Miscalibration",
+      "summary_ko": "여러 후보를 평가해 가장 큰 점수 하나만 고르면 점수에 포함된 우연한 상승까지 선택하기 쉽다. 그래서 개별 응답 중 특정 신뢰도 구간의 정확도와 선택된 응답 중 같은 구간의 정확도가 달라질 수 있다. 후보가 많아졌다는 사실도 어려움이나 탐색 정도에 관한 추가 정보가 된다. 이 절은 검사기 점수를 확률처럼 사용하는 시스템에서 모델 평가만으로 충분하지 않다는 이유를 구체적으로 보여 준다. 후보 수와 선택 규칙을 바꾼 뒤에도 같은 승인 문턱을 유지하려면 새 정책 출력에서 다시 확인해야 한다.",
+      "evidence": [
+        {
+          "section_order": 50,
+          "section_title": "5.4 Policy-Induced Miscalibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Among individual responses assigned 80–90% confidence, 92% are correct. After selecting the highest-scoring response from 32 candidates, accuracy within the same confidence range falls to 78%.",
+          "line_start": 367,
+          "line_end": 372,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply the deployed policy to labeled calibration examples and fit calibration maps using the returned predictions, their reported confidence, and the associated selection or routing scores.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "section_order": 52,
+      "section_title": "5.5 Policy-Aware Calibration",
+      "summary_ko": "보정 자료에 배포 정책을 실제로 적용하고 반환된 예측과 선택·라우팅 신호를 사용해 보정 함수를 맞춘다. 이 과정은 기반 모델을 다시 학습하는 작업과 구분된다. 최종 출력에 조건을 거는 방식으로 정책 때문에 생긴 신뢰도 왜곡을 줄이려는 접근이다. 그러나 보정에 쓴 분포를 벗어나면 오차가 다시 남을 수 있으므로 한 번 만든 함수를 영구적인 신뢰성 인증처럼 쓰면 안 된다. 정확도, 확률 보정, 승인 가능한 사례의 비율은 서로 다른 지표라는 점도 중요하다. 보정만 좋아져도 분별력이 약하면 자동 처리 범위가 크게 늘지 않을 수 있다.",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply the deployed policy to labeled calibration examples and fit calibration maps using the returned predictions, their reported confidence, and the associated selection or routing scores.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Nevertheless, calibration remains sensitive to distribution shift: maps fitted on the held-out distribution exhibit residual overconfidence of up to 6.1 percentage points when transferred to unseen datasets.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "입력 상태는 문자열이나 구조화 자료이며 질문마다 이름 있는 선택지를 붙인다. 모델은 마지막 프롬프트 위치에서 선택지 글자에 대응하는 로짓을 읽는다. 이 단계는 문장을 차례로 생성하는 과정이 아니라 후보의 상대 점수를 한 번 얻는 과정이다. Instant는 전체 어텐션 층에서 뒤의 질문과 선택지 정보가 앞의 표현에도 전달되도록 양방향 패턴을 학습한다. 학습이 끝난 인과 모델의 마스크만 임의로 바꾸는 방법과 구분해야 한다. 입력 표현의 변경과 출력 판독의 유지가 함께 성립하므로 빠른 판독 인터페이스를 지키면서 결정에 필요한 문맥을 보완한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Shared probability readout.",
+          "source": "huggingface_markdown",
+          "excerpt": "The corresponding logits are extracted at the final prompt position through the existing language-model output projection, without introducing an additional prediction head.",
+          "line_start": 118,
+          "line_end": 121,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "Bidirectional Attention over the Prompt.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train the Instant models with bidirectional attention in their full-attention layers, allowing earlier prompt representations to incorporate information from the question and candidate options that follow them.",
+          "line_start": 167,
+          "line_end": 174,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "AutoThink는 초기 확률의 최댓값을 문턱과 비교해 추론 여부를 정한다. 추론을 실행한 질문에서는 그 추론을 문맥에 둔 채 선택지 확률을 다시 읽고, 초기 분포와 가중 평균한다. 처음 틀린 판단을 수정할 수 있지만 처음 맞았던 판단을 새로 틀릴 수도 있어 혼합은 정확도와 보정의 균형 문제다. 저자들은 보류 자료에서 브라이어 점수가 좋은 비율을 선택했다. 구현 관점에서는 최초 확률, 분기 결정, 추론 이후 확률, 최종 확률을 구분해서 남겨야 개선과 오류 유입을 추적할 수 있다. 이 기록 방식은 논문의 단계 분리를 서비스 평가에 적용한 해석이다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "AutoThink models and the default answer.",
+          "source": "huggingface_markdown",
+          "excerpt": "If the maximum predicted probability is at least the confidence threshold g=0.9, the model returns p_{0} without additional reasoning.",
+          "line_start": 126,
+          "line_end": 138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Combining Single-Pass and Post-Reasoning Predictions.",
+          "source": "huggingface_markdown",
+          "excerpt": "We therefore select the fusion weight by minimizing the default prediction’s Brier score on held-out data.",
+          "line_start": 341,
+          "line_end": 348,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "추론 정책을 학습할 때 고정된 평가용 모델이 추론 전과 후의 확률을 모두 계산한다. 두 확률의 적정 점수 차이를 보상에 사용하고, 부드러운 길이 예산을 넘긴 부분에 비용을 부여한다. 긴 추론을 그 길이에서 무조건 잘라 버리는 것과는 다르다. 필요하면 더 생각할 수 있으나 그만한 품질 향상이 있어야 유리하다. 평가용 모델을 고정하면 학습 중인 정책이 자기 확률 판독기를 바꾸는 효과와 실제 추론의 효과를 덜 섞게 된다. 다만 고정 평가자의 오류까지 사라지는 것은 아니며 보상이 정한 확률 품질과 실제 업무 목적이 맞는지 별도로 확인해야 한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "3.2 Policy Optimization and Training",
+          "source": "huggingface_markdown",
+          "excerpt": "A frozen copy of the reasoning-supervised starting model provides both probability readouts for reward computation, while all language-model parameters of the reasoning policy are optimized.",
+          "line_start": 213,
+          "line_end": 224,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 24,
+          "section_title": "Reasoning Reward.",
+          "source": "huggingface_markdown",
+          "excerpt": "The proper-score difference quantifies the change in probabilistic decision quality following reasoning, while the length penalty discourages excessive computation without imposing a hard truncation at B.",
+          "line_start": 205,
+          "line_end": 212,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "Decision Index의 공개 부분집합은 개발 과정의 데이터 구성과 체크포인트 선택에도 사용됐다. 따라서 공개 점수가 높다는 사실을 독립 시험의 일반화 성능처럼 해석하면 안 된다. DecisionPivot은 정답을 바꾸는 세부 조건만 다른 대조 쌍을 만들고 양쪽 모두 맞혀야 쌍 정답으로 센다. 단순히 한쪽 답을 외우거나 항상 같은 선택지를 고르면 좋은 점수를 얻기 어렵게 한 구조다. 이 독립 평가와 보류 분포의 추론 길이·종료율 실험은 목적이 다르므로 결과를 묶어 하나의 무조건적 성능 우위로 표현하지 않는다. 모든 값은 저자 측 평가이며 이번 작업에서 재현한 값은 아니다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 34,
+          "section_title": "4.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "The public subset of DI also served as the development benchmark. We compared Stage 2 data recipes, prompt attention variants and the seed averages that form the Instant checkpoints by their DI public scores, so these scores reflect model selection and are not independent test results.",
+          "line_start": 273,
+          "line_end": 276,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 36,
+          "section_title": "4.3 DecisionPivot",
+          "source": "huggingface_markdown",
+          "excerpt": "Pair accuracy requires both examples to be answered correctly and is averaged across the 13 families.",
+          "line_start": 291,
+          "line_end": 298,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "추론 종료율: 45.9% / 93.9%",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "평균 추론 길이: 2,494 / 868",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "대조 쌍 정확도: 86.9%",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "4.3 DecisionPivot",
+          "source": "huggingface_markdown",
+          "excerpt": "At the default confidence threshold of 0.9, both the 4B and 9B AutoThink models achieve 59.9% pair accuracy, while the 27B model reaches 86.9%, outperforming all evaluated reference systems, including GLM-5.3.",
+          "line_start": 291,
+          "line_end": 298,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "정책별 보정을 해도 새 데이터로 옮기면 잔여 과신이 생긴다는 것이 저자의 관찰이다. 학습 자료와 다른 업무 규칙, 입력 표현, 후보 개수에서는 예전 보정 값을 그대로 믿기 어렵다. 추론 분기는 생성 비용을 추가하므로 지연에 민감한 사용에는 Instant가 더 적합할 수 있다. 양자화 비교 역시 자료형만 달라진 순수 실험으로 읽을 수 없는 경우가 있다. 백엔드까지 함께 바뀌는 표에서는 수치 차이를 오직 비트 수 탓으로 돌리지 않아야 한다. 성능 표가 넓은 배포 지원을 보여 주더라도 특정 장비에서의 종단 지연을 독립적으로 보증하지는 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Nevertheless, calibration remains sensitive to distribution shift: maps fitted on the held-out distribution exhibit residual overconfidence of up to 6.1 percentage points when transferred to unseen datasets.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 46,
+          "section_title": "Computational Cost and Remaining Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "Instant remains preferable for latency-sensitive applications, as it avoids autoregressive generation",
+          "line_start": 349,
+          "line_end": 352,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 60,
+          "section_title": "6.4 Quantized Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "BF16 and FP8 use vLLM, while GGUF formats use llama.cpp b11549, so cross-format comparisons also reflect backend differences.",
+          "line_start": 427,
+          "line_end": 432,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "저자는 공통 확률 인터페이스가 직접 예측과 선택적 추론을 연결하고, 적정 점수 보상과 길이 비용이 추론의 효율을 개선한다고 정리한다. 확률 보정은 모델 하나의 속성만이 아니라 그 모델을 사용하는 정책의 속성으로 다뤄야 한다. 배포 도구 지원은 실제 사용 가능성을 넓히지만 새로운 데이터에서의 확률 신뢰성은 향후 과제다. 따라서 이 연구의 결론은 모든 상황에서 생각을 줄여도 안전하다는 주장이 아니다. 학습된 결정 모델, 분기 규칙, 혼합 및 보정 자료를 하나의 평가 대상 시스템으로 보자는 주장으로 읽어야 한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Reasoning Reward.",
+          "source": "huggingface_markdown",
+          "excerpt": "The proper-score difference quantifies the change in probabilistic decision quality following reasoning, while the length penalty discourages excessive computation without imposing a hard truncation at B.",
+          "line_start": 205,
+          "line_end": 212,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply the deployed policy to labeled calibration examples and fit calibration maps using the returned predictions, their reported confidence, and the associated selection or routing scores.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 61,
+          "section_title": "7 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Future work will focus on generalization beyond represented task families and robust probability reliability under distribution shift.",
+          "line_start": 433,
+          "line_end": 436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "추론 종료율: 45.9% / 93.9%",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "평균 추론 길이: 2,494 / 868",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Reasoning Termination and Efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction.",
+          "line_start": 231,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    },
+    {
+      "text": "대조 쌍 정확도: 86.9%",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "4.3 DecisionPivot",
+          "source": "huggingface_markdown",
+          "excerpt": "At the default confidence threshold of 0.9, both the 4B and 9B AutoThink models achieve 59.9% pair accuracy, while the 27B model reaches 86.9%, outperforming all evaluated reference systems, including GLM-5.3.",
+          "line_start": 291,
+          "line_end": 298,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "내 해석으로 가장 재사용하기 좋은 부분은 모델의 최고 확률을 승인 신호와 곧바로 동일시하지 않는 것이다. 여러 답을 만든 뒤 고르거나 작은 모델에서 큰 모델로 넘기는 순간 평가 분포가 달라진다. 그러므로 배포할 분기를 그대로 재현한 검증 자료를 만들고 경로별 오류를 본 뒤 승인 기준을 정하는 편이 타당하다. 모델 이름과 크기를 바꾸는 것보다 시스템의 선택 과정이 실패 확률을 어떻게 바꾸는지 보는 일이 먼저일 수 있다. 이는 논문 실험을 운영 설계로 연결한 해석이고, 실제 서비스의 위험 허용치나 자동 승인 정책을 이 작업에서 결정했다는 뜻은 아니다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 50,
+          "section_title": "5.4 Policy-Induced Miscalibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Among individual responses assigned 80–90% confidence, 92% are correct. After selecting the highest-scoring response from 32 candidates, accuracy within the same confidence range falls to 78%.",
+          "line_start": 367,
+          "line_end": 372,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply the deployed policy to labeled calibration examples and fit calibration maps using the returned predictions, their reported confidence, and the associated selection or routing scores.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Nevertheless, calibration remains sensitive to distribution shift: maps fitted on the held-out distribution exhibit residual overconfidence of up to 6.1 percentage points when transferred to unseen datasets.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Policy-aware confidence calibration",
+      "explanation_ko": "후보 선택과 라우팅을 적용한 최종 출력 분포에서 신뢰도를 보정하는 방식이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 50,
+          "section_title": "5.4 Policy-Induced Miscalibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Among individual responses assigned 80–90% confidence, 92% are correct. After selecting the highest-scoring response from 32 candidates, accuracy within the same confidence range falls to 78%.",
+          "line_start": 367,
+          "line_end": 372,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "We apply the deployed policy to labeled calibration examples and fit calibration maps using the returned predictions, their reported confidence, and the associated selection or routing scores.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "5.5 Policy-Aware Calibration",
+          "source": "huggingface_markdown",
+          "excerpt": "Nevertheless, calibration remains sensitive to distribution shift: maps fitted on the held-out distribution exhibit residual overconfidence of up to 6.1 percentage points when transferred to unseen datasets.",
+          "line_start": 381,
+          "line_end": 390,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "모델 학습과 벤치마크를 독립 재현하지 않았다.",
+    "실제 서비스의 오류율·지연·장비별 양자화 품질은 별도 확인이 필요하다."
+  ],
+  "conflicts": []
+}

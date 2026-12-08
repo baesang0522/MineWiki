@@ -1,0 +1,208 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Overall Framework",
+          "summary_ko": "레이아웃과 영역 인식의 두 단계 구조를 유지한다.",
+          "evidence": [
+            {
+              "section_order": 3,
+              "section_title": "2.1 Overall Framework",
+              "source": "huggingface_markdown",
+              "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+              "line_start": 63,
+              "line_end": 68,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "summary_ko": "마스크 대신 사각형을 직접 예측한다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "2.2.1 Quadrilateral Representation",
+              "source": "huggingface_markdown",
+              "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+              "line_start": 90,
+              "line_end": 105,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "summary_ko": "지역적 후속 관계와 전체 선후 관계를 분리한다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+              "source": "huggingface_markdown",
+              "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+              "line_start": 151,
+              "line_end": 164,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "summary_ko": "후속 연결을 먼저 만들고 전체 관계로 모호성을 푼다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "Local–global structural decoding.",
+              "source": "huggingface_markdown",
+              "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+              "line_start": 177,
+              "line_end": 184,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 18,
+          "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+          "summary_ko": "텍스트와 이미지의 평가 자료 근접 중복을 제거한다.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+              "source": "huggingface_markdown",
+              "excerpt": "we check candidates for near-duplicates of evaluation reference samples on both the text and the image side.",
+              "line_start": 215,
+              "line_end": 220,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+          "summary_ko": "언어 교정이 아닌 충실한 전사를 학습한다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+              "source": "huggingface_markdown",
+              "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+              "line_start": 237,
+              "line_end": 246,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [
+        {
+          "section_order": 43,
+          "section_title": "5.1 Inference Bottlenecks and Optimizations",
+          "summary_ko": "단계 사이를 제한된 큐로 분리해 겹쳐 실행한다.",
+          "evidence": [
+            {
+              "section_order": 43,
+              "section_title": "5.1 Inference Bottlenecks and Optimizations",
+              "source": "huggingface_markdown",
+              "excerpt": "an asynchronous pipeline whose stages are decoupled by bounded queues",
+              "line_start": 405,
+              "line_end": 423,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [
+        {
+          "section_order": 48,
+          "section_title": "Results.",
+          "summary_ko": "같은 페이지 출력의 문서 후처리 효과를 비교한다.",
+          "evidence": [
+            {
+              "section_order": 48,
+              "section_title": "Results.",
+              "source": "huggingface_markdown",
+              "excerpt": "Simply concatenating pages scores 79.02; the PaddleOCR-VL-1.6 post-processing raises this to 82.23, and the new module to 87.80",
+              "line_start": 461,
+              "line_end": 472,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 5,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

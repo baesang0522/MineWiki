@@ -1,0 +1,93 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.33439",
+  "analysis_sha256": "6f91236bd016f999adf23993fdc98d9648b3938edf4d2ac88a85bd57c202ce6d",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Contract-aware harness composition",
+      "aliases": [
+        "계약을 고려한 하네스 조합"
+      ],
+      "tags": [
+        "agents",
+        "orchestration",
+        "verification"
+      ],
+      "paper_relation_description": "Raven이 서로 다른 하네스를 명시적 입력·산출물·의존성 계약으로 조합하는 체계를 제시한다.",
+      "content": {
+        "overview_ko": "모델과 실행 정책의 쌍을 호출 단위로 보고 각 단위의 입력, 결과, 자원 및 인계 조건을 명시하는 협업 방식이다.",
+        "why_needed_ko": "전문가가 좋은 답을 따로 만들어도 다음 작업자가 읽을 수 없거나 완료 기준이 다르면 전체 업무는 실패할 수 있다.",
+        "core_idea_ko": "역할 대화에만 기대지 않고 의존성 그래프와 기록된 산출물을 통해 인계를 검증하며 계획 비용과 실패 가능성도 예산에 포함한다.",
+        "steps_ko": [
+          "최종 산출물에서 역으로 필요한 작업과 의존성을 정한다.",
+          "실행기 능력과 파일 접근 형태에 맞춰 입력을 연결한다.",
+          "형식·그래프·능력·환경 검사를 통과한 작업만 배정한다.",
+          "선행 결과의 판정이 끝난 뒤 후속 작업을 실행한다.",
+          "분야별 검증과 최종 산출물 검토로 의미적 성공을 확인한다."
+        ],
+        "formula_or_procedure_ko": "유효한 계획 + 실제 호출 조건에서 성립하는 지역 계약 + 인계 및 계획 비용을 포함한 공통 예산이 조합 신뢰성 논증의 전제다.",
+        "example_ko": "학습용 예시: 조사 보고서 파일을 코더에게 넘길 때 파일 경로를 읽을 능력이 없다면 내용을 전달해야 한다. 조사 노드가 성공했다는 말만 전달하는 것은 인계 계약을 충족하지 않는다.",
+        "advantages_ko": [
+          "실패와 근거의 위치를 추적하기 쉽다.",
+          "완료한 산출물을 참조로 재사용할 수 있다."
+        ],
+        "limitations_ko": [
+          "구조 검사는 내용의 참을 보증하지 않는다.",
+          "작업을 더 나누면 인계 비용과 오류도 늘 수 있다."
+        ],
+        "changed_components_ko": [
+          "실행기 배정",
+          "산출물 전달과 준비 상태 판정"
+        ],
+        "unchanged_components_ko": [
+          "각 실행기 고유 도구와 내부 정책",
+          "객관적 과제 정답 기준"
+        ],
+        "uncertainty_ko": "개별 평균 점수만으로 조합에 필요한 조건부 신뢰성을 확인할 수 없다."
+      },
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3 Multi-Agent Collaboration",
+          "source": "arxiv_html",
+          "excerpt": "The Host Agent submits a typed dependency graph, the runtime checks it before any worker starts, and every handoff passes through a recorded artifact.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1641,
+          "line_end": 1705,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Theory",
+          "source": "arxiv_html",
+          "excerpt": "These are sufficient conditions for reliable composition, and their practical applicability depends on whether the implemented agents and host satisfy them.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 814,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 30,
+          "section_title": "Admission Validation.",
+          "source": "arxiv_html",
+          "excerpt": "However, semantic validation must additionally establish whether the research assignments address the user’s question and whether the coding task has an adequate completion criterion.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1859,
+          "line_end": 1945,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported",
+      "confidence": 0.95,
+      "paper_relation": "introduces"
+    }
+  ],
+  "excluded_candidates": {}
+}

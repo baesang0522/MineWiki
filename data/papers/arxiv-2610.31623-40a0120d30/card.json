@@ -1,0 +1,260 @@
+{
+  "stable_id": "arxiv:2610.31623",
+  "title": "F2G-Pose: Geometry-Aware Foundation Feature Lifting for Direct RGB-D Category-Level Object Pose Estimation",
+  "problem": "부분 RGB-D 관찰의 범주 수준 자세 모호함",
+  "method": "시각 특징 리프팅과 직접 자세·크기·형상 예측",
+  "components": [
+    "geometry-aware feature lifting"
+  ],
+  "datasets": [
+    "SOPE and HANDAL"
+  ],
+  "metrics": [
+    "IoU AUC"
+  ],
+  "conclusions": [
+    "최종 결정에 후보 추출이 필요 없다."
+  ],
+  "limitations": [
+    "보정된 불확실성·거절 부재"
+  ],
+  "concept_ids": [
+    "metric-grounded-visual-feature-lifting"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "1701.06538",
+    "1709.01459",
+    "1712.07262",
+    "2212.06870",
+    "2301.04545",
+    "2304.07193",
+    "2306.10531",
+    "2309.17425",
+    "2408.00714",
+    "2408.07975",
+    "2409.15727",
+    "2412.19437",
+    "2504.11230",
+    "2506.05719",
+    "2510.04125",
+    "2511.16624",
+    "2602.19710"
+  ],
+  "evidence_locations": [
+    "3 Method (36-45)",
+    "3.1 Geometry-Aware Foundation Feature Lifting (46-51)",
+    "3.3 Direct Pose-Size and Shape Decoding (58-65)",
+    "3.4 Training Objectives (66-95)",
+    "4 Experiments (96-101)",
+    "4.3 Real-World Evaluation and Deployment (161-180)",
+    "5 Conclusion (181-188)",
+    "Abstract (10-13)",
+    "B.4 HANDAL Selection and Per-Category Results (368-375)"
+  ],
+  "published_date": "2026-10-22",
+  "doi": null,
+  "arxiv_id": "2610.31623",
+  "tasks": [
+    "category-level object pose"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.31623-40a0120d30/paper-analysis.json",
+  "html_path": "reports/2026-W43/papers/arxiv-2610.31623-40a0120d30.html",
+  "source_analysis_sha256": "930f936fd7e7d4438f922c7f0698d9478ee28d7d9d7dff9eda6763120bc49a78",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "RGB-D 자세 모델 및 로봇 검증 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 6,
+        "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+        "source": "huggingface_markdown",
+        "excerpt": "The branch outputs the final pose-size estimate directly, without sampling pose candidates or applying post-hoc aggregation.",
+        "line_start": 58,
+        "line_end": 65,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Geometry-Aware Foundation Feature Lifting",
+        "source": "huggingface_markdown",
+        "excerpt": "We use these features not as a standalone image prior, but as point-wise appearance and semantic cues attached to metric 3D observations.",
+        "line_start": 46,
+        "line_end": 51,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "With its task-specific network trained only on pose-annotated synthetic SOPE data and its frozen RADIO backbone externally pretrained,",
+        "line_start": 10,
+        "line_end": 13,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 32,
+        "section_title": "B.4 HANDAL Selection and Per-Category Results",
+        "source": "huggingface_markdown",
+        "excerpt": "Both ROPE and this HANDAL subset evaluate seen-category, unseen-instance transfer, rather than unseen-category generalization.",
+        "line_start": 368,
+        "line_end": 375,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 32,
+        "section_title": "B.4 HANDAL Selection and Per-Category Results",
+        "source": "huggingface_markdown",
+        "excerpt": "The macro-average AUCs are 35.0, 11.7, and 0.3 at IoU25, IoU50, and IoU75.",
+        "line_start": 368,
+        "line_end": 375,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 6,
+        "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+        "source": "huggingface_markdown",
+        "excerpt": "The branch outputs the final pose-size estimate directly, without sampling pose candidates or applying post-hoc aggregation.",
+        "line_start": 58,
+        "line_end": 65,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 12,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "the model provides no calibrated uncertainty or abstention mechanism.",
+        "line_start": 181,
+        "line_end": 188,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 12,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "F2G-Pose assumes a segmented RGB-D crop at inference time, so mask failures and severe depth corruption can propagate to pose, size, and shape.",
+        "line_start": 181,
+        "line_end": 188,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "3.4 Training Objectives",
+        "source": "huggingface_markdown",
+        "excerpt": "so symmetry-equivalent rotations are treated as valid targets rather than arbitrary errors.",
+        "line_start": 66,
+        "line_end": 95,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Geometry-Aware Foundation Feature Lifting",
+        "source": "huggingface_markdown",
+        "excerpt": "We use these features not as a standalone image prior, but as point-wise appearance and semantic cues attached to metric 3D observations.",
+        "line_start": 46,
+        "line_end": 51,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+        "source": "huggingface_markdown",
+        "excerpt": "The branch outputs the final pose-size estimate directly, without sampling pose candidates or applying post-hoc aggregation.",
+        "line_start": 58,
+        "line_end": 65,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 3,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "the shape branch provides dense geometric supervision for the shared RGB-D representation and produces approximate completed geometry in the camera frame.",
+        "line_start": 36,
+        "line_end": 45,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 11,
+        "section_title": "4.3 Real-World Evaluation and Deployment",
+        "source": "huggingface_markdown",
+        "excerpt": "The full model achieves 74/80 successful picks and 68/80 successful placements.",
+        "line_start": 161,
+        "line_end": 180,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "4 Experiments",
+        "source": "huggingface_markdown",
+        "excerpt": "For runtime comparison, we benchmark executable methods under a unified inference protocol using the same segmentation masks, RGB-D crops, depth preprocessing, batch size 1, and GPU-synchronized timing on one RTX 4090;",
+        "line_start": 96,
+        "line_end": 101,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ]
+  }
+}

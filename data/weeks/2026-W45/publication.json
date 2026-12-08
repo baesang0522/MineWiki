@@ -1,0 +1,115 @@
+{
+  "reference_week": "2026-W45",
+  "window_start": "2026-10-12",
+  "window_end": "2026-11-08",
+  "window_weeks": [
+    "2026-W42",
+    "2026-W43",
+    "2026-W44",
+    "2026-W45"
+  ],
+  "papers": [
+    {
+      "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+      "source_url": "https://arxiv.org/abs/2611.01560",
+      "doi": null,
+      "arxiv_id": "2611.01560",
+      "stable_id": "arxiv:2611.01560",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-01",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "VisSearch-Bench: Evaluating Long Horizon Visual Search in Multimodal Agents",
+      "source_url": "https://arxiv.org/abs/2611.04894",
+      "doi": null,
+      "arxiv_id": "2611.04894",
+      "stable_id": "arxiv:2611.04894",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-03",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Self-Evolving Agent Harness",
+      "source_url": "https://arxiv.org/abs/2610.18813",
+      "doi": null,
+      "arxiv_id": "2610.18813",
+      "stable_id": "arxiv:2610.18813",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-13",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "PDF 다단 편집의 읽기 순서는 완벽하지 않을 수 있습니다."
+      ]
+    },
+    {
+      "title": "Looking Ahead: Modeling Future Evolution in Autoregressive Video Generation",
+      "source_url": "https://arxiv.org/abs/2610.29989",
+      "doi": null,
+      "arxiv_id": "2610.29989",
+      "stable_id": "arxiv:2610.29989",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-21",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Hy-Nomas: Towards Free-form Interactive World Generation",
+      "source_url": "https://arxiv.org/abs/2610.36729",
+      "doi": null,
+      "arxiv_id": "2610.36729",
+      "stable_id": "arxiv:2610.36729",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-27",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout",
+      "source_url": "https://research.google/pubs/muir-linear-attention-with-sensitivity-allocated-gating-and-matched-filter-readout",
+      "doi": null,
+      "arxiv_id": "2611.08376",
+      "stable_id": "arxiv:2611.08376",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-11-05",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Towards Foundation Decision Models: Drex",
+      "source_url": "https://arxiv.org/abs/2611.07854",
+      "doi": null,
+      "arxiv_id": "2611.07854",
+      "stable_id": "arxiv:2611.07854",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-05",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

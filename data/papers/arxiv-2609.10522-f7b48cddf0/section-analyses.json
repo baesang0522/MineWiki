@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 8,
+          "section_title": "Semantic action space",
+          "summary_ko": "집기 같은 큰 기술 전체를 호출하는 대신 한 단계 이동과 회전을 모델이 고르게 하면 물리적 결정을 외부 실행기에 모두 넘기지 않게 된다. 행동의 효과는 다음 영상에서 확인할 수 있으며 정렬을 여러 번 수정할 수 있다. 반대로 행동이 작을수록 더 많은 호출이 필요하므로 효율과 반응성을 함께 설계해야 한다. 의미 단위가 로봇 독립적이라는 표현은 모델이 받는 명령 목록의 공통성을 뜻하며 실제 움직임을 구현하는 로봇별 제어가 불필요하다는 뜻이 아니다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "Semantic action space",
+              "source": "arxiv_html",
+              "excerpt": "Semantic action space The shared action space 𝒜 \\mathcal{A} in Eq. 2 consists of a compact set of semantic action units.\nAt each step, the system determines a reference view from the current observations to define end-effector movement directions.\nRelative to this view, MV_FWD / MV_BACK , MV_LEFT / MV_RIGHT , and MV_UP / MV_DOWN move the end effector one step along the corresponding direction.\nFor tasks that require end-effector reorientation, ROTATE_CW and ROTATE_CCW , each paired with a specified axis ( x x , y y , or z z ), incrementally rotate the end effector clockwise or counterclockwise about that axis. GRASP and RELEASE close and open the gripper, while DONE indicates task completion. The vocabulary is designed around 3 properties.\n(i) Incremental : each unit induces a small, localized physical change, keeping the VLM situated in the control loop through observable action effects and enabling precise behavior through successive corrections. We empirically find that VLMs can flexibly switch between step granularities without fine-tuning (Sec. 5.3 ).\n(ii) Interpretable and embo",
+              "line_start": 462,
+              "line_end": 478,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "Embodiment grounding",
+          "summary_ko": "해석기는 위치와 자세 목표를 갱신한 뒤 로봇별 작업 공간 제한을 적용한다. 동일 명령이 프랑카에서는 자세 추종으로, 다른 팔에서는 역기구학과 관절 목표 전송으로 실행될 수 있다. 이런 차이를 상위 모델 밖에서 처리하기 때문에 명령을 선택하는 정책을 재사용할 여지가 생긴다. 그러나 카메라와 로봇 좌표계의 대응 및 이동 크기는 설정돼 있어야 한다. 안전 제한도 단순한 문장 권고가 아니라 실행 단계에서 실제로 차단해야 하는 조건으로 다뤄진다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Embodiment grounding",
+              "source": "arxiv_html",
+              "excerpt": "Embodiment grounding Each semantic decision a t ∈ 𝒜 a_{t}\\in\\mathcal{A} made by the VLM is then passed to an embodiment-specific interpreter g E g_{E} , which deterministically grounds the unit a t a_{t} into robot control. For an action unit, the interpreter updates the 6-DoF Cartesian pose setpoint s t = ( 𝐱 t , Q t ) s_{t}=(\\mathbf{x}_{t},Q_{t}) as s t + 1 = Π E ​ ( 𝐱 t + σ t ​ R E ​ d a , exp ⁡ ( θ t ​ [ R E ​ r a ] × ) ​ Q t ) , s_{t+1}=\\Pi_{E}\\!\\left(\\mathbf{x}_{t}+\\sigma_{t}R_{E}d_{a},\\;\\exp\\!\\left(\\theta_{t}[R_{E}r_{a}]_{\\times}\\right)Q_{t}\\right), (4) where 𝐱 t ∈ ℝ 3 \\mathbf{x}_{t}\\in\\mathbb{R}^{3} and Q t ∈ SO ⁡ ( 3 ) Q_{t}\\in\\mathrm{SO}(3) denote position and orientation. d a d_{a} and r a r_{a} encode translation and rotation, respectively: d a = 0 d_{a}=0 for rotation, while r a = 0 r_{a}=0 for translation and otherwise r a ∈ { ± 𝐞 x , ± 𝐞 y , ± 𝐞 z } r_{a}\\in\\{\\pm\\mathbf{e}_{x},\\pm\\mathbf{e}_{y},\\pm\\mathbf{e}_{z}\\} . Here [ ⋅ ] × [\\cdot]_{\\times} is the skew-symmetric matrix operator. The calibrated increments σ t \\sigma_{t} and θ t \\theta_{t} set the translation and ro",
+              "line_start": 479,
+              "line_end": 497,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "Reasoning",
+          "summary_ko": "숨겨진 물체처럼 필요한 정보가 아직 없는 과제에서는 완성된 계획을 처음부터 만들기 어렵다. 상황 기반 계획은 불확실한 결정을 남겨 두고 관찰이 가능해졌을 때 분기를 해결한다. 이는 매 순간 전체 계획을 다시 작성하는 방식과도 다르다. 시각 표시 플러그인은 말만으로 지정하기 어려운 접촉 지점을 명시하고, 선택적 행동 묶음은 단순한 이동 구간의 호출을 줄인다. 각각의 플러그인이 어떤 불확실성과 비용을 줄이려는지 구분하면 구조를 이해하기 쉽다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Reasoning",
+              "source": "arxiv_html",
+              "excerpt": "Reasoning Reasoning plugins structure the task into actionable intermediate decisions and refine the current context for fine-grained action-level decisions: • Subtask Planning first invokes the VLM as a planner to decompose the task instruction ℓ \\ell into an ordered sequence of subtasks with completion criteria. During execution, subtask transitions belong to the model: at every step it checks the completion criterion against the current images, keeps acting while it is unmet, and advances the plan by declaring the subtask complete. • Situated Planning defers uncertain decisions and selectively triggers replanning when the required information becomes available during execution.\nRather than committing to all future branches upfront, the initial plan leaves such decisions unresolved until the relevant evidence becomes observable.\nThe VLM then resolves the branch from the current observation and updates the remaining plan accordingly.\nThis enables conditional tasks to adapt to the evolving execution state without replanning at every interaction step. • Action Chunking adaptively redu",
+              "line_start": 595,
+              "line_end": 626,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 26,
+          "section_title": "Demonstration data collection",
+          "summary_ko": "시연은 사람의 키보드 조작과 기반 모델의 인터페이스 조작으로 수집된다. 같은 기록을 의미 명령 정책과 연속 행동 비교 모델에 사용하지만 변환된 출력 형식은 다르다. 작은 모델의 로봇 간 평가는 두 로봇의 시연을 함께 학습한 결과이며, 기반 모델이 해석기만 바꿔 제어하는 조건과 구분해야 한다. 이 차이는 일반화라는 같은 표현 아래 어떤 사전 경험이 있었는지 판단하는 데 중요하다. 시뮬레이션만으로 학습한 조건도 별도로 비교된다.",
+          "evidence": [
+            {
+              "section_order": 26,
+              "section_title": "Demonstration data collection",
+              "source": "arxiv_html",
+              "excerpt": "Demonstration data collection For open-source VLM training and trainable VLA baselines, we collect demonstrations through GUMI using human keyboard control and frontier-VLM rollouts via the browser interface.\nIn total, we collect 164 164 real-robot episodes ( 7.8 7.8 K decision steps) under a shared 2 2 cm translation: 101 101 episodes on the 7-DoF Franka ( 5.0 5.0 K steps), 63 63 episodes on the single-arm AgileX ( 2.8 2.8 K steps).\nOur fine-tuned policy and compared VLA baselines jointly train on demonstrations from both embodiments.\nFor sim-to-real experiments, all compared models are trained on 230 230 simulated episodes ( 13.5 13.5 K steps) collected through the same interface, spanning two simulators: 100 100 episodes in ManiSkill [ 81 ] with the stock Panda hand, and 130 130 episodes over 12 pick-and-place tasks in RoboLab [ 90 ] . More details can be found in the Appendix 7.2 .",
+              "line_start": 763,
+              "line_end": 773,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            },
+            {
+              "section_order": 27,
+              "section_title": "5.2 Main Results: Generalization across Task, Environment, and Embodiments",
+              "source": "arxiv_html",
+              "excerpt": "5.2 Main Results: Generalization across Task, Environment, and Embodiments Table 2 : Performance across three levels of generalization on real robots. ZS and FT denote Show-Harness in zero-shot mode (Gemini-3.1 Pro with medium thinking effort) and fine-tuned mode (Qwen3.5-2B). † † nicematrix-placeholder: NiceTabularX (nicematrix) We evaluate three levels of generalization as summarized in Tab. 2 . Cross-task covers all ten object–receptacle tasks. Cross-environment evaluates background, lighting, viewpoint, distractor, and sim-to-real shifts not seen during training or the standard test setting. For sim-to-real, trainable methods use only simulated demonstrations collected through the same GUMI interface and are evaluated on the real Franka. Cross-embodiment evaluates transfer between the Franka and AgileX arms: the zero-shot agent switches embodiments solely through the embodiment-specific interpreter, while the fine-tuned policy is co-trained on demonstrations from both embodiments and evaluated directly on each arm. Table 2 shows that both ZS (zero-shot frontier models) and FT (fi",
+              "line_start": 774,
+              "line_end": 786,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 29,
+          "section_title": "5.3.1 Physical Adaptability",
+          "summary_ko": "쌓기와 끼우기는 일반적인 집어 놓기보다 작은 위치 오차를 요구한다. 저자들은 모델 인터페이스를 바꾸거나 재학습하지 않고 해석기의 한 번 이동 크기를 줄여 성능 변화를 측정한다. 결과는 의미적 방향 선택과 실제 이동 크기를 분리한 구조의 이점을 뒷받침한다. 그러나 더 작은 보폭은 모든 과제에서 최적이 아니며 이동이 길어지면 호출 횟수와 시간 초과 위험이 커진다. 따라서 정밀도를 높이는 설정과 전체 작업 효율을 함께 확인해야 한다.",
+          "evidence": [
+            {
+              "section_order": 29,
+              "section_title": "5.3.1 Physical Adaptability",
+              "source": "arxiv_html",
+              "excerpt": "5.3.1 Physical Adaptability Fine-grained control. We evaluate block stacking and peg insertion, which require finer motion than standard pick-and-place.\nWe simply reduce the interpreter step size from 2 cm to 1 cm, without changing the VLM–action interface or retraining either model.\nThis improves ZS from 60% to 82% and FT from 40% to 65%.\nIn contrast, π 0.5 \\pi_{0.5} achieves only 18% with the same demonstrations as FT, reaching 62% only after additional fine-grained training.\nThis highlights the benefit of separating semantic decisions from metric execution: Show-Harness-equipped VLM agents adapt to new precision requirements through the interpreter alone, without task-specific relearning. Action composition. On the five Plate tasks, composing two orthogonal translation units into one diagonal displacement substantially reduces execution steps without a notable drop in success.\nThis shows that new action compositions can be introduced through the interpreter without retraining. Rotation extrapolation. We test compositional extrapolation on a carrot-grasping task with the carrot ori",
+              "line_start": 798,
+              "line_end": 832,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 34,
+          "section_title": "5.4.3 Harness Plugins",
+          "summary_ko": "행동을 전혀 묶지 않으면 자주 관찰하므로 성공은 유지되지만 모델 호출이 늘어난다. 모든 구간에서 강제로 묶으면 호출은 줄어도 성공률이 떨어진다. 이 비교는 많은 피드백과 적은 호출 사이에 실제 절충이 있음을 보여준다. 목표에서 멀리 떨어진 운반 구간은 묶고 가까운 접촉에서는 관찰을 유지하는 선택적 구성이 필요한 이유다. 따라서 에이전트 효율을 호출 수 하나로 평가하면 필요한 피드백을 제거한 설정을 잘못 선호할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 34,
+              "section_title": "5.4.3 Harness Plugins",
+              "source": "arxiv_html",
+              "excerpt": "Disabling chunking preserves 96% success but increases model calls, whereas forcing it throughout reduces calls but drops success to 74%.",
+              "line_start": 879,
+              "line_end": 928,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.4.4 Action-space Representation",
+          "summary_ko": "의미 있는 이름과 임의 기호 각각에 대해 물리적 효과를 설명하는 규약의 유무를 바꾼다. 규약을 준 임의 기호는 기본 방식에 가까운 성능을 보이며 이름만 있는 방식도 어느 정도 작동하지만 비효율적이다. 둘 다 없으면 모델이 전후 영상을 보고 행동 효과를 추정해야 하는데 성공이 매우 낮다. 명령의 단어 선택보다 관찰 가능한 효과와 좌표계에 관한 명시적 계약이 행동의 의미를 고정하는 데 큰 역할을 한다는 해석이 가능한 비교다.",
+          "evidence": [
+            {
+              "section_order": 35,
+              "section_title": "5.4.4 Action-space Representation",
+              "source": "arxiv_html",
+              "excerpt": "Explicit conventions therefore avoid the ambiguity of inferring physical action effects from visual changes alone.",
+              "line_start": 929,
+              "line_end": 949,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        },
+        {
+          "section_order": 37,
+          "section_title": "6 Conclusion and Limitations",
+          "summary_ko": "로봇 팔의 이동과 평행 집게 개폐로 표현할 수 있는 조작은 비교적 작은 행동 목록으로 다룰 수 있다. 다관절 손은 여러 접촉과 힘을 동시에 조절해야 하므로 같은 목록이 충분할지는 알 수 없다. 촉각과 힘 감각을 추가하자는 향후 방향은 영상만으로 접촉 상태를 판단하는 한계를 드러낸다. 따라서 이 연구를 모든 로봇의 범용 제어 해법으로 소개하기보다, 관찰 가능한 작은 물리 행동을 명시적 의미 인터페이스로 연결한 설계와 그 검증 범위로 설명하는 것이 정확하다.",
+          "evidence": [
+            {
+              "section_order": 37,
+              "section_title": "6 Conclusion and Limitations",
+              "source": "arxiv_html",
+              "excerpt": "6 Conclusion and Limitations In this work, we introduced Show-Harness , an Embodied Harness that unlocks embodied capability from foundation VLMs through a compact semantic action interface.\nShow-Harness exposes an action space that is semantic enough for VLMs to naturally reason over yet fine-grained enough for direct physical control, keeping the VLM engaged in stepwise physical decisions within a closed perception–reasoning–action–feedback loop.\nBuilding on this shared interface, we further introduced GUMI , which enables humans and agents to collect robot demonstrations through a GUI without specialized teleoperation hardware.\nExtensive experiments demonstrate strong generalization and adaptability of Show-Harness-enabled VLM agents, suggesting that the right interface can unlock substantial embodied capability already present in foundation VLMs, with minimal embodiment-specific adaptation. Despite its effectiveness, Show-Harness is currently evaluated primarily on single- and dual-arm manipulation with parallel-jaw grippers. Extending the framework to more complex embodiments (e",
+              "line_start": 966,
+              "line_end": 978,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

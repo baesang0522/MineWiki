@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bfl",
+    "title": "BFL 공식 발표",
+    "url": "https://bfl.ai/blog/flux-3-image-klein",
+    "kind": "official",
+    "retrieved_at": "2026-10-20T06:33:48.266116+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-bfl.txt",
+    "sha256": "ceef8dd0468b79e7880392bd6d4cee7194c4297f86fe48b6b94e98da7b5efef4"
+  },
+  {
+    "id": "model",
+    "title": "FLUX 3 Image Klein 모델 카드",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/README.md",
+    "kind": "official",
+    "retrieved_at": "2026-10-20T06:33:48.952628+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-model.txt",
+    "sha256": "549a06e337753050d0b54c11f568ec1496ebac69a508d7b950cce01c89ce4d94"
+  },
+  {
+    "id": "diffusers",
+    "title": "Diffusers FLUX 3 문서",
+    "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux3",
+    "kind": "official",
+    "retrieved_at": "2026-10-20T06:33:49.399964+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-diffusers.txt",
+    "sha256": "1308dfb87c2a145fd8a3d9d07c874ded1d718b2ddddcbf5e3b5cf4c9a97b5aed"
+  },
+  {
+    "id": "pup",
+    "title": "Prompt Upsampler 모델 카드",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-pup",
+    "kind": "official",
+    "retrieved_at": "2026-10-20T06:33:49.958390+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-pup.txt",
+    "sha256": "f128c76e7ab1786166fc101468cc2ab10722ea4bf03a773aca8bd837b7e82e5d"
+  },
+  {
+    "id": "hfblog",
+    "title": "Hugging Face FLUX 3 통합 안내",
+    "url": "https://huggingface.co/blog/flux-3",
+    "kind": "official",
+    "retrieved_at": "2026-10-20T06:33:50.333890+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-hfblog.txt",
+    "sha256": "5cc98a603020d32c7c02406b14c7fdcea9366b9f43d98cb07de55f92bf2f4361"
+  },
+  {
+    "id": "mlx",
+    "title": "VisualInference 커뮤니티 MLX 8bit 변환",
+    "url": "https://huggingface.co/VisualInference/FLUX-3-Image-Klein-MLX-8bit",
+    "kind": "community",
+    "retrieved_at": "2026-10-20T06:33:50.828954+00:00",
+    "snapshot_path": "analysis/news/2026-W42/flux3-mlx.txt",
+    "sha256": "db0dbd964bd71e1d780fb47e5a5ff06f122dc3fc4c76959bc342bc4ee65f379f"
+  }
+]

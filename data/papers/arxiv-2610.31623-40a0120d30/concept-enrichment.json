@@ -1,0 +1,90 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.31623",
+  "analysis_sha256": "930f936fd7e7d4438f922c7f0698d9478ee28d7d9d7dff9eda6763120bc49a78",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Metric-grounded visual feature lifting",
+      "aliases": [
+        "실제 기하에 연결한 시각 특징 리프팅"
+      ],
+      "tags": [
+        "rgb-d",
+        "pose",
+        "geometry"
+      ],
+      "content": {
+        "overview_ko": "영상 기반 특징을 투영으로 실제 깊이 점에 연결해 외형과 국소 기하를 함께 인코딩한다.",
+        "why_needed_ko": "부분 점군의 모호함을 시각 의미로 보완하면서 실제 공간 단위를 유지하기 위해 필요하다.",
+        "core_idea_ko": "이미지 사전정보를 독립 신호로만 쓰지 않고 관측 표면에 부착한다.",
+        "steps_ko": [
+          "영상의 조밀 특징을 추출한다.",
+          "관측 점의 영상 위치를 찾는다.",
+          "특징과 좌표를 결합한다.",
+          "국소 그래프와 전역 문맥으로 객체 상태를 예측한다."
+        ],
+        "formula_or_procedure_ko": "RGB 특징 + 투영된 깊이 점 → 국소 토큰 → 객체 표현 → 자세·크기·형상.",
+        "example_ko": "컵 손잡이의 시각 단서를 해당 깊이 점에 붙여 방향 추정을 돕는다.",
+        "advantages_ko": [
+          "외형·부분 구조와 실제 단위를 결합한다."
+        ],
+        "limitations_ko": [
+          "분할 실패와 얇은 부분의 깊이 결손을 완전히 복구하지 못한다."
+        ],
+        "changed_components_ko": [
+          "RGB-D 융합과 기하 감독"
+        ],
+        "unchanged_components_ko": [
+          "분할된 단일 RGB-D 입력의 필요성"
+        ],
+        "uncertainty_ko": "보정된 불확실성과 거절 기능이 없어 모호한 관찰에는 추가 판단이 필요하다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Geometry-Aware Foundation Feature Lifting",
+          "source": "huggingface_markdown",
+          "excerpt": "We use these features not as a standalone image prior, but as point-wise appearance and semantic cues attached to metric 3D observations.",
+          "line_start": 46,
+          "line_end": 51,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+          "source": "huggingface_markdown",
+          "excerpt": "Both branches are trained jointly, so dense geometric supervision can regularize the representation used for direct pose and size prediction without adding any test-time optimization or candidate extraction.",
+          "line_start": 58,
+          "line_end": 65,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "F2G-Pose assumes a segmented RGB-D crop at inference time, so mask failures and severe depth corruption can propagate to pose, size, and shape.",
+          "line_start": 181,
+          "line_end": 188,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.97,
+          "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "시각 기반 특징을 관측 기하에 연결해 직접 자세·크기 예측에 사용한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

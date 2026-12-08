@@ -1,0 +1,251 @@
+{
+  "schema_version": "news-v1",
+  "generated_by": "codex-session",
+  "reference_week": "2026-W43",
+  "search_summary_ko": "2026-10-19~25 발표를 대상으로 일반 신규 프로젝트 검색과 모델·에이전트 도구·추론 인프라·비전/오디오/로보틱스를 나눠 웹 조사했다. Pocket TTS 공식 날짜·README·동적 기술 본문을 확보해 1건 선정했다. 기존 Jev/Holo4/Clef/FLUX 뉴스와 7편 논문을 중복 대조했다. vLLM의 10월 19~23일 추론/양자화 관련 글도 확인했으나 이번에는 소형 음성 합성의 상세 기술 설명을 우선했다. CADRE 공식 페이지는 날짜와 제목만 읽히고 본문을 확보하지 못했으며 Dessa 공식 페이지도 접근 실패해 제외했다. 검색 결과에 등장한 MiniMax/Kimi 등의 전 항목을 원문 검증한 것은 아니다. 실패 후보까지 조사 완료했다고 간주하지 않는다. 검색 노출 순위·누적 저장소 별 수·동일 회사의 홍보를 출시 인기로 세지 않았다. 커뮤니티 ONNX 카드는 생태계 신호이며 해당 소형 버전의 독립 평가로 취급하지 않았다. 관련 원문 스냅샷·시각·해시를 보존했다.",
+  "items": [
+    {
+      "event_key": "kyutai-pocket-tts-small-2026-10-20",
+      "title": "Pocket TTS small: 부품별 증류로 줄인 CPU 음성 합성",
+      "announcement_url": "https://kyutai.org/blog/2026-10-20-pocket-tts-small",
+      "published_date": "2026-10-20",
+      "label": "noteworthy",
+      "selection_reason_ko": "음성 생성의 본체뿐 아니라 헤드·디코더와 전달 표현까지 줄이는 과정을 공개해 압축의 학습 가치가 높다. 인기·독립 성능 검증은 부족해 주목할 기술로 선정했다.",
+      "attention_source_ids": [
+        "community"
+      ],
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "The tiny TTS was actually 10x too big",
+          "url": "https://kyutai.org/blog/2026-10-20-pocket-tts-small",
+          "kind": "official",
+          "retrieved_at": "2026-10-26T00:55:30.027119Z",
+          "snapshot_path": "analysis/news/sources/2026-W43/announcement.txt",
+          "sha256": "10b00e2fd844db206e5a966ed4a28d8644830b3d870b8e56bdbc11acb0908457"
+        },
+        {
+          "id": "article",
+          "title": "Pocket TTS small: official dynamically loaded article",
+          "url": "https://kyutai.org/_next/static/chunks/5221.6b918d197b5f7cd3.js",
+          "kind": "official",
+          "retrieved_at": "2026-10-26T00:56:24.736602Z",
+          "snapshot_path": "analysis/news/sources/2026-W43/article.txt",
+          "sha256": "08c579e8ad633d1cb79fc75946b8be8e97195415e19679bb084983e1a94e935f"
+        },
+        {
+          "id": "readme",
+          "title": "Pocket TTS official README",
+          "url": "https://github.com/kyutai-labs/pocket-tts",
+          "kind": "official",
+          "retrieved_at": "2026-10-26T00:55:57.617447Z",
+          "snapshot_path": "analysis/news/sources/2026-W43/readme.txt",
+          "sha256": "d8f037e3998753a5d1a2ab5aee513dd089d15b2c55b930f9f97b3eceaf03be5b"
+        },
+        {
+          "id": "community",
+          "title": "October Pocket TTS community int8 ONNX conversion",
+          "url": "https://huggingface.co/Jarvis-Story/pocket-tts-onnx-2026-10",
+          "kind": "community",
+          "retrieved_at": "2026-10-26T00:57:02.821663Z",
+          "snapshot_path": "analysis/news/sources/2026-W43/community.txt",
+          "sha256": "5f2054be50a63b11c13613eee4db251a33de956acc5cdf0046e3cbc5dee59f14"
+        }
+      ],
+      "sections": [
+        {
+          "key": "announcement",
+          "title": "무엇이 나왔나",
+          "blocks": [
+            {
+              "title": "크기별로 선택하는 CPU 음성 합성",
+              "body_ko": "Kyutai는 2026년 10월 20일 Pocket TTS의 소형 영어 모델을 공개했다. TTS는 글을 음성으로 바꾸는 기술이다. 공식 저장소는 디코더까지 포함한 18.2M·6.9M·1.9M 매개변수 모델과 코드·학습 코드·가중치 연결·CLI·Python 인터페이스를 안내한다. 호스팅 API 신제품 발표로 다루지 않는다. 같은 프로젝트의 기존 다국어 지원을 이번 소형 모델 전체의 다국어 성능으로 옮겨 읽으면 안 된다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "readme",
+                  "excerpt": "Small English models with 18.2M, 6.9M and 1.9M parameters"
+                }
+              ]
+            },
+            {
+              "title": "공식 날짜 확인",
+              "body_ko": "공식 발표 페이지에 표시된 공개일은 2026년 10월 20일이다. 따라서 이번 완료 주차 안의 발표로 분류했다. 본문은 동적 파일로 따로 제공되므로 날짜 페이지와 실제 본문 파일을 함께 보존했다. 이 글은 논문 출판이 아니라 기술 블로그 발표라고 명시돼 있다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "announcement",
+                  "excerpt": "20 October 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "background",
+          "title": "배경: 모델 크기와 전체 지연",
+          "blocks": [
+            {
+              "title": "음성 합성도 여러 부품의 합이다",
+              "body_ko": "텍스트를 읽는 본체만 작다고 실제 음성이 빨리 나오는 것은 아니다. 내부 표현을 다음 음성 조각으로 바꾸는 단계와 그 표현을 들리는 파형으로 복원하는 단계도 시간을 쓴다. 휴대 기기에서는 모델 파일 크기, 실행 중 메모리, 첫 소리가 나올 때까지의 시간과 연속 재생 속도를 따로 봐야 한다. 예를 들어 긴 문장을 한꺼번에 빨리 계산해도 첫 조각이 늦으면 대화 응답은 답답할 수 있다.",
+              "provenance": "background",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "mechanism",
+          "title": "핵심 원리: 부품별 증류와 좁은 전달 표현",
+          "blocks": [
+            {
+              "title": "작은 학생이 배워야 할 대상을 줄인다",
+              "body_ko": "증류는 큰 교사의 출력을 작은 학생의 학습 목표로 쓰는 과정이다. 공식 설명은 본체·샘플링 헤드·디코더를 따로 줄인다. 특히 본체에서 헤드로 넘기는 표현을 1,024차원에서 64차원으로 좁혀 학생의 모사 부담을 줄인다. 본체는 단계적으로 잘라 다시 학습하고, 디코더는 모델이 생성한 잠재 표현에 대한 교사 파형을 모사한다. 이는 단순한 파일 양자화와 다르다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "article",
+                  "excerpt": "shrink the other three parts separately"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comparison",
+          "title": "기존과 차이",
+          "blocks": [
+            {
+              "title": "교사 점수보다 학생이 배울 수 있는지가 중요하다",
+              "body_ko": "공식 실험에서는 전달 표현이 너무 넓으면 작은 학생이 중요한 방향에 집중하기 어렵고, 너무 좁으면 교사부터 품질을 잃는다. 64차원은 해당 실험에서 선택한 절충점이다. 이를 모든 음성 모델의 최적값으로 일반화할 수는 없다. 크기 감소와 음질 보존의 관계를 이해할 때 최종 매개변수 수뿐 아니라 중간 학습 경로도 확인해야 한다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "article",
+                  "excerpt": "64 dimensions is the sweet spot"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "evaluation",
+          "title": "공개 평가와 해석",
+          "blocks": [
+            {
+              "title": "자동 음질 점수는 사용자 청취 평가와 다르다",
+              "body_ko": "공식 평가는 LibriSpeech test-clean의 1,127문장에 대해 발화 인식 오류율 WER, 자연스러움 추정치 UTMOS, 화자 유사도 SIM을 보고하며 3개 시드 평균을 사용한다. 서로 다른 품질 축이므로 한 점수만으로 음질 전체를 판단하지 않는다. 이번 작업에서는 모델을 실행하거나 독립 청취 평가를 하지 않았다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "article",
+                  "excerpt": "Every number is an average over 3 seeds."
+                }
+              ]
+            },
+            {
+              "title": "실시간 배수의 분모부터 확인",
+              "body_ko": "공식 README의 소형 모델 소개는 CPU 한 스레드에서 최대 실시간의 25배를 주장한다. ‘최대’는 모든 기기와 모델의 보장값이 아니다. 실제 선택에는 기기·런타임·모델 버전·문장 길이를 고정하고 첫 출력 지연과 전체 처리 시간을 함께 측정해야 한다. 여기에는 이 저장소에서 재측정한 수치가 없다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "readme",
+                  "excerpt": "up to 25x faster than real time on one CPU thread"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "applications",
+          "title": "활용 사례",
+          "blocks": [
+            {
+              "title": "네트워크 없는 안내 음성을 가정해 보기",
+              "body_ko": "다음은 공개된 실사용 성과가 아니라 학습용 설계 예시다. 오프라인 안내 기기가 짧은 영어 문장을 읽는다고 가정하면, 먼저 가장 작은 모델로 발음과 지연을 확인하고 부족한 경우 큰 모델과 비교할 수 있다. 음성 조각 생성이 재생 속도를 따라가는지, 긴 숫자와 고유명사를 정확히 읽는지 별도로 검사한다. 영어 모델의 결과만으로 한국어 안내에 바로 사용할 수 있다고 판단하지 않는다.",
+              "provenance": "example",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "limitations",
+          "title": "한계와 미확인 사항",
+          "blocks": [
+            {
+              "title": "작다고 품질 검증까지 생략할 수는 없다",
+              "body_ko": "자동 지표를 개선하는 학습이 사람이 느끼는 억양·표현까지 보존하는지는 별도 문제다. 실제 사용할 문장과 목소리로 긴 발화의 일관성, 이름·숫자 발음, 끊김을 확인해야 한다. 공식 벤치마크와 내 기기의 조건이 다를 수 있으므로 메모리나 배터리 개선량도 여기서 추정하지 않았다. 블로그에 없는 학습 데이터 권리 검토나 제품 수준 안정성까지 완료됐다고 주장하지 않는다.",
+              "provenance": "interpretation",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "interpretation",
+          "title": "관심 근거와 선정 이유",
+          "blocks": [
+            {
+              "title": "인기 순위가 아니라 학습 가치로 선정",
+              "body_ko": "독립 개발자의 Hugging Face 카드에서 2026년 10월 Pocket TTS 체크포인트를 int8 ONNX로 변환한 공개물을 확인했다. 이는 생태계 활용 신호이며 이번 1.9M 모델의 사용량이나 성능 검증은 아니다. 해당 카드는 영어·스페인어를 언급하므로 소형 영어 모델과 동일한 구성이라고 단정하지 않는다. 외부 두 도메인의 독립적 인기 신호가 충분하지 않아 ‘주목할 기술’로만 분류했다.",
+              "provenance": "interpretation",
+              "evidence": [
+                {
+                  "source_id": "community",
+                  "excerpt": "exported to int8 ONNX for in-browser and"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "canonical_name": "Interface-bounded component distillation",
+          "aliases": [
+            "전달 표현을 제한한 부품별 증류"
+          ],
+          "tags": [
+            "audio",
+            "distillation",
+            "efficiency"
+          ],
+          "content": {
+            "overview_ko": "큰 모델을 여러 부품으로 나누고 각 부품 사이에 전달하는 표현을 제한한 뒤 작은 대응 부품을 학습하는 관점이다. 이번 뉴스에서 정리한 학습용 이름이며 보편적으로 정착한 표준 용어라고 주장하지 않는다.",
+            "why_needed_ko": "작은 학생은 교사의 모든 내부 값을 정밀하게 모사할 용량이 부족할 수 있다. 최종 출력에 필요한 정보를 전달하는 경계를 찾으면 학습 목표와 배포 비용을 함께 살펴볼 수 있다.",
+            "core_idea_ko": "본체와 출력 모듈을 구분하고 전달 표현의 정보량을 제한한다. 각 모듈은 정해진 입력에 대한 교사 동작을 배우며, 마지막에는 합친 시스템의 품질과 지연을 다시 검사한다.",
+            "steps_ko": [
+              "부품과 입출력 경계를 기록한다.",
+              "전달 표현을 줄여도 교사 출력이 유지되는지 확인한다.",
+              "작은 부품을 학습한 뒤 최종 품질과 전체 실행 비용을 함께 측정한다."
+            ],
+            "formula_or_procedure_ko": "학습 흐름 예시: 부품 경계 확인 → 전달 표현 축소 → 교사 품질 확인 → 작은 부품 증류 → 전체 출력 평가. 표현을 줄이는 것과 숫자의 저장 정밀도를 낮추는 양자화는 서로 다른 선택이다.",
+            "example_ko": "학습용 예로 음성 생성 본체와 파형 복원기를 각각 줄여 볼 수 있다. 본체 크기가 절반이 돼도 복원기 시간이 대부분이면 전체 응답은 절반으로 줄지 않는다. 이 예시는 실측 배수가 아니다.",
+            "advantages_ko": [
+              "어느 부품에서 크기와 비용을 줄였는지 설명하기 쉽다.",
+              "중간 목표와 최종 사용자 품질을 분리해 점검할 수 있다."
+            ],
+            "limitations_ko": [
+              "좁은 표현이 중요한 정보를 잃을 수 있다.",
+              "부품별 개선이 합쳐진 시스템의 품질을 보장하지 않는다."
+            ],
+            "changed_components_ko": [
+              "학생 부품의 크기와 학습 목표",
+              "부품 사이의 전달 표현"
+            ],
+            "unchanged_components_ko": [
+              "최종 출력 품질을 검증해야 한다는 요구",
+              "배포 환경에서 전체 지연을 측정해야 한다는 요구"
+            ],
+            "uncertainty_ko": "뉴스 유래 suggested 개념이다. 인용 일치는 특정 설정이 다른 모델에도 최적이라는 검증이 아니며 일반적인 모델 압축 이론을 입증하지 않는다."
+          },
+          "explanation": {
+            "title": "부품 경계에서 효율을 읽는 관점",
+            "body_ko": "이 발표에서 재사용할 읽기 틀은 ‘얼마나 작은가’에 앞서 ‘어느 부품을 어떤 신호로 학습했는가’를 묻는 것이다. 좁은 전달 표현은 학생의 부담을 줄일 수 있지만 필요한 정보도 지울 수 있다. 따라서 부품 하나의 모사 오차와 완성된 음성의 품질을 별도로 확인해야 한다. 이 개념은 뉴스 설명을 위한 제안 상태로 유지한다.",
+            "provenance": "interpretation",
+            "evidence": []
+          }
+        }
+      ],
+      "related_paper_ids": []
+    }
+  ]
+}

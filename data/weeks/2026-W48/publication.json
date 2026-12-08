@@ -1,0 +1,115 @@
+{
+  "reference_week": "2026-W48",
+  "window_start": "2026-11-02",
+  "window_end": "2026-11-29",
+  "window_weeks": [
+    "2026-W45",
+    "2026-W46",
+    "2026-W47",
+    "2026-W48"
+  ],
+  "papers": [
+    {
+      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "source_url": "https://arxiv.org/abs/2611.34232",
+      "doi": null,
+      "arxiv_id": "2611.34232",
+      "stable_id": "arxiv:2611.34232",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-25",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "MovieRoll: A Systematic Framework for Rolling Out Long-Form Videos",
+      "source_url": "https://arxiv.org/abs/2611.21339",
+      "doi": null,
+      "arxiv_id": "2611.21339",
+      "stable_id": "arxiv:2611.21339",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+      "source_url": "https://arxiv.org/abs/2611.26603",
+      "doi": null,
+      "arxiv_id": "2611.26603",
+      "stable_id": "arxiv:2611.26603",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-19",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
+      "source_url": "https://arxiv.org/abs/2611.34929",
+      "doi": null,
+      "arxiv_id": "2611.34929",
+      "stable_id": "arxiv:2611.34929",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-25",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Mixture-of-Loops Transformer",
+      "source_url": "https://arxiv.org/abs/2611.34923",
+      "doi": null,
+      "arxiv_id": "2611.34923",
+      "stable_id": "arxiv:2611.34923",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-25",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "PDF 다단 편집의 읽기 순서는 완벽하지 않을 수 있습니다."
+      ]
+    },
+    {
+      "title": "The Visibility VC-Dimension of Simple Polygons is Six",
+      "source_url": "https://research.google/pubs/the-visibility-vc-dimension-of-simple-polygons-is-six",
+      "doi": null,
+      "arxiv_id": "2611.31760",
+      "stable_id": "arxiv:2611.31760",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-11-24",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+      "source_url": "https://arxiv.org/abs/2611.34821",
+      "doi": null,
+      "arxiv_id": "2611.34821",
+      "stable_id": "arxiv:2611.34821",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-25",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

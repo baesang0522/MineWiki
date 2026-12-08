@@ -1,0 +1,113 @@
+{
+  "reference_week": "2026-W43",
+  "window_start": "2026-09-28",
+  "window_end": "2026-10-25",
+  "window_weeks": [
+    "2026-W40",
+    "2026-W41",
+    "2026-W42",
+    "2026-W43"
+  ],
+  "papers": [
+    {
+      "title": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
+      "source_url": "https://arxiv.org/abs/2610.17309",
+      "doi": null,
+      "arxiv_id": "2610.17309",
+      "stable_id": "arxiv:2610.17309",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-12",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Prism: Dynamic Sparse Attention for Native 2K Joint Video-Audio Generation Model Training",
+      "source_url": "https://arxiv.org/abs/2610.05416",
+      "doi": null,
+      "arxiv_id": "2610.05416",
+      "stable_id": "arxiv:2610.05416",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-04",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation",
+      "source_url": "https://arxiv.org/abs/2610.14162",
+      "doi": null,
+      "arxiv_id": "2610.14162",
+      "stable_id": "arxiv:2610.14162",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-09",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds",
+      "source_url": "https://arxiv.org/abs/2610.28698",
+      "doi": null,
+      "arxiv_id": "2610.28698",
+      "stable_id": "arxiv:2610.28698",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-20",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "WorldSonus: Bringing Sound to Worlds",
+      "source_url": "https://arxiv.org/abs/2610.08760",
+      "doi": null,
+      "arxiv_id": "2610.08760",
+      "stable_id": "arxiv:2610.08760",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-06",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "WeVisOne-VL: Unified Visual Perception from Objects to Pixels",
+      "source_url": "https://arxiv.org/abs/2610.31329",
+      "doi": null,
+      "arxiv_id": "2610.31329",
+      "stable_id": "arxiv:2610.31329",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-22",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "F2G-Pose: Geometry-Aware Foundation Feature Lifting for Direct RGB-D Category-Level Object Pose Estimation",
+      "source_url": "https://arxiv.org/abs/2610.31623",
+      "doi": null,
+      "arxiv_id": "2610.31623",
+      "stable_id": "arxiv:2610.31623",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-22",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

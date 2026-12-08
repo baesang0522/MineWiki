@@ -1,0 +1,123 @@
+{
+  "reference_week": "2026-W40",
+  "window_start": "2026-09-07",
+  "window_end": "2026-10-04",
+  "window_weeks": [
+    "2026-W37",
+    "2026-W38",
+    "2026-W39",
+    "2026-W40"
+  ],
+  "papers": [
+    {
+      "title": "The Other Half of the Memory Wall: Serving 35B MoEs from SSD with Trained Routing Prediction",
+      "source_url": "https://arxiv.org/abs/2609.18063",
+      "doi": null,
+      "arxiv_id": "2609.18063",
+      "stable_id": "arxiv:2609.18063",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "VisionHOPE: Visual Backbones as Self-Modifying Learning Systems",
+      "source_url": "https://arxiv.org/abs/2609.33325",
+      "doi": null,
+      "arxiv_id": "2609.33325",
+      "stable_id": "arxiv:2609.33325",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-27",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Raven: The Harness of Harnesses for Composable Agentic Intelligence",
+      "source_url": "https://arxiv.org/abs/2609.33439",
+      "doi": null,
+      "arxiv_id": "2609.33439",
+      "stable_id": "arxiv:2609.33439",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-27",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Context Language Models",
+      "source_url": "https://arxiv.org/abs/2609.37725",
+      "doi": null,
+      "arxiv_id": "2609.37725",
+      "stable_id": "arxiv:2609.37725",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-29",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+      "source_url": "https://arxiv.org/abs/2609.24972",
+      "doi": null,
+      "arxiv_id": "2609.24972",
+      "stable_id": "arxiv:2609.24972",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-21",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "CinematicVQA: Benchmarking Film-Grammar Reasoning in Large Vision-Language Models",
+      "source_url": "https://research.google/pubs/cinematicvqa-benchmarking-film-grammar-reasoning-in-large-vision-language-models",
+      "doi": null,
+      "arxiv_id": "2609.28813",
+      "stable_id": "arxiv:2609.28813",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-09-23",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "OneStreamer: Unifying Perception, Memory, and Proactive Response in Streaming Video Interaction",
+      "source_url": "https://arxiv.org/abs/2610.01762",
+      "doi": null,
+      "arxiv_id": "2610.01762",
+      "stable_id": "arxiv:2610.01762",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-01",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    }
+  ]
+}

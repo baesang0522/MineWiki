@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 6,
+          "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+          "summary_ko": "임베딩 재시작과 엄격한 과거 마스크가 같은 위치의 반복 의존성을 없앤다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "below omit standard block normalization. The two feedback forms differ in how the retained computation",
+              "source": "arxiv_pdf",
+              "excerpt": "Embedding restart removes the preceding residual state att, and the strict-prefix mask excludes that position from memory reads.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 7,
+              "page_end": 7
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+          "summary_ko": "순서 방향 기억과 깊이 방향 기억을 하나의 어텐션 분포로 읽는다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "Head indices are suppressed throughout. Each query or key projection uses a separateNorm, applied per",
+              "source": "arxiv_pdf",
+              "excerpt": "The query therefore determines how much each source contributes, with no separate learned gate over loops.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 8,
+              "page_end": 8
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "Embedding LM head",
+          "summary_ko": "예측 디코더가 피드백 밖에 있어 불필요한 실행을 생략한다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "Embedding LM head",
+              "source": "arxiv_pdf",
+              "excerpt": "At inference, U-MoLT can omit intermediate-loop decoder traversals and run the decoder only at the final prompt position without changing the next-token prediction",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 9,
+              "page_end": 9
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+          "summary_ko": "각 반복을 감독하고 병렬 프리필과 순차 생성을 결합한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+              "source": "arxiv_pdf",
+              "excerpt": "each feedback loop trains in parallel across tokens from the preceding loop’s strict-prefix memory KV rather than from sequentially decoded prefixes",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 10,
+              "page_end": 10
+            },
+            {
+              "section_order": 9,
+              "section_title": "Multi-loop objectiveAll loops share the same ground-truth token sequence and next-token targets. For a",
+              "source": "arxiv_pdf",
+              "excerpt": "MoL-Hybrid decoding combines fixed-loop parallel prefill with the MoL decoding update.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 10,
+              "page_end": 10
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Component Ablations",
+          "summary_ko": "반복의 품질 개선에 추가 학습 연산이 든다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "4.2 Component Ablations",
+              "source": "arxiv_pdf",
+              "excerpt": "The 2-loop recipe doubles logical training FLOPs and increases update time from 494 to 942 ms.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 13,
+              "page_end": 13
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+          "summary_ko": "규모별 최종 품질과 토큰 효율을 보고한다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+              "source": "arxiv_pdf",
+              "excerpt": "a reduction in mean PPL from 13.99 to 13.24 for the MoE model.",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 15,
+              "page_end": 15
+            },
+            {
+              "section_order": 14,
+              "section_title": "Table 4Final-checkpoint downstream accuracy.Values are percentages, where higher is better. Avg. is the",
+              "source": "arxiv_pdf",
+              "excerpt": "U-MoLT matches OLMo3’s 400B-token mean validation CE at 232.8B tokens",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 15,
+              "page_end": 15
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [
+        {
+          "section_order": 18,
+          "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+          "summary_ko": "기존 혼합 백본에도 이득은 있으나 생략 규칙의 적용 범위가 다르다.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+              "source": "arxiv_pdf",
+              "excerpt": "U-MoLT-CT1 reduces the equal-domain mean from 2.496 to 2.480, and U-MoLT-CT2 reaches 2.483",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 19,
+              "page_end": 19
+            },
+            {
+              "section_order": 18,
+              "section_title": "each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains",
+              "source": "arxiv_pdf",
+              "excerpt": "U-MoLT-CT2 still retains short-range cross-position decoder dependence",
+              "confidence": 0.95,
+              "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다.",
+              "page_start": 19,
+              "page_end": 19
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 5,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

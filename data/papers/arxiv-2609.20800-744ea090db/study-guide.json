@@ -1,0 +1,1024 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2609.20800",
+  "document_sha256": "b401d3cb840c20ec445a2b2cd6e2995942e653b166b116d588b0cb3b5d59275a",
+  "analysis_sha256": "4ae721d2256a626f70d8b849172a57db153e29bcad3e3a19abdf78e7a54004dd",
+  "paper_card_sha256": "c1923eefc3ed7b2c74998dc1c0b5f32a56fd1d68d5baa16de12443209b9a33d5",
+  "concept_catalog_sha256": "c3cd25e07276fa2262d0034750988875206814db779eb3623269aae82d06c8c0",
+  "paper_type": "model_algorithm",
+  "intended_audience": "에이전트와 학습 시스템의 설계·평가를 원문 근거로 이해하려는 개발자 및 연구자",
+  "assumed_prerequisites": [
+    "잠재 표현과 자기지도 학습",
+    "선형대수의 투영과 직교성"
+  ],
+  "quick_read": {
+    "title": "읽기 요점",
+    "body_ko": "이 연구는 미래나 숨은 부분을 픽셀 그대로 복원하기보다 잠재 표현에서 예측한다. 목표를 여러 상보적인 인자로 나누고 각각 예측한 뒤 합치면 여러 종류의 구조에 예측 능력을 배분할 수 있다는 발상이다. 공통 학습 핵심을 여러 영역에 적용했지만 입력 변환과 모델이 모두 같지는 않다. 직교성은 좌표계의 성질이며 인과 의미나 모든 과제의 향상을 자동 보장하지 않는다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 One Interface, One Predictive Core",
+        "source": "arxiv_html",
+        "excerpt": "The semantics of 𝒜 δ \\mathcal{A}_{\\delta} and 𝒱 δ \\mathcal{V}_{\\delta} are\ndomain-specific; everything after Equation ( 1 ) follows one\nalgorithm.",
+        "line_start": 490,
+        "line_end": 597,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "2.2 Orthogonal Predictive Factorization",
+        "source": "arxiv_html",
+        "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+        "line_start": 598,
+        "line_end": 717,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "2.2 Orthogonal Predictive Factorization",
+        "source": "arxiv_html",
+        "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+        "line_start": 598,
+        "line_end": 717,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 59,
+        "section_title": "6 Future Work",
+        "source": "arxiv_html",
+        "excerpt": "Orthogonal factors do not by themselves establish\ncausal mechanisms, and a shared predictive architecture does not\nguarantee aligned representations across domains.",
+        "line_start": 2274,
+        "line_end": 2322,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "잠재 예측과 직교 부분공간",
+      "body_ko": "잠재 표현은 원시 관찰을 모델이 다루기 좋은 수치 상태로 바꾼 것이다. 잠재 공간에서의 예측은 모든 세부 픽셀을 재현하기보다 목표 관계에 필요한 구조를 학습하게 할 수 있다. 직교 부분공간은 서로 수직인 방향 묶음으로 선형 정보의 중복을 줄이는 데 유용하다. 그러나 두 좌표가 직교한다고 확률적으로 독립이거나 각각 하나의 사람 친화적 개념을 나타낸다고 결론낼 수는 없다. 이 차이를 알아야 인자 분해와 의미적 분해를 혼동하지 않고 이론과 실험을 읽을 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "예측 용량을 상보적으로 나누기",
+      "body_ko": "하나의 목표 벡터에는 위치와 대상 및 변화 속도 같은 여러 종류의 구조가 함께 들어갈 수 있다. 쉬운 성분을 잘 맞히는 것으로 전체 손실을 줄일 수 있으면 덜 눈에 띄는 성분의 학습이 약해질 수 있다. 전용 예측 경로를 여러 개 두는 것만으로는 모두 같은 방향을 배울 수 있으므로 목표 공간의 중복을 제한한다. 동시에 각 인자가 실제 표본에 따라 변하도록 만들어 활동이 없는 빈 경로가 되지 않게 한다. 이는 단순히 모델 머리 수를 늘리는 것과 다른 설계다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "2.3 Maintaining Factor and Encoder Activity",
+          "source": "arxiv_html",
+          "excerpt": "The first term keeps projected targets active; the second sends a direct\nanti-collapse gradient to the online encoder.",
+          "line_start": 785,
+          "line_end": 839,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "단일 목표 JEPA와 대응 비교",
+      "body_ko": "기준 JEPA도 문맥 인코더와 느리게 갱신되는 목표 인코더를 사용해 잠재 상태를 예측한다. 제안법은 목표를 분해한 예측 손실과 직교성 및 활동 제약을 더한다. 직접 비교에서는 어댑터와 인코더 및 데이터와 학습 예산과 후속 읽기 방식을 맞춘다고 명시한다. 다른 영역의 전문 기준 모델은 그 과제의 성능 수준을 보여주는 참고점이다. 따라서 대응되는 기준 비교와 서로 다른 구조의 외부 기준 비교를 같은 통제 수준으로 읽지 않으며 공통 원리와 하나의 공통 가중치 모델도 구별한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.1 Common Evaluation Logic",
+          "source": "arxiv_html",
+          "excerpt": "In direct standard JEPA\ncomparisons, the adapter, encoder architecture, context–target sampler,\noptimization budget, data split, downstream readout, and inherited base loss\nare held fixed.",
+          "line_start": 921,
+          "line_end": 1247,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 One Interface, One Predictive Core",
+          "source": "arxiv_html",
+          "excerpt": "The semantics of 𝒜 δ \\mathcal{A}_{\\delta} and 𝒱 δ \\mathcal{V}_{\\delta} are\ndomain-specific; everything after Equation ( 1 ) follows one\nalgorithm.",
+          "line_start": 490,
+          "line_end": 597,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "분해와 합성의 짝",
+      "body_ko": "분해만 하고 각 인자를 따로 예측하면 전체 상태를 다음 시간 단계에 어떻게 넘길지가 불분명해질 수 있다. 이 설계는 분석 투영과 합성 사상을 함께 둔다. 각 인자의 예측을 연결한 뒤 의사역행렬로 전체 잠재 상태를 만들기 때문에 디코더나 계획기 또는 다음 전이가 사용할 공통 상태가 남는다. 정확히 직교한 경우의 이론은 이 합성이 안정적임을 설명한다. 실제 모델의 오차는 그 좌표계와 예측기 양쪽에서 발생할 수 있으므로 결과를 나누어 감사한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Proposition 1 (Orthogonal predictive decomposition) .",
+          "source": "arxiv_html",
+          "excerpt": "Thus the factors preserve all information in z z up to an orthogonal change of\nbasis. In this zero-penalty limit, the pseudoinverse synthesis in\nEquation ( 5 ) reduces to the corresponding orthogonal synthesis\nrule.",
+          "line_start": 718,
+          "line_end": 736,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 32,
+          "section_title": "Orthogonality mechanism audit.",
+          "source": "arxiv_html",
+          "excerpt": "providing a measure of\nfactor-interface geometry independent of predictor error.",
+          "line_start": 1621,
+          "line_end": 1682,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "영역의 문맥과 목표를 정의한다",
+      "body_ko": "입력은 해당 세계의 관찰과 예측하려는 상태다. 어댑터가 내용과 위치 또는 시간을 토큰과 설명자로 바꾸고 일부를 문맥과 목표로 선택한다. 온라인 인코더는 문맥을 읽고 목표 인코더는 기울기를 직접 받지 않는 목표 표현을 제공한다. 출력은 공통 예측 핵심이 처리할 잠재 상태다. 같은 시스템의 유의미한 관계를 예측해야 하므로 데이터 형식만 같게 바꾸는 것으로 문제 정의가 완성되지는 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 One Interface, One Predictive Core",
+          "source": "arxiv_html",
+          "excerpt": "The semantics of 𝒜 δ \\mathcal{A}_{\\delta} and 𝒱 δ \\mathcal{V}_{\\delta} are\ndomain-specific; everything after Equation ( 1 ) follows one\nalgorithm.",
+          "line_start": 490,
+          "line_end": 597,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 One Interface, One Predictive Core",
+          "source": "arxiv_html",
+          "excerpt": "The interface requires a meaningful predictive relation: the target must have\nusable statistical dependence on the context and represent another state of the\nsame underlying system.",
+          "line_start": 490,
+          "line_end": 597,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Stop-gradient is applied to the target-encoder output, while the projectors\nremain trainable and receive gradients from the predictive, orthogonality, and\nfactor-activity terms.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "인자별 예측과 활동을 학습한다",
+      "body_ko": "입력은 문맥 잠재 상태와 투영된 목표 좌표다. 각 경로는 자신에게 해당하는 좌표를 회귀하고 투영기는 인자 내부와 인자 사이의 직교성 벌점을 받는다. 인자 활동과 온라인 인코더 분산도 유지해 모든 입력을 같은 값으로 보내는 붕괴를 막는다. 출력은 예측에 유용하면서 중복을 줄인 상태와 예측기다. 각 인자에 의미 이름을 미리 붙이는 것이 아니므로 학습 후 해석은 추가 진단으로 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "2.3 Maintaining Factor and Encoder Activity",
+          "source": "arxiv_html",
+          "excerpt": "The first term keeps projected targets active; the second sends a direct\nanti-collapse gradient to the online encoder.",
+          "line_start": 785,
+          "line_end": 839,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 44,
+          "section_title": "Descriptive readout.",
+          "source": "arxiv_html",
+          "excerpt": "These are linearly accessible motion preferences\nrather than preassigned one-to-one factor labels; one factor may retain\ninformation about several related variables.",
+          "line_start": 1975,
+          "line_end": 1986,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "과제에 맞춰 읽거나 다음 상태를 합성한다",
+      "body_ko": "입력은 학습된 인코더 특징 또는 예측된 인자 좌표다. 표현 과제에서는 인코더만 남겨 읽기 모듈에 전달하고 동역학 과제에서는 예측기와 투영기를 유지한다. 후자의 인자를 합성한 잠재 상태는 다음 전이의 입력이나 계획기의 후보 평가에 쓰인다. 출력은 과제별 판단 또는 시간에 따라 이어지는 예측이다. 단일 읽기 성능과 반복 전이 성능을 따로 평가해야 오류 누적과 실제 행동 선택의 영향을 확인할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Representation mode.",
+          "source": "arxiv_html",
+          "excerpt": "Ordinary downstream evaluation retains the online encoder as a common source of\nreusable features and attaches a readout that follows the structure of the\ndomain and task. The EMA target encoder, projectors, and prediction heads are\ndiscarded.",
+          "line_start": 853,
+          "line_end": 874,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Operational world-model mode.",
+          "source": "arxiv_html",
+          "excerpt": "For future-state prediction, intervention forecasting, planning, and\nautoregressive simulation, the learned projectors and predictors are retained.",
+          "line_start": 875,
+          "line_end": 906,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 41,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "JEPA -Anything attains higher mean CEM return on Walker2d and HalfCheetah, while\nHopper favors standard JEPA. Planning performance is therefore\nenvironment-dependent.",
+          "line_start": 1925,
+          "line_end": 1956,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "adapter",
+      "label_ko": "영역 어댑터",
+      "description_ko": "내용과 구조 설명자를 생성"
+    },
+    {
+      "node_id": "encode",
+      "label_ko": "문맥·목표 인코더",
+      "description_ko": "잠재 예측 문제 구성"
+    },
+    {
+      "node_id": "factor",
+      "label_ko": "인자 예측",
+      "description_ko": "직교성과 활동을 학습"
+    },
+    {
+      "node_id": "state",
+      "label_ko": "상태 합성·읽기",
+      "description_ko": "예측 상태 또는 특징을 재사용"
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "adapter",
+      "target_id": "encode",
+      "label_ko": "문맥과 목표"
+    },
+    {
+      "source_id": "encode",
+      "target_id": "factor",
+      "label_ko": "잠재 상태"
+    },
+    {
+      "source_id": "factor",
+      "target_id": "state",
+      "label_ko": "예측 좌표 합성"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "표현·동역학·외부 검증의 세 층위",
+      "body_ko": "표현 평가는 온라인 인코더의 특징이 후속 과제에 유용한지 묻고 동역학 평가는 합성한 상태를 반복 사용할 수 있는지 묻는다. 과학 분석은 인자 좌표에서 얻은 가설이나 잠재 주파수가 외부 실험 또는 알려진 법칙과 연결되는지 본다. 생물 사례의 실험적 지지는 보고된 표본의 범위이며 임상 사용 검증을 대신하지 않는다. 궤도 사례는 알려진 법칙에 대한 한 분석 실행의 진단이다. 서로 다른 층위의 증거를 한 점수로 합치지 않아야 모델의 실제 능력과 해석 가능성의 범위를 분명히 할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Representation mode.",
+          "source": "arxiv_html",
+          "excerpt": "Ordinary downstream evaluation retains the online encoder as a common source of\nreusable features and attaches a readout that follows the structure of the\ndomain and task. The EMA target encoder, projectors, and prediction heads are\ndiscarded.",
+          "line_start": 853,
+          "line_end": 874,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Operational world-model mode.",
+          "source": "arxiv_html",
+          "excerpt": "For future-state prediction, intervention forecasting, planning, and\nautoregressive simulation, the learned projectors and predictors are retained.",
+          "line_start": 875,
+          "line_end": 906,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 51,
+          "section_title": "3.4.1 Wet-Lab Evaluation of a Factor-Nominated Intervention",
+          "source": "arxiv_html",
+          "excerpt": "Across three organoid specimens and three\ntumor-fragment specimens, the IL-18 plus CD73 blockade combination showed the\nstrongest tumor-cell killing among the tested conditions, together with\nincreased immune-cell activation.",
+          "line_start": 2138,
+          "line_end": 2158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 52,
+          "section_title": "3.4.2 Orbital Scaling as a Physical-Law Diagnostic",
+          "source": "arxiv_html",
+          "excerpt": "with fitted slope − 1.4991 -1.4991 and R 2 = 0.9999999 R^{2}=0.9999999 .",
+          "line_start": 2159,
+          "line_end": 2185,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "단일 개입 예측 오류",
+      "reported_value": "0.009541 → 0.006218",
+      "condition_ko": "대응되는 Pong 실험의 평균 제곱 오차다.",
+      "meaning_ko": "기준 대비 큰 개선이지만 개입 표시가 주어진 예측 문제의 결과다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Protocol and evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Relative to the dense standard JEPA baseline, JEPA -Anything reduces\nsingle-intervention one-step MSE from 0.009541 to 0.006218,\ncombined-intervention one-step MSE from 0.009441 to 0.008223, and six-step\nfree-rollout MSE from 0.009478 to 0.008665. The corresponding reductions are\n34.83%, 12.90%, and 8.58%, respectively.",
+          "line_start": 1598,
+          "line_end": 1620,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "label": "자유 예측 상대 감소",
+      "reported_value": "8.58%",
+      "condition_ko": "같은 환경의 연속 자유 예측에서 보고한 감소율이다.",
+      "meaning_ko": "단일 단계의 감소율보다 작아 장기 오류 누적을 별도로 평가할 필요가 있음을 보여준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Protocol and evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Relative to the dense standard JEPA baseline, JEPA -Anything reduces\nsingle-intervention one-step MSE from 0.009541 to 0.006218,\ncombined-intervention one-step MSE from 0.009441 to 0.008223, and six-step\nfree-rollout MSE from 0.009478 to 0.008665. The corresponding reductions are\n34.83%, 12.90%, and 8.58%, respectively.",
+          "line_start": 1598,
+          "line_end": 1620,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "label": "물 분자의 끝 위치 편차",
+      "reported_value": "2.536 → 2.459",
+      "condition_ko": "TrajCast-JEPA와 제안법의 표에 보고된 RMSD 비교다.",
+      "meaning_ko": "시드별 장기 끝 위치 중앙값을 시드에 걸쳐 평균한 지표이며 모든 물리량의 보존 검증은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "Evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Water RMSD 3.331 2.536 2.459 Quartz MAE 0.01080 0.01043 0.01011 Quartz RMSD 2.089 1.912 1.877",
+          "line_start": 2048,
+          "line_end": 2128,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 49,
+          "section_title": "Evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "For each seed, we compute the\none-step displacement MAE and the median final-position RMSD after 100 free\nautoregressive steps, and then average each metric across the five seeds.",
+          "line_start": 2048,
+          "line_end": 2128,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "label": "계획 보상",
+      "reported_value": "Hopper는 기준 모델 우세",
+      "condition_ko": "대응되는 연속 제어 비교의 평균 보상 방향이다.",
+      "meaning_ko": "세계 모델의 분해가 모든 환경의 계획 성능을 일관되게 높인다는 주장을 제한한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 41,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "JEPA -Anything attains higher mean CEM return on Walker2d and HalfCheetah, while\nHopper favors standard JEPA. Planning performance is therefore\nenvironment-dependent.",
+          "line_start": 1925,
+          "line_end": 1956,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "기하학과 의미",
+      "prior_approach_ko": "여러 예측 머리만 두면 서로 같은 방향을 표현하거나 정보가 비는 방향이 생길 수 있다.",
+      "proposed_approach_ko": "직교 제약은 중복과 합성의 불안정성을 줄이지만 인과 의미까지 부여하지는 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 59,
+          "section_title": "6 Future Work",
+          "source": "arxiv_html",
+          "excerpt": "Orthogonal factors do not by themselves establish\ncausal mechanisms, and a shared predictive architecture does not\nguarantee aligned representations across domains.",
+          "line_start": 2274,
+          "line_end": 2322,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자 결론",
+    "body_ko": "저자는 영역별 상태 구성과 공통 분해 예측 핵심을 분리하면 표현 읽기와 반복 전이 및 인자 분석을 같은 학습 원리로 지원할 수 있다고 결론짓는다. 여러 실험에서 개선을 보이지만 제어에서는 환경 의존성을 인정한다. 향후에는 예측 정확도에서 더 나아가 실험 선택과 가설 수정의 품질을 검증해야 하며 직교성이 인과 기제를 확립하는 것은 아니라고 명시한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 One Interface, One Predictive Core",
+        "source": "arxiv_html",
+        "excerpt": "The semantics of 𝒜 δ \\mathcal{A}_{\\delta} and 𝒱 δ \\mathcal{V}_{\\delta} are\ndomain-specific; everything after Equation ( 1 ) follows one\nalgorithm.",
+        "line_start": 490,
+        "line_end": 597,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 41,
+        "section_title": "Protocol.",
+        "source": "arxiv_html",
+        "excerpt": "JEPA -Anything attains higher mean CEM return on Walker2d and HalfCheetah, while\nHopper favors standard JEPA. Planning performance is therefore\nenvironment-dependent.",
+        "line_start": 1925,
+        "line_end": 1956,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 59,
+        "section_title": "6 Future Work",
+        "source": "arxiv_html",
+        "excerpt": "Orthogonal factors do not by themselves establish\ncausal mechanisms, and a shared predictive architecture does not\nguarantee aligned representations across domains.",
+        "line_start": 2274,
+        "line_end": 2322,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex 해석",
+    "body_ko": "가장 설득력 있는 설계상 장점은 나눈 좌표를 다시 완전한 상태로 합치는 경로가 명시되어 있다는 것이다. 이는 인자 해석과 반복 전이를 한 표현에 연결할 수 있게 한다. 그러나 기하학적으로 깔끔한 표현이 곧 좋은 계획기를 뜻하지 않는다는 점은 Hopper 결과가 보여준다. 실제 적용에서는 예측 오차와 좌표 안정성 및 최종 행동 보상을 각각 확인해야 한다. 이 해석은 원문의 여러 증거를 종합한 것이며 새 성능 보장은 아니다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "2.2 Orthogonal Predictive Factorization",
+        "source": "arxiv_html",
+        "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+        "line_start": 598,
+        "line_end": 717,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 32,
+        "section_title": "Orthogonality mechanism audit.",
+        "source": "arxiv_html",
+        "excerpt": "providing a measure of\nfactor-interface geometry independent of predictor error.",
+        "line_start": 1621,
+        "line_end": 1682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 41,
+        "section_title": "Protocol.",
+        "source": "arxiv_html",
+        "excerpt": "JEPA -Anything attains higher mean CEM return on Walker2d and HalfCheetah, while\nHopper favors standard JEPA. Planning performance is therefore\nenvironment-dependent.",
+        "line_start": 1925,
+        "line_end": 1956,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "인과 의미와 영역 이전의 제한",
+      "body_ko": "인자 하나가 어떤 관측 변수와 높은 선형 관계를 보인다고 그 변수를 독립적으로 지배하는 원인이라고 단정할 수 없다. 학습된 좌표를 가리는 실험은 기능적 사용을 확인하지만 실제 세계의 인과 개입과 완전히 같지는 않다. 또한 영역마다 어댑터와 인코더를 따로 만들기 때문에 공통 목적함수를 쓴다는 사실만으로 영역 간 좌표가 정렬되지 않는다. 분포가 바뀔 때 예측의 불확실성을 얼마나 믿을 수 있는지도 남은 문제다. 연구 결과를 읽을 때 공통 원리의 폭과 단일 모델의 보편성을 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 44,
+          "section_title": "Descriptive readout.",
+          "source": "arxiv_html",
+          "excerpt": "These are linearly accessible motion preferences\nrather than preassigned one-to-one factor labels; one factor may retain\ninformation about several related variables.",
+          "line_start": 1975,
+          "line_end": 1986,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Activity and intervention.",
+          "source": "arxiv_html",
+          "excerpt": "Masking\nany factor increases rollout error in all three environments.",
+          "line_start": 1987,
+          "line_end": 2015,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 59,
+          "section_title": "6 Future Work",
+          "source": "arxiv_html",
+          "excerpt": "Orthogonal factors do not by themselves establish\ncausal mechanisms, and a shared predictive architecture does not\nguarantee aligned representations across domains.",
+          "line_start": 2274,
+          "line_end": 2322,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "공통 인터페이스의 실제 경계",
+      "body_ko": "공통인 것은 원시 데이터 전체를 처리하는 단일 모델이 아니라 문맥 상태에서 목표 상태를 예측하는 학습 구조다. 이미지는 패치로 분자는 원자와 위치로 임상 기록은 시간순 사건으로 표현하는 등 영역별 어댑터와 인코더가 달라질 수 있다. 어댑터는 내용 토큰과 위치 또는 시간 같은 구조 설명자를 만들고 관찰할 문맥과 예측할 목표를 선택한다. 목표는 같은 시스템의 다른 상태여야 하며 문맥과 쓸모 있는 통계적 의존성이 있어야 한다. 전혀 관계없는 입력과 목표를 연결한다고 보편적인 세계 모델이 되는 것은 아니다. 독자는 Anything이라는 이름을 임의의 데이터에 같은 가중치를 그대로 적용한다는 주장으로 읽지 말아야 한다. 영역별 경계를 명확히 둔 뒤 공통 예측 핵심을 재사용하는 설계다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 One Interface, One Predictive Core",
+          "source": "arxiv_html",
+          "excerpt": "The semantics of 𝒜 δ \\mathcal{A}_{\\delta} and 𝒱 δ \\mathcal{V}_{\\delta} are\ndomain-specific; everything after Equation ( 1 ) follows one\nalgorithm.",
+          "line_start": 490,
+          "line_end": 597,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 One Interface, One Predictive Core",
+          "source": "arxiv_html",
+          "excerpt": "The interface requires a meaningful predictive relation: the target must have\nusable statistical dependence on the context and represent another state of the\nsame underlying system.",
+          "line_start": 490,
+          "line_end": 597,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2.1 One Interface, One Predictive Core",
+      "display_title_ko": "공통 인터페이스의 실제 경계"
+    },
+    {
+      "title": "직교 인자를 예측하고 다시 합치기",
+      "body_ko": "잠재 상태를 여러 부분공간에 투영하여 각각의 인자 좌표를 만든다. 각 예측기는 같은 문맥을 보고 자신에게 배정된 목표 좌표를 예측하며 필요하면 목표의 위치나 개입 정보도 받는다. 인자 내부에서는 기저가 퇴화하지 않게 하고 인자 사이에서는 같은 방향을 반복 표현하지 않게 직교성 손실을 준다. 예측 좌표를 모은 뒤 분석 사상의 의사역행렬로 완전한 잠재 상태를 합성한다. 의사역행렬은 정확히 직교하지 않는 학습된 기저에서도 좌표를 원래 공간으로 옮기기 위한 일반화된 역변환이다. 목표 인코더의 출력에는 직접 역전파하지 않지만 투영 행렬은 계속 학습한다. 따라서 고정된 임의 분할이 아니라 예측에 유용하고 서로 중복이 적은 좌표계를 학습하는 방식이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Stop-gradient is applied to the target-encoder output, while the projectors\nremain trainable and receive gradients from the predictive, orthogonality, and\nfactor-activity terms.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "The first term avoids degenerate bases within a factor, while the second\ndiscourages different factors from repeatedly encoding the same directions.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "2.2 Orthogonal Predictive Factorization",
+      "display_title_ko": "직교 인자를 예측하고 다시 합치기"
+    },
+    {
+      "title": "직교성만으로 표현 붕괴를 막을 수 없다",
+      "body_ko": "기저 방향이 서로 직교해도 모든 입력이 거의 같은 잠재값을 낸다면 유용한 정보는 사라진다. 이를 표현 붕괴라고 부른다. 이 절은 투영된 목표 인자마다 표본 간 변화량이 유지되도록 활동 하한을 두고 온라인 인코더에도 별도의 분산 항을 적용한다. 목표 표현에는 기울기를 멈추므로 인자 활동 항은 투영기를 형성하고 온라인 분산 항은 인코더에 직접 신호를 보낸다. 두 제약을 같은 것으로 취급하면 어느 모듈의 붕괴를 막는지 놓치게 된다. 최종 학습은 영역별 기존 손실에 예측·직교성·활동·분산 항을 더한다. 공통 함수 형태를 유지하더라도 가중치와 차원 및 인코더 선택은 영역에 맞게 정해질 수 있다. 직교성과 정보의 실제 사용을 별도로 검사해야 한다는 점이 핵심이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "2.3 Maintaining Factor and Encoder Activity",
+          "source": "arxiv_html",
+          "excerpt": "The first term keeps projected targets active; the second sends a direct\nanti-collapse gradient to the online encoder.",
+          "line_start": 785,
+          "line_end": 839,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Stop-gradient is applied to the target-encoder output, while the projectors\nremain trainable and receive gradients from the predictive, orthogonality, and\nfactor-activity terms.",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "2.3 Maintaining Factor and Encoder Activity",
+      "display_title_ko": "직교성만으로 표현 붕괴를 막을 수 없다"
+    },
+    {
+      "title": "표현 읽기와 세계 전이는 다른 사용 방식",
+      "body_ko": "일반적인 후속 과제에서는 학습된 온라인 인코더만 남겨 특징을 읽을 수 있다. 이 경우 목표 인코더와 투영기 및 예측 머리는 제거하고 분류나 군집 평가에 맞는 읽기 모듈을 붙인다. 반대로 미래 상태를 계속 예측하거나 계획에 사용하려면 투영기와 예측기를 유지하여 다음 잠재 상태를 합성해야 한다. 같은 사전학습 원리라도 전자는 학습된 표현의 유용성을 검사하고 후자는 반복 전이의 신뢰성을 검사한다. 단일 세포 군집 결과가 좋다고 장기 동역학도 안정적이라고 자동 결론낼 수 없는 이유다. 임상 예측처럼 합성한 미래 상태를 한 번 읽고 끝내는 경우도 있으므로 단순히 미래라는 단어가 있다고 반복 세계 모델 실험으로 분류해서는 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Representation mode.",
+          "source": "arxiv_html",
+          "excerpt": "Ordinary downstream evaluation retains the online encoder as a common source of\nreusable features and attaches a readout that follows the structure of the\ndomain and task. The EMA target encoder, projectors, and prediction heads are\ndiscarded.",
+          "line_start": 853,
+          "line_end": 874,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Operational world-model mode.",
+          "source": "arxiv_html",
+          "excerpt": "For future-state prediction, intervention forecasting, planning, and\nautoregressive simulation, the learned projectors and predictors are retained.",
+          "line_start": 875,
+          "line_end": 906,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "The factorized future state yields a higher mean PRAUC than the matched\nmonolithic JEPA across the event vocabulary.",
+          "line_start": 1538,
+          "line_end": 1557,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "Representation mode.",
+      "display_title_ko": "표현 읽기와 세계 전이는 다른 사용 방식"
+    },
+    {
+      "title": "개입 조합과 자유 예측을 나누어 평가하기",
+      "body_ko": "Pong 실험에서 개입은 모델이 선택한 행동이 아니라 실험이 바꾼 상태 인자와 그 표시다. 모델은 이전 관찰과 무엇이 바뀌었는지를 받아 다음 상태를 예측한다. 학습에서 본 단일 변화와 따로는 보았지만 함께는 보지 못한 변화 조합을 구분한다. 뒤의 조건은 전체 패턴 암기보다 배운 변화의 조합적 재사용을 묻는다. 또한 연속 자유 예측에서는 자신의 예측이 다음 입력으로 들어가 작은 오류가 누적될 수 있다. 단일 단계에서 큰 개선이 나타나더라도 장기 예측에서는 개선 폭이 줄어들 수 있으며 실제 보고 값도 그런 차이를 보여준다. 이 결과를 읽을 때 예측 정확도와 개입 원인의 자동 발견을 같은 것으로 해석하지 않는다. 실험은 개입 표시가 주어진 조건의 다음 상태 예측이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Protocol and evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Relative to the dense standard JEPA baseline, JEPA -Anything reduces\nsingle-intervention one-step MSE from 0.009541 to 0.006218,\ncombined-intervention one-step MSE from 0.009441 to 0.008223, and six-step\nfree-rollout MSE from 0.009478 to 0.008665. The corresponding reductions are\n34.83%, 12.90%, and 8.58%, respectively.",
+          "line_start": 1598,
+          "line_end": 1620,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 31,
+      "section_title": "Protocol and evaluation.",
+      "display_title_ko": "개입 조합과 자유 예측을 나누어 평가하기"
+    },
+    {
+      "title": "수학적 좌표 복원과 예측 오차의 차이",
+      "body_ko": "기하학 감사는 인자 부분공간이 중복되는지와 전체 상태 공간을 안정적으로 덮는지 살핀다. 정확한 인자 좌표를 가지고 다시 합성했을 때의 오차는 좌표계 자체가 정보를 잃는지 측정한다. 이는 예측기가 미래 좌표를 얼마나 정확히 맞히는지와 다른 질문이다. 엄밀하게 직교한 전체 기저에서는 길이와 정보가 보존되고 합성 과정이 좌표 오차를 증폭하지 않는 성질을 보일 수 있다. 하지만 실제 학습은 직교성을 벌점으로 유도하며 예측 모델은 의사역행렬을 사용한다. 통제된 기하학 실험과 실용 예측기의 조건을 구분해야 이론 정리를 과장하지 않는다. 좌표 복원이 거의 완벽하다는 결과만으로 긴 미래 상태를 거의 완벽히 예측한다고 말할 수 없다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Orthogonality mechanism audit.",
+          "source": "arxiv_html",
+          "excerpt": "providing a measure of\nfactor-interface geometry independent of predictor error.",
+          "line_start": 1621,
+          "line_end": 1682,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Proposition 1 (Orthogonal predictive decomposition) .",
+          "source": "arxiv_html",
+          "excerpt": "Thus the factors preserve all information in z z up to an orthogonal change of\nbasis. In this zero-penalty limit, the pseudoinverse synthesis in\nEquation ( 5 ) reduces to the corresponding orthogonal synthesis\nrule.",
+          "line_start": 718,
+          "line_end": 736,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Orthogonal Predictive Factorization",
+          "source": "arxiv_html",
+          "excerpt": "Predictive models use the learned\northogonality-regularized projectors and pseudoinverse synthesis in\nEquation ( 5 ).",
+          "line_start": 598,
+          "line_end": 717,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 32,
+      "section_title": "Orthogonality mechanism audit.",
+      "display_title_ko": "수학적 좌표 복원과 예측 오차의 차이"
+    },
+    {
+      "title": "계획 성능은 환경에 따라 다르다",
+      "body_ko": "계획기는 후보 행동열을 세계 모델 안에서 굴려 보고 예상 보상이 높은 행동을 실제 환경에서 실행한다. 모델이 장기 결과를 잘못 예상하면 나쁜 행동열에 높은 순위를 줄 수 있다. 이 실험은 모델 크기와 예측 비용을 가깝게 맞추고 같은 초기화와 난수 조건에서 실제 환경 보상을 비교한다. 두 보행 환경의 평균은 개선되지만 Hopper에서는 기준 모델이 더 낫다. 따라서 앞의 동역학 예측 과제에서 전반적인 향상이 있었다는 결과를 모든 제어 환경에서의 향상으로 확대해서는 안 된다. 인자를 가려 보았을 때 오차가 커지는 실험은 인자가 기능적으로 쓰인다는 증거지만 그 사실도 특정 환경의 전체 계획 성능이 더 좋다는 주장과는 구별된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 41,
+          "section_title": "Protocol.",
+          "source": "arxiv_html",
+          "excerpt": "JEPA -Anything attains higher mean CEM return on Walker2d and HalfCheetah, while\nHopper favors standard JEPA. Planning performance is therefore\nenvironment-dependent.",
+          "line_start": 1925,
+          "line_end": 1956,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Activity and intervention.",
+          "source": "arxiv_html",
+          "excerpt": "Masking\nany factor increases rollout error in all three environments.",
+          "line_start": 1987,
+          "line_end": 2015,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 41,
+      "section_title": "Protocol.",
+      "display_title_ko": "계획 성능은 환경에 따라 다르다"
+    },
+    {
+      "title": "분자 장기 예측 지표의 읽는 법",
+      "body_ko": "분자 실험은 원자의 미래 위치와 속도를 직접 예측하고 자신의 출력을 반복 입력한다. 한 단계 변위의 평균 절대 오차는 즉각적인 정확성을 보고 장기 끝 위치의 제곱평균제곱근 편차는 누적된 위치 오차를 본다. 원문은 시드마다 장기 끝 위치 편차의 중앙값을 구한 뒤 여러 시드에서 평균한다고 명시한다. 따라서 표의 숫자를 모든 원자와 모든 실행을 한꺼번에 평균한 값으로 바꾸어 해석하지 않는다. 같은 등변 구조와 데이터 및 전이 간격을 유지한 조건에서 여러 분자 시스템의 두 지표가 개선되었다고 보고한다. 그러나 위치 오차 감소가 에너지 보존이나 모든 물리량의 정확성을 별도로 보증하지는 않으므로 과제의 실제 평가 범위를 지켜야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "Evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "For each seed, we compute the\none-step displacement MAE and the median final-position RMSD after 100 free\nautoregressive steps, and then average each metric across the five seeds.",
+          "line_start": 2048,
+          "line_end": 2128,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 49,
+          "section_title": "Evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "JEPA -Anything produces the lowest one-step MAE and 100-step RMSD on all four\nmolecular systems.",
+          "line_start": 2048,
+          "line_end": 2128,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 49,
+      "section_title": "Evaluation.",
+      "display_title_ko": "분자 장기 예측 지표의 읽는 법"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "지수 이동 평균 목표",
+      "explanation_ko": "온라인 모델을 천천히 따라가도록 매개변수를 갱신하는 목표 모델이다. 매번 완전히 같은 속도로 변하는 목표보다 학습 기준을 안정화하려는 방식이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "의사역행렬",
+      "explanation_ko": "역행렬이 단순하게 존재하지 않는 경우에도 좌표의 대응을 다룰 수 있게 하는 일반화된 역변환이다. 수치 조건이 나쁘면 작은 오차가 크게 증폭될 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "등변성",
+      "explanation_ko": "입력에 회전 같은 변환을 가하면 출력도 정해진 방식으로 변하는 성질이다. 분자 상태의 좌표를 다루는 모델에서는 물리적 대칭을 유지하는 데 중요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "직교한 인자는 각각 독립적인 인과 변수인가?",
+      "answer_ko": "아니다. 직교성은 선형 좌표계의 관계이며 인과 의미나 영역 사이 정렬은 별도의 증거가 필요하다."
+    },
+    {
+      "question_ko": "정확한 좌표의 복원 오차가 작으면 미래 예측도 정확한가?",
+      "answer_ko": "좌표 복원은 합성 기하학을 검사하고 미래 예측은 예측기의 오차를 포함한다. 둘은 다른 검증이다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "orthogonal-predictive-factorization",
+      "name": "Orthogonal predictive factorization",
+      "reason_ko": "분해·활동 유지·상태 합성을 연결해 복습한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "원문 추출에서 정리·증명 소제목에 상위 절 내용이 반복된다. 같은 문장을 독립 근거로 중복 계산하지 않았고 인용은 해당 원문 위치에 연결했다.",
+    "임상 예측 그림의 구체적 평균 PRAUC 값은 추출 텍스트에 없어 추정하지 않았다.",
+    "생물 실험은 논문이 보고한 표본과 모델 시스템의 근거이며 사람 대상 임상 효능이나 치료 권고로 해석하지 않는다.",
+    "직교 인자가 곧 인과 변수라는 증거는 없고 여러 영역의 표현이 서로 정렬된 단일 모델이라는 주장도 아니다."
+  ]
+}

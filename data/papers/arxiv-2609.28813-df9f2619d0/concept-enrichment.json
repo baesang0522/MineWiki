@@ -1,0 +1,95 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.28813",
+  "analysis_sha256": "13e9bc098a843343cd9c0aa63e4f4996564807eeb8654c71e7628adee9eed357",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Technique-perception-narrative graph",
+      "aliases": [
+        "Cinematic Scene Graph",
+        "CSG",
+        "기법·지각·서사 그래프"
+      ],
+      "tags": [
+        "vision",
+        "cinematography",
+        "evaluation"
+      ],
+      "paper_relation_description": "촬영 기법, 지각 표현, 서사 기능을 타입 있는 그래프로 연결해 평가 질문을 구성한다.",
+      "content": {
+        "overview_ko": "촬영 선택과 관객에게 보이는 효과 및 서사적 해석을 서로 다른 노드로 나누어 연결하는 표현이다.",
+        "why_needed_ko": "기법 이름만 맞히는 평가로는 그 기법이 장면의 의미에 어떻게 기여하는지 알기 어렵다.",
+        "core_idea_ko": "기법에서 지각 효과를 거쳐 서사 기능으로 가는 경로를 만들어 각 단계와 연결 추론을 따로 묻는다.",
+        "steps_ko": [
+          "전문가 해설의 근거 문장을 보존한다.",
+          "구도·조명·카메라 조작에 해당하는 기법을 추출한다.",
+          "보이는 효과와 추상적인 서사 기능을 분리한다.",
+          "노드 사이의 타입 있는 간선을 구성한다.",
+          "경로의 단계에 따라 질문과 정답을 만든다."
+        ],
+        "formula_or_procedure_ko": "기법 → 지각적 표현 → 서사적 기능. 그래프 구조 제약은 해석의 일관성을 돕지만 인과 효과의 실험적 증명은 아니다.",
+        "example_ko": "학습용 예시: 어두운 조명이 인물 일부를 가리고 그 모호함이 긴장감을 줄 수 있다는 경로를 쓰되 실제 장면 근거와 맥락을 확인한다.",
+        "advantages_ko": [
+          "용어 인식과 효과 해석을 분리한다.",
+          "질문의 근거와 중간 연결을 추적하기 쉽다."
+        ],
+        "limitations_ko": [
+          "주석과 자동 추출의 편향을 물려받는다.",
+          "가능한 여러 서사 해석을 하나의 정답으로 줄일 수 있다."
+        ],
+        "changed_components_ko": [
+          "평가의 의미 단위",
+          "질문 생성 구조"
+        ],
+        "unchanged_components_ko": [
+          "입력 영상의 시각 근거",
+          "사람 주석의 해석 의존성"
+        ],
+        "uncertainty_ko": "음향과 대사 및 더 넓은 장면 맥락을 포함한 일반화는 후속 과제다."
+      },
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "III-A Cinematic Scene Graph",
+          "source": "arxiv_html",
+          "excerpt": "The node set",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 388,
+          "line_end": 418,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 7,
+          "section_title": "III-A Cinematic Scene Graph",
+          "source": "arxiv_html",
+          "excerpt": "every technique node must connect to at least one presentation-effect node",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 388,
+          "line_end": 418,
+          "page_start": null,
+          "page_end": null
+        },
+        {
+          "section_order": 8,
+          "section_title": "III-B Data Curation",
+          "source": "arxiv_html",
+          "excerpt": "We prompt an LLM (GPT-4o mini [ 9 ] ) to extract film-grammar attributes across three distinct categories: Composition, Lighting, and Camera Operation.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 419,
+          "line_end": 463,
+          "page_start": null,
+          "page_end": null
+        }
+      ],
+      "provenance": "paper_supported",
+      "confidence": 0.95,
+      "paper_relation": "introduces"
+    }
+  ],
+  "excluded_candidates": {}
+}

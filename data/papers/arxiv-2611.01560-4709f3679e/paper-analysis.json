@@ -1,0 +1,342 @@
+{
+  "one_sentence_summary": "uni-robot-agent는 관찰·행동·실행 피드백의 의미를 통일해 공개 모델을 시뮬레이션과 실제 로봇에 연결하는 하네스야.",
+  "abstract_ko": "로봇 사용 에이전트는 추가 학습 없이 조작 과제를 수행할 가능성을 보였지만 비공개 대형 모델 의존은 후속 학습 연구를 제한해. 저자들은 공개 가중치 모델의 로봇 사용과 후속 학습을 지원하는 통합 실행기 uni-robot-agent를 제안해. 시뮬레이터의 정답 깊이나 성공 판정 같은 특권 입력 없이 Qwen3.8-Flash-Next가 RoboDojo 점수 31.39를 기록해 공개된 Astra–RoboProbe 결과 28.97을 넘었고, 실제 환경의 19개 과제에서도 경쟁력 있는 결과를 보고했어. 모델 세대·계열·크기에 걸친 분석은 시각 이해, 공간 연결, 기하 코드 작성, 물리적 추론을 함께 발전시킬 필요성을 제시해. 이 결과는 특정 모델과 실행기의 조합에 대한 평가이며 모든 로봇에서의 일반적 우위는 아니야.",
+  "problem_motivation": "모델별·환경별 도구 의미 차이와 실행 오류가 로봇 사용을 어렵게 한다.",
+  "contributions": [
+    {
+      "text": "공통 도구·환경 어댑터와 상태 일관성·중복 방지·실행 피드백을 결합한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2 Unified Interaction Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Moving a gripper to a target pose should mean the same thing in simulation and on a physical robot, even when their control APIs differ. We give agents a shared set of tools for motion, perception, skills, and episode control, with common arguments, units, and feedback formats. Environment descriptions identify the available arms, cameras, and optional capabilities. This lets the agent use familiar operations while accounting for the robot and sensors available in each environment.\n\nFigure 3: Tool reuse across environments. Shared tools avoid N\\times M implementations. T: tool; A: adapter; E: environment.\n\nTo make these operations work across environments, shared tools access observations, robot state, and primitive actions through a common interface implemented by environment adapters. For example, the shared move tool generates intermediate targets and monitors progress; the adapter translates those targets into native commands and returns the resulting state. Adding an environment therefore requires an adapter and its configuration rather than a separate implementation of every to",
+          "line_start": 115,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Preventing Repeated Actions After Communication Failures.",
+          "source": "huggingface_markdown",
+          "excerpt": "The agent must also know which actions have occurred: a missing reply may mean lost feedback, so retrying could repeat a physical action. We record request identities and execution status to reject duplicates (Figure [5](https://arxiv.org/html/2611.01560#S2.F5 \"Figure 5 ‣ 2.5 Key Design Choices ‣ 2 uni-robot-agent: A Unified and Modular Harness ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\")). If completion is uncertain, further actions are blocked while the session attempts to recover the execution record; unresolved requests remain explicitly marked as uncertain.",
+          "line_start": 155,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 6,
+      "section_title": "2.2 Unified Interaction Interface",
+      "summary_ko": "공통 도구는 환경마다 다른 제어 API 위에 같은 의미의 동작을 제공해. 예를 들어 목표 자세로 이동한다는 요청을 받으면 공통 부분은 중간 목표와 진행 감시를 담당하고 환경 어댑터는 장치 명령과 상태 조회를 담당해. 이것은 모든 로봇이 동일하다고 가정하는 방식이 아니야. 환경 설명에는 팔과 카메라, 선택적으로 지원하는 기능을 남겨 모델이 차이를 볼 수 있게 해. 이 경계를 잘 지키면 도구의 공통 로직을 고칠 때 여러 환경이 함께 이득을 얻을 수 있지만, 어댑터가 단위를 잘못 번역하면 같은 형식의 기록도 잘못된 의미를 갖게 돼. 재사용을 위해서는 형식 검사와 실제 동작 검사가 함께 필요하다는 점이 핵심이야.",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2 Unified Interaction Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Moving a gripper to a target pose should mean the same thing in simulation and on a physical robot, even when their control APIs differ. We give agents a shared set of tools for motion, perception, skills, and episode control, with common arguments, units, and feedback formats. Environment descriptions identify the available arms, cameras, and optional capabilities. This lets the agent use familiar operations while accounting for the robot and sensors available in each environment.\n\nFigure 3: Tool reuse across environments. Shared tools avoid N\\times M implementations. T: tool; A: adapter; E: environment.\n\nTo make these operations work across environments, shared tools access observations, robot state, and primitive actions through a common interface implemented by environment adapters. For example, the shared move tool generates intermediate targets and monitors progress; the adapter translates those targets into native commands and returns the resulting state. Adding an environment therefore requires an adapter and its configuration rather than a separate implementation of every to",
+          "line_start": 115,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "Two Levels of Concurrency.",
+      "summary_ko": "이 절은 모델과 도구의 동시 실행, 여러 도구 사이의 동시 실행을 구분해. 모델이 다음 계획을 생각하는 것과 같은 팔에 두 목표를 동시에 보내는 것은 다른 문제야. 독립적인 계산은 겹치되 독점 자원은 순서대로 처리해서 움직임의 의미를 보존해. 또한 결과에 의존하는 판단은 명시적으로 기다려야 해. 대기열을 지울 수 있다는 기능도 아직 시작하지 않은 작업에만 적용되므로 이미 진행된 동작을 취소하는 기능과 혼동하면 안 돼. 도표의 시간은 설명을 위한 모식도이며 실제 모든 작업에서 같은 겹침 비율을 얻는다는 근거는 아니야.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Two Levels of Concurrency.",
+          "source": "huggingface_markdown",
+          "excerpt": "The agent need not wait for every tool, but its next call may still need to wait for a resource:\n\n*   •\nBetween agent and tools. A background call returns a job handle, allowing the agent to continue independent reasoning and retrieve the result later; an immediate call waits for completion. Decisions that depend on the result must still wait.\n\n*   •\nAmong tool calls. Calls sharing an exclusive resource execute in submission order; parallel calls run outside that queue. Two move calls on the same resource therefore run sequentially, while reading an existing snapshot can overlap movement.\n\nTwo-Stage Pipelining. These mechanisms enable a two-stage pipeline comprising agent reasoning and tool execution (Figure [2.3](https://arxiv.org/html/2611.01560#S2.SS3.SSS0.Px1 \"Two Levels of Concurrency. ‣ 2.3 Efficient Execution ‣ 2 uni-robot-agent: A Unified and Modular Harness ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\")). The agent can submit successive calls while previously submitted calls execute in resource order. Reasoning and execution thus overlap even when the ",
+          "line_start": 127,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "Managing Growing Visual Histories.",
+      "summary_ko": "영상 기록은 언어 지시보다 빠르게 문맥을 차지할 수 있어. 저자들은 오래된 이미지를 텍스트 자리표시자로 대체하되 주변의 지시와 행동 기록은 보존해 최근 장면을 중심으로 추론하도록 해. 여러 이미지를 한꺼번에 제거하면 제거 사이에는 프롬프트 앞부분이 유지돼 캐시를 활용하기 쉬워. 그래도 문맥 예산을 넘으면 이력을 압축해. 이 방식은 정보량을 제한하는 운영 정책이며 과거 시각 정보가 전혀 필요 없다고 증명한 것은 아니야. 장기 기억이 필요한 과제에서는 어떤 이미지가 사라졌는지와 그로 인해 잃은 근거를 별도로 살펴야 하므로 비용 절감과 기억 능력 사이의 교환을 인식해야 해.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Managing Growing Visual Histories.",
+          "source": "huggingface_markdown",
+          "excerpt": "This feedback accumulates, but old images may lose relevance while task instructions and action records remain useful. Our sliding window replaces old images with text placeholders, preserving recent images and the surrounding text (Figure [5](https://arxiv.org/html/2611.01560#S2.F5 \"Figure 5 ‣ 2.5 Key Design Choices ‣ 2 uni-robot-agent: A Unified and Modular Harness ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\")). We evict images in batches to keep the prompt prefix stable between evictions and support cache reuse. If the context still exceeds budget, we compact the history with the same model that we use for the policy, using the compaction prompt of the codex CLI ([OpenAI, 2026a](https://arxiv.org/html/2611.01560#bib.bib37)).",
+          "line_start": 171,
+          "line_end": 174,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 19,
+      "section_title": "3.1.1 Setup",
+      "summary_ko": "RoboDojo 실험은 여러 능력 축의 과제를 배치와 시드를 바꿔 실행하고 성공률과 부분 성공 점수를 함께 기록해. 범주별로 먼저 평균을 내는 방식이므로 특정 범주에 과제가 많다는 이유만으로 전체 결과를 지배하지 않도록 해. 또한 숨겨진 정답 정보 사용을 막아 실제 배포에서 얻을 수 있는 관찰에 가까운 조건을 만들었어. 그러나 시뮬레이션은 현실의 센서 잡음과 접촉 특성을 모두 재현하지는 못해. 따라서 이 결과는 제한된 입력에서 상위 계획과 도구 사용이 얼마나 작동하는지 보여주며, 물리적 신뢰성이나 실제 작업장 안전까지 보장하는 인증으로 해석하면 안 돼.",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.1.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate 42 RoboDojo ([Chen et al., 2026a](https://arxiv.org/html/2611.01560#bib.bib11)) tasks spanning generalization, memory, precision, long-horizon execution, and open-vocabulary instruction following. We report the success rate and the score (incorporating partial success, scaled to 0–100) following the RoboDojo’s evaluation protocol. The result is averaged over three seeds with two layouts (six episodes per task, 252 episodes in total). The 12 generalization tasks pair equally weight standard and randomized layouts per seed to test robustness to object and scene changes. Following the official protocol, we average the result of each tasks within the dimension, and average those results over the five dimensions.\n\nNo Privileged Inputs. Our simulation uses the inputs of realistic robotics applications, providing only RGB images and camera calibration, robot proprioception and descriptions, and task instructions. We do not allow access to ground-truth depth from simulators, CAD assets of the object, hidden scene annotations, task-verifier feedback, and external web access. We al",
+          "line_start": 181,
+          "line_end": 188,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 20,
+      "section_title": "3.1.2 Results and Analysis",
+      "summary_ko": "공개 모델과 통합 실행기의 조합은 전체 점수에서 공개된 비교 기준을 넘지만 모든 능력 범주에서 가장 높은 것은 아니야. 본문은 기억과 열린 어휘 지시에서 로봇 사용 에이전트가 유리한 경향을 보이고, 긴 과제에서는 일부 전용 모델이 더 잘한다고 설명해. 같은 공개 모델에 다른 실행기를 붙였을 때 점수가 내려간 비교는 실행기 설계의 기여를 살펴볼 실마리야. 다만 여러 구성 요소를 묶어 바꾼 결과만으로 어느 세부 기능 하나가 전체 향상을 만들었다고 할 수는 없어. 모델과 실행기, 관찰 조건을 분리한 추가 실험이 있어야 원인을 더 세밀하게 말할 수 있어.",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1.2 Results and Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "As shown in Table [1](https://arxiv.org/html/2611.01560#S3.T1 \"Table 1 ‣ 3.1.2 Results and Analysis ‣ 3.1 Simulation Evaluation ‣ 3 Can Open Models Use Robots in Simulation and the Real World? ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\"), Qwen3.8-Flash-Next with uni-robot-agent achieves 25.00% SR and 31.39 Score, surpassing listed VLA/WAM baselines and GPT-6 Astra with RoboProbe (22.48% SR, 28.97 Score), despite being an open-weight model. DeepSeek-V4.1-Flash also outperforms the VLA/WAM baselines (21.39% SR, 27.11 Score). Moreover, switching to other harnesses results in a substantially degrades the performance (loss of 8.89\\% SR and 10.38 Score on the strongest baseline GAP). Together, these results demonstrate competitive robot use across two open-weight families and the importance of our harness on this performance.\n\nBoth open-weight or closed-source RUAs tend to achieve higher scores on memory and open-vocabulary tasks than the VLA and WAM baselines. On long-horizon tasks, however, Qwen and DeepSeek perform worse than Xiaomi-Robotics-1 and OpenWAM-\\alpha",
+          "line_start": 189,
+          "line_end": 196,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 22,
+      "section_title": "3.2.1 Setup",
+      "summary_ko": "실제 로봇 실험은 같은 양팔 플랫폼을 쓰더라도 센서 입력과 학습 조건이 완전히 같지 않아. 에이전트에는 깊이 카메라가 제공되며 일부 비교 모델은 색상 영상만 사용하고, 미세조정된 비교군과 영점 학습 조건의 모델이 함께 있어. 이런 차이를 숨기면 표의 성능 차이를 모두 언어 모델의 추론 능력에 돌리게 돼. 이 절은 새로운 환경에서 실제 작동하는 사례로 가치가 있지만 엄격한 원인 비교와는 구분해야 해. 같은 플랫폼이라는 말이 같은 정보량이라는 뜻은 아니므로, 독자는 과제 수만 보지 말고 입력과 학습 예산을 먼저 확인해야 해.",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "3.2.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We design an in-house benchmark with 19 tasks across five equally weighted dimensions: spatial understanding, object generalization, instruction following, compositional generalization, and unseen tasks. We evaluate Qwen3.8-Flash-Next and GPT-6 Astra with uni-robot-agent, alongside Dream-1 ([Dream Labs, 2026](https://arxiv.org/html/2611.01560#bib.bib28)) in a zero-shot setting, while \\pi_{0.5}([Physical Intelligence et al., 2025](https://arxiv.org/html/2611.01560#bib.bib22)) is fine-tuned on 10 hours of demonstrations per task. All methods use the same dual-arm platform. We note that our agents additionally receive depth from Intel RealSense D405 cameras, while \\pi_{0.5} and Dream-1 use RGB only. Appendix [B](https://arxiv.org/html/2611.01560#A2 \"Appendix B Real Eval Benchmark Details ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\") provides the task catalogue, scoring protocol, hardware, and baseline details.",
+          "line_start": 199,
+          "line_end": 202,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 30,
+      "section_title": "4.3 Four Major Failure Modes",
+      "summary_ko": "실패 분석은 물체나 결과를 잘못 보는 문제, 영상의 점을 공간에 잘 연결하지 못하는 문제, 좌표 변환 코드를 틀리는 문제, 물리적으로 부적절한 자세를 선택하는 문제를 구분해. 모두 실패라는 같은 점수로 모으면 어느 능력을 학습해야 할지 보이지 않기 때문이야. 이 분류는 서로 완전히 독립된 원인을 증명한 인과 모형은 아니고 실행 기록을 이해하기 위한 진단 틀이야. 예를 들어 물체 위치 추정 오류가 잘못된 접근 자세로 이어질 수 있어 여러 범주가 연결돼. 후속 학습에서는 단일 지능 점수보다 이러한 실패 연결을 함께 분석하는 것이 유용하다는 해석을 할 수 있어.",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "4.3 Four Major Failure Modes",
+          "source": "huggingface_markdown",
+          "excerpt": "Our trajectory analysis identifies four major failure types: _general visual understanding_, such as misinterpreting objects or action outcomes; _fine-grained pointing and spatial grounding_, such as selecting inconsistent corresponding points across views; _localization and pose computation code_, involving errors in geometric calculations, coordinate transformations, or orientation construction; and _embodied reasoning_, such as proposing physically inappropriate grasp poses. Figure [7](https://arxiv.org/html/2611.01560#S4.F7 \"Figure 7 ‣ Model size matters less than training distribution. ‣ 4.2 Performance Across Generations, Families, and Model Sizes ‣ 4 What Capabilities Enable Robot-Use Agents? ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\") summarizes these four failure types across thirteen models.",
+          "line_start": 237,
+          "line_end": 240,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "공통 도구·환경 어댑터와 상태 일관성·중복 방지·실행 피드백을 결합한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2 Unified Interaction Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Moving a gripper to a target pose should mean the same thing in simulation and on a physical robot, even when their control APIs differ. We give agents a shared set of tools for motion, perception, skills, and episode control, with common arguments, units, and feedback formats. Environment descriptions identify the available arms, cameras, and optional capabilities. This lets the agent use familiar operations while accounting for the robot and sensors available in each environment.\n\nFigure 3: Tool reuse across environments. Shared tools avoid N\\times M implementations. T: tool; A: adapter; E: environment.\n\nTo make these operations work across environments, shared tools access observations, robot state, and primitive actions through a common interface implemented by environment adapters. For example, the shared move tool generates intermediate targets and monitors progress; the adapter translates those targets into native commands and returns the resulting state. Adding an environment therefore requires an adapter and its configuration rather than a separate implementation of every to",
+          "line_start": 115,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Preventing Repeated Actions After Communication Failures.",
+          "source": "huggingface_markdown",
+          "excerpt": "The agent must also know which actions have occurred: a missing reply may mean lost feedback, so retrying could repeat a physical action. We record request identities and execution status to reject duplicates (Figure [5](https://arxiv.org/html/2611.01560#S2.F5 \"Figure 5 ‣ 2.5 Key Design Choices ‣ 2 uni-robot-agent: A Unified and Modular Harness ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\")). If completion is uncertain, further actions are blocked while the session attempts to recover the execution record; unresolved requests remain explicitly marked as uncertain.",
+          "line_start": 155,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "시뮬레이션과 실제 로봇에서 능력별 조작 과제를 평가한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.1.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate 42 RoboDojo ([Chen et al., 2026a](https://arxiv.org/html/2611.01560#bib.bib11)) tasks spanning generalization, memory, precision, long-horizon execution, and open-vocabulary instruction following. We report the success rate and the score (incorporating partial success, scaled to 0–100) following the RoboDojo’s evaluation protocol. The result is averaged over three seeds with two layouts (six episodes per task, 252 episodes in total). The 12 generalization tasks pair equally weight standard and randomized layouts per seed to test robustness to object and scene changes. Following the official protocol, we average the result of each tasks within the dimension, and average those results over the five dimensions.\n\nNo Privileged Inputs. Our simulation uses the inputs of realistic robotics applications, providing only RGB images and camera calibration, robot proprioception and descriptions, and task instructions. We do not allow access to ground-truth depth from simulators, CAD assets of the object, hidden scene annotations, task-verifier feedback, and external web access. We al",
+          "line_start": 181,
+          "line_end": 188,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 22,
+          "section_title": "3.2.1 Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We design an in-house benchmark with 19 tasks across five equally weighted dimensions: spatial understanding, object generalization, instruction following, compositional generalization, and unseen tasks. We evaluate Qwen3.8-Flash-Next and GPT-6 Astra with uni-robot-agent, alongside Dream-1 ([Dream Labs, 2026](https://arxiv.org/html/2611.01560#bib.bib28)) in a zero-shot setting, while \\pi_{0.5}([Physical Intelligence et al., 2025](https://arxiv.org/html/2611.01560#bib.bib22)) is fine-tuned on 10 hours of demonstrations per task. All methods use the same dual-arm platform. We note that our agents additionally receive depth from Intel RealSense D405 cameras, while \\pi_{0.5} and Dream-1 use RGB only. Appendix [B](https://arxiv.org/html/2611.01560#A2 \"Appendix B Real Eval Benchmark Details ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\") provides the task catalogue, scoring protocol, hardware, and baseline details.",
+          "line_start": 199,
+          "line_end": 202,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "Qwen의 RoboDojo Score는 31.39이며 공개된 Astra–RoboProbe 결과보다 높다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1.2 Results and Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "As shown in Table [1](https://arxiv.org/html/2611.01560#S3.T1 \"Table 1 ‣ 3.1.2 Results and Analysis ‣ 3.1 Simulation Evaluation ‣ 3 Can Open Models Use Robots in Simulation and the Real World? ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\"), Qwen3.8-Flash-Next with uni-robot-agent achieves 25.00% SR and 31.39 Score, surpassing listed VLA/WAM baselines and GPT-6 Astra with RoboProbe (22.48% SR, 28.97 Score), despite being an open-weight model. DeepSeek-V4.1-Flash also outperforms the VLA/WAM baselines (21.39% SR, 27.11 Score). Moreover, switching to other harnesses results in a substantially degrades the performance (loss of 8.89\\% SR and 10.38 Score on the strongest baseline GAP). Together, these results demonstrate competitive robot use across two open-weight families and the importance of our harness on this performance.\n\nBoth open-weight or closed-source RUAs tend to achieve higher scores on memory and open-vocabulary tasks than the VLA and WAM baselines. On long-horizon tasks, however, Qwen and DeepSeek perform worse than Xiaomi-Robotics-1 and OpenWAM-\\alpha",
+          "line_start": 189,
+          "line_end": 196,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "정밀 조작과 신뢰할 수 있는 장기 실행은 여전히 어렵다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 48,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Precise manipulation and reliable long-horizon execution remain challenges in our evaluations. By providing shared interaction interfaces, replaceable components, and structured execution feedback, uni-robot-agent offers a unified foundation for collecting robot interaction data, developing training methods, and evaluating their effects on agent behavior and task performance.",
+          "line_start": 339,
+          "line_end": 342,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "공통 도구·환경 어댑터와 상태 일관성·중복 방지·실행 피드백을 결합한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2 Unified Interaction Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Moving a gripper to a target pose should mean the same thing in simulation and on a physical robot, even when their control APIs differ. We give agents a shared set of tools for motion, perception, skills, and episode control, with common arguments, units, and feedback formats. Environment descriptions identify the available arms, cameras, and optional capabilities. This lets the agent use familiar operations while accounting for the robot and sensors available in each environment.\n\nFigure 3: Tool reuse across environments. Shared tools avoid N\\times M implementations. T: tool; A: adapter; E: environment.\n\nTo make these operations work across environments, shared tools access observations, robot state, and primitive actions through a common interface implemented by environment adapters. For example, the shared move tool generates intermediate targets and monitors progress; the adapter translates those targets into native commands and returns the resulting state. Adding an environment therefore requires an adapter and its configuration rather than a separate implementation of every to",
+          "line_start": 115,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Preventing Repeated Actions After Communication Failures.",
+          "source": "huggingface_markdown",
+          "excerpt": "The agent must also know which actions have occurred: a missing reply may mean lost feedback, so retrying could repeat a physical action. We record request identities and execution status to reject duplicates (Figure [5](https://arxiv.org/html/2611.01560#S2.F5 \"Figure 5 ‣ 2.5 Key Design Choices ‣ 2 uni-robot-agent: A Unified and Modular Harness ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\")). If completion is uncertain, further actions are blocked while the session attempts to recover the execution record; unresolved requests remain explicitly marked as uncertain.",
+          "line_start": 155,
+          "line_end": 158,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "Qwen의 RoboDojo Score는 31.39이며 공개된 Astra–RoboProbe 결과보다 높다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1.2 Results and Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "As shown in Table [1](https://arxiv.org/html/2611.01560#S3.T1 \"Table 1 ‣ 3.1.2 Results and Analysis ‣ 3.1 Simulation Evaluation ‣ 3 Can Open Models Use Robots in Simulation and the Real World? ‣ Democratizing Robot-Use Agents:A Unified Harness with Open Models\"), Qwen3.8-Flash-Next with uni-robot-agent achieves 25.00% SR and 31.39 Score, surpassing listed VLA/WAM baselines and GPT-6 Astra with RoboProbe (22.48% SR, 28.97 Score), despite being an open-weight model. DeepSeek-V4.1-Flash also outperforms the VLA/WAM baselines (21.39% SR, 27.11 Score). Moreover, switching to other harnesses results in a substantially degrades the performance (loss of 8.89\\% SR and 10.38 Score on the strongest baseline GAP). Together, these results demonstrate competitive robot use across two open-weight families and the importance of our harness on this performance.\n\nBoth open-weight or closed-source RUAs tend to achieve higher scores on memory and open-vocabulary tasks than the VLA and WAM baselines. On long-horizon tasks, however, Qwen and DeepSeek perform worse than Xiaomi-Robotics-1 and OpenWAM-\\alpha",
+          "line_start": 189,
+          "line_end": 196,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "로봇 벤치마크와 하드웨어 실험은 이 세션에서 재현하지 않았어.",
+    "실제 로봇 비교에서는 입력 센서와 학습 조건이 달라 완전히 통제된 모델 비교가 아니야."
+  ],
+  "conflicts": []
+}

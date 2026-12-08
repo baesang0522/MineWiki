@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ extraction.reference_week }} 주간 논문 리뷰</title><link rel="stylesheet" href="assets/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ publication.reference_week }} 주간 논문 리뷰</title><link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-<header class="weekly-hero"><p class="eyebrow">최근 {{ extraction.window_weeks|length }}개 완료 ISO 주</p><h1>{{ extraction.reference_week }} 주간 논문 리뷰</h1><p>{{ extraction.window_start }}–{{ extraction.window_end }}에 발견한 {{ entries|length }}편의 논문을 학습용 상세 양식으로 정리했습니다.</p><nav class="top-nav"><a href="../../knowledge/index.html">개념 위키</a><a href="../../knowledge/research-map.html">연구 맵</a></nav></header>
+<header class="weekly-hero"><p class="eyebrow">최근 {{ publication.window_weeks|length }}개 완료 ISO 주</p><h1>{{ publication.reference_week }} 주간 논문 리뷰</h1><p>{{ publication.window_start }}–{{ publication.window_end }}에 발견한 {{ entries|length }}편의 논문을 학습용 상세 양식으로 정리했습니다.</p><nav class="top-nav"><a href="../../knowledge/index.html">개념 위키</a><a href="../../knowledge/research-map.html">연구 맵</a></nav></header>
 <main id="content" class="weekly-content">
-{% if news_available %}<section><h2>논문 밖 기술 동향</h2><p><a class="button" data-news-link="true" href="../news/{{ extraction.reference_week }}.html">발표 해석·배경지식·개념 위키 보기</a></p></section>{% endif %}
+{% if news_available %}<section><h2>논문 밖 기술 동향</h2><p><a class="button" data-news-link="true" href="../news/{{ publication.reference_week }}.html">발표 해석·배경지식·개념 위키 보기</a></p></section>{% endif %}
 <section><h2>선정 논문</h2><ol class="paper-list">{% for entry in entries %}<li><article><p class="rank">{{ entry.order }} · {{ {'system':'시스템','model_algorithm':'모델·알고리즘','agent_harness':'에이전트 실행 환경','theory_literature':'이론·문헌 분석','research_agenda':'연구 의제'}[entry.guide.paper_type.value] }}</p><h3>{{ entry.candidate.title }}</h3><p>{{ entry.guide.quick_read.body_ko }}</p><p class="paper-meta"><span>{{ entry.summary.topic }}</span><span>할당 {{ entry.candidate.source.value }} · 발견 {{ entry.discovered_sources|join(', ') }}</span></p><p><a class="button" href="papers/{{ entry.filename }}">상세 해설 읽기</a> <a href="{{ entry.candidate.source_url }}">원문</a></p></article></li>{% endfor %}</ol></section>
 <section><h2>소스별 선정</h2><ul>{% for source, count in source_counts %}<li>{{ source }}: {{ count }}편</li>{% endfor %}</ul></section>
 <section><h2>주제 묶음</h2>{% for topic, ids in synthesis.topic_groups.items() %}<article><h3>{{ topic }}</h3><ul>{% for id in ids %}<li>{{ id }}</li>{% endfor %}</ul></article>{% endfor %}</section>
@@ -13,7 +13,7 @@
 <section><h2>추천 읽기 순서</h2><ol>{% for item in synthesis.reading_order %}<li><code>{{ item.stable_id }}</code> — {{ item.reason_ko }}</li>{% endfor %}</ol></section>
 <section><h2>연결 개념</h2><ul>{% for concept in concepts %}<li><a href="../../knowledge/concepts/{{ concept.slug }}.html">{{ concept.name }}</a></li>{% endfor %}</ul></section>
 <section><h2>논문 간 관계</h2>{% set paper_relations = relations|selectattr('source_kind','equalto','paper')|selectattr('target_kind','equalto','paper')|list %}{% if paper_relations %}<ul>{% for relation in paper_relations %}<li>{{ relation.source_id }} → {{ relation.target_id }}: {{ relation.relation_type.value }} / {{ relation.verification_status.value }} — {{ relation.evidence }}</li>{% endfor %}</ul>{% else %}<p>현재 검증된 논문 간 직접 관계는 없습니다.</p>{% endif %}</section>
-<section class="warning"><h2>미검증·경고</h2><ul>{% for item in synthesis.unverified %}<li>{{ item }}</li>{% endfor %}{% for item in extraction.successful %}{% for warning in item.document.warnings %}<li>{{ item.document.stable_id }}: {{ warning }}</li>{% endfor %}{% endfor %}</ul></section>
+<section class="warning"><h2>미검증·경고</h2><ul>{% for item in synthesis.unverified %}<li>{{ item }}</li>{% endfor %}{% for item in publication.papers %}{% for warning in item.warnings %}<li>{{ item.stable_id }}: {{ warning }}</li>{% endfor %}{% endfor %}</ul></section>
 </main>
 </body>
 </html>

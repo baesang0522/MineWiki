@@ -1,0 +1,113 @@
+{
+  "reference_week": "2026-W41",
+  "window_start": "2026-09-14",
+  "window_end": "2026-10-11",
+  "window_weeks": [
+    "2026-W38",
+    "2026-W39",
+    "2026-W40",
+    "2026-W41"
+  ],
+  "papers": [
+    {
+      "title": "YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality",
+      "source_url": "https://arxiv.org/abs/2609.33757",
+      "doi": null,
+      "arxiv_id": "2609.33757",
+      "stable_id": "arxiv:2609.33757",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-27",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "nanoMuse: An Open-Source Personal Agent for Every Device You Own",
+      "source_url": "https://arxiv.org/abs/2610.08699",
+      "doi": null,
+      "arxiv_id": "2610.08699",
+      "stable_id": "arxiv:2610.08699",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-06",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation",
+      "source_url": "https://arxiv.org/abs/2610.05608",
+      "doi": null,
+      "arxiv_id": "2610.05608",
+      "stable_id": "arxiv:2610.05608",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-04",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "PixelUMM: Encoder-Free Unified Image and Video Understanding and Generation",
+      "source_url": "https://arxiv.org/abs/2609.38597",
+      "doi": null,
+      "arxiv_id": "2609.38597",
+      "stable_id": "arxiv:2609.38597",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-29",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+      "source_url": "https://arxiv.org/abs/2609.15818",
+      "doi": null,
+      "arxiv_id": "2609.15818",
+      "stable_id": "arxiv:2609.15818",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-14",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "SuperNav: An Agentic Navigation System for Any Task in Any Scene",
+      "source_url": "https://arxiv.org/abs/2610.12126",
+      "doi": null,
+      "arxiv_id": "2610.12126",
+      "stable_id": "arxiv:2610.12126",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-08",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "AgentGarten: Code Worlds for Evolving Agents",
+      "source_url": "https://arxiv.org/abs/2610.12374",
+      "doi": null,
+      "arxiv_id": "2610.12374",
+      "stable_id": "arxiv:2610.12374",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-08",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

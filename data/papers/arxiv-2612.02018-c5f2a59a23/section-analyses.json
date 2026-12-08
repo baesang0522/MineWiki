@@ -1,0 +1,206 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "3.1 Task Definition",
+          "summary_ko": "목표는 고정하고 중간 표현의 세부 수준만 바꾼다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "3.1 Task Definition",
+              "source": "huggingface_markdown",
+              "excerpt": "the proxy request q_{i}^{\\ell} varies in granularity while the final creative objective b_{i} is held strictly fixed.",
+              "line_start": 76,
+              "line_end": 83,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "3.2.2 Three Levels of Detail",
+          "summary_ko": "거친 배치와 상세 기하를 구분한다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "3.2.2 Three Levels of Detail",
+              "source": "huggingface_markdown",
+              "excerpt": "_Blockout_ (L1) uses minimal functional masses to retain coarse layout, global trajectories, key occlusions, support relationships, and camera staging.",
+              "line_start": 106,
+              "line_end": 115,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 19,
+          "section_title": "3.4 Rubric Construction",
+          "summary_ko": "각 단계의 입력에 맞춘 평가 기준을 쓴다.",
+          "evidence": [
+            {
+              "section_order": 19,
+              "section_title": "3.4 Rubric Construction",
+              "source": "huggingface_markdown",
+              "excerpt": "Grounding each rubric strictly in the inputs of its corresponding stage allows us to trace where creative intent is preserved, refined, or lost across the pipeline.",
+              "line_start": 130,
+              "line_end": 135,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "Checkpoint and Rubric Scoring, and Score Aggregation.",
+          "summary_ko": "세부 조건이 모두 통과해야 상위 기준을 통과한다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "Checkpoint and Rubric Scoring, and Score Aggregation.",
+              "source": "huggingface_markdown",
+              "excerpt": "if any CP fails, the rubric fails; a rubric passes only if all CPs pass.",
+              "line_start": 148,
+              "line_end": 159,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.2 Proxy-to-Video: Evaluating Reference-Conditioned Generation",
+          "summary_ko": "실제 프레임과 시간 위치를 확인한다.",
+          "evidence": [
+            {
+              "section_order": 24,
+              "section_title": "4.2 Proxy-to-Video: Evaluating Reference-Conditioned Generation",
+              "source": "huggingface_markdown",
+              "excerpt": "an underlying execution engine strictly verifies that all referenced frames and timestamps exist in the source video.",
+              "line_start": 160,
+              "line_end": 175,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 25,
+          "section_title": "4.3 End-to-End: Evaluating the Realized Creative Task",
+          "summary_ko": "최종 목표 평가에서는 중간 장면과 시스템 이름을 숨긴다.",
+          "evidence": [
+            {
+              "section_order": 25,
+              "section_title": "4.3 End-to-End: Evaluating the Realized Creative Task",
+              "source": "huggingface_markdown",
+              "excerpt": "Both the intermediate 3D proxy and all system identities are strictly withheld.",
+              "line_start": 176,
+              "line_end": 183,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [
+        {
+          "section_order": 31,
+          "section_title": "5.2 Balancing Reference Control and Realism",
+          "summary_ko": "세부 수준 증가가 충실도와 사실감에 반대 효과를 낸다.",
+          "evidence": [
+            {
+              "section_order": 31,
+              "section_title": "5.2 Balancing Reference Control and Realism",
+              "source": "huggingface_markdown",
+              "excerpt": "mean fidelity increases from 3.97 at L1 to 4.11 at L2 and 4.17 at L3, while Perceptual Realism falls from 3.95 to 3.53 and 2.96",
+              "line_start": 248,
+              "line_end": 289,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 32,
+          "section_title": "5.3 Does Previsualization Improve the Final Video?",
+          "summary_ko": "직접 텍스트 생성이 전체 품질 평균에서는 앞선다.",
+          "evidence": [
+            {
+              "section_order": 32,
+              "section_title": "5.3 Does Previsualization Improve the Final Video?",
+              "source": "huggingface_markdown",
+              "excerpt": "unconstrained text-only generation (Native) leads L1 in overall mean by 0.23 to 0.73 points",
+              "line_start": 290,
+              "line_end": 323,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 4,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 5,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.37725",
+  "analysis_sha256": "f768dc805268cf2d4b90e2e57c6a604c64fb152f8b32d08d9b032a7a9bfc663f",
+  "problem": {
+    "value": "long-horizon agent execution",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "4.1 Formal Definition and Implementation with Context as a File",
+        "source": "arxiv_html",
+        "excerpt": "Context Language Models (CLMs) generalize the append-only context transition of a standard LM to a model-controlled context transition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 478,
+        "line_end": 685,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "method": {
+    "value": "model-editable context file",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "4.1 Formal Definition and Implementation with Context as a File",
+        "source": "arxiv_html",
+        "excerpt": "Unlike ordinary files, edits to the context file are automatically synchronized with the LM’s context and sent to the LLM server for continued generation.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 478,
+        "line_end": 685,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "research_type": {
+    "value": "context management system",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "4.1 Formal Definition and Implementation with Context as a File",
+        "source": "arxiv_html",
+        "excerpt": "Context Language Models (CLMs) generalize the append-only context transition of a standard LM to a model-controlled context transition.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 478,
+        "line_end": 685,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "coding",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1.1 Coding and Deep Research Tasks",
+          "source": "arxiv_html",
+          "excerpt": "On BCP, CLMs outperform all baselines, scoring 59.4% at a 32K context limit and exceeding the strongest baseline, Codex-style summarization, by 11.4% relative.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 880,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "context editing",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "4.1 Formal Definition and Implementation with Context as a File",
+          "source": "arxiv_html",
+          "excerpt": "Unlike ordinary files, edits to the context file are automatically synchronized with the LM’s context and sent to the LLM server for continued generation.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 478,
+          "line_end": 685,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "suffix cache reuse",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "Suffix Cache Reuse implementation for standard full attention layers.",
+          "source": "arxiv_html",
+          "excerpt": "Because the reused states were computed under the pre-edit context, Suffix Cache Reuse approximates re-prefilling",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 1676,
+          "line_end": 1682,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "BCP",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1.1 Coding and Deep Research Tasks",
+          "source": "arxiv_html",
+          "excerpt": "On BCP, CLMs outperform all baselines, scoring 59.4% at a 32K context limit and exceeding the strongest baseline, Codex-style summarization, by 11.4% relative.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 880,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "task success rate",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1.1 Coding and Deep Research Tasks",
+          "source": "arxiv_html",
+          "excerpt": "On BCP, CLMs outperform all baselines, scoring 59.4% at a 32K context limit and exceeding the strongest baseline, Codex-style summarization, by 11.4% relative.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 788,
+          "line_end": 880,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "inference FLOPs",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "5.2 Learning Better Context-Management Strategies in Context or in Weights",
+          "source": "arxiv_html",
+          "excerpt": "After RL, it gains 13.7 points to 42.5%, matching the trained summary harness while using 1.34 versus 2.19 PFLOPs per question.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 924,
+          "line_end": 988,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "stale cache approximation",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "4.3 (More) Efficient CLM Serving with Suffix Cache Reuse",
+          "source": "arxiv_html",
+          "excerpt": "Surviving suffix tokens C C thus retain stale cache states that encode the previous prefix, which can even be beneficial in some cases, as it retains richer information from the past.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 752,
+          "line_end": 778,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ]
+}

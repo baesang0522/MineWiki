@@ -1,0 +1,213 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2610.37364",
+  "analysis_sha256": "5e38c464f52e47cf3e5ffc40c84e44a9780e386f221fc0b2f75400bab9bf38d3",
+  "problem": {
+    "value": "다양한 입력을 공통 검색 공간에 표현하면서 제한된 실행 자원도 지원해야 한다.",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We present EmbeddingGemma 2, an open multimodal embedding model which natively represents text, images, audio, video, and combinations thereof in a unified space. Our approach introduces improvements such as simplified per-layer embeddings and a multi-stage curriculum with modality and objective progression which ensure strong quality across unimodal, cross-modal, and mixed-modal evaluations. Notably, in comprehensive embedding benchmarks across all modalities, EmbeddingGemma 2 establishes a new Pareto frontier, outperforming both specialist models and models two to twelve times larger. Furthermore, our design offers flexibility for resource-constrained environments, supporting selective modality encoder loading, adjustable vision token budgets, truncatable embedding dimensions, and quantized weights. We present ablations analyzing key decisions and release EmbeddingGemma 2 to promote further research.",
+        "line_start": 13,
+        "line_end": 16,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "method": {
+    "value": "공통 양방향 기반 모델과 단계별 증류·대조 학습 및 절단 가능한 표현을 사용한다.",
+    "evidence": [
+      {
+        "section_order": 4,
+        "section_title": "Backbone",
+        "source": "huggingface_markdown",
+        "excerpt": "The backbone follows a transformer architecture [[14](https://arxiv.org/html/2610.37364#bib.bib14)] with bidirectional attention. Given a tokenized input sequence \\mathbf{T} of length L, we map discrete text tokens via an embedder \\mathcal{E} into input token embeddings \\mathbf{T}_{\\text{in}}=\\mathcal{E}(\\mathbf{T})\\in\\mathbb{R}^{L\\times d_{M}}, where d_{M} is the model dimension used for the transformer’s inner representations (note multimodal inputs are incorporated into \\mathbf{T}_{\\text{in}} as well, described in detail in [Section 2.2](https://arxiv.org/html/2610.37364#S2.SS2 \"2.2 Input ‣ 2 EmbeddingGemma 2 ‣ EmbeddingGemma 2: Unified and Efficient Multimodal Representations\")). We then apply \\mathcal{M}_{n}, an n-layer transformer with bidirectional attention, to produce a sequence of output token embeddings \\mathbf{T}_{\\text{out}}=\\mathcal{M}_{n}(\\mathbf{T}_{\\text{in}})\\in\\mathbb{R}^{L\\times d_{M}}. Next, we employ mean pooling \\mathcal{P} to average the output token embeddings along the sequence axis to generate a single embedding representing all the information in the input",
+        "line_start": 42,
+        "line_end": 47,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "Multimodal Finetuning",
+        "source": "huggingface_markdown",
+        "excerpt": "In the finetuning stage, we completely replace distillation with contrastive loss. This allows the model to learn a tailored embedding space independent of its teacher, as the teacher’s embedding space is not optimized for the student’s architecture, size, and MRL sub-dimensions. We also add other losses which aim to shape the final embedding space to have desirable properties: spread-out regularizer and MRL losses. As in [Schechter Vera et al. [23]](https://arxiv.org/html/2610.37364#bib.bib23), we transition to smaller learning rates and batch sizes, and shift towards higher-quality, task-specific datasets, such as tool retrieval, audio captioning, video ranking, medical imaging, visual product search, cropped-object retrieval, and academic question-answering.",
+        "line_start": 140,
+        "line_end": 143,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "Matryoshka Representation Learning",
+        "source": "huggingface_markdown",
+        "excerpt": "We adapt the contrastive, spread-out, and distillation losses with Matryoshka Representation Learning (MRL) [[33](https://arxiv.org/html/2610.37364#bib.bib33)], splitting each loss into k separate losses applied to k overlapping sub-dimensions of the embedding. EmbeddingGemma 2 provides 768-dimensional embeddings, additionally supporting 512-, 256-, and 128-dimensional embeddings via MRL.",
+        "line_start": 120,
+        "line_end": 123,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "멀티모달 임베딩 모델과 제거 실험",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We present EmbeddingGemma 2, an open multimodal embedding model which natively represents text, images, audio, video, and combinations thereof in a unified space. Our approach introduces improvements such as simplified per-layer embeddings and a multi-stage curriculum with modality and objective progression which ensure strong quality across unimodal, cross-modal, and mixed-modal evaluations. Notably, in comprehensive embedding benchmarks across all modalities, EmbeddingGemma 2 establishes a new Pareto frontier, outperforming both specialist models and models two to twelve times larger. Furthermore, our design offers flexibility for resource-constrained environments, supporting selective modality encoder loading, adjustable vision token budgets, truncatable embedding dimensions, and quantized weights. We present ablations analyzing key decisions and release EmbeddingGemma 2 to promote further research.",
+        "line_start": 13,
+        "line_end": 16,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "멀티모달 벡터 검색",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "We present EmbeddingGemma 2, an open multimodal embedding model which natively represents text, images, audio, video, and combinations thereof in a unified space. Our approach introduces improvements such as simplified per-layer embeddings and a multi-stage curriculum with modality and objective progression which ensure strong quality across unimodal, cross-modal, and mixed-modal evaluations. Notably, in comprehensive embedding benchmarks across all modalities, EmbeddingGemma 2 establishes a new Pareto frontier, outperforming both specialist models and models two to twelve times larger. Furthermore, our design offers flexibility for resource-constrained environments, supporting selective modality encoder loading, adjustable vision token budgets, truncatable embedding dimensions, and quantized weights. We present ablations analyzing key decisions and release EmbeddingGemma 2 to promote further research.",
+          "line_start": 13,
+          "line_end": 16,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "components": [],
+  "datasets": [
+    {
+      "value": "MTEB",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "4.1 Methods",
+          "source": "huggingface_markdown",
+          "excerpt": "We select as baselines the top-ranked models on each benchmark, including both modality specialists and general-purpose embedding models which support all evaluated modalities. For MTEB, MAEB, and MIEB(lite), we compare against models under 1B parameters; for MMEB-v2, we include models under 2B parameters, as small models are scarce. Because it is one of the most directly comparable models, we evaluate jina-embeddings-v5-omni-nano on MMEB-v2 using its official implementation and verify that, on the subset reported in [Hönicke et al. [49]](https://arxiv.org/html/2610.37364#bib.bib49), our reproduced score is slightly higher. All other baseline scores are sourced from public leaderboards. We restrict our analysis to single-vector models, given the disparity in storage and latency costs with multi-vector models, and omit models trained on >25% of the evaluation data, as data contamination undermines the evaluation’s validity.\n\nWe evaluate EmbeddingGemma 2 using half-precision weights (bfloat16) and the seven types of task instructions detailed in [Appendix A](https://arxiv.org/html/2610",
+          "line_start": 255,
+          "line_end": 260,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "value": "MMEB-v2",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "4.1 Methods",
+          "source": "huggingface_markdown",
+          "excerpt": "We select as baselines the top-ranked models on each benchmark, including both modality specialists and general-purpose embedding models which support all evaluated modalities. For MTEB, MAEB, and MIEB(lite), we compare against models under 1B parameters; for MMEB-v2, we include models under 2B parameters, as small models are scarce. Because it is one of the most directly comparable models, we evaluate jina-embeddings-v5-omni-nano on MMEB-v2 using its official implementation and verify that, on the subset reported in [Hönicke et al. [49]](https://arxiv.org/html/2610.37364#bib.bib49), our reproduced score is slightly higher. All other baseline scores are sourced from public leaderboards. We restrict our analysis to single-vector models, given the disparity in storage and latency costs with multi-vector models, and omit models trained on >25% of the evaluation data, as data contamination undermines the evaluation’s validity.\n\nWe evaluate EmbeddingGemma 2 using half-precision weights (bfloat16) and the seven types of task instructions detailed in [Appendix A](https://arxiv.org/html/2610",
+          "line_start": 255,
+          "line_end": 260,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "Mean (Task)",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4 Evaluation",
+          "source": "huggingface_markdown",
+          "excerpt": "Embedding Gemma 2 Embedding Gemma 1 Jina Embed v5 Omni Nano Qwen3 Embed 0.6B InterestFM UIR CAFe 0.5B SigLIP SoViT 400M LAION CLAP General\nTotal Parameters 744M 308M 986M 596M 894M 878M 194M\nEmbedding Dimension 768 768 768 1024 896 1152 512\nMTEB(Multi, v2)[[55](https://arxiv.org/html/2610.37364#bib.bib55)]Mean (Task)61.36 61.15 65.52 64.34–––\nMean (Type)53.82 54.31 57.66 56.01–––\nMTEB(Eng, v2)[[55](https://arxiv.org/html/2610.37364#bib.bib55)]Mean (Task)68.46 69.67 71.11 70.47–––\nMean (Type)63.86 65.11 65.22 64.72–––\nMTEB(Code)[[55](https://arxiv.org/html/2610.37364#bib.bib55)]Mean (Task)78.68 68.76–75.42–––\nMMEB-v2[[57](https://arxiv.org/html/2610.37364#bib.bib57)]Mean (Task)59.01*43.61*49.33–*\n- Image 57.28*31.56*55.43–*\n- Video 50.67*30.73*35.87–*\n- VisDoc 67.84*71.34*50.26–*\nMIEB(lite)[[58](https://arxiv.org/html/2610.37364#bib.bib58)]Mean (Task)60.17*44.24*–52.28*\nMean (Type)65.67*49.38*–53.50*\nMAEB[[60](https://arxiv.org/html/2610.37364#bib.bib60)]Mean (Task)49.87*50.14***34.98\nMean (Type)48.65*55.31***41.08\nMSEB(Retrieval)[[59](https://arxiv.org/html/2610.37364#bib.bib59)]Mean",
+          "line_start": 230,
+          "line_end": 254,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "value": "MRR@10",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "4.4 Audio",
+          "source": "huggingface_markdown",
+          "excerpt": "Model Name Audio Mode Parameters Dim.Overall In-Lang Cross-Lang\nEmbeddingGemma 2 Native Audio 577M 768 69.54 71.63 67.68\n512 69.18 71.20 67.38\n256 66.76 68.86 64.89\n128 56.71 60.30 53.49\nEmbeddingGemma 2 ASR 271M 768 57.59 62.14 53.52\nEmbeddingGemma 1 ASR 308M 768 50.95 61.10 41.87\nGemini Embedding 2 Native Audio–3072 73.99 75.58 72.56\nGemini Embedding 2 ASR–3072 70.40 73.58 67.55\n\nTable 11: Results with ASR and native audio on MSEB(Retrieval) (MRR@10).",
+          "line_start": 295,
+          "line_end": 372,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "MSEB에서 Native Audio 69.54, ASR 57.59를 보고했다.",
+      "evidence": [
+        {
+          "section_order": 28,
+          "section_title": "4.4 Audio",
+          "source": "huggingface_markdown",
+          "excerpt": "Model Name Audio Mode Parameters Dim.Overall In-Lang Cross-Lang\nEmbeddingGemma 2 Native Audio 577M 768 69.54 71.63 67.68\n512 69.18 71.20 67.38\n256 66.76 68.86 64.89\n128 56.71 60.30 53.49\nEmbeddingGemma 2 ASR 271M 768 57.59 62.14 53.52\nEmbeddingGemma 1 ASR 308M 768 50.95 61.10 41.87\nGemini Embedding 2 Native Audio–3072 73.99 75.58 72.56\nGemini Embedding 2 ASR–3072 70.40 73.58 67.55\n\nTable 11: Results with ASR and native audio on MSEB(Retrieval) (MRR@10).",
+          "line_start": 295,
+          "line_end": 372,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "영어 텍스트 성능은 이전 모델보다 소폭 낮아졌다.",
+      "evidence": [
+        {
+          "section_order": 26,
+          "section_title": "4.2 Text",
+          "source": "huggingface_markdown",
+          "excerpt": "Despite having fewer text parameters and sharing its representation space with vision and audio, EmbeddingGemma 2 improves over its predecessor on multilingual text (driven by gains in bitext mining and classification). On English, the model sees a modest regression. Only two smaller models surpass it on multilingual text, and one on English, but they are all trained as specialist text models ([Appendix B](https://arxiv.org/html/2610.37364#A2 \"Appendix B Multilingual and English Leaderboards ‣ EmbeddingGemma 2: Unified and Efficient Multimodal Representations\")). The model presents competitive text scores which outperform much larger models.\n\nOn code ([Table 7](https://arxiv.org/html/2610.37364#S4.T7 \"In 4.2 Text ‣ 4 Evaluation ‣ EmbeddingGemma 2: Unified and Efficient Multimodal Representations\")), EmbeddingGemma 2’s performance is stellar, establishing a new Pareto frontier. It outperforms every sub-4B model on the leaderboard and even comes within 2 points of the 28\\times larger frontrunner. In all three benchmarks, the model’s truncated representations degrade minimally, especial",
+          "line_start": 261,
+          "line_end": 288,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ]
+}

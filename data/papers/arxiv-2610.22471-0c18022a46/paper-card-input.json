@@ -1,0 +1,216 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2610.22471",
+  "analysis_sha256": "200e5b9ec9022686d0cde202b6560bb51edf02fed3fb3b8429fbf5d399ae5cba",
+  "problem": {
+    "value": "벤치마크 성과와 실용적 로봇 배포 사이의 간격",
+    "evidence": [
+      {
+        "section_order": 12,
+        "section_title": "4.2 Findings",
+        "source": "huggingface_markdown",
+        "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+        "line_start": 194,
+        "line_end": 209,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "method": {
+    "value": "고정 데모 패키지·예산 확장·실제 장비 비교",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Protocol",
+        "source": "huggingface_markdown",
+        "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+        "line_start": 44,
+        "line_end": 61,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 3,
+        "section_title": "2.1 Protocol",
+        "source": "huggingface_markdown",
+        "excerpt": "An extension continues the same episode, preserving its interaction history and accumulated environmental consequences; additional attempts occur within that episode rather than through resets.",
+        "line_start": 44,
+        "line_end": 61,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "4.1 Setting: The Real-World Variant",
+        "source": "huggingface_markdown",
+        "excerpt": "In place of the knowledge package, GPT-6-Astra receives context written by a human.",
+        "line_start": 184,
+        "line_end": 193,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "로봇 능력 평가와 차세대 벤치마크 제안",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "5.2 A Household Proof of Concept",
+        "source": "huggingface_markdown",
+        "excerpt": "These episodes are few and qualitative",
+        "line_start": 244,
+        "line_end": 265,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 12,
+        "section_title": "4.2 Findings",
+        "source": "huggingface_markdown",
+        "excerpt": "it establishes feasibility under slow, feedback-driven supervision rather than reliable real-time visuomotor control.",
+        "line_start": 194,
+        "line_end": 209,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "robot manipulation and navigation",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "plug insertion: 0/11 across three platforms",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "rigid pick-and-place is reliable (17/18 trials)",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "frozen demonstration knowledge package",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Protocol",
+          "source": "huggingface_markdown",
+          "excerpt": "These materials form a knowledge package, which is frozen before evaluation and provided to every test episode of that task.",
+          "line_start": 44,
+          "line_end": 61,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    {
+      "value": "강체 조작 가능성과 정밀 접촉·시간 한계",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "rigid pick-and-place is reliable (17/18 trials)",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.2 Findings",
+          "source": "huggingface_markdown",
+          "excerpt": "plug insertion: 0/11 across three platforms",
+          "line_start": 194,
+          "line_end": 209,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.3 What Changes in the Real World",
+          "source": "huggingface_markdown",
+          "excerpt": "On a physical robot, elapsed time is the quantity through which every other cost accumulates: tokens, exposure to safety risks, hardware stress and human supervision.",
+          "line_start": 210,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "실제 감독과 맥락 지원 및 작은 정성 사례",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "4.1 Setting: The Real-World Variant",
+          "source": "huggingface_markdown",
+          "excerpt": "An operator holds an emergency stop throughout, and a person judges success from the physical outcome rather than from the model’s own completion statement.",
+          "line_start": 184,
+          "line_end": 193,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.2 A Household Proof of Concept",
+          "source": "huggingface_markdown",
+          "excerpt": "These episodes are few and qualitative",
+          "line_start": 244,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ]
+    }
+  ]
+}

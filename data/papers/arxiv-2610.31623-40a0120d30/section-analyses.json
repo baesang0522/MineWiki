@@ -1,0 +1,253 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Geometry-Aware Foundation Feature Lifting",
+          "summary_ko": "RGB 기반 특징은 물체 범주와 부위에 관한 시각 단서를 제공하지만 위치 단위가 실제 공간과 같지는 않다. 부분 점군은 실제 좌표를 제공하되 보이지 않는 부분이나 센서 실패 지점이 빠진다. 투영을 통해 두 정보를 같은 관측 점에 결합하면 외형과 표면 기하를 국소적으로 연결할 수 있다. 단순 전역 이미지 특징을 더하는 방식보다 어떤 시각 단서가 어느 표면에 있는지 보존한다는 의미다. 하지만 투영과 입력 분할이 정확하다는 전제가 필요하므로 전체 장면에서 물체를 찾는 문제까지 해결한 것으로 읽지 않는다. 입력 준비의 실패는 여전히 이 방법 밖에서 시작될 수 있다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "3.1 Geometry-Aware Foundation Feature Lifting",
+              "source": "huggingface_markdown",
+              "excerpt": "We use these features not as a standalone image prior, but as point-wise appearance and semantic cues attached to metric 3D observations.",
+              "line_start": 46,
+              "line_end": 51,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 12,
+              "section_title": "5 Conclusion",
+              "source": "huggingface_markdown",
+              "excerpt": "F2G-Pose assumes a segmented RGB-D crop at inference time, so mask failures and severe depth corruption can propagate to pose, size, and shape.",
+              "line_start": 181,
+              "line_end": 188,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 MoE-Based Object Encoding",
+          "summary_ko": "게이트는 토큰마다 일부 전문가의 출력을 결합해 조건부 용량을 사용한다. 사용량 균형 보조 목적은 한 전문가로만 토큰이 몰리는 현상을 줄이려 한다. 분석에서 기하 형태와 관련된 선호가 보이더라도 여러 범주의 선호가 겹친다. 그러므로 특정 전문가가 특정 물체를 전담한다는 고정 분할로 설명하면 틀리다. 객체 전체의 표현은 국소 토큰 사이의 상호작용과 전문가 계산을 거쳐 집계된다. 이 구조가 성능에 기여했는지는 같은 용량의 밀집 구조 및 다른 라우팅 수와 비교해야 하며 전문가라는 이름 자체가 개선을 보증하지 않는다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.2 MoE-Based Object Encoding",
+              "source": "huggingface_markdown",
+              "excerpt": "For each token, we select the top-2 experts according to the gating scores, route the token to these experts, and aggregate their outputs using the selected probabilities renormalized to sum to one.",
+              "line_start": 52,
+              "line_end": 57,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 5,
+              "section_title": "3.2 MoE-Based Object Encoding",
+              "source": "huggingface_markdown",
+              "excerpt": "A soft load-balancing penalty encourages balanced gate probabilities during training",
+              "line_start": 52,
+              "line_end": 57,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 31,
+              "section_title": "B.3 MoE Expert Preferences",
+              "source": "huggingface_markdown",
+              "excerpt": "This suggests distributed specialization rather than a rigid one-expert-per-category partition.",
+              "line_start": 364,
+              "line_end": 367,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+          "summary_ko": "형상 가지는 보이지 않는 부분을 대략 완성하면서 공유 표현에 많은 기하 감독을 제공한다. 자세와 크기 가지는 그 표현에서 최종 배포 상태를 직접 낸다. 형상 출력을 끄는 자세 전용 모드는 전체 모드와 다른 속도를 가지므로 표에 구분돼 있다. 로봇 시연에서 완성 형상은 충돌 확인을 위한 보조 기하이고 접근과 배치 목표는 자세 및 크기에서 정한다. 따라서 형상 완성이 좋은 결과라고 해서 모든 조작 계획이 자동으로 정확해지는 것은 아니다. 학습의 보조 감독, 추론의 출력, 후속 계획에서의 사용을 나누어 이해해야 한다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+              "source": "huggingface_markdown",
+              "excerpt": "Both branches are trained jointly, so dense geometric supervision can regularize the representation used for direct pose and size prediction without adding any test-time optimization or candidate extraction.",
+              "line_start": 58,
+              "line_end": 65,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 3,
+              "section_title": "3 Method",
+              "source": "huggingface_markdown",
+              "excerpt": "the shape branch provides dense geometric supervision for the shared RGB-D representation and produces approximate completed geometry in the camera frame.",
+              "line_start": 36,
+              "line_end": 45,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 9,
+              "section_title": "4.1 Comparison with State-of-the-Art Methods",
+              "source": "huggingface_markdown",
+              "excerpt": "the full model runs at 23.7 FPS including shape completion.",
+              "line_start": 102,
+              "line_end": 144,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 11,
+              "section_title": "4.3 Real-World Evaluation and Deployment",
+              "source": "huggingface_markdown",
+              "excerpt": "the completed camera-frame shape is used only for collision checking.",
+              "line_start": 161,
+              "line_end": 180,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Training Objectives",
+          "summary_ko": "정답 회전을 하나로 고정하면 외관상 같은 대칭 회전도 큰 오류로 계산할 수 있다. 논문은 동등한 회전 집합과 비교해 이런 임의의 벌점을 줄인다. 하지만 물체의 비대칭 부분이 가려져 구별할 수 없는 상황은 여전히 남는다. 학습 손실이 대칭을 처리한다는 것과 실제 관찰의 모든 모호함을 제거한다는 것은 다른 주장이다. 특히 기능상 방향이 중요한 손잡이나 공구 끝이 빠진 경우에는 단일 예측의 잘못된 방향이 조작 실패로 이어질 수 있다. 불확실성이나 능동 관찰이 없는 현재 설정의 한계를 함께 봐야 한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3.4 Training Objectives",
+              "source": "huggingface_markdown",
+              "excerpt": "so symmetry-equivalent rotations are treated as valid targets rather than arbitrary errors.",
+              "line_start": 66,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 12,
+              "section_title": "5 Conclusion",
+              "source": "huggingface_markdown",
+              "excerpt": "the model provides no calibrated uncertainty or abstention mechanism.",
+              "line_start": 181,
+              "line_end": 188,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 12,
+              "section_title": "5 Conclusion",
+              "source": "huggingface_markdown",
+              "excerpt": "F2G-Pose assumes a segmented RGB-D crop at inference time, so mask failures and severe depth corruption can propagate to pose, size, and shape.",
+              "line_start": 181,
+              "line_end": 188,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.1 Comparison with State-of-the-Art Methods",
+          "summary_ko": "여러 샘플 중 정답에 가장 가까운 후보를 사후에 골랐을 때의 점수는 실제 시스템이 얻을 수 있는 점수와 다르다. 실제로는 정답을 모르므로 점수화나 군집화 규칙으로 선택해야 한다. 후보 수를 줄이면 계산은 빨라져도 선택할 좋은 후보가 사라지거나 추출이 불안정해질 수 있다. 직접 예측은 이런 실행 경로를 단순하게 하지만 모호한 분포를 표현하는 장점도 줄어든다. 따라서 비교는 시간 예산 안의 최종 결정과 정확도를 함께 봐야 한다. 후보 집합이 좋아 보인다는 사실만으로 서비스의 결과 품질을 보증하지 않는다는 것이 이 절의 핵심이다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "4.1 Comparison with State-of-the-Art Methods",
+              "source": "huggingface_markdown",
+              "excerpt": "This highlights the candidate-to-decision gap discussed in the introduction: candidate-set quality and deployed prediction quality are related but not equivalent.",
+              "line_start": 102,
+              "line_end": 144,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 6,
+              "section_title": "3.3 Direct Pose-Size and Shape Decoding",
+              "source": "huggingface_markdown",
+              "excerpt": "The branch outputs the final pose-size estimate directly, without sampling pose candidates or applying post-hoc aggregation.",
+              "line_start": 58,
+              "line_end": 65,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 9,
+              "section_title": "4.1 Comparison with State-of-the-Art Methods",
+              "source": "huggingface_markdown",
+              "excerpt": "With K=50 samples, an oracle selects a candidate within 5^{\\circ} for 79.3% of instances, achieving a median error of 1.78^{\\circ}.",
+              "line_start": 102,
+              "line_end": 144,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

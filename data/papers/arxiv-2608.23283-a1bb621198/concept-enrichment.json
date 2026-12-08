@@ -1,0 +1,66 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2608.23283",
+  "analysis_sha256": "0aea02847ba0f4689e395cb862be4aaf6e3d1b8d40d66f37cf2d71a3e849caf8",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Claim-scoped asymmetric verification",
+      "aliases": [
+        "주장 단위 비대칭 검증"
+      ],
+      "tags": [
+        "agents",
+        "verification"
+      ],
+      "content": {
+        "overview_ko": "전체 과제를 다시 풀기보다 중요한 주장 하나와 그 근거를 독립 문맥에서 공격적으로 확인하는 검증 방식이다.",
+        "why_needed_ko": "생성 과정의 전제를 그대로 공유하거나 문제 전체를 다시 풀면 동일한 오류 또는 새 오류가 검증 결과에 섞일 수 있다.",
+        "core_idea_ko": "생성은 넓게 수행하되 검증은 구체적인 주장과 실패 조건에 한정한다.",
+        "steps_ko": [
+          "주장과 근거 및 납품 조건을 지정한다.",
+          "독립 문맥에서 반례와 출처 불일치를 찾는다.",
+          "실패한 검사와 필요한 수정 사항을 해당 작업 항목으로 반환한다."
+        ],
+        "formula_or_procedure_ko": "주장 → 독립된 근거 검사 → 국소 수정 → 재검증의 순서로 실행한다.",
+        "example_ko": "교육용 예시로 표의 합계가 맞는지 별도 계산하고 틀린 셀만 고치도록 반환하는 검증을 생각할 수 있다.",
+        "advantages_ko": [
+          "수정해야 할 위치가 명확하다.",
+          "전체 보고를 다시 쓰는 불필요한 작업을 줄일 수 있다."
+        ],
+        "limitations_ko": [
+          "검증자가 보지 못한 전제의 오류는 남을 수 있다.",
+          "좁은 검사 결과가 전체 결론의 정확성을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "검증 과제의 범위와 결과 전달 형식"
+        ],
+        "unchanged_components_ko": [
+          "작업의 최종 납품 조건"
+        ],
+        "uncertainty_ko": "논문은 결합된 시스템을 평가하며 이 기법만의 독립적인 성능 기여를 분리하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "3.2.3 Asymmetric Verification",
+          "source": "arxiv_html",
+          "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+          "line_start": 830,
+          "line_end": 842,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "confidence": 0.92,
+      "paper_relation": "introduces",
+      "paper_relation_description": "생성보다 좁은 주장·근거·납품 조건 검사로 검증 업무를 구성한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

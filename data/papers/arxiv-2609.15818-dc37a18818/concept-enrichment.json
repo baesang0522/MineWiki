@@ -1,0 +1,90 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.15818",
+  "analysis_sha256": "48796ee1334566ff708cd69ffc54cae0ee178b4bd85037a55ddaab474d722b21",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Outcome-linked agent experience",
+      "aliases": [
+        "결과 검증에 연결된 에이전트 경험"
+      ],
+      "tags": [
+        "agent",
+        "training",
+        "verification"
+      ],
+      "content": {
+        "overview_ko": "에이전트가 무엇을 했는지뿐 아니라 그 결과가 어떤 외부 신호로 확인됐는지 함께 저장한다.",
+        "why_needed_ko": "그럴듯한 실행 서술만 학습하면 실제 결과가 틀린 행동까지 좋은 경험으로 흡수할 수 있다.",
+        "core_idea_ko": "과제와 궤적 및 산출물의 연결을 보존하고 실행 테스트나 상태 확인 등으로 결과를 판정한다.",
+        "steps_ko": [
+          "과제와 실행 환경을 연결한다.",
+          "도구와 산출물 및 피드백을 기록한다.",
+          "외부 기준으로 결과를 확인한다.",
+          "불완전·중복·모순 사례를 정리한다."
+        ],
+        "formula_or_procedure_ko": "과제 → 실행 궤적 → 산출물 → 검증 신호 → 경험 정리.",
+        "example_ko": "학습용 예시: 코드 수정 완료라는 답변 대신 변경된 파일과 실패했던 테스트가 통과한 기록을 함께 남긴다.",
+        "advantages_ko": [
+          "성공과 실패를 재검토할 근거가 남는다."
+        ],
+        "limitations_ko": [
+          "검사 기준이 틀리면 검증됐다는 표시도 잘못될 수 있다."
+        ],
+        "changed_components_ko": [
+          "학습 경험의 구성과 품질 판정"
+        ],
+        "unchanged_components_ko": [
+          "무엇을 연구할지 판단해야 하는 문제"
+        ],
+        "uncertainty_ko": "경험 저장이 다음 연구의 판단 능력 향상으로 이어지는지는 별도 검증이 필요하다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Training Overview",
+          "source": "huggingface_markdown",
+          "excerpt": "Only experience that connects a task to its trajectory, artifacts, and verification evidence is incorporated into the model’s reusable capabilities.",
+          "line_start": 35,
+          "line_end": 42,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.1 Training Overview",
+          "source": "huggingface_markdown",
+          "excerpt": "Trajectory curation then removes incomplete, contradictory, duplicate, or behaviorally invalid examples, retaining the links between tasks, trajectories, artifacts, and verification evidence.",
+          "line_start": 35,
+          "line_end": 42,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.1 Training Overview",
+          "source": "huggingface_markdown",
+          "excerpt": "Failed runs can also serve as diagnostic cases when their outcomes are independently established.",
+          "line_start": 35,
+          "line_end": 42,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "과제·실행·산출물·외부 검증을 연결해 학습에 사용할 경험을 구성한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

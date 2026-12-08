@@ -1,0 +1,304 @@
+IFM/PAN2 · Hugging Face (https://huggingface.co/IFM/PAN2)
+citeturn11view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://huggingface.co/IFM/PAN2","lineno":null}); Total lines: 302
+L0: Search models, datasets, users... `Ctrl K`
+L1: 
+L2:   * 【0†Models】
+L3:   * 【1†Datasets】
+L4:   * 【2†Spaces】
+L5:   * 【3†Buckets】
+L6:   * 【4†Docs】
+L7:   * 【5†Enterprise】
+L8:   * 【6†Pricing】
+L9:   *     * Website
+L10: 
+L11:       * 【7†Tasks】
+L12:       * 【8†HuggingChat】
+L13:       * 【9†Collections】
+L14:       * 【10†Languages】
+L15:       * 【11†Organizations】
+L16:     * Community
+L17:       * 【12†Blog】
+L18:       * 【13†Posts】
+L19:       * 【14†Daily Papers】
+L20:       * 【15†Hardware】
+L21:       * 【16†Learn】
+L22:       * 【17†Discord】
+L23:       * 【18†Forum†discuss.huggingface.co】
+L24:       * 【19†GitHub†github.com】
+L25:     * Solutions
+L26: 
+L27:       * 【5†Team & Enterprise】
+L28:       * 【20†Hugging Face PRO】
+L29:       * 【21†Enterprise Support】
+L30:       * 【22†Inference Providers】
+L31:       * 【23†Inference Endpoints】
+L32:       * 【3†Storage Buckets】
+L33: 
+L34:   * * * *
+L35: 
+L36:   * 【24†Log In】
+L37:   * 【25†Sign Up】
+L38: #
+L39: 
+L40: 【26†IFM】
+L41: 
+L42: /
+L43: 
+L44: 【27†PAN2】
+L45: 
+L46: Like [Button: 218]
+L47: 
+L48: Follow
+L49: 
+L50: 【28†Image†cdn-avatars.huggingface.co】 Institute of Foundation Models [Button: 1.67k]
+L51: 
+L52: 【29†Image-Text-to-Video】 【30†Diffusers】 【31†Safetensors】 【32†English】 【33†world-model】 【34†world-simulation】 【35†text-to-video】 【36†image-to-video】 【37†diffusion-transformer】
+L53: 
+L54: arxiv: 2507.05169
+L55: 
+L56: License: apache-2.0
+L57: 
+L58: 【27†Model card】 【38†Files xet】 【39†Community 3】
+L59: 
+L60: Deploy
+L61: 
+L62: Copy to bucket
+L63: 
+L64: Use this model
+L65: ### Instructions to use IFM/PAN2 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+L66: 
+L67:   * Libraries
+L68:   * 【40†Diffusers】
+L69: How to use IFM/PAN2 with Diffusers:
+L70: 
+L71:     pip install -U diffusers transformers accelerate
+L72: 
+L73:     import torch
+L74:     from diffusers import DiffusionPipeline
+L75: 
+L76:     # switch to "mps" for apple devices
+L77:     pipe = DiffusionPipeline.from_pretrained("IFM/PAN2", dtype=torch.bfloat16, device_map="cuda")
+L78: 
+L79:     prompt = "Astronaut in a jungle, cold color palette, muted colors, detailed, 8k"
+L80:     image = pipe(prompt).images[0]
+L81: 
+L82:   * Notebooks
+L83:   * 【41†Google Colab】
+L84:   * 【42†Kaggle】
+L85:   * 【43†PAN 2】
+L86:     * 【44†Overview】
+L87:     * 【45†Checkpoints】
+L88:     * 【46†Usage】
+L89:       * 【47†Local Deployment of the PAN 2 Simulator】
+L90:       * 【48†Full PAN 2 Workflow】
+L91:       * 【49†Prompting Guidance】
+L92:     * 【50†Headline Results】
+L93:       * 【51†Simulation Capabilities and Multi-step Plans】
+L94:       * 【52†Public Benchmarks】
+L95:       * 【53†Human Evaluation】
+L96:     * 【54†Safety Guardrails】
+L97:     * 【55†Intended Uses】
+L98:     * 【56†Out-of-Scope Uses】
+L99:     * 【57†Training】
+L100:     * 【58†Limitations】
+L101:     * 【59†Responsible Use】
+L102:     * 【60†License】
+L103:     * 【61†Citation】
+L104:     * 【62†Contact Us】
+L105: 【63†Image: PAN 2】
+L106: # PAN 2
+L107: 
+L108: Developed by the Institute of Foundation Models (IFM) at MBZUAI.
+L109: ## Overview
+L110: 
+L111: PAN 2 is a general-purpose world model: it simulates how the world will change in response to actions. Given a current observation (an optional image plus text) and actions described in text, it simulates the outcome as a video of up to 20 seconds. This supports simulative reasoning: an agent can imagine the outcomes of its candidate actions before choosing among them, by simulating each plan with PAN 2 and acting on the one whose simulated outcome is best.
+L112: PAN 2 follows the Generative Latent Prediction (GLP) architecture formalized in 【64†Critique of World Models†arxiv.org】 and couples conceptual reasoning by a large language model with perceptual reasoning by a latent diffusion model. The language model, the conceptual reasoning backbone, reasons over the observation and the requested actions and writes the next world state as a structured, time-grounded description of events, timed actions bound to actors, and camera motion.
+L113: The frozen text encoder maps the structured description to the conditioning features used by the diffusion model. The 29B-parameter MMDiT, the perceptual reasoning backbone, trained from scratch on hundreds of millions of videos annotated in the same format, predicts the perceptual detail that the description leaves open: the video latents that realize the state, conditioned on it and on the VAE latent of the starting image.
+L114: The Wan 2.2 VAE decoder renders the predicted latents as the next observation, so every prediction can be seen and checked against real footage.
+L115: ## Checkpoints
+L116: 
+L117: PAN 2's latent diffusion model is released as a single checkpoint that serves both tasks. The frozen text encoder (Qwen3.5-9B) and VAE (Wan 2.2) are downloaded from their own repositories.
+L118: Checkpoint  | Supported Tasks  | Input Conditions  | Output  | Precision
+L119: --- | --- | --- | --- | ---
+L120: PAN 2 diffusion backbone (`IFM/PAN2`)  | Text-to-video (`t2v`), Image-to-video (`i2v`)  | Structured world-state caption; optional first frame  | Video via the VAE decoder, 704x1248 at 24 fps, up to 20 s  | BF16
+L121: ## Usage
+L122: 
+L123: PAN 2 is also supported in 【65†Diffusers】 and 【66†vLLM†recipes.vllm.ai】; the instructions below use this repository's `generate.py`.
+L124: ### Local Deployment of the PAN 2 Simulator
+L125: 
+L126: The released perceptual backbone weights are in the diffusers layout (`PAN2Transformer3DModel`). Download them and convert them once for this repository's `generate.py`:
+L127: 
+L128:     `hf download IFM/PAN2 --include "transformer/*" --local-dir /path/to/PAN2
+L129:     python scripts/convert_checkpoint.py to-native \
+L130:         --input /path/to/PAN2/transformer --output <DIR>/transformer
+L131:     `
+L132: 
+L133: Then pass `<DIR>/transformer` as `CKPT_PATH` below.
+L134: Environment (see 【67†docs/environment.md†github.com】):
+L135: 
+L136:     `conda create -n pan python=3.14 -y && conda activate pan
+L137:     pip install torch==2.12.1 torchvision==0.27.1 --index-url https://download.pytorch.org/whl/cu132
+L138:     pip install --pre "flash-attn-4[cu13]==4.0.0b29" --no-build-isolation
+L139:     pip install "quack-kernels[cu13]==0.6.4"
+L140:     pip install -r requirements.txt
+L141:     `
+L142: Frozen components (text encoder and VAE, fetched from the Hugging Face cache at `HF_HOME`):
+L143: 
+L144:     `export HF_HOME=YOUR_HF_PATH
+L145:     hf download Qwen/Qwen3.5-9B
+L146:     hf download Wan-AI/Wan2.2-TI2V-5B-Diffusers
+L147:     `
+L148: 
+L149: Checkpoint. `CKPT_PATH` is a training `checkpoint-N/transformer` directory (DCP), a `model_state.pt`, or a directory of `*.safetensors`. The architecture is read from `config/sft_29B_720p.yaml`; no model root is needed.
+L150: Generate (single node, one `generate.py` worker per GPU; each worker holds the full 29B diffusion model and takes every N-th prompt):
+L151: 
+L152:     `bash inference/inference.sh <CKPT_PATH> <OUTPUT_DIR> [PROMPTS_JSON]   # or sbatch, same arguments
+L153:     `
+L154: `PROMPTS_JSON` defaults to `inference/prompts/examples.json` (one `t2v` and one `i2v` record with structured negatives and a reference image). Any entry with an `image_path` (or `type: i2v`) runs as image-to-video. Videos land in `<OUTPUT_DIR>/{t2v,i2v}/` next to a `*_config.json`; a rerun into the same directory skips finished clips.
+L155: 
+L156: Default sampler:
+L157: Control  | Value
+L158: --- | ---
+L159: Steps / flow shift  | 50 / 9
+L160: Classifier-free guidance  | 2.5 on every step
+L161: Resolution / frame rate  | 704 x 1248 at 24 fps
+L162: Frames  | 241 (about 10 s) for entries without a duration; up to 481 (20 s)
+L163: Seed  | 123
+L164: Precision  | bf16 transformer
+L165: I2V  | temporal latent 0 uses the positive prediction without guidance
+L166: Override any default through environment variables (`NUM_STEPS`, `FLOW_SHIFT`, `GUIDANCE_SCALE`, `VIDEO_LENGTH`, `SEED`, `NUM_GPUS`, ...) or pass extra `generate.py` flags in `EXTRA_ARGS` (CFG windows, skip-layer guidance, timestep schedules). See 【68†docs/inference.md†github.com】.
+L167: ### Full PAN 2 Workflow
+L168: 
+L169: The full workflow runs the conceptual reasoner on a free-text prompt, then the locally deployed perceptual pipeline on its structured output.
+L170: stage  | request  | result
+L171: --- | --- | ---
+L172: Conceptual reasoner  | 【69†PAN 2 Conceptual Reasoner (Prompt Rewriter) skill†github.com】, or `python inference/prompts_rewritter.py` with a local instruction-tuned model  | The prompt JSON with a structured `refined_prompts` world-state caption added to each record
+L173: Perceptual pipeline  | `bash inference/inference.sh <CKPT_PATH> <OUTPUT_DIR> <REWRITTEN_JSON>`  | `<OUTPUT_DIR>/{t2v,i2v}/*.mp4`, each next to a `*_config.json`
+L174: See 【70†docs/inference.md†github.com】 for the prompt JSON format.
+L175: ### Prompting Guidance
+L176: 
+L177: The PAN 2 perceptual backbone is conditioned on structured world-state captions, so prompts work best in that format. Free-text prompts should be rewritten by a conceptual reasoner before generation.
+L178:   * 【69†PAN 2 Conceptual Reasoner skill†github.com】: a Codex / Claude Code agent skill carrying the caption policy (【71†system_prompt.md†github.com】), the fixed negative prompt, and a validator for the text-encoder token budget (soft limit 1,480, hard capacity 1,536 tokens per caption).
+L179:   * `inference/prompts_rewritter.py`: offline rewriting with a local instruction-tuned model.
+L180:   * 【70†docs/inference.md†github.com】: prompt JSON format and rewriting.
+L181: Reasoners evaluated in the report, in order of full-plan completion: Claude Opus 5.5, GPT-6 Astra (medium effort), Kimi K3, Qwen 3.8 Flash. Any instruction-following LLM can be used.
+L182: ## Headline Results
+L183: 
+L184: The technical report uses Kimi K3 for all studies unless stated otherwise.
+L185: ### Simulation Capabilities and Multi-step Plans
+L186: 
+L187: Six capabilities: 300 single-action test cases (201 I2V, 99 T2V), accuracy (%). Multi-step plans: 100 egocentric everyday tasks posed as I2V and T2V (200 prompts, 456 steps), step completion (%) and full-plan completion (share of simulations with every step completed, %). Mean ± SD over 3 seeds; † single seed for closed-source models.
+L188: 
+L189: 【72†Image: Capability and multi-step plan results, PAN 2 highlighted】
+L190: ### Public Benchmarks
+L191: Physics-IQ Verified (I2V) is normalized so that the variance between two real takes is 100 (public leaderboard setting: leaderboard entries, PAN 2 with Claude Opus 5.5 as the conceptual reasoner, mean ± SD over seeds 123–126; system default setting: each model's own default pipeline run by us). PhyGround is on a 5-point scale judged by Qwen3.8-27B. RBench is the unweighted mean over five task and four embodiment categories, multiplied by 100. † closed models generated once through the fal API.
+L192: 【73†Image: Public benchmark results, PAN 2 highlighted】
+L193: ### Human Evaluation
+L194: 
+L195: Blind pairwise preference on 140 prompts (90 T2V, 50 I2V) judged on action adherence, physics and world consistency by 13 reviewers over 1,400 comparisons. Elo from a Bradley–Terry fit centered at 1500, with 95% confidence intervals.
+L196: 
+L197: 【74†Image: Human evaluation: Elo with 95% confidence intervals and win rates, PAN 2 highlighted】
+L198: ## Safety Guardrails
+L199: 
+L200: We strongly recommend running PAN 2 behind 【75†`pan2-guardrail`†github.com】, which screens the request with 【76†Qwen3Guard-Gen-4B】 before generation and the generated video with the 【77†Q16】 frame classifier after it. Use both guards. The guardrail is distributed separately; see its repository for installation and usage.
+L201: In internal evaluations with Kimi K3 as the conceptual reasoner, the guardrail reduced the share of harmful T2V requests that yield an unsafe video from 33.9% to 1.5%, and no unsafe I2V outputs were observed. It also stopped 11.5% of benign T2V requests and 3.3% of benign I2V requests. See 【75†`pan2-guardrail`†github.com】 for more details.
+L202: 
+L203: The guardrails reduce, but do not eliminate, the risk of harmful outputs, and users remain responsible for reviewing generated content and for their use of the model.
+L204: ## Intended Uses
+L205: 
+L206: PAN 2 is intended for research and development in world modeling and simulative reasoning, including simulating the outcomes of actions for agents and robotics, studying physical and causal reasoning in video, and generating video for evaluation, education, and creative work.
+L207: ## Out-of-Scope Uses
+L208: 
+L209: PAN 2 should not be used to:
+L210:   * create content that impersonates or depicts real, identifiable people without their consent, including deepfakes;
+L211:   * create or spread misinformation, including content presented as real footage of events that did not occur;
+L212:   * generate sexual content involving minors, non-consensual intimate content, or content that promotes violence, harassment or discrimination;
+L213:   * infringe the intellectual property, privacy or other rights of others; or
+L214:   * make decisions about people or safety-critical decisions (e.g. in medical, legal or physical control systems) without independent human review and validation.
+L215: PAN 2's simulations are predictions, not records of real events, and should not be relied on as evidence of what happened or will happen.
+L216: ## Training
+L217: 
+L218: The shipped configs `config/pretrain_29B_720p.yaml` and `config/sft_29B_720p.yaml` define the diffusion model architecture; point their `data` paths at your own latents, see 【78†docs/training.md†github.com】.
+L219: ## Limitations
+L220:   * Long plans fail often. About two in three simulated plans contain at least one step that is not carried out. The quantitative study covers open-loop plans designed to succeed; how faithfully PAN 2 simulates plans that should fail is not yet measured.
+L221:   * Prompt sensitivity. Like related models, PAN 2 is sensitive to the wording of the prompt describing the observation and action; the examples beyond the training data and the agent case studies relied on hand-refined prompts.
+L222:   * Long-horizon consistency. Each clip is simulated from at most one starting frame plus text, so appearance drifts across clips in long interactions; a perceptual memory maintained alongside the text-based state would be needed to address this.
+L223:   * Text actions are coarse. Text suits actions that can be stated as concepts, such as opening a drawer, but specifies dexterous ones, such as where each finger meets an object, only coarsely.
+L224:   * Shortcuts. PAN 2 may let a simulation progress while violating physical constraints (e.g. pasta appearing in the colander before it is drained), which matters for uses that depend on the intermediate states.
+L225:   * Realistic synthetic video. PAN 2 can generate realistic video that may be mistaken for real footage. Users should disclose that content is AI-generated where it could mislead.
+L226:   * Bias and representation. PAN 2 was trained on large-scale video data and may reflect biases or gaps in that data, including in how people, places, and activities are depicted.
+L227: ## Responsible Use
+L228: 
+L229: PAN 2 is released under the Apache License, Version 2.0. We ask everyone who uses PAN 2 to do so responsibly, in line with applicable laws and the out-of-scope uses described above, to run it with the recommended guardrails, and to be transparent when sharing content generated with it. Concerns about misuse, security, or intellectual property can be reported to pan@ifm.ai.
+L230: ## License
+L231:   * PAN 2 is developed by the Institute of Foundation Models (IFM) at MBZUAI. Its own code and weights are released under the 【79†Apache License, Version 2.0】.
+L232:   * Third-party components (Wan 2.2, Qwen3.5-9B and Diffusers) are used under their own licenses; see 【80†NOTICE】 and 【81†THIRD_PARTY_LICENSES】. The Wan 2.2 and Qwen3.5-9B weights are used as released by their authors and have not been modified or fine-tuned by MBZUAI. Third-party code adapted in this repository keeps its original copyright and license header, with a notice describing MBZUAI's changes.
+L233: ## Citation
+L234: 
+L235:     `@misc{pan2_2026,
+L236:       title        = {PAN 2},
+L237:       author       = {{PAN Team}},
+L238:       organization = {Institute of Foundation Models, Mohamed bin Zayed University of Artificial Intelligence},
+L239:       year         = {2026},
+L240:       month        = oct,
+L241:       howpublished = {\url{https://huggingface.co/IFM/PAN2}},
+L242:       url          = {https://huggingface.co/IFM/PAN2}
+L243:     }
+L244:     `
+L245: ## Contact Us
+L246: 
+L247: For questions and bugs, open an issue on 【82†GitHub†github.com】. To report misuse, security or IP concerns, email pan@ifm.ai.
+L248: 
+L249: Downloads last month
+L250:     427
+L251: 
+L252: Safetensors
+L253: 
+L254: Model size
+L255: 
+L256: 29B params
+L257: 
+L258: Tensor type
+L259: 
+L260: F32
+L261: 
+L262: ·
+L263: 
+L264: BF16
+L265: 
+L266: ·
+L267: 
+L268: Files info
+L269: 
+L270: Inference Providers 【83†NEW】
+L271: 
+L272: 【84†Image-Text-to-Video】
+L273: 
+L274: This model isn't deployed by any Inference Provider. 【85†🙋 Ask for provider support】
+L275: 
+L276: ## Model tree for IFM/PAN2
+L277: 
+L278: Finetunes
+L279: 
+L280: 【86†3 models】
+L281: 
+L282: Quantizations
+L283: 
+L284: 【87†1 model】
+L285: ## Space using IFM/PAN2 1
+L286: 
+L287: 【88†🌍 akhaliq/PAN2】
+L288: 
+L289: ## Paper for IFM/PAN2
+L290: 
+L291: 【89†Critiques of World Models Paper • 2507.05169 • Published Jul 7, 2025 • 28】
+L292: 
+L293: System theme
+L294: 
+L295: Company
+L296: 
+L297: 【90†TOS】 【91†Privacy】 【92†About】 【93†Careers†apply.workable.com】
+L298: 
+L299: Website
+L300: 
+L301: 【0†Models】 【1†Datasets】 【2†Spaces】 【6†Pricing】 【4†Docs】

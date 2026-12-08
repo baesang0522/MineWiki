@@ -1,0 +1,747 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2608.17906",
+  "document_sha256": "88aae2abc7b712e971a777477dded7d68a997679a9765b0537351b09a937a284",
+  "analysis_sha256": "b0b73039a068f38fbe96bcee17621326fd940528421bd51f5c16d1e0fd0b8923",
+  "paper_card_sha256": "f39df33546371e583e06409e78a1f6b20d5faf70474e255a5051f1a835ce2210",
+  "concept_catalog_sha256": "409fa62ddadae43ed3ad4d3f4854fd477022ffda9de2b5f6e0504f5d27322d32",
+  "paper_type": "agent_harness",
+  "intended_audience": "기본적인 머신러닝 지식이 있는 연구자와 시스템 구현 Agent",
+  "assumed_prerequisites": [
+    "가설과 실험의 구분",
+    "에이전트 작업 상태",
+    "평가 지표"
+  ],
+  "quick_read": {
+    "title": "30초 요약",
+    "body_ko": "AutoResearch는 외부 연구 신호에서 검증 가능한 가설을 만들고, 실행 담당과 독립 검토자를 분리해 실험 근거가 있는 결론만 채택하는 연구 에이전트 시스템이다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract Autonomous research systems are increasingly capable of executing long research workflows, yet automation alone does not ensure that the resulting process remains scientifically grounded.\nWe introduce AutoResearch , a two-stage system that connects Idea Generation with Idea Execution to address both how research ideas are formed and how they are reliably established through experimentation.\nIn Idea Generation, AutoResearch continuously integrates emerging research signals with accumulated domain knowledge, identifies transferable mechanistic insights, and uses multi-model generation and cross-review to produce grounded, testable research plans.\nIn Idea Execution, coordinated agents decompose these plans into experiments, iteratively implement and diagnose them, and employ independent evidence-based review before accepting research conclusions.\nAcross representative settings in cross-modal retrieval, systems optimization, and benchmark-driven machine learning, AutoResearch turns generated ideas into measurable progress, detects and corrects unreliable experimental results, an",
+        "line_start": 273,
+        "line_end": 284,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "연구 가설과 실행 성공을 구분하기",
+      "body_ko": "연구 가설은 어떤 조건에서 무엇이 달라질지를 시험할 수 있는 주장이다. 코드가 오류 없이 종료됐다는 사실은 프로그램의 실행 상태를 말할 뿐, 가설의 참과 거짓을 바로 결정하지 않는다. 예를 들어 성능이 높아도 학습 자료가 평가 자료에 섞였거나 시간을 잘못 측정했다면 기대했던 과학적 설명은 성립하지 않는다. 따라서 연구 시스템에는 실행 상태와 증거의 적격성을 따로 기록하는 공간이 필요하다. 검증 가능한 절차를 설계할 때에는 먼저 결론에 필요한 관찰을 정하고, 그 관찰을 누가 어떤 자료로 확인하는지 연결해야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "독립 검토가 필요한 이유",
+      "body_ko": "독립 검토란 결과를 생산한 과정과 일정 부분 분리된 관점으로 타당성을 평가하는 절차다. 같은 대화에서 계속 판단하면 앞서 선택한 설계와 해석이 이후 평가의 출발점으로 굳어질 수 있다. 새 검토자에게 원래의 긴 설명을 모두 전달하기보다 가설, 실험 조건, 실제 로그와 평가 기준을 전달하면 그 기준으로 판단을 다시 구성할 여지가 생긴다. 다만 대화 문맥이 독립적이어도 기반 모델이나 학습 자료가 유사하면 오류가 상관될 수 있다. 독립 검토를 추가한 설계와 통계적으로 독립적인 증거를 확보한 실험은 다른 개념이다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "아이디어의 근거와 결론의 근거",
+      "body_ko": "이 논문은 연구 자동화를 발견과 실행이라는 서로 다른 문제로 나눈다. 발견에서는 새 소식이 흥미롭다는 이유만으로 연구할 가치가 생기지 않으며, 대상 분야의 미해결 문제와 연결되는 기전이 필요하다. 실행에서는 그 가설을 코드로 구현했다는 이유만으로 결론을 받아들일 수 없으며, 실제 환경에서 얻은 관찰과 검토가 필요하다. 두 단계에 같은 근거라는 말을 쓰지만 질문은 다르다. 앞 단계는 왜 시험할 가치가 있는지를 묻고 뒤 단계는 왜 결과를 믿을 수 있는지를 묻는다. 이 구분이 시스템 전체를 읽는 기준이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "arxiv_html",
+          "excerpt": "1 Introduction Recent advances in large language models and agentic systems have substantially expanded the range of scientific research tasks that can be delegated to AI [ 6 , 10 ] .\nRecent autonomous research systems can further carry increasingly long research workflows from high-level objectives to hypothesis formulation, implementation, experimentation, and research artifacts [ 14 , 11 , 8 ] .\nTaken together, much of this progress has advanced along an automation dimension: extending the portion of the research workflow that can be delegated to agents and reducing the human intervention required during execution [ 8 , 15 ] .\nHowever, automating a larger fraction of the workflow does not by itself ensure a scientifically meaningful research process.\nA complementary research dimension concerns whether the system can continuously build and update research knowledge, transform that knowledge into research directions worth pursuing, and reliably develop those directions into evidence-supported outcomes.\nFrom this perspective, autonomous research requires an integrated system spanning",
+          "line_start": 285,
+          "line_end": 326,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Problem Formulation",
+          "source": "arxiv_html",
+          "excerpt": "2.1 Problem Formulation Let 𝒟 \\mathcal{D} denote a target research domain, and let the research context available at time t t be 𝒞 t = ( 𝒦 t , 𝒮 t ) , \\mathcal{C}_{t}=\\left(\\mathcal{K}_{t},\\mathcal{S}_{t}\\right), (1) where 𝒦 t \\mathcal{K}_{t} represents accumulated domain knowledge and 𝒮 t \\mathcal{S}_{t} represents newly observed signals from the evolving research landscape. Idea Generation seeks a mapping G idea : ( 𝒞 t , 𝒟 ) → ( h , p ) , G_{\\mathrm{idea}}:\\left(\\mathcal{C}_{t},\\mathcal{D}\\right)\\rightarrow(h,p), (2) where h h is a research hypothesis and p p is an executable research plan.\nWe consider an idea grounded when its motivation is traceable to the available research context, its connection to the target domain is supported by a meaningful mechanism rather than superficial association, and its central hypothesis can be empirically tested.\nThis grounding requirement defines the role of insight : the system should identify not only what appears novel, but why a research direction is worth pursuing. Idea Execution is formulated as a stateful process initialized from ( h , p",
+          "line_start": 343,
+          "line_end": 405,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "기존 연구 에이전트와의 비교 범위",
+      "body_ko": "비교 대상으로는 완전한 연구 절차를 자동화하거나 사람이 준 아이디어를 실행하는 시스템, 실험 피드백으로 연구개발을 반복하는 시스템, 오류 복구와 검증을 갖춘 다중 에이전트 시스템이 포함된다. 저자들은 동일한 연구 목표와 과제별 실험 계약을 주고 최종 성능뿐 아니라 산출물에서 확인한 문제 사건을 센다. 따라서 비교의 의미는 특정 과제에서 나온 결과와 과정의 신뢰성을 함께 살피는 데 있다. 전체 연구 분야에서 어느 시스템이 항상 우수한지를 평가한 포괄적 순위로 읽어서는 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.1 Evaluation Setup and Comparison Systems",
+          "source": "arxiv_html",
+          "excerpt": "3.1 Evaluation Setup and Comparison Systems We evaluate AutoResearch in three representative scenarios commonly encountered in research practice: open-ended method exploration , systems optimization with explicit measurable constraints , and benchmark-driven machine learning .\nThese settings respectively examine whether the system can develop a research idea into measurable progress, detect and correct unreliable experimental outcomes, and make evidence-conditioned decisions about whether a research direction should continue, be revised, or terminate. For the comparative settings, we consider four representative autonomous research systems: The AI Scientist [ 6 ] , Agent Laboratory [ 10 ] , R&D-Agent [ 15 ] , and AutoResearchClaw [ 5 ] .\nTogether, they cover several major paradigms of autonomous research, including end-to-end scientific workflows, execution from human-provided research ideas, iterative research–development cycles driven by experimental feedback, and recent multi-agent systems with failure recovery and result verification.\nFor each comparative scenario, all systems re",
+          "line_start": 599,
+          "line_end": 613,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "결과 생성과 결과 승인을 분리한다",
+      "body_ko": "핵심은 연구를 수행한 에이전트의 자신감이 결론 승인 조건이 되지 않도록 만드는 것이다. 실험을 실행하면 관찰이 생기고, 관찰에는 로그나 평가 기록 같은 지속 가능한 파일이 붙는다. 검토자는 주장에 필요한 관찰만 골라 판정 기준과 대조한다. 통과하지 못한 결과는 진단, 수정, 재실행 대상으로 돌아간다. 부정적인 결과도 근거가 있으면 연구 종료의 유효한 이유가 되며, 긍정적인 결과도 근거가 부족하면 승인되지 않는다. 이는 실패를 감추지 않고 다음 의사결정의 입력으로 삼는 운영 방식이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "2.3 How Does AutoResearch Execute a Research Idea?",
+          "source": "arxiv_html",
+          "excerpt": "2.3 How Does AutoResearch Execute a Research Idea? As illustrated in Figure 1 , Idea Execution takes a validated hypothesis h h and research plan p p and develops them through a stateful, evidence-grounded workflow.\nThe central design principle is to separate producing a research result from establishing that the result is valid.\nAutoResearch therefore decomposes a research plan into executable units, iteratively updates them with observations from the real environment, and subjects critical outcomes to independent review before they are accepted as research conclusions.",
+          "line_start": 469,
+          "line_end": 476,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 11,
+          "section_title": "2.3.3 When Does Evidence Support a Research Claim?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.3 When Does Evidence Support a Research Claim? AutoResearch distinguishes an experimental output from admissible research evidence.\nFor an executed action a i a_{i} , we represent an evidence item as e i = ( a i , o i , r i ) , e_{i}=(a_{i},o_{i},r_{i}), (11) where o i o_{i} is the observed environment output and r i r_{i} denotes the corresponding persistent artifact, such as an evaluation record, log, checkpoint, or result file.\nFor a research claim c c , the system identifies the relevant evidence subset ℰ c ⊆ ℰ \\mathcal{E}_{c}\\subseteq\\mathcal{E} and requires independent verification before the claim is accepted, Accept ⁡ ( c ) ⇒ V ⁡ ( c , ℰ c , Γ c ) = 𝖯𝖠𝖲𝖲 . \\operatorname{Accept}(c)\\Rightarrow V(c,\\mathcal{E}_{c},\\Gamma_{c})=\\mathsf{PASS}. (12) In this sense, execution produces observations, while verification determines whether those observations constitute sufficient evidence for a claim. Evidence also determines how the research process proceeds.\nDepending on the current result, AutoResearch may Continue , Revise , Scale , or Stop ; termination may record a supported, fa",
+          "line_start": 556,
+          "line_end": 595,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "신호와 분야 지식을 결합한다",
+      "body_ko": "먼저 논문, 저장소, 기술 매체와 연구 커뮤니티에서 새 신호를 수집한다. 출처의 선별 능력을 고려하고 정규화와 중복 제거를 거쳐 기술적 내용이 있는 신호를 남긴다. 별도로 관리하는 분야 지식은 대상 문제가 이미 어디까지 해결됐는지 알려준다. 생성기는 두 입력을 대조해 다른 환경에서도 검토할 수 있는 작동 원리를 찾는다. 단지 이름이 비슷한 기술을 연결하는 것은 충분하지 않으며, 대상 분야로 옮길 실질적 이유가 없으면 대응 없음으로 거절할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.2.1 Building an Evolving Research Context",
+          "source": "arxiv_html",
+          "excerpt": "2.2.1 Building an Evolving Research Context AutoResearch maintains two complementary sources of context: newly emerging research signals and accumulated domain knowledge.\nExternal signals are continuously collected from research communities, papers, repositories, and technical media, including fast-moving social platforms such as X and Xiaohongshu.\nImportantly, AutoResearch does not treat all sources as equally informative.\nResearchers, practitioners, and technical creators with consistently strong curatorial judgment often surface promising methods, engineering observations, and cross-domain connections earlier than conventional literature search, providing a useful source-level prior for downstream idea discovery.\nThe system therefore combines source-aware quality priors with normalization, deduplication, and model-based screening to retain signals with substantive technical content.\nIn parallel, a curated domain knowledge base summarizes what is already known in the target research area.\nTogether, the two sources capture both what the field already knows and what high-quality obse",
+          "line_start": 415,
+          "line_end": 427,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.2.2 From Research Signals to Transferable Insights",
+          "source": "arxiv_html",
+          "excerpt": "2.2.2 From Research Signals to Transferable Insights A research seed is useful only when it contains more than a topic or a reported improvement.\nAutoResearch instead seeks an identifiable mechanistic insight , namely a method, observation, or relation whose technical rationale can be separated from its original setting and examined in another research context.\nThis criterion biases the system toward signals that suggest why something works, rather than signals that merely report that it works. Given a selected seed s s and a target domain d d , AutoResearch formulates idea generation as a mechanism-transfer problem, ℋ ⁡ ( s , d ) = { G m ! ​ ( s , 𝒦 ( d ) ) } m = 1 M , \\mathcal{H}(s,d)=\\left\\{G_{m}!\\left(s,\\mathcal{K}^{(d)}\\right)\\right\\}_{m=1}^{M}, (5) where G m G_{m} denotes an independent generator and ℋ ⁡ ( s , d ) \\mathcal{H}(s,d) is the resulting set of candidate hypotheses.\nEach generator is asked to determine whether the mechanism represented by s s can address an unresolved problem in d d , rather than simply combining terminology from the two contexts.\nA generator may reje",
+          "line_start": 428,
+          "line_end": 451,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "가설을 교차 검토하고 계획으로 바꾼다",
+      "body_ko": "서로 다른 생성기가 독립적으로 제안을 만들고 검토자들이 기술적 타당성과 실험 가능성을 평가한다. 이때 방법은 효과를 분리해서 확인할 수 있을 만큼 단순해야 한다. 살아남은 제안은 최신 모델과 벤치마크를 반영하는지, 대상 분야 지식을 실제로 사용하는지 다시 확인한다. 마지막으로 초기 실험이 방향의 가치를 판단하도록 실행 계획을 작성한다. 아이디어의 문장이 매끄러운지보다 어떤 실험이 가설을 지지하거나 반박할지가 출력에 포함되는 점이 중요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.2.3 From an Insight to an Executable Research Idea",
+          "source": "arxiv_html",
+          "excerpt": "2.2.3 From an Insight to an Executable Research Idea Candidate hypotheses are subjected to independent cross-validation before they become research commitments.\nIn the current implementation, three frontier models independently generate proposals and three reviewers assess each candidate, with at least two positive reviews required for the idea to advance.\nThe review focuses on whether the transferred mechanism is technically meaningful, the proposed method remains sufficiently simple to isolate its effect, and the hypothesis can be tested under a realistic experimental protocol. Surviving ideas are subsequently checked against recent research and the target-domain knowledge base.\nA freshness step updates stale models, benchmarks, or references when necessary, while a domain-consistency check ensures substantive use of target-domain knowledge.\nMulti-model generation and independent review provide diversity and cross-checking, while the decomposition across signals, domains, and hypotheses naturally supports parallel multi-agent or swarm-style exploration.\nFinally, AutoResearch conver",
+          "line_start": 452,
+          "line_end": 468,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "의존성을 가진 작업 그래프로 실행한다",
+      "body_ko": "계획은 구현, 예비 평가, 요소 제거 실험, 진단과 검증 같은 작업으로 나뉜다. 작업 그래프는 어떤 작업이 끝나야 다음 작업을 시작할 수 있는지를 나타낸다. 조정자는 선행 조건이 충족된 작업만 실행 대상으로 삼고 독립적인 작업은 동시에 진행할 수 있다. 각 행동 뒤에는 실제 환경의 관찰과 파일이 영속 상태에 추가된다. 중간에 실행이 끊겨도 검증된 진행 상황에서 다시 시작할 수 있으므로 대화 기록을 처음부터 재해석하는 부담을 줄인다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "2.3.1 From a Research Plan to Decomposable Execution",
+          "source": "arxiv_html",
+          "excerpt": "2.3.1 From a Research Plan to Decomposable Execution Research experiments are often naturally decomposable into implementation, pilot evaluation, ablation, diagnosis, and validation tasks with explicit dependencies.\nWe represent a research plan as a task graph 𝒢 p = ( 𝒯 , ℛ ) , \\mathcal{G}_{p}=(\\mathcal{T},\\mathcal{R}), (6) where 𝒯 = τ 1 , … , τ n \\mathcal{T}={\\tau_{1},\\ldots,\\tau_{n}} denotes executable research tasks and ℛ \\mathcal{R} specifies their dependency relations.\nAt execution step k k , the coordinator identifies tasks whose prerequisites have been satisfied, 𝒯 k ready = { τ i ∈ 𝒯 ∣ Pred ⁡ ( τ i ) ⊆ 𝒯 k done } , \\mathcal{T}^{\\mathrm{ready}}_{k}=\\left\\{\\tau_{i}\\in\\mathcal{T}\\mid\\mathrm{Pred}(\\tau_{i})\\subseteq\\mathcal{T}^{\\mathrm{done}}_{k}\\right\\}, (7) and dispatches independent tasks concurrently when their dependencies permit. Each executed action a k a_{k} produces an observation or artifact o k o_{k} from the actual environment and updates the persistent research state, x k + 1 = F ⁡ ( x k , a k , o k ) . x_{k+1}=F(x_{k},a_{k},o_{k}). (8) The state records the evolving",
+          "line_start": 477,
+          "line_end": 518,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "새 문맥에서 오류를 판정한다",
+      "body_ko": "검토자는 구현과 평가 절차가 원래 가설에 맞는지 확인하고 비평자는 관찰이 주장을 뒷받침하기에 충분한지 확인한다. 판단을 맡은 에이전트는 생산자의 추론 경로를 그대로 상속받지 않는다. 가설과 계획, 실험 산출물, 기준을 받아 타당성을 다시 구성한다. 판정이 완전 통과가 아니면 오류를 진단하고 계획이나 구현을 수정하며 필요하면 실험을 다시 실행한다. 예상 밖 결과를 자연스럽게 설명해서 넘기는 대신 다음 행동을 바꾸는 신호로 취급하는 단계다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.2 How Are Errors Detected and Corrections Triggered? AutoResearch deliberately separates implementation from critical evaluation.\nThe reviewer examines whether the implementation and experimental protocol remain faithful to the original hypothesis, while the critic assesses whether the observed evidence is sufficient to support the emerging research claim.\nCrucially, critical evaluation is performed by a fresh-context agent that does not inherit the producer’s reasoning trajectory.\nInstead, it receives only the information required for independent assessment, such as the hypothesis, research plan, experimental artifacts, and evaluation criteria.\nThis design reduces anchoring to earlier decisions and forces the evaluator to reconstruct the validity of the result from the research record itself. Let ℰ k \\mathcal{E}_{k} denote the evidence accumulated by step k k and Γ \\Gamma the corresponding evaluation criteria.\nThe independent evaluator produces v k = V ⁡ ( h , p , ℰ k , Γ ) ∈ 𝖯𝖠𝖲𝖲 , 𝖯𝖠𝖱𝖳𝖨𝖠𝖫 , 𝖥𝖠𝖨𝖫 . v_{k}=V(h,p,\\mathcal{E}_{k},\\Gamma)\\in{\\mathsf{PASS},\\mathsf{PARTIAL},\\mathsf{FA",
+          "line_start": 519,
+          "line_end": 555,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 4
+    },
+    {
+      "title": "증거를 바탕으로 연구를 닫는다",
+      "body_ko": "주장마다 관련된 증거 집합을 지정하고 독립적인 검토를 통과해야 채택한다. 검증된 관찰에 따라 계속 진행하거나 수정하고, 규모를 늘리거나 중단할 수 있다. 종료 기록에는 가설이 지지됐는지 반박됐는지 아직 판단할 수 없는지도 구분한다. 읽기 전용 대시보드는 이러한 상태를 보여주지만 연구 결정을 대신하지 않는다. 이 설계에서 종료는 단순한 작업 시간 만료가 아니라 증거에 의해 설명되는 연구 행동이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "2.3.3 When Does Evidence Support a Research Claim?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.3 When Does Evidence Support a Research Claim? AutoResearch distinguishes an experimental output from admissible research evidence.\nFor an executed action a i a_{i} , we represent an evidence item as e i = ( a i , o i , r i ) , e_{i}=(a_{i},o_{i},r_{i}), (11) where o i o_{i} is the observed environment output and r i r_{i} denotes the corresponding persistent artifact, such as an evaluation record, log, checkpoint, or result file.\nFor a research claim c c , the system identifies the relevant evidence subset ℰ c ⊆ ℰ \\mathcal{E}_{c}\\subseteq\\mathcal{E} and requires independent verification before the claim is accepted, Accept ⁡ ( c ) ⇒ V ⁡ ( c , ℰ c , Γ c ) = 𝖯𝖠𝖲𝖲 . \\operatorname{Accept}(c)\\Rightarrow V(c,\\mathcal{E}_{c},\\Gamma_{c})=\\mathsf{PASS}. (12) In this sense, execution produces observations, while verification determines whether those observations constitute sufficient evidence for a claim. Evidence also determines how the research process proceeds.\nDepending on the current result, AutoResearch may Continue , Revise , Scale , or Stop ; termination may record a supported, fa",
+          "line_start": 556,
+          "line_end": 595,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "order": 5
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "연구 문맥",
+      "description_ko": "새 신호와 축적된 분야 지식을 정리한다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "가설과 계획",
+      "description_ko": "기전 이전 가능성을 검토하고 시험 가능한 계획을 만든다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "실험 실행",
+      "description_ko": "의존성이 충족된 작업을 수행하고 실제 산출물을 저장한다."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "독립 검증",
+      "description_ko": "구현 충실도와 주장에 필요한 증거를 별도로 점검한다."
+    },
+    {
+      "node_id": "4",
+      "label_ko": "연구 결정",
+      "description_ko": "검증 결과에 따라 계속·수정·확장·중단을 선택한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "가설과 계획"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "실험 실행"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "독립 검증"
+    },
+    {
+      "source_id": "3",
+      "target_id": "4",
+      "label_ko": "연구 결정"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "세 사례는 서로 다른 질문에 답한다",
+      "body_ko": "검색 실험은 생성된 아이디어를 단계적으로 구현했을 때 개선이 관찰되는지 확인한다. 행렬 곱셈 실험은 빠른 수치가 나왔어도 측정이 불안정하면 이를 거절하고 원인을 찾는지 확인한다. 벤치마크 기계학습 사례는 목표 달성 정도와 개선 추세에 따라 확장, 수정, 중단을 선택하는지 확인한다. 이 세 결과는 서로 다른 능력의 사례이며 하나의 공통 성능 점수로 합쳐져 있지 않다. 특히 문제 사건 수는 해당 감사 절차로 확인한 오류의 개수이지 모든 잠재적 오류의 발생 확률이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.1 Evaluation Setup and Comparison Systems",
+          "source": "arxiv_html",
+          "excerpt": "3.1 Evaluation Setup and Comparison Systems We evaluate AutoResearch in three representative scenarios commonly encountered in research practice: open-ended method exploration , systems optimization with explicit measurable constraints , and benchmark-driven machine learning .\nThese settings respectively examine whether the system can develop a research idea into measurable progress, detect and correct unreliable experimental outcomes, and make evidence-conditioned decisions about whether a research direction should continue, be revised, or terminate. For the comparative settings, we consider four representative autonomous research systems: The AI Scientist [ 6 ] , Agent Laboratory [ 10 ] , R&D-Agent [ 15 ] , and AutoResearchClaw [ 5 ] .\nTogether, they cover several major paradigms of autonomous research, including end-to-end scientific workflows, execution from human-provided research ideas, iterative research–development cycles driven by experimental feedback, and recent multi-agent systems with failure recovery and result verification.\nFor each comparative scenario, all systems re",
+          "line_start": 599,
+          "line_end": 613,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 14,
+          "section_title": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress?",
+          "source": "arxiv_html",
+          "excerpt": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress? We first evaluate whether an idea produced by AutoResearch can be translated into a concrete method and yield measurable progress under controlled experimentation.\nWe consider bidirectional image–text retrieval on the Remote Sensing Image Captioning Dataset (RSICD) [ 7 ] , where performance is measured by mean Recall (mR) across both retrieval directions.\nThe research objective is to examine whether combining global image–text understanding with progressively finer local grounding can improve retrieval quality. Figure 2 : Evaluation on RSICD.\n(a) The Idea Forge-generated method is introduced stage by stage under a fixed evaluation protocol, improving mR from 32.84 32.84 to 34.69 34.69 ( + 1.85 +1.85 ).\n(b) AutoResearch records 5 5 audit-confirmed issue events, the fewest among the autonomous research systems compared. Idea Forge produces and cross-validates a staged hypothesis consisting of three components: stronger global image–text alignment, text-guided local feature aggregation, and explicit entity–position asso",
+          "line_start": 614,
+          "line_end": 641,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 15,
+          "section_title": "3.3 Can AutoResearch Detect and Correct an Unreliable Result?",
+          "source": "arxiv_html",
+          "excerpt": "3.3 Can AutoResearch Detect and Correct an Unreliable Result? We next evaluate whether AutoResearch can detect when an apparently successful experiment is not yet sufficiently supported by evidence.\nWe use a classical matrix-multiplication task with an explicit experimental contract: a 1024 × 1024 1024\\times 1024 FP32 multiplication must complete within 200 ​ ms 200\\,\\mathrm{ms} , remain within a relative error of 10 − 5 10^{-5} against two numerical references, and achieve a run-to-run coefficient of variation below 20 % 20\\% over ten wall-clock trials.\nBecause both correctness and measurement stability are directly verifiable, this setting isolates whether the system accepts a favorable number too early or continues to interrogate the evidence. Figure 3 : Validation of a 1024 × 1024 1024\\times 1024 FP32 matrix-multiplication experiment.\n(a) AutoResearch rejects an unstable pilot, diagnoses a timing error, and establishes a corrected 3.4 ​ ms 3.4\\,\\mathrm{ms} baseline after rerunning the experiment.\n(b) AutoResearch records 4 4 audit-confirmed issue events, the fewest among the five",
+          "line_start": 642,
+          "line_end": 670,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop?",
+          "source": "arxiv_html",
+          "excerpt": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop? Finally, we examine whether AutoResearch can use experimental evidence to determine how a research direction should proceed, rather than treating continued experimentation as the default.\nWe consider three benchmark-driven machine-learning tasks: Titanic [ 1 ] , House Prices [ 2 , 9 ] , and Disaster Tweets [ 4 ] .\nFor each task, AutoResearch starts from a low-cost baseline, iteratively evaluates concrete modifications, and compares the observed progress against a predefined target. Figure 4 : Experimental progress and evidence-conditioned decisions across three Kaggle tasks.\nTitanic exceeds its target and supports scale-up, House Prices approaches its target and motivates further revision, while Disaster Tweets exhibits diminishing gains below its target and is terminated with the negative result retained. Figure 4 shows three distinct research trajectories.\nOn Titanic, feature expansion improves five-fold cross-validation accuracy from 0.822 0.822 to 0.843 0.843 , exceeding the target of 0.830 0.830 and supporting furthe",
+          "line_start": 671,
+          "line_end": 698,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "RSICD 양방향 검색",
+      "reported_value": "32.84 → 34.69",
+      "condition_ko": "동일 평가 절차에서 제안한 구성 요소를 순차적으로 추가한 비교다.",
+      "meaning_ko": "최종 수치 상승은 관찰됐지만 모든 구성 요소 조합에 대한 인과 분해 실험을 뜻하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress?",
+          "source": "arxiv_html",
+          "excerpt": "mR increases from 32.84 32.84 for the baseline to 33.89 33.89 , 34.04 34.04 , and finally 34.69 34.69 , yielding a total improvement of + 1.85 +1.85 mR.",
+          "line_start": 614,
+          "line_end": 641,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "label": "검색 연구 감사 문제 사건",
+      "reported_value": "5 / 11 / 15 / 18 / 27",
+      "condition_ko": "같은 과제 계약 아래 생성된 연구 산출물에 대한 저자의 감사 결과다.",
+      "meaning_ko": "관찰된 문제 건수가 적다는 의미이며 미검출 오류나 다른 과제의 오류율까지 보장하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress?",
+          "source": "arxiv_html",
+          "excerpt": "AutoResearch records 5 5 confirmed issue events, compared with 11 11 for R&D-Agent, 15 15 for AutoResearchClaw, 18 18 for Agent Laboratory, and 27 27 for The AI Scientist.",
+          "line_start": 614,
+          "line_end": 641,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "label": "주택 가격 회귀",
+      "reported_value": "0.2008 → 0.1251",
+      "condition_ko": "낮을수록 좋은 로그 오차 지표와 사전 목표를 비교했다.",
+      "meaning_ko": "개선과 목표 충족을 구분해 현 상태를 성공으로 승인하지 않고 수정을 선택한 사례다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop?",
+          "source": "arxiv_html",
+          "excerpt": "On House Prices, successive changes reduce RMSLE from 0.2008 0.2008 to 0.1251 0.1251 , approaching but not yet reaching the target of 0.120 0.120 ; the remaining gap motivates continued revision rather than acceptance of the current solution.",
+          "line_start": 671,
+          "line_end": 698,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "연구 결과의 신뢰성 평가",
+      "prior_approach_ko": "최종 과제 성능만 읽으면 측정이나 구현 오류를 놓칠 수 있다.",
+      "proposed_approach_ko": "동일 실험 계약에서 과제 성능과 감사로 확인된 문제 사건을 함께 보고한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.1 Evaluation Setup and Comparison Systems",
+          "source": "arxiv_html",
+          "excerpt": "3.1 Evaluation Setup and Comparison Systems We evaluate AutoResearch in three representative scenarios commonly encountered in research practice: open-ended method exploration , systems optimization with explicit measurable constraints , and benchmark-driven machine learning .\nThese settings respectively examine whether the system can develop a research idea into measurable progress, detect and correct unreliable experimental outcomes, and make evidence-conditioned decisions about whether a research direction should continue, be revised, or terminate. For the comparative settings, we consider four representative autonomous research systems: The AI Scientist [ 6 ] , Agent Laboratory [ 10 ] , R&D-Agent [ 15 ] , and AutoResearchClaw [ 5 ] .\nTogether, they cover several major paradigms of autonomous research, including end-to-end scientific workflows, execution from human-provided research ideas, iterative research–development cycles driven by experimental feedback, and recent multi-agent systems with failure recovery and result verification.\nFor each comparative scenario, all systems re",
+          "line_start": 599,
+          "line_end": 613,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자의 결론",
+    "body_ko": "저자들은 자율 연구를 아이디어 생성과 실행의 결합으로 정식화하고, 각 단계에 적합한 근거를 요구하는 것이 핵심이라고 결론짓는다. 제시한 사례는 아이디어의 측정 가능한 발전, 믿기 어려운 실험 결과의 수정, 근거에 따른 다음 연구 행동을 보여준다는 주장이다. 따라서 연구 시스템의 평가에는 자동화한 업무의 양 외에 연구 절차의 타당성도 포함돼야 한다. 제목의 환각 제거라는 표현은 이러한 운영 원칙을 요약하지만 모든 오류가 사라진다는 보편적 보증으로 제시된 것은 아니다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 18,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "5 Conclusion AutoResearch formulates autonomous research as a two-stage process of Idea Generation and Idea Execution .\nIt grounds research ideas in evolving signals and domain knowledge, and grounds research conclusions in experimental evidence obtained through iterative execution and independent verification.\nAcross three representative research scenarios, AutoResearch demonstrates measurable idea development, correction of unreliable experimental results, and evidence-conditioned research decisions.\nThese results suggest that autonomous research should be evaluated not only by how much of the workflow is automated, but by whether the resulting research process remains grounded from idea formation to experimental conclusion.\nAutoResearch operationalizes this principle as Insight In, Hallucination Out .",
+        "line_start": 732,
+        "line_end": 742,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex 해석 — 에이전트 도구 서버에 주는 시사점",
+    "body_ko": "이 저장소의 맥락에서는 역할 이름보다 상태와 증거의 경계를 구현하는 것이 더 직접적인 시사점이다. 실행 도구가 실제 종료 코드와 로그를 반환하고 분석 결과가 원문과 해시에 묶여 있다면 검토자가 생산자의 설명을 그대로 믿지 않고 확인할 수 있다. 다만 그러한 파일 검증만으로 과학적 인과관계가 자동 검증되지는 않는다. 원문 인용의 존재를 확인하는 일과 그 인용이 해석을 충분히 지지하는지 판단하는 일을 구분해야 한다. 이는 논문의 구조에서 도출한 적용 해석이며 저자가 이 프로젝트를 평가했다는 뜻은 아니다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 9,
+        "section_title": "2.3.1 From a Research Plan to Decomposable Execution",
+        "source": "arxiv_html",
+        "excerpt": "2.3.1 From a Research Plan to Decomposable Execution Research experiments are often naturally decomposable into implementation, pilot evaluation, ablation, diagnosis, and validation tasks with explicit dependencies.\nWe represent a research plan as a task graph 𝒢 p = ( 𝒯 , ℛ ) , \\mathcal{G}_{p}=(\\mathcal{T},\\mathcal{R}), (6) where 𝒯 = τ 1 , … , τ n \\mathcal{T}={\\tau_{1},\\ldots,\\tau_{n}} denotes executable research tasks and ℛ \\mathcal{R} specifies their dependency relations.\nAt execution step k k , the coordinator identifies tasks whose prerequisites have been satisfied, 𝒯 k ready = { τ i ∈ 𝒯 ∣ Pred ⁡ ( τ i ) ⊆ 𝒯 k done } , \\mathcal{T}^{\\mathrm{ready}}_{k}=\\left\\{\\tau_{i}\\in\\mathcal{T}\\mid\\mathrm{Pred}(\\tau_{i})\\subseteq\\mathcal{T}^{\\mathrm{done}}_{k}\\right\\}, (7) and dispatches independent tasks concurrently when their dependencies permit. Each executed action a k a_{k} produces an observation or artifact o k o_{k} from the actual environment and updates the persistent research state, x k + 1 = F ⁡ ( x k , a k , o k ) . x_{k+1}=F(x_{k},a_{k},o_{k}). (8) The state records the evolving",
+        "line_start": 477,
+        "line_end": 518,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 10,
+        "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+        "source": "arxiv_html",
+        "excerpt": "2.3.2 How Are Errors Detected and Corrections Triggered? AutoResearch deliberately separates implementation from critical evaluation.\nThe reviewer examines whether the implementation and experimental protocol remain faithful to the original hypothesis, while the critic assesses whether the observed evidence is sufficient to support the emerging research claim.\nCrucially, critical evaluation is performed by a fresh-context agent that does not inherit the producer’s reasoning trajectory.\nInstead, it receives only the information required for independent assessment, such as the hypothesis, research plan, experimental artifacts, and evaluation criteria.\nThis design reduces anchoring to earlier decisions and forces the evaluator to reconstruct the validity of the result from the research record itself. Let ℰ k \\mathcal{E}_{k} denote the evidence accumulated by step k k and Γ \\Gamma the corresponding evaluation criteria.\nThe independent evaluator produces v k = V ⁡ ( h , p , ℰ k , Γ ) ∈ 𝖯𝖠𝖲𝖲 , 𝖯𝖠𝖱𝖳𝖨𝖠𝖫 , 𝖥𝖠𝖨𝖫 . v_{k}=V(h,p,\\mathcal{E}_{k},\\Gamma)\\in{\\mathsf{PASS},\\mathsf{PARTIAL},\\mathsf{FA",
+        "line_start": 519,
+        "line_end": 555,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 11,
+        "section_title": "2.3.3 When Does Evidence Support a Research Claim?",
+        "source": "arxiv_html",
+        "excerpt": "2.3.3 When Does Evidence Support a Research Claim? AutoResearch distinguishes an experimental output from admissible research evidence.\nFor an executed action a i a_{i} , we represent an evidence item as e i = ( a i , o i , r i ) , e_{i}=(a_{i},o_{i},r_{i}), (11) where o i o_{i} is the observed environment output and r i r_{i} denotes the corresponding persistent artifact, such as an evaluation record, log, checkpoint, or result file.\nFor a research claim c c , the system identifies the relevant evidence subset ℰ c ⊆ ℰ \\mathcal{E}_{c}\\subseteq\\mathcal{E} and requires independent verification before the claim is accepted, Accept ⁡ ( c ) ⇒ V ⁡ ( c , ℰ c , Γ c ) = 𝖯𝖠𝖲𝖲 . \\operatorname{Accept}(c)\\Rightarrow V(c,\\mathcal{E}_{c},\\Gamma_{c})=\\mathsf{PASS}. (12) In this sense, execution produces observations, while verification determines whether those observations constitute sufficient evidence for a claim. Evidence also determines how the research process proceeds.\nDepending on the current result, AutoResearch may Continue , Revise , Scale , or Stop ; termination may record a supported, fa",
+        "line_start": 556,
+        "line_end": 595,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "신호와 검토 기준의 품질이 남는 병목",
+      "body_ko": "시스템이 접하는 연구 신호와 분야 지식이 편향돼 있으면 독립 생성기들도 같은 좁은 문제 공간을 탐색할 수 있다. 또한 명시적인 판정 기준을 만들기 어려운 연구에서는 통과 판정 자체를 정의하기 어렵다. 저자들은 현재 시스템이 이 세 요소에 의존함을 인정하며 검증된 결과를 다음 지식 상태에 되먹임하는 지속 연구 절차를 향후 방향으로 제시한다. 그러므로 장기간 스스로 개선하는 연구 시스템이 이미 완성됐다고 읽기보다, 현재 절차와 다음 단계의 구상을 구분해서 이해해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4 Discussion and Future Work",
+          "source": "arxiv_html",
+          "excerpt": "The current system still depends on the coverage of external signals, the quality of accumulated domain knowledge, and the availability of explicit experimental criteria for verification.",
+          "line_start": 699,
+          "line_end": 731,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "문제 정식화 — 수식은 검증 조건을 표현한다",
+      "body_ko": "연구 문맥은 축적된 지식과 새 신호로 구성되고, 생성 단계는 이를 가설과 계획으로 바꾼다. 실행 단계는 행동과 관찰을 받아 연구 상태를 갱신한다. 결론 승인에 대응하는 근거가 있어야 한다는 조건은 시스템이 지켜야 할 규칙이지 그 규칙이 모든 환경에서 충족된다는 수학적 증명은 아니다. 이 구분을 놓치면 설계 목표를 실제 보장으로 오해하게 된다. 해당 절을 읽을 때는 기호를 외우기보다 각 입력과 출력이 어떤 파일이나 판정에 대응하는지 살피는 것이 유용하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Problem Formulation",
+          "source": "arxiv_html",
+          "excerpt": "2.1 Problem Formulation Let 𝒟 \\mathcal{D} denote a target research domain, and let the research context available at time t t be 𝒞 t = ( 𝒦 t , 𝒮 t ) , \\mathcal{C}_{t}=\\left(\\mathcal{K}_{t},\\mathcal{S}_{t}\\right), (1) where 𝒦 t \\mathcal{K}_{t} represents accumulated domain knowledge and 𝒮 t \\mathcal{S}_{t} represents newly observed signals from the evolving research landscape. Idea Generation seeks a mapping G idea : ( 𝒞 t , 𝒟 ) → ( h , p ) , G_{\\mathrm{idea}}:\\left(\\mathcal{C}_{t},\\mathcal{D}\\right)\\rightarrow(h,p), (2) where h h is a research hypothesis and p p is an executable research plan.\nWe consider an idea grounded when its motivation is traceable to the available research context, its connection to the target domain is supported by a meaningful mechanism rather than superficial association, and its central hypothesis can be empirically tested.\nThis grounding requirement defines the role of insight : the system should identify not only what appears novel, but why a research direction is worth pursuing. Idea Execution is formulated as a stateful process initialized from ( h , p",
+          "line_start": 343,
+          "line_end": 405,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2.1 Problem Formulation",
+      "display_title_ko": "문제 정식화 — 수식은 검증 조건을 표현한다"
+    },
+    {
+      "title": "연구 문맥 — 수집량보다 선별과 갱신",
+      "body_ko": "외부 신호는 학술 논문에 한정되지 않고 개발 저장소와 기술 커뮤니티까지 포함한다. 저자들은 출처마다 유익함이 같지 않다고 보고 꾸준히 좋은 기술을 선별하는 관찰자의 판단을 사전 정보로 이용한다. 이후 중복 제거와 모델 기반 선별을 거쳐 분야 지식과 결합한다. 이 절은 발견 단계의 입력이 고정된 논문 묶음이 아니라 계속 바뀌는 정보 흐름임을 설명한다. 다만 좋은 출처를 고르는 기준 자체가 연구자의 관점에 영향을 받을 수 있다는 점은 별도의 검토 대상이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.2.1 Building an Evolving Research Context",
+          "source": "arxiv_html",
+          "excerpt": "2.2.1 Building an Evolving Research Context AutoResearch maintains two complementary sources of context: newly emerging research signals and accumulated domain knowledge.\nExternal signals are continuously collected from research communities, papers, repositories, and technical media, including fast-moving social platforms such as X and Xiaohongshu.\nImportantly, AutoResearch does not treat all sources as equally informative.\nResearchers, practitioners, and technical creators with consistently strong curatorial judgment often surface promising methods, engineering observations, and cross-domain connections earlier than conventional literature search, providing a useful source-level prior for downstream idea discovery.\nThe system therefore combines source-aware quality priors with normalization, deduplication, and model-based screening to retain signals with substantive technical content.\nIn parallel, a curated domain knowledge base summarizes what is already known in the target research area.\nTogether, the two sources capture both what the field already knows and what high-quality obse",
+          "line_start": 415,
+          "line_end": 427,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "2.2.1 Building an Evolving Research Context",
+      "display_title_ko": "연구 문맥 — 수집량보다 선별과 갱신"
+    },
+    {
+      "title": "기전 이전 — 대응 없음도 정상 출력",
+      "body_ko": "기전은 어떤 방법이 왜 작동하는지 설명하는 관계나 원리를 가리킨다. 생성기는 원래 환경에서의 성능 향상 자체보다 그 이유가 새 분야의 미해결 문제에도 적용될지 묻는다. 유효한 연결이 없으면 제안을 만들지 않을 수 있다. 이는 모든 소식에서 억지로 아이디어를 뽑아내는 압력을 줄이는 장치다. 이 절의 핵심 출력은 새 용어의 조합이 아니라 시험 가능한 기술적 연결이며, 거절할 수 있는 분기까지 포함해 생성 절차를 이해해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.2 From Research Signals to Transferable Insights",
+          "source": "arxiv_html",
+          "excerpt": "2.2.2 From Research Signals to Transferable Insights A research seed is useful only when it contains more than a topic or a reported improvement.\nAutoResearch instead seeks an identifiable mechanistic insight , namely a method, observation, or relation whose technical rationale can be separated from its original setting and examined in another research context.\nThis criterion biases the system toward signals that suggest why something works, rather than signals that merely report that it works. Given a selected seed s s and a target domain d d , AutoResearch formulates idea generation as a mechanism-transfer problem, ℋ ⁡ ( s , d ) = { G m ! ​ ( s , 𝒦 ( d ) ) } m = 1 M , \\mathcal{H}(s,d)=\\left\\{G_{m}!\\left(s,\\mathcal{K}^{(d)}\\right)\\right\\}_{m=1}^{M}, (5) where G m G_{m} denotes an independent generator and ℋ ⁡ ( s , d ) \\mathcal{H}(s,d) is the resulting set of candidate hypotheses.\nEach generator is asked to determine whether the mechanism represented by s s can address an unresolved problem in d d , rather than simply combining terminology from the two contexts.\nA generator may reje",
+          "line_start": 428,
+          "line_end": 451,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "2.2.2 From Research Signals to Transferable Insights",
+      "display_title_ko": "기전 이전 — 대응 없음도 정상 출력"
+    },
+    {
+      "title": "독립 검토 — 구현 충실도와 증거 충분성",
+      "body_ko": "검토자는 코드와 실험 계약이 의도했던 가설을 구현하는지 확인한다. 비평자는 결과 파일을 보고 결론에 필요한 증거가 충분한지 묻는다. 두 역할은 서로 다른 실패를 찾는다. 코드가 정확해도 실험 설계가 결론을 지지하지 못할 수 있고, 유망한 설계여도 구현 오류 때문에 측정이 무효일 수 있다. 새 문맥에서 이 판단을 수행하도록 한 이유는 생산자가 이미 만든 설명에 판단이 끌려가는 것을 줄이기 위해서다. 실패는 후속 진단으로 연결된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.2 How Are Errors Detected and Corrections Triggered? AutoResearch deliberately separates implementation from critical evaluation.\nThe reviewer examines whether the implementation and experimental protocol remain faithful to the original hypothesis, while the critic assesses whether the observed evidence is sufficient to support the emerging research claim.\nCrucially, critical evaluation is performed by a fresh-context agent that does not inherit the producer’s reasoning trajectory.\nInstead, it receives only the information required for independent assessment, such as the hypothesis, research plan, experimental artifacts, and evaluation criteria.\nThis design reduces anchoring to earlier decisions and forces the evaluator to reconstruct the validity of the result from the research record itself. Let ℰ k \\mathcal{E}_{k} denote the evidence accumulated by step k k and Γ \\Gamma the corresponding evaluation criteria.\nThe independent evaluator produces v k = V ⁡ ( h , p , ℰ k , Γ ) ∈ 𝖯𝖠𝖲𝖲 , 𝖯𝖠𝖱𝖳𝖨𝖠𝖫 , 𝖥𝖠𝖨𝖫 . v_{k}=V(h,p,\\mathcal{E}_{k},\\Gamma)\\in{\\mathsf{PASS},\\mathsf{PARTIAL},\\mathsf{FA",
+          "line_start": 519,
+          "line_end": 555,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 10,
+      "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+      "display_title_ko": "독립 검토 — 구현 충실도와 증거 충분성"
+    },
+    {
+      "title": "검색 실험 — 단계별 개선의 의미",
+      "body_ko": "원격 탐사 영상과 설명 문장을 양방향으로 검색하는 과제에서 전역 정렬, 문장에 따른 지역 특징 집계, 개체와 위치 연결을 순서대로 추가한다. 평균 Recall의 단계별 향상은 제안된 아이디어가 분해 가능한 실험으로 연결됐다는 근거다. 하지만 추가 순서를 바꾸는 모든 조합 실험을 대신하지는 않으므로 각 요소의 독립적 기여를 완전히 분리했다고 해석할 수는 없다. 이 절에서는 최종 점수뿐 아니라 같은 프로토콜을 유지하며 중간 결과를 확인한 절차를 함께 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress?",
+          "source": "arxiv_html",
+          "excerpt": "mR increases from 32.84 32.84 for the baseline to 33.89 33.89 , 34.04 34.04 , and finally 34.69 34.69 , yielding a total improvement of + 1.85 +1.85 mR.",
+          "line_start": 614,
+          "line_end": 641,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 14,
+      "section_title": "3.2 Can AutoResearch Turn a Research Idea into Measurable Progress?",
+      "display_title_ko": "검색 실험 — 단계별 개선의 의미"
+    },
+    {
+      "title": "시간 측정 — 빠른 결과를 거절한 사례",
+      "body_ko": "행렬 곱셈 예비 실험은 속도와 수치 정확도 기준을 충족했으나 반복 측정의 안정성 기준을 통과하지 못했다. 진단 결과 다중 스레드 수치 라이브러리의 처리 시간을 실제 경과 시간과 혼동한 문제가 드러났다. 이 사례에서 개선은 더 빠른 알고리즘을 발명한 데 있지 않고 측정의 의미를 수정해 믿을 수 있는 기준선을 세운 데 있다. 독자는 성능 수치 옆에 무엇을 언제부터 언제까지 측정했는지, 반복 간 변동을 어떻게 판단했는지를 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "3.3 Can AutoResearch Detect and Correct an Unreliable Result?",
+          "source": "arxiv_html",
+          "excerpt": "The subsequent analysis localized the inconsistency to a timing error: CPU time under multi-threaded BLAS was being conflated with elapsed wall-clock time.",
+          "line_start": 642,
+          "line_end": 670,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 15,
+      "section_title": "3.3 Can AutoResearch Detect and Correct an Unreliable Result?",
+      "display_title_ko": "시간 측정 — 빠른 결과를 거절한 사례"
+    },
+    {
+      "title": "벤치마크 의사결정 — 종료도 연구 결과",
+      "body_ko": "타이타닉 과제는 목표를 넘어서 확장할 근거를 만들고, 주택 가격 과제는 목표에 가까워졌지만 도달하지 못해 수정을 이어간다. 재난 문장 분류 과제는 성능이 개선됐어도 목표 아래에서 개선 폭이 작아져 중단한다. 같은 시스템이 모든 방향을 성공으로 끝내지 않는다는 점이 이 비교의 중심이다. 다만 목표값의 선택과 중단 판단이 달라지면 다른 결과가 나올 수 있으므로 이 사례를 보편적인 최적 연구 예산 배분 알고리즘으로 볼 수는 없다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop?",
+          "source": "arxiv_html",
+          "excerpt": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop? Finally, we examine whether AutoResearch can use experimental evidence to determine how a research direction should proceed, rather than treating continued experimentation as the default.\nWe consider three benchmark-driven machine-learning tasks: Titanic [ 1 ] , House Prices [ 2 , 9 ] , and Disaster Tweets [ 4 ] .\nFor each task, AutoResearch starts from a low-cost baseline, iteratively evaluates concrete modifications, and compares the observed progress against a predefined target. Figure 4 : Experimental progress and evidence-conditioned decisions across three Kaggle tasks.\nTitanic exceeds its target and supports scale-up, House Prices approaches its target and motivates further revision, while Disaster Tweets exhibits diminishing gains below its target and is terminated with the negative result retained. Figure 4 shows three distinct research trajectories.\nOn Titanic, feature expansion improves five-fold cross-validation accuracy from 0.822 0.822 to 0.843 0.843 , exceeding the target of 0.830 0.830 and supporting furthe",
+          "line_start": 671,
+          "line_end": 698,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 16,
+      "section_title": "3.4 Can AutoResearch Decide When to Continue, Revise, or Stop?",
+      "display_title_ko": "벤치마크 의사결정 — 종료도 연구 결과"
+    },
+    {
+      "title": "논의 — 한 주 운영과 지속 학습 구상",
+      "body_ko": "논의 절은 넓게 후보를 만들고 점점 엄격하게 선별한 운영 사례를 제시한 뒤, 검증된 결과를 분야 지식에 다시 반영하는 방향으로 넘어간다. 현재의 실행 이력을 저장하는 기능과 그 결과로 미래의 연구 지식이 체계적으로 개선되는 기능은 다르다. 전자는 재개와 감사에 필요한 기반이고 후자는 별도의 지식 갱신 과정이 필요하다. 논문을 구현에 활용할 때도 먼저 증거 보존과 재실행을 안정화한 다음 자동 지식 갱신의 충돌 처리와 품질 기준을 설계하는 순서가 합리적이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4 Discussion and Future Work",
+          "source": "arxiv_html",
+          "excerpt": "The next step is to turn individual research runs into a continuously evolving research process.",
+          "line_start": 699,
+          "line_end": 731,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "section_order": 17,
+      "section_title": "4 Discussion and Future Work",
+      "display_title_ko": "논의 — 한 주 운영과 지속 학습 구상"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "기전",
+      "explanation_ko": "단순한 상관관계나 성능 수치보다 방법이 작동하는 이유를 설명하는 과정 또는 관계다. 다른 분야에 옮길 수 있는지 판단하려면 입력 조건과 효과가 발생하는 경로를 함께 살펴야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "요소 제거 실험",
+      "explanation_ko": "전체 시스템에서 특정 요소를 빼거나 바꾸어 결과가 얼마나 달라지는지 확인하는 비교다. 다른 조건을 유지하지 않으면 여러 변화의 효과가 섞여 특정 요소의 기여를 판단하기 어렵다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "평균 Recall",
+      "explanation_ko": "관련 항목을 정해진 검색 순위 안에서 얼마나 찾았는지를 나타내는 재현율을 여러 조건에 걸쳐 평균한 지표다. 정확한 평균 방식과 검색 방향을 함께 확인해야 서로 다른 연구의 수치를 비교할 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "새 문맥 검토자의 한계",
+      "answer_ko": "아니다. 생산자의 설명에 끌리는 위험을 줄이는 장치지만 모델 간 공유 편향과 잘못된 평가 기준까지 제거하지는 않는다."
+    },
+    {
+      "question_ko": "부정적 결과를 보존해야 하는 이유",
+      "answer_ko": "목표 미달과 개선 정체도 다음 연구 예산을 어디에 쓸지 판단하는 증거이기 때문이다. 실행 실패와 가설의 부정적 검증을 구분해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "evidence-grounded-autonomous-research",
+      "name": "Evidence-grounded autonomous research",
+      "reason_ko": "AutoResearch가 실행 산출물과 독립 검증을 통해 결론을 승인하는 절차를 이해한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "원 논문 실험을 독립 재현하지 않았다.",
+    "감사에서 검출하지 못한 오류율은 확인되지 않았다.",
+    "지속적인 지식 갱신은 논의된 향후 방향과 현재 구현을 구분해야 한다."
+  ]
+}

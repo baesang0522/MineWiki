@@ -1,0 +1,265 @@
+{
+  "stable_id": "arxiv:2611.34821",
+  "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+  "problem": "반복형 MoE 개선의 원인 분리",
+  "method": "자원 예산을 맞춘 비반복 대조군",
+  "components": [
+    "mixture of experts",
+    "residual scaling"
+  ],
+  "datasets": [],
+  "metrics": [
+    "test bits per byte"
+  ],
+  "conclusions": [
+    "검토한 예산에서는 구조와 최적화가 대부분의 이득을 설명한다."
+  ],
+  "limitations": [
+    "고정 방문·단일 데이터셋·제한된 규모"
+  ],
+  "concept_ids": [
+    "budget-matched-non-revisit-moe-control"
+  ],
+  "referenced_dois": [
+    "10.1007/bf00353874",
+    "10.1090/s0002-9939-04-07800-1",
+    "10.48550/arxiv.2605.09165",
+    "10.48550/arxiv.2606.04438",
+    "10.48550/arxiv.2607.16051"
+  ],
+  "referenced_arxiv_ids": [
+    "1707.05589",
+    "1711.05101",
+    "1807.03819",
+    "1909.11942",
+    "2001.08361",
+    "2011.14522",
+    "2203.03466",
+    "2307.06440",
+    "2309.16620",
+    "2310.02244",
+    "2310.17813",
+    "2405.16039",
+    "2406.11794",
+    "2407.05872",
+    "2407.17465",
+    "2409.20325",
+    "2410.06511",
+    "2410.20672",
+    "2412.19437",
+    "2501.12370",
+    "2502.05171",
+    "2502.16982",
+    "2505.09388",
+    "2507.10524",
+    "2509.02046",
+    "2510.25741",
+    "2601.21582",
+    "2604.12946",
+    "2604.21106",
+    "2605.09165",
+    "2606.16825",
+    "2606.18524",
+    "2607.16051",
+    "2609.01343",
+    "2609.19107",
+    "2609.35751",
+    "2609.40316",
+    "2610.01153",
+    "2610.06833",
+    "2610.12582",
+    "2610.19975",
+    "2610.23036",
+    "2610.27598"
+  ],
+  "evidence_locations": [
+    "Abstract (8-17)",
+    "\\nostruts 2.1\\nostruts The looped recipe (42-55)",
+    "\\nostruts 2.2\\nostruts A non-revisit control (56-61)",
+    "\\nostruts 2.4\\nostruts Training and how to read a difference (66-75)",
+    "\\nostruts 3\\nostruts Revisit at matched budgets (76-93)",
+    "\\nostruts 4\\nostruts Residual scaling as an optimizer setting (94-113)",
+    "\\nostruts 5\\nostruts Trading experts for depth (114-129)",
+    "\\nostruts 9\\nostruts Discussion (166-183)"
+  ],
+  "published_date": "2026-11-25",
+  "doi": null,
+  "arxiv_id": "2611.34821",
+  "tasks": [
+    "language modeling"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2611.34821-0a1c3a9733/paper-analysis.json",
+  "html_path": "reports/2026-W48/papers/arxiv-2611.34821-0a1c3a9733.html",
+  "source_analysis_sha256": "3450c8c5c180a193a8de59ac8b99fd6e489112f93e93e3343459c08379772dfb",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "언어 모델 통제 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 6,
+        "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+        "source": "huggingface_markdown",
+        "excerpt": "The main setting uses 1.3B stored parameters (0.2B active) and 5B tokens.",
+        "line_start": 66,
+        "line_end": 75,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+        "source": "huggingface_markdown",
+        "excerpt": "They differ in whether middle layers share parameters.",
+        "line_start": 56,
+        "line_end": 61,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 8,
+        "section_title": "\\nostruts 4\\nostruts Residual scaling as an optimizer setting",
+        "source": "huggingface_markdown",
+        "excerpt": "Residual scaling changes how the scaled output projections are trained, not what the model can represent.",
+        "line_start": 94,
+        "line_end": 113,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 7,
+        "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+        "source": "huggingface_markdown",
+        "excerpt": "The non-revisit control’s three-seed mean loss is lower by 0.7 mBPB under AdamW and 0.6 under Muon",
+        "line_start": 76,
+        "line_end": 93,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 7,
+        "section_title": "\\nostruts 3\\nostruts Revisit at matched budgets",
+        "source": "huggingface_markdown",
+        "excerpt": "The recipe’s gain comes from the shape change and, under AdamW, residual scaling.",
+        "line_start": 76,
+        "line_end": 93,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 9,
+        "section_title": "\\nostruts 5\\nostruts Trading experts for depth",
+        "source": "huggingface_markdown",
+        "excerpt": "The deeper control gains 10.4 mBPB over MoE-12, 90.2% of the visit’s gain",
+        "line_start": 114,
+        "line_end": 129,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 16,
+        "section_title": "\\nostruts 9\\nostruts Discussion",
+        "source": "huggingface_markdown",
+        "excerpt": "Our conclusions hold for MoEs with a fixed visit count. We train from scratch on one dataset and compare models by test loss.",
+        "line_start": 166,
+        "line_end": 183,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 16,
+        "section_title": "\\nostruts 9\\nostruts Discussion",
+        "source": "huggingface_markdown",
+        "excerpt": "Whether parameter revisit helps at larger scales remains open.",
+        "line_start": 166,
+        "line_end": 183,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "what does parameter revisit itself buy?",
+        "line_start": 8,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 4,
+        "section_title": "\\nostruts 2.2\\nostruts A non-revisit control",
+        "source": "huggingface_markdown",
+        "excerpt": "They differ in whether middle layers share parameters.",
+        "line_start": 56,
+        "line_end": 61,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 3,
+        "section_title": "\\nostruts 2.1\\nostruts The looped recipe",
+        "source": "huggingface_markdown",
+        "excerpt": "Matched budgets keep stored parameters, compute and inference cache each within 5%",
+        "line_start": 42,
+        "line_end": 55,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 6,
+        "section_title": "\\nostruts 2.4\\nostruts Training and how to read a difference",
+        "source": "huggingface_markdown",
+        "excerpt": "The main setting uses 1.3B stored parameters (0.2B active) and 5B tokens.",
+        "line_start": 66,
+        "line_end": 75,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

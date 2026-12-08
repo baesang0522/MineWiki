@@ -1,0 +1,786 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2608.23283",
+  "document_sha256": "4a4831b39577b5476eabe8798cb70c19c1d7b7802fc5fec56ec0892d450d9b07",
+  "analysis_sha256": "0aea02847ba0f4689e395cb862be4aaf6e3d1b8d40d66f37cf2d71a3e849caf8",
+  "paper_card_sha256": "54dca708cf74e33ddaff710b569ee657f178be0b6a5eb24ac01906bfd030ab27",
+  "concept_catalog_sha256": "c3cd25e07276fa2262d0034750988875206814db779eb3623269aae82d06c8c0",
+  "paper_type": "system",
+  "intended_audience": "에이전트와 학습 시스템의 설계·평가를 원문 근거로 이해하려는 개발자 및 연구자",
+  "assumed_prerequisites": [
+    "도구 호출 에이전트",
+    "지도 미세조정과 강화학습"
+  ],
+  "quick_read": {
+    "title": "읽기 요점",
+    "body_ko": "이 논문은 답을 잘 쓰는 모델을 넘어 실제 일을 끝내는 시스템을 다룬다. 실행 하네스는 모델을 도구와 상태에 연결하는 소프트웨어이고, 작업 계약은 무엇을 납품해야 완료인지 정하는 기준이다. 저자는 파일·검색·코드 환경을 늘리고 협업 행동을 함께 학습한다. 결과는 여러 벤치마크의 개선이지만 연구 납품의 낮은 완전 통과율과 추가 계산량을 함께 읽어야 한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+        "line_start": 343,
+        "line_end": 380,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 54,
+        "section_title": "4.4.2 FrontierResearchBench",
+        "source": "arxiv_html",
+        "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+        "line_start": 2370,
+        "line_end": 2436,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "정책과 실행 환경의 구분",
+      "body_ko": "정책은 현재까지 본 정보를 바탕으로 다음 행동을 고르는 규칙이다. 언어 모델이 정책 역할을 하더라도 파일을 저장하거나 프로세스를 실행하는 실제 동작은 도구와 런타임이 맡는다. 그래서 대화의 요약이 잘 유지되어도 파일이 이전 버전이면 행동은 잘못될 수 있다. 반대로 파일이 남아 있어도 어떤 근거로 만들었는지 모르면 다음 에이전트가 결과를 검증하기 어렵다. 이러한 일반적인 구분을 알고 읽으면 문맥 길이와 작업 상태 보존을 같은 문제로 취급하지 않게 된다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "단독 답변에서 지속되는 업무로",
+      "body_ko": "실제 업무는 입력이 대화창 한 곳에 모여 있지 않다. 여러 파일과 외부 자료를 찾아야 하고 도구 오류가 나면 복구해야 하며 중간에 사용자가 우선순위를 바꿀 수도 있다. 저자들은 이런 변화 속에서도 이미 유효한 작업을 버리지 않고 목표를 향해 진전하는 능력을 강조한다. 최종 응답의 문장이 자연스럽다는 이유만으로 성공이라고 부를 수 없는 이유다. 계획, 증거, 실행 결과와 납품 조건을 연결하여 평가해야 장기 작업에서 발생하는 실패를 놓치지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Completed Work Is the Unit of Agentic Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "A natural-language answer or report can be an artifact in W H W_{H} , but it does not by itself define success.",
+          "line_start": 445,
+          "line_end": 506,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "3.2.2 Asynchronous Human Intervention",
+          "source": "arxiv_html",
+          "excerpt": "Clarifications, priority changes, and method revisions that leave the acceptance clauses unchanged update the relevant board entries, invalidate affected descendants, and notify active subagents while preserving ( q , D ) (q,D) .",
+          "line_start": 817,
+          "line_end": 829,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "최소 실행과 조직된 추가 계산",
+      "body_ko": "ReAct는 추론과 행동과 관찰을 반복하는 기본 실행 방식이다. 팀 실행은 이 루프를 여러 작업 분기로 늘리고 결과를 통합하며 추가 검증을 할 수 있다. 이 둘을 비교하면 협업을 허용한 시스템이 얼마나 더 잘하는지 관찰할 수 있다. 다만 후자는 계산 예산과 실행 구조가 함께 달라지므로 모든 개선을 새로운 모델 지식의 증가로 돌릴 수는 없다. 논문이 설명하는 온라인 종합 기능도 실제 평가에 포함되었는지 별도로 확인해야 하며 기능 목록을 그대로 실험 구성으로 읽으면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "Agent Team.",
+          "source": "arxiv_html",
+          "excerpt": "This setting evaluates the trained ability to decompose tasks, delegate work, integrate results, and revise the shared plan under additional organized computation. Section 3.2.5 is only used for online products and is not included in offline evaluations.",
+          "line_start": 1305,
+          "line_end": 1312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "환경과 협업을 같은 상태에 연결하기",
+      "body_ko": "핵심은 다양한 환경에서 행동을 학습하는 축과 여러 에이전트의 일을 조직하는 축을 공통 실행 상태에 묶는 것이다. 환경이 제공하는 실패와 복구 경험은 정책의 학습 자료가 되고 협업 기록은 위임과 재계획의 학습 자료가 된다. 그 결과를 담는 상태가 일관되어야 검색 증거에서 코드 계산을 거쳐 최종 파일까지 이어질 수 있다. 주 에이전트가 마지막에 기억하는 내용만으로 전체 결론을 쓰지 않고 작업 게시판과 검증된 산출물을 함께 참조한다는 설계가 이 연결을 드러낸다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+          "line_start": 343,
+          "line_end": 380,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Executable Environments Are a Scaling Surface",
+          "source": "arxiv_html",
+          "excerpt": "File environments teach the model to inspect, transform, and preserve heterogeneous artifacts; search environments teach evidence acquisition and reconciliation under incomplete information; and code environments teach executable transformation, testing, and recovery.",
+          "line_start": 507,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "3.2.5 Evidence-Grounded Synthesis",
+          "source": "arxiv_html",
+          "excerpt": "The stage consumes the terminal task board, subagent reports, retrieved evidence, produced artifacts, and verifier findings; it does not treat the last message of the lead agent as the report state.",
+          "line_start": 850,
+          "line_end": 863,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "검증 가능한 환경을 준비한다",
+      "body_ko": "입력은 과제 목표와 초기 파일 또는 검색·코드 실행 환경이다. 먼저 어떤 행동을 허용하고 무엇을 관찰하며 어떤 납품 결과를 검사할지 정한다. 에이전트는 환경에서 실제로 행동하고 실행 결과를 관찰하여 다음 선택을 한다. 출력은 답변 문장뿐 아니라 변화한 작업 공간과 도구 기록이다. 이렇게 해야 실패 원인이 단순한 추론인지 잘못된 파일이나 실행 상태인지 구별할 수 있고 이후 학습에 사용할 궤적도 의미를 갖는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Completed Work Is the Unit of Agentic Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "A natural-language answer or report can be an artifact in W H W_{H} , but it does not by itself define success.",
+          "line_start": 445,
+          "line_end": 506,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.2 Executable Environments Are a Scaling Surface",
+          "source": "arxiv_html",
+          "excerpt": "File environments teach the model to inspect, transform, and preserve heterogeneous artifacts; search environments teach evidence acquisition and reconciliation under incomplete information; and code environments teach executable transformation, testing, and recovery.",
+          "line_start": 507,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "범위를 나누고 결과를 검증한다",
+      "body_ko": "입력은 현재 목표와 이미 확보한 근거다. 주 에이전트가 작업을 경계가 분명한 게시판 항목으로 나누고 의존성을 적은 뒤 필요한 분기를 실행한다. 반환된 보고는 실행이 끝났다는 이유만으로 승인하지 않고 핵심 주장을 별도 확인한다. 잘못된 근거가 발견되면 해당 결과와 의존하는 후속 항목을 다시 조사한다. 출력은 검증 상태와 근거가 연결된 작업 기록이며 이 구조를 통해 다른 독립 작업을 보존하면서 수정할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+          "source": "arxiv_html",
+          "excerpt": "Before delegation, the main agent writes its decomposition to a task board whose entries record a bounded objective, dependencies, resolution state, assigned agents, and returned evidence or artifacts.",
+          "line_start": 807,
+          "line_end": 816,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 21,
+          "section_title": "3.2.3 Asymmetric Verification",
+          "source": "arxiv_html",
+          "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+          "line_start": 830,
+          "line_end": 842,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Subagent execution lifecycle.",
+          "source": "arxiv_html",
+          "excerpt": "A subagent execution may be reported while its item\nremains open because the report is incomplete, contradicted, or\nawaiting verification; conversely, the coordinator may resolve an item using\nevidence from several executions.",
+          "line_start": 976,
+          "line_end": 1009,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "수정 경험을 다음 정책에 반영한다",
+      "body_ko": "학습 입력은 환경 실행과 협업 도중 남은 궤적이다. 실패를 분석하여 중요한 결정이 잘못된 구간을 찾고 앞에서 이룬 유효한 진전은 보존한다. 이어지는 실행 상태에서 교정 힌트가 있는 후속 과제를 만들고 전체 과제 학습과 섞는다. 출력은 도구 사용과 복구 및 협업 행동이 강화된 정책이다. 이는 실행 중 임의로 모델을 자기 수정한다는 주장이 아니라 관리되는 데이터 구성과 학습 루프이며 평가 피드백으로 다음 환경의 부족한 부분을 정하는 과정이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "PIVOT-RL: Localized Optimization at Consequential Decisions.",
+          "source": "arxiv_html",
+          "excerpt": "At each pivot, we preserve the useful prefix and construct a localized continuation task with a short corrective hint. The hint provides directional guidance for the local correction, is never a prediction target, and is absent at inference time; for stateful tasks, we also restore the corresponding executable environment state.",
+          "line_start": 1243,
+          "line_end": 1274,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+          "line_start": 343,
+          "line_end": 380,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "world",
+      "label_ko": "실행 환경",
+      "description_ko": "파일·검색·코드와 납품 조건"
+    },
+    {
+      "node_id": "board",
+      "label_ko": "작업 게시판",
+      "description_ko": "의존성 및 근거를 기록"
+    },
+    {
+      "node_id": "check",
+      "label_ko": "독립 검증",
+      "description_ko": "주장을 좁혀 확인"
+    },
+    {
+      "node_id": "delivery",
+      "label_ko": "산출물 납품",
+      "description_ko": "계약에 따라 완료를 판정"
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "world",
+      "target_id": "board",
+      "label_ko": "과제를 분해"
+    },
+    {
+      "source_id": "board",
+      "target_id": "check",
+      "label_ko": "결과와 근거 반환"
+    },
+    {
+      "source_id": "check",
+      "target_id": "delivery",
+      "label_ko": "검증된 결과 통합"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "결과 점수와 과정 점수를 함께 읽기",
+      "body_ko": "공개 벤치마크는 업무·금융·과학·검색 등 능력의 범위를 보여주고 내부 연구 납품 평가는 여러 산출물을 빠짐없이 완성하는 능력을 본다. 과정 평가는 성공 여부만으로 드러나지 않는 근거 관리와 복구 행동을 살핀다. 이 평가들은 서로 다른 질문에 답하므로 하나의 순위로 합치지 않는 편이 낫다. 특히 과정 점수가 나아졌다고 특정 런타임 기능의 효과가 입증된 것은 아니다. 추가 계산과 학습 및 환경 변화가 함께 작용한 시스템 단위 관찰이라는 해석 범위를 유지해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "Agent Team.",
+          "source": "arxiv_html",
+          "excerpt": "This setting evaluates the trained ability to decompose tasks, delegate work, integrate results, and revise the shared plan under additional organized computation. Section 3.2.5 is only used for online products and is not included in offline evaluations.",
+          "line_start": 1305,
+          "line_end": 1312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 57,
+          "section_title": "Findings.",
+          "source": "arxiv_html",
+          "excerpt": "HDS6 does not isolate the causal contribution of an individual system component; instead, it localizes where the combined model, environment, coordination, and harness changes become visible in the work process.",
+          "line_start": 2454,
+          "line_end": 2466,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "금융 기준 충족",
+      "reported_value": "48.7 → 54.3",
+      "condition_ko": "ReAct와 Agent Team의 보고 점수 비교다.",
+      "meaning_ko": "추가 협업 계산이 허용된 조건의 향상이다. 비용을 맞춘 실험으로 오해하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Finance Domain.",
+          "source": "arxiv_html",
+          "excerpt": "As shown in Table 3 , Apodex 1.1 reaches 48.7 with ReAct. Agent Team raises the score to 54.3, a gain of 5.6 points, showing that financial research benefits when evidence collection, quantitative analysis, and verification are coordinated across workstreams.",
+          "line_start": 2115,
+          "line_end": 2125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "label": "과학 추론 통과",
+      "reported_value": "55.0% → 63.3%",
+      "condition_ko": "FrontierScience 연구 문제의 보고 통과율이다.",
+      "meaning_ko": "평가 기준을 넘긴 문제의 비율이며 실제 모든 연구 산출물을 완성한 비율과 구별한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 47,
+          "section_title": "FrontierScience.",
+          "source": "arxiv_html",
+          "excerpt": "Apodex 1.1 reaches 55.0% with ReAct and 63.3% with Agent Team, an 8.3-point gain from agentic coordination, compared with 28.3% for Apodex 1.0.",
+          "line_start": 2132,
+          "line_end": 2138,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "label": "연구 납품 완전 통과",
+      "reported_value": "12.4%",
+      "condition_ko": "내부 연구 납품 평가의 Agent Team 결과다.",
+      "meaning_ko": "그럴듯한 부분 결과를 얻는 것과 전체 계약을 충족하는 것 사이의 큰 간극을 보여준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "협업 상태",
+      "prior_approach_ko": "단독 실행은 주로 하나의 행동·관찰 루프를 유지한다.",
+      "proposed_approach_ko": "팀 실행은 게시판과 분기 근거를 유지하며 추가 계산을 조직한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+          "source": "arxiv_html",
+          "excerpt": "Before delegation, the main agent writes its decomposition to a task board whose entries record a bounded objective, dependencies, resolution state, assigned agents, and returned evidence or artifacts.",
+          "line_start": 807,
+          "line_end": 816,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "Agent Team.",
+          "source": "arxiv_html",
+          "excerpt": "This setting evaluates the trained ability to decompose tasks, delegate work, integrate results, and revise the shared plan under additional organized computation. Section 3.2.5 is only used for online products and is not included in offline evaluations.",
+          "line_start": 1305,
+          "line_end": 1312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자 결론",
+    "body_ko": "저자들은 실행 환경의 폭과 협업 행동을 함께 확장하면 여러 종류의 복잡한 업무에서 작업 능력을 높일 수 있다고 결론짓는다. 범용 모델과 실행 스택의 결합을 강조하며 특정 도메인마다 별도 에이전트를 만드는 접근으로 한정하지 않는다. 다만 이 결론은 논문에서 다룬 평가와 시스템 조건 아래의 결과이며 모든 장기 업무가 안정적으로 해결되었다는 뜻은 아니다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "A shared execution harness and AgentOS maintain task state and provenance across tools and agents, and training turns environment trajectories and coordination traces into reliable behavior.",
+        "line_start": 343,
+        "line_end": 380,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 54,
+        "section_title": "4.4.2 FrontierResearchBench",
+        "source": "arxiv_html",
+        "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+        "line_start": 2370,
+        "line_end": 2436,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex 해석",
+    "body_ko": "실무 관점에서 가장 유용한 부분은 완료 상태를 실행 종료와 분리하고 핵심 주장에 검증 기록을 붙이는 설계다. 이는 팀의 규모를 늘리기 전에 잘못된 결과가 공유 상태로 편입되는 경로를 관리해야 한다는 시사점을 준다. 이 해석은 구성요소의 독립 성능을 새로 측정한 결론이 아니다. 실제 적용에서는 해당 업무의 검증 비용과 추가 계산 비용을 함께 비교해야 한다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+        "source": "arxiv_html",
+        "excerpt": "Before delegation, the main agent writes its decomposition to a task board whose entries record a bounded objective, dependencies, resolution state, assigned agents, and returned evidence or artifacts.",
+        "line_start": 807,
+        "line_end": 816,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 21,
+        "section_title": "3.2.3 Asymmetric Verification",
+        "source": "arxiv_html",
+        "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+        "line_start": 830,
+        "line_end": 842,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      },
+      {
+        "section_order": 57,
+        "section_title": "Findings.",
+        "source": "arxiv_html",
+        "excerpt": "HDS6 does not isolate the causal contribution of an individual system component; instead, it localizes where the combined model, environment, coordination, and harness changes become visible in the work process.",
+        "line_start": 2454,
+        "line_end": 2466,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "프로세스 지속성과 과학적 정확성은 별개",
+      "body_ko": "런타임이 상태를 유지해도 검색 자료나 과학적 방법이 맞는지는 별도 문제다. 작업 게시판과 파일 시스템이 함께 원자적으로 체크포인트되는 것도 아니므로 프로세스 재시작 뒤 과거 파일 상태로 돌아가는 기능까지 보장하지 않는다. 도구의 쓰기 제한을 시스템 호출 전체를 감시하는 보안 장치로 확대 해석해서도 안 된다. 이런 경계는 운영 구현을 검토할 때 중요하며 논문의 장기 실행 지원이라는 표현을 무제한 내구성과 동일시하지 않게 해준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Operational Boundaries.",
+          "source": "arxiv_html",
+          "excerpt": "The current task board and Agent Bus sessions live in the worker\nprocess, and the runtime does not atomically checkpoint them together with the\nworkspace filesystem.",
+          "line_start": 1187,
+          "line_end": 1217,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "완료를 정의하는 작업 계약",
+      "body_ko": "이 절은 언어 모델의 출력 문장을 곧바로 성공으로 보는 평가를 바꾼다. 작업 계약에는 초기 작업 공간, 사용 가능한 행동, 관찰 방식, 예산, 납품 조건과 최종 검증기가 들어간다. 에이전트가 검사 도구를 호출하여 얻은 중간 피드백과 마지막 납품을 판정하는 검증기는 역할이 다르다. 전자는 다음 행동을 바꾸는 관찰이고 후자는 요청이 실제 충족되었는지를 판정한다. 사용자가 자료나 우선순위를 보충하면 유효한 진행을 이어가되 납품 목표 자체를 바꾸면 새 계약으로 본다. 따라서 상태를 보존한다는 말은 모든 옛 결정을 고집한다는 뜻이 아니다. 무엇이 여전히 유효한지 의존관계에 따라 판단해야 한다는 뜻이다. 독자는 최종 보고가 그럴듯한지뿐 아니라 그 보고가 가리키는 파일과 계산 결과까지 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 Completed Work Is the Unit of Agentic Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "A natural-language answer or report can be an artifact in W H W_{H} , but it does not by itself define success.",
+          "line_start": 445,
+          "line_end": 506,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "2.1 Completed Work Is the Unit of Agentic Intelligence",
+      "display_title_ko": "완료를 정의하는 작업 계약"
+    },
+    {
+      "title": "파일·검색·코드 환경의 상보성",
+      "body_ko": "환경 확장은 질문의 개수를 늘리는 단순 데이터 증량과 구별된다. 파일 세계에서는 여러 버전과 서로 참조하는 문서 중 권위 있는 입력을 찾아 변환해야 한다. 검색 세계에서는 출처를 발견하고 주장과 근거를 맞추며 불확실성을 남겨야 한다. 코드 세계에서는 실행 상태를 변경하고 테스트 피드백으로 실패를 고쳐야 한다. 이 세 종류는 독립된 전문가를 만드는 재료라기보다 한 작업 흐름에서 연결된다. 검색한 자료가 계산 입력이 되고 계산이 파일을 수정하므로 중간 산출물의 출처가 끊어지면 마지막 결과도 신뢰하기 어렵다. 저자는 다양성만 높이고 실제 도구의 동작을 보존하지 않으면 잘못된 행동을 배울 수 있다고 설명한다. 검증 가능한 전이와 납품 조건을 유지하면서 학습 환경의 범위를 넓히는 것이 이 절의 핵심이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.2 Executable Environments Are a Scaling Surface",
+          "source": "arxiv_html",
+          "excerpt": "File environments teach the model to inspect, transform, and preserve heterogeneous artifacts; search environments teach evidence acquisition and reconciliation under incomplete information; and code environments teach executable transformation, testing, and recovery.",
+          "line_start": 507,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "2.2 Executable Environments Are a Scaling Surface",
+      "display_title_ko": "파일·검색·코드 환경의 상보성"
+    },
+    {
+      "title": "공유 게시판으로 계획을 외부화하기",
+      "body_ko": "작업 게시판은 모델 내부의 생각을 그대로 공개하는 장치가 아니라 실행을 위한 공동 기록이다. 각 항목은 범위가 정해진 목표, 선행 작업, 담당자, 해결 상태, 돌아온 근거와 산출물을 갖는다. 한 가지 근거가 바뀌면 그 근거에 의존하는 후속 항목만 다시 열 수 있고 별개의 작업은 계속 진행할 수 있다. 완료한 결과는 메시지 속에서 잊히는 대신 관련 항목에 붙는다. 이 구조에서 계획은 시작할 때 한 번 적는 설명문이 아니라 작업 중 갱신하는 제어 정보다. 다만 게시판에 완료라고 적었다는 사실이 결과의 정확성을 보증하지는 않는다. 모델의 의미적 판단과 실제 실행 프로세스의 종료 상태를 분리하고 검증 결과까지 받아야 해결 여부를 결정할 수 있다. 이런 구분이 있어야 느린 분기나 불완전한 보고가 전체 완료 선언을 왜곡하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+          "source": "arxiv_html",
+          "excerpt": "Before delegation, the main agent writes its decomposition to a task board whose entries record a bounded objective, dependencies, resolution state, assigned agents, and returned evidence or artifacts.",
+          "line_start": 807,
+          "line_end": 816,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Subagent execution lifecycle.",
+          "source": "arxiv_html",
+          "excerpt": "A subagent execution may be reported while its item\nremains open because the report is incomplete, contradicted, or\nawaiting verification; conversely, the coordinator may resolve an item using\nevidence from several executions.",
+          "line_start": 976,
+          "line_end": 1009,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 19,
+      "section_title": "3.2.1 From Latent Decomposition to an Explicit Task Board",
+      "display_title_ko": "공유 게시판으로 계획을 외부화하기"
+    },
+    {
+      "title": "좁고 독립적인 검증",
+      "body_ko": "같은 문제를 다른 에이전트에게 통째로 다시 풀게 하면 새로운 오류와 장문의 설명이 더해질 수 있다. 이 절의 비대칭 검증은 생성보다 확인의 범위를 좁힌다. 검증자는 특정 주장과 그 주장에 붙은 자료, 지켜야 할 납품 조건을 받아 반례나 출처 불일치, 이름·날짜·수치 오류를 찾는다. 여기서 비대칭은 작은 모델을 쓴다는 뜻이 아니라 과제의 구조가 다르다는 뜻이다. 원래 생성 과정과 문맥을 분리하면 같은 전제에 끌려갈 가능성을 낮출 수 있지만 독립성만으로 정답이 보장되지는 않는다. 좁은 반박과 실패한 검사를 반환해야 주 에이전트가 해당 항목만 다시 조사할 수 있다. 전체 보고를 새 서술로 덮는 대신 무엇이 틀렸고 어떤 근거로 고쳐야 하는지를 구체화한다는 점이 중요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "3.2.3 Asymmetric Verification",
+          "source": "arxiv_html",
+          "excerpt": "Instead of routinely reproducing the whole solution, a verifier receives a specific claim, its supporting evidence, and the applicable delivery constraint.",
+          "line_start": 830,
+          "line_end": 842,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 21,
+      "section_title": "3.2.3 Asymmetric Verification",
+      "display_title_ko": "좁고 독립적인 검증"
+    },
+    {
+      "title": "중요한 결정 지점에서 학습하기",
+      "body_ko": "긴 실행이 끝나고 받은 성공 또는 실패 표시는 어느 행동을 바꿔야 하는지 충분히 알려주지 않는다. 국소 최적화는 잘못된 전략을 택하거나 불충분한 근거에 기대기 시작한 지점을 사후에 찾는다. 그 앞의 유효한 궤적을 보존하고 해당 시점의 실행 환경을 복원한 다음 짧은 방향 힌트를 붙여 후속 수행을 학습한다. 힌트 자체를 정답으로 외우게 하는 방식은 아니며 실제 추론 시점에는 힌트가 없다. 또한 이러한 국소 문제만 학습하면 전체 일을 스스로 시작하고 끝내는 능력이 약해질 수 있으므로 힌트 없는 전체 과제도 섞는다. 이 설명은 실패한 전체 기록을 버리는 대신 교정이 필요한 구간에 학습 신호를 집중한다는 의미다. 훈련의 상세 비용과 각 설계의 독립 효과까지 이 절만으로 확정할 수는 없다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "PIVOT-RL: Localized Optimization at Consequential Decisions.",
+          "source": "arxiv_html",
+          "excerpt": "At each pivot, we preserve the useful prefix and construct a localized continuation task with a short corrective hint. The hint provides directional guidance for the local correction, is never a prediction target, and is absent at inference time; for stateful tasks, we also restore the corresponding executable environment state.",
+          "line_start": 1243,
+          "line_end": 1274,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 35,
+      "section_title": "PIVOT-RL: Localized Optimization at Consequential Decisions.",
+      "display_title_ko": "중요한 결정 지점에서 학습하기"
+    },
+    {
+      "title": "금융 점수의 의미와 비교 조건",
+      "body_ko": "금융 평가는 투자 조사 과정에 필요한 정보 수집과 정량 분석을 여러 기준으로 판정한다. 질문에 답하지 못하면 영점 처리하고 질문별 기준 충족률을 평균한다. 팀 실행에서 점수가 올라간 결과는 증거 수집과 계산과 검증을 분리하여 조직하는 방식이 이 평가에서 도움이 되었음을 보여준다. 그러나 팀은 기본 실행보다 추가 계산을 사용할 수 있으므로 협업만의 순수 효과 또는 같은 비용에서의 우월성을 바로 뜻하지 않는다. 외부 시스템과 공개 데이터 경계 및 평가 기준을 맞추더라도 하네스는 다를 수 있다. 금융이라는 분야 명칭만 보고 실제 투자 수익을 예측하는 검증으로 읽어서도 안 된다. 측정 대상은 주어진 질문과 평가 기준을 얼마나 충족했는지이며 실제 운용 환경의 신뢰성이나 장기 수익은 별개의 문제다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Finance Domain.",
+          "source": "arxiv_html",
+          "excerpt": "As shown in Table 3 , Apodex 1.1 reaches 48.7 with ReAct. Agent Team raises the score to 54.3, a gain of 5.6 points, showing that financial research benefits when evidence collection, quantitative analysis, and verification are coordinated across workstreams.",
+          "line_start": 2115,
+          "line_end": 2125,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "Agent Team.",
+          "source": "arxiv_html",
+          "excerpt": "This setting evaluates the trained ability to decompose tasks, delegate work, integrate results, and revise the shared plan under additional organized computation. Section 3.2.5 is only used for online products and is not included in offline evaluations.",
+          "line_start": 1305,
+          "line_end": 1312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 45,
+      "section_title": "Finance Domain.",
+      "display_title_ko": "금융 점수의 의미와 비교 조건"
+    },
+    {
+      "title": "연구 납품 성공률이 드러내는 남은 문제",
+      "body_ko": "연구 납품 평가는 과학 질문에 그럴듯하게 답하는 것보다 엄격하다. 지정된 실행 환경과 입력 자료에서 분석을 끝내고 코드, 데이터, 그림, 보고서가 서로 맞아야 한다. 일부 조건을 충족해도 모든 납품 조건을 만족하지 못하면 완전 통과로 세지 않는다. 따라서 낮은 통과율은 단편적인 추론 능력이 없다는 뜻과 같지는 않지만 실무 전체를 맡겨도 된다는 주장에 분명한 제약을 준다. 이 평가에서 가장 높은 비교 시스템조차 대부분의 과제를 완전히 통과하지 못한다. 독자는 주된 성능표의 경쟁력과 실제 연구 업무의 잔존 실패를 함께 보아야 한다. 특히 산출물 수가 늘어날수록 파일 간 숫자나 결론의 일관성 문제가 생길 수 있으므로 보고서 품질과 실행 결과의 완결성을 별도로 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 54,
+          "section_title": "4.4.2 FrontierResearchBench",
+          "source": "arxiv_html",
+          "excerpt": "On these high-difficulty workflows, Apodex 1.1 w/ Agent Team achieves a Pass Rate of 12.4%. Although Apodex 1.1 remains behind the frontier systems, even GPT-5.6-Sol with Codex and Grok-4.6 with Claude Code receive full credit on only 20.6% of tasks.",
+          "line_start": 2370,
+          "line_end": 2436,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 54,
+      "section_title": "4.4.2 FrontierResearchBench",
+      "display_title_ko": "연구 납품 성공률이 드러내는 남은 문제"
+    },
+    {
+      "title": "과정 평가와 인과 해석의 경계",
+      "body_ko": "과정 평가에서는 상태 일관성, 근거 충실도, 가설 관리, 실패 판단, 도구 실행 관리, 검증에 따른 수정 같은 행동을 살핀다. 서로 다른 패널은 과제 종류와 모델 규모와 실행 방식이 다르므로 패널 사이 숫자를 직접 비교해서는 안 된다. 같은 패널 안에서도 이전 버전의 여러 실행 집계와 새 버전의 단일 실행이 섞인 경우에는 엄밀히 대응되는 모델 제거 실험이 아니다. 저자도 이 평가가 개별 구성요소의 인과적 기여를 분리하지 않는다고 명시한다. 관찰된 개선은 학습, 환경, 하네스와 협업 변경이 함께 드러난 양상으로 읽는 편이 정확하다. 실행하지 않은 행동을 했다고 서술하는 문제를 별도 무결성 관문으로 다룬다는 점은 최종 점수가 좋아도 수행 기록의 정직성이 독립적으로 중요함을 보여준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 57,
+          "section_title": "Findings.",
+          "source": "arxiv_html",
+          "excerpt": "HDS6 does not isolate the causal contribution of an individual system component; instead, it localizes where the combined model, environment, coordination, and harness changes become visible in the work process.",
+          "line_start": 2454,
+          "line_end": 2466,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ],
+      "section_order": 57,
+      "section_title": "Findings.",
+      "display_title_ko": "과정 평가와 인과 해석의 경계"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "하네스",
+      "explanation_ko": "모델을 도구·관찰·예산·실행 상태에 연결하는 주변 소프트웨어다. 같은 모델이라도 이 연결 방식이 달라지면 수행할 수 있는 작업과 비용이 달라진다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "출처 계보",
+      "explanation_ko": "어떤 입력과 계산으로 특정 결과가 만들어졌는지 추적하는 관계다. 최종 파일만 남는 것과 검증 가능한 실행 기록이 남는 것의 차이를 설명한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "신용 할당",
+      "explanation_ko": "전체 결과에 영향을 준 중간 행동을 찾아 학습 신호를 배분하는 문제다. 긴 실행의 마지막 실패만으로 모든 앞선 행동을 나쁘다고 볼 수 없는 이유와 연결된다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "팀의 보고가 돌아오면 작업을 바로 완료로 처리해도 되는가?",
+      "answer_ko": "실행 보고의 반환은 런타임 사실일 뿐이다. 내용이 불완전하거나 검증 대기 중이면 게시판 항목은 계속 열려 있어야 한다."
+    },
+    {
+      "question_ko": "팀 점수 향상을 동일 계산량의 모델 개선이라고 말할 수 있는가?",
+      "answer_ko": "추가 협업 계산을 허용한 시스템 비교이므로 비용과 구성요소를 맞춘 별도 대조 없이는 그렇게 말할 수 없다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "claim-scoped-asymmetric-verification",
+      "name": "Claim-scoped asymmetric verification",
+      "reason_ko": "생성과 검증의 범위를 다르게 설계하는 이유를 복습한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "실험과 학습을 독립 재현하지 않았으며 외부 비교 모델의 최신 성능을 별도 확인한 결과가 아니다.",
+    "온라인 제품 전용 근거 종합 단계는 오프라인 평가에 포함되지 않는다.",
+    "본문의 부록 사례 안내와 실제 부록 사례 제목이 일치하지 않는 부분이 있어 사례별 성과의 연결을 확정하지 않았다."
+  ]
+}

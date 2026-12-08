@@ -1,0 +1,111 @@
+{
+  "reference_week": "2026-W42",
+  "window_start": "2026-09-21",
+  "window_end": "2026-10-18",
+  "window_weeks": [
+    "2026-W39",
+    "2026-W40",
+    "2026-W41",
+    "2026-W42"
+  ],
+  "papers": [
+    {
+      "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+      "source_url": "https://arxiv.org/abs/2610.14224",
+      "doi": null,
+      "arxiv_id": "2610.14224",
+      "stable_id": "arxiv:2610.14224",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-09",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "MOSS-Image Technical Report",
+      "source_url": "https://arxiv.org/abs/2610.23374",
+      "doi": null,
+      "arxiv_id": "2610.23374",
+      "stable_id": "arxiv:2610.23374",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+      "source_url": "https://arxiv.org/abs/2610.22471",
+      "doi": null,
+      "arxiv_id": "2610.22471",
+      "stable_id": "arxiv:2610.22471",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-15",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Any Time, Any Space: A World-State-Centric Framework for Agentic Video Generation",
+      "source_url": "https://arxiv.org/abs/2610.20571",
+      "doi": null,
+      "arxiv_id": "2610.20571",
+      "stable_id": "arxiv:2610.20571",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-14",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "RSI-Anything: Unlocking Recursive Self-Improvement with World Models",
+      "source_url": "https://arxiv.org/abs/2610.13912",
+      "doi": null,
+      "arxiv_id": "2610.13912",
+      "stable_id": "arxiv:2610.13912",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-09",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
+      "source_url": "https://arxiv.org/abs/2610.23839",
+      "doi": null,
+      "arxiv_id": "2610.23839",
+      "stable_id": "arxiv:2610.23839",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "DLite: History-free Speculative Decoding for Agentic AI",
+      "source_url": "https://arxiv.org/abs/2610.23787",
+      "doi": null,
+      "arxiv_id": "2610.23787",
+      "stable_id": "arxiv:2610.23787",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

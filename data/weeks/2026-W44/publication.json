@@ -1,0 +1,111 @@
+{
+  "reference_week": "2026-W44",
+  "window_start": "2026-10-05",
+  "window_end": "2026-11-01",
+  "window_weeks": [
+    "2026-W41",
+    "2026-W42",
+    "2026-W43",
+    "2026-W44"
+  ],
+  "papers": [
+    {
+      "title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+      "source_url": "https://arxiv.org/abs/2610.22732",
+      "doi": null,
+      "arxiv_id": "2610.22732",
+      "stable_id": "arxiv:2610.22732",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-15",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "HairDeck: Animation-Ready Stylized Hair Cards from a Single Image",
+      "source_url": "https://arxiv.org/abs/2610.40599",
+      "doi": null,
+      "arxiv_id": "2610.40599",
+      "stable_id": "arxiv:2610.40599",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-29",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Intrinsic Distribution Matching",
+      "source_url": "https://arxiv.org/abs/2610.39633",
+      "doi": null,
+      "arxiv_id": "2610.39633",
+      "stable_id": "arxiv:2610.39633",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-29",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Investor's Last Exam: Can AI Agents Do Equity Investment Without Seeing the Future?",
+      "source_url": "https://arxiv.org/abs/2610.38342",
+      "doi": null,
+      "arxiv_id": "2610.38342",
+      "stable_id": "arxiv:2610.38342",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-28",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Hybrid Reasoning Agents",
+      "source_url": "https://arxiv.org/abs/2610.18861",
+      "doi": null,
+      "arxiv_id": "2610.18861",
+      "stable_id": "arxiv:2610.18861",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-13",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "EmbeddingGemma 2: Unified and Efficient Multimodal Representations",
+      "source_url": "https://deepmind.google/research/publications/279443",
+      "doi": null,
+      "arxiv_id": "2610.37364",
+      "stable_id": "arxiv:2610.37364",
+      "source": "google_deepmind",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-10-27",
+      "date_source": "official",
+      "warnings": []
+    },
+    {
+      "title": "ReLift: Dense 3D Tracking as Lifted Trajectory Repair",
+      "source_url": "https://arxiv.org/abs/2610.42136",
+      "doi": null,
+      "arxiv_id": "2610.42136",
+      "stable_id": "arxiv:2610.42136",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-10-30",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}
