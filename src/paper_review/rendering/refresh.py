@@ -20,7 +20,11 @@ from paper_review.rendering.weekly_final import WeeklyFinalRenderer
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import load_model, resolve_in_workspace
-from paper_review.storage.publication import load_published_week, verify_data
+from paper_review.storage.publication import (
+    load_published_week,
+    validate_publication_paths,
+    verify_data,
+)
 from paper_review.weeks import build_week_window, parse_iso_week
 from paper_review.wiki_pipeline import commit_staged
 
@@ -64,6 +68,11 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
         week_inputs = data / "weeks"
         card_paths = manifest.card_paths()
         settings = _archive_settings(settings)
+        processed = load_model(
+            resolve_in_workspace(root, settings.paths.processed_items), ProcessedCatalog
+        )
+        for week in {item.processed_week for item in processed.items}:
+            manifest.require(Path("weeks") / week / "publication.json")
         weeks = {
             Path(name).parent.name
             for name in manifest.files
@@ -136,6 +145,8 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
                 publication = load_published_week(
                     root, settings, week, {item.report_path: item for item in processed.items}
                 )
+            if manifest is not None:
+                validate_publication_paths(settings.paths.reports, week, publication, processed)
             synthesis = load_model(
                 resolve_in_workspace(
                     root,

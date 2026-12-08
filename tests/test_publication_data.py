@@ -58,6 +58,26 @@ def test_migration_preserves_archive_on_batch_damage(
     assert tree_hashes(legacy / "data") == before
 
 
+@pytest.mark.parametrize(
+    ("name", "damage"),
+    [("relations.json", b'{"relations":'), ("concepts.json", b'{"concepts":[{}]}')],
+)
+def test_migration_rejects_invalid_catalog(
+    legacy: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    name: str,
+    damage: bytes,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(legacy)
+    assert main(["--migrate-data"]) == 0
+    before = tree_hashes(Path("data"))
+    (Path("catalog") / name).write_bytes(damage)
+    assert main(["--migrate-data"]) == 1
+    assert name in capsys.readouterr().err
+    assert tree_hashes(Path("data")) == before
+
+
 def test_archive_build_ignores_unlisted_cards(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -119,6 +139,7 @@ def test_migration_rejects_replaced_document_source(
 @pytest.mark.parametrize(
     "name",
     [
+        "weeks/2026-W35/publication.json",
         "weeks/2026-W35/weekly-synthesis.json",
         "papers/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json",
         "papers/arxiv-2608.09888-f0c77a8a0f/study-guide.json",
@@ -149,6 +170,26 @@ def test_archive_build_rejects_unlisted_input(
     assert main(["--build-from-data"]) == 1
     assert name in capsys.readouterr().err
     assert cover.read_text() == "기존 표지"
+
+
+def test_archive_build_rejects_changed_detail_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for folder in ("data", "config", "src/paper_review/rendering/templates"):
+        shutil.copytree(folder, tmp_path / folder)
+    monkeypatch.chdir(tmp_path)
+    name = "weeks/2026-W35/publication.json"
+    path = Path("data") / name
+    publication = json.loads(path.read_bytes())
+    publication["papers"].reverse()
+    path.write_text(json.dumps(publication))
+    manifest = Path("data/manifest.json")
+    metadata = json.loads(manifest.read_bytes())
+    metadata["files"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(metadata))
+    assert main(["--build-from-data"]) == 1
+    assert "2026-W35" in capsys.readouterr().err
+    assert not Path("reports").exists()
 
 
 def test_publication_round_trip(

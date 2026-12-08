@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from paper_review.config import AppSettings
 from paper_review.models import (
     ConceptEnrichmentArtifact,
+    ConceptsCatalog,
     DocumentManifest,
     ExtractionRunRecord,
     PaperAnalysisContent,
@@ -23,6 +24,7 @@ from paper_review.models import (
     ProcessedItem,
     PublishedPaper,
     PublishedWeek,
+    RelationsCatalog,
     SectionAnalysisCollection,
     StrictModel,
     StudyGuide,
@@ -125,11 +127,15 @@ def load_published_week(
     saved = _path(root, paths.analysis_artifacts / "weeks" / week / "publication.json")
     extraction = _path(root, paths.runs / "extraction" / f"{week}.json")
     if saved.is_file() or extraction.is_file():
-        publication = (
-            load_model(saved, PublishedWeek)
-            if saved.is_file()
-            else PublishedWeek.from_extraction(load_model(extraction, ExtractionRunRecord))
-        )
+        if saved.is_file():
+            publication = load_model(saved, PublishedWeek)
+        else:
+            body = extraction.read_bytes()
+            if hashlib.sha256(body).hexdigest() != run.extraction_sha256:
+                raise StorageError(f"추출 기록 SHA-256 불일치: {extraction}")
+            publication = PublishedWeek.from_extraction(
+                ExtractionRunRecord.model_validate_json(body)
+            )
         if publication.reference_week != week or [p.stable_id for p in publication.papers] != (
             run.selected_ids
         ):
@@ -182,6 +188,19 @@ def load_published_week(
     )
 
 
+def validate_publication_paths(
+    reports: Path, week: str, publication: PublishedWeek, processed: ProcessedCatalog
+) -> None:
+    """Check the publication week and its numbered detail URLs against the processed catalog."""
+    expected = [item.report_path for item in processed.items if item.processed_week == week]
+    details = [
+        str(reports / week / "papers" / f"{order:02d}-{stable_path_slug(paper.stable_id)}.html")
+        for order, paper in enumerate(publication.papers, 1)
+    ]
+    if publication.reference_week != week or not expected or sorted(details) != sorted(expected):
+        raise StorageError(f"처리 논문과 주간 상세 경로 불일치: {week}")
+
+
 def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
     """Stage published records, verify pinned inputs and commit only changed bytes."""
     paths = settings.paths
@@ -219,12 +238,17 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
         def copy(source: Path, name: Path, expected: str | None = None) -> None:
             save(name, _path(root, source).read_bytes(), expected)
 
-        for source, name in (
-            (paths.concepts, "concepts.json"),
-            (paths.relations, "relations.json"),
-            (paths.processed_items, "processed_items.json"),
+        for source, name, catalog_model in (
+            (paths.concepts, "concepts.json", ConceptsCatalog),
+            (paths.relations, "relations.json", RelationsCatalog),
         ):
-            copy(source, Path(name))
+            body = _path(root, source).read_bytes()
+            try:
+                catalog_model.model_validate_json(body)
+            except ValidationError as exc:
+                raise StorageError(f"카탈로그가 유효하지 않습니다: {source}") from exc
+            save(Path(name), body)
+        copy(paths.processed_items, Path("processed_items.json"))
         news = paths.concepts.parent / "news.json"
         if _path(root, news).is_file():
             copy(news, Path("news.json"))
@@ -347,19 +371,7 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
             synthesis = load_model(
                 _path(root, source_weeks / week / "weekly-synthesis.json"), WeeklySynthesis
             )
-            details = {
-                str(
-                    paths.reports
-                    / week
-                    / "papers"
-                    / f"{i:02d}-{stable_path_slug(p.stable_id)}.html"
-                )
-                for i, p in enumerate(publication.papers, 1)
-            }
-            if details != {
-                item.report_path for item in processed.items if item.processed_week == week
-            }:
-                raise StorageError(f"처리 논문과 주간 상세 경로 불일치: {week}")
+            validate_publication_paths(paths.reports, week, publication, processed)
             if selected != {paper.stable_id for paper in synthesis.papers} or any(
                 str(Path("papers") / stable_path_slug(key) / "study-guide.json") not in hashes
                 for key in selected
