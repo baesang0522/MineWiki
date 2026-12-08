@@ -98,6 +98,11 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
     if manifest is not None:
         for week in {record.week for record in news.records}:
             manifest.require(Path("weeks") / week / "news.json")
+        for record in news.records:
+            for source in record.item.sources:
+                snapshot = Path(source.snapshot_path).relative_to(settings.paths.analysis_artifacts)
+                manifest.require(snapshot)
+                source.snapshot_path = str(Path("data") / snapshot)
     linked_cards = display_cards(root, settings, cards)
     with tempfile.TemporaryDirectory(dir=root, prefix=".html-stage-") as temp_name:
         stage = Path(temp_name)

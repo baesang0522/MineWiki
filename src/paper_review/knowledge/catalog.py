@@ -39,6 +39,15 @@ def matching_slugs(item: EnrichedConcept, index: dict[str, set[str]]) -> set[str
     return matches
 
 
+def resolve_endpoint_id(kind: str, key: str, index: dict[str, set[str]]) -> str:
+    """Resolve a unique concept alias, giving exact slugs precedence on collisions."""
+    if kind == "concept":
+        matches = index.get(concept_key(key), set())
+        if len(matches) == 1:
+            return next(iter(matches))
+    return key
+
+
 def shortlist_paper_relations(
     new_card: PaperCard, cards: list[PaperCard]
 ) -> list[PaperRelationCandidate]:

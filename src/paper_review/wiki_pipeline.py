@@ -18,6 +18,7 @@ from paper_review.knowledge.catalog import (
     concept_index,
     concept_slug,
     matching_slugs,
+    resolve_endpoint_id,
     shortlist_paper_relations,
 )
 from paper_review.llm.evidence import (
@@ -75,26 +76,24 @@ def _json_bytes(model: object) -> bytes:
     return (json.dumps(model, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
 
 
-def _relation_key(relation: ResearchRelation) -> tuple[str, str, str, str]:
-    return (
-        relation.source_kind,
-        relation.source_id,
-        relation.target_kind,
-        f"{relation.target_id}:{relation.relation_type.value}",
-    )
-
-
 def validate_relation_endpoints(
     relations: list[ResearchRelation], concepts: list[ConceptRecord], cards: list[PaperCard]
 ) -> None:
     concept_ids = {item.slug for item in concepts}
+    aliases = concept_index(concepts)
     paper_ids = {item.stable_id for item in cards}
     for relation in relations:
         sources = paper_ids if relation.source_kind == "paper" else concept_ids
         targets = paper_ids if relation.target_kind == "paper" else concept_ids
-        if relation.source_id not in sources or relation.target_id not in targets:
+        source = resolve_endpoint_id(relation.source_kind, relation.source_id, aliases)
+        target = resolve_endpoint_id(relation.target_kind, relation.target_id, aliases)
+        if source not in sources or target not in targets:
             raise WikiPipelineError(
                 f"관계 endpoint가 catalog에 없습니다: {relation.source_id} -> {relation.target_id}"
+            )
+        if relation.source_kind == relation.target_kind and source == target:
+            raise WikiPipelineError(
+                f"관계 endpoint가 자기참조입니다: {relation.source_kind}:{source}"
             )
         if (
             relation.generation_method == RelationGenerationMethod.MODEL_BACKGROUND
@@ -357,8 +356,15 @@ def run_wiki(
             concept_record.updated_at = now
     concepts.sort(key=lambda item: item.slug)
 
-    relations = list(relations_catalog.relations)
-    existing_keys = {_relation_key(item) for item in relations}
+    def relation_key(relation: ResearchRelation) -> tuple[str, str, str, str, str]:
+        return (
+            relation.source_kind,
+            resolve_endpoint_id(relation.source_kind, relation.source_id, index),
+            relation.target_kind,
+            resolve_endpoint_id(relation.target_kind, relation.target_id, index),
+            relation.relation_type.value,
+        )
+
     new_relations: list[ResearchRelation] = []
     relation_map = {
         value.value: ResearchRelationType(value.value) for value in ResearchRelationType
@@ -412,54 +418,54 @@ def run_wiki(
                         updated_at=now,
                     )
                 )
-    desired_relation_keys = {_relation_key(item) for item in new_relations}
+    desired_relation_keys = {relation_key(item) for item in new_relations}
     proposal_ids = set(proposal_slugs.values())
-    relations = [
-        relation
-        for relation in relations
-        if not (
-            (
-                relation.source_kind == "paper"
-                and relation.source_id == stable_id
-                and relation.target_kind == "concept"
-                and relation.target_id in proposal_ids
+    relations = []
+    for relation in relations_catalog.relations:
+        key = relation_key(relation)
+        source_kind, source, target_kind, target, _ = key
+        if (
+            relation.verification_status == RelationVerificationStatus.SUGGESTED
+            and key not in desired_relation_keys
+            and target_kind == "concept"
+            and target in proposal_ids
+            and (
+                (source_kind == "paper" and source == stable_id)
+                or (
+                    source_kind == "concept"
+                    and source in proposal_ids
+                    and relation.generation_method == RelationGenerationMethod.MODEL_BACKGROUND
+                )
             )
-            or (
-                relation.source_kind == relation.target_kind == "concept"
-                and relation.source_id in proposal_ids
-                and relation.target_id in proposal_ids
-                and relation.generation_method == RelationGenerationMethod.MODEL_BACKGROUND
-            )
-        )
-        or _relation_key(relation) in desired_relation_keys
-    ]
-    existing_keys = {_relation_key(item) for item in relations}
+        ):
+            continue
+        relations.append(relation)
+    positions = {relation_key(item): pos for pos, item in enumerate(relations)}
     reused = 0
     added = 0
     for relation in new_relations:
-        if _relation_key(relation) in existing_keys:
+        key = relation_key(relation)
+        if key in positions:
             reused += 1
-            position = next(
-                index
-                for index, current in enumerate(relations)
-                if _relation_key(current) == _relation_key(relation)
-            )
+            position = positions[key]
             current = relations[position]
             if (
                 current.verification_status == RelationVerificationStatus.VERIFIED
                 and relation.verification_status == RelationVerificationStatus.SUGGESTED
             ):
                 continue
+            relation.source_id = current.source_id
+            relation.target_id = current.target_id
             relation.created_at = current.created_at
             relation.updated_at = current.updated_at
             if current.model_dump(mode="json") != relation.model_dump(mode="json"):
                 relation.updated_at = now
                 relations[position] = relation
         else:
+            positions[key] = len(relations)
             relations.append(relation)
-            existing_keys.add(_relation_key(relation))
             added += 1
-    relations.sort(key=_relation_key)
+    relations.sort(key=relation_key)
 
     extraction_record = load_model(
         resolve_in_workspace(root, settings.paths.runs / "extraction" / f"{week}.json"),

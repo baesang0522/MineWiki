@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import Field
 
 from paper_review.identifiers import normalize_arxiv_id, normalize_doi
-from paper_review.knowledge.catalog import concept_index, concept_key
+from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
 from paper_review.llm.evidence import normalize_evidence_text
 from paper_review.models import (
     ConceptRecord,
@@ -132,20 +132,30 @@ def _paper_edges(
         )
 
     edges = []
+    citation_sources: dict[tuple[str, str], list[GraphSource]] = defaultdict(list)
     for field, key, citation in citations:
         targets = identifiers[field, key]
         if len(targets) == 1:
             target = next(iter(targets))
             if eligible(citation.record, target):
-                edges.append(
-                    GraphEdge(
-                        source=citation.record,
-                        target=target,
-                        relation_type="cites",
-                        reason=f"원문에서 추출된 {field}가 대상 논문의 식별자 {key}와 일치",
-                        sources=[citation, GraphSource(record=target, field=field, value=key)],
-                    )
-                )
+                sources = citation_sources[citation.record, target]
+                sources.append(citation)
+                identifier = GraphSource(record=target, field=field, value=key)
+                if identifier not in sources:
+                    sources.append(identifier)
+    for (source, target), sources in citation_sources.items():
+        identifiers_matched = [s for s in sources if s.record == target]
+        fields = ", ".join(s.field for s in identifiers_matched)
+        matched_ids = ", ".join(s.value for s in identifiers_matched)
+        edges.append(
+            GraphEdge(
+                source=source,
+                target=target,
+                relation_type="cites",
+                reason=f"원문에서 추출된 {fields}가 대상 논문의 식별자 {matched_ids}와 일치",
+                sources=sources,
+            )
+        )
     for (kind, field, _), sources in sorted(matches.items()):
         by_record = {s.record: s for s in sources}
         ordered = [by_record[key] for key in sorted(by_record)]
@@ -211,11 +221,7 @@ def build_graph(
             warnings.add(f"개념 별칭 충돌 · {alias} · {', '.join(sorted(slugs))}")
 
     def endpoint(kind: str, key: str) -> str:
-        if kind == "concept" and key not in concept_by_slug:
-            matches = aliases.get(concept_key(key), set())
-            if len(matches) == 1:
-                key = next(iter(matches))
-        return f"{kind}:{key}"
+        return f"{kind}:{resolve_endpoint_id(kind, key, aliases)}"
 
     for r in relations:
         source, target = endpoint(r.source_kind, r.source_id), endpoint(r.target_kind, r.target_id)

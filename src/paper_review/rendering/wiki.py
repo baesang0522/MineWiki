@@ -5,6 +5,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from paper_review.config import AppSettings
+from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
 from paper_review.knowledge.graph import build_graph
 from paper_review.models import ConceptRecord, PaperCard, ProcessedCatalog, ResearchRelation
 from paper_review.news_models import NewsRecord
@@ -46,6 +47,16 @@ class WikiRenderer:
         news: list[NewsRecord] | None = None,
     ) -> list[Path]:
         """Render index, detail pages, map, and a stable local stylesheet."""
+        aliases = concept_index(concepts)
+        relations = [
+            r.model_copy(
+                update={
+                    "source_id": resolve_endpoint_id(r.source_kind, r.source_id, aliases),
+                    "target_id": resolve_endpoint_id(r.target_kind, r.target_id, aliases),
+                }
+            )
+            for r in relations
+        ]
         (directory / "concepts").mkdir(parents=True, exist_ok=True)
         (directory / "assets").mkdir(parents=True, exist_ok=True)
         paths = [directory / "index.html"]

@@ -1,9 +1,31 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from paper_review.knowledge.graph import build_graph
-from paper_review.models import ConceptRecord, EvidenceReference, PaperCard, ResearchRelation
+from paper_review.models import (
+    ConceptRecord,
+    EvidenceReference,
+    PaperCard,
+    RelationsCatalog,
+    ResearchRelation,
+)
 from paper_review.rendering.wiki import WikiRenderer
+from paper_review.storage.json_store import load_model
+from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
+
+
+def test_source_catalog_has_no_self_relations() -> None:
+    catalog = load_model(Path("catalog/relations.json"), RelationsCatalog)
+    assert all(
+        (r.source_kind, r.source_id) != (r.target_kind, r.target_id) for r in catalog.relations
+    )
+    relation = catalog.relations[0].model_copy(
+        update={"source_kind": "paper", "target_kind": "paper", "source_id": "p", "target_id": "p"}
+    )
+    with pytest.raises(WikiPipelineError, match="자기참조"):
+        validate_relation_endpoints([relation], [], [PaperCard(stable_id="p", title="P")])
 
 
 def test_published_graph_has_cross_week_links() -> None:
@@ -109,12 +131,14 @@ def test_forward_citation_and_reviewed_relation_precedence() -> None:
         stable_id="z",
         title="Old",
         arxiv_id="2301.00001",
+        doi="10.1234/example",
         html_path="reports/2023-W01/papers/z.html",
     )
     new = PaperCard(
         stable_id="a",
         title="New",
-        referenced_arxiv_ids=["2301.00001v2"],
+        referenced_arxiv_ids=["2301.00001v2", "2301.00001v1"],
+        referenced_dois=["10.1234/example"],
         html_path="reports/2024-W01/papers/a.html",
     )
     (citation,) = build_graph([], [], [old, new], []).edges
@@ -123,7 +147,15 @@ def test_forward_citation_and_reviewed_relation_precedence() -> None:
         "paper:z",
         "cites",
     )
-    assert citation.sources[0].value == "2301.00001v2"
+    assert [(s.field, s.value) for s in citation.sources if s.record == "paper:a"] == [
+        ("referenced_arxiv_ids", "2301.00001v1"),
+        ("referenced_arxiv_ids", "2301.00001v2"),
+        ("referenced_dois", "10.1234/example"),
+    ]
+    assert [(s.field, s.value) for s in citation.sources if s.record == "paper:z"] == [
+        ("arxiv_id", "2301.00001"),
+        ("doi", "10.1234/example"),
+    ]
 
     ref = EvidenceReference(
         section_order=0,
