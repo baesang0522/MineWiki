@@ -43,8 +43,8 @@ def build_home(root: Path, settings: AppSettings) -> None:
     with tempfile.TemporaryDirectory(dir=root, prefix=".home-stage-") as temp_name:
         stage = Path(temp_name)
         if not resolve_in_workspace(root, settings.paths.concepts).exists():
-            verify_data(root)
-            stage_home(root, _archive_settings(settings), stage, card_pattern="*/card.json")
+            manifest = verify_data(root)
+            stage_home(root, _archive_settings(settings), stage, card_paths=manifest.card_paths())
         else:
             stage_home(root, settings, stage)
         commit_staged(stage, root, [Path("index.html")])
@@ -52,7 +52,6 @@ def build_home(root: Path, settings: AppSettings) -> None:
 
 def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) -> int:
     """Update presentation only, preserving original artifacts, catalog and run records."""
-    card_pattern = "*.json"
     paper_inputs = settings.paths.analysis_artifacts
     week_inputs = paper_inputs / "weeks"
     if not resolve_in_workspace(root, settings.paths.concepts).exists():
@@ -62,7 +61,7 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
         data = Path("data")
         paper_inputs = data / "papers"
         week_inputs = data / "weeks"
-        card_pattern = "*/card.json"
+        card_paths = manifest.card_paths()
         settings = _archive_settings(settings)
         weeks = {
             Path(name).parent.name
@@ -75,6 +74,7 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
             if name.startswith("weeks/") and name.endswith("/news.json")
         }
     else:
+        card_paths = sorted(resolve_in_workspace(root, settings.paths.papers).glob("*.json"))
         reports = resolve_in_workspace(root, settings.paths.reports)
         weeks = {p.parent.name for p in reports.glob("????-W??/index.html")}
         news_weeks = {p.stem for p in (reports / "news").glob("????-W??.html")}
@@ -83,10 +83,7 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
     templates = resolve_in_workspace(root, settings.paths.templates)
     concepts = load_model(resolve_in_workspace(root, settings.paths.concepts), ConceptsCatalog)
     relations = load_model(resolve_in_workspace(root, settings.paths.relations), RelationsCatalog)
-    cards = [
-        load_model(resolve_in_workspace(root, p), PaperCard)
-        for p in sorted(resolve_in_workspace(root, settings.paths.papers).glob(card_pattern))
-    ]
+    cards = [load_model(resolve_in_workspace(root, p), PaperCard) for p in card_paths]
     news = load_news(root, settings)
     linked_cards = display_cards(root, settings, cards)
     with tempfile.TemporaryDirectory(dir=root, prefix=".html-stage-") as temp_name:
@@ -171,7 +168,11 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
             (stage / relative).parent.mkdir(parents=True, exist_ok=True)
             (stage / relative).write_bytes((templates / "style.css").read_bytes())
         stage_home(
-            root, settings, stage, card_pattern=card_pattern, staged_publications_only=from_data
+            root,
+            settings,
+            stage,
+            card_paths=card_paths if from_data else None,
+            staged_publications_only=from_data,
         )
         files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
         for relative in files:

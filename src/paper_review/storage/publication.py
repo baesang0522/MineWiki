@@ -7,27 +7,33 @@ from pathlib import Path
 from typing import Literal
 
 from bs4 import BeautifulSoup
+from pydantic import ValidationError
 
 from paper_review.config import AppSettings
 from paper_review.models import (
+    ConceptEnrichmentArtifact,
     DocumentManifest,
     ExtractionRunRecord,
+    PaperAnalysisContent,
     PaperCard,
+    PaperCardInput,
     PaperSource,
     ProcessedCatalog,
     ProcessedItem,
     PublishedPaper,
     PublishedWeek,
+    SectionAnalysisCollection,
     StrictModel,
     StudyGuide,
     WeeklyPipelineRun,
     WeeklySynthesis,
 )
-from paper_review.news_models import NewsArtifact
+from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.study_guide import file_sha256
+from paper_review.weekly_pipeline import analysis_artifacts_sha256
 from paper_review.weeks import build_week_window, parse_iso_week
 from paper_review.wiki_pipeline import commit_staged
 
@@ -36,6 +42,14 @@ class PublicationManifest(StrictModel):
     version: Literal[1] = 1
     files: dict[str, str]
     unavailable_documents: list[str]
+
+    def card_paths(self) -> list[Path]:
+        """List verified paper cards in the same order as the legacy catalog."""
+        return [
+            Path("data") / name
+            for name in sorted(self.files)
+            if Path(name).full_match("papers/*/card.json")
+        ]
 
 
 def _path(root: Path, relative: Path) -> Path:
@@ -58,7 +72,12 @@ def verify_data(root: Path) -> PublicationManifest:
 
 
 def load_published_week(
-    root: Path, settings: AppSettings, week: str, items: dict[str, ProcessedItem]
+    root: Path,
+    settings: AppSettings,
+    week: str,
+    items: dict[str, ProcessedItem],
+    *,
+    artifact_hashes: dict[str, dict[str, str]] | None = None,
 ) -> PublishedWeek:
     """Recover the original selection metadata from a publication, extraction, or legacy cover."""
     parse_iso_week(week)
@@ -66,6 +85,16 @@ def load_published_week(
     run = load_model(_path(root, paths.runs / f"{week}.json"), WeeklyPipelineRun)
     if run.reference_week != week or run.status != "succeeded":
         raise StorageError(f"완료된 주간 실행 기록이 필요합니다: {week}")
+    if artifact_hashes is not None:
+        digest = analysis_artifacts_sha256(
+            {
+                path: sha
+                for identifier in run.selected_ids
+                for path, sha in artifact_hashes.get(identifier, {}).items()
+            }
+        )
+        if run.recorded_analysis_hashes() != {digest}:
+            raise StorageError(f"주간 분석 파일 SHA-256 불일치: {week}")
     saved = _path(root, paths.analysis_artifacts / "weeks" / week / "publication.json")
     extraction = _path(root, paths.runs / "extraction" / f"{week}.json")
     if saved.is_file() or extraction.is_file():
@@ -173,6 +202,7 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
         if _path(root, news).is_file():
             copy(news, Path("news.json"))
 
+        artifact_hashes: dict[str, dict[str, str]] = {}
         for card_path in sorted(_path(root, paths.papers).glob("*.json")):
             card = load_model(_path(root, card_path.relative_to(root)), PaperCard)
             slug = stable_path_slug(card.stable_id)
@@ -181,17 +211,23 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
             if card_path.stem != slug:
                 raise StorageError(f"논문 카드의 ID와 경로 불일치: {card_path.name}")
             copy(card_path.relative_to(root), folder / "card.json")
-            copy(
-                source / "paper-analysis.json",
-                folder / "paper-analysis.json",
-                card.source_analysis_sha256,
-            )
-            for artifact in (
-                "section-analyses.json",
-                "concept-enrichment.json",
-                "paper-card-input.json",
+            paper_hashes = artifact_hashes[card.stable_id] = {}
+            for artifact, model in (
+                ("paper-analysis.json", PaperAnalysisContent),
+                ("section-analyses.json", SectionAnalysisCollection),
+                ("concept-enrichment.json", ConceptEnrichmentArtifact),
+                ("paper-card-input.json", PaperCardInput),
             ):
-                copy(source / artifact, folder / artifact)
+                body = _path(root, source / artifact).read_bytes()
+                try:
+                    model.model_validate_json(body)
+                except ValidationError as exc:
+                    raise StorageError(
+                        f"분석 파일이 유효하지 않습니다: {source / artifact}"
+                    ) from exc
+                expected = card.source_analysis_sha256 if model is PaperAnalysisContent else None
+                save(folder / artifact, body, expected)
+                paper_hashes[str(source / artifact)] = hashes[str(folder / artifact)]
             guide_path = _path(root, source / "study-guide.json")
             guide = load_model(guide_path, StudyGuide) if guide_path.exists() else None
             if guide:
@@ -202,6 +238,9 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 ):
                     raise StorageError(f"상세 가이드의 입력 불일치: {slug}")
                 copy(source / "study-guide.json", folder / "study-guide.json")
+                paper_hashes[str(source / "study-guide.json")] = hashes[
+                    str(folder / "study-guide.json")
+                ]
                 if not re.fullmatch(r"[a-f0-9]{64}", guide.concept_catalog_sha256):
                     raise StorageError(f"개념 카탈로그 SHA-256 형식 오류: {slug}")
                 needed.add(guide.concept_catalog_sha256)
@@ -242,7 +281,9 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
         for week in sorted(published):
             parse_iso_week(week)
             folder = Path("weeks") / week
-            publication = load_published_week(root, settings, week, items)
+            publication = load_published_week(
+                root, settings, week, items, artifact_hashes=artifact_hashes
+            )
             selected = {paper.stable_id for paper in publication.papers}
             synthesis = load_model(
                 _path(root, source_weeks / week / "weekly-synthesis.json"), WeeklySynthesis
@@ -271,19 +312,37 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 folder / "publication.json", (publication.model_dump_json(indent=2) + "\n").encode()
             )
 
-        for report in sorted(_path(root, paths.reports / "news").glob("????-W??.html")):
-            parse_iso_week(report.stem)
-            news_path = Path("weeks") / report.stem / "news.json"
+        records = load_news(root, settings).records
+        news_weeks = {record.week for record in records}
+        news_weeks.update(p.stem for p in _path(root, paths.runs / "news").glob("????-W??.json"))
+        news_weeks.update(p.stem for p in _path(root, paths.reports / "news").glob("????-W??.html"))
+        snapshots = {
+            (source.snapshot_path, source.sha256)
+            for record in records
+            for source in record.item.sources
+        }
+        for week in sorted(news_weeks):
+            parse_iso_week(week)
+            news_path = Path("weeks") / week / "news.json"
             weekly_news = load_model(
                 _path(root, paths.analysis_artifacts / news_path), NewsArtifact
             )
-            if weekly_news.reference_week != report.stem:
+            if weekly_news.reference_week != week:
                 raise StorageError(f"뉴스 주차 불일치: {news_path}")
             validate_news(root, settings, weekly_news)
+            snapshots.update(
+                (source.snapshot_path, source.sha256)
+                for item in weekly_news.items
+                for source in item.sources
+            )
             copy(paths.analysis_artifacts / news_path, news_path)
         sources = paths.analysis_artifacts / "news"
+        for name, digest in sorted(snapshots):
+            path = Path(name)
+            copy(path, Path("news") / path.relative_to(sources), digest)
+        cited = {Path(name) for name, _ in snapshots}
         for snapshot in sorted(_path(root, sources).rglob("*")):
-            if snapshot.suffix in {".txt", ".json"}:
+            if snapshot.suffix in {".txt", ".json"} and snapshot.relative_to(root) not in cited:
                 copy(
                     snapshot.relative_to(root), Path("news") / snapshot.relative_to(root / sources)
                 )

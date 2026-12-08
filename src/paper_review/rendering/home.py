@@ -31,7 +31,7 @@ def stage_home(
     settings: AppSettings,
     stage: Path,
     *,
-    card_pattern: str = "*.json",
+    card_paths: list[Path] | None = None,
     staged_publications_only: bool = False,
 ) -> None:
     """Render index.html using staged publication files in preference to existing ones."""
@@ -72,7 +72,9 @@ def stage_home(
     entries: list[Entry] = []
     concept_origins: dict[str, list[Entry]] = defaultdict(list)
     cards: dict[str, PaperCard] = {}
-    for path in files(paths.papers, card_pattern):
+    if card_paths is None:
+        card_paths = files(paths.papers, "*.json")
+    for path in card_paths:
         card = load_model(published(path), PaperCard)
         cards[card.stable_id] = card
         if arxiv_id := normalize_arxiv_id(card.arxiv_id):

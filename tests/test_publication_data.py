@@ -23,7 +23,8 @@ def tree_hashes(root: Path) -> dict[Path, str]:
     }
 
 
-def test_publication_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture
+def legacy(tmp_path: Path) -> Path:
     source = Path.cwd()
     legacy = tmp_path / "legacy"
     for folder in (
@@ -39,6 +40,49 @@ def test_publication_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     for path in (source / "runs").glob("????-W??.json"):
         shutil.copyfile(path, legacy / "runs" / path.name)
     shutil.copytree(source / "tests/fixtures/w35/cache/documents", legacy / "cache/documents")
+    return legacy
+
+
+@pytest.mark.parametrize("damage", ["invalid", "valid_but_changed"])
+def test_migration_preserves_archive_on_batch_damage(
+    legacy: Path, monkeypatch: pytest.MonkeyPatch, damage: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(legacy)
+    assert main(["--migrate-data"]) == 0
+    before = tree_hashes(legacy / "data")
+    batch = next((legacy / "analysis").glob("*/section-analyses.json"))
+    batch.write_bytes(b"{}" if damage == "invalid" else batch.read_bytes() + b"\n")
+    assert main(["--migrate-data"]) == 1
+    error = "section-analyses.json" if damage == "invalid" else "주간 분석 파일 SHA-256 불일치"
+    assert error in capsys.readouterr().err
+    assert tree_hashes(legacy / "data") == before
+
+
+def test_archive_build_ignores_unlisted_cards(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for folder in ("data", "config", "src/paper_review/rendering/templates"):
+        shutil.copytree(folder, tmp_path / folder)
+    monkeypatch.chdir(tmp_path)
+    assert main(["--build-from-data"]) == 0
+    home = Path("index.html").read_bytes()
+    wiki = tree_hashes(Path("knowledge"))
+    cards = Path("data/papers")
+    card = json.loads(next(cards.glob("*/card.json")).read_bytes())
+    backup = cards / "zzz-backup/card.json"
+    backup.parent.mkdir()
+    backup.write_text(json.dumps({**card, "title": "백업 카드", "problem": "백업 검색어"}))
+    assert main(["--build-from-data"]) == 0
+    assert tree_hashes(Path("knowledge")) == wiki
+    assert Path("index.html").read_bytes() == home
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == home
+
+
+def test_publication_round_trip(
+    legacy: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = Path.cwd()
     monkeypatch.chdir(legacy)
     assert main(["--migrate-data"]) == 0
     first = tree_hashes(legacy / "data")

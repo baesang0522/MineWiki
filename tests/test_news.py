@@ -9,7 +9,9 @@ from paper_review.config import AppSettings
 from paper_review.models import ConceptsCatalog
 from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import run_news
+from paper_review.rendering.refresh import refresh_html
 from paper_review.storage.json_store import load_model
+from paper_review.storage.publication import migrate_data
 from paper_review.wiki_pipeline import WikiPipelineError
 
 
@@ -105,6 +107,42 @@ def hashes(root: Path) -> dict[str, str]:
         for p in (root / folder).rglob("*")
         if p.is_file()
     }
+
+
+def test_migration_archives_referenced_markdown_snapshot(tmp_path: Path) -> None:
+    payload = workspace(tmp_path)
+    snapshot = Path("analysis/news/sources/example.md")
+    (tmp_path / snapshot.with_suffix(".txt")).rename(tmp_path / snapshot)
+    artifact = NewsArtifact.model_validate(payload)
+    artifact.items[0].sources[0].snapshot_path = str(snapshot)
+    save(tmp_path, artifact.model_dump(mode="json"))
+    settings = AppSettings()
+    run_news(tmp_path, settings, artifact.reference_week)
+    (tmp_path / settings.paths.processed_items).write_text('{"items": []}')
+    manifest = migrate_data(tmp_path, settings)
+    name = snapshot.relative_to("analysis")
+    assert manifest.files[str(name)] == artifact.items[0].sources[0].sha256
+    assert (tmp_path / "data" / name).read_bytes() == (tmp_path / snapshot).read_bytes()
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_migration_restores_missing_news_page(tmp_path: Path, empty: bool) -> None:
+    payload = workspace(tmp_path)
+    if empty:
+        payload["items"] = []
+    save(tmp_path, payload)
+    settings = AppSettings()
+    report = run_news(tmp_path, settings, "2026-W38")
+    expected_page = report.read_bytes()
+    expected_home = (tmp_path / "index.html").read_bytes()
+    report.unlink()
+    if not empty:
+        (tmp_path / "runs/news/2026-W38.json").unlink()
+    (tmp_path / settings.paths.processed_items).write_text('{"items": []}')
+    migrate_data(tmp_path, settings)
+    refresh_html(tmp_path, settings, from_data=True)
+    assert report.read_bytes() == expected_page
+    assert (tmp_path / "index.html").read_bytes() == expected_home
 
 
 def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path) -> None:

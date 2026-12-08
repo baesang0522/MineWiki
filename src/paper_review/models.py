@@ -943,6 +943,20 @@ class WeeklyPipelineRun(StrictModel):
     processed_count: int = Field(default=0, ge=0)
     api_token_usage: int = 0
 
+    def recorded_analysis_hashes(self) -> set[str]:
+        """Return the analysis bundle digests recorded by its producing and consuming stages."""
+        hashes = set()
+        for stage in self.stages:
+            if stage.name == "analysis_artifacts":
+                digest = stage.output_sha256
+            elif stage.name in {"analysis_validation", "paper_cards"}:
+                digest = stage.input_sha256
+            else:
+                continue
+            if digest is not None:
+                hashes.add(digest)
+        return hashes
+
 
 class ResearchRelationsArtifact(StrictModel):
     """Codex judgments constrained to a deterministic paper shortlist."""
