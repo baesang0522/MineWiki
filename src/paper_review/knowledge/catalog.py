@@ -26,7 +26,7 @@ def concept_index(records: list[ConceptRecord]) -> dict[str, set[str]]:
     """Map every canonical-name and explicit-alias key to matching slugs."""
     index: dict[str, set[str]] = defaultdict(set)
     for record in records:
-        for value in [record.name, *record.aliases]:
+        for value in [record.slug, record.name, *record.aliases]:
             index[concept_key(value)].add(record.slug)
     return dict(index)
 
@@ -37,6 +37,15 @@ def matching_slugs(item: EnrichedConcept, index: dict[str, set[str]]) -> set[str
     for value in [item.canonical_name, *item.aliases]:
         matches.update(index.get(concept_key(value), set()))
     return matches
+
+
+def resolve_endpoint_id(kind: str, key: str, index: dict[str, set[str]]) -> str:
+    """Resolve a unique concept alias, giving exact slugs precedence on collisions."""
+    if kind == "concept":
+        matches = index.get(concept_key(key), set())
+        if len(matches) == 1:
+            return next(iter(matches))
+    return key
 
 
 def shortlist_paper_relations(

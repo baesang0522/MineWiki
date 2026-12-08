@@ -121,10 +121,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.build_from_data:
             count = refresh_html(root, settings, from_data=True)
-            print(f"영구 데이터에서 HTML/CSS {count}개를 생성했습니다.")
+            print(f"영구 데이터에서 발행 파일 {count}개를 생성했습니다.")
             return 0
         if args.refresh_html:
-            print(f"기존 HTML/CSS {refresh_html(root, settings)}개를 갱신했습니다.")
+            print(f"기존 발행 파일 {refresh_html(root, settings)}개를 갱신했습니다.")
             return 0
         if args.build_news:
             path = run_news(root, settings, week)

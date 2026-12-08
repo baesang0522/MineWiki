@@ -3932,6 +3932,18 @@
       ],
       "created_at": "2026-12-07T00:55:27.952630Z",
       "updated_at": "2026-12-07T00:55:27.952630Z"
+    },
+    {
+      "source_id": "policy-aware-confidence-calibration",
+      "target_id": "confidence-calibration",
+      "relation_type": "narrower_than",
+      "generation_method": "codex_inferred",
+      "evidence": "두 개념의 핵심 설명을 대조했다. 신뢰도 보정은 예측 확률과 관측 정답률의 일치를 다루고, 선택 정책 인지 신뢰도 보정은 여기에 선택·라우팅 정보라는 조건을 추가한다.",
+      "confidence": 0.85,
+      "verification_status": "suggested",
+      "source_kind": "concept",
+      "target_kind": "concept",
+      "evidence_refs": []
     }
   ]
 }

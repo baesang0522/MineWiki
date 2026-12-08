@@ -123,6 +123,14 @@ def test_migration_archives_referenced_markdown_snapshot(tmp_path: Path) -> None
     name = snapshot.relative_to("analysis")
     assert manifest.files[str(name)] == artifact.items[0].sources[0].sha256
     assert (tmp_path / "data" / name).read_bytes() == (tmp_path / snapshot).read_bytes()
+    clean = tmp_path / "clean"
+    shutil.copytree(tmp_path / "data", clean / "data")
+    shutil.copytree(tmp_path / settings.paths.templates, clean / settings.paths.templates)
+    refresh_html(clean, settings, from_data=True)
+    graph = json.loads((clean / "knowledge/graph.json").read_bytes())
+    (edge,) = [e for e in graph["edges"] if e["relation_type"] == "discusses"]
+    source = edge["sources"][0]
+    assert (clean / source["snapshot"]).read_text() == source["value"]
 
 
 @pytest.mark.parametrize("empty", [False, True])
@@ -158,6 +166,10 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path)
     assert load_news(tmp_path, settings).records[0].html_path in home
     assert "knowledge/concepts/typed-decision.html" in home
     assert "Example &lt;script&gt;" in home
+    graph = json.loads((tmp_path / "knowledge/graph.json").read_bytes())
+    (edge,) = [e for e in graph["edges"] if e["relation_type"] == "discusses"]
+    assert edge["target"] == "concept:typed-decision"
+    assert edge["sources"][0]["value"] == (tmp_path / edge["sources"][0]["snapshot"]).read_text()
     first = hashes(tmp_path)
     run_news(tmp_path, settings, "2026-W38")
     assert hashes(tmp_path) == first

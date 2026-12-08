@@ -18,6 +18,7 @@ from pydantic import BaseModel, ValidationError
 
 from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, normalize_doi, normalize_url
+from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
 from paper_review.llm.evidence import validate_analysis_evidence, validate_evidence_references
 from paper_review.models import (
     ConceptEnrichmentArtifact,
@@ -561,6 +562,7 @@ def scan(root: Path) -> Snapshot:
                 inv.issues.append(f"주간 관계 주차 불일치: {relation_path}")
 
     relation_counts: Counter[str] = Counter()
+    aliases = concept_index(concepts.concepts)
     relation_ids: list[str] = []
     for path, entries in relation_groups.items():
         for relation in entries:
@@ -572,7 +574,8 @@ def scan(root: Path) -> Snapshot:
                 (relation.source_kind, relation.source_id),
                 (relation.target_kind, relation.target_id),
             ):
-                inv.ids(path, kind, [item_id], paper_ids if kind == "paper" else concept_ids)
+                resolved_id = resolve_endpoint_id(kind, item_id, aliases)
+                inv.ids(path, kind, [resolved_id], paper_ids if kind == "paper" else concept_ids)
             if path == "catalog/relations.json":
                 relation_ids.append(f"{ends}:{relation.relation_type.value}")
                 relation_counts[f"{relation.source_kind}->{relation.target_kind}"] += 1

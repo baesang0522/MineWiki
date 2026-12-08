@@ -220,6 +220,45 @@ def test_invalid_artifact_leaves_catalog_unchanged(tmp_path: Path) -> None:
     assert (root / "catalog/concepts.json").read_bytes() == before
 
 
+@pytest.mark.parametrize("use_alias", [False, True])
+def test_republication_preserves_verified_relation(tmp_path: Path, use_alias: bool) -> None:
+    root = _workspace(tmp_path, empty_catalogs=False)
+    path = root / "catalog/relations.json"
+    catalog = json.loads(path.read_bytes())
+    slug = "mixture-of-experts-serving"
+    relation = next(
+        r
+        for r in catalog["relations"]
+        if r["source_id"] == "arxiv:2608.16157" and r["target_id"] == slug
+    )
+    if use_alias:
+        relation["target_id"] = "MoE serving"
+        path.write_text(json.dumps(catalog))
+    else:
+        artifact_path = root / "analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json"
+        artifact = json.loads(artifact_path.read_bytes())
+        proposal = next(
+            p for p in artifact["concepts"] if p["canonical_name"] == "Mixture-of-Experts serving"
+        )
+        proposal.update(
+            paper_relation="related_background", provenance="model_background", evidence=[]
+        )
+        artifact_path.write_text(json.dumps(artifact))
+
+    run_wiki(root, load_settings(root / "config/settings.yaml"), "2026-W35", "2608.16157")
+    assert relation in json.loads(path.read_bytes())["relations"]
+    graph = json.loads((root / "knowledge/graph.json").read_bytes())
+    (edge,) = [
+        e
+        for e in graph["edges"]
+        if (e["source"], e["target"], e["relation_type"])
+        == ("paper:arxiv:2608.16157", f"concept:{slug}", "uses")
+    ]
+    assert edge["verification_status"] == "verified"
+    assert edge["sources"][0]["reference"]["excerpt"] == relation["evidence_refs"][0]["excerpt"]
+    assert relation["evidence"] in (root / f"knowledge/concepts/{slug}.html").read_text()
+
+
 def test_existing_human_content_is_not_overwritten(tmp_path: Path) -> None:
     root = _workspace(tmp_path, empty_catalogs=False)
     catalog_path = root / "catalog/concepts.json"
@@ -227,11 +266,13 @@ def test_existing_human_content_is_not_overwritten(tmp_path: Path) -> None:
     target = next(item for item in catalog.concepts if item.slug == "mixture-of-experts-serving")
     target.content = _content("사람이 고친 설명")
     target.creation_method = "human"
+    target.related_concepts = ["bandwidth-adaptive-execution"]
     catalog_path.write_text(catalog.model_dump_json(indent=2) + "\n")
     run_wiki(root, load_settings(root / "config/settings.yaml"), "2026-W35", "2608.16157")
     updated = ConceptsCatalog.model_validate_json(catalog_path.read_text())
     target = next(item for item in updated.concepts if item.slug == "mixture-of-experts-serving")
     assert target.content is not None and target.content.overview_ko == "사람이 고친 설명"
+    assert target.related_concepts == ["bandwidth-adaptive-execution"]
 
 
 def test_commit_failure_rolls_back_all_replaced_files(tmp_path: Path) -> None:

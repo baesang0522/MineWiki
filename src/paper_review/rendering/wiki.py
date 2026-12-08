@@ -5,6 +5,8 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from paper_review.config import AppSettings
+from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
+from paper_review.knowledge.graph import build_graph
 from paper_review.models import ConceptRecord, PaperCard, ProcessedCatalog, ResearchRelation
 from paper_review.news_models import NewsRecord
 from paper_review.storage.json_store import load_model, resolve_in_workspace
@@ -45,9 +47,19 @@ class WikiRenderer:
         news: list[NewsRecord] | None = None,
     ) -> list[Path]:
         """Render index, detail pages, map, and a stable local stylesheet."""
+        aliases = concept_index(concepts)
+        relations = [
+            r.model_copy(
+                update={
+                    "source_id": resolve_endpoint_id(r.source_kind, r.source_id, aliases),
+                    "target_id": resolve_endpoint_id(r.target_kind, r.target_id, aliases),
+                }
+            )
+            for r in relations
+        ]
         (directory / "concepts").mkdir(parents=True, exist_ok=True)
         (directory / "assets").mkdir(parents=True, exist_ok=True)
-        paths = [directory / "index.html", directory / "research-map.html"]
+        paths = [directory / "index.html"]
         (directory / "assets" / "style.css").write_text(
             self.environment.get_template("style.css").render()
             + self.environment.get_template("wiki_style.css").render(),
@@ -78,10 +90,35 @@ class WikiRenderer:
                 ),
                 encoding="utf-8",
             )
-        (directory / "research-map.html").write_text(
+        paths.extend(self.render_graph(directory, concepts, relations, cards, news or []))
+        return paths
+
+    def render_graph(
+        self,
+        directory: Path,
+        concepts: list[ConceptRecord],
+        relations: list[ResearchRelation],
+        cards: list[PaperCard],
+        news: list[NewsRecord],
+    ) -> list[Path]:
+        """Write graph data and its local reading view from the same staged catalog."""
+        graph = build_graph(concepts, relations, cards, news)
+        directory.mkdir(parents=True, exist_ok=True)
+        data = directory / "graph.json"
+        data.write_text(graph.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8")
+        paper_edges = [
+            edge
+            for edge in graph.edges
+            if edge.source.startswith("paper:") and edge.target.startswith("paper:")
+        ]
+        research_map = directory / "research-map.html"
+        research_map.write_text(
             self.environment.get_template("research_map.html").render(
-                concepts=concepts, relations=relations, cards=cards, news=news or []
+                cards=cards,
+                news=news,
+                graph=graph,
+                paper_edges=paper_edges,
             ),
             encoding="utf-8",
         )
-        return paths
+        return [data, research_map]

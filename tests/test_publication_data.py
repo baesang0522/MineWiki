@@ -247,6 +247,9 @@ def test_publication_round_trip(
         shutil.copytree(legacy / folder, clean / folder)
     monkeypatch.chdir(clean)
     assert main(["--build-from-data"]) == 0
+    assert (
+        Path("knowledge/graph.json").read_bytes() == (source / "knowledge/graph.json").read_bytes()
+    )
     expected = {
         p.relative_to(source)
         for directory in ("reports", "knowledge")

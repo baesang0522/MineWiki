@@ -120,12 +120,17 @@ Phase 4.1에서는 FreeToken baseline을 `llama.cpp`, `Ollama`, `KTransformers`,
 때만 갱신 시각과 changed-files가 변한다. MoE serving과 semantic caching의 강한 prerequisite는
 제거했고 bandwidth 관계는 FreeToken의 expert-miss 실행 맥락으로 좁혔다.
 
-현재 위키는 W35 다섯 paper card와 11개 개념을 포함한다. paper-supported paper→concept 관계는
-verified이고, 외부 자료로 별도 확인하지 않은 model-background 관계는 suggested로 유지한다.
-결정적 paper shortlist는 0건이어서 paper→paper 관계를 임의 생성하지 않았다. 결과는
-`knowledge/index.html`, `knowledge/concepts/`,
-`knowledge/research-map.html`, 실행 기록은 `runs/wiki/YYYY-Www.json`에 저장된다. 동일 입력을
-반복 실행해도 catalog와 HTML 내용은 변하지 않는다.
+### 연구 그래프
+
+[연구 맵](knowledge/research-map.html)에서 서로 다른 주차의 논문과 연결 근거를 볼 수 있다.
+위키·뉴스·주간 발행과 `--build-from-data`는 [그래프 JSON](knowledge/graph.json)을 함께 만든다.
+빌드는 전체 논문 카드와 개념·뉴스·관계 카탈로그만 대조한다. 기존 주간 후보 목록과 분석 해시는 유지한다.
+
+- `nodes`의 키는 종류와 기존 ID의 조합이다. 예를 들어 `paper:arxiv:…`는 논문, `concept:<slug>`는 개념이다. `path`는 저장소 루트 기준 상세 주소다.
+- 주제 태그는 `topic`, 검증된 논문 도입 관계가 있는 개념은 `technique`, 그 밖의 개념과 검토된 상위 개념은 `common_concept`로 분류한다. 두 개념 설명을 검토해 세부 기법이 어느 개념의 특수한 경우인지 확인하면 카탈로그에 `narrower_than` 방향과 판단 이유를 기록한다. `prerequisite_of`는 학습 순서를 뜻한다.
+- 그래프는 기존 slug를 우선하고, 이전 이름이나 명시적 별칭은 일치하는 개념이 하나일 때 해석한다. 여러 slug에 걸친 별칭, 끊어진 참조, 검증 근거가 빠진 관계는 `warnings`에서 확인할 수 있다.
+- 같은 주차에는 기존 검토 결과를 사용한다. 다른 주차끼리는 DOI·arXiv 식별자, 양쪽 논문의 검증된 공통 개념, 근거가 붙은 문제·과제·방법·구성요소·데이터셋의 정확한 일치로 후보를 만든다. 이미 검토된 논문 쌍에는 기존 관계가 우선한다. 자동 연결은 `suggested`로 표시한다.
+- `edges`의 `reason`은 생성 이유, `sources`는 해당 레코드와 필드, 값 또는 원문 발췌 위치다. 뉴스는 편집된 논문 ID와 개념 해설을 사용하며, 인용이 있으면 스냅샷 경로와 원본 URL을 함께 내보낸다. 영구 데이터만 복원한 경우 뉴스 스냅샷은 `data/news/`에 있다.
 
 ## Phase 5 주간 완료와 복구
 
