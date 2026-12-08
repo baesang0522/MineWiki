@@ -17,6 +17,7 @@ from paper_review.models import (
     PaperAnalysisContent,
     PaperCard,
     PaperCardInput,
+    PaperDocument,
     PaperSource,
     ProcessedCatalog,
     ProcessedItem,
@@ -43,6 +44,11 @@ class PublicationManifest(StrictModel):
     files: dict[str, str]
     unavailable_documents: list[str]
 
+    def require(self, name: Path) -> None:
+        """Reject a build input absent from the verified archive."""
+        if str(name) not in self.files:
+            raise StorageError(f"보존 manifest에 입력 누락: {name}")
+
     def card_paths(self) -> list[Path]:
         """List verified paper cards in the same order as the legacy catalog."""
         return [
@@ -66,8 +72,14 @@ def verify_data(root: Path) -> PublicationManifest:
     data = _path(root, Path("data"))
     manifest = load_model(_path(data, Path("manifest.json")), PublicationManifest)
     for name, digest in manifest.files.items():
+        if str(Path(name)) != name:
+            raise StorageError(f"보존 파일 경로 표기 불일치: {name}")
         if file_sha256(_path(data, Path(name))) != digest:
             raise StorageError(f"보존 파일 SHA-256 불일치: {name}")
+    for name in ("concepts.json", "relations.json", "processed_items.json"):
+        manifest.require(Path(name))
+    if _path(data, Path("news.json")).exists():
+        manifest.require(Path("news.json"))
     return manifest
 
 
@@ -78,6 +90,7 @@ def load_published_week(
     items: dict[str, ProcessedItem],
     *,
     artifact_hashes: dict[str, dict[str, str]] | None = None,
+    weekly_hashes: dict[str, str] | None = None,
 ) -> PublishedWeek:
     """Recover the original selection metadata from a publication, extraction, or legacy cover."""
     parse_iso_week(week)
@@ -95,6 +108,20 @@ def load_published_week(
         )
         if run.recorded_analysis_hashes() != {digest}:
             raise StorageError(f"주간 분석 파일 SHA-256 불일치: {week}")
+    if weekly_hashes is not None:
+        for stage_name, filename in (
+            ("weekly_synthesis", "weekly-synthesis.json"),
+            ("relation_artifact", "research-relations.json"),
+        ):
+            recorded = [stage.output_sha256 for stage in run.stages if stage.name == stage_name]
+            if recorded != [weekly_hashes[filename]]:
+                raise StorageError(f"주간 발행 파일 SHA-256 불일치: {week}/{filename}")
+        if any(
+            stage.input_sha256 != weekly_hashes["weekly-synthesis.json"]
+            for stage in run.stages
+            if stage.name == "rendering" and stage.input_sha256 is not None
+        ):
+            raise StorageError(f"주간 렌더링 입력 SHA-256 불일치: {week}/weekly-synthesis.json")
     saved = _path(root, paths.analysis_artifacts / "weeks" / week / "publication.json")
     extraction = _path(root, paths.runs / "extraction" / f"{week}.json")
     if saved.is_file() or extraction.is_file():
@@ -244,17 +271,40 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 if not re.fullmatch(r"[a-f0-9]{64}", guide.concept_catalog_sha256):
                     raise StorageError(f"개념 카탈로그 SHA-256 형식 오류: {slug}")
                 needed.add(guide.concept_catalog_sha256)
+            for extra in _path(root, source).glob("*.json"):
+                relative = extra.relative_to(root)
+                if str(relative) not in paper_hashes:
+                    target = folder / "analysis" / extra.name
+                    copy(relative, target)
+                    paper_hashes[str(relative)] = hashes[str(target)]
             document = paths.document_cache / slug
             if _path(root, document).exists():
-                manifest = load_model(_path(root, document / "manifest.json"), DocumentManifest)
-                if manifest.stable_id != card.stable_id:
-                    raise StorageError(f"원문 ID 불일치: {slug}")
+                manifest_body = _path(root, document / "manifest.json").read_bytes()
+                document_body = _path(root, document / "document.json").read_bytes()
+                try:
+                    manifest = DocumentManifest.model_validate_json(manifest_body)
+                    normalized = PaperDocument.model_validate_json(document_body)
+                except ValidationError as exc:
+                    raise StorageError(f"원문 메타데이터가 유효하지 않습니다: {slug}") from exc
+                if (
+                    normalized.stable_id != card.stable_id
+                    or normalized.stable_id != manifest.stable_id
+                    or normalized.source_sha256 != manifest.source_sha256
+                    or normalized.source != manifest.source
+                    or normalized.source_url != manifest.source_url
+                    or normalized.parser_name != manifest.parser_name
+                    or normalized.parser_version != manifest.parser_version
+                ):
+                    raise StorageError(f"정규화 문서와 원문 출처 불일치: {slug}")
                 raw = DocumentStore.source_filename(manifest)
-                copy(document / raw, folder / "document" / raw, manifest.source_sha256)
-                copy(document / "manifest.json", folder / "document/manifest.json")
-                copy(
-                    document / "document.json",
+                raw_bytes = _path(root, document / raw).read_bytes()
+                if len(raw_bytes) != manifest.source_bytes:
+                    raise StorageError(f"원문 크기 불일치: {slug}")
+                save(folder / "document" / raw, raw_bytes, manifest.source_sha256)
+                save(folder / "document/manifest.json", manifest_body)
+                save(
                     folder / "document/document.json",
+                    document_body,
                     guide.document_sha256 if guide else None,
                 )
 
@@ -281,8 +331,17 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
         for week in sorted(published):
             parse_iso_week(week)
             folder = Path("weeks") / week
+            weekly_hashes = {}
+            for name in ("weekly-synthesis.json", "research-relations.json"):
+                copy(source_weeks / week / name, folder / name)
+                weekly_hashes[name] = hashes[str(folder / name)]
             publication = load_published_week(
-                root, settings, week, items, artifact_hashes=artifact_hashes
+                root,
+                settings,
+                week,
+                items,
+                artifact_hashes=artifact_hashes,
+                weekly_hashes=weekly_hashes,
             )
             selected = {paper.stable_id for paper in publication.papers}
             synthesis = load_model(
@@ -306,8 +365,6 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 for key in selected
             ):
                 raise StorageError(f"주간 종합 또는 상세 가이드 누락: {week}")
-            for name in ("weekly-synthesis.json", "research-relations.json"):
-                copy(source_weeks / week / name, folder / name)
             save(
                 folder / "publication.json", (publication.model_dump_json(indent=2) + "\n").encode()
             )

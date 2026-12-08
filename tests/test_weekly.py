@@ -13,6 +13,7 @@ from paper_review.news_models import NewsArtifact
 from paper_review.preservation import main as scan_preservation
 from paper_review.preservation import scan
 from paper_review.rendering.refresh import refresh_html
+from paper_review.storage.publication import migrate_data
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
 _VOID_ELEMENTS = {
@@ -142,6 +143,22 @@ def completed_week(tmp_path: Path) -> Path:
         no_open=True,
     )
     return root
+
+
+def test_migration_preserves_additional_published_analysis(tmp_path: Path) -> None:
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    slug = "arxiv-2608.09888-f0c77a8a0f"
+    extra = root / "analysis" / slug / "card.json"
+    extra.write_bytes(b'{"notes": "published analysis input"}\n')
+    run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    manifest = migrate_data(root, settings)
+    name = f"papers/{slug}/analysis/{extra.name}"
+    assert manifest.files[name] == hashlib.sha256(extra.read_bytes()).hexdigest()
+    assert (root / "data" / name).read_bytes() == extra.read_bytes()
+    assert (root / f"data/papers/{slug}/card.json").read_bytes() == (
+        root / f"catalog/papers/{slug}.json"
+    ).read_bytes()
 
 
 def test_scan_reports_broken_detail_link_on_weekly_cover(completed_week: Path) -> None:

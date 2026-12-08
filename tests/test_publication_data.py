@@ -79,6 +79,78 @@ def test_archive_build_ignores_unlisted_cards(
     assert Path("index.html").read_bytes() == home
 
 
+@pytest.mark.parametrize("name", ["weekly-synthesis.json", "research-relations.json"])
+def test_migration_rejects_changed_weekly_input(
+    legacy: Path, monkeypatch: pytest.MonkeyPatch, name: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(legacy)
+    assert main(["--migrate-data"]) == 0
+    before = tree_hashes(Path("data"))
+    path = Path("analysis/weeks/2026-W35") / name
+    if name == "weekly-synthesis.json":
+        synthesis = json.loads(path.read_bytes())
+        synthesis["common_threads_ko"][0] = "바뀐 종합 본문"
+        path.write_text(json.dumps(synthesis))
+    else:
+        path.write_text("{}")
+    assert main(["--migrate-data"]) == 1
+    assert name in capsys.readouterr().err
+    assert tree_hashes(Path("data")) == before
+
+
+def test_migration_rejects_replaced_document_source(
+    legacy: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(legacy)
+    assert main(["--migrate-data"]) == 0
+    before = tree_hashes(Path("data"))
+    raw = next(Path("cache/documents").glob("*/source.html"))
+    raw.write_bytes(b"<html>replacement</html>")
+    manifest = raw.with_name("manifest.json")
+    metadata = json.loads(manifest.read_bytes())
+    metadata["source_sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+    metadata["source_bytes"] = raw.stat().st_size
+    manifest.write_text(json.dumps(metadata))
+    assert main(["--migrate-data"]) == 1
+    assert raw.parent.name in capsys.readouterr().err
+    assert tree_hashes(Path("data")) == before
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "weeks/2026-W35/weekly-synthesis.json",
+        "papers/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json",
+        "papers/arxiv-2608.09888-f0c77a8a0f/study-guide.json",
+        "concepts.json",
+        "relations.json",
+        "processed_items.json",
+        "news.json",
+    ],
+)
+def test_archive_build_rejects_unlisted_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for folder in ("data", "config", "src/paper_review/rendering/templates"):
+        shutil.copytree(folder, tmp_path / folder)
+    monkeypatch.chdir(tmp_path)
+    manifest = Path("data/manifest.json")
+    metadata = json.loads(manifest.read_bytes())
+    del metadata["files"][name]
+    manifest.write_text(json.dumps(metadata))
+    if name.endswith("/weekly-synthesis.json"):
+        path = Path("data") / name
+        synthesis = json.loads(path.read_bytes())
+        synthesis["common_threads_ko"][0] = "미등록 파일에서 바꾼 본문"
+        path.write_text(json.dumps(synthesis))
+    cover = Path("reports/2026-W35/index.html")
+    cover.parent.mkdir(parents=True)
+    cover.write_text("기존 표지")
+    assert main(["--build-from-data"]) == 1
+    assert name in capsys.readouterr().err
+    assert cover.read_text() == "기존 표지"
+
+
 def test_publication_round_trip(
     legacy: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -86,6 +158,7 @@ def test_publication_round_trip(
     monkeypatch.chdir(legacy)
     assert main(["--migrate-data"]) == 0
     first = tree_hashes(legacy / "data")
+    assert first == tree_hashes(source / "data")
     assert main(["--migrate-data"]) == 0
     assert tree_hashes(legacy / "data") == first
 

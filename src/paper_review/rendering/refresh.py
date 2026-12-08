@@ -56,6 +56,7 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
     week_inputs = paper_inputs / "weeks"
     if not resolve_in_workspace(root, settings.paths.concepts).exists():
         from_data = True
+    manifest = None
     if from_data:
         manifest = verify_data(root)
         data = Path("data")
@@ -66,12 +67,12 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
         weeks = {
             Path(name).parent.name
             for name in manifest.files
-            if name.startswith("weeks/") and name.endswith("/publication.json")
+            if Path(name).full_match("weeks/*/publication.json")
         }
         news_weeks = {
             Path(name).parent.name
             for name in manifest.files
-            if name.startswith("weeks/") and name.endswith("/news.json")
+            if Path(name).full_match("weeks/*/news.json")
         }
     else:
         card_paths = sorted(resolve_in_workspace(root, settings.paths.papers).glob("*.json"))
@@ -123,6 +124,8 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
             )
         by_id = {card.stable_id: card for card in cards}
         for week in sorted(weeks):
+            if manifest is not None:
+                manifest.require(Path("weeks") / week / "weekly-synthesis.json")
             publication_path = resolve_in_workspace(root, week_inputs / week / "publication.json")
             if from_data or publication_path.is_file():
                 publication = load_model(publication_path, PublishedWeek)
@@ -145,6 +148,9 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
             for paper in publication.papers:
                 identifier = paper.stable_id
                 safe_id = stable_path_slug(identifier)
+                if manifest is not None:
+                    for name in ("card.json", "paper-analysis.json", "study-guide.json"):
+                        manifest.require(Path("papers") / safe_id / name)
                 folder = resolve_in_workspace(root, paper_inputs / safe_id)
                 analyses[identifier] = load_model(
                     folder / "paper-analysis.json", PaperAnalysisContent
