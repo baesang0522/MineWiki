@@ -1,0 +1,775 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2611.12805",
+  "document_sha256": "3c115721dd4cdb4a6bf0c6aacb7eaf2bd5ec6cd1562e696ed7b5ecf5ed60f8bf",
+  "analysis_sha256": "81b815cb3ae50ae41646e33ca5cf38ddd5277ed7c26ea6bf067ccce785978349",
+  "paper_card_sha256": "6d52b915b823c6b056a1acbdb5860fa32bc068cab03a7f968d7cd800c5d6234c",
+  "concept_catalog_sha256": "e58861693654b5fd5cba2d23cb02086cb16482d9a45e06977c099e04637d589a",
+  "paper_type": "model_algorithm",
+  "intended_audience": "영상 정합과 자기지도 학습의 평가 방법을 배우려는 개발자",
+  "assumed_prerequisites": [
+    "합성곱 특징과 영상 좌표",
+    "학습 손실과 평가 지표의 구분"
+  ],
+  "quick_read": {
+    "title": "비슷한 무늬를 올바른 위치로 맞추기",
+    "body_ko": "정합은 영상의 내용이 무엇인지 분류하는 작업이 아니라 같은 구조가 서로 어느 위치에 있는지 맞추는 작업이다. 지문에서는 피부가 눌리고 비틀리므로 전체를 회전하거나 평행 이동하는 것만으로는 충분하지 않다. 이 논문은 영상 쌍에서 변형을 바로 예측하지만 정답 이동 벡터를 학습 자료로 요구하지 않는다. 특징의 양방향 상관으로 대응을 찾고 적은 제어점의 이동을 보간한다. 단순히 영상 유사도가 높아지는 것에 만족하지 않고 별도의 특징점 매처가 진짜 쌍과 다른 사람의 쌍을 어떻게 평가하는지도 살핀다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 9,
+        "section_title": "3.2 Siamese matching module",
+        "source": "arxiv_html",
+        "excerpt": "we therefore propose a symmetric 2D Siamese correlation layer that computes two maps, C a ​ b C_{ab} and C b ​ a C_{ba} , processed in parallel. Given the two outputs of the feature extraction module ( Section 3.1 ), v a ∈ ℝ 512 × 14 × 14 v_{a}\\in\\mathbb{R}^{512\\times 14\\times 14} (reference) and v b ∈ ℝ 512 × 14 × 14 v_{b}\\in\\mathbb{R}^{512\\times 14\\times 14} (moving), we obtain C a ​ b , C b ​ a ∈ ℝ 196 × 14 × 14 C_{ab},C_{ba}\\in\\mathbb{R}^{196\\times 14\\times 14} . The first correlation map, C a ​ b C_{ab} , preserves the spatial coordinates of v a v_{a} . Each element at channel k k (where k ∈ { 1 , … , N } k\\in\\{1,...,N\\} indexes a flattened spatial location of v b v_{b} ) and spatial location ( h , w ) (h,w) of v a v_{a} is the normalized dot product, with C b ​ a C_{ba} defined symmetrically: ( C a ​ b ) k , h , w = ⟨ v a : , h , w , v b : k ⟩ ∑ ⟨ v a , v b ⟩ , ( C b ​ a ) k , h , w = ⟨ v b : , h , w , v a : k ⟩ ∑ ⟨ v b , v a ⟩ (C_{ab})_{k,h,w}=\\frac{\\left\\langle v_{a_{:,h,w}},\\,v_{b_{:k}}\\right\\rangle}{\\sqrt{\\sum\\left\\langle v_{a},\\,v_{b}\\right\\rangle}},\\qquad(C_{ba})_{k,h,w}=",
+        "line_start": 335,
+        "line_end": 358,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "3.3 Unsupervised non-linear alignment module",
+        "source": "arxiv_html",
+        "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+        "line_start": 359,
+        "line_end": 385,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "3.4 Training objective",
+        "source": "arxiv_html",
+        "excerpt": "and train with the combined objective ℒ total = ℒ dice + λ reg ​ ℒ smooth . \\mathcal{L}_{\\text{total}}=\\mathcal{L}_{\\text{dice}}+\\lambda_{\\text{reg}}\\mathcal{L}_{\\text{smooth}}. (8) No deformation ground truth, correspondence annotation, or identity label is used at any stage.",
+        "line_start": 386,
+        "line_end": 420,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 19,
+        "section_title": "Topological validation via an independent minutiae matcher.",
+        "source": "arxiv_html",
+        "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+        "line_start": 565,
+        "line_end": 618,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "강체·탄성·재표본화",
+      "body_ko": "강체 변환은 영상 전체를 같은 회전과 이동으로 바꾸고 물체 내부의 상대적 거리를 유지한다. 탄성 변형은 위치마다 다른 이동을 허용하여 눌림이나 늘어남을 표현한다. 재표본화는 바뀐 좌표에서 원래 영상의 밝기를 읽어 새 영상을 만드는 과정이다. 읽을 위치가 픽셀 사이에 놓일 수 있으므로 보간이 필요하며, 보간이 매끄럽다는 성질과 변형이 접히지 않는다는 성질은 다르다. 서로 다른 원래 위치가 같은 위치로 겹치지 않는지 확인하려면 별도의 기하 조건이나 진단이 필요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "정답 없이 배울 수 있어야 하는 이유",
+      "body_ko": "실제 피부가 어떻게 변형됐는지 모든 픽셀의 정답 이동을 기록하기는 어렵다. 반면 같은 손가락에서 얻은 기준 영상과 눌린 영상의 쌍은 확보할 수 있다. 따라서 정답 이동을 맞히는 손실 대신 변형 후 영상의 구조가 기준과 맞는지 학습 신호로 사용한다. 이때 비슷한 줄무늬가 반복된다는 점은 어려움이 된다. 한 줄 옆으로 잘못 맞춰도 작은 패치는 비슷하므로 넓은 맥락과 구조를 보존하는 특징이 필요하다. 지문은 이러한 문제를 드러내기 위한 까다로운 시험 영역으로 선택됐다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "arxiv_html",
+          "excerpt": "We deliberately evaluate depth-first on a single demanding domain; downstream minutiae-matching results serve as a probe of topological correctness and genuine-score separability, not as a benchmark of a complete recognition system.",
+          "line_start": 223,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.4 Training objective",
+          "source": "arxiv_html",
+          "excerpt": "and train with the combined objective ℒ total = ℒ dice + λ reg ​ ℒ smooth . \\mathcal{L}_{\\text{total}}=\\mathcal{L}_{\\text{dice}}+\\lambda_{\\text{reg}}\\mathcal{L}_{\\text{smooth}}. (8) No deformation ground truth, correspondence annotation, or identity label is used at any stage.",
+          "line_start": 386,
+          "line_end": 420,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "구조 정렬에서 탄성 정합으로",
+      "body_ko": "기존 Gum-Net은 입체 구조의 강체 정렬을 다룬다. 여기서는 입력의 차원을 줄이는 것에 그치지 않고 변환 출력 자체를 국소 이동으로 바꾼다. 따라서 같은 상관 기반 대응 아이디어를 유지하더라도 출력이 표현하는 기하의 범위는 달라진다. 손으로 뽑은 특징점 대응을 이용해 영상마다 최적화하는 고전적 방식과 비교하면, 학습된 신경망은 이 계산을 미리 익혀 한 번의 순전파로 처리한다. 이식의 성공은 해당 지문 실험으로 뒷받침되지만 다른 영상 영역도 자동으로 해결된다는 뜻은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "5 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Evaluation is restricted to a single domain by design and reports distribution-level summaries rather than operating characteristics",
+          "line_start": 619,
+          "line_end": 625,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "정보 보존과 변형의 제약을 함께 설계한다",
+      "body_ko": "작은 특징 지도로 줄이면 대응 계산은 싸지지만 정합에 필요한 가는 무늬도 잃기 쉽다. 저자는 주파수 영역에서 일부 성분을 남기는 풀링을 쓰고, 한쪽 좌표만 보존한 상관 지도 대신 양쪽 기준의 지도를 함께 처리한다. 출력에서는 모든 픽셀 이동을 자유롭게 예측하지 않고 제어점 격자를 사용한다. 특징 단계는 대응 정보를 보존하려 하고 출력 단계는 변형의 자유도를 제한한다는 점에서 서로 다른 역할이다. 이를 혼동하면 풀링 개선이 곧 위상 안전성 보장이라고 오해할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 Feature extraction module",
+          "source": "arxiv_html",
+          "excerpt": "The layer thus shifts dimensionality reduction into the frequency domain: the Type-II DCT concentrates the structurally significant low-frequency content into the top-left of the frequency matrix; downsampling is a simple crop to the top-left h f ​ r ​ e ​ q × w f ​ r ​ e ​ q h_{freq}\\times w_{freq} block; and the Type-III DCT reconstructs the spatial feature map at a chosen h o ​ u ​ t × w o ​ u ​ t h_{out}\\times w_{out} . We maintain h f ​ r ​ e ​ q ≤ h o ​ u ​ t h_{freq}\\leq h_{out} and w f ​ r ​ e ​ q ≤ w o ​ u ​ t w_{freq}\\leq w_{out} , since the converse would discard retained frequencies during the inverse transform and render the crop wasteful. In each convolutional block we use a cropping ratio h f ​ r ​ e ​ q / h o ​ u ​ t ≈ w f ​ r ​ e ​ q / w o ​ u ​ t ≈ 0.85 h_{freq}/h_{out}\\approx w_{freq}/w_{out}\\approx 0.85 , avoiding the aggressive reduction of 2 × 2 2{\\times}2 max or average pooling, which discards 75 % 75\\% of the spacial samples per stage. Given an input pair S a , S b ∈ ℝ 1 × 192 × 192 S_{a},S_{b}\\in\\mathbb{R}^{1\\times 192\\times 192} , the feature extraction modu",
+          "line_start": 307,
+          "line_end": 334,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.2 Siamese matching module",
+          "source": "arxiv_html",
+          "excerpt": "we therefore propose a symmetric 2D Siamese correlation layer that computes two maps, C a ​ b C_{ab} and C b ​ a C_{ba} , processed in parallel. Given the two outputs of the feature extraction module ( Section 3.1 ), v a ∈ ℝ 512 × 14 × 14 v_{a}\\in\\mathbb{R}^{512\\times 14\\times 14} (reference) and v b ∈ ℝ 512 × 14 × 14 v_{b}\\in\\mathbb{R}^{512\\times 14\\times 14} (moving), we obtain C a ​ b , C b ​ a ∈ ℝ 196 × 14 × 14 C_{ab},C_{ba}\\in\\mathbb{R}^{196\\times 14\\times 14} . The first correlation map, C a ​ b C_{ab} , preserves the spatial coordinates of v a v_{a} . Each element at channel k k (where k ∈ { 1 , … , N } k\\in\\{1,...,N\\} indexes a flattened spatial location of v b v_{b} ) and spatial location ( h , w ) (h,w) of v a v_{a} is the normalized dot product, with C b ​ a C_{ba} defined symmetrically: ( C a ​ b ) k , h , w = ⟨ v a : , h , w , v b : k ⟩ ∑ ⟨ v a , v b ⟩ , ( C b ​ a ) k , h , w = ⟨ v b : , h , w , v a : k ⟩ ∑ ⟨ v b , v a ⟩ (C_{ab})_{k,h,w}=\\frac{\\left\\langle v_{a_{:,h,w}},\\,v_{b_{:k}}\\right\\rangle}{\\sqrt{\\sum\\left\\langle v_{a},\\,v_{b}\\right\\rangle}},\\qquad(C_{ba})_{k,h,w}=",
+          "line_start": 335,
+          "line_end": 358,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "두 입력의 특징과 주파수 축소",
+      "body_ko": "기준 영상과 이동 영상은 가중치를 공유하는 특징 추출기를 통과한다. 공유 가중치는 두 입력을 같은 표현 기준으로 비교하려는 장치다. 특징의 공간 크기를 줄일 때는 이산 코사인 변환으로 주파수 성분을 구하고 선택한 범위를 남긴 뒤 공간 영역으로 되돌린다. 무작정 모든 세부를 보존하는 방식은 아니며 어떤 성분을 버릴지 조절하는 축소 방식이다. 논문은 고정된 변환 기저를 행렬 곱으로 구현해 장치 계산을 효율화하지만 그 커널의 가속과 전체 정합 시간은 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3 Method",
+          "source": "arxiv_html",
+          "excerpt": "Weight-shared feature extractors produce feature maps v a v_{a} and v b v_{b} , which a Siamese matching module converts into two correlation maps: at spatial coordinate ( i , j ) (i,j) , c a ​ b c_{ab} holds the similarity between v a v_{a} at ( i , j ) (i,j) and all features of v b v_{b} , with c b ​ a c_{ba} defined symmetrically. Both maps are processed by identical network branches, flattened, and concatenated to estimate the transformation parameters. The spatial transformation is realized by a dense deformation field 𝚽 ∈ ℝ H × W × 2 \\mathbf{\\Phi}\\in\\mathbb{R}^{H\\times W\\times 2} ; however, to ensure smoothness and reduce complexity, we do not regress this field directly. Instead it is parameterized by a sparse control-point grid 𝐏 ∈ ℝ 2 × G × G \\mathbf{P}\\in\\mathbb{R}^{2\\times G\\times G} : for each control point P i P_{i} , i ∈ { 1 , … , G 2 } i\\in\\{1,...,G^{2}\\} , the network regresses a localized translation Δ ​ 𝐩 i = ( Δ ​ x i , Δ ​ y i ) \\Delta\\mathbf{p}_{i}=(\\Delta x_{i},\\Delta y_{i}) , and the resulting 2 ​ G 2 2G^{2} parameters are upsampled via bicubic interpolation to",
+          "line_start": 301,
+          "line_end": 306,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.1 Feature extraction module",
+          "source": "arxiv_html",
+          "excerpt": "The layer thus shifts dimensionality reduction into the frequency domain: the Type-II DCT concentrates the structurally significant low-frequency content into the top-left of the frequency matrix; downsampling is a simple crop to the top-left h f ​ r ​ e ​ q × w f ​ r ​ e ​ q h_{freq}\\times w_{freq} block; and the Type-III DCT reconstructs the spatial feature map at a chosen h o ​ u ​ t × w o ​ u ​ t h_{out}\\times w_{out} . We maintain h f ​ r ​ e ​ q ≤ h o ​ u ​ t h_{freq}\\leq h_{out} and w f ​ r ​ e ​ q ≤ w o ​ u ​ t w_{freq}\\leq w_{out} , since the converse would discard retained frequencies during the inverse transform and render the crop wasteful. In each convolutional block we use a cropping ratio h f ​ r ​ e ​ q / h o ​ u ​ t ≈ w f ​ r ​ e ​ q / w o ​ u ​ t ≈ 0.85 h_{freq}/h_{out}\\approx w_{freq}/w_{out}\\approx 0.85 , avoiding the aggressive reduction of 2 × 2 2{\\times}2 max or average pooling, which discards 75 % 75\\% of the spacial samples per stage. Given an input pair S a , S b ∈ ℝ 1 × 192 × 192 S_{a},S_{b}\\in\\mathbb{R}^{1\\times 192\\times 192} , the feature extraction modu",
+          "line_start": 307,
+          "line_end": 334,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "서로 다른 기준에서 대응을 모으기",
+      "body_ko": "한 영상의 특정 위치가 다른 영상의 어느 위치와 비슷한지 내적으로 비교하면 상관 지도를 얻는다. 한 방향만 쓰면 한쪽의 위치는 공간 축으로 남고 다른 쪽은 채널처럼 펼쳐진다. 반대 방향 지도를 함께 만들면 다른 쪽의 공간 계층도 별도 경로에서 처리할 수 있다. 두 경로의 출력을 합쳐 제어점 이동의 근거로 사용한다. 이것은 방향을 바꿔도 같은 변형을 보장하는 엄밀한 역일관성 제약과는 다르며, 양쪽 좌표를 활용하는 특징 설계로 이해해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2 Siamese matching module",
+          "source": "arxiv_html",
+          "excerpt": "we therefore propose a symmetric 2D Siamese correlation layer that computes two maps, C a ​ b C_{ab} and C b ​ a C_{ba} , processed in parallel. Given the two outputs of the feature extraction module ( Section 3.1 ), v a ∈ ℝ 512 × 14 × 14 v_{a}\\in\\mathbb{R}^{512\\times 14\\times 14} (reference) and v b ∈ ℝ 512 × 14 × 14 v_{b}\\in\\mathbb{R}^{512\\times 14\\times 14} (moving), we obtain C a ​ b , C b ​ a ∈ ℝ 196 × 14 × 14 C_{ab},C_{ba}\\in\\mathbb{R}^{196\\times 14\\times 14} . The first correlation map, C a ​ b C_{ab} , preserves the spatial coordinates of v a v_{a} . Each element at channel k k (where k ∈ { 1 , … , N } k\\in\\{1,...,N\\} indexes a flattened spatial location of v b v_{b} ) and spatial location ( h , w ) (h,w) of v a v_{a} is the normalized dot product, with C b ​ a C_{ba} defined symmetrically: ( C a ​ b ) k , h , w = ⟨ v a : , h , w , v b : k ⟩ ∑ ⟨ v a , v b ⟩ , ( C b ​ a ) k , h , w = ⟨ v b : , h , w , v a : k ⟩ ∑ ⟨ v b , v a ⟩ (C_{ab})_{k,h,w}=\\frac{\\left\\langle v_{a_{:,h,w}},\\,v_{b_{:k}}\\right\\rangle}{\\sqrt{\\sum\\left\\langle v_{a},\\,v_{b}\\right\\rangle}},\\qquad(C_{ba})_{k,h,w}=",
+          "line_start": 335,
+          "line_end": 358,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "적은 제어점으로 영상을 움직이기",
+      "body_ko": "회귀기는 격자의 각 제어점이 가로와 세로로 얼마나 움직일지 예측한다. 이 거친 격자를 보간하면 영상 해상도의 이동장이 되고, 그 이동장으로 원래 영상을 다시 읽는다. 결과 영상과 기준 영상의 겹침을 높이는 손실에 이웃 제어점의 급격한 차이를 벌주는 항을 더한다. 정답 변형은 없어도 영상 유사도에서 기울기가 변형 예측기로 전달되므로 학습할 수 있다. 다만 적은 제어점은 세밀한 변형 표현을 제한하며 매끄러움 벌점만으로 모든 기하 실패를 제거하지는 못한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.4 Training objective",
+          "source": "arxiv_html",
+          "excerpt": "and train with the combined objective ℒ total = ℒ dice + λ reg ​ ℒ smooth . \\mathcal{L}_{\\text{total}}=\\mathcal{L}_{\\text{dice}}+\\lambda_{\\text{reg}}\\mathcal{L}_{\\text{smooth}}. (8) No deformation ground truth, correspondence annotation, or identity label is used at any stage.",
+          "line_start": 386,
+          "line_end": 420,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "pair",
+      "label_ko": "영상 쌍",
+      "description_ko": "기준 영상과 탄성 변형된 이동 영상을 받는다."
+    },
+    {
+      "node_id": "corr",
+      "label_ko": "특징과 대칭 상관",
+      "description_ko": "주파수 풀링을 거친 특징을 양쪽 위치 기준으로 비교한다."
+    },
+    {
+      "node_id": "warp",
+      "label_ko": "제어점과 보간",
+      "description_ko": "국소 이동을 예측하고 조밀한 이동장으로 올린다."
+    },
+    {
+      "node_id": "check",
+      "label_ko": "유사도와 별도 검사",
+      "description_ko": "정합 손실로 학습하고 특징점 매처로 구조 회복을 점검한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "pair",
+      "target_id": "corr",
+      "label_ko": "공유 특징 추출"
+    },
+    {
+      "source_id": "corr",
+      "target_id": "warp",
+      "label_ko": "이동 회귀"
+    },
+    {
+      "source_id": "warp",
+      "target_id": "check",
+      "label_ko": "재표본화"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "두 평가를 분리해서 읽기",
+      "body_ko": "첫 평가는 변형 전후 픽셀 구조의 상관이 얼마나 좋아졌는지 묻는다. 두 번째는 학습에 쓰지 않은 특징점 매처가 동일 손가락의 점수는 높이고 다른 손가락의 점수는 그대로 두는지 묻는다. 두 번째 검사는 첫 지표만 높이도록 구조를 왜곡했을 가능성을 줄여 주는 보조 근거다. 하지만 매처가 별도 알고리즘이라는 사실이 연구팀과 독립된 재현 실험을 뜻하지는 않는다. 또한 분포 평균과 분리도가 좋아져도 실제 인증 임계값의 오수락률과 오거부율까지 결정되지는 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Evaluation of registration quality.",
+          "source": "arxiv_html",
+          "excerpt": "Gum-Net substantially outperforms ORB, achieving up to a 15.7% PCC increase on FVC2004 intra-class pairs with no real-data training.",
+          "line_start": 507,
+          "line_end": 564,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "실제 지문 구조 상관",
+      "reported_value": "15.7%",
+      "condition_ko": "FVC2004에서 실제 자료로 추가 학습하지 않은 정합 전후 PCC 증가의 최대값이다.",
+      "meaning_ko": "해당 데이터베이스의 최대 개선이며 모든 지문에 같은 폭의 이득이 난다는 뜻이 아니다. 인증 성공률이나 퍼센트포인트 차이로 바꿔 읽지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Evaluation of registration quality.",
+          "source": "arxiv_html",
+          "excerpt": "Gum-Net substantially outperforms ORB, achieving up to a 15.7% PCC increase on FVC2004 intra-class pairs with no real-data training.",
+          "line_start": 507,
+          "line_end": 564,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "label": "지표에 따른 순위 차이",
+      "reported_value": "44.03 / 43.97",
+      "condition_ko": "Tsinghua에서 평균 풀링과 DCT의 진짜 쌍 평균 점수 비교다.",
+      "meaning_ko": "평균만 보면 평균 풀링이 약간 높다. DCT의 강점은 보고된 분리도이며 모든 지표에서 우월하다는 결론은 피해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "on Tsinghua the average-pooling variant attains a marginally higher genuine mean than DCT (44.03 vs. 43.97), while DCT retains the best decidability.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "출력 변형",
+      "prior_approach_ko": "원래 입체 Gum-Net은 강체 변환을 회귀한다.",
+      "proposed_approach_ko": "평면 모델은 국소 제어점 이동을 예측해 탄성 변형장을 만든다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    },
+    {
+      "axis": "평가 범위",
+      "prior_approach_ko": "학습에 사용한 유사도만 확인하면 잘못된 대응이 높은 점수를 얻을 위험을 놓친다.",
+      "proposed_approach_ko": "별도 특징점 매처의 진짜·가짜 쌍 분포를 추가 검사하되 완전한 운용 평가로 과장하지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자 결론의 범위",
+    "body_ko": "저자는 합성 자료만으로 배운 정합 함수가 실제 지문의 구조 상관과 특징점 매칭 분포를 개선한다고 결론짓는다. 이는 변형 정답을 확보하기 어려운 문제에서 영상 쌍만으로 유용한 기하 기능을 학습한 사례다. 주파수 축소와 제어점 표현은 대응에 필요한 구조를 보존하도록 설계됐다. 동시에 결론은 단일 영역에 국한된 실험이며 큰 규모의 운용 지표와 다른 영상 영역으로의 확장이 후속 과제라고 밝힌다. 따라서 범용 영상 정합을 완성했다고 요약하면 원문의 범위를 넘어선다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 20,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Evaluation is restricted to a single domain by design and reports distribution-level summaries rather than operating characteristics",
+        "line_start": 619,
+        "line_end": 625,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "학습 신호를 다른 도구로 점검한다",
+    "body_ko": "내가 주목하는 점은 학습 목표와 평가의 관점을 일부 분리한 것이다. 영상 유사도만으로 학습하면 비슷해 보이는 잘못된 변형을 만들 여지가 있으므로 특징점 분포를 추가로 확인하는 접근은 실용적이다. 그러나 이것을 위상 보존의 완전한 증명으로 읽지는 말아야 한다. 매처의 약점이나 자료의 편향이 공유될 수 있고 평균에서는 드문 실패가 숨을 수 있다. 실제 적용에서는 변형장의 접힘, 극단 변위, 처리 실패 사례와 임계값별 오류를 함께 확인하는 것이 합리적이라는 것이 내 해석이다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "Topological validation via an independent minutiae matcher.",
+        "source": "arxiv_html",
+        "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+        "line_start": 565,
+        "line_end": 618,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      },
+      {
+        "section_order": 20,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Evaluation is restricted to a single domain by design and reports distribution-level summaries rather than operating characteristics",
+        "line_start": 619,
+        "line_end": 625,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "숫자와 기하 주장의 경계",
+      "body_ko": "원문에서 DCT 구현의 가속 배수는 소개와 다른 절에서 일관되게 표현되지 않으므로 이 해설은 그 숫자를 대표 성과로 사용하지 않는다. 평균 풀링보다 모든 자료의 모든 지표가 좋다는 주장도 표와 맞지 않는다. 실제 자료 한 곳에서는 평균 풀링의 진짜 쌍 평균 점수가 조금 높고 DCT는 분리도가 더 좋다. 또한 매끄러운 보간은 부드러운 이동을 만들지만 그 사실만으로 접힘이 수학적으로 불가능하다고 결론 내릴 수 없다. 저자의 설계 의도와 검사로 확인된 결과를 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "on Tsinghua the average-pooling variant attains a marginally higher genuine mean than DCT (44.03 vs. 43.97), while DCT retains the best decidability.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "5 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Evaluation is restricted to a single domain by design and reports distribution-level summaries rather than operating characteristics",
+          "line_start": 619,
+          "line_end": 625,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "풀링을 정보 손실의 문제로 보기",
+      "body_ko": "최대 풀링은 영역의 가장 강한 반응을 남기고 평균 풀링은 주변을 섞는다. 분류에서는 유용할 수 있지만 작은 무늬의 위치 차이를 알아야 하는 정합에서는 세부 대응을 잃을 수 있다. 이 절은 코사인 주파수 기저로 표현을 바꾼 후 선택한 성분을 유지하고 복원하는 방식으로 축소를 수행한다. 고정 기저를 행렬 곱에 담는 것은 실행 구현의 선택이며 새로운 학습 대상은 아니다. 고주파를 일부 버리는 과정도 존재하므로 정보가 전혀 손실되지 않는다고 표현하면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.1 Feature extraction module",
+          "source": "arxiv_html",
+          "excerpt": "The layer thus shifts dimensionality reduction into the frequency domain: the Type-II DCT concentrates the structurally significant low-frequency content into the top-left of the frequency matrix; downsampling is a simple crop to the top-left h f ​ r ​ e ​ q × w f ​ r ​ e ​ q h_{freq}\\times w_{freq} block; and the Type-III DCT reconstructs the spatial feature map at a chosen h o ​ u ​ t × w o ​ u ​ t h_{out}\\times w_{out} . We maintain h f ​ r ​ e ​ q ≤ h o ​ u ​ t h_{freq}\\leq h_{out} and w f ​ r ​ e ​ q ≤ w o ​ u ​ t w_{freq}\\leq w_{out} , since the converse would discard retained frequencies during the inverse transform and render the crop wasteful. In each convolutional block we use a cropping ratio h f ​ r ​ e ​ q / h o ​ u ​ t ≈ w f ​ r ​ e ​ q / w o ​ u ​ t ≈ 0.85 h_{freq}/h_{out}\\approx w_{freq}/w_{out}\\approx 0.85 , avoiding the aggressive reduction of 2 × 2 2{\\times}2 max or average pooling, which discards 75 % 75\\% of the spacial samples per stage. Given an input pair S a , S b ∈ ℝ 1 × 192 × 192 S_{a},S_{b}\\in\\mathbb{R}^{1\\times 192\\times 192} , the feature extraction modu",
+          "line_start": 307,
+          "line_end": 334,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 8,
+      "section_title": "3.1 Feature extraction module",
+      "display_title_ko": "풀링을 정보 손실의 문제로 보기"
+    },
+    {
+      "title": "대칭 상관 지도가 보존하는 것",
+      "body_ko": "모든 위치 쌍의 유사도를 계산하면 가능한 대응의 비용을 한꺼번에 볼 수 있다. 다만 이를 한 방향 지도에 담는 과정은 한쪽 공간 축을 펼친다. 이 절의 두 지도는 각각 다른 영상의 위치 구조를 공간 축으로 유지하여 두 관점의 패턴을 합친다. 반복된 융선에서는 여러 대응이 비슷할 수 있으므로 좁은 패치의 최고 점수만 선택하는 것보다 넓은 구조를 함께 다루려는 의도다. 이 특징 설계가 어떤 조건에서도 정답 대응을 선택한다는 보장은 별도로 제공되지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2 Siamese matching module",
+          "source": "arxiv_html",
+          "excerpt": "we therefore propose a symmetric 2D Siamese correlation layer that computes two maps, C a ​ b C_{ab} and C b ​ a C_{ba} , processed in parallel. Given the two outputs of the feature extraction module ( Section 3.1 ), v a ∈ ℝ 512 × 14 × 14 v_{a}\\in\\mathbb{R}^{512\\times 14\\times 14} (reference) and v b ∈ ℝ 512 × 14 × 14 v_{b}\\in\\mathbb{R}^{512\\times 14\\times 14} (moving), we obtain C a ​ b , C b ​ a ∈ ℝ 196 × 14 × 14 C_{ab},C_{ba}\\in\\mathbb{R}^{196\\times 14\\times 14} . The first correlation map, C a ​ b C_{ab} , preserves the spatial coordinates of v a v_{a} . Each element at channel k k (where k ∈ { 1 , … , N } k\\in\\{1,...,N\\} indexes a flattened spatial location of v b v_{b} ) and spatial location ( h , w ) (h,w) of v a v_{a} is the normalized dot product, with C b ​ a C_{ba} defined symmetrically: ( C a ​ b ) k , h , w = ⟨ v a : , h , w , v b : k ⟩ ∑ ⟨ v a , v b ⟩ , ( C b ​ a ) k , h , w = ⟨ v b : , h , w , v a : k ⟩ ∑ ⟨ v b , v a ⟩ (C_{ab})_{k,h,w}=\\frac{\\left\\langle v_{a_{:,h,w}},\\,v_{b_{:k}}\\right\\rangle}{\\sqrt{\\sum\\left\\langle v_{a},\\,v_{b}\\right\\rangle}},\\qquad(C_{ba})_{k,h,w}=",
+          "line_start": 335,
+          "line_end": 358,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "3.2 Siamese matching module",
+      "display_title_ko": "대칭 상관 지도가 보존하는 것"
+    },
+    {
+      "title": "제어점 표현의 역할",
+      "body_ko": "모든 픽셀 이동을 직접 출력하면 변형 자유도가 크고 자료가 부족할 때 불안정한 해가 나올 수 있다. 이 방법은 거친 격자의 제어점만 예측한 뒤 부드럽게 보간하여 출력 크기와 변형 공간을 제한한다. 이는 개별 영상 쌍마다 제어점을 최적화하는 고전적 방법의 계산을 신경망에 미리 학습시키는 관점으로 볼 수 있다. 하지만 표현의 제약은 아주 국소적인 변화도 제한할 수 있다. 위상 보존이라는 강한 표현은 보간의 부드러움과 구분하고 실제 변형장 진단으로 확인할 필요가 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 10,
+      "section_title": "3.3 Unsupervised non-linear alignment module",
+      "display_title_ko": "제어점 표현의 역할"
+    },
+    {
+      "title": "주석이 없는 학습의 실제 의미",
+      "body_ko": "비지도라는 말은 입력 쌍과 목적함수도 없이 배운다는 뜻이 아니다. 기준과 이동 영상의 대응 쌍은 주어지고, 변형 결과가 기준과 잘 겹치도록 손실을 정한다. 여기에 제어점 사이 이동 차이가 지나치게 커지는 것을 막는 벌점을 더한다. 필요한 정답은 픽셀별 이동이나 신원 라벨이 아니지만 영상 쌍 구성에는 여전히 구조적 가정이 있다. 겹침 손실을 낮추는 것과 물리적으로 올바른 변형을 회복하는 것은 같은 명제가 아니므로 외부 평가가 뒤따른다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Training objective",
+          "source": "arxiv_html",
+          "excerpt": "and train with the combined objective ℒ total = ℒ dice + λ reg ​ ℒ smooth . \\mathcal{L}_{\\text{total}}=\\mathcal{L}_{\\text{dice}}+\\lambda_{\\text{reg}}\\mathcal{L}_{\\text{smooth}}. (8) No deformation ground truth, correspondence annotation, or identity label is used at any stage.",
+          "line_start": 386,
+          "line_end": 420,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "3.4 Training objective",
+      "display_title_ko": "주석이 없는 학습의 실제 의미"
+    },
+    {
+      "title": "합성 학습과 실제 평가의 분리",
+      "body_ko": "절차적 생성기는 실제 지문을 학습한 생성 모델이 아니라 수학적 구조에서 지문 무늬와 눌린 영상을 만든다. 따라서 학습 중 실제 생체 자료를 사용하지 않는다는 주장을 어떤 생성 절차에 근거하는지 이해할 수 있다. 같은 기준에서 만든 변형 인상은 학습 쌍을 제공하지만 합성 자료의 변형과 잡음 분포가 실제와 같다는 보장은 없다. 실제 자료에서 추가 학습하지 않고 평가하는 설계는 이 간격을 시험한다. 여기서 성공한 결과는 합성 자료가 모든 현실 변형을 포괄한다는 증명이 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Simulated datasets.",
+          "source": "arxiv_html",
+          "excerpt": "It is not a learned generative model fitted to real fingerprints, so synthetic training involves no real biometric data at any stage; real datasets are used strictly for evaluation.",
+          "line_start": 437,
+          "line_end": 444,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4 Experiments",
+          "source": "arxiv_html",
+          "excerpt": "we perform no fine-tuning or adaptation on real-world datasets: the model is evaluated zero-shot on real benchmarks, so all real-data results directly measure synthetic-to-real transfer of the learned registration function.",
+          "line_start": 421,
+          "line_end": 426,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 15,
+      "section_title": "Simulated datasets.",
+      "display_title_ko": "합성 학습과 실제 평가의 분리"
+    },
+    {
+      "title": "상관 지표의 개선을 읽는 법",
+      "body_ko": "픽셀 밝기의 상관은 기준과 변형 영상의 무늬가 함께 나타나는 정도를 측정한다. 논문은 정합을 하지 않은 경우와 선형 변환 기준선, 다른 풀링을 쓰는 변형을 비교한다. 실제 지문에서 상관이 높아졌다는 것은 정합의 구조적 효과에 대한 근거지만 신원 인증 정확도와 같지는 않다. 특히 선형 기준선이 나빠졌다는 현상만으로 모든 경우의 변형 원인을 완전히 규명한 것은 아니다. 동일 데이터 분할과 전처리, 변형 유형을 함께 확인해야 비교의 적용 범위가 드러난다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Evaluation of registration quality.",
+          "source": "arxiv_html",
+          "excerpt": "Gum-Net substantially outperforms ORB, achieving up to a 15.7% PCC increase on FVC2004 intra-class pairs with no real-data training.",
+          "line_start": 507,
+          "line_end": 564,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 18,
+      "section_title": "Evaluation of registration quality.",
+      "display_title_ko": "상관 지표의 개선을 읽는 법"
+    },
+    {
+      "title": "진짜 쌍과 다른 쌍을 함께 보기",
+      "body_ko": "진짜 쌍 점수만 높아졌다면 모든 영상을 비슷하게 왜곡한 결과일 수도 있다. 그래서 다른 손가락 쌍의 점수가 함께 오르는지 확인하고 두 분포의 분리도를 살핀다. 이 검사는 학습 손실만 보고 성공을 선언하는 순환 평가를 완화한다. 실제 자료에서는 평균 점수와 분리도가 서로 다른 순위를 보여 지표 하나만 골라 우위를 주장하면 안 된다. 분포 요약에는 개별 실패와 특정 임계값의 꼬리 오류가 충분히 드러나지 않으므로 운용 인증 성능은 아직 별도 문제다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "These are distribution-level summaries rather than operating characteristics; full ROC/DET behavior of a complete recognition pipeline is beyond our pre-matching scope and left to future work.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Topological validation via an independent minutiae matcher.",
+          "source": "arxiv_html",
+          "excerpt": "on Tsinghua the average-pooling variant attains a marginally higher genuine mean than DCT (44.03 vs. 43.97), while DCT retains the best decidability.",
+          "line_start": 565,
+          "line_end": 618,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "section_order": 19,
+      "section_title": "Topological validation via an independent minutiae matcher.",
+      "display_title_ko": "진짜 쌍과 다른 쌍을 함께 보기"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "밀집 변형장",
+      "explanation_ko": "영상의 각 위치에서 어디를 읽어 올지 정하는 이동 정보다. 출력이 조밀하다고 독립 매개변수도 픽셀 수만큼 있다는 뜻은 아니며 제어점에서 보간할 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "특징점",
+      "explanation_ko": "지문 융선의 끝이나 갈라지는 지점처럼 대응을 비교할 수 있는 구조적 표식이다. 영상 품질과 추출기에 따라 누락되거나 잘못 검출될 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "분리도",
+      "explanation_ko": "진짜 쌍과 다른 쌍의 점수 평균 차이를 분산과 함께 요약하는 값이다. 특정 임계값에서 발생하는 오수락이나 오거부 비율과는 다르다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "매처가 독립적이면 연구도 독립 재현된 것인가?",
+      "answer_ko": "아니다. 학습 손실과 다른 알고리즘을 평가에 썼다는 뜻이며 외부 연구팀이 결과를 재현했다는 뜻은 아니다."
+    },
+    {
+      "question_ko": "매끄러운 변형이면 접힘이 절대 없나?",
+      "answer_ko": "그렇지 않다. 연속성이나 부드러움과 가역성은 다르다. 별도의 기하 조건 또는 변형장 검사로 강한 주장을 확인해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "symmetric-correlation-elastic-registration",
+      "name": "Symmetric-correlation elastic registration",
+      "reason_ko": "영상이 닮았다는 점수와 실제 기하 대응의 차이를 대칭 상관·보간·외부 평가로 나누어 복습한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "독립 재현과 전체 인증 파이프라인의 ROC·DET 평가를 수행하지 않았다.",
+    "DCT 가속 수치가 초록·본문과 소개에서 서로 다르게 제시되어 전체 시스템 속도 배수로 사용하지 않았다.",
+    "매끄러운 보간만으로 모든 변형의 비접힘·가역성이 수학적으로 보장되는지 확인되지 않았다."
+  ]
+}

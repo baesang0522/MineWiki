@@ -1,0 +1,89 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.04209",
+  "analysis_sha256": "100db52b26c897df34db2ec02774f8c38eff616c9a96b7c2b4a91ea29b20d658",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Local-successor and global-precedence document ordering",
+      "aliases": [
+        "지역 후속과 전체 선후 관계를 결합한 문서 읽기 순서"
+      ],
+      "tags": [
+        "ocr",
+        "layout",
+        "graphs"
+      ],
+      "content": {
+        "overview_ko": "문서 요소의 바로 다음 연결과 멀리 떨어진 요소의 선후 관계를 나누어 모델링한다.",
+        "why_needed_ko": "한 기사 안의 연속성과 다른 기사로 이동하는 순서는 다른 종류의 단서가 필요하다.",
+        "core_idea_ko": "확실한 후속 연결로 지역 경로를 구성하고 전체 관계로 남은 순서를 결정한다.",
+        "steps_ko": [
+          "요소 쌍의 후속·선후 점수를 예측한다.",
+          "확실한 후속 간선을 연결하고 순환의 약한 간선을 제거한다.",
+          "전체 관계로 동률과 연결 성분의 순서를 정한다."
+        ],
+        "formula_or_procedure_ko": "지역 후속 그래프 → 순환 제거·위상 정렬 → 전체 선후 점수 기반 경로 정렬.",
+        "example_ko": "학습용 예시로 신문의 한 기사 문단을 끝까지 이어 읽은 다음 다른 기사로 넘어간다.",
+        "advantages_ko": [
+          "많은 원거리 관계가 중요한 인접 연결을 압도하는 문제를 줄인다."
+        ],
+        "limitations_ko": [
+          "요소 검출이 잘못되면 순서 복원만으로 빠진 내용을 되살릴 수 없다."
+        ],
+        "changed_components_ko": [
+          "읽기 순서 예측과 구조 디코더"
+        ],
+        "unchanged_components_ko": [
+          "영역별 문자 인식이라는 분업"
+        ],
+        "uncertainty_ko": "모호한 문서의 유일한 정답 순서를 보장하는 방법은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "source": "huggingface_markdown",
+          "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+          "line_start": 151,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "any cycle is broken by removing its lowest-confidence edge.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "지역 연속 경로를 먼저 만들고 전체 선후 관계로 경로와 동률을 정렬한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

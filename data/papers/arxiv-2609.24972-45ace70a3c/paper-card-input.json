@@ -1,0 +1,214 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.24972",
+  "analysis_sha256": "72bb9cd85dd0344f9c5d7e5177bfef3bf6780e97de0cb96ab91debb1de532818",
+  "problem": {
+    "value": "harness evolution overfitting",
+    "evidence": [
+      {
+        "section_order": 10,
+        "section_title": "Leakage Screening.",
+        "source": "arxiv_html",
+        "excerpt": "Before full evaluation, a critic reads each candidate diff and rejects edits that explicitly encode task names, entity names, task-specific values, answers, or other logic specific to the evolve benchmark, as well as edits that add inert machinery.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 482,
+        "line_end": 488,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "method": {
+    "value": "regularized proposal and selection",
+    "evidence": [
+      {
+        "section_order": 7,
+        "section_title": "Evidence-Aware Credit Assignment.",
+        "source": "arxiv_html",
+        "excerpt": "RRSI therefore records, for every evaluated candidate, the component it modifies, the hypothesis it tests, the source diff, the resulting score and cost changes, and whether the candidate was accepted.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 461,
+        "line_end": 467,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 11,
+        "section_title": "Stability-Aware Acceptance.",
+        "source": "arxiv_html",
+        "excerpt": "The floor prevents the search from walking downhill through a sequence of regressions that are individually small enough to be mistaken for noise.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 489,
+        "line_end": 504,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "research_type": {
+    "value": "agent harness optimization",
+    "evidence": [
+      {
+        "section_order": 20,
+        "section_title": "Limitations",
+        "source": "arxiv_html",
+        "excerpt": "Our study focuses on harness-level recursive self-improvement with frozen backbone models, and therefore does not address settings where model weights are updated during evolution.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 796,
+        "line_end": 802,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "agent harness evolution",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Evidence-Aware Credit Assignment.",
+          "source": "arxiv_html",
+          "excerpt": "RRSI therefore records, for every evaluated candidate, the component it modifies, the hypothesis it tests, the source diff, the resulting score and cost changes, and whether the candidate was accepted.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 461,
+          "line_end": 467,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "harness evolution",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Evidence-Aware Credit Assignment.",
+          "source": "arxiv_html",
+          "excerpt": "RRSI therefore records, for every evaluated candidate, the component it modifies, the hypothesis it tests, the source diff, the resulting score and cost changes, and whether the candidate was accepted.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 461,
+          "line_end": 467,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "candidate selection",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Stability-Aware Acceptance.",
+          "source": "arxiv_html",
+          "excerpt": "The floor prevents the search from walking downhill through a sequence of regressions that are individually small enough to be mistaken for noise.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 489,
+          "line_end": 504,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "JobBench",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "Task-level paired bootstrap.",
+          "source": "arxiv_html",
+          "excerpt": "JobBench OOD + 4.7 +4.7",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 2065,
+          "line_end": 2139,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "Harvey LAB",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "RRSI (ours) 90.5 89.2 40.7 52.3 37.9",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 561,
+          "line_end": 643,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "task score",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "4.2 Main Results",
+          "source": "arxiv_html",
+          "excerpt": "RRSI (ours) 90.5 89.2 40.7 52.3 37.9",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 561,
+          "line_end": 643,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "policy tokens",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "4.3 Analysis",
+          "source": "arxiv_html",
+          "excerpt": "Unregularized evolution 92.8 88.9 40.3 3.80 w/o proposal regularizers 90.7 88.8 41.9 2.69 w/o acceptance regularizers 91.5 88.7 41.0 3.59 RRSI 90.5 89.2 43.6 2.42",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 644,
+          "line_end": 776,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "frozen backbone only",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "Limitations",
+          "source": "arxiv_html",
+          "excerpt": "Our study focuses on harness-level recursive self-improvement with frozen backbone models, and therefore does not address settings where model weights are updated during evolution.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 796,
+          "line_end": 802,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ]
+}

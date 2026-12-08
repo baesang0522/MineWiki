@@ -1,0 +1,1627 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "document_sha256": "bfa1351448222d9f12d96e552f6c8020a7873baad439d8140220f0f4fcd8718b",
+  "analysis_sha256": "b5ce4eda6aca55a1b8bfcf29cf2b1f55a417c405425acea5fcf53ceb4a0c7edb",
+  "paper_card_sha256": "f58940d705b5cfb8a8747a1de14275514535270501996bbad08cb3717a643870",
+  "concept_catalog_sha256": "1bbade70b46c15b1d22b596110ea191bc917d965480f6f8f1ff3c6a22220f535",
+  "stable_id": "arxiv:2608.25924",
+  "paper_type": "research_agenda",
+  "intended_audience": "Computer vision의 주요 과제는 알지만 VGI를 단일 benchmark나 모델로 오해하지 않으려는 독자",
+  "assumed_prerequisites": [
+    "research agenda",
+    "foundation model",
+    "generative video",
+    "continual learning",
+    "embodiment",
+    "active perception"
+  ],
+  "quick_read": {
+    "title": "30초 요약",
+    "body_ko": "Visual General Intelligence는 하나의 model과 통합 실험을 보고하는 논문이 아니라 여러 연구자의 perspective를 모아 ‘시각 경험에서 일반 지능이 나타나려면 무엇이 필요한가’를 묻는 white paper다. 관점들은 video generation의 scaling, 창의성, 한 datum에서 계속 배우기, multimodal efficiency, 과학 발견, 공간 표현, embodiment, code로 표현한 물리 구조와 vision-native attention을 서로 다른 경로로 제시한다. 저자들의 공통 결론은 현재 capability가 파편적이고 비싸며 시간·데이터 조건에 제한되어 있다는 것이다. 이 문서는 검증된 단일 recipe보다 앞으로 무엇을 측정하고 연결해야 하는지 제안하는 research agenda로 읽어야 한다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "결론의 agenda 정의다."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+        "line_start": 368,
+        "line_end": 377,
+        "confidence": 1.0,
+        "rationale": "논문의 목적이다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "복수 경로의 결론이다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "합의 범위의 한계다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "현재 system의 한계다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "결론의 명시적 제한이다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "연구 의제(research agenda)",
+      "body_ko": "Research agenda는 하나의 hypothesis를 실험해 결론내리는 문서가 아니라 중요한 질문, 경쟁하는 관점과 필요한 평가를 정리한다. 제안된 방향은 이미 검증된 결과가 아니다. 독자는 ‘현재 가능한 것’, ‘저자가 유망하다고 보는 것’, ‘아직 실험할 것’을 분리해 읽어야 한다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "Visual foundation model",
+      "body_ko": "Foundation model은 넓은 data에서 학습해 여러 downstream task에 재사용되는 기반 모델이다. Visual foundation model은 이미지·video의 형태, 움직임과 의미를 표현하지만 실제 환경에서 계속 학습하고 행동하는 능력까지 자동으로 포함하지 않는다. 표현 범위와 일반 지능은 같은 개념이 아니다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "생성 video와 world model",
+      "body_ko": "Generative video model은 관찰된 frame 뒤에 올 장면을 생성하거나 조건에 맞는 영상을 만든다. World model이라는 해석은 이런 예측이 물체의 지속성, 상호작용과 dynamics를 내부적으로 포착할 수 있다는 가설이다. 그럴듯한 pixel 생성과 원인적 물리 이해가 같은지는 별도 검증이 필요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "Embodiment와 active perception",
+      "body_ko": "Embodiment는 지능이 몸과 환경의 상호작용 속에서 형성된다는 관점이다. Active perception은 카메라 입력을 수동으로 받는 대신 agent가 움직이거나 질문하고 관찰 위치를 선택해 필요한 정보를 얻는 과정이다. 행동이 관찰을 바꾸므로 static dataset 정확도만으로 평가하기 어렵다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "Continual visual learning",
+      "body_ko": "Continual learning은 배포 뒤 들어오는 새로운 시각 경험에서 배우면서 과거 능력을 잃지 않는 문제다. One-datum 학습은 단 하나의 새 관찰에서도 의미 있는 update를 만들자는 극단적 목표다. 실제 system에는 기억 선택, 변화 탐지, catastrophic forgetting 방지와 장기간 평가가 함께 필요하다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "언어 중심의 일반 지능 논의가 놓치는 것",
+      "body_ko": "언어는 추상 지식을 전달하는 강력한 interface지만 geometry, motion, object persistence와 물리적 interaction은 시각 경험에서 직접 드러나는 구조다. VGI 논의는 vision을 language model에 붙이는 sensor로만 취급하지 않고, 시각적 예측과 행동이 어떤 고유한 일반화 능력을 만들 수 있는지 묻는다. 핵심 문제는 더 높은 image benchmark 점수 하나가 아니라 새로운 환경에서 보고, 기억하고, 원인을 추론하고, 행동으로 정보를 얻는 능력을 어떻게 연결할지다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "title": "파편적인 capability를 하나의 질문으로 묶는다",
+      "body_ko": "현재 연구에는 강한 video generator, 3D reconstruction, visual-language model, robot policy와 continual learner가 각각 존재한다. 그러나 하나의 system이 장기간 경험을 축적하며 새 상황에 적응하고 물리적 결과를 검증하는 수준으로 통합되지는 않았다. White paper는 이 간극을 단일 architecture로 봉합하지 않고 여러 perspective가 강조하는 데이터, 구조, memory, efficiency와 embodiment의 관계를 비교한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "정적 benchmark와 정적인 데이터 분포",
+      "body_ko": "전통적인 vision 평가는 고정된 dataset에서 classification, detection이나 reconstruction 정확도를 측정한다. 이 설정은 비교가 쉽지만 agent가 어디를 볼지 선택하고 경험으로 갱신하며 시간에 따라 환경이 변하는 문제를 충분히 담지 못한다. VGI perspective들은 continual evaluation, active observation과 장기 memory를 포함해 평가 단위를 한 번의 prediction에서 경험의 궤적으로 넓혀야 한다고 본다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "title": "규모 확장만으로 충분하다는 가정",
+      "body_ko": "Web-scale data와 큰 generative model은 넓은 visual pattern을 학습하게 하지만 volume만 늘리면 physical understanding과 scientific novelty가 자동으로 생긴다고 보장할 수 없다. 문서는 data diversity, scarce scientific observation, inspectable structure와 행동 feedback을 함께 고려한다. Scaling은 여러 경로 중 하나이며 모든 기고자가 같은 route나 learning objective에 동의하는 것은 아니다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "경쟁하는 여러 경로를 공통 축으로 비교한다",
+      "body_ko": "기고자 perspective는 서로 다른 출발점을 가진다. 어떤 관점은 video generation과 예측 규모를, 다른 관점은 creativity와 discovery를, 또 다른 관점은 spatial graph, explicit code, embodiment나 continual adaptation을 중심에 둔다. Summary와 discussion은 이를 data와 scaling, representation과 physical structure, memory와 learning, action과 evaluation이라는 공통 축으로 다시 배열한다. 합의되지 않은 차이를 지우지 않는 것이 이 white paper의 방법이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "title": "Capability와 generality 사이의 연결 조건을 묻는다",
+      "body_ko": "특정 모델이 image나 video task를 잘 수행하는 것은 capability다. Generality는 새로운 환경과 task에서 제한된 경험을 사용하고, 과거 지식을 유지하며, 필요한 관찰을 능동적으로 선택하는 더 넓은 조건을 요구한다. 이 문서는 생성, 공간 표현과 multimodality가 이 조건에 기여할 수 있다고 제안하지만 하나의 통합 실험으로 증명하지 않는다. 연구 방향과 현재 evidence의 경계를 유지해야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "order": 1,
+      "title": "중심 질문을 단일 정의보다 먼저 둔다",
+      "body_ko": "문서는 VGI를 하나의 benchmark threshold로 고정하지 않고 visual experience가 general intelligence에 어떤 역할을 할 수 있는지 묻는다. 이 질문은 vision이 language를 보조하는 modality인지, 자체적인 구조와 learning signal을 제공하는지 비교하게 한다. 단일 정의를 미리 정하지 않으므로 이후 perspective는 서로 다른 intelligence 기준을 사용할 수 있다. 독자는 차이를 오류가 아니라 research agenda의 입력으로 봐야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "기고자별 perspective를 독립적으로 전개한다",
+      "body_ko": "각 section은 video foundation model, creativity, one-datum learning, multimodal efficiency, discovery, spatial AI, embodiment, programmatic structure와 vision-native intelligence 같은 관점을 제시한다. 이들은 공통 실험 protocol의 treatment group이 아니다. 각 저자가 중요하다고 보는 병목과 가능한 route를 논증한다. 따라서 한 관점의 사례를 전체 문서의 합의된 결과로 바꾸면 안 된다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Summary에서 공통 축과 충돌을 다시 배열한다",
+      "body_ko": "Perspective를 나열한 뒤 summary는 scaling과 generation, physical structure, continual learning과 evaluation, visual function에서 intelligence로의 이동을 공통 축으로 묶는다. 어떤 route는 더 많은 data와 prediction을 강조하고 다른 route는 explicit structure, rare observation이나 action을 강조한다. 종합의 목적은 하나를 승자로 고르는 것이 아니라 함께 검증해야 할 조건과 실제 disagreement를 보존하는 것이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "현재 capability와 미래 hypothesis를 분리한다",
+      "body_ko": "현재 model이 보여 준 generation, reconstruction과 multimodal transfer는 출발 evidence다. Long-term adaptation, embodied discovery와 general visual system은 아직 완전히 통합되지 않은 목표다. 문서는 fragmented, computationally expensive, temporally limited하거나 carefully selected data에 의존한다고 현 상태를 제한한다. 가능성을 읽을 때에는 어떤 부분이 관찰이고 어떤 부분이 전망인지 문단마다 확인해야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "후속 평가 질문으로 research agenda를 닫는다",
+      "body_ko": "VGI를 평가하려면 고정 dataset 정확도뿐 아니라 새 환경 적응, 장기 기억, sample efficiency, physical consistency, 행동으로 얻은 정보와 실패 뒤 회복을 측정해야 한다. 어떤 단일 metric이 이 모두를 대표할지는 제안되지 않았다. 문서의 출력은 완성 architecture가 아니라 이러한 축을 연결하고 관점별 가설을 반증할 수 있는 future experiment 목록이다. 통합 benchmark와 운영 정의는 후속 공동 작업으로 남는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "question",
+      "label_ko": "중심 질문",
+      "description_ko": "시각 경험이 일반 지능을 만들 수 있는가"
+    },
+    {
+      "node_id": "views",
+      "label_ko": "여러 perspective",
+      "description_ko": "Scaling·structure·memory·embodiment 등 경쟁 경로"
+    },
+    {
+      "node_id": "axes",
+      "label_ko": "공통 비교 축",
+      "description_ko": "Data, representation, learning, action과 evaluation"
+    },
+    {
+      "node_id": "gaps",
+      "label_ko": "현재의 간극",
+      "description_ko": "파편성·비용·시간·선별 데이터 의존"
+    },
+    {
+      "node_id": "agenda",
+      "label_ko": "후속 연구 의제",
+      "description_ko": "통합 system과 반증 가능한 장기 평가 설계"
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "question",
+      "target_id": "views",
+      "label_ko": "서로 다른 전문성이 가능한 답을 제시한다"
+    },
+    {
+      "source_id": "views",
+      "target_id": "axes",
+      "label_ko": "공통점과 disagreement를 같은 축에서 비교한다"
+    },
+    {
+      "source_id": "axes",
+      "target_id": "gaps",
+      "label_ko": "현재 capability가 충족하지 못한 조건을 찾는다"
+    },
+    {
+      "source_id": "gaps",
+      "target_id": "agenda",
+      "label_ko": "미검증 가설을 future experiment와 milestone으로 바꾼다"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "통합 실험이 없다는 사실이 핵심이다",
+      "body_ko": "이 문서는 동일 dataset과 metric으로 perspective를 비교하지 않는다. 근거는 기존 capability, 각 분야의 사례와 이론적 argument, 기고자들의 연구 경험을 종합한 것이다. 따라서 결과 표의 승자나 statistical significance를 찾는 읽기 방식은 맞지 않는다. 대신 각 주장에 필요한 future evidence가 무엇인지, 서로 다른 route가 같은 일반화 기준에 답하는지 살펴야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "title": "주장의 강도는 perspective마다 다르다",
+      "body_ko": "Video scaling처럼 기존 대규모 model의 성과에서 이어지는 관점도 있고, one-datum learning이나 embodied discovery처럼 앞으로의 system 목표에 가까운 관점도 있다. 현재 capability가 fragmented하고 data 조건에 의존한다는 결론은 문서 전체의 공통 제한이다. 특정 사례가 가능성을 보였다는 것과 일반적·지속적 능력이 검증됐다는 것을 분리해야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    },
+    {
+      "title": "좋은 후속 평가는 disagreement를 지우지 않는다",
+      "body_ko": "Data volume, explicit physical structure, multimodal fusion과 action 가운데 무엇이 핵심인지 관점이 다르다. 통합 benchmark는 이 차이를 평균 점수 하나로 없애기보다 sample efficiency, temporal persistence, causal intervention과 transfer를 별도 축으로 측정해야 한다. White paper는 그런 실험의 필요를 제시하지만 구체적인 표준 protocol을 확정하지 않는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "문서의 실증 상태",
+      "reported_value": "통합 실험 없음",
+      "condition_ko": "여러 기고자의 perspective와 summary·discussion을 종합한 white paper다.",
+      "meaning_ko": "단일 architecture나 benchmark 우승을 보고하지 않는다. 결과는 합의된 연구 질문과 경쟁 가설의 구조다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "label": "종합 결과의 형태",
+      "reported_value": "복수 관점의 공통 축",
+      "condition_ko": "Scaling, generation, physical structure, continual learning, embodiment와 evaluation 관점을 비교한다.",
+      "meaning_ko": "공통 축은 route의 우열을 증명하지 않고 후속 실험이 비교해야 할 조건을 드러낸다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "Vision의 역할",
+      "prior_approach_ko": "Language-centered system에서는 vision이 언어 입력을 보조하는 perception module로 취급되기 쉽다.",
+      "proposed_approach_ko": "VGI agenda는 시각적 예측·공간 구조·행동이 일반화에 고유한 학습 신호를 줄 수 있는지 묻는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "axis": "연구 산출물",
+      "prior_approach_ko": "단일 실험 논문은 고정 architecture와 metric으로 hypothesis를 검증한다.",
+      "proposed_approach_ko": "이 white paper는 경쟁 perspective, 현재 간극과 future evaluation 질문을 구조화한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "axis": "Scaling의 위치",
+      "prior_approach_ko": "Data와 model volume 증가는 넓은 pattern coverage를 주된 경로로 본다.",
+      "proposed_approach_ko": "문서는 scaling과 함께 diversity, scarce scientific data, explicit structure, memory와 embodiment를 상보적 경로로 둔다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자들의 결론",
+    "body_ko": "저자들은 시각 경험이 general intelligence에 기여할 가능성을 generation, reconstruction, persistent spatial memory, continual learning, embodiment, active perception과 multimodal experience의 여러 경로로 정리한다. 그러나 관점들이 단일 definition, architecture나 learning objective에 합의하지 않으며 현재 capability도 아직 general continually adaptable visual system으로 통합되지 않았다고 결론짓는다. 다음 milestone은 파편적인 기능을 효율적이고 지속적으로 학습하며 행동하는 system과 평가로 연결하는 것이다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "결론의 agenda 정의다."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+        "line_start": 368,
+        "line_end": 377,
+        "confidence": 1.0,
+        "rationale": "논문의 목적이다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "복수 경로의 결론이다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "합의 범위의 한계다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "현재 system의 한계다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "결론의 명시적 제한이다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "Codex의 제한적 해석",
+    "body_ko": "이 문서의 가치는 VGI라는 이름 아래 서로 다른 연구 program을 성급히 하나로 만드는 데 있지 않다. 오히려 scaling, explicit structure, memory와 embodiment가 어떤 질문에서 경쟁하고 어떤 조건에서 함께 필요한지 비교할 vocabulary를 제공한다. 구현팀은 이를 제품 roadmap의 확정 근거가 아니라 hypothesis inventory로 사용해야 한다. 각 방향에는 반증 가능한 task, resource budget과 장기 adaptation 기준이 추가되어야 한다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+        "line_start": 368,
+        "line_end": 377,
+        "confidence": 1.0,
+        "rationale": "white paper 구성 방식이다."
+      },
+      {
+        "section_order": 2,
+        "section_title": "2 Perspectives on Visual General Intelligence",
+        "source": "arxiv_html",
+        "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+        "line_start": 418,
+        "line_end": 423,
+        "confidence": 1.0,
+        "rationale": "perspective synthesis 방법이다."
+      },
+      {
+        "section_order": 36,
+        "section_title": "Scaling, generation, and physical structure.",
+        "source": "arxiv_html",
+        "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+        "line_start": 1061,
+        "line_end": 1084,
+        "confidence": 1.0,
+        "rationale": "scaling 가정의 제한이다."
+      },
+      {
+        "section_order": 39,
+        "section_title": "4 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+        "line_start": 1138,
+        "line_end": 1156,
+        "confidence": 1.0,
+        "rationale": "결론의 명시적 제한이다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "단일 정의와 route가 없다",
+      "body_ko": "Perspective들은 VGI의 단일 definition, architecture, objective 또는 route를 지지하지 않는다. 이는 문서의 결함만이 아니라 현재 분야의 실제 disagreement를 반영한다. 다만 동일 용어가 section마다 다른 generality 기준을 가리킬 수 있으므로 독자는 각 주장의 평가 단위를 확인해야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "title": "현재 capability는 통합되지 않았다",
+      "body_ko": "강한 generation이나 reconstruction 사례가 있어도 continual adaptation, memory, action과 efficiency가 한 system에서 함께 검증된 것은 아니다. 저자들은 capability가 fragmented, computationally expensive, temporally limited하거나 carefully selected data와 condition에 의존한다고 제한한다. 미래 전망을 현재 제품 능력으로 표시해서는 안 된다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    },
+    {
+      "title": "Data scaling의 범위",
+      "body_ko": "Data volume을 늘리는 것은 중요한 축이지만 diversity와 scarce scientific observation, inspectable physical structure를 자동으로 해결하지 않는다. Web data의 반복 pattern을 잘 생성하는 것과 새로운 물리 원인을 발견하는 것은 다른 평가가 필요하다. 어떤 조합이 충분한지는 이 문서에서 실험적으로 결정되지 않았다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "section_order": 0,
+      "section_title": "Abstract",
+      "display_title_ko": "초록: White paper의 범위와 질문",
+      "title": "초록: White paper의 범위와 질문",
+      "body_ko": "초록은 VGI를 특정 model 성능이 아니라 visual experience가 general intelligence를 낳을 조건에 관한 agenda로 둔다. 여러 perspective의 범위를 미리 열어 두며 단일 통합 실험을 약속하지 않는다. 독자는 이후 section의 사례를 공통 benchmark 결과가 아니라 서로 다른 hypothesis와 연구 방향으로 읽어야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "section_order": 1,
+      "section_title": "1 Introduction",
+      "display_title_ko": "서론: Vision-centered 질문을 다시 세우기",
+      "title": "서론: Vision-centered 질문을 다시 세우기",
+      "body_ko": "서론은 language 중심 지능 논의에서 geometry, motion, persistence와 physical interaction이 주변화되는 문제를 제기한다. Vision을 단순 sensor input으로 두지 않고 예측·기억·행동의 구조가 generality에 어떻게 기여하는지 묻는다. 이 질문은 더 좋은 recognition 정확도보다 경험에서 배우는 system의 조건을 넓힌다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "2.3 A learning system that learns from one datum (Yuki M. Asano)",
+      "display_title_ko": "한 datum에서 배우기: Continual learner의 극단적 목표",
+      "title": "한 datum에서 배우기: Continual learner의 극단적 목표",
+      "body_ko": "이 perspective는 대규모 batch 재학습과 달리 한 번의 새 관찰에서도 의미 있는 update를 만들고 과거 능력을 유지하는 system을 상상한다. One-datum은 현재 통합 결과 수치가 아니라 sample efficiency와 adaptation을 밀어붙이는 목표다. 실제 구현에는 무엇을 기억하고 무엇을 잊을지, 변화가 진짜인지 noise인지 판별하는 평가가 필요하다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    },
+    {
+      "section_order": 33,
+      "section_title": "3.1 Summary of Perspectives",
+      "display_title_ko": "Perspective 종합: 공통점과 disagreement",
+      "title": "Perspective 종합: 공통점과 disagreement",
+      "body_ko": "Summary는 video scaling, creativity, learning, discovery, spatial structure, embodiment와 programmatic representation을 나란히 놓는다. 공통점은 static recognition을 넘어 시간·구조·행동을 포함해야 한다는 문제의식이다. 차이는 generality의 주된 원인을 data 규모, model objective, explicit structure 또는 embodied interaction 중 어디에 두는지다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "section_order": 35,
+      "section_title": "Can intelligence emerge from visual experience?",
+      "display_title_ko": "시각 경험에서 지능이 나올 수 있는가",
+      "title": "시각 경험에서 지능이 나올 수 있는가",
+      "body_ko": "Discussion은 visual grounding이 language와 어떤 관계를 갖는지 묻는다. Vision-only를 고립시키자는 것이 아니라 시각 경험이 제공하는 spatial·temporal constraint가 multimodal intelligence에 어떤 독립 기여를 하는지 분리하려 한다. 현재 사례는 가능성을 제공하지만 충분조건을 확정하지 않는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "section_order": 36,
+      "section_title": "Scaling, generation, and physical structure.",
+      "display_title_ko": "Scaling·generation·물리 구조의 긴장",
+      "title": "Scaling·generation·물리 구조의 긴장",
+      "body_ko": "더 큰 video model은 넓은 pattern과 motion을 생성할 수 있지만, data volume만으로 rare scientific event와 inspectable causal structure를 얻는지는 불명확하다. 이 section은 generation의 암묵적 representation과 code·graph처럼 명시적인 structure를 대립만 시키지 않고 상보적으로 검토한다. 어떤 조합이 필요한지는 후속 실험 문제다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "Scaling, generation, and physical structure.",
+          "source": "arxiv_html",
+          "excerpt": "However, scaling the volume of training data alone is not sufficient.",
+          "line_start": 1061,
+          "line_end": 1084,
+          "confidence": 1.0,
+          "rationale": "scaling 가정의 제한이다."
+        }
+      ]
+    },
+    {
+      "section_order": 37,
+      "section_title": "Continual learning and evaluation.",
+      "display_title_ko": "Continual learning과 평가",
+      "title": "Continual learning과 평가",
+      "body_ko": "General visual system은 배포 뒤에도 새 환경에서 배우고 과거 능력을 유지해야 한다. 따라서 고정 test set의 한 번 정확도만으로는 충분하지 않다. 시간에 따른 adaptation, forgetting, observation 선택과 resource use를 함께 측정해야 한다. 문서는 방향을 제안하지만 합의된 protocol이나 통합 점수는 제공하지 않는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        }
+      ]
+    },
+    {
+      "section_order": 39,
+      "section_title": "4 Conclusion",
+      "display_title_ko": "결론: 파편적 capability에서 연구 agenda로",
+      "title": "결론: 파편적 capability에서 연구 agenda로",
+      "body_ko": "결론은 여러 route를 하나의 winner로 축약하지 않는다. 현재 capability가 파편적이고 비싸며 시간과 data 조건에 제한되어 있음을 인정하면서 generation, physical structure, memory, continual learning과 embodiment를 연결할 다음 연구를 요청한다. 따라서 이 문서의 최종 산출물은 검증된 VGI system이 아니라 반증 가능한 통합 질문의 지도다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "The perspectives collected here do not support a single definition, architecture, learning objective, or route to VGI.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "합의 범위의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Existing systems demonstrate important components of visual intelligence, but not yet their integration into a general, continually adaptable visual system.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "현재 system의 한계다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "These capabilities remain fragmented, computationally expensive, limited in temporal extent, or dependent on carefully selected data and training conditions.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 명시적 제한이다."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "VGI",
+      "explanation_ko": "시각 경험에서 넓은 적응·추론·행동 능력이 출현하는 조건을 묻는 연구 개념이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "visual general intelligence as a research agenda concerned with two related questions: how intelligence may emerge from visual experience, and how such visual intelligence may provide a path toward general intelligence.",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "결론의 agenda 정의다."
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Our aim is not to offer a single definition of visual intelligence, but to clarify the principles that computer vision should pursue in the AGI era, the visual input modalities, the benchmarks, the learning paradigms, and the relationship between vision",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "논문의 목적이다."
+        },
+        {
+          "section_order": 39,
+          "section_title": "4 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "Visual intelligence may emerge through large-scale generative learning, prediction, reconstruction, persistent spatial memory, continual learning, embodiment, active perception, multimodal experience",
+          "line_start": 1138,
+          "line_end": 1156,
+          "confidence": 1.0,
+          "rationale": "복수 경로의 결론이다."
+        }
+      ]
+    },
+    {
+      "term": "research agenda",
+      "explanation_ko": "검증 완료된 단일 방법보다 중요한 질문과 경쟁 가설, 필요한 평가를 정리한 문서 형식이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "generative video",
+      "explanation_ko": "시간에 따른 시각 frame을 예측하거나 조건에 맞춰 생성하는 모델 계열이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "embodiment",
+      "explanation_ko": "몸과 환경의 상호작용이 지능 형성에 필수라고 보는 관점이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "active perception",
+      "explanation_ko": "Agent가 행동과 관찰 위치를 선택해 필요한 시각 정보를 얻는 과정이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "continual learning",
+      "explanation_ko": "새 경험에서 계속 배우면서 이전 능력의 망각을 관리하는 학습 설정이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "perspective",
+      "explanation_ko": "공통 실험 결과가 아니라 기고자가 제시한 독립된 문제 설정과 연구 방향이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "bringing together contributors from diverse standpoints and affiliations.",
+          "line_start": 368,
+          "line_end": 377,
+          "confidence": 1.0,
+          "rationale": "white paper 구성 방식이다."
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Perspectives on Visual General Intelligence",
+          "source": "arxiv_html",
+          "excerpt": "This section brings together diverse research perspectives to help clarify the open questions",
+          "line_start": 418,
+          "line_end": 423,
+          "confidence": 1.0,
+          "rationale": "perspective synthesis 방법이다."
+        }
+      ]
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "이 문서가 보고한 통합 benchmark 성능은 무엇인가?",
+      "answer_ko": "없다. 여러 perspective와 research agenda를 종합한 white paper다."
+    },
+    {
+      "question_ko": "Generation capability와 generality는 왜 다른가?",
+      "answer_ko": "Generality에는 새 환경 적응, 장기 기억, 행동과 제한된 경험에서의 학습이 추가로 필요하기 때문이다."
+    },
+    {
+      "question_ko": "Perspective 사이의 차이는 무엇을 보여 주는가?",
+      "answer_ko": "Data scaling, explicit structure, memory와 embodiment 중 무엇이 핵심인지 분야의 실제 disagreement를 보여 준다."
+    },
+    {
+      "question_ko": "현재 capability에 대한 공통 제한은 무엇인가?",
+      "answer_ko": "파편적이고 계산 비용이 크며 시간과 선별된 data·training condition에 의존한다는 점이다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "visual-general-intelligence",
+      "name": "Visual General Intelligence",
+      "reason_ko": "여러 perspective를 capability·generality·evaluation 축으로 다시 연결한다."
+    },
+    {
+      "slug": "continual-visual-learning",
+      "name": "Continual visual learning",
+      "reason_ko": "한 번의 정적 평가를 넘어 경험에 따른 학습과 망각 문제를 복습한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "모든 기고자가 동의하는 단일 VGI 정의·architecture·objective는 없다.",
+    "제안된 연구 방향을 함께 구현한 통합 system과 benchmark 결과는 없다.",
+    "Visual experience가 general intelligence의 충분조건이라는 인과 주장은 검증되지 않았다."
+  ]
+}

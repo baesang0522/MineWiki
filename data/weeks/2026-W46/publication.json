@@ -1,0 +1,115 @@
+{
+  "reference_week": "2026-W46",
+  "window_start": "2026-10-19",
+  "window_end": "2026-11-15",
+  "window_weeks": [
+    "2026-W43",
+    "2026-W44",
+    "2026-W45",
+    "2026-W46"
+  ],
+  "papers": [
+    {
+      "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
+      "source_url": "https://arxiv.org/abs/2611.18397",
+      "doi": null,
+      "arxiv_id": "2611.18397",
+      "stable_id": "arxiv:2611.18397",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-13",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+      "source_url": "https://arxiv.org/abs/2611.12806",
+      "doi": null,
+      "arxiv_id": "2611.12806",
+      "stable_id": "arxiv:2611.12806",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-09",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "PDF 다단 편집의 읽기 순서는 완벽하지 않을 수 있습니다."
+      ]
+    },
+    {
+      "title": "MACaQ: Fast, Model Agnostic Calibrated Quantization for Low-Precision Weights and Activations",
+      "source_url": "https://arxiv.org/abs/2611.10649",
+      "doi": null,
+      "arxiv_id": "2611.10649",
+      "stable_id": "arxiv:2611.10649",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-07",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "e-means: outperforming k-means (in one-tenth the epochs)",
+      "source_url": "https://arxiv.org/abs/2611.09501",
+      "doi": null,
+      "arxiv_id": "2611.09501",
+      "stable_id": "arxiv:2611.09501",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-06",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "SpecPilot: Autonomous Algorithm Discovery and Systems Optimization for Speculative Decoding",
+      "source_url": "https://arxiv.org/abs/2611.02501",
+      "doi": null,
+      "arxiv_id": "2611.02501",
+      "stable_id": "arxiv:2611.02501",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-02",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "2D Gum-Net: Unsupervised Dense Elastic Image Registration via Symmetric Correlation and Spectral Pooling",
+      "source_url": "https://research.google/pubs/2d-gum-net-unsupervised-dense-elastic-image-registration-via-symmetric-correlation-and-spectral-pooling",
+      "doi": null,
+      "arxiv_id": "2611.12805",
+      "stable_id": "arxiv:2611.12805",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-11-09",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data",
+      "source_url": "https://arxiv.org/abs/2611.19937",
+      "doi": null,
+      "arxiv_id": "2611.19937",
+      "stable_id": "arxiv:2611.19937",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-15",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

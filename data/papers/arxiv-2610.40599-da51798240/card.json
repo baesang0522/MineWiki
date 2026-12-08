@@ -1,0 +1,196 @@
+{
+  "stable_id": "arxiv:2610.40599",
+  "title": "HairDeck: Animation-Ready Stylized Hair Cards from a Single Image",
+  "problem": "단일 이미지에서 수정 가능하고 움직일 수 있는 스타일화된 헤어 자산을 얻기 어렵다.",
+  "method": "카드 토큰 집합을 공동 생성하고 조건부 체인 생성과 기하 스키닝을 연결한다.",
+  "components": [],
+  "datasets": [
+    "CHARM VRoid hairstyles"
+  ],
+  "metrics": [
+    "Chamfer distance",
+    "orientation error"
+  ],
+  "conclusions": [
+    "점군 입력에서 CD 0.0066과 생성 시간 1.01 s를 보고했다."
+  ],
+  "limitations": [
+    "매우 짧은 머리와 사실적 알파 텍스처 카드는 학습 범위 밖이며 텍스처는 생성하지 않는다."
+  ],
+  "concept_ids": [
+    "card-set-geometry-and-rig-generation"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "2207.12598",
+    "2402.10483",
+    "2412.09548",
+    "2506.15442",
+    "2508.02324",
+    "2609.16465",
+    "2610.17348"
+  ],
+  "evidence_locations": [
+    "3 Method (71-78)",
+    "4.2 Generation from point clouds (174-190)",
+    "Data. (166-169)",
+    "Limitations. (264-267)",
+    "Metrics. (170-173)"
+  ],
+  "published_date": "2026-10-29",
+  "doi": null,
+  "arxiv_id": "2610.40599",
+  "tasks": [
+    "스타일화된 헤어 카드 생성"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.40599-da51798240/paper-analysis.json",
+  "html_path": "reports/2026-W44/papers/arxiv-2610.40599-da51798240.html",
+  "source_analysis_sha256": "b0699bc1661c6c162950762ac6ef2b5d82a409e35e420c3afa9aa54ec7f2ab4e",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "구조화된 삼차원 자산 생성 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "We propose HairDeck, which generates the cards of a hairstyle and the spring-bone chains to animate them ([Fig.2](https://arxiv.org/html/2610.40599#S2.F2 \"In 2 Related Work ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). Each card is encoded into one continuous token ([Sec.3.1](https://arxiv.org/html/2610.40599#S3.SS1 \"3.1 Hair cards as tokens ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), and a set diffusion transformer (set DiT) generates all card tokens together, conditioned on a single image ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) or on a point cloud ([Sec.3.2](https://arxiv.org/html/2610.40599#S3.SS2 \"3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), the input of CHARM’s benchmark. The card VAE decodes each token back into control points, from which we build the mesh. A second set DiT, the chain DiT, generates the spring-bone ch",
+        "line_start": 71,
+        "line_end": 78,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "components": [],
+    "datasets": [
+      {
+        "section_order": 27,
+        "section_title": "Data.",
+        "source": "huggingface_markdown",
+        "excerpt": "We use the dataset of CHARM[[15](https://arxiv.org/html/2610.40599#bib.bib6)], built from VRoid characters[[39](https://arxiv.org/html/2610.40599#bib.bib45)]: we take 36,440 of its training hairstyles and test on its 100 test hairstyles, with the point clouds CHARM released. For single images, we render the front views of the 76 test characters whose complete models are available, and we collect 40 in-the-wild images, anime illustrations sampled at random and stratified by hairstyle.",
+        "line_start": 166,
+        "line_end": 169,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 28,
+        "section_title": "Metrics.",
+        "source": "huggingface_markdown",
+        "excerpt": "On point clouds we follow CHARM’s protocol: it compares the generated cards with its ground truth, rebuilt from its card templates, by Chamfer distance (CD), earth mover’s distance (EMD), Hausdorff distance (HD) and voxel IoU. As the templates estimate card orientations, we also evaluate against the original artist meshes. Our orientation metric matches every generated card to the artist card closest in CD and averages the angle between their width directions over 32 positions along the card. Root precision and recall are the shares of generated and ground-truth cards whose root position lies within 2% of the character height of a root position in the other set. For single images, we align every output to the ground truth ([Appendix D](https://arxiv.org/html/2610.40599#A4 \"Appendix D Baseline details ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) and report the aligned CD and IoU on surface samples. The failure rate is the share of results that have fewer than 25% of the ground-truth cards (16 cards for in-the-wild images) or leave the scalp bare (hair covers ",
+        "line_start": 170,
+        "line_end": 173,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 28,
+        "section_title": "Metrics.",
+        "source": "huggingface_markdown",
+        "excerpt": "On point clouds we follow CHARM’s protocol: it compares the generated cards with its ground truth, rebuilt from its card templates, by Chamfer distance (CD), earth mover’s distance (EMD), Hausdorff distance (HD) and voxel IoU. As the templates estimate card orientations, we also evaluate against the original artist meshes. Our orientation metric matches every generated card to the artist card closest in CD and averages the angle between their width directions over 32 positions along the card. Root precision and recall are the shares of generated and ground-truth cards whose root position lies within 2% of the character height of a root position in the other set. For single images, we align every output to the ground truth ([Appendix D](https://arxiv.org/html/2610.40599#A4 \"Appendix D Baseline details ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) and report the aligned CD and IoU on surface samples. The failure rate is the share of results that have fewer than 25% of the ground-truth cards (16 cards for in-the-wild images) or leave the scalp bare (hair covers ",
+        "line_start": 170,
+        "line_end": 173,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 29,
+        "section_title": "4.2 Generation from point clouds",
+        "source": "huggingface_markdown",
+        "excerpt": "Method CD\\downarrow EMD\\downarrow HD\\downarrow IoU\\uparrow Orient.\\downarrow Time\\downarrow\nMeshAnything V2[[6](https://arxiv.org/html/2610.40599#bib.bib65)]0.0166 0.0182 0.0630 0.671–176 s\nDeepMesh[[84](https://arxiv.org/html/2610.40599#bib.bib68)]0.0357 0.0381 0.1001 0.530–1050 s\nBPT[[66](https://arxiv.org/html/2610.40599#bib.bib66)]0.0446 0.0507 0.1063 0.451–351 s\nCHARM[[15](https://arxiv.org/html/2610.40599#bib.bib6)]0.0117 0.0128 0.0498 0.753 40.0°33.7 s\nRetrieval 0.0119 0.0119 0.0505 0.732 24.8°–\nCard-level AR 0.0078 0.0093 0.0356 0.823 16.6°6.91 s\nHairDeck 0.0066 0.0084 0.0242 0.867 16.8°1.01 s\n\n[Tables 1](https://arxiv.org/html/2610.40599#S4.T1 \"In 4.2 Generation from point clouds ‣ 4 Experiments ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\") and[4](https://arxiv.org/html/2610.40599#S3.F4 \"Figure 4 ‣ Flow matching. ‣ 3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\") compare HairDeck with CHARM and autoregressive mesh generators on CHARM’s test set. HairDeck lowers CHARM’s CD from 0.0117 to 0",
+        "line_start": 174,
+        "line_end": 190,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 40,
+        "section_title": "Limitations.",
+        "source": "huggingface_markdown",
+        "excerpt": "HairDeck learns from stylized VRoid hairstyles, so very short hair and the alpha-textured cards of realistic hair lie outside its training data. It generates the geometry and UV coordinates of the cards but no textures. Some VRoid characters model bows and hats with hair cards, so HairDeck generates them as cards when the input shows them; filtering such cards from the training data would avoid this. The chain DiT follows the chain layouts common among VRoid characters and generates fewer chains for unusual ones, such as many chains radiating from the crown. [Figure 23](https://arxiv.org/html/2610.40599#A5.F23 \"In Denoising. ‣ Appendix E Additional results ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\") shows failure cases.",
+        "line_start": 264,
+        "line_end": 267,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "We propose HairDeck, which generates the cards of a hairstyle and the spring-bone chains to animate them ([Fig.2](https://arxiv.org/html/2610.40599#S2.F2 \"In 2 Related Work ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). Each card is encoded into one continuous token ([Sec.3.1](https://arxiv.org/html/2610.40599#S3.SS1 \"3.1 Hair cards as tokens ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), and a set diffusion transformer (set DiT) generates all card tokens together, conditioned on a single image ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) or on a point cloud ([Sec.3.2](https://arxiv.org/html/2610.40599#S3.SS2 \"3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), the input of CHARM’s benchmark. The card VAE decodes each token back into control points, from which we build the mesh. A second set DiT, the chain DiT, generates the spring-bone ch",
+        "line_start": 71,
+        "line_end": 78,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "We propose HairDeck, which generates the cards of a hairstyle and the spring-bone chains to animate them ([Fig.2](https://arxiv.org/html/2610.40599#S2.F2 \"In 2 Related Work ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). Each card is encoded into one continuous token ([Sec.3.1](https://arxiv.org/html/2610.40599#S3.SS1 \"3.1 Hair cards as tokens ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), and a set diffusion transformer (set DiT) generates all card tokens together, conditioned on a single image ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) or on a point cloud ([Sec.3.2](https://arxiv.org/html/2610.40599#S3.SS2 \"3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), the input of CHARM’s benchmark. The card VAE decodes each token back into control points, from which we build the mesh. A second set DiT, the chain DiT, generates the spring-bone ch",
+        "line_start": 71,
+        "line_end": 78,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 8,
+        "section_title": "3 Method",
+        "source": "huggingface_markdown",
+        "excerpt": "We propose HairDeck, which generates the cards of a hairstyle and the spring-bone chains to animate them ([Fig.2](https://arxiv.org/html/2610.40599#S2.F2 \"In 2 Related Work ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")). Each card is encoded into one continuous token ([Sec.3.1](https://arxiv.org/html/2610.40599#S3.SS1 \"3.1 Hair cards as tokens ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), and a set diffusion transformer (set DiT) generates all card tokens together, conditioned on a single image ([Sec.3.3](https://arxiv.org/html/2610.40599#S3.SS3 \"3.3 Generation from a single image ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")) or on a point cloud ([Sec.3.2](https://arxiv.org/html/2610.40599#S3.SS2 \"3.2 Set diffusion of hair cards ‣ 3 Method ‣ HairDeck: Animation-Ready Stylized Hair Cards from a Single Image\")), the input of CHARM’s benchmark. The card VAE decodes each token back into control points, from which we build the mesh. A second set DiT, the chain DiT, generates the spring-bone ch",
+        "line_start": 71,
+        "line_end": 78,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 27,
+        "section_title": "Data.",
+        "source": "huggingface_markdown",
+        "excerpt": "We use the dataset of CHARM[[15](https://arxiv.org/html/2610.40599#bib.bib6)], built from VRoid characters[[39](https://arxiv.org/html/2610.40599#bib.bib45)]: we take 36,440 of its training hairstyles and test on its 100 test hairstyles, with the point clouds CHARM released. For single images, we render the front views of the 76 test characters whose complete models are available, and we collect 40 in-the-wild images, anime illustrations sampled at random and stratified by hairstyle.",
+        "line_start": 166,
+        "line_end": 169,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  }
+}

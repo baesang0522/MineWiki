@@ -1,0 +1,197 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2609.18063",
+  "analysis_sha256": "7bd1f4c152218e74f92b7e681fb6e647bdc4374b89943f5d072c6a273ca8da78",
+  "problem": {
+    "value": "MoE weight-memory bottleneck",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "huggingface_markdown",
+        "excerpt": "MoE sparsity helps on a different axis: a 35B MoE activates about 3B parameters per token, which shrinks what you _compute_, not what you _store_.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 16,
+        "line_end": 41,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "method": {
+    "value": "Prediction-as-routing SSD streaming",
+    "evidence": [
+      {
+        "section_order": 15,
+        "section_title": "Motivation.",
+        "source": "huggingface_markdown",
+        "excerpt": "The prerouter breaks the dependency with a double shift: the head owned by layer N runs at token t on layer N’s post-attention norm output and predicts layer N{+}1’s routing at token t{+}1.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 102,
+        "line_end": 107,
+        "page_start": null,
+        "page_end": null
+      },
+      {
+        "section_order": 17,
+        "section_title": "Prediction-as-routing.",
+        "source": "huggingface_markdown",
+        "excerpt": "Because the routed set _is_ the predicted set, the staged slots map exactly and there is nothing to drop:",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 112,
+        "line_end": 115,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "research_type": {
+    "value": "inference system",
+    "evidence": [
+      {
+        "section_order": 38,
+        "section_title": "7 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "experts live on SSD, a trained prerouter predicts routing one token ahead so loads hide under compute, prediction is the routing so nothing is dropped, and a distilled, unmerged LoRA pays the quality bill at 4-bit.",
+        "confidence": 0.96,
+        "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+        "line_start": 218,
+        "line_end": 221,
+        "page_start": null,
+        "page_end": null
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "MoE inference",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "MoE sparsity helps on a different axis: a 35B MoE activates about 3B parameters per token, which shrinks what you _compute_, not what you _store_.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 16,
+          "line_end": 41,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "prerouter",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Motivation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The prerouter breaks the dependency with a double shift: the head owned by layer N runs at token t on layer N’s post-attention norm output and predicts layer N{+}1’s routing at token t{+}1.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 102,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "recovery LoRA",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.3 Recovery LoRA: Unmerged by Design",
+          "source": "huggingface_markdown",
+          "excerpt": "The unmerged path costs 42 MB of adapter weights and no measurable decode time, and it is strictly more faithful.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 124,
+          "line_end": 129,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "decode throughput",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 occupies one-sixth to one-seventh of what the resident server holds and decodes at 20.4 tok/s",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    },
+    {
+      "value": "active memory",
+      "evidence": [
+        {
+          "section_order": 36,
+          "section_title": "5.4 Memory: What the Machine Actually Pays",
+          "source": "huggingface_markdown",
+          "excerpt": "Peak active memory is 2.9 GiB for the 35B tier against a 19.5 GB checkpoint",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 200,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    {
+      "value": "Overlap expert reads with computation",
+      "evidence": [
+        {
+          "section_order": 38,
+          "section_title": "7 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "experts live on SSD, a trained prerouter predicts routing one token ahead so loads hide under compute, prediction is the routing so nothing is dropped, and a distilled, unmerged LoRA pays the quality bill at 4-bit.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 218,
+          "line_end": 221,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "single-request serving",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "6 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Edge0 serves one request at a time, FIFO-serialized.",
+          "confidence": 0.96,
+          "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+          "line_start": 206,
+          "line_end": 217,
+          "page_start": null,
+          "page_end": null
+        }
+      ]
+    }
+  ]
+}

@@ -8,9 +8,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from paper_review.models import (
     ConceptRecord,
-    ExtractionRunRecord,
     PaperAnalysisContent,
     PaperCard,
+    PublishedWeek,
     ResearchRelation,
     StudyGuide,
     WeeklySynthesis,
@@ -36,7 +36,7 @@ class WeeklyFinalRenderer:
     def render(
         self,
         directory: Path,
-        extraction: ExtractionRunRecord,
+        publication: PublishedWeek,
         analyses: dict[str, PaperAnalysisContent],
         cards: dict[str, PaperCard],
         guides: dict[str, StudyGuide],
@@ -57,13 +57,11 @@ class WeeklyFinalRenderer:
         paths: list[Path] = []
         template = self.environment.get_template("weekly_final_paper.html")
         paper_links = {
-            item.document.stable_id: (
-                f"{order:02d}-{stable_path_slug(item.document.stable_id)}.html"
-            )
-            for order, item in enumerate(extraction.successful, start=1)
+            item.stable_id: (f"{order:02d}-{stable_path_slug(item.stable_id)}.html")
+            for order, item in enumerate(publication.papers, start=1)
         }
-        for order, extracted in enumerate(extraction.successful, start=1):
-            stable_id = extracted.document.stable_id
+        for order, paper in enumerate(publication.papers, start=1):
+            stable_id = paper.stable_id
             filename = paper_links[stable_id]
             paper_relations = [
                 item
@@ -80,14 +78,12 @@ class WeeklyFinalRenderer:
                 template.render(
                     analysis=analyses[stable_id],
                     guide=guides[stable_id],
-                    candidate=extracted.candidate,
+                    candidate=paper,
                     card=cards[stable_id],
                     concepts=linked_concepts,
                     relations=paper_relations,
                     asset_prefix="../assets",
-                    discovered_sources=sorted(
-                        {source.source.value for source in extracted.candidate.discovered_from}
-                    ),
+                    discovered_sources=paper.discovered_from,
                     paper_links=paper_links,
                 ),
                 encoding="utf-8",
@@ -98,25 +94,23 @@ class WeeklyFinalRenderer:
                 {
                     "order": order,
                     "filename": filename,
-                    "candidate": extracted.candidate,
+                    "candidate": paper,
                     "summary": summary,
                     "guide": guides[stable_id],
                     "card": cards[stable_id],
-                    "discovered_sources": sorted(
-                        {source.source.value for source in extracted.candidate.discovered_from}
-                    ),
+                    "discovered_sources": paper.discovered_from,
                 }
             )
         index = directory / "index.html"
         index.write_text(
             self.environment.get_template("weekly_final.html").render(
-                extraction=extraction,
+                publication=publication,
                 synthesis=synthesis,
                 entries=entries,
                 concepts=concepts,
                 relations=relations,
                 source_counts=sorted(
-                    Counter(item.candidate.source.value for item in extraction.successful).items()
+                    Counter(item.source.value for item in publication.papers).items()
                 ),
                 news_available=news_available,
             ),

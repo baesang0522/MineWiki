@@ -1,0 +1,233 @@
+{
+  "stable_id": "arxiv:2610.13912",
+  "title": "RSI-Anything: Unlocking Recursive Self-Improvement with World Models",
+  "problem": "변하는 정책과 예측기의 불일치",
+  "method": "예측·관찰 기반 갱신과 조합 채택",
+  "components": [
+    "policy-model pair acceptance"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "conclusions": [
+    "고정 코더에서 선택과 예측기 적응의 추가 이득"
+  ],
+  "limitations": [
+    "지속 공동 다중 주기 평가 필요"
+  ],
+  "concept_ids": [
+    "compatibility-gated-policy-model-retention"
+  ],
+  "referenced_dois": [
+    "10.1038/s41586-020-03051-4",
+    "10.1038/s41586-020-2442-2",
+    "10.1038/s41586-021-03213-y",
+    "10.1038/s41586-023-06139-9",
+    "10.1038/s41586-023-06734-w",
+    "10.1038/s41586-023-06792-0",
+    "10.1038/s41586-025-08744-2",
+    "10.1038/s41587-023-01905-6",
+    "10.1038/s41592-023-01969-x",
+    "10.1038/s41592-024-02201-0",
+    "10.1038/s42256-024-00832-8",
+    "10.1088/2632-2153/abc81d",
+    "10.1126/science.abq1158",
+    "10.1175/1520-0493%281950%29078%3c0001%3avofeit%3e2.0.co%3b2",
+    "10.1186/s13321-025-01075-4",
+    "10.48550/arxiv.2105.09938",
+    "10.48550/arxiv.2305.16291",
+    "10.48550/arxiv.2403.07974",
+    "10.48550/arxiv.2404.07972",
+    "10.48550/arxiv.2409.12186",
+    "10.48550/arxiv.2504.15228",
+    "10.48550/arxiv.2505.22954",
+    "10.48550/arxiv.2506.03136",
+    "10.48550/arxiv.2511.16043",
+    "10.48550/arxiv.2512.19682",
+    "10.48550/arxiv.2602.02488",
+    "10.48550/arxiv.2603.10165",
+    "10.48550/arxiv.2608.24876",
+    "10.48550/arxiv.2609.14709",
+    "10.48550/arxiv.2609.17523",
+    "10.48550/arxiv.2609.26457"
+  ],
+  "referenced_arxiv_ids": [
+    "1802.08802",
+    "1803.10122",
+    "2105.09938",
+    "2110.14168",
+    "2301.08243",
+    "2303.11366",
+    "2305.16291",
+    "2307.15818",
+    "2308.08998",
+    "2310.08864",
+    "2402.15391",
+    "2403.07974",
+    "2403.12945",
+    "2404.07972",
+    "2404.08471",
+    "2409.12186",
+    "2504.15228",
+    "2505.22954",
+    "2506.03136",
+    "2506.09985",
+    "2511.16043",
+    "2512.19682",
+    "2602.02488",
+    "2603.10165",
+    "2608.24876",
+    "2609.14709",
+    "2609.17523",
+    "2609.20800",
+    "2609.26457"
+  ],
+  "evidence_locations": [
+    "2.5 Recursive retention (153-181)",
+    "3.1 World-model-guided selection and adaptation improve code repair (186-201)",
+    "5 Discussion (270-277)",
+    "Evidence and imagined training data. (109-119)"
+  ],
+  "published_date": "2026-10-09",
+  "doi": null,
+  "arxiv_id": "2610.13912",
+  "tasks": [
+    "prediction-guided candidate selection"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.13912-2f3f3c117d/paper-analysis.json",
+  "html_path": "reports/2026-W42/papers/arxiv-2610.13912-2f3f3c117d.html",
+  "source_analysis_sha256": "b94d6e7390a4a366c37744944cd7585167266e9597e0ab9a687235e565f6dab5",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "분야별 자기 개선 시스템 평가",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 13,
+        "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+        "source": "huggingface_markdown",
+        "excerpt": "All selection methods used the same coder and candidate budget: four revisions were proposed before one was selected for execution.",
+        "line_start": 186,
+        "line_end": 201,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 11,
+        "section_title": "2.5 Recursive retention",
+        "source": "huggingface_markdown",
+        "excerpt": "a policy can generate candidates for which an otherwise improved predictor is unreliable, and a predictor can change which candidates are selected.",
+        "line_start": 153,
+        "line_end": 181,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 13,
+        "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+        "source": "huggingface_markdown",
+        "excerpt": "Introducing world-model-guided selection increased final hidden-test success to 29.2\\% (175/600), compared with 26.3\\% for a capacity-matched static verifier",
+        "line_start": 186,
+        "line_end": 201,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 13,
+        "section_title": "3.1 World-model-guided selection and adaptation improve code repair",
+        "source": "huggingface_markdown",
+        "excerpt": "RSI-Anything with world-model adaptation reached 31.2\\% hidden-test success, exceeding the fixed-world-model configuration by 2.0 percentage points.",
+        "line_start": 186,
+        "line_end": 201,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 23,
+        "section_title": "5 Discussion",
+        "source": "huggingface_markdown",
+        "excerpt": "Joint multiround evaluation is needed to establish sustained mutual improvement of the policy and world model within a single task.",
+        "line_start": 270,
+        "line_end": 277,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 11,
+        "section_title": "2.5 Recursive retention",
+        "source": "huggingface_markdown",
+        "excerpt": "a policy can generate candidates for which an otherwise improved predictor is unreliable, and a predictor can change which candidates are selected.",
+        "line_start": 153,
+        "line_end": 181,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 11,
+        "section_title": "2.5 Recursive retention",
+        "source": "huggingface_markdown",
+        "excerpt": "Failure of a component check retains its current version; failure of the pair check retains the entire current pair.",
+        "line_start": 153,
+        "line_end": 181,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "Evidence and imagined training data.",
+        "source": "huggingface_markdown",
+        "excerpt": "Predicted and observed fields retain their own provenance.",
+        "line_start": 109,
+        "line_end": 119,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 23,
+        "section_title": "5 Discussion",
+        "source": "huggingface_markdown",
+        "excerpt": "Joint multiround evaluation is needed to establish sustained mutual improvement of the policy and world model within a single task.",
+        "line_start": 270,
+        "line_end": 277,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2610.38342",
+  "analysis_sha256": "07927ee065489aed2702b64512ca7342a06c11c69eb6913c5902c96d9ff725af",
+  "problem": {
+    "value": "연구 품질과 예측·투자 판단의 연결을 미래 정보가 차단된 환경에서 평가해야 한다.",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Financial agents must form forecasts and investment judgments from decision-time evidence, with predictions evaluated against subsequent outcomes. Existing benchmarks assess financial knowledge, research workflows, or forecasting, but evaluating the full research process requires a strictly frozen information set and professional evaluation criteria. We introduce Investor’s Last Exam (ILE), an equity-research benchmark led by experienced buy-side investors and fund managers. Its three components are a versioned financial database spanning 3.43 million document versions and nine source categories, supplemented by structured market data, with validated timestamps governing retrieval and computation; a task taxonomy organized around professional analyst deliverables; and an expert-led framework linking scoring criteria to sources, calculations, and assumptions through financial dependency graphs. Evaluation spans 86 assignments and jointly assesses research quality, forecast accuracy, and simulated investment performance. GPT-6 Astra and Claude Opus 5.5 lead overall at 68.1 and 66.9 out",
+        "line_start": 13,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "method": {
+    "value": "버전별 자료 접근 경계를 고정하고 전문가 재무 의존 그래프로 답변을 채점한다.",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Financial Research Environment",
+        "source": "huggingface_markdown",
+        "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+        "line_start": 58,
+        "line_end": 67,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.3 Expert-Led Task Construction",
+        "source": "huggingface_markdown",
+        "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+        "line_start": 80,
+        "line_end": 89,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "시점 통제 금융 에이전트 평가 시스템",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Financial agents must form forecasts and investment judgments from decision-time evidence, with predictions evaluated against subsequent outcomes. Existing benchmarks assess financial knowledge, research workflows, or forecasting, but evaluating the full research process requires a strictly frozen information set and professional evaluation criteria. We introduce Investor’s Last Exam (ILE), an equity-research benchmark led by experienced buy-side investors and fund managers. Its three components are a versioned financial database spanning 3.43 million document versions and nine source categories, supplemented by structured market data, with validated timestamps governing retrieval and computation; a task taxonomy organized around professional analyst deliverables; and an expert-led framework linking scoring criteria to sources, calculations, and assumptions through financial dependency graphs. Evaluation spans 86 assignments and jointly assesses research quality, forecast accuracy, and simulated investment performance. GPT-6 Astra and Claude Opus 5.5 lead overall at 68.1 and 66.9 out",
+        "line_start": 13,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "전문 주식 연구 산출물 작성",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Professional Task Taxonomy",
+          "source": "huggingface_markdown",
+          "excerpt": "The taxonomy derives from the research practice of experienced buy-side analysts and fund managers. That practice is organized around deliverables, spanning four stages: screening opportunities, building evidence and forecasts, making investment recommendations, and monitoring theses. The taxonomy is structured around these same deliverables. Tasks are classified by their principal analyst deliverable (Table ): five categories contain twenty subtypes, Integrated Research combines these functions into a full report, and Market Trading captures the ultimate downstream objective of investment research, targeting realized prices, returns, or volatility. A task has one category even when it involves several analytical operations, and Appendix  gives the detailed professional judgments and subtype definitions.\n\nFinancial difficulty in these tasks comes from the interdependence among measurements, assumptions, and decisions. Inputs must be comparable across reporting definitions; new evidence must justify the magnitude and scope of a forecast update; and an investment stance must follow fro",
+          "line_start": 68,
+          "line_end": 79,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "components": [],
+  "datasets": [
+    {
+      "value": "Investor’s Last Exam",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Financial agents must form forecasts and investment judgments from decision-time evidence, with predictions evaluated against subsequent outcomes. Existing benchmarks assess financial knowledge, research workflows, or forecasting, but evaluating the full research process requires a strictly frozen information set and professional evaluation criteria. We introduce Investor’s Last Exam (ILE), an equity-research benchmark led by experienced buy-side investors and fund managers. Its three components are a versioned financial database spanning 3.43 million document versions and nine source categories, supplemented by structured market data, with validated timestamps governing retrieval and computation; a task taxonomy organized around professional analyst deliverables; and an expert-led framework linking scoring criteria to sources, calculations, and assumptions through financial dependency graphs. Evaluation spans 86 assignments and jointly assesses research quality, forecast accuracy, and simulated investment performance. GPT-6 Astra and Claude Opus 5.5 lead overall at 68.1 and 66.9 out",
+          "line_start": 13,
+          "line_end": 24,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "연구 품질 점수",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Protocol and scoring",
+          "source": "huggingface_markdown",
+          "excerpt": "Answers are scored against a common standard. All tasks use weighted criteria on a common 0–100 scale, and the rubric dimensions describe the requirements assessed within an answer: requested outputs (Result), source support and measurement basis (Evidence), economic interpretation (Financial logic), numerical operations (Calculation), consistency among linked quantities (Reconciliation), alignment of conclusions with the analysis and mandate (Decision consistency), and risks and sensitivity (Uncertainty). Definitions and examples are given in Appendix . Scoring is carried out by two kinds of judges: numerical criteria are scored by deterministic checks, and semantic criteria are judged by GPT-6 Astra. Model-based evaluation can exhibit position, verbosity, and self-enhancement biases [[37](https://arxiv.org/html/2610.38342#bib.bib37)]; Appendix  reports sensitivity to the choice of judge. Market tasks instead use a single 100-point Result criterion, computed from the declared price or ranking loss.\n\nGiven criterion weights w_{ij} and earned fractions g_{ij}\\in[0,1], the score for ta",
+          "line_start": 92,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "value": "모의 투자 수익률",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 From fundamental forecasts to stock returns",
+          "source": "huggingface_markdown",
+          "excerpt": "To test whether forecasts translate into realized returns, we construct trades on a retrospective sample of twenty assignments covering eleven companies and thirteen disclosures. Forecasts above or below archived pre-cutoff analyst estimates generate long or short signals, while conflicting votes and missing forecasts hold cash. Capital is allocated equally across opportunities; entry is the first close after the cutoff and exit is the first trading-day close after disclosure, with costs of 10 basis points per leg plus 3% annualized short borrowing.\n\nHunyuan leads this sample at 8.50%, followed by Flash at 7.98% and Astra at 7.18%, versus 1.18% for always long. Kimi’s 7.15% exceeds Opus’s 6.39% despite its lower research score. Returns depend on forecast coverage, direction relative to expectations, and the subsequent stock move; the capability measured by research scores and the capability reflected in trading returns do not coincide, and the former does not guarantee the latter (Appendix ).\n\nTable 4: Forecast-driven stock returns, March–August 2026. Return and maximum drawdown (MDD",
+          "line_start": 118,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "Astra 전체 점수는 68.1이지만 Forecast & Model은 52.5였다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Performance across financial tasks",
+          "source": "huggingface_markdown",
+          "excerpt": "Strong financial analysis does not necessarily translate into accurate forecasts. We examine whether models that excel at evidence-based research and financial reasoning also perform well on forward-looking prediction tasks. Astra leads overall at 68.1, followed by Opus at 66.9 (Table ), yet their profiles of strength differ: Opus leads Result and Calculation, while Astra leads Financial logic, Reconciliation, Decision consistency, and Uncertainty, and Qwen Max leads Evidence (Table a). The difference concentrates in forecasting. Astra scores 78.9 on Research & Evidence and 77.6 on Evaluate & Decide, but only 52.5 on Forecast & Model and 66.3 on Integrated Research, with KPI and cross-company forecasting at 41.1 and 49.6. Opus leads Forecast & Model (52.6) and Monitor & Update (64.2). These scores jointly point to a persistent weakness in estimating future drivers and peer effects. When predictive performance is taken as the yardstick, the ranking changes: DeepSeek V4.1 Flash leads at 40.3, ahead of Astra at 37.7 and Opus at 37.6, and DeepSeek V4 Pro leads the Market Trading category",
+          "line_start": 108,
+          "line_end": 117,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "검색 경계를 제한해도 사전학습으로 기억한 과거 결과의 영향은 남는다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "5 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Although ILE restricts look-ahead bias during retrieval through its versioned database, frontier models may already have implicitly memorized some historical outcomes during pre-training [[13](https://arxiv.org/html/2610.38342#bib.bib13)]; fully disentangling internal knowledge from external retrieval will require “counterfactual” or “cold-start” experiments. In addition, some ILE tasks are settled against realized disclosures or market prices, and correct intermediate reasoning does not guarantee an accurate forecast: exogenous market noise can lead otherwise sound analyses to numerically deviate from realized values, so evaluating agents solely on outcome accuracy would underestimate research quality.\n\nIn future work, we will pursue two directions. First, we will build a counterfactual and synthetic financial-scenario engine that perturbs real financial statements and constructs virtual peer companies, forcing agents to reason solely from retrieved evidence and thereby isolating parametric memory at its source. Second, we will restructure tasks and evaluation: decomposing long expe",
+          "line_start": 172,
+          "line_end": 177,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ]
+}

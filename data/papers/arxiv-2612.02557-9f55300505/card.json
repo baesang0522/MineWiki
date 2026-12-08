@@ -1,0 +1,292 @@
+{
+  "stable_id": "arxiv:2612.02557",
+  "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+  "problem": "초기 성공이 드문 다중 턴 로봇 사용 학습",
+  "method": "Progress-guided robot-use RL with curriculum and annealing",
+  "components": [
+    "task-progress credit",
+    "tree curriculum"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "conclusions": [
+    "물리 진행도와 성공 중심 교육과정으로 도구 사용을 학습한다."
+  ],
+  "limitations": [
+    "시뮬레이터 특권 상태와 제한된 현실 전이"
+  ],
+  "concept_ids": [
+    "verified-progress-curriculum-for-robot-use-policies"
+  ],
+  "referenced_dois": [
+    "10.1109/icra48891.2023.10160591",
+    "10.48550/arxiv.1806.10293",
+    "10.48550/arxiv.1808.00177",
+    "10.48550/arxiv.2401.16013",
+    "10.48550/arxiv.2410.21845",
+    "10.48550/arxiv.2411.02337",
+    "10.48550/arxiv.2503.09516",
+    "10.48550/arxiv.2507.20534",
+    "10.48550/arxiv.2510.06710",
+    "10.48550/arxiv.2602.15763"
+  ],
+  "referenced_arxiv_ids": [
+    "1707.06347",
+    "1806.10293",
+    "1808.00177",
+    "2204.01691",
+    "2210.03629",
+    "2212.06817",
+    "2303.04137",
+    "2304.13705",
+    "2306.03310",
+    "2307.15818",
+    "2310.08864",
+    "2401.16013",
+    "2402.03300",
+    "2406.09246",
+    "2410.21845",
+    "2410.24164",
+    "2411.02337",
+    "2412.18194",
+    "2501.12948",
+    "2503.09516",
+    "2504.16054",
+    "2505.18719",
+    "2505.19789",
+    "2507.20534",
+    "2510.03827",
+    "2510.06710",
+    "2511.14759",
+    "2511.20347",
+    "2601.21998",
+    "2602.15763",
+    "2602.15922",
+    "2603.16666",
+    "2605.27759",
+    "2607.04434",
+    "2607.08448",
+    "2609.10522",
+    "2609.19969",
+    "2609.24170",
+    "2609.27532",
+    "2610.01939",
+    "2610.12424",
+    "2610.12832",
+    "2610.28259",
+    "2610.28589",
+    "2611.01560",
+    "2611.09892",
+    "2611.18562"
+  ],
+  "evidence_locations": [
+    "2.1 Progress-Guided Policy Optimization (103-140)",
+    "2.2 Tree-Structured Curriculum Learning (141-154)",
+    "2.3 Staged Annealing Strategy (155-166)",
+    "2.4 Policy Transfer to a Smaller Model (167-172)",
+    "3.1 Implementation Details (175-186)",
+    "3.3 Cross-Scenario Performance (237-257)",
+    "5 Limitations and Future Horizons (336-345)",
+    "C.2 Task Progress Computation (599-610)"
+  ],
+  "published_date": "2026-12-01",
+  "doi": null,
+  "arxiv_id": "2612.02557",
+  "tasks": [],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2612.02557-9f55300505/paper-analysis.json",
+  "html_path": "reports/2026-W49/papers/arxiv-2612.02557-9f55300505.html",
+  "source_analysis_sha256": "6449ff6bc5efe6d7717a17daff1eec1e042d7daf5dd12ac5fddcfb1819dd4f2d",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "robot-use policy training",
+  "field_evidence": {
+    "tasks": [],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Progress-Guided Policy Optimization",
+        "source": "huggingface_markdown",
+        "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+        "line_start": 103,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.2 Tree-Structured Curriculum Learning",
+        "source": "huggingface_markdown",
+        "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+        "line_start": 141,
+        "line_end": 154,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Progress-Guided Policy Optimization",
+        "source": "huggingface_markdown",
+        "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+        "line_start": 103,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.2 Tree-Structured Curriculum Learning",
+        "source": "huggingface_markdown",
+        "excerpt": "By requiring verified task completion across distinct initial configurations rather than relying on intermediate progress rewards",
+        "line_start": 141,
+        "line_end": 154,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 34,
+        "section_title": "C.2 Task Progress Computation",
+        "source": "huggingface_markdown",
+        "excerpt": "from privileged simulator states (hidden from the policy)",
+        "line_start": 599,
+        "line_end": 610,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 12,
+        "section_title": "3.3 Cross-Scenario Performance",
+        "source": "huggingface_markdown",
+        "excerpt": "Overall, Neso-27B achieves 30% success (12/40) and 38.8% average progress",
+        "line_start": 237,
+        "line_end": 257,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 23,
+        "section_title": "5 Limitations and Future Horizons",
+        "source": "huggingface_markdown",
+        "excerpt": "Multi-turn reasoning incurs inference latency that limits reactivity in fast or contact-rich interactions.",
+        "line_start": 336,
+        "line_end": 345,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Progress-Guided Policy Optimization",
+        "source": "huggingface_markdown",
+        "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+        "line_start": 103,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.2 Tree-Structured Curriculum Learning",
+        "source": "huggingface_markdown",
+        "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+        "line_start": 141,
+        "line_end": 154,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 Progress-Guided Policy Optimization",
+        "source": "huggingface_markdown",
+        "excerpt": "we incorporate verifiable physical task progress to both augment trajectory-level rewards and refine turn-level advantages.",
+        "line_start": 103,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.2 Tree-Structured Curriculum Learning",
+        "source": "huggingface_markdown",
+        "excerpt": "Training begins at the leaves and unlocks each parent task once the policy meets the success criterion for each of its children.",
+        "line_start": 141,
+        "line_end": 154,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 6,
+        "section_title": "2.3 Staged Annealing Strategy",
+        "source": "huggingface_markdown",
+        "excerpt": "we tighten the context budget while retaining full turn-level progress supervision.",
+        "line_start": 155,
+        "line_end": 166,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 9,
+        "section_title": "3.1 Implementation Details",
+        "source": "huggingface_markdown",
+        "excerpt": "All robot post-training data come from simulation tasks derived from LIBERO-Spatial.",
+        "line_start": 175,
+        "line_end": 186,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "2.4 Policy Transfer to a Smaller Model",
+        "source": "huggingface_markdown",
+        "excerpt": "The model now generates its own trajectories in simulation and learns from the outcomes of its own actions to yield the final Neso-4B policy.",
+        "line_start": 167,
+        "line_end": 172,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

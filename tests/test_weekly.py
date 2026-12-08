@@ -7,12 +7,14 @@ from urllib.parse import unquote
 
 import pytest
 
+from paper_review.cli import main
 from paper_review.config import load_settings
 from paper_review.models import ProcessedCatalog
 from paper_review.news_models import NewsArtifact
 from paper_review.preservation import main as scan_preservation
 from paper_review.preservation import scan
 from paper_review.rendering.refresh import refresh_html
+from paper_review.storage.publication import migrate_data
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
 _VOID_ELEMENTS = {
@@ -142,6 +144,41 @@ def completed_week(tmp_path: Path) -> Path:
         no_open=True,
     )
     return root
+
+
+def test_migration_preserves_additional_published_analysis(tmp_path: Path) -> None:
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    slug = "arxiv-2608.09888-f0c77a8a0f"
+    extra = root / "analysis" / slug / "card.json"
+    extra.write_bytes(b'{"notes": "published analysis input"}\n')
+    run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    manifest = migrate_data(root, settings)
+    name = f"papers/{slug}/analysis/{extra.name}"
+    assert manifest.files[name] == hashlib.sha256(extra.read_bytes()).hexdigest()
+    assert (root / "data" / name).read_bytes() == extra.read_bytes()
+    assert (root / f"data/papers/{slug}/card.json").read_bytes() == (
+        root / f"catalog/papers/{slug}.json"
+    ).read_bytes()
+
+
+def test_migration_rejects_changed_legacy_extraction(
+    completed_week: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(completed_week)
+    # Old weekly runs only kept the selection metadata in their extraction record.
+    Path("analysis/weeks/2026-W35/publication.json").unlink()
+    assert main(["--migrate-data"]) == 0
+    manifest = Path("data/manifest.json")
+    publication = Path("data/weeks/2026-W35/publication.json")
+    before = manifest.read_bytes(), publication.read_bytes()
+    extraction = Path("runs/extraction/2026-W35.json")
+    record = json.loads(extraction.read_bytes())
+    record["successful"][0]["candidate"]["title"] += " 변경"
+    extraction.write_text(json.dumps(record))
+    assert main(["--migrate-data"]) == 1
+    assert "SHA-256" in capsys.readouterr().err
+    assert (manifest.read_bytes(), publication.read_bytes()) == before
 
 
 def test_scan_reports_broken_detail_link_on_weekly_cover(completed_week: Path) -> None:

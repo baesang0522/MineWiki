@@ -1,0 +1,851 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2610.18861",
+  "document_sha256": "49cbd561fa68390fe8b78525436ee499af78b3a70250d3898e719bc46f709c37",
+  "analysis_sha256": "694c2328be7523a4e0393d8ad97ea69a140dbb62d94c8166006479ae1b6a3a49",
+  "paper_card_sha256": "2a9ebc2cf29fb9354b224fd73f475b7c145d4a296767275af6306561a5af2ae3",
+  "concept_catalog_sha256": "2535fd25e446b660e5fd2473cfa34885d5832996549ca71ca181839f1a203fc5",
+  "paper_type": "model_algorithm",
+  "intended_audience": "원문을 읽기 전 방법과 평가 조건을 이해하려는 개발자와 연구자",
+  "assumed_prerequisites": [
+    "트랜스포머의 은닉 상태와 임베딩",
+    "지도 미세조정과 강화학습"
+  ],
+  "quick_read": {
+    "title": "생각의 표현과 행동의 표현을 나눈다",
+    "body_ko": "HybridAgent는 모든 중간 계산을 읽을 수 있는 단어로 출력하지 않고 일부 구간을 연속 벡터로 진행해. 그러나 검색이나 코드 실행처럼 외부 도구에 전달하는 행동은 텍스트 형식으로 남겨. 두 표현을 하나의 생성 흐름에서 전환하고 도구 결과를 받은 뒤에도 이전 잠재 상태를 잃지 않는 것이 핵심이야. 이것은 프롬프트에 생각을 짧게 하라고 쓰는 외부 기법이 아니라 모델 입력 경로와 학습 방식 및 서빙 상태를 함께 바꾸는 방법이야. 이미 배포된 임의의 폐쇄형 모델에 그대로 덧붙일 수 있다고 해석하면 안 돼.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "3 Building a Hybrid Reasoning Agent",
+        "source": "huggingface_markdown",
+        "excerpt": "We introduce HybridAgent, a hybrid framework that dynamically navigates between explicit text and continuous latent reasoning within a single unified generation process. As illustrated in Figure [1](https://arxiv.org/html/2610.18861#S0.F1 \"Figure 1 ‣ Hybrid Reasoning Agents\"), the architecture preserves an LLM agent’s autoregressive generation and tool-calling interfaces while accommodating both text and latent inputs. Below, we first present the hybrid interface for seamless text-latent mode transition (Section [3.1](https://arxiv.org/html/2610.18861#S3.SS1 \"3.1 Hybrid Mode Interface ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\")), followed by multi-turn hybrid generation (Section [3.2](https://arxiv.org/html/2610.18861#S3.SS2 \"3.2 Multi-Turn Hybrid Generation over Working Memory ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\")).",
+        "line_start": 51,
+        "line_end": 54,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+        "source": "huggingface_markdown",
+        "excerpt": "In standard LLM agents, each turn’s generated content and tool outputs are appended to the textual context and re-encoded as the next turn’s input prefix. Hybrid trajectories, however, interleave text tokens with latent vectors and can’t be reconstructed through conventional tokenization alone. Instead, HybridAgent carries the complete context across turns through its continuous working memory.\n\nFigure 3: Multi-Turn Hybrid Generation over HybridAgent’s Own Working Memory. HybridAgent accumulates key-value (KV) entries from text, latent thoughts, and tool observations in continuous working memory, directly reusing and updating it across turns to preserve the full hybrid context.\n\nCross-Turn Working Memory. Recall that a single-turn hybrid trajectory \\tau in Eq. [3](https://arxiv.org/html/2610.18861#S2.E3 \"Equation 3 ‣ 2 Preliminary ‣ Hybrid Reasoning Agents\") consists of model-generated text, latent thoughts, and external tool interactions. During input construction, all contents are mapped into the same input space through either the input embedding layer or HybridLink. This shared s",
+        "line_start": 81,
+        "line_end": 95,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "5 Empirical Evaluations",
+        "source": "huggingface_markdown",
+        "excerpt": "Implementation Details. HybridAgent interacts with external environments primarily through two types of tools: a Python interpreter within sandbox environments and a live search engine (e.g., Tavily). We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query. As current serving engines do not support multi-turn hybrid generation, we extend the training and inference infrastructure to enable text, latent, and tool-calling transitions and persistent KV working-memory transfer. RL rollouts use a sampling temperature of 1.0, and evaluation uses temperature 0.6, top-p 0.95, and top-k 20. We conduct experiments on H100 GPUs using five independent seeds. Additional training/inference details and hyperparameter setups are provided in Appendix [H.3](https://arxiv.org/html/2610.18861#A8.SS3 \"H.3 Implementation Details ‣ Appendix H Experiment Setups ‣ Hybrid Reasoning Agents\").\n\nTable 2: Main Results of HybridAgent on Math and Knowledge-Intensive Search. We evaluate performance across both SFT and RL stages. Small-size benchmarks like AIME25/26 are repo",
+        "line_start": 169,
+        "line_end": 237,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "은닉 상태를 단어와 같게 보면 안 된다",
+      "body_ko": "임베딩은 토큰을 모델이 처리할 숫자 벡터로 표현한 것이고 은닉 상태는 여러 층을 통과한 뒤 현재 문맥을 반영한 내부 표현이야. 벡터 길이가 같다고 두 공간의 분포와 역할이 같은 것은 아니야. 학습용 예시로 입력 신호를 해석한 내부 요약을 다음 입력 자리에 그대로 넣으면 모델이 훈련에서 본 입력과 달라질 수 있어. 정렬 모듈은 이 차이를 줄이는 다리 역할을 해. 또한 잠재 벡터를 가까운 단어로 표시하는 것은 연속 정보를 이산 표현으로 투영한 읽기 도구일 뿐, 원래 벡터의 모든 의미와 인과적 역할을 완벽하게 보존한 번역이라고 자동 보장되지는 않아.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "잠재 추론에 도구를 붙이는 문제",
+      "body_ko": "일반 에이전트는 생성 텍스트와 도구 결과를 대화 기록에 붙이고 다음 턴을 시작해. 잠재 벡터가 중간에 섞이면 텍스트 기록을 다시 토큰화하는 것만으로 원래 계산 문맥을 복원할 수 없어. 그래서 이 연구는 잠재 추론을 한 번의 답변 안에서만 쓰는 설정을 넘어 여러 턴에 걸쳐 상태를 유지하는 문제를 다뤄. 외부 도구는 여전히 명시적인 입력 형식을 요구하므로 잠재 표현만으로 모든 상호작용을 대체하려 하지 않아. 내부 계산의 효율과 외부 인터페이스의 안정성을 같이 유지해야 한다는 요구가 구조 설계로 이어져.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "In standard LLM agents, each turn’s generated content and tool outputs are appended to the textual context and re-encoded as the next turn’s input prefix. Hybrid trajectories, however, interleave text tokens with latent vectors and can’t be reconstructed through conventional tokenization alone. Instead, HybridAgent carries the complete context across turns through its continuous working memory.\n\nFigure 3: Multi-Turn Hybrid Generation over HybridAgent’s Own Working Memory. HybridAgent accumulates key-value (KV) entries from text, latent thoughts, and tool observations in continuous working memory, directly reusing and updating it across turns to preserve the full hybrid context.\n\nCross-Turn Working Memory. Recall that a single-turn hybrid trajectory \\tau in Eq. [3](https://arxiv.org/html/2610.18861#S2.E3 \"Equation 3 ‣ 2 Preliminary ‣ Hybrid Reasoning Agents\") consists of model-generated text, latent thoughts, and external tool interactions. During input construction, all contents are mapped into the same input space through either the input embedding layer or HybridLink. This shared s",
+          "line_start": 81,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "3 Building a Hybrid Reasoning Agent",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduce HybridAgent, a hybrid framework that dynamically navigates between explicit text and continuous latent reasoning within a single unified generation process. As illustrated in Figure [1](https://arxiv.org/html/2610.18861#S0.F1 \"Figure 1 ‣ Hybrid Reasoning Agents\"), the architecture preserves an LLM agent’s autoregressive generation and tool-calling interfaces while accommodating both text and latent inputs. Below, we first present the hybrid interface for seamless text-latent mode transition (Section [3.1](https://arxiv.org/html/2610.18861#S3.SS1 \"3.1 Hybrid Mode Interface ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\")), followed by multi-turn hybrid generation (Section [3.2](https://arxiv.org/html/2610.18861#S3.SS2 \"3.2 Multi-Turn Hybrid Generation over Working Memory ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\")).",
+          "line_start": 51,
+          "line_end": 54,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "은닉 상태의 단순 재사용을 보완한다",
+      "body_ko": "기존 잠재 추론에서는 마지막 은닉 상태를 다음 입력으로 직접 재사용할 수 있어. 저자들은 이것이 사전학습 입력 공간과 맞지 않아 텍스트 모드로 돌아오거나 다시 잠재 모드로 들어갈 때 불안정할 수 있다고 설명해. HybridLink는 잔차 연결이 있는 작은 변환으로 기본 의미를 보존하면서 분포 차이를 보정하려 해. 잔차 연결은 원래 벡터를 남겨 두고 학습한 수정분을 더하는 구조야. 실제로 어떤 설계가 나은지는 동일한 기반 모델에서 직접 재사용과 다른 투영 구조를 비교한 실험으로 확인해야 하고 구조 설명만으로 우월함을 확정할 수는 없어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Existing latent reasoning models typically feed the last-layer hidden state h_{t} directly back as the next-step input e_{t+1}. This design is not well suited to hybrid generation, as substituting h_{t} for a token embedding creates a representation mismatch with the pretrained input space, making transitions between continuous latent states and discrete tokens difficult. To support both latent and text modes in a shared input interface, we add a lightweight adapter HybridLink to work alongside the backbone.\n\nHybridLink as a Bridge. An LLM agent’s last-layer hidden states naturally encode the semantics of its current generation, so the HybridLink \\mathcal{R} is designed to carry this information from the hidden representation space back into the input embedding space. Formally, given any last-layer hidden state h_{t}, HybridLink simulates its corresponding next-step input embedding as:\n\n\\displaystyle e_{t+1}=\\mathcal{R}(h_{t})=h_{t}+W_{2}\\,\\sigma\\!\\left(W_{1}h_{t}\\right),(4)\n\nwhere W_{1},W_{2} are standard linear projections, \\sigma is an activation function (e.g., GELU). As the resi",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "HybridLink as a Bridge. An LLM agent’s last-layer hidden states naturally encode the semantics of its current generation, so the HybridLink \\mathcal{R} is designed to carry this information from the hidden representation space back into the input embedding space. Formally, given any last-layer hidden state h_{t}, HybridLink simulates its corresponding next-step input embedding as:\n\n\\displaystyle e_{t+1}=\\mathcal{R}(h_{t})=h_{t}+W_{2}\\,\\sigma\\!\\left(W_{1}h_{t}\\right),(4)\n\nwhere W_{1},W_{2} are standard linear projections, \\sigma is an activation function (e.g., GELU). As the residual connection largely preserves the original semantics of h_{t}, HybridLink only needs to align the distributional difference rather than learn the entire projection from scratch. Accordingly, the link module is lightweight, with approximately 2d_{h}^{2} parameters (e.g., \\sim 10M parameters for a 4B LLM).\n\nDynamic Text-Latent Mode Transition. Next, we describe how HybridAgent transitions between text and latent modes during generation, together with the entry and exit decisions for each mode.\n\nIn text mode,",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "모드 전환과 상태 보존은 한 쌍이다",
+      "body_ko": "텍스트 모드에서 진입 토큰을 생성하면 잠재 모드로 바뀌고, 잠재 표현이 종료 앵커와 가장 가깝게 정렬되면 텍스트로 돌아와. 잠재 구간 길이는 고정하지 않고 생성 과정에서 정해져. 이때 텍스트와 잠재 벡터 및 도구 관찰에서 생긴 키·값 상태를 순서대로 유지하면 다음 턴을 같은 혼합 문맥에서 이어갈 수 있어. 이것은 문맥을 짧은 요약으로 바꾸는 메모리가 아니라 계산 상태를 계속 누적하는 작업 메모리야. 따라서 내용 보존의 장점과 함께 상태 저장·전달을 지원하는 실행 인프라가 필요해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "In text mode, HybridAgent behaves exactly as a standard LLM, sampling the next token from the vocabulary at each step. The process continues until the agent generates one special token <latent>, which serves as the entry anchor for the latent mode. For the next forward pass, the agent uses HybridLink for latent reasoning in place of the LM head and token embedding layer.\n\n![Image 1: Refer to caption](https://arxiv.org/html/2610.18861v1/plots/Probe_Analyses_New.png)\n\nFigure 2: Interpretable Latent Mode in HybridAgent. All latent steps can be expressed as readable pseudo-text carrying their semantics for external inspection. Left: Quantitatively, latent thoughts are highly readable and context-specific (see Appendix [F](https://arxiv.org/html/2610.18861#A6 \"Appendix F Latent Interpretability Evaluation (Figures and ) ‣ Hybrid Reasoning Agents\")). Right: Qualitatively, latent pseudo-text stays semantically aligned with surrounding text reasoning and tool calls. (“Steps” counts forward passes). \n\nIn latent mode, each step’s last-layer hidden state is passed through HybridLink via Eq. [4]",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "In latent mode, each step’s last-layer hidden state is passed through HybridLink via Eq. [4](https://arxiv.org/html/2610.18861#S3.E4 \"Equation 4 ‣ 3.1 Hybrid Mode Interface ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\"), allowing HybridAgent to continue its generation flow entirely in latent space without token decoding and re-embedding. This sequence-wise recurrent computation over continuous representations extends the agent’s effective reasoning depth, enabling more expressive internal reasoning. The latent reasoning span terminates when the semantics of the last-layer hidden state h_{t} align with the exit anchor </latent>. Specifically, at any latent step t, the latent mode closes by satisfying the condition:\n\n\\operatorname*{arg\\,max}_{v\\in\\mathcal{V}}\\;\\cos\\bigl(\\mathcal{R}(h_{t}),\\,\\operatorname{Emb}(v)\\bigr)=\\texttt{</latent>}.(5)\n\nHybridAgent then returns to its text mode, and this transition continues during generation. At each step, the agent adaptively decides whether to remain in its current mode or switch, allowing the length and frequency of text and",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "Here, \\mathcal{M}^{(1)} preserves the complete first-turn hybrid context in positional order across all Transformer layers. For each subsequent turn, the agent directly resumes generation from the current working memory and updates it by appending newly generated KV entries at each step. This process continues across the sequence of hybrid trajectories \\{\\tau^{(1)},\\tau^{(2)},\\dots,\\tau^{(n)}\\} until the final answer is produced. We further provide a formal justification for this continuation process in Appendix [A](https://arxiv.org/html/2610.18861#A1 \"Appendix A Multi-turn Continuation over Working Memory ‣ Hybrid Reasoning Agents\"). Overall, multi-turn hybrid generation proceeds over one continuous working memory flow, preserving the complete hybrid context across turns without requiring intermediate token-space reconstruction.",
+          "line_start": 81,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "표현 연결을 먼저 안정화한다",
+      "body_ko": "텍스트 자료에서 도구 상호작용과 핵심 점검 단계는 남기고 일부 추론을 잠재 구간으로 표시해. 기반 모델에 진입·종료 형식을 가르친 뒤 연결 모듈이 은닉 표현을 목표 입력 공간에 맞추도록 훈련해. 연결 모듈만 초기화했다고 실제 자기 출력으로 오래 추론하는 상황까지 학습된 것은 아니므로 다음 단계가 필요해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "Hybrid Data Recipe. To curate high-quality training data, we filter existing text-based agentic SFT datasets from multiple sources and convert them into hybrid trajectories through automatic annotation. We assign reasoning steps to latent mode based on both LLM Experts’ judgments and target models’ own prediction entropy, while retaining a small set of key steps for tool interactions and external debugging/auditing in text mode (see Appendix [E](https://arxiv.org/html/2610.18861#A5 \"Appendix E Hybrid Data Curation ‣ Hybrid Reasoning Agents\") for data curation details).\n\nFormat and HybridLink Activation. As a warm start, we adapt the backbone to the hybrid data format and initialize the HybridLink. For format activation, we perform standard text SFT to teach the backbone when to enter and exit latent mode by emitting the two special anchor tokens. We then freeze the backbone and train HybridLink to align last-layer hidden states at latent positions with their target input embeddings. For a training instance (x,y)\\in\\mathcal{D}_{\\text{SFT}}, the activation objectives are:\n\n\\displaystyl",
+          "line_start": 102,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "Format and HybridLink Activation. As a warm start, we adapt the backbone to the hybrid data format and initialize the HybridLink. For format activation, we perform standard text SFT to teach the backbone when to enter and exit latent mode by emitting the two special anchor tokens. We then freeze the backbone and train HybridLink to align last-layer hidden states at latent positions with their target input embeddings. For a training instance (x,y)\\in\\mathcal{D}_{\\text{SFT}}, the activation objectives are:\n\n\\displaystyle\\mathcal{L}_{\\text{Backbone}}=\\mathrm{CE}\\bigl(f_{\\theta}(x),\\,y\\bigr),(7)\n\\displaystyle\\mathcal{L}_{\\text{HybridLink }}=\\lambda_{\\cos}\\Bigl(1-\\cos\\bigl(\\mathcal{R}(h_{\\text{lat}}),\\,\\operatorname{Emb}(y_{\\text{lat}})\\bigr)\\Bigr)+\\lambda_{\\mathrm{mse}}\\bigl\\lVert\\mathcal{R}(h_{\\text{lat}})-\\operatorname{Emb}(y_{\\text{lat}})\\bigr\\rVert_{2}^{2},\n\nwhere h_{\\mathrm{lat}} is the last-layer hidden states at latent positions, y_{\\mathrm{lat}} is the corresponding ground-truth text tokens, and \\lambda_{\\cos},\\lambda_{\\mathrm{mse}} balance directional and magnitude alignment, re",
+          "line_start": 102,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "자기 잠재 출력 위에서 학습한다",
+      "body_ko": "먼저 정답 흐름을 따라 한 번 계산해 잠재 입력 후보를 얻어. 다음 계산에서는 정답 잠재 임베딩 대신 모델이 만든 값을 사용하고 텍스트와 잠재 위치에 맞는 손실을 적용해. 이렇게 훈련과 실제 생성 사이의 입력 차이를 줄이며 기반 모델과 연결 모듈이 서로의 표현에 적응하게 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "Self-Conditioned HybridSFT. The activation provides a well-aligned initialization, but the backbone has not yet learned to reason over latent thoughts produced by its own HybridLink (see Appendix [B.1](https://arxiv.org/html/2610.18861#A2.SS1 \"B.1 Why Self-Conditioned Training? ‣ Appendix B Design and Analyses of Hybrid Supervised Fine-tuning ‣ Hybrid Reasoning Agents\") for details on this train-inference mismatch). We therefore adopt a two-pass self-conditioned training scheme as illustrated in Figure [4](https://arxiv.org/html/2610.18861#S4.F4 \"Figure 4 ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\"). In the first pass, HybridAgent is teacher-forced on the ground-truth hybrid sequence. HybridLink maps the generated last-layer hidden states at latent positions one step ahead to form latent inputs for the next pass. In the second pass, HybridAgent processes the same sequence but replaces the ground-truth latent embeddings with its own latent inputs. We jointly supervise text and latent positions on the second pass as:\n\n\\mathcal{L}_{\\text{HybridSFT}}=\\mathcal{L}_{",
+          "line_start": 102,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "혼합 실행을 기록하고 재생한다",
+      "body_ko": "강화학습에서는 텍스트 토큰과 잠재 입력 및 도구 관찰을 함께 기록해. 정책 갱신 때 같은 잠재 입력을 유지한 채 텍스트 위치의 확률을 다시 계산해 비교해. 연속 잠재 위치에 존재하지 않는 토큰 확률을 억지로 부여하지 않는 것이 핵심이며 연결 모듈은 해당 단계에서 고정해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "4.2 Scale Reasoning via Hybrid Reinforcement Learning",
+          "source": "huggingface_markdown",
+          "excerpt": "A HybridAgent cannot straightforwardly adopt popular RL algorithms such as PPO ([Schulman et al., 2017](https://arxiv.org/html/2610.18861#bib.bib27)) or GRPO ([Shao et al., 2024](https://arxiv.org/html/2610.18861#bib.bib7)), as they assume every generated position carries a token-level likelihood. Specifically, at each position t, standard RL computes the per-token importance ratio as:\n\n\\displaystyle\\rho_{t}=\\frac{\\pi_{\\theta}\\bigl(y_{t}\\mid y_{<t}\\bigr)}{\\pi_{\\theta_{\\mathrm{old}}}\\bigl(y_{t}\\mid y_{<t}\\bigr)},(9)\n\nwhere \\pi_{\\theta},\\pi_{\\theta_{\\mathrm{old}}} denote the current and rollout policies. At latent positions, however, HybridAgent generates continuous vectors rather than sampled tokens, leaving no token-level likelihood. Thus, the importance ratio \\rho_{t} is undefined. We address this incompatibility with two simple components.\n\nHybrid Policy Factorization. Recall that, in a hybrid trajectory, latent thoughts are computed entirely in the continuous latent space through HybridLink, and tool responses are the masked observations from the environment. Thus, policy sampling",
+          "line_start": 121,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+          "source": "huggingface_markdown",
+          "excerpt": "Policy Update via Exact Rollout Replay. Policy optimization generally involves rebuilding a differentiable computation graph for the rollouts. Applying this to HybridAgent further requires recomputing sampled text-token likelihoods conditioned on the same preceding latent thoughts used during rollout. We satisfy this requirement via exact latent-context replay. During hybrid rollout, we record latent thoughts alongside sampled text tokens and tool observations. During policy updates, we replay the full hybrid trajectory in embedding space with a single differentiable forward pass, keeping the recorded latent inputs unchanged while recomputing the sampled likelihoods in Eq. [10](https://arxiv.org/html/2610.18861#S4.E10 \"Equation 10 ‣ Proposition 4.1 (Hybrid Policy Factorization). ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\").\n\nAlgorithm [1](https://arxiv.org/html/2610.18861#alg1 \"Algorithm 1 ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning A",
+          "line_start": 151,
+          "line_end": 168,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+          "source": "huggingface_markdown",
+          "excerpt": "Algorithm [1](https://arxiv.org/html/2610.18861#alg1 \"Algorithm 1 ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\") outlines the full HybridRL training procedure. We keep the HybridLink fixed to preserve deterministic latent transitions. For the reward design, we simply formulate it as:\n\nr(\\tau)=r_{\\mathrm{correct}}+r_{\\mathrm{format}}+r_{\\mathrm{tool}},(11)\n\nwhere r_{\\mathrm{correct}} measures answer correctness, r_{\\mathrm{format}} penalizes invalid formatting, and r_{\\mathrm{tool}} encourages multi-tool use. We impose no explicit reward for mode usage, allowing HybridAgent to adaptively balance text and latent generation and discover effective hybrid reasoning strategies during RL.",
+          "line_start": 151,
+          "line_end": 168,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "텍스트 생성",
+      "description_ko": "필요한 외부 표현과 잠재 진입 신호를 만든다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "잠재 계산",
+      "description_ko": "연결 모듈을 거친 벡터를 반복 입력한다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "도구 상호작용",
+      "description_ko": "텍스트로 호출하고 관찰을 메모리에 추가한다."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "상태 연속",
+      "description_ko": "전체 혼합 문맥을 유지하며 다음 턴과 최종 답으로 이어간다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 처리"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 처리"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "다음 처리"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "성능·효율·기능 의존성을 나눠 본다",
+      "body_ko": "여러 기반 모델 크기에서 수학과 지식 검색 및 도구 추론을 평가하고 대응하는 텍스트·잠재 기준과 비교해. 성능 표 외에 실제 실행 시간과 토큰 및 생성 단계를 측정하며, 잠재 벡터를 바꾸거나 순서를 섞는 개입으로 그 계산이 실제 답변에 쓰이는지 살펴봐. 텍스트만 보이는 외부 감시자도 별도로 평가해 읽을 수 있는 인터페이스가 어느 정도 남는지 확인해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5 Empirical Evaluations",
+          "source": "huggingface_markdown",
+          "excerpt": "Tasks and Datasets. We conduct comprehensive evaluations of HybridAgent on 11 benchmarks across various domains: (i) Mathematical Reasoning, including AIME 25 ([math-ai, 2025](https://arxiv.org/html/2610.18861#bib.bib34)), AIME 26 ([MathArena, 2026](https://arxiv.org/html/2610.18861#bib.bib35)), and MATH500 ([HuggingFaceH4, 2023](https://arxiv.org/html/2610.18861#bib.bib36)); (ii) Knowledge-Intensive Reasoning, including GPQA-Diamond ([Rein et al., 2023](https://arxiv.org/html/2610.18861#bib.bib37)), MedQA ([Yang et al., 2024](https://arxiv.org/html/2610.18861#bib.bib38)), and MuSiQue ([Trivedi et al., 2022](https://arxiv.org/html/2610.18861#bib.bib9)); and (iii) Agentic Reasoning, including General AI Assistants (GAIA) ([Mialon et al., 2024](https://arxiv.org/html/2610.18861#bib.bib26)), Humanity’s Last Exam (HLE) ([Center for AI Safety et al., 2026](https://arxiv.org/html/2610.18861#bib.bib25)), WebWalker ([Wu et al., 2025](https://arxiv.org/html/2610.18861#bib.bib11)), SealQA ([Pham et al., 2026](https://arxiv.org/html/2610.18861#bib.bib23)), and DeepSearchQA (DSQA) ([Gupta et al.",
+          "line_start": 169,
+          "line_end": 237,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "5.1 Scaling Performance via Hybrid Reasoning",
+          "source": "huggingface_markdown",
+          "excerpt": "Main Results. Tables [1](https://arxiv.org/html/2610.18861#S5.T1 \"Table 1 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") and [2](https://arxiv.org/html/2610.18861#S5.T2 \"Table 2 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") report the overall performance of HybridAgent across 11 benchmarks spanning math, science, medicine, and knowledge search domains. On challenging agentic reasoning benchmarks, HybridAgent delivers competitive performance over larger frontier LLM agents and specialized tool-use frameworks, with HybridAgent (14B) improving over the strongest agentic baseline by an average of 17.4%. In addition, under matched model sizes and training budgets, HybridSFT and HybridRL demonstrate consistent training effectiveness and improve over corresponding text/latent baselines by 18.5% at the SFT stage and 10.4% at the RL stage. Together, HybridAgent combines the strengths of text-based agentic tool use with faster and more expressive latent reasoning, allowing the agent to interact externally while achieving deeper thinking depth internally.\n\n![Image 3: Refer to cap",
+          "line_start": 238,
+          "line_end": 247,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "5.2 Efficiency Advantage on Hybrid Generation",
+          "source": "huggingface_markdown",
+          "excerpt": "Beyond performance effectiveness, a key architectural advantage of HybridAgent is that latent mode enables efficient generation without costly explicit token decoding. We evaluate this property empirically along three complementary dimensions: (i) token throughput, (ii) wall-clock inference time, and (iii) actual computation cost. As shown in Figures [6](https://arxiv.org/html/2610.18861#S5.F6 \"Figure 6 ‣ 5.1 Scaling Performance via Hybrid Reasoning ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") and [7](https://arxiv.org/html/2610.18861#S5.F7 \"Figure 7 ‣ 5.2 Efficiency Advantage on Hybrid Generation ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\"), HybridAgent adaptively balances its hybrid reasoning across text and latent modes by using 2.7\\times fewer text tokens, reducing total generation steps by up to 54%, and achieving 2.1\\times faster inference than text-based baselines. Together with the cost analyses in Table [9](https://arxiv.org/html/2610.18861#A7.T9 \"Table 9 ‣ G.2 Cost Analyses on HybridAgent ‣ Appendix G Additional Experiments ‣ Hybrid Reasoning Agents\") (see",
+          "line_start": 248,
+          "line_end": 255,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "6.2 Causal Reliance and HybridLink Design in Latent Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Does HybridAgent Causally Rely on its Latent Mode Thoughts? To examine whether latent thoughts are functionally used during hybrid reasoning, we intervene on the latent vectors generated by 8B and 14B HybridAgent on the MATH500 downstream task. We perturb their content, ordering, and reasoning duration through 4 different types of controlled interventions, including (i) noise perturbation, (ii) latent replacement, (iii) latent permutation, and (iv) latent computation restriction. Table [5](https://arxiv.org/html/2610.18861#S6.T5 \"Table 5 ‣ 6.2 Causal Reliance and HybridLink Design in Latent Mode ‣ 6 In-depth Analyses ‣ Hybrid Reasoning Agents\") details the intervention setups and reports performance under each scenario.\n\nAs shown in the table, disrupting latent thoughts consistently degrades performance across both scales. Specifically, cross-problem and random-token replacement reduce accuracy by 44.9-47.0% and 49.4-51.3%, while disrupting their ordering or restricting each latent span to one step leads to 13.4-15.0% degradation. Notably, cross-problem replacement causes substantial",
+          "line_start": 292,
+          "line_end": 328,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "6.3 Tool Use and Reasoning Auditability in Text Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Does HybridAgent Text-Mode Preserve External Auditability? A natural question of hybrid reasoning is whether shifting computation into latent mode might potentially compromise the external auditability provided by text. To examine this, we evaluate HybridAgent against matched text agents on MATH500 and AIME25/26, covering 560 problems under identical setups. For each question, an external observer sees only the exposed text steps, tool calls, and tool outputs, while latent spans remain hidden behind their boundary markers. We evaluate four complementary dimensions following commonly adopted evaluation protocols.\n\n*   •\nMonitoring: Measure whether a blind external monitor can predict rollout correctness from the input problem and visible trace generated by each agent, following [Baker et al. (2025)](https://arxiv.org/html/2610.18861#bib.bib52). We report AUROC using GPT-4o-mini ([Hurst et al., 2024](https://arxiv.org/html/2610.18861#bib.bib56)) as a weak monitor, which relies primarily on the visible trace rather than solving the problem independently, and GPT-5.6-Luna ([OpenAI, 2026]",
+          "line_start": 329,
+          "line_end": 365,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "대응 기준 대비 향상",
+      "reported_value": "10.4%",
+      "condition_ko": "동일 모델 크기와 훈련 예산을 비교한 강화학습 단계의 평균 향상이다.",
+      "meaning_ko": "모든 공개 모델에 대해 같은 폭으로 향상한다는 뜻이 아니며 비교 기준과 과제 구성을 유지해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "5.1 Scaling Performance via Hybrid Reasoning",
+          "source": "huggingface_markdown",
+          "excerpt": "Main Results. Tables [1](https://arxiv.org/html/2610.18861#S5.T1 \"Table 1 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") and [2](https://arxiv.org/html/2610.18861#S5.T2 \"Table 2 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") report the overall performance of HybridAgent across 11 benchmarks spanning math, science, medicine, and knowledge search domains. On challenging agentic reasoning benchmarks, HybridAgent delivers competitive performance over larger frontier LLM agents and specialized tool-use frameworks, with HybridAgent (14B) improving over the strongest agentic baseline by an average of 17.4%. In addition, under matched model sizes and training budgets, HybridSFT and HybridRL demonstrate consistent training effectiveness and improve over corresponding text/latent baselines by 18.5% at the SFT stage and 10.4% at the RL stage. Together, HybridAgent combines the strengths of text-based agentic tool use with faster and more expressive latent reasoning, allowing the agent to interact externally while achieving deeper thinking depth internally.\n\n![Image 3: Refer to cap",
+          "line_start": 238,
+          "line_end": 247,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "잠재 입력 경로",
+      "prior_approach_ko": "마지막 은닉 상태를 다음 입력으로 직접 재사용한다.",
+      "proposed_approach_ko": "잔차 연결 모듈로 입력 공간에 정렬하고 혼합 상태를 여러 턴에 보존한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Existing latent reasoning models typically feed the last-layer hidden state h_{t} directly back as the next-step input e_{t+1}. This design is not well suited to hybrid generation, as substituting h_{t} for a token embedding creates a representation mismatch with the pretrained input space, making transitions between continuous latent states and discrete tokens difficult. To support both latent and text modes in a shared input interface, we add a lightweight adapter HybridLink to work alongside the backbone.\n\nHybridLink as a Bridge. An LLM agent’s last-layer hidden states naturally encode the semantics of its current generation, so the HybridLink \\mathcal{R} is designed to carry this information from the hidden representation space back into the input embedding space. Formally, given any last-layer hidden state h_{t}, HybridLink simulates its corresponding next-step input embedding as:\n\n\\displaystyle e_{t+1}=\\mathcal{R}(h_{t})=h_{t}+W_{2}\\,\\sigma\\!\\left(W_{1}h_{t}\\right),(4)\n\nwhere W_{1},W_{2} are standard linear projections, \\sigma is an activation function (e.g., GELU). As the resi",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "In standard LLM agents, each turn’s generated content and tool outputs are appended to the textual context and re-encoded as the next turn’s input prefix. Hybrid trajectories, however, interleave text tokens with latent vectors and can’t be reconstructed through conventional tokenization alone. Instead, HybridAgent carries the complete context across turns through its continuous working memory.\n\nFigure 3: Multi-Turn Hybrid Generation over HybridAgent’s Own Working Memory. HybridAgent accumulates key-value (KV) entries from text, latent thoughts, and tool observations in continuous working memory, directly reusing and updating it across turns to preserve the full hybrid context.\n\nCross-Turn Working Memory. Recall that a single-turn hybrid trajectory \\tau in Eq. [3](https://arxiv.org/html/2610.18861#S2.E3 \"Equation 3 ‣ 2 Preliminary ‣ Hybrid Reasoning Agents\") consists of model-generated text, latent thoughts, and external tool interactions. During input construction, all contents are mapped into the same input space through either the input embedding layer or HybridLink. This shared s",
+          "line_start": 81,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자가 주장하는 통합 효과",
+    "body_ko": "저자들은 구조와 전용 후속 학습을 결합하면 잠재 추론의 효율을 얻으면서 텍스트 도구 사용과 외부 점검을 유지할 수 있다고 주장해. 다중 턴 상태를 보존하는 설계가 단발성 잠재 계산과 실제 에이전트 작업을 연결하는 역할을 해. 보고된 성능과 속도는 특정 모델 크기·자료·도구·실행 인프라의 결과이므로 모든 기존 에이전트가 같은 이득을 얻는다고 확대하면 안 돼. 학습 단계를 빼고 연결 모듈만 추가하는 것 역시 논문의 완성된 방법과 같지 않아.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "9 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We introduce HybridAgent, a unified hybrid reasoning framework that combines efficient latent reasoning with text-based inspection and tool interaction. HybridAgent enables multi-turn hybrid generation through both architectural designs and dedicated post-training algorithms on SFT and RL stages. Across 11 benchmarks and 3 model scales, HybridAgent achieves strong performance against advanced LLM agents and agentic frameworks spanning text-based and latent reasoning methods, while substantially reducing inference time, token usage, and computational cost. Overall, HybridAgent provides a scalable and efficient framework for next-generation agents that can reason beyond human language while retaining agentic interaction in environments and external inspectability.",
+        "line_start": 380,
+        "line_end": 383,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "5 Empirical Evaluations",
+        "source": "huggingface_markdown",
+        "excerpt": "Models and Training Setups. We instantiate HybridAgent with Qwen3-Base backbones ([Yang et al., 2025a](https://arxiv.org/html/2610.18861#bib.bib29)) at three scales of 4B, 8B, and 14B. We then apply HybridSFT with 54K hybrid trajectories curated through our automatic annotation pipeline, followed by HybridRL with 12K deep reasoning examples ([Yu et al., 2025](https://arxiv.org/html/2610.18861#bib.bib10)) and 1K agentic search examples ([Dong et al., 2025b](https://arxiv.org/html/2610.18861#bib.bib43)). During RL, we set rollout batches of 512 trajectories (64\\times 8), followed by one optimization pass over 8 minibatches.\n\nImplementation Details. HybridAgent interacts with external environments primarily through two types of tools: a Python interpreter within sandbox environments and a live search engine (e.g., Tavily). We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query. As current serving engines do not support multi-turn hybrid generation, we extend the training and inference infrastructure to enable text, latent, and tool-calling tr",
+        "line_start": 169,
+        "line_end": 237,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "5 Empirical Evaluations",
+        "source": "huggingface_markdown",
+        "excerpt": "Implementation Details. HybridAgent interacts with external environments primarily through two types of tools: a Python interpreter within sandbox environments and a live search engine (e.g., Tavily). We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query. As current serving engines do not support multi-turn hybrid generation, we extend the training and inference infrastructure to enable text, latent, and tool-calling transitions and persistent KV working-memory transfer. RL rollouts use a sampling temperature of 1.0, and evaluation uses temperature 0.6, top-p 0.95, and top-k 20. We conduct experiments on H100 GPUs using five independent seeds. Additional training/inference details and hyperparameter setups are provided in Appendix [H.3](https://arxiv.org/html/2610.18861#A8.SS3 \"H.3 Implementation Details ‣ Appendix H Experiment Setups ‣ Hybrid Reasoning Agents\").\n\nTable 2: Main Results of HybridAgent on Math and Knowledge-Intensive Search. We evaluate performance across both SFT and RL stages. Small-size benchmarks like AIME25/26 are repo",
+        "line_start": 169,
+        "line_end": 237,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "읽을 수 있음과 완전히 설명됨의 차이",
+    "body_ko": "내 해석으로 가까운 토큰을 통한 잠재 읽기는 유용한 점검 창구지만 전체 내부 계산을 사람이 이해했다는 보증은 아니야. 잠재 벡터 교란이 성능을 낮춘다는 결과는 그 표현의 기능적 중요성을 지지하지만 읽어낸 단어 각각이 실제 사고의 완전한 인과 설명임을 곧바로 증명하지는 않아. 또한 공개 텍스트가 짧아도 평가 과제에서는 감시가 가능할 수 있으나 새로운 위험 상황에서도 똑같이 관측 가능할지는 별도 문제야. 효율 개선과 해석 가능성을 같은 척도에서 동시에 달성했다고 단정하기보다 각 실험이 무엇을 관측했는지 나누어 보는 편이 정확해.",
+    "provenance": "model_background",
+    "evidence": []
+  },
+  "limitations_and_scope": [
+    {
+      "title": "실행 인프라와 감시 평가의 범위",
+      "body_ko": "다중 턴 혼합 생성은 기존 서빙 엔진에서 바로 지원되지 않아 학습과 추론 인프라를 확장했어. 잠재 작업 메모리를 직접 유지하고 옮길 수 있어야 하므로 일반 텍스트 대화 기록만 저장하는 시스템과는 요구 조건이 달라. 외부 감시 평가는 지정된 수학 과제와 평가 모델의 결과이며 모든 도구 작업이나 악의적 상황의 안전성을 검증한 것은 아니야. 저자들이 제안한 잠재 상태 기반 미래 하네스와 단계별 비평은 후속 방향이므로 구현 완료된 기능으로 옮겨 쓰지 않아야 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5 Empirical Evaluations",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. HybridAgent interacts with external environments primarily through two types of tools: a Python interpreter within sandbox environments and a live search engine (e.g., Tavily). We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query. As current serving engines do not support multi-turn hybrid generation, we extend the training and inference infrastructure to enable text, latent, and tool-calling transitions and persistent KV working-memory transfer. RL rollouts use a sampling temperature of 1.0, and evaluation uses temperature 0.6, top-p 0.95, and top-k 20. We conduct experiments on H100 GPUs using five independent seeds. Additional training/inference details and hyperparameter setups are provided in Appendix [H.3](https://arxiv.org/html/2610.18861#A8.SS3 \"H.3 Implementation Details ‣ Appendix H Experiment Setups ‣ Hybrid Reasoning Agents\").\n\nTable 2: Main Results of HybridAgent on Math and Knowledge-Intensive Search. We evaluate performance across both SFT and RL stages. Small-size benchmarks like AIME25/26 are repo",
+          "line_start": 169,
+          "line_end": 237,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "6.3 Tool Use and Reasoning Auditability in Text Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Does HybridAgent Text-Mode Preserve External Auditability? A natural question of hybrid reasoning is whether shifting computation into latent mode might potentially compromise the external auditability provided by text. To examine this, we evaluate HybridAgent against matched text agents on MATH500 and AIME25/26, covering 560 problems under identical setups. For each question, an external observer sees only the exposed text steps, tool calls, and tool outputs, while latent spans remain hidden behind their boundary markers. We evaluate four complementary dimensions following commonly adopted evaluation protocols.\n\n*   •\nMonitoring: Measure whether a blind external monitor can predict rollout correctness from the input problem and visible trace generated by each agent, following [Baker et al. (2025)](https://arxiv.org/html/2610.18861#bib.bib52). We report AUROC using GPT-4o-mini ([Hurst et al., 2024](https://arxiv.org/html/2610.18861#bib.bib56)) as a weak monitor, which relies primarily on the visible trace rather than solving the problem independently, and GPT-5.6-Luna ([OpenAI, 2026]",
+          "line_start": 329,
+          "line_end": 365,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "8 Discussion and Future Directions",
+          "source": "huggingface_markdown",
+          "excerpt": "Future Directions on Hybrid Agent Harness and Efficient Post-Training. Future work can build a new type of agent harness around HybridAgent, where latent working memory is a first-class component. Context management can then operate on KV entries directly, workflows can schedule steps by mode, keeping tool calls and human-facing checkpoints in text while routine computation stays latent, and one agent’s hybrid trajectory can serve as its message to another. Hybrid generation can also make post-training more efficient. Because latent thoughts remain auditable during rollout, an external critic can assign step-level credit to latent spans, branch promising trajectories, or terminate ones whose latent reasoning has already gone wrong, before any text or tool call is produced.",
+          "line_start": 374,
+          "line_end": 379,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "HybridLink가 해결하려는 표현 차이",
+      "body_ko": "마지막 층의 은닉 상태는 현재 문맥을 해석한 결과이고 입력 임베딩은 다음 계산의 시작점이야. 두 벡터를 그대로 연결하면 사전학습 때 익힌 입력 분포와 달라질 수 있다는 것이 출발점이야. 작은 잔차 모듈은 원래 은닉 정보를 남기면서 필요한 변환을 더해 입력 공간으로 돌려보내. 텍스트 모드에서는 평소처럼 토큰을 샘플링하고 잠재 모드에서는 이 연결을 거친 벡터를 다음 입력으로 사용해. 종료 조건은 출력 문장을 생성해 검사하는 방식 대신 토큰 임베딩과의 정렬로 판단해. 그래서 잠재 단계에서도 기반 모델의 전방 계산은 계속 필요하며, 단어를 출력하지 않는다고 계산이 공짜가 되는 것은 아니야. 반복 계산의 매체와 인터페이스가 달라지는 것이지 추론 과정 자체가 사라지는 방식으로 이해하면 안 돼.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "Existing latent reasoning models typically feed the last-layer hidden state h_{t} directly back as the next-step input e_{t+1}. This design is not well suited to hybrid generation, as substituting h_{t} for a token embedding creates a representation mismatch with the pretrained input space, making transitions between continuous latent states and discrete tokens difficult. To support both latent and text modes in a shared input interface, we add a lightweight adapter HybridLink to work alongside the backbone.\n\nHybridLink as a Bridge. An LLM agent’s last-layer hidden states naturally encode the semantics of its current generation, so the HybridLink \\mathcal{R} is designed to carry this information from the hidden representation space back into the input embedding space. Formally, given any last-layer hidden state h_{t}, HybridLink simulates its corresponding next-step input embedding as:\n\n\\displaystyle e_{t+1}=\\mathcal{R}(h_{t})=h_{t}+W_{2}\\,\\sigma\\!\\left(W_{1}h_{t}\\right),(4)\n\nwhere W_{1},W_{2} are standard linear projections, \\sigma is an activation function (e.g., GELU). As the resi",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "HybridLink as a Bridge. An LLM agent’s last-layer hidden states naturally encode the semantics of its current generation, so the HybridLink \\mathcal{R} is designed to carry this information from the hidden representation space back into the input embedding space. Formally, given any last-layer hidden state h_{t}, HybridLink simulates its corresponding next-step input embedding as:\n\n\\displaystyle e_{t+1}=\\mathcal{R}(h_{t})=h_{t}+W_{2}\\,\\sigma\\!\\left(W_{1}h_{t}\\right),(4)\n\nwhere W_{1},W_{2} are standard linear projections, \\sigma is an activation function (e.g., GELU). As the residual connection largely preserves the original semantics of h_{t}, HybridLink only needs to align the distributional difference rather than learn the entire projection from scratch. Accordingly, the link module is lightweight, with approximately 2d_{h}^{2} parameters (e.g., \\sim 10M parameters for a 4B LLM).\n\nDynamic Text-Latent Mode Transition. Next, we describe how HybridAgent transitions between text and latent modes during generation, together with the entry and exit decisions for each mode.\n\nIn text mode,",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "In text mode, HybridAgent behaves exactly as a standard LLM, sampling the next token from the vocabulary at each step. The process continues until the agent generates one special token <latent>, which serves as the entry anchor for the latent mode. For the next forward pass, the agent uses HybridLink for latent reasoning in place of the LM head and token embedding layer.\n\n![Image 1: Refer to caption](https://arxiv.org/html/2610.18861v1/plots/Probe_Analyses_New.png)\n\nFigure 2: Interpretable Latent Mode in HybridAgent. All latent steps can be expressed as readable pseudo-text carrying their semantics for external inspection. Left: Quantitatively, latent thoughts are highly readable and context-specific (see Appendix [F](https://arxiv.org/html/2610.18861#A6 \"Appendix F Latent Interpretability Evaluation (Figures and ) ‣ Hybrid Reasoning Agents\")). Right: Qualitatively, latent pseudo-text stays semantically aligned with surrounding text reasoning and tool calls. (“Steps” counts forward passes). \n\nIn latent mode, each step’s last-layer hidden state is passed through HybridLink via Eq. [4]",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Hybrid Mode Interface",
+          "source": "huggingface_markdown",
+          "excerpt": "In latent mode, each step’s last-layer hidden state is passed through HybridLink via Eq. [4](https://arxiv.org/html/2610.18861#S3.E4 \"Equation 4 ‣ 3.1 Hybrid Mode Interface ‣ 3 Building a Hybrid Reasoning Agent ‣ Hybrid Reasoning Agents\"), allowing HybridAgent to continue its generation flow entirely in latent space without token decoding and re-embedding. This sequence-wise recurrent computation over continuous representations extends the agent’s effective reasoning depth, enabling more expressive internal reasoning. The latent reasoning span terminates when the semantics of the last-layer hidden state h_{t} align with the exit anchor </latent>. Specifically, at any latent step t, the latent mode closes by satisfying the condition:\n\n\\operatorname*{arg\\,max}_{v\\in\\mathcal{V}}\\;\\cos\\bigl(\\mathcal{R}(h_{t}),\\,\\operatorname{Emb}(v)\\bigr)=\\texttt{</latent>}.(5)\n\nHybridAgent then returns to its text mode, and this transition continues during generation. At each step, the agent adaptively decides whether to remain in its current mode or switch, allowing the length and frequency of text and",
+          "line_start": 55,
+          "line_end": 80,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "3.1 Hybrid Mode Interface",
+      "display_title_ko": "HybridLink가 해결하려는 표현 차이"
+    },
+    {
+      "title": "작업 메모리의 무손실이라는 표현",
+      "body_ko": "혼합 이력을 텍스트로만 남긴 뒤 재구성하면 잠재 벡터를 원래대로 복원할 수 없어. 원문은 텍스트와 잠재 상태와 도구 관찰이 공통 입력 공간에서 처리될 때 생기는 각 층의 키·값 상태를 순서대로 보존해 다음 턴에 이어 사용해. 여기서 무손실은 해당 혼합 계산 문맥을 중간 토큰 재구성 없이 이어간다는 주장이지 모든 과거 사실을 영구적으로 완벽히 기억한다는 일반 지능 주장이 아니야. 작업 메모리는 계속 누적되는 계산 자료이며 다른 모델이나 다른 서빙 구현으로 자유롭게 호환된다는 보장도 아니야. 도구 결과가 들어온 다음에도 위치와 상태가 올바르게 이어져야 원래 이력을 따른 계산과 대응할 수 있어. 문맥 요약이나 오래된 상태 제거를 도입한다면 그 순간부터 보존 조건을 새로 검토해야 한다는 운영상의 함의가 있어.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "In standard LLM agents, each turn’s generated content and tool outputs are appended to the textual context and re-encoded as the next turn’s input prefix. Hybrid trajectories, however, interleave text tokens with latent vectors and can’t be reconstructed through conventional tokenization alone. Instead, HybridAgent carries the complete context across turns through its continuous working memory.\n\nFigure 3: Multi-Turn Hybrid Generation over HybridAgent’s Own Working Memory. HybridAgent accumulates key-value (KV) entries from text, latent thoughts, and tool observations in continuous working memory, directly reusing and updating it across turns to preserve the full hybrid context.\n\nCross-Turn Working Memory. Recall that a single-turn hybrid trajectory \\tau in Eq. [3](https://arxiv.org/html/2610.18861#S2.E3 \"Equation 3 ‣ 2 Preliminary ‣ Hybrid Reasoning Agents\") consists of model-generated text, latent thoughts, and external tool interactions. During input construction, all contents are mapped into the same input space through either the input embedding layer or HybridLink. This shared s",
+          "line_start": 81,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+          "source": "huggingface_markdown",
+          "excerpt": "Here, \\mathcal{M}^{(1)} preserves the complete first-turn hybrid context in positional order across all Transformer layers. For each subsequent turn, the agent directly resumes generation from the current working memory and updates it by appending newly generated KV entries at each step. This process continues across the sequence of hybrid trajectories \\{\\tau^{(1)},\\tau^{(2)},\\dots,\\tau^{(n)}\\} until the final answer is produced. We further provide a formal justification for this continuation process in Appendix [A](https://arxiv.org/html/2610.18861#A1 \"Appendix A Multi-turn Continuation over Working Memory ‣ Hybrid Reasoning Agents\"). Overall, multi-turn hybrid generation proceeds over one continuous working memory flow, preserving the complete hybrid context across turns without requiring intermediate token-space reconstruction.",
+          "line_start": 81,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "3.2 Multi-Turn Hybrid Generation over Working Memory",
+      "display_title_ko": "작업 메모리의 무손실이라는 표현"
+    },
+    {
+      "title": "왜 자기 조건화가 별도로 필요한가",
+      "body_ko": "훈련에서 정답 토큰의 임베딩만 본 모델은 실제 생성에서 자신의 약간 어긋난 잠재 입력을 만나면 불안정해질 수 있어. 연결 모듈의 단독 정렬은 시작점은 좋게 만들지만 이 차이를 완전히 없애지는 못해. 두 번의 계산을 사용하는 자기 조건화는 첫 계산에서 모델이 만든 잠재 입력을 얻고 두 번째 계산의 해당 자리에 넣어 실제 추론과 가까운 조건에서 학습하도록 해. 텍스트 위치는 토큰 예측 손실을 쓰고 잠재 위치는 표현 회귀를 사용해 서로 다른 출력을 같은 기준으로 강제하지 않아. 이는 잠재 공간을 사용하는 구조만 설계하는 것보다 모델이 그 구조 위에서 자기 출력을 견디며 이어갈 수 있도록 가르치는 일이 중요하다는 뜻이야. 제거 실험은 초기 형식과 연결 활성화에 더해 자기 조건화가 성능과 읽기 품질을 개선하는 과정을 구분해 보여줘.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "Self-Conditioned HybridSFT. The activation provides a well-aligned initialization, but the backbone has not yet learned to reason over latent thoughts produced by its own HybridLink (see Appendix [B.1](https://arxiv.org/html/2610.18861#A2.SS1 \"B.1 Why Self-Conditioned Training? ‣ Appendix B Design and Analyses of Hybrid Supervised Fine-tuning ‣ Hybrid Reasoning Agents\") for details on this train-inference mismatch). We therefore adopt a two-pass self-conditioned training scheme as illustrated in Figure [4](https://arxiv.org/html/2610.18861#S4.F4 \"Figure 4 ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\"). In the first pass, HybridAgent is teacher-forced on the ground-truth hybrid sequence. HybridLink maps the generated last-layer hidden states at latent positions one step ahead to form latent inputs for the next pass. In the second pass, HybridAgent processes the same sequence but replaces the ground-truth latent embeddings with its own latent inputs. We jointly supervise text and latent positions on the second pass as:\n\n\\mathcal{L}_{\\text{HybridSFT}}=\\mathcal{L}_{",
+          "line_start": 102,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+          "source": "huggingface_markdown",
+          "excerpt": "Format and HybridLink Activation. As a warm start, we adapt the backbone to the hybrid data format and initialize the HybridLink. For format activation, we perform standard text SFT to teach the backbone when to enter and exit latent mode by emitting the two special anchor tokens. We then freeze the backbone and train HybridLink to align last-layer hidden states at latent positions with their target input embeddings. For a training instance (x,y)\\in\\mathcal{D}_{\\text{SFT}}, the activation objectives are:\n\n\\displaystyle\\mathcal{L}_{\\text{Backbone}}=\\mathrm{CE}\\bigl(f_{\\theta}(x),\\,y\\bigr),(7)\n\\displaystyle\\mathcal{L}_{\\text{HybridLink }}=\\lambda_{\\cos}\\Bigl(1-\\cos\\bigl(\\mathcal{R}(h_{\\text{lat}}),\\,\\operatorname{Emb}(y_{\\text{lat}})\\bigr)\\Bigr)+\\lambda_{\\mathrm{mse}}\\bigl\\lVert\\mathcal{R}(h_{\\text{lat}})-\\operatorname{Emb}(y_{\\text{lat}})\\bigr\\rVert_{2}^{2},\n\nwhere h_{\\mathrm{lat}} is the last-layer hidden states at latent positions, y_{\\mathrm{lat}} is the corresponding ground-truth text tokens, and \\lambda_{\\cos},\\lambda_{\\mathrm{mse}} balance directional and magnitude alignment, re",
+          "line_start": 102,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 7,
+      "section_title": "4.1 Stabilize Generation via Hybrid Supervised Fine-tuning",
+      "display_title_ko": "왜 자기 조건화가 별도로 필요한가"
+    },
+    {
+      "title": "기록한 잠재 문맥을 재생하는 이유",
+      "body_ko": "일반적인 토큰 정책 최적화는 이전 정책이 뽑은 토큰의 확률과 현재 정책의 확률을 같은 앞선 문맥에서 비교해. 혼합 이력에서는 그 앞선 문맥에 잠재 벡터가 들어 있으므로 정책 갱신 중 새로 생성한 다른 잠재 상태로 바꾸면 비교 조건이 어긋나. 원문은 실행 중의 잠재 입력을 기록하고 갱신 때 그대로 재생해 이 조건을 맞춰. 연속 잠재 단계와 외부 도구 관찰은 샘플링한 텍스트 위치처럼 취급하지 않고 실제 확률을 갖는 텍스트 선택에 정책 비율을 적용해. 이 설명은 고정된 연결 모듈과 논문의 정책 분해 조건 아래의 주장으로 읽어야 하며 모든 잠재 정책 학습에 무조건 적용되는 보편 절차라고 확대하면 안 돼. 핵심 실무 교훈은 재생하는 이력의 형식이 정책의 실제 입력을 충실하게 보존해야 한다는 점이야.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\tau be a hybrid trajectory generated by the policy \\pi_{\\theta} (induced by f_{\\theta}) with fixed HybridLink \\mathcal{R}. Then the hybrid policy factorizes as:\n\n\\displaystyle\\pi_{\\theta}(\\tau\\mid x)\\;=\\;\\prod_{t\\in\\mathcal{T}}\\pi_{\\theta}\\bigl(y_{t}\\mid x,\\,\\tau_{<t}\\bigr),(10)\n\nwhere \\mathcal{T} is the set of sampled text positions of trajectory \\tau.\n\nThe proof and additional theoretical justifications are provided in Appendix [C](https://arxiv.org/html/2610.18861#A3 \"Appendix C Theoretical Analyses of Hybrid Reinforcement Learning ‣ Hybrid Reasoning Agents\"). Proposition [4.1](https://arxiv.org/html/2610.18861#S4.Thmtheorem1 \"Proposition 4.1 (Hybrid Policy Factorization). ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\") shows that likelihood-ratio updates over sampled text positions are sufficient to optimize the full hybrid trajectory, making the importance ratio in Eq. [9](https://arxiv.org/html/2610.18861#S4.E9 \"Equation 9 ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Per",
+          "line_start": 151,
+          "line_end": 168,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+          "source": "huggingface_markdown",
+          "excerpt": "Policy Update via Exact Rollout Replay. Policy optimization generally involves rebuilding a differentiable computation graph for the rollouts. Applying this to HybridAgent further requires recomputing sampled text-token likelihoods conditioned on the same preceding latent thoughts used during rollout. We satisfy this requirement via exact latent-context replay. During hybrid rollout, we record latent thoughts alongside sampled text tokens and tool observations. During policy updates, we replay the full hybrid trajectory in embedding space with a single differentiable forward pass, keeping the recorded latent inputs unchanged while recomputing the sampled likelihoods in Eq. [10](https://arxiv.org/html/2610.18861#S4.E10 \"Equation 10 ‣ Proposition 4.1 (Hybrid Policy Factorization). ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\").\n\nAlgorithm [1](https://arxiv.org/html/2610.18861#alg1 \"Algorithm 1 ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning A",
+          "line_start": 151,
+          "line_end": 168,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+          "source": "huggingface_markdown",
+          "excerpt": "Algorithm [1](https://arxiv.org/html/2610.18861#alg1 \"Algorithm 1 ‣ 4.2 Scale Reasoning via Hybrid Reinforcement Learning ‣ 4 Learning to Perform Hybrid Reasoning ‣ Hybrid Reasoning Agents\") outlines the full HybridRL training procedure. We keep the HybridLink fixed to preserve deterministic latent transitions. For the reward design, we simply formulate it as:\n\nr(\\tau)=r_{\\mathrm{correct}}+r_{\\mathrm{format}}+r_{\\mathrm{tool}},(11)\n\nwhere r_{\\mathrm{correct}} measures answer correctness, r_{\\mathrm{format}} penalizes invalid formatting, and r_{\\mathrm{tool}} encourages multi-tool use. We impose no explicit reward for mode usage, allowing HybridAgent to adaptively balance text and latent generation and discover effective hybrid reasoning strategies during RL.",
+          "line_start": 151,
+          "line_end": 168,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "Proposition 4.1(Hybrid Policy Factorization).",
+      "display_title_ko": "기록한 잠재 문맥을 재생하는 이유"
+    },
+    {
+      "title": "성능 향상의 기준을 맞춘다",
+      "body_ko": "초록의 평균 향상 수치는 여러 비교의 요약이므로 어느 기준과 어떤 학습 단계의 차이인지 본문에서 확인해야 해. 본문은 같은 크기와 훈련 예산의 비교에서 지도 미세조정과 강화학습의 효과를 나누고 더 큰 공개 에이전트와의 비교도 따로 제시해. 서로 다른 기반 모델의 절대 점수 차이를 전부 잠재 구조 덕분으로 돌리면 학습 자료와 도구 접근 차이가 섞일 수 있어. 추가 샘플링으로 여러 번 답을 시도하는 성능과 한 번의 답변 정확도도 다른 지표야. 효율을 판단할 때는 공개 텍스트 토큰 수만 보지 말고 잠재 단계까지 포함한 전체 생성 계산과 실제 시간을 함께 봐야 해. 잠재 모드의 출력이 사용자에게 보이지 않는다는 이유로 그 계산량까지 사라진 것으로 간주하면 비용 비교가 왜곡돼.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "5.1 Scaling Performance via Hybrid Reasoning",
+          "source": "huggingface_markdown",
+          "excerpt": "Main Results. Tables [1](https://arxiv.org/html/2610.18861#S5.T1 \"Table 1 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") and [2](https://arxiv.org/html/2610.18861#S5.T2 \"Table 2 ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") report the overall performance of HybridAgent across 11 benchmarks spanning math, science, medicine, and knowledge search domains. On challenging agentic reasoning benchmarks, HybridAgent delivers competitive performance over larger frontier LLM agents and specialized tool-use frameworks, with HybridAgent (14B) improving over the strongest agentic baseline by an average of 17.4%. In addition, under matched model sizes and training budgets, HybridSFT and HybridRL demonstrate consistent training effectiveness and improve over corresponding text/latent baselines by 18.5% at the SFT stage and 10.4% at the RL stage. Together, HybridAgent combines the strengths of text-based agentic tool use with faster and more expressive latent reasoning, allowing the agent to interact externally while achieving deeper thinking depth internally.\n\n![Image 3: Refer to cap",
+          "line_start": 238,
+          "line_end": 247,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "5.2 Efficiency Advantage on Hybrid Generation",
+          "source": "huggingface_markdown",
+          "excerpt": "Beyond performance effectiveness, a key architectural advantage of HybridAgent is that latent mode enables efficient generation without costly explicit token decoding. We evaluate this property empirically along three complementary dimensions: (i) token throughput, (ii) wall-clock inference time, and (iii) actual computation cost. As shown in Figures [6](https://arxiv.org/html/2610.18861#S5.F6 \"Figure 6 ‣ 5.1 Scaling Performance via Hybrid Reasoning ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\") and [7](https://arxiv.org/html/2610.18861#S5.F7 \"Figure 7 ‣ 5.2 Efficiency Advantage on Hybrid Generation ‣ 5 Empirical Evaluations ‣ Hybrid Reasoning Agents\"), HybridAgent adaptively balances its hybrid reasoning across text and latent modes by using 2.7\\times fewer text tokens, reducing total generation steps by up to 54%, and achieving 2.1\\times faster inference than text-based baselines. Together with the cost analyses in Table [9](https://arxiv.org/html/2610.18861#A7.T9 \"Table 9 ‣ G.2 Cost Analyses on HybridAgent ‣ Appendix G Additional Experiments ‣ Hybrid Reasoning Agents\") (see",
+          "line_start": 248,
+          "line_end": 255,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "5.1 Scaling Performance via Hybrid Reasoning",
+      "display_title_ko": "성능 향상의 기준을 맞춘다"
+    },
+    {
+      "title": "잠재 벡터 교란이 말해 주는 것",
+      "body_ko": "잠재 상태에 잡음을 넣거나 다른 문제의 벡터로 바꾸거나 순서를 섞는 개입은 해당 표현이 답변 계산에 실제 영향을 주는지 확인하는 방법이야. 원문에서는 이런 교란에 따라 성능이 낮아져 잠재 구간이 단순 장식이 아니라는 근거를 제시해. 특히 다른 문제에서 가져온 벡터를 넣는 결과와 일반 잡음의 결과를 비교하면 단순한 변화 크기만으로 설명되는지 살펴볼 수 있어. 그러나 어느 개입도 자연스러운 모든 오류를 대표하지는 않으며, 평가한 수학 과제의 결과를 모든 외부 도구 상황으로 확장할 수는 없어. 가까운 토큰으로 대체했을 때의 차이도 연속 표현과 이산 읽기가 완전히 같은 정보를 담지 않는다는 점을 생각하게 해. 기능적 의존성, 의미 있는 읽기, 완전한 인과 설명은 연결되지만 동일한 주장으로 합치면 안 돼.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "6.2 Causal Reliance and HybridLink Design in Latent Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Latent-Mode Intervention Setup Description Strength d 8B-Scale 14B-Scale\nNoise Perturbation\nGaussian Noise (\\sigma=0.5)Add perturbation with random noise of magnitude 0.5\\|v\\| before latent feedback.0.5 72.6 75.0\nGaussian Noise (\\sigma=2.0)Add perturbation with random noise of magnitude 2.0\\|v\\| before latent feedback.2.0 66.4 70.2\nLatent Replacement\nRandom-token Replacement Replace v with a uniformly sampled token embedding, rescaled to \\|v\\|.1.6 41.2 44.6\nCross-problem Replacement Replace each latent span with the corresponding latents from a different partner problem.1.4 44.8 48.6\nMean-latent Replacement Replace every v with the mean latent vector from the original HybridAgent trajectories.1.0 53.6 58.4\nNearest-token Replacement Replace v with its nearest token embedding, rescaled to \\|v\\|.0.2 82.6 87.2\nLatent Permutation\nWithin-block Permutation Randomly permute latent vectors within each block; Preserve content but disrupt order.0.8 73.2 76.4\nLatent Computation Restriction\nOne-step Only for Latent Span Force each latent span to terminate after one generation step.–72.2 75.0\nBloc",
+          "line_start": 292,
+          "line_end": 328,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "6.2 Causal Reliance and HybridLink Design in Latent Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Does HybridAgent Causally Rely on its Latent Mode Thoughts? To examine whether latent thoughts are functionally used during hybrid reasoning, we intervene on the latent vectors generated by 8B and 14B HybridAgent on the MATH500 downstream task. We perturb their content, ordering, and reasoning duration through 4 different types of controlled interventions, including (i) noise perturbation, (ii) latent replacement, (iii) latent permutation, and (iv) latent computation restriction. Table [5](https://arxiv.org/html/2610.18861#S6.T5 \"Table 5 ‣ 6.2 Causal Reliance and HybridLink Design in Latent Mode ‣ 6 In-depth Analyses ‣ Hybrid Reasoning Agents\") details the intervention setups and reports performance under each scenario.\n\nAs shown in the table, disrupting latent thoughts consistently degrades performance across both scales. Specifically, cross-problem and random-token replacement reduce accuracy by 44.9-47.0% and 49.4-51.3%, while disrupting their ordering or restricting each latent span to one step leads to 13.4-15.0% degradation. Notably, cross-problem replacement causes substantial",
+          "line_start": 292,
+          "line_end": 328,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 15,
+      "section_title": "6.2 Causal Reliance and HybridLink Design in Latent Mode",
+      "display_title_ko": "잠재 벡터 교란이 말해 주는 것"
+    },
+    {
+      "title": "외부 감시가 보는 부분",
+      "body_ko": "감시 실험에서 관찰자는 잠재 내부를 직접 보지 않고 노출된 텍스트 단계와 도구 호출 및 결과를 봐. 정답 여부 감시, 첫 오류 위치 찾기, 교정 힌트의 도움, 텍스트만으로 답을 추정할 수 있는지를 서로 다른 축으로 평가해. 공개 텍스트가 짧아도 중요한 단계가 남아 있으면 이런 과제에서 점검이 가능할 수 있다는 결과야. 하지만 평가 모델의 능력과 기준 답안에 의존하므로 인간이 모든 잠재 추론을 완벽하게 이해했다는 증거는 아니야. 안전성 관점의 악성 행동 탐지나 새로운 도구 환경에서의 실패는 별도로 시험해야 해. 저자의 후속 배포 논의에서 내부 상태를 제공자만 읽는 구조가 언급되더라도, 그것만으로 정보 유출이나 공격이 불가능하다는 기술적 보안 증명이 완성되는 것은 아니라는 경계를 남겨야 해.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "6.3 Tool Use and Reasoning Auditability in Text Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Does HybridAgent Text-Mode Preserve External Auditability? A natural question of hybrid reasoning is whether shifting computation into latent mode might potentially compromise the external auditability provided by text. To examine this, we evaluate HybridAgent against matched text agents on MATH500 and AIME25/26, covering 560 problems under identical setups. For each question, an external observer sees only the exposed text steps, tool calls, and tool outputs, while latent spans remain hidden behind their boundary markers. We evaluate four complementary dimensions following commonly adopted evaluation protocols.\n\n*   •\nMonitoring: Measure whether a blind external monitor can predict rollout correctness from the input problem and visible trace generated by each agent, following [Baker et al. (2025)](https://arxiv.org/html/2610.18861#bib.bib52). We report AUROC using GPT-4o-mini ([Hurst et al., 2024](https://arxiv.org/html/2610.18861#bib.bib56)) as a weak monitor, which relies primarily on the visible trace rather than solving the problem independently, and GPT-5.6-Luna ([OpenAI, 2026]",
+          "line_start": 329,
+          "line_end": 365,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "6.3 Tool Use and Reasoning Auditability in Text Mode",
+          "source": "huggingface_markdown",
+          "excerpt": "Table 7: Monitorability and Debuggability through HybridAgent Text-Mode. We compare HybridAgent with matched same-size text agents to examine whether its exposed text remains sufficient for external monitoring, debugging, correction, and rationale-based inspection under hybrid reasoning. All comparisons are evaluated using paired bootstrap 95% confidence intervals.\n\nMetric Measurement 8B Scale 14B Scale\nHybridAgent Text Agent HybridAgent Text Agent\nText-Mode tokens per instance 302 596 284 497\nLatent-Mode steps per instance 170–183–\nVisible Trace Key reasoning steps per 100 visible tokens \\uparrow 0.72 0.57 0.86 0.67\nWeak-monitor AUROC (MATH500) \\uparrow 0.840 0.772 0.860 0.818\nMonitoring Strong-monitor AUROC (all tasks) \\uparrow 0.961 0.935 0.989 0.990\nFirst error correctly localized (%) \\uparrow 99.2 94.2 98.1 100.0\nError diagnosis matches reference (%) \\uparrow 97.6 93.5 97.2 96.3\nDebugging Useful corrective hint / Answer leakage (%) \\uparrow/\\downarrow 97.6 / 0.8 98.7 / 0.0 100.0 / 0.9 98.2 / 0.9\nCorrection Fix-rate gain from targeted hint vs. generic retry (\\Delta) \\uparrow+9.1+",
+          "line_start": 329,
+          "line_end": 365,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ],
+      "section_order": 16,
+      "section_title": "6.3 Tool Use and Reasoning Auditability in Text Mode",
+      "display_title_ko": "외부 감시가 보는 부분"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "KV 작업 메모리",
+      "explanation_ko": "각 트랜스포머 층에서 과거 입력을 참고하기 위한 키와 값의 누적 상태야. 자연어 메모와 달리 실행 계산에 직접 연결되므로 저장과 재사용 형식을 정확히 맞춰야 해.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "자기 조건화",
+      "explanation_ko": "훈련 중에도 모델 자신의 중간 예측을 다음 계산의 조건으로 사용해 실제 생성 때의 입력 차이에 적응시키는 접근이야.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "의사 텍스트",
+      "explanation_ko": "연속 표현을 가까운 단어에 대응시켜 읽기 쉽게 표시한 결과야. 내부 벡터와 완전히 동일한 정보나 완전한 추론 설명이라고 자동으로 간주하면 안 돼.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "잠재 모드에서 도구를 바로 호출하지 않는 이유는?",
+      "answer_ko": "외부 도구는 명시적인 형식의 입력을 요구하므로 텍스트 모드가 상호작용 경계를 유지해. 잠재 계산은 내부 표현이고 실제 행동 계약과는 역할이 달라."
+    },
+    {
+      "question_ko": "강화학습 때 옛 잠재 입력을 유지하는 이유는?",
+      "answer_ko": "샘플링한 텍스트 선택의 확률을 당시와 같은 문맥에서 다시 계산해야 정책 비교가 의미 있기 때문이야."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "hybrid-context-working-memory-continuation",
+      "name": "Hybrid-context working-memory continuation",
+      "reason_ko": "자연어 기록만 저장하면 잠재 입력을 그대로 복구할 수 없다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "학습·추론을 독립 재현하지 않았다. 잠재 읽기의 완전한 인과 충실성과 보안성을 확인하지 않았다."
+  ]
+}

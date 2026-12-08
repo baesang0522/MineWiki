@@ -26,7 +26,14 @@ class Entry:
     created_at: datetime | None = None
 
 
-def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
+def stage_home(
+    root: Path,
+    settings: AppSettings,
+    stage: Path,
+    *,
+    card_paths: list[Path] | None = None,
+    staged_publications_only: bool = False,
+) -> None:
     """Render index.html using staged publication files in preference to existing ones."""
     if (root / "index.html").is_symlink():
         raise StorageError("통합 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다")
@@ -34,13 +41,19 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
 
     def published(relative: Path) -> Path:
         pending = resolve_in_workspace(stage, relative)
-        return pending if pending.is_file() else resolve_in_workspace(root, relative)
+        if pending.is_file() or (staged_publications_only and relative.suffix == ".html"):
+            return pending
+        return resolve_in_workspace(root, relative)
 
     def files(directory: Path, pattern: str) -> list[Path]:
         return sorted(
             {
                 p.relative_to(base)
-                for base in (root, stage)
+                for base in (
+                    (stage,)
+                    if staged_publications_only and pattern.endswith(".html")
+                    else (root, stage)
+                )
                 for p in resolve_in_workspace(base, directory).glob(pattern)
             }
         )
@@ -59,7 +72,9 @@ def stage_home(root: Path, settings: AppSettings, stage: Path) -> None:
     entries: list[Entry] = []
     concept_origins: dict[str, list[Entry]] = defaultdict(list)
     cards: dict[str, PaperCard] = {}
-    for path in files(paths.papers, "*.json"):
+    if card_paths is None:
+        card_paths = files(paths.papers, "*.json")
+    for path in card_paths:
         card = load_model(published(path), PaperCard)
         cards[card.stable_id] = card
         if arxiv_id := normalize_arxiv_id(card.arxiv_id):

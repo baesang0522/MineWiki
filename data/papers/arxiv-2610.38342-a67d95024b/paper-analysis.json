@@ -1,0 +1,464 @@
+{
+  "one_sentence_summary": "ILE는 시점별 자료 버전과 재무 의존 관계를 이용해 투자 연구의 근거·가정·판단 연결을 평가한다.",
+  "abstract_ko": "금융 에이전트는 의사결정 시점에 존재한 증거로 예측과 투자 판단을 만들고 이후 결과로 평가받아야 한다. 기존 벤치마크는 지식이나 작업 흐름 등을 평가하지만 전체 연구 과정을 평가하려면 동결된 정보 집합과 전문가 기준이 필요하다. Investor’s Last Exam은 숙련된 투자 전문가가 주도한 주식 연구 벤치마크로, 자료 버전을 보존하는 데이터베이스와 전문 산출물 중심 과제 분류, 근거·계산·가정을 연결하는 재무 의존 그래프를 결합한다. 86개 과제에서 연구 품질과 예측 정확도 및 모의 투자 성과를 함께 평가했다. 전체 점수는 Astra와 Opus가 각각 68.1과 66.9로 높았지만 Astra의 예측·모델링 점수는 52.5에 그쳤다. 좋은 연구 분석이 정확한 예측이나 투자 성과로 자동 전환되지 않음을 보여주며, 검색 시점 통제로 사전학습에 포함된 미래 지식까지 제거한 것은 아니다.",
+  "problem_motivation": "연구 품질과 예측·투자 판단의 연결을 미래 정보가 차단된 환경에서 평가해야 한다.",
+  "contributions": [
+    {
+      "text": "버전별 자료 접근 경계를 고정하고 전문가 재무 의존 그래프로 답변을 채점한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 3,
+      "section_title": "2.1 Financial Research Environment",
+      "summary_ko": "자료 버전을 보존하는 것만으로 에이전트의 모든 입력이 과거에 고정되는 것은 아니야. 검색에서는 오래된 버전을 보여 줬는데 직접 읽기나 다운로드가 최신 파일을 가져온다면 같은 누출이 다시 생겨. 원문은 검색·읽기·파일 다운로드·표 내보내기·캐시가 같은 권한과 사용 가능 시각 검사를 공유한다고 설명해. 구조화된 표 결과도 동결해 이후 수정이 이미 받은 자료를 바꾸지 않게 하고, 로컬 계산은 네트워크가 차단된 작업 공간에서 수행해. 이 구조는 시점 제한을 프롬프트상의 약속에서 데이터 접근 정책으로 바꾼다는 의미가 있어. 다만 시각 메타데이터의 신뢰성 자체는 별도의 문제라 수집 시각과 공개 증거를 보존하고 불확실한 자료를 처리하는 절차도 필요해. 어떤 자료가 그때 존재했는지를 정확히 기록하는 일이 평가 모델 선택만큼 중요하다는 걸 보여줘.",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "To make the time constraint apply to the information itself, we build a continuously updated corpus that retains every historical version and assigns each version an availability time. As of 15 October 2026, the corpus contains 3,430,336 document versions and 1.52 TB of material [[26](https://arxiv.org/html/2610.38342#bib.bib26)], and is continually expanded with new disclosures and revisions while earlier versions are never overwritten. Sources fall into nine categories, covering financial reports, structured statements, earnings calls, investor materials, issuer events, analyst estimates, research reports, institutional holdings, and news. Structured market data support price, return, and volatility analysis, and coverage spans the US, mainland Chinese, Hong Kong, and other markets (Appendix ). Each version’s availability time is established at collection time rather than inferred afterwards. Every immutable version records its publication or release time, timezone, and precision, together with supporting time evidence. Timestamp normalization uses a conservative availability bound",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 26,
+          "section_title": "B.2 Cutoff enforcement",
+          "source": "huggingface_markdown",
+          "excerpt": "Each task specifies a cutoff t_{c} and an authorized access limit t_{\\mathrm{auth}}. The service uses C=\\min(t_{c},t_{\\mathrm{auth}}) and releases only authorized versions satisfying a(v)<C, where a(v) is the version’s availability time. Source timestamps retain their timezone and precision; date-only records become eligible after that date has ended. By default, discovery selects the latest collected version available before the cutoff, before matching the query. An explicit history mode exposes other eligible versions.\n\nSearch, direct reads, downloads, and cached results enforce the same authorization and availability rules. Structured files spanning publication dates are filtered before release to the task workspace.\n\nDownloads and local computation share the task’s isolated workspace. Reference analyses, rubrics, and later outcomes are held in a separate evaluation environment. Forecasts are matched to realized values by metric, period, and unit; consensus estimates serve as research inputs.",
+          "line_start": 254,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 5,
+      "section_title": "2.3 Expert-Led Task Construction",
+      "summary_ko": "좋은 투자 분석이라는 추상적 기준만 있으면 답변이 나쁜 이유를 구체적으로 구별하기 어려워. 전문가가 사실의 단위와 회계 범위, 중간 가정, 계산 연결, 최종 결정 조건을 각각 채점 항목에 연결하면 오류가 난 지점을 찾을 수 있어. 원문에서 신용 한도의 실제 인출 가능 조건을 추가한 사례는 숫자를 더하는 계산 자체보다 그 숫자가 가용 자원인지 판단하는 연결이 중요함을 보여줘. 불확실성 평가도 구간을 좁게 쓰기만 하면 보상하는 식이면 틀린 확신을 장려할 수 있어. 정확성과 정보량을 함께 평가하도록 기준을 수정하는 이유가 여기에 있어. 모델이 초안을 검토하는 역할을 맡더라도 평가가 보상하는 행동이 실제 업무의 요구와 맞는지 판단하는 책임은 전문가 검토로 남겨 두었어.",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "Once construction is complete, each scoring criterion is linked to supporting evidence, a reproducible calculation, or an explicit financial judgment, making the evaluation traceable and verifiable. Experts then review cutoff validity, units, accounting scope, assumptions, and question–rubric alignment, while the rubric specifies weights, evidence, and tolerances or partial credit. Trial answers expose ambiguity and incomplete financial arguments, and authors trace discrepancies to the affected source, assumption, question, or scoring rule and revise that component. Expert review ultimately determines whether the scoring rules test the intended financial judgment, including the validity of accounting definitions, forecast assumptions, and reward incentives. AWS O15 offers an instance of calibration. Qwen 27B’s initial revenue interval misses the realized outcome yet earns 15.8 points for being narrow; review specifies a central 80% interval and replaces separate width credit with a joint accuracy–uncertainty score, and its revised interval also misses the outcome and earns zero inter",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 7,
+      "section_title": "3.1 Protocol and scoring",
+      "summary_ko": "기본 평가는 마지막에 남아 있는 답변의 내용을 채점하고 엄격 평가는 정해진 제출 도구를 통해 산출물이 승인됐는지까지 요구해. 전자는 금융 추론 능력을 제출 형식 문제와 분리해 보려는 선택이고, 후자는 실제 자동 업무의 완료 가능성을 더 직접적으로 반영해. 같은 모델이라도 제출 형식에서 반복 실패하면 엄격 점수가 크게 낮아질 수 있어. 어느 결과를 사용했는지 밝히지 않으면 성능 수치가 서로 모순되는 것처럼 보일 수 있으므로 주 표의 모드를 먼저 확인해야 해. 기준별 가중치로 과제 점수를 계산하지만 전체 평균에서는 각 과제를 동등하게 취급해, 어려운 과제에 자동으로 더 큰 비중을 부여하지는 않아. 의미 기준의 모델 심판과 숫자 기준의 결정적 검사는 오류 성격이 다르므로 채점의 불확실성도 나누어 읽어야 해.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Protocol and scoring",
+          "source": "huggingface_markdown",
+          "excerpt": "Answers are scored against a common standard. All tasks use weighted criteria on a common 0–100 scale, and the rubric dimensions describe the requirements assessed within an answer: requested outputs (Result), source support and measurement basis (Evidence), economic interpretation (Financial logic), numerical operations (Calculation), consistency among linked quantities (Reconciliation), alignment of conclusions with the analysis and mandate (Decision consistency), and risks and sensitivity (Uncertainty). Definitions and examples are given in Appendix . Scoring is carried out by two kinds of judges: numerical criteria are scored by deterministic checks, and semantic criteria are judged by GPT-6 Astra. Model-based evaluation can exhibit position, verbosity, and self-enhancement biases [[37](https://arxiv.org/html/2610.38342#bib.bib37)]; Appendix  reports sensitivity to the choice of judge. Market tasks instead use a single 100-point Result criterion, computed from the declared price or ranking loss.\n\nGiven criterion weights w_{ij} and earned fractions g_{ij}\\in[0,1], the score for ta",
+          "line_start": 92,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1 Protocol and scoring",
+          "source": "huggingface_markdown",
+          "excerpt": "The same scoring mechanism applies under two evaluation modes. Strict evaluation requires the answer to be successfully submitted through submit_answer, which validates the deliverable and returns format errors for correction; under this mode, Step 5 Preview drops from 55.1 to 34.5 and Hunyuan 4 Preview from 60.4 to 47.7 (Table ). To distinguish financial reasoning quality from submission-format compliance, the default answer-based evaluation scores the final available answer using the original criteria, drawing from the accepted submission, the last submission payload, or the terminal assistant response. Tasks without a final answer receive zero credit. Scores under the default mode are those used for the main results below, and full strict results are reported in Appendix .\n\nResults are reported at two levels. Table (a) averages task-normalized dimension credit over applicable tasks, characterizing how models differ across scoring dimensions; Table (b) averages complete task scores within each professional category, characterizing how models perform across task types; and Figure  s",
+          "line_start": 92,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "3.2 Performance across financial tasks",
+      "summary_ko": "전체 연구 점수에는 근거 찾기와 계산과 의사결정 설명 등 여러 요소가 섞여 있어. 그래서 잘 조사하고 잘 정리하는 모델이 미래의 매출 동인이나 기업 간 영향을 가장 정확히 예측하는 모델과 같지 않을 수 있어. 원문은 전체 상위 모델의 예측·모델링 점수가 상대적으로 낮고, 예측 결과만 기준으로 하면 순위가 달라지는 패턴을 보고해. 이는 자료 조회 횟수가 많다는 것만으로도 설명되지 않아. 많은 도구 호출은 충분한 조사일 수도 있지만 중복 탐색이나 비효율일 수도 있으므로 최종적인 근거 연결과 계산 일관성을 함께 봐야 해. 보고된 비용 역시 해당 평가 당시의 모델 호출 비용이지 모든 실제 업무의 총소유비용이 아니야. 결과를 읽는 목적이 연구 지원인지 예측인지에 따라 필요한 축을 별도로 선택해야 해.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Performance across financial tasks",
+          "source": "huggingface_markdown",
+          "excerpt": "Strong financial analysis does not necessarily translate into accurate forecasts. We examine whether models that excel at evidence-based research and financial reasoning also perform well on forward-looking prediction tasks. Astra leads overall at 68.1, followed by Opus at 66.9 (Table ), yet their profiles of strength differ: Opus leads Result and Calculation, while Astra leads Financial logic, Reconciliation, Decision consistency, and Uncertainty, and Qwen Max leads Evidence (Table a). The difference concentrates in forecasting. Astra scores 78.9 on Research & Evidence and 77.6 on Evaluate & Decide, but only 52.5 on Forecast & Model and 66.3 on Integrated Research, with KPI and cross-company forecasting at 41.1 and 49.6. Opus leads Forecast & Model (52.6) and Monitor & Update (64.2). These scores jointly point to a persistent weakness in estimating future drivers and peer effects. When predictive performance is taken as the yardstick, the ranking changes: DeepSeek V4.1 Flash leads at 40.3, ahead of Astra at 37.7 and Opus at 37.6, and DeepSeek V4 Pro leads the Market Trading category",
+          "line_start": 108,
+          "line_end": 117,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "3.3 From fundamental forecasts to stock returns",
+      "summary_ko": "모의 거래는 벤치마크에서 나온 수치 예측을 마감 전 보관된 분석가 기대와 비교해 방향 신호로 바꾸는 후속 실험이야. 신호가 서로 충돌하거나 예측이 없으면 현금을 유지하고 기회마다 같은 자본 비중을 할당해. 진입과 종료 시점, 거래 비용과 공매도 차입 비용을 지정하므로 수익률은 이 규칙 전체의 결과야. 예측이 실제 실적에 가까워도 시장 기대와 이미 가격에 반영된 내용 때문에 거래 성과는 달라질 수 있어. 반대로 높은 수익이 연구 과정의 모든 가정이 정확했음을 증명하지도 않아. 같은 기업이나 발표가 여러 과제에 포함될 수 있는 제한된 회고 표본이므로 독립된 장기 실전 운용 실험과 동일하게 취급하면 안 돼. 여기서 얻을 결론은 연구 점수와 거래 성과가 서로 다른 능력을 반영한다는 것이며 사용자 자금 운용 지침이 아니야.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 From fundamental forecasts to stock returns",
+          "source": "huggingface_markdown",
+          "excerpt": "To test whether forecasts translate into realized returns, we construct trades on a retrospective sample of twenty assignments covering eleven companies and thirteen disclosures. Forecasts above or below archived pre-cutoff analyst estimates generate long or short signals, while conflicting votes and missing forecasts hold cash. Capital is allocated equally across opportunities; entry is the first close after the cutoff and exit is the first trading-day close after disclosure, with costs of 10 basis points per leg plus 3% annualized short borrowing.\n\nHunyuan leads this sample at 8.50%, followed by Flash at 7.98% and Astra at 7.18%, versus 1.18% for always long. Kimi’s 7.15% exceeds Opus’s 6.39% despite its lower research score. Returns depend on forecast coverage, direction relative to expectations, and the subsequent stock move; the capability measured by research scores and the capability reflected in trading returns do not coincide, and the former does not guarantee the latter (Appendix ).\n\nTable 4: Forecast-driven stock returns, March–August 2026. Return and maximum drawdown (MDD",
+          "line_start": 118,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 From fundamental forecasts to stock returns",
+          "source": "huggingface_markdown",
+          "excerpt": "Hunyuan leads this sample at 8.50%, followed by Flash at 7.98% and Astra at 7.18%, versus 1.18% for always long. Kimi’s 7.15% exceeds Opus’s 6.39% despite its lower research score. Returns depend on forecast coverage, direction relative to expectations, and the subsequent stock move; the capability measured by research scores and the capability reflected in trading returns do not coincide, and the former does not guarantee the latter (Appendix ).\n\nTable 4: Forecast-driven stock returns, March–August 2026. Return and maximum drawdown (MDD) are reported in percent, and excess return relative to always long in percentage points.\n\nSystem Return Excess MDD\nHunyuan 4 Preview+8.50+7.32 2.72\nDeepSeek V4.1 Flash+7.98+6.80 3.65\nGPT-6 Astra+7.18+6.00 1.50\nKimi K3+7.15+5.97 4.02\nClaude Opus 5.5+6.39+5.21 2.94\nGLM 5.3+6.19+5.01 3.53\nQwen 3.8 27B+5.20+4.02 1.90\nDeepSeek V4 Pro+3.64+2.46 2.03\nLing 3.0 Flash+2.51+1.33 2.64\nQwen 3.8 Max+1.67+0.48 2.05\nAlways long+1.18+0.00 7.63\nAlways short-2.27-3.45 8.86",
+          "line_start": 118,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 51,
+          "section_title": "I.2 Forecast-driven stock-return simulation",
+          "source": "huggingface_markdown",
+          "excerpt": "For each metric, the signal is the sign of the model forecast minus the reference estimate, reversing polarity for cost metrics. We sum equally weighted metric votes; a positive sum opens a long position, a negative sum a short, and a tie holds cash. The initial portfolio allocates 1/20 to each opportunity, with no leverage or reallocation of unused capital. Overlapping positions retain their original allocations. Missing numerical forecasts hold cash at zero interest. Step 5 Preview has three usable forecasts and is omitted from the portfolio comparison.\n\nEntry uses the first observed trading-day close strictly after the cutoff instant. Exit uses the first trading-day close after the metric’s disclosure date. Costs are 10 basis points on entry and exit notionals; short positions also pay 3% annualized borrowing cost on initial notional. Returns use unadjusted daily closes and exclude cash dividends. Maximum drawdown is computed from the daily marked-to-market portfolio, including idle cash. Both fixed-direction controls use the same allocations, windows, and costs.\n\nReturns measure ",
+          "line_start": 412,
+          "line_end": 423,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "4.1 A complete case: from cash flows to a funding judgment",
+      "summary_ko": "영업 현금흐름이 좋아졌다는 사실만으로 외부 자금 조달 필요가 줄었다고 말할 수 없어. 투자 지출이 더 크게 늘었다면 자금 부족은 오히려 확대될 수 있기 때문이야. 원문 사례는 여러 모델이 공시된 입력과 현금흐름 항등식을 잘 복원하고도 필요한 자금 부족 계산과 현금흐름 개선의 질을 제대로 연결하지 못함을 보여줘. 특히 일시적인 고객 예치금이나 환급 시점 효과를 지속 가능한 사업 현금 창출과 혼동하면 미래 판단이 틀어져. 순액 조정 항목을 총액 회수 금액처럼 읽는 것도 다른 개념을 합치는 오류야. 따라서 숫자를 인용한 사실, 계산이 맞는 사실, 그 숫자의 경제적 의미를 올바르게 해석한 사실은 별도로 검증해야 해. 이 사례를 실제 기업 전망으로 일반화하기보다 평가에서 어떤 의존 관계를 검사했는지에 초점을 맞춰 읽는 것이 정확해.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.1 A complete case: from cash flows to a funding judgment",
+          "source": "huggingface_markdown",
+          "excerpt": "Question, dependency, and cash-flow quality. AEP N27 asks how funding needs and fuel-cost recovery changed between the first halves of 2025 and 2026. Its report must connect disclosed cash flows to external financing needs and explain the quality of the change (Figure , right). The first breakdown lies in the dependency itself. Operating cash flow rises from USD 2,671 million to 3,421 million, while investing cash use rises from 5,347 million to 6,602 million; the pre-financing shortfall, investing use less operating inflow, therefore widens from 2,676 million to 3,181 million, an increase of 505 million. Construction spending grows by 1,586 million, exceeding the 1,255 million increase in net investing use because other investment items partly offset it. The second breakdown lies in explaining cash-flow quality. Net income falls by 441 million and non-cash adjustments rise by 516 million, together explaining only 75 million of the 750 million operating-cash improvement, with the remainder coming mainly from other noncurrent-liability movements that contribute 540 million, driven by ",
+          "line_start": 148,
+          "line_end": 153,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.1 A complete case: from cash flows to a funding judgment",
+          "source": "huggingface_markdown",
+          "excerpt": "What separates systems. The eleven evaluated systems all recover the eight reported inputs and reconcile both cash-flow identities, yet only five compute both funding shortfalls, three distinguish net fuel adjustments from gross collections, and five reach the supported funding conclusion. Recovering inputs and completing calculations therefore does not amount to understanding the dependencies; an answer must separate operating improvement from temporary cash movements and combine that assessment with capital needs. Appendix  gives the full decomposition.",
+          "line_start": 148,
+          "line_end": 153,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "5 Limitations",
+      "summary_ko": "도구가 가져오는 자료를 과거에 고정하더라도 모델이 이미 알고 있는 결과까지 지울 수는 없어. 역사적 데이터를 사용하는 평가에서는 이 내부 기억이 얼마나 기여했는지 분리하기 어렵고, 원문은 반사실 자료와 새 상황을 이용한 후속 평가를 제안해. 반사실 자료는 실제 숫자와 기업 관계를 바꾸어 암기한 정답 대신 주어진 근거에 의존하게 만드는 방향이지만, 이 논문에서 이미 완성된 해결책으로 보고한 것은 아니야. 또한 실제 결과에는 당시 합리적으로 예측할 수 없던 충격이 섞이므로 틀린 예측과 잘못된 추론을 같은 것으로 볼 수 없어. 연구 과정 평가를 남겨 두는 이유도 결과만으로 모든 품질을 설명할 수 없기 때문이야. 따라서 정보 경계, 내부 기억, 채점 편향, 결과 잡음을 각각 나누어 남겨야 평가가 무엇을 검증했는지 투명해져.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "5 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Although ILE restricts look-ahead bias during retrieval through its versioned database, frontier models may already have implicitly memorized some historical outcomes during pre-training [[13](https://arxiv.org/html/2610.38342#bib.bib13)]; fully disentangling internal knowledge from external retrieval will require “counterfactual” or “cold-start” experiments. In addition, some ILE tasks are settled against realized disclosures or market prices, and correct intermediate reasoning does not guarantee an accurate forecast: exogenous market noise can lead otherwise sound analyses to numerically deviate from realized values, so evaluating agents solely on outcome accuracy would underestimate research quality.\n\nIn future work, we will pursue two directions. First, we will build a counterfactual and synthetic financial-scenario engine that perturbs real financial statements and constructs virtual peer companies, forcing agents to reason solely from retrieved evidence and thereby isolating parametric memory at its source. Second, we will restructure tasks and evaluation: decomposing long expe",
+          "line_start": 172,
+          "line_end": 177,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "버전별 자료 접근 경계를 고정하고 전문가 재무 의존 그래프로 답변을 채점한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "주요 평가의 에이전트는 공통 도구와 정보 경계를 사용해 연구 과제를 수행해. 가중된 기준으로 과제 점수를 만든 뒤 전체에서는 과제마다 같은 비중으로 평균해. 자료 근거, 계산, 재무 논리, 일관성, 불확실성 같은 평가 축을 나누어 보고, 제출 절차를 엄격하게 요구하는 결과도 따로 제시해. 의미 기준에 모델 심판을 쓰므로 이 점수는 모든 항목을 사람이 독립 검산한 절대 진실과 같지는 않아.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Protocol and scoring",
+          "source": "huggingface_markdown",
+          "excerpt": "Answers are scored against a common standard. All tasks use weighted criteria on a common 0–100 scale, and the rubric dimensions describe the requirements assessed within an answer: requested outputs (Result), source support and measurement basis (Evidence), economic interpretation (Financial logic), numerical operations (Calculation), consistency among linked quantities (Reconciliation), alignment of conclusions with the analysis and mandate (Decision consistency), and risks and sensitivity (Uncertainty). Definitions and examples are given in Appendix . Scoring is carried out by two kinds of judges: numerical criteria are scored by deterministic checks, and semantic criteria are judged by GPT-6 Astra. Model-based evaluation can exhibit position, verbosity, and self-enhancement biases [[37](https://arxiv.org/html/2610.38342#bib.bib37)]; Appendix  reports sensitivity to the choice of judge. Market tasks instead use a single 100-point Result criterion, computed from the declared price or ranking loss.\n\nGiven criterion weights w_{ij} and earned fractions g_{ij}\\in[0,1], the score for ta",
+          "line_start": 92,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1 Protocol and scoring",
+          "source": "huggingface_markdown",
+          "excerpt": "The same scoring mechanism applies under two evaluation modes. Strict evaluation requires the answer to be successfully submitted through submit_answer, which validates the deliverable and returns format errors for correction; under this mode, Step 5 Preview drops from 55.1 to 34.5 and Hunyuan 4 Preview from 60.4 to 47.7 (Table ). To distinguish financial reasoning quality from submission-format compliance, the default answer-based evaluation scores the final available answer using the original criteria, drawing from the accepted submission, the last submission payload, or the terminal assistant response. Tasks without a final answer receive zero credit. Scores under the default mode are those used for the main results below, and full strict results are reported in Appendix .\n\nResults are reported at two levels. Table (a) averages task-normalized dimension credit over applicable tasks, characterizing how models differ across scoring dimensions; Table (b) averages complete task scores within each professional category, characterizing how models perform across task types; and Figure  s",
+          "line_start": 92,
+          "line_end": 107,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "Astra 전체 점수는 68.1이지만 Forecast & Model은 52.5였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Performance across financial tasks",
+          "source": "huggingface_markdown",
+          "excerpt": "Strong financial analysis does not necessarily translate into accurate forecasts. We examine whether models that excel at evidence-based research and financial reasoning also perform well on forward-looking prediction tasks. Astra leads overall at 68.1, followed by Opus at 66.9 (Table ), yet their profiles of strength differ: Opus leads Result and Calculation, while Astra leads Financial logic, Reconciliation, Decision consistency, and Uncertainty, and Qwen Max leads Evidence (Table a). The difference concentrates in forecasting. Astra scores 78.9 on Research & Evidence and 77.6 on Evaluate & Decide, but only 52.5 on Forecast & Model and 66.3 on Integrated Research, with KPI and cross-company forecasting at 41.1 and 49.6. Opus leads Forecast & Model (52.6) and Monitor & Update (64.2). These scores jointly point to a persistent weakness in estimating future drivers and peer effects. When predictive performance is taken as the yardstick, the ranking changes: DeepSeek V4.1 Flash leads at 40.3, ahead of Astra at 37.7 and Opus at 37.6, and DeepSeek V4 Pro leads the Market Trading category",
+          "line_start": 108,
+          "line_end": 117,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "검색 경계를 제한해도 사전학습으로 기억한 과거 결과의 영향은 남는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "5 Limitations",
+          "source": "huggingface_markdown",
+          "excerpt": "Although ILE restricts look-ahead bias during retrieval through its versioned database, frontier models may already have implicitly memorized some historical outcomes during pre-training [[13](https://arxiv.org/html/2610.38342#bib.bib13)]; fully disentangling internal knowledge from external retrieval will require “counterfactual” or “cold-start” experiments. In addition, some ILE tasks are settled against realized disclosures or market prices, and correct intermediate reasoning does not guarantee an accurate forecast: exogenous market noise can lead otherwise sound analyses to numerically deviate from realized values, so evaluating agents solely on outcome accuracy would underestimate research quality.\n\nIn future work, we will pursue two directions. First, we will build a counterfactual and synthetic financial-scenario engine that perturbs real financial statements and constructs virtual peer companies, forcing agents to reason solely from retrieved evidence and thereby isolating parametric memory at its source. Second, we will restructure tasks and evaluation: decomposing long expe",
+          "line_start": 172,
+          "line_end": 177,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "ILE는 시점별 자료 버전과 재무 의존 관계를 이용해 투자 연구의 근거·가정·판단 연결을 평가한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "Astra 전체 점수는 68.1이지만 Forecast & Model은 52.5였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Performance across financial tasks",
+          "source": "huggingface_markdown",
+          "excerpt": "Strong financial analysis does not necessarily translate into accurate forecasts. We examine whether models that excel at evidence-based research and financial reasoning also perform well on forward-looking prediction tasks. Astra leads overall at 68.1, followed by Opus at 66.9 (Table ), yet their profiles of strength differ: Opus leads Result and Calculation, while Astra leads Financial logic, Reconciliation, Decision consistency, and Uncertainty, and Qwen Max leads Evidence (Table a). The difference concentrates in forecasting. Astra scores 78.9 on Research & Evidence and 77.6 on Evaluate & Decide, but only 52.5 on Forecast & Model and 66.3 on Integrated Research, with KPI and cross-company forecasting at 41.1 and 49.6. Opus leads Forecast & Model (52.6) and Monitor & Update (64.2). These scores jointly point to a persistent weakness in estimating future drivers and peer effects. When predictive performance is taken as the yardstick, the ranking changes: DeepSeek V4.1 Flash leads at 40.3, ahead of Astra at 37.7 and Opus at 37.6, and DeepSeek V4 Pro leads the Market Trading category",
+          "line_start": 108,
+          "line_end": 117,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "내 해석으로 가장 재사용할 만한 부분은 올바른 사실과 올바른 계산을 넘어 그 사실이 결론에 어떻게 기여하는지를 검사하는 구조야. 자료를 인용한 답변도 그 자료의 범위나 가정이 틀리면 결론이 무너질 수 있어. 반대로 결과가 빗나갔다고 당시의 모든 판단이 잘못됐다고 단정해서도 안 돼. 예측 환경에는 통제하지 못한 사건이 있기 때문에 과정의 정당성과 실현 결과를 함께 보고 분리해야 해. 이 구분은 금융 외에도 불확실한 환경에서 에이전트의 판단을 평가할 때 유용하지만 구체적인 채점 기준은 해당 분야 전문가가 다시 설계해야 해.",
+      "category": "model_interpretation",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Decision-time evidence dependency evaluation",
+      "explanation_ko": "당시 존재한 자료로 사실·가정·계산·판단이 타당하게 연결되는지 평가한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Expert-Led Task Construction",
+          "source": "huggingface_markdown",
+          "excerpt": "The core of construction is to transform each task into a verifiable financial dependency graph that connects source-grounded facts, financial assumptions, intermediate calculations, and investment judgments through explicit financial relationships. While building the reference analysis, experts use search and read to select source passages and attach them to claims and calculations; each fact retains its issuer, period, unit, source version, and location, and relations express the financial rules connecting inputs and outputs, such as an accounting identity, revenue bridge, or peer read-through. This is precisely how the interdependence among measurements, assumptions, and decisions described in the previous section materializes within an individual task. AI-assisted investigation then searches for missing evidence, tests assumptions, and proposes counterexamples, with multiple state-of-the-art models reviewing drafts, but whether a suggestion is adopted is decided by the expert. The refinancing example illustrates this division of labor. Cash plus cash flow plus unused credit appea",
+          "line_start": 80,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Financial Research Environment",
+          "source": "huggingface_markdown",
+          "excerpt": "Once established, availability time must take effect across the toolchain the agent actually uses. Each task defines a timezone-aware cutoff t_{c} and authorized datasets; a version is eligible only if its availability time precedes t_{c}, regardless of its reporting period. The shared tool library enforces this boundary across the whole toolchain rather than at the search entry alone. Search, reads, downloads, and cached results share the same authorization and availability checks (Appendix ). search discovers eligible source versions and read returns their passages and tables. Structured-table tools query authorized records and freeze the results, so that later revisions cannot alter data already retrieved. download and table_download retrieve eligible source files and export frozen results, respectively, both writing to the task workspace, where bash supports file inspection, numerical analysis, and model building with network access disabled.\n\nAgents can therefore work autonomously with complete files and tables, leveraging subagent-assisted reading and context compression to bui",
+          "line_start": 58,
+          "line_end": 67,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절에 직접 명시된 내용이며 범위는 해당 절의 줄 또는 페이지다."
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "논문의 에이전트 실행과 모의 거래를 재현하지 않았다. 결과는 투자 권고가 아니며 실제 미래 수익을 검증하지 않는다."
+  ],
+  "conflicts": []
+}

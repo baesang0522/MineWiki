@@ -1,0 +1,999 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2612.04209",
+  "document_sha256": "9821ce7cc50b9c952ce8b204b74ffc2777f386fcf04c841449c689833f575789",
+  "analysis_sha256": "100db52b26c897df34db2ec02774f8c38eff616c9a96b7c2b4a91ea29b20d658",
+  "paper_card_sha256": "c87a2c93001bdbc38821ecbbc7c95bd80f50a69b7a980f5c9ac430136bcdd11d",
+  "concept_catalog_sha256": "17a24ca3f0266e4a4a5e0e7abc3d63c5d4cecf566b25938cfb91816ece611bcb",
+  "paper_type": "system",
+  "intended_audience": "문서 파싱과 검색용 자료 구축 시스템을 만드는 개발자",
+  "assumed_prerequisites": [
+    "문자 인식과 문서 레이아웃"
+  ],
+  "quick_read": {
+    "title": "큰 인식기보다 오류가 생기는 곳을 고친다",
+    "body_ko": "이 연구는 문서 전체를 한 번에 생성하는 대신 레이아웃을 찾고 영역별 내용을 읽는 분업을 유지한다. 새 레이아웃 모델은 사각형 경계와 읽기 순서를 개선하고 인식기는 구조를 유지한 채 자료와 학습으로 바뀐다. 여기에 비동기 실행과 문서 수준 후처리를 더해 정확도와 처리량을 함께 높였다고 보고한다. 핵심은 모든 개선을 하나의 모델 크기 증가로 설명하지 않는 것이다. 페이지를 잘 자르는 일, 글자를 정확하게 읽는 일, 여러 페이지를 이어 붙이는 일은 서로 다른 오류와 검증 기준을 가진다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Overall Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+        "line_start": 63,
+        "line_end": 68,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "PaddleOCR-VL-1.8-0.9B.",
+        "source": "huggingface_markdown",
+        "excerpt": "All recognition gains in 1.8 come from new data and training",
+        "line_start": 69,
+        "line_end": 72,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 43,
+        "section_title": "5.1 Inference Bottlenecks and Optimizations",
+        "source": "huggingface_markdown",
+        "excerpt": "an asynchronous pipeline whose stages are decoupled by bounded queues",
+        "line_start": 405,
+        "line_end": 423,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 47,
+        "section_title": "5.3 Document-Level Post-Processing",
+        "source": "huggingface_markdown",
+        "excerpt": "are evaluated page by page, so their scores do not depend on the cross-page stages of this module.",
+        "line_start": 438,
+        "line_end": 460,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "문자를 읽어도 문서를 잘못 읽을 수 있다",
+      "body_ko": "문서 파싱은 보이는 글자를 맞히는 작업보다 넓다. 어느 영역이 본문이고 표인지 구별해야 하고, 여러 단의 글을 어떤 순서로 읽을지도 정해야 한다. 각 글자가 맞아도 다른 기사의 문단이 중간에 끼면 내용의 의미가 달라진다. 표에서는 셀 내용뿐 아니라 행과 열의 관계가 중요하고 수식에서는 기호 배치가 의미를 바꾼다. 그래서 하나의 평균 정확도만으로 모든 품질을 설명할 수 없다. 구조 오류와 문자 오류를 따로 측정하면 어떤 단계의 수정이 필요한지 더 잘 알 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "촬영 문서와 드문 문자가 남기는 오류",
+      "body_ko": "사진으로 찍은 페이지는 회전과 원근 왜곡 때문에 영역 경계가 비뚤어진다. 경계가 잘못 잘리면 인식기가 아무리 좋아도 이웃 문자를 섞어 읽거나 일부 내용을 놓칠 수 있다. 반대로 영역은 정확해도 학습에서 드물었던 글자와 복잡한 표는 인식 오류가 남는다. 저자는 이 두 종류의 문제를 레이아웃 개선과 자료 개선으로 나누어 다룬다. 인식기의 네트워크 구조를 유지했다는 점은 성능 향상을 새 구조만의 결과로 해석하지 못하게 한다. 데이터 구성과 오류 진단도 모델 설계만큼 중요한 변수다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+          "line_start": 90,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "PaddleOCR-VL-1.8-0.9B.",
+          "source": "huggingface_markdown",
+          "excerpt": "All recognition gains in 1.8 come from new data and training",
+          "line_start": 69,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 18,
+          "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+          "source": "huggingface_markdown",
+          "excerpt": "we check candidates for near-duplicates of evaluation reference samples on both the text and the image side.",
+          "line_start": 215,
+          "line_end": 220,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+          "source": "huggingface_markdown",
+          "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+          "line_start": 237,
+          "line_end": 246,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "마스크와 단일 순서 관계의 한계",
+      "body_ko": "마스크에서 영역 윤곽을 뽑으면 인접 영역이 붙거나 배경 무늬가 섞일 때 잘못된 경계가 만들어질 수 있다. 사각형 직접 예측은 문서 영역에 강한 형태 가정을 부여해 이런 오류를 줄이려는 선택이다. 읽기 순서에서도 모든 요소 쌍을 같은 관계로 취급하면 기사 안의 바로 다음 문단과 다른 기사 사이의 선후 판단이 섞인다. 새로운 방식은 지역 연결과 전체 순서를 분리한다. 다만 사각형 가정이 모든 비정형 문서를 완벽히 표현한다는 뜻은 아니며, 잘못 검출한 영역을 순서 모듈이 자동으로 복구하는 것도 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+          "line_start": 90,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "source": "huggingface_markdown",
+          "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+          "line_start": 151,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "각 단계가 맡을 질문을 분명히 한다",
+      "body_ko": "작은 레이아웃 모델은 어디에 무엇이 있으며 무엇을 먼저 읽을지 결정한다. 영역 인식기는 선택된 작은 이미지와 과제 프롬프트를 받아 그 내용만 읽는다. 문서 후처리는 페이지를 넘는 제목 계층과 표·문단 연결을 복원한다. 실행 최적화는 이 단계들이 서로 기다리는 시간을 줄인다. 이처럼 책임을 나누면 오류 원인을 좁히고 필요한 부분만 개선할 수 있다. 다만 단계가 나뉘면 앞 단계의 잘못된 경계나 분류가 뒤로 전달되므로 전체 출력의 검증은 여전히 필요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Overall Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 43,
+          "section_title": "5.1 Inference Bottlenecks and Optimizations",
+          "source": "huggingface_markdown",
+          "excerpt": "an asynchronous pipeline whose stages are decoupled by bounded queues",
+          "line_start": 405,
+          "line_end": 423,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 47,
+          "section_title": "5.3 Document-Level Post-Processing",
+          "source": "huggingface_markdown",
+          "excerpt": "are evaluated page by page, so their scores do not depend on the cross-page stages of this module.",
+          "line_start": 438,
+          "line_end": 460,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "경계와 기하를 먼저 추정",
+      "body_ko": "레이아웃 모델이 요소의 네 모서리와 종류를 예측한다. 별도 변형 헤드는 페이지의 기울어짐과 원근을 추정한다. 보정 기능을 켠 경우에도 변형 정도와 신뢰도에 따라 원래 영역을 유지하거나 필요한 변환만 적용한다. 모든 페이지를 무조건 다시 샘플링하면 멀쩡한 글자까지 손상할 수 있기 때문이다. 기본 설정과 평가 설정에서 이 기능의 활성 여부가 다르다는 점을 실행 전에 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+          "line_start": 90,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Rectification policy at inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "Page rectification is _off by default_.",
+          "line_start": 133,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Rectification policy at inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "are obtained with rectification enabled",
+          "line_start": 133,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "지역 경로를 만들고 전체 순서를 정리",
+      "body_ko": "바로 다음 요소의 점수로 확실한 연결을 만든다. 순환이 생기면 신뢰도가 가장 낮은 연결을 제거해 순서를 만들 수 있게 한다. 여러 요소를 동시에 선택할 수 있거나 여러 연결 성분이 남으면 전체 선후 점수로 정렬한다. 이렇게 하면 한 기사 안의 연속성을 지키면서 페이지 전체의 흐름도 반영할 수 있다. 지역과 전체 점수는 역할이 달라 하나의 단순 정렬 점수로 대체되지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "source": "huggingface_markdown",
+          "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+          "line_start": 151,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "any cycle is broken by removing its lowest-confidence edge.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "자료 오류를 고치고 드문 경우를 보충",
+      "body_ko": "평가 자료와 비슷한 후보는 텍스트와 이미지 양쪽에서 걸러낸다. 실제 이미지에 보이는 내용에 맞춰 라벨을 보정하고 드문 문자나 표 구조는 합성으로 보충한다. 예를 들어 오타가 인쇄된 이미지의 정답도 오타를 그대로 유지해야 한다. 인식기는 교정기가 아니라 관찰을 충실하게 전사하는 장치이기 때문이다. 공개 평가 점수로 반복 학습 대상을 고르는 대신 개발 자료의 오류를 분석하는 경계도 명시한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+          "source": "huggingface_markdown",
+          "excerpt": "we check candidates for near-duplicates of evaluation reference samples on both the text and the image side.",
+          "line_start": 215,
+          "line_end": 220,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+          "source": "huggingface_markdown",
+          "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+          "line_start": 237,
+          "line_end": 246,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Training configuration.",
+          "source": "huggingface_markdown",
+          "excerpt": "Public benchmarks are used only for score reporting and do not enter this loop.",
+          "line_start": 251,
+          "line_end": 256,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "layout",
+      "label_ko": "레이아웃·기하",
+      "description_ko": "영역과 읽기 순서, 필요한 보정을 추정한다."
+    },
+    {
+      "node_id": "read",
+      "label_ko": "영역 인식",
+      "description_ko": "종류별 프롬프트로 글자·표·수식을 읽는다."
+    },
+    {
+      "node_id": "assemble",
+      "label_ko": "문서 조립",
+      "description_ko": "페이지 순서와 여러 페이지의 구조를 연결한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "layout",
+      "target_id": "read",
+      "label_ko": "영역 이미지 전달"
+    },
+    {
+      "source_id": "read",
+      "target_id": "assemble",
+      "label_ko": "인식 결과와 좌표"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "어떤 점수가 어떤 기능을 검증하는가",
+      "body_ko": "페이지 벤치마크의 전체 점수는 문자·수식·표의 평가를 결합한다. 읽기 순서도 따로 살펴야 하며 한 숫자를 모든 문자 정확도와 같다고 말하면 안 된다. 여러 페이지 후처리는 같은 페이지 출력을 입력으로 둔 별도 비교에서 검증한다. 이렇게 하면 인식기 개선과 후처리 효과가 섞이는 것을 줄일 수 있다. 처리량은 이미 렌더링된 페이지 이미지에서 측정하므로 파일을 처음 여는 사용자 경험의 전체 시간과 다르다. 비교 시스템마다 페이지 요청과 영역 작업자의 동시성 의미도 다를 수 있어 표의 조건을 함께 읽어야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "4.2.1 OmniDocBench v1.6",
+          "source": "huggingface_markdown",
+          "excerpt": "PaddleOCR-VL-1.8 reaches an Overall score of 97.44",
+          "line_start": 279,
+          "line_end": 292,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 48,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Simply concatenating pages scores 79.02; the PaddleOCR-VL-1.6 post-processing raises this to 82.23, and the new module to 87.80",
+          "line_start": 461,
+          "line_end": 472,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inputs are pre-rendered page images; timing covers image reading, request transfer, model inference, post-processing assembly and result output, and excludes PDF rendering, service start-up and warm-up.",
+          "line_start": 426,
+          "line_end": 433,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 46,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "3.22, 3.87 and 4.34 pages/s at concurrency 16, 100 and 160.",
+          "line_start": 434,
+          "line_end": 437,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "페이지 전체 점수",
+      "reported_value": "97.44",
+      "condition_ko": "OmniDocBench의 정해진 전체 평가 규칙과 기하 보정을 활성화한 시스템 결과다.",
+      "meaning_ko": "모든 문자나 모든 문서가 이 비율로 정확하다는 뜻은 아니다. 구조별 세부 점수와 문서 종류의 분포를 같이 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "4.2.1 OmniDocBench v1.6",
+          "source": "huggingface_markdown",
+          "excerpt": "PaddleOCR-VL-1.8 reaches an Overall score of 97.44",
+          "line_start": 279,
+          "line_end": 292,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Rectification policy at inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "are obtained with rectification enabled",
+          "line_start": 133,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "처리량",
+      "reported_value": "4.34",
+      "condition_ko": "원문에서 가장 높은 동시성 조건의 초당 페이지 수다. 미리 렌더링된 이미지 입력을 사용한다.",
+      "meaning_ko": "대량 요청 처리 능력에 관한 결과다. 단일 문서를 기다리는 지연이나 PDF 렌더링까지 포함한 시간은 별도로 측정해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 46,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "3.22, 3.87 and 4.34 pages/s at concurrency 16, 100 and 160.",
+          "line_start": 434,
+          "line_end": 437,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inputs are pre-rendered page images; timing covers image reading, request transfer, model inference, post-processing assembly and result output, and excludes PDF rendering, service start-up and warm-up.",
+          "line_start": 426,
+          "line_end": 433,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "label": "문서 후처리 점수",
+      "reported_value": "79.02 → 87.80",
+      "condition_ko": "같은 페이지 인식 출력을 단순 연결한 경우와 새 후처리를 적용한 경우의 비교다.",
+      "meaning_ko": "페이지를 잘 읽어도 문서 전체의 계층과 연결에서 큰 오류가 남을 수 있음을 보여 준다. 이 점수 상승을 페이지 인식 모델의 변화로 설명하면 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 48,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Simply concatenating pages scores 79.02; the PaddleOCR-VL-1.6 post-processing raises this to 82.23, and the new module to 87.80",
+          "line_start": 461,
+          "line_end": 472,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "순서 관계의 표현",
+      "prior_approach_ko": "가까운 다음 요소와 멀리 있는 요소의 선후 관계를 한 종류의 관계로 다룬다.",
+      "proposed_approach_ko": "지역 후속 연결을 먼저 보존하고 전체 선후 관계로 모호한 부분과 경로 순서를 결정한다. 지역 연속성과 전체 배치를 서로 다른 증거로 이용한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "source": "huggingface_markdown",
+          "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+          "line_start": 151,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "작은 인식기와 강한 레이아웃의 조합",
+    "body_ko": "저자는 기존 인식기 구조를 유지하면서 레이아웃, 학습 자료와 주변 실행 시스템을 개선하는 방향을 보여 준다. 이것은 모델 크기가 문서 파싱의 유일한 성능 축이 아님을 시사한다. 그러나 데이터와 레이아웃, 후처리를 함께 개선했으므로 전체 점수 상승을 단일 요소의 효과로 모두 돌릴 수는 없다. 비교에서 무엇을 고정했는지 확인해야 각 구성 요소의 기여를 정확하게 설명할 수 있다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Overall Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+        "line_start": 63,
+        "line_end": 68,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "PaddleOCR-VL-1.8-0.9B.",
+        "source": "huggingface_markdown",
+        "excerpt": "All recognition gains in 1.8 come from new data and training",
+        "line_start": 69,
+        "line_end": 72,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 48,
+        "section_title": "Results.",
+        "source": "huggingface_markdown",
+        "excerpt": "Simply concatenating pages scores 79.02; the PaddleOCR-VL-1.6 post-processing raises this to 82.23, and the new module to 87.80",
+        "line_start": 461,
+        "line_end": 472,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "검색용 문서 구축에 적용할 관점",
+    "body_ko": "검색 시스템에서는 잘못 읽은 문자뿐 아니라 끊긴 표와 잘못 연결된 제목도 검색 단위의 의미를 훼손한다. 그래서 이 연구를 도입 후보로 볼 때 전체 점수만 비교하지 말고 실제 문서의 오류를 경계·전사·순서·페이지 연결로 나누어 검사하는 편이 유용하다. 특히 충실한 전사와 문장 교정을 분리하면 원문을 근거로 인용하는 시스템의 신뢰성을 높일 수 있다. 이는 논문의 구조에서 도출한 적용 해석이며 우리 문서 집합에서의 개선을 측정한 결과는 아니다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 23,
+        "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+        "source": "huggingface_markdown",
+        "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+        "line_start": 237,
+        "line_end": 246,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+        "source": "huggingface_markdown",
+        "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+        "line_start": 151,
+        "line_end": 164,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 47,
+        "section_title": "5.3 Document-Level Post-Processing",
+        "source": "huggingface_markdown",
+        "excerpt": "are evaluated page by page, so their scores do not depend on the cross-page stages of this module.",
+        "line_start": 438,
+        "line_end": 460,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "원문의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "기본값과 평가 조건을 혼동하지 말자",
+      "body_ko": "페이지 보정은 기본으로 꺼져 있지만 보고된 페이지 벤치마크에서는 켜져 있다. 차트와 도장도 기본적으로 문자 해석 대신 이미지로 보존한다. 따라서 기본 명령을 실행한 결과가 표의 모든 설정과 같다고 가정하면 안 된다. 처리량에서는 PDF 렌더링과 서비스 초기화가 빠져 있고 문서 후처리 점수는 페이지 평가와 다른 과제다. 이런 조건은 성과를 무효화하는 것이 아니라 어느 범위까지 재현해야 같은 주장을 시험할 수 있는지 알려 주는 정보다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Rectification policy at inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "Page rectification is _off by default_.",
+          "line_start": 133,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Rectification policy at inference.",
+          "source": "huggingface_markdown",
+          "excerpt": "are obtained with rectification enabled",
+          "line_start": 133,
+          "line_end": 150,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Overall Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Chart and seal recognition are off by default, and those regions are kept as images.",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inputs are pre-rendered page images; timing covers image reading, request transfer, model inference, post-processing assembly and result output, and excludes PDF rendering, service start-up and warm-up.",
+          "line_start": 426,
+          "line_end": 433,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 47,
+          "section_title": "5.3 Document-Level Post-Processing",
+          "source": "huggingface_markdown",
+          "excerpt": "are evaluated page by page, so their scores do not depend on the cross-page stages of this module.",
+          "line_start": 438,
+          "line_end": 460,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "구조: 위치와 내용을 나누는 분업",
+      "body_ko": "두 단계 구조에서 앞 단계는 영역을 나누고 순서를 정하며 뒤 단계는 그 영역의 내용을 생성한다. 전체 페이지를 한 번에 언어로 출력할 때 생기는 누락과 반복을 줄이려는 설계다. 영역 종류가 정해지면 표나 수식에 맞는 출력 형식도 고를 수 있다. 이 구조는 인식기가 페이지 전체의 모든 레이아웃 판단까지 떠맡지 않도록 한다. 반면 잘못 자른 영역은 뒤 단계에서 복구하기 어려우므로 앞 단계의 정밀도가 중요하다. 인식기 구조를 그대로 유지한 채 앞 단계와 자료를 바꾸었다는 사실이 이번 버전의 변화를 설명하는 기준이다. 결과를 해석할 때 구조 변경과 가중치 갱신을 같은 말로 쓰지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Overall Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "The architectural change from PaddleOCR-VL-1.6 to 1.8 is confined to the layout stage",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "PaddleOCR-VL-1.8-0.9B.",
+          "source": "huggingface_markdown",
+          "excerpt": "All recognition gains in 1.8 come from new data and training",
+          "line_start": 69,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+          "line_start": 90,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2.1 Overall Framework",
+      "display_title_ko": "구조: 위치와 내용을 나누는 분업"
+    },
+    {
+      "title": "경계: 사각형은 계산 방식이자 형태 가정",
+      "body_ko": "직접 네 모서리를 예측하면 마스크를 다수 점의 윤곽으로 변환하는 절차가 줄어든다. 문서의 표와 본문 블록이 대체로 네 변으로 근사된다는 형태 가정을 사용한 것이다. 인접 영역이 붙거나 배경이 섞일 때 마스크가 깨지는 문제를 다른 표현으로 피하려 한다. 하지만 모든 객체의 경계가 사각형이라는 보편적 사실을 주장하는 것은 아니다. 문서 입력의 특성을 이용해 자유도를 줄이는 선택이다. 후속 영역 인식에서 필요한 것은 정교한 물체 윤곽 자체가 아니라 대상 내용을 빠짐없이, 이웃 내용은 적게 포함하는 자르기다. 이 목적에 맞는 표현인지 판단해야 설계의 의미가 드러난다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 Quadrilateral Representation",
+          "source": "huggingface_markdown",
+          "excerpt": "In PP-DocLayoutV4 we remove the mask branch and directly regress a quadrilateral (an arbitrary four-sided polygon) for each element.",
+          "line_start": 90,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 6,
+      "section_title": "2.2.1 Quadrilateral Representation",
+      "display_title_ko": "경계: 사각형은 계산 방식이자 형태 가정"
+    },
+    {
+      "title": "관계: 바로 다음과 언제든 앞섬은 다르다",
+      "body_ko": "읽기 순서에서 어떤 요소가 다른 요소보다 앞선다는 정보만으로 바로 다음에 무엇을 읽어야 하는지 항상 알 수는 없다. 여러 단의 기사에서는 같은 기사 문단을 먼저 이어야 하는 지역적 흐름이 중요하다. 원거리 요소 쌍이 많으면 이 소수의 중요한 전이가 학습에서 약해질 수 있다. 이중 관계는 직접 후속 관계와 전체 선후 관계를 따로 예측해 역할을 분리한다. 두 관계는 같은 읽기 인덱스에서 감독을 만들 수 있어 추가적인 기사 경계 라벨에만 의존하지 않는다. 학습 목표를 어떻게 표현하느냐가 구조 복원의 오류 형태를 바꿀 수 있다는 예다. 모든 관계를 같은 점수로 뭉뚱그리지 않는 이유가 여기에 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+          "source": "huggingface_markdown",
+          "excerpt": "A single relation cannot distinguish “continuity within a block” from “precedence between blocks”",
+          "line_start": 151,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "2.2.3 D 2 RO: Local–Global Dual-Relation Reading Order",
+      "display_title_ko": "관계: 바로 다음과 언제든 앞섬은 다르다"
+    },
+    {
+      "title": "복원: 점수 행렬을 읽기 경로로 바꾸기",
+      "body_ko": "모델의 관계 점수는 아직 최종 순서가 아니다. 확실한 후속 간선을 모아 그래프를 만들고 순환이 있으면 가장 약한 간선을 제거한다. 위상 정렬로 연결의 제약을 지키면서 후보가 여러 개면 전체 선후 점수를 이용한다. 연결 성분들 사이도 전체 관계로 정렬해 하나의 흐름으로 조립한다. 이 과정은 신경망 예측과 결정적인 구조 알고리즘의 분업이다. 높은 개별 연결 확률이 있어도 서로 모순되면 유효한 전체 순서가 필요하다는 점을 보여 준다. 그래프가 순환하지 않는다는 조건은 읽기 가능성을 위한 형식적 조건이며 그 순서가 의미적으로 반드시 정답이라는 보장은 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "confident successor edges link elements into locally continuous chains, and the global relation decides whatever the local evidence leaves open.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 13,
+          "section_title": "Local–global structural decoding.",
+          "source": "huggingface_markdown",
+          "excerpt": "any cycle is broken by removing its lowest-confidence edge.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 13,
+      "section_title": "Local–global structural decoding.",
+      "display_title_ko": "복원: 점수 행렬을 읽기 경로로 바꾸기"
+    },
+    {
+      "title": "자료: 평가 오염과 라벨 오류를 함께 관리",
+      "body_ko": "새 자료를 많이 모으는 것보다 평가 기준과 겹치지 않는지, 실제 이미지와 라벨이 맞는지 확인하는 과정이 중요하다. 텍스트 일부가 긴 블록 안에 포함된 경우도 근접 중복이 될 수 있으므로 문자열 전체 동일성만 검사해서는 부족하다. 이미지 쪽 검사는 크기와 촬영 조건이 조금 달라진 비슷한 자료를 찾는다. 이러한 필터는 평가 오염 위험을 줄이는 절차이지 모든 오염이 사라졌다는 수학적 증명은 아니다. 반복 학습에 쓰는 오류 진단 자료와 공개 점수 보고용 자료를 구분하는 것도 같은 목적이다. 독자는 필터가 있다는 문장과 독립적인 완전 검증을 동일하게 취급하지 않아야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+          "source": "huggingface_markdown",
+          "excerpt": "we check candidates for near-duplicates of evaluation reference samples on both the text and the image side.",
+          "line_start": 215,
+          "line_end": 220,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Training configuration.",
+          "source": "huggingface_markdown",
+          "excerpt": "Public benchmarks are used only for score reporting and do not enter this loop.",
+          "line_start": 251,
+          "line_end": 256,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 18,
+      "section_title": "3.1 Mining Candidate Blocks and Filtering Near-Duplicates",
+      "display_title_ko": "자료: 평가 오염과 라벨 오류를 함께 관리"
+    },
+    {
+      "title": "전사: 그럴듯함보다 보이는 사실",
+      "body_ko": "언어모델은 익숙한 철자로 문장을 고치려는 경향을 가질 수 있지만 문자 인식의 정답은 이미지에 실제로 적힌 내용이다. 합성 자료에서 일부러 틀린 철자를 보여 주고 라벨도 그대로 유지하면 이러한 목표를 분명히 가르칠 수 있다. 글자가 없는 영역에는 빈 정답을 주어 없는 내용을 생성하지 않게 한다. 희귀 문자와 복잡한 표는 이미지와 정답을 함께 만들 수 있다는 합성의 장점을 활용한다. 그러나 합성 렌더링이 실제 훼손과 촬영 잡음을 모두 대표하지는 못하므로 실물 문서의 오류 진단이 계속 필요하다. 의미가 자연스러운 출력과 원문에 충실한 출력을 분리하는 관점은 근거 기반 문서 시스템에 특히 중요하다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+          "source": "huggingface_markdown",
+          "excerpt": "if the image renders the misspelling _Recieved_, the transcription label also keeps _Recieved_, training the model to distinguish faithful transcription from language correction.",
+          "line_start": 237,
+          "line_end": 246,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Training configuration.",
+          "source": "huggingface_markdown",
+          "excerpt": "Public benchmarks are used only for score reporting and do not enter this loop.",
+          "line_start": 251,
+          "line_end": 256,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 23,
+      "section_title": "3.3 Targeted Synthesis for Coverage Gaps",
+      "display_title_ko": "전사: 그럴듯함보다 보이는 사실"
+    },
+    {
+      "title": "시스템: 느린 영역이 전체를 막지 않게 하기",
+      "body_ko": "한 페이지에는 짧은 문장과 긴 수식, 복잡한 표가 함께 있다. 모든 영역을 순서대로 기다리면 느린 하나가 다음 페이지 처리까지 막을 수 있다. 비동기 파이프라인은 준비, 레이아웃, 인식과 결과 조립을 제한된 큐로 연결해 서로 겹쳐 실행한다. 처리 완료 순서가 달라도 최종 결과는 원래 페이지와 읽기 순서로 되돌려 넣어야 한다. 큐의 제한은 무한히 요청을 쌓아 메모리가 늘어나는 일을 막는 장치다. 처리량 향상은 이런 실행 구조와 인식 계산이 함께 만든 결과이므로 모델의 단일 순전파 속도와 같지 않다. 실제 배포에서는 입력 크기 분포와 동시 요청 수를 맞추어 다시 측정해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 43,
+          "section_title": "5.1 Inference Bottlenecks and Optimizations",
+          "source": "huggingface_markdown",
+          "excerpt": "an asynchronous pipeline whose stages are decoupled by bounded queues",
+          "line_start": 405,
+          "line_end": 423,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 45,
+          "section_title": "Setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inputs are pre-rendered page images; timing covers image reading, request transfer, model inference, post-processing assembly and result output, and excludes PDF rendering, service start-up and warm-up.",
+          "line_start": 426,
+          "line_end": 433,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 46,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "3.22, 3.87 and 4.34 pages/s at concurrency 16, 100 and 160.",
+          "line_start": 434,
+          "line_end": 437,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "section_order": 43,
+      "section_title": "5.1 Inference Bottlenecks and Optimizations",
+      "display_title_ko": "시스템: 느린 영역이 전체를 막지 않게 하기"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "읽기 순서",
+      "explanation_ko": "문서의 여러 영역을 문맥에 맞게 나열하는 순서다. 화면의 위아래 좌표만으로 결정되지 않는 경우가 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "처리량",
+      "explanation_ko": "일정 시간에 완료한 작업의 수다. 한 요청이 기다리는 시간인 지연과는 다르며 동시 실행 조건에 크게 영향을 받는다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "페이지 점수 상승이 여러 페이지의 표 연결 개선을 증명하는가?",
+      "answer_ko": "아니다. 여러 페이지 후처리는 같은 페이지 출력을 사용하는 별도 평가로 검증한다."
+    },
+    {
+      "question_ko": "철자가 틀린 원문을 올바르게 고쳐 출력하면 정확한 전사인가?",
+      "answer_ko": "아니다. 전사는 보이는 내용을 보존하는 과제다. 언어 교정은 별도 단계와 목적을 가져야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "local-successor-and-global-precedence-document-ordering",
+      "name": "Local-successor and global-precedence document ordering",
+      "reason_ko": "지역 연속성과 전체 순서를 분리하는 구조를 복습한다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "실제 문서 파싱과 A100 처리량을 독립 재현하지 않았다.",
+    "인용한 점수는 저자 평가와 표에 표시된 기존 결과의 비교이며 모든 시스템을 이번 세션이 재측정한 것은 아니다.",
+    "페이지 평가의 기하 보정 활성화와 기본 비활성 설정 차이를 적용 시 확인해야 한다."
+  ]
+}

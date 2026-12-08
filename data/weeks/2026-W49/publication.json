@@ -1,0 +1,117 @@
+{
+  "reference_week": "2026-W49",
+  "window_start": "2026-11-09",
+  "window_end": "2026-12-06",
+  "window_weeks": [
+    "2026-W46",
+    "2026-W47",
+    "2026-W48",
+    "2026-W49"
+  ],
+  "papers": [
+    {
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "source_url": "https://arxiv.org/abs/2612.02442",
+      "doi": null,
+      "arxiv_id": "2612.02442",
+      "stable_id": "arxiv:2612.02442",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-01",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+      "source_url": "https://arxiv.org/abs/2612.02332",
+      "doi": null,
+      "arxiv_id": "2612.02332",
+      "stable_id": "arxiv:2612.02332",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-01",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing",
+      "source_url": "https://arxiv.org/abs/2612.04209",
+      "doi": null,
+      "arxiv_id": "2612.04209",
+      "stable_id": "arxiv:2612.04209",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-02",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "source_url": "https://arxiv.org/abs/2612.02018",
+      "doi": null,
+      "arxiv_id": "2612.02018",
+      "stable_id": "arxiv:2612.02018",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-01",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "source_url": "https://arxiv.org/abs/2612.02557",
+      "doi": null,
+      "arxiv_id": "2612.02557",
+      "stable_id": "arxiv:2612.02557",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-01",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Camera3R: Feed-Forward 3D Reconstruction from Heterogeneous Camera Models",
+      "source_url": "https://research.google/pubs/camera3r-feed-forward-3d-reconstruction-from-heterogeneous-camera-models",
+      "doi": null,
+      "arxiv_id": "2611.13453",
+      "stable_id": "arxiv:2611.13453",
+      "source": "google_research",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-11-10",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Video models are in-context learners",
+      "source_url": "https://deepmind.google/research/publications/285811",
+      "doi": null,
+      "arxiv_id": "2611.40122",
+      "stable_id": "arxiv:2611.40122",
+      "source": "google_deepmind",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-11-29",
+      "date_source": "official",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    }
+  ]
+}

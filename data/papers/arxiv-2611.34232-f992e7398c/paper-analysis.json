@@ -1,0 +1,455 @@
+{
+  "one_sentence_summary": "OS-Omni는 여러 운영체제의 긴 작업을 실행하고 실제 저장 상태로 성공을 판정하는 컴퓨터 사용 에이전트 벤치마크다.",
+  "abstract_ko": "컴퓨터 사용 에이전트가 단일 화면을 조작하는 능력과 여러 앱에서 사용자 목표를 끝내는 능력은 다르다. OS-Omni는 Windows, Ubuntu, macOS, iOS, Android와 Web을 묶고, 초기 상태 복원·공통 행동 명세·플랫폼별 실행기·최종 상태 평가기를 제공한다. 첫 버전은 각 플랫폼 48개와 기기 간 12개를 합친 300개 과제다. 주 실험은 화면 이미지 관측을 사용한다. 저자는 가장 높은 플랫폼별 평균 성공률을 68.5%로 보고하지만, 과제별 평균에서는 상위 두 모델이 67.0%와 66.7%로 근접함도 설명한다. 따라서 단일 순위보다 플랫폼 차이, 저장 실패, 평균 방식과 작은 교차 기기 표본을 함께 읽어야 한다.",
+  "problem_motivation": "화면에서 작업을 한 것처럼 보여도 파일 저장, 메시지 전송, 앱 데이터 갱신이 누락되면 목표는 달성되지 않는다. 서로 다른 운영체제에서 이 차이를 재현 가능하게 측정하는 것이 목적이다.",
+  "contributions": [
+    {
+      "text": "초기화와 플랫폼별 실행, 최종 상태 검사를 묶은 교차 플랫폼 평가 환경을 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.2.1 Environment Initialization",
+          "source": "huggingface_markdown",
+          "excerpt": "OS-Omni first restores a platform baseline, then materializes task-specific data, and finally arranges the applications that the agent will observe.",
+          "line_start": 457,
+          "line_end": 462,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.4 Action Space",
+          "source": "huggingface_markdown",
+          "excerpt": "The customized layer maps each high-level action intent to the most reliable native backend available on each endpoint.",
+          "line_start": 475,
+          "line_end": 478,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.1 Task Definition",
+          "source": "huggingface_markdown",
+          "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+          "line_start": 447,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 5,
+      "section_title": "2.1 Task Definition",
+      "summary_ko": "과제 성공은 종료 상태의 평가 결과로 정의한다.",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.1 Task Definition",
+          "source": "huggingface_markdown",
+          "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+          "line_start": 447,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 7,
+      "section_title": "2.2.1 Environment Initialization",
+      "summary_ko": "플랫폼 기준 상태를 복원하고 과제별 데이터와 앱 배치를 준비한다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.2.1 Environment Initialization",
+          "source": "huggingface_markdown",
+          "excerpt": "OS-Omni first restores a platform baseline, then materializes task-specific data, and finally arranges the applications that the agent will observe.",
+          "line_start": 457,
+          "line_end": 462,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "2.3 Observation Space",
+      "summary_ko": "주 실험은 화면 이미지로 관측 조건을 통일한다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "2.3 Observation Space",
+          "source": "huggingface_markdown",
+          "excerpt": "Therefore, all experiments reported in this paper use screenshot-only observation unless otherwise stated.",
+          "line_start": 471,
+          "line_end": 474,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "3.3 Live Benchmark and Versioned Releases",
+      "summary_ko": "고정 버전별로 공개하여 같은 과제 집합끼리 비교한다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.3 Live Benchmark and Versioned Releases",
+          "source": "huggingface_markdown",
+          "excerpt": "Each release is a fixed task set, and results are reported together with the release version so that comparisons are always made on the same tasks.",
+          "line_start": 501,
+          "line_end": 506,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 18,
+      "section_title": "3.5 Task Annotation Pipeline",
+      "summary_ko": "정답 궤적뿐 아니라 실패 상태를 넣어 평가기가 거부하는지 검사한다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "3.5 Task Annotation Pipeline",
+          "source": "huggingface_markdown",
+          "excerpt": "(5) Failure-State Testing and Final Revision. To further test evaluator robustness, we examine representative failed cases and verify that the evaluator rejects incorrect solutions.",
+          "line_start": 511,
+          "line_end": 520,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 23,
+      "section_title": "4.2 Main Results",
+      "summary_ko": "플랫폼별 평균과 과제별 평균에 따라 상위 모델의 상대 위치가 달라진다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "68.5%, 8.8 points below the 77.3% human average",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "section_order": 24,
+      "section_title": "4.3 Analysis",
+      "summary_ko": "긴 실행의 상태 추적과 저장 실패, 작은 교차 기기 표본을 해석한다.",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.3 Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "Third, _persistence errors_ occur when the visible interface looks correct but the durable final state is not saved or committed in the format expected by the evaluator.",
+          "line_start": 567,
+          "line_end": 574,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.3 Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "Because the split contains only 12 workflows, each task changes the success rate by 8.3 points, so these differences should be read with caution.",
+          "line_start": 567,
+          "line_end": 574,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "과제 종료 뒤 남은 시스템 상태로 성공을 판정한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.1 Task Definition",
+          "source": "huggingface_markdown",
+          "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+          "line_start": 447,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "주 실험은 화면 이미지를 관측하며 플랫폼별 네이티브 실행기로 공통 행동을 수행한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "2.3 Observation Space",
+          "source": "huggingface_markdown",
+          "excerpt": "Therefore, all experiments reported in this paper use screenshot-only observation unless otherwise stated.",
+          "line_start": 471,
+          "line_end": 474,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.4 Action Space",
+          "source": "huggingface_markdown",
+          "excerpt": "The customized layer maps each high-level action intent to the most reliable native backend available on each endpoint.",
+          "line_start": 475,
+          "line_end": 478,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "첫 공개 버전은 300개 과제이며 플랫폼별 48개와 교차 기기 12개를 포함한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "3.6 Data Statistics",
+          "source": "huggingface_markdown",
+          "excerpt": "OS-Omni v1 contains 300 tasks: 48 tasks on each of the six platforms (16% each) and 12 cross-device workflows (4%).",
+          "line_start": 521,
+          "line_end": 532,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "플랫폼별 평균에서 최고 모델은 68.5%로 인간 평균 77.3%보다 낮다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "68.5%, 8.8 points below the 77.3% human average",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "과제별 평균에서는 상위 두 모델이 67.0%와 66.7%로 근접한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "교차 기기 표본이 작아 과제 하나의 성공 여부가 비율을 크게 바꾼다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.3 Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "Because the split contains only 12 workflows, each task changes the success rate by 8.3 points, so these differences should be read with caution.",
+          "line_start": 567,
+          "line_end": 574,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "화면에서 보이는 편집과 실제 저장 상태가 어긋나는 실패가 남는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.3 Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "Third, _persistence errors_ occur when the visible interface looks correct but the durable final state is not saved or committed in the format expected by the evaluator.",
+          "line_start": 567,
+          "line_end": 574,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "초기화와 플랫폼별 실행, 최종 상태 검사를 묶은 교차 플랫폼 평가 환경을 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "2.2.1 Environment Initialization",
+          "source": "huggingface_markdown",
+          "excerpt": "OS-Omni first restores a platform baseline, then materializes task-specific data, and finally arranges the applications that the agent will observe.",
+          "line_start": 457,
+          "line_end": 462,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.4 Action Space",
+          "source": "huggingface_markdown",
+          "excerpt": "The customized layer maps each high-level action intent to the most reliable native backend available on each endpoint.",
+          "line_start": 475,
+          "line_end": 478,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.1 Task Definition",
+          "source": "huggingface_markdown",
+          "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+          "line_start": 447,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "플랫폼별 평균에서 최고 모델은 68.5%로 인간 평균 77.3%보다 낮다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "68.5%, 8.8 points below the 77.3% human average",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    },
+    {
+      "text": "과제별 평균에서는 상위 두 모델이 67.0%와 66.7%로 근접한다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.2 Main Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+          "line_start": 561,
+          "line_end": 566,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "모델·사람 평가를 독립 재실행하지 않았다.",
+    "각 실행의 원시 궤적, 평가기 코드와 인간 표본의 통계적 불확실성을 전수 감사하지 않았다.",
+    "목차와 참고문헌 등 추출 부가 자료는 과학적 본문으로 중복 집계하지 않았다."
+  ],
+  "conflicts": []
+}

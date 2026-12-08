@@ -61,6 +61,8 @@ class WikiRenderer:
         )
         template = self.environment.get_template("wiki_concept.html")
         for concept in concepts:
+            if Path(concept.slug).name != concept.slug or "\\" in concept.slug:
+                raise ValueError(f"개념 slug에 경로 구분자가 있습니다: {concept.slug}")
             path = directory / "concepts" / f"{concept.slug}.html"
             paths.append(path)
             path.write_text(

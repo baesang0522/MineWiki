@@ -1,0 +1,236 @@
+{
+  "stable_id": "arxiv:2610.28698",
+  "title": "Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds",
+  "problem": "가상 세계 사이의 경험 전이",
+  "method": "자료량·혼합·규모의 통제 계속 사전학습",
+  "components": [
+    "keyboard-mouse interface"
+  ],
+  "datasets": [
+    "OmniGameArena"
+  ],
+  "metrics": [
+    "validation loss"
+  ],
+  "conclusions": [
+    "먼 세계 전이의 지속 개선은 확인되지 않았다."
+  ],
+  "limitations": [
+    "모방 목적과 자료 범위의 원인을 분리 확정하지 못했다."
+  ],
+  "concept_ids": [
+    "interface-to-world-transfer-phases"
+  ],
+  "referenced_dois": [
+    "10.1038/nature14236",
+    "10.1038/nature16961",
+    "10.1038/s41586-019-1724-z",
+    "10.1109/cvpr52734.2025.01132",
+    "10.1109/tg.2018.2877047",
+    "10.18653/v1/2024.emnlp-main.903",
+    "10.18653/v1/2025.findings-acl.920",
+    "10.52202/079017-2867"
+  ],
+  "referenced_arxiv_ids": [
+    "1912.06680",
+    "2001.08361",
+    "2404.06395",
+    "2404.10179",
+    "2503.09527",
+    "2504.10127",
+    "2509.13347",
+    "2510.05684",
+    "2510.23691",
+    "2511.08892",
+    "2512.04797",
+    "2601.04575",
+    "2602.02212",
+    "2602.09722",
+    "2603.06656",
+    "2604.07429",
+    "2604.24827",
+    "2605.09965",
+    "2606.09826",
+    "2606.24855",
+    "2608.26200",
+    "2609.25001"
+  ],
+  "evidence_locations": [
+    "3.1 Data construction (52-69)",
+    "3.2 Training and Evaluation (70-75)",
+    "4.1 Data Scaling (84-89)",
+    "4.2 Diversity Scaling (90-95)",
+    "4.4 An Empirical Three-Factor Scaling Law on CPT Loss (102-111)",
+    "6.3 Toward a General Game Model (142-145)",
+    "Abstract (12-16)"
+  ],
+  "published_date": "2026-10-20",
+  "doi": null,
+  "arxiv_id": "2610.28698",
+  "tasks": [
+    "gameplay control"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2610.28698-3108fd8458/paper-analysis.json",
+  "html_path": "reports/2026-W43/papers/arxiv-2610.28698-3108fd8458.html",
+  "source_analysis_sha256": "147b42f64d8342aba0bd73cd7b651b4b75d389943d809abaa8962cc53286891a",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "에이전트 규모 및 일반화 실험",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Data construction",
+        "source": "huggingface_markdown",
+        "excerpt": "The mandatory a_{t} is structured text chunks that are parsed into low-level device commands, which further changes the environment.",
+        "line_start": 52,
+        "line_end": 69,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Data construction",
+        "source": "huggingface_markdown",
+        "excerpt": "The mandatory a_{t} is structured text chunks that are parsed into low-level device commands, which further changes the environment.",
+        "line_start": 52,
+        "line_end": 69,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 8,
+        "section_title": "4.2 Diversity Scaling",
+        "source": "huggingface_markdown",
+        "excerpt": "At 1,600 hours, the mean OGA score across S2–S5 is roughly 2.8 times that of S1, with all 16 mixed configurations outperforming S1 at matched model scales.",
+        "line_start": 90,
+        "line_end": 95,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 10,
+        "section_title": "4.4 An Empirical Three-Factor Scaling Law on CPT Loss",
+        "source": "huggingface_markdown",
+        "excerpt": "The empirical scaling laws yield strong fits for training, Minecraft, and in-corpus losses, achieving R^{2} values of 0.980, 0.982, and 0.995, with RMSE of 0.0041, 0.0020, and 0.0012, respectively.",
+        "line_start": 102,
+        "line_end": 111,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 7,
+        "section_title": "4.1 Data Scaling",
+        "source": "huggingface_markdown",
+        "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+        "line_start": 84,
+        "line_end": 89,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 15,
+        "section_title": "6.3 Toward a General Game Model",
+        "source": "huggingface_markdown",
+        "excerpt": "The observed generalization gap may stem from this imitation-based objective, insufficient game coverage, or a combination of both.",
+        "line_start": 142,
+        "line_end": 145,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 5,
+        "section_title": "3.2 Training and Evaluation",
+        "source": "huggingface_markdown",
+        "excerpt": "Although their scenes and tasks are absent from training, action primitives such as navigation, aiming, jumping, shooting, and interaction have semantic counterparts in the training corpus.",
+        "line_start": 70,
+        "line_end": 75,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 7,
+        "section_title": "4.1 Data Scaling",
+        "source": "huggingface_markdown",
+        "excerpt": "Thus, more data improves performance on in-corpus and related environments, but fails to drive continued gains in distant worlds.",
+        "line_start": 84,
+        "line_end": 89,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Our 120 training configurations span four model sizes from 0.8B to 27B, six data budgets from 50 to 1,600 hours, and five mixtures ranging from Minecraft-only data to diverse multi-world corpora.",
+        "line_start": 12,
+        "line_end": 16,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.2 Training and Evaluation",
+        "source": "huggingface_markdown",
+        "excerpt": "Apart from data volume, data diversity, and the choice of base model, all experimental settings are held fixed across training configurations.",
+        "line_start": 70,
+        "line_end": 75,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Our 120 training configurations span four model sizes from 0.8B to 27B, six data budgets from 50 to 1,600 hours, and five mixtures ranging from Minecraft-only data to diverse multi-world corpora.",
+        "line_start": 12,
+        "line_end": 16,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.97,
+        "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+      }
+    ]
+  }
+}

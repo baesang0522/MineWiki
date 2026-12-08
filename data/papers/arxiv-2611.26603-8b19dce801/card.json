@@ -1,0 +1,205 @@
+{
+  "stable_id": "arxiv:2611.26603",
+  "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+  "problem": "깊이 경계 선명도와 시간 일관성의 절충",
+  "method": "원래 해상도의 다중 프레임 깊이 추정",
+  "components": [
+    "cross-frame attention",
+    "focal length estimator"
+  ],
+  "datasets": [],
+  "metrics": [
+    "temporal jitter"
+  ],
+  "conclusions": [
+    "경계 보존과 시점 간 정렬을 함께 학습한다."
+  ],
+  "limitations": [
+    "일정 초점거리 가정"
+  ],
+  "concept_ids": [
+    "boundary-preserving-multi-view-depth-consistency"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "1908.00463",
+    "2001.10773",
+    "2407.08280",
+    "2512.01030"
+  ],
+  "evidence_locations": [
+    "3.1 Architecture (49-66)",
+    "3.2 Training (67-90)",
+    "3.4 Model family (99-111)",
+    "4 Experiments (112-280)",
+    "Abstract (10-17)"
+  ],
+  "published_date": "2026-11-19",
+  "doi": null,
+  "arxiv_id": "2611.26603",
+  "tasks": [
+    "metric monocular depth estimation"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2611.26603-8b19dce801/paper-analysis.json",
+  "html_path": "reports/2026-W48/papers/arxiv-2611.26603-8b19dce801.html",
+  "source_analysis_sha256": "ffcd57556cbcffef4d687224703cb0186a21d56d991110238328ddc7c1a8c2a9",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "깊이 추정 모델",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "The transformer alternates attention within and across frames.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "If the focal length is known a priori, e.g., through EXIF data, we use that instead of running the field-of-view estimator.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 8,
+        "section_title": "4 Experiments",
+        "source": "huggingface_markdown",
+        "excerpt": "We apply one affine alignment per video and pool jitter over unoccluded ground-truth point tracks within each dataset.",
+        "line_start": 112,
+        "line_end": 280,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 5,
+        "section_title": "3.2 Training",
+        "source": "huggingface_markdown",
+        "excerpt": "we avoid any interpolation of ground-truth depth during training, as averaging over depth discontinuities breeds flying pixels",
+        "line_start": 67,
+        "line_end": 90,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.2 Training",
+        "source": "huggingface_markdown",
+        "excerpt": "We unproject p using its predicted depth and reproject it into frame j using the ground-truth poses",
+        "line_start": 67,
+        "line_end": 90,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "For multi-view input, we assume a constant focal length and take the median of the per-frame estimates.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "multi-frame methods favor consistency, single-frame methods favor sharpness.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "We therefore design Depth Pro 2 to operate at the full native resolution of the input image or video.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 4,
+        "section_title": "3.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "The transformer alternates attention within and across frames.",
+        "line_start": 49,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 7,
+        "section_title": "3.4 Model family",
+        "source": "huggingface_markdown",
+        "excerpt": "The Depth Pro 2 family comprises four models, each built on a different pretrained DINOv3 backbone.",
+        "line_start": 99,
+        "line_end": 111,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "research-relations-v1",
+  "reference_week": "2026-W43",
+  "shortlist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "relations": [],
+  "no_relation_pairs": [
+    "결정적 shortlist가 비어 있다. 효율·시각·시청각이라는 주제 유사성만으로 직접 계승·비교 관계를 만들지 않았다."
+  ]
+}

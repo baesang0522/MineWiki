@@ -357,14 +357,8 @@ def _completed_stages(inv: Inventory, path: str, run: WeeklyPipelineRun) -> None
                 f"analysis/weeks/{run.reference_week}/weekly-synthesis.json",
                 stage.output_sha256,
             )
-        if stage.name == "analysis_artifacts":
-            recorded = stage.output_sha256
-        elif stage.name in {"analysis_validation", "paper_cards"}:
-            recorded = stage.input_sha256
-        else:
-            continue
-        if recorded is not None and recorded != digest:
-            inv.issues.append(f"주간 분석 파일 SHA-256 불일치: {path}")
+    if run.recorded_analysis_hashes() - {digest}:
+        inv.issues.append(f"주간 분석 파일 SHA-256 불일치: {path}")
 
 
 def scan(root: Path) -> Snapshot:

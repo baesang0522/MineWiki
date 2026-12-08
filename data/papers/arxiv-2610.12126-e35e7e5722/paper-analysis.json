@@ -1,0 +1,490 @@
+{
+  "one_sentence_summary": "SuperNav는 범용 시각언어 모델의 판단과 실제 이동 제어를 분리하고 이미지 속 지점을 공통 목적지 인터페이스로 사용한다.",
+  "abstract_ko": "내비게이션용 모델 미세조정 대신 스킬, 도구와 문맥 관리로 범용 모델의 판단을 지속적인 이동에 연결한다. 모델이 관찰 이미지의 지점을 고르면 기하 기반 또는 학습된 실행기가 움직임을 수행하고 새 관찰을 반환한다. 진행 기록과 종료 선언은 모델의 보고이며 객관적 성공은 별도 채점한다. 실험은 여러 내비게이션 과제로 확장되지만 장기 경로, 기하 정보 의존과 추론 지연 및 실제 활동 완료의 평가에는 제한이 있다.",
+  "problem_motivation": "범용 요청 해석을 낯선 공간의 지속적인 이동 실행에 연결하기",
+  "contributions": [
+    {
+      "text": "범용 모델의 판단과 도구의 이동 실행을 시각 지점 인터페이스로 연결한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "The MLLM performs this interpretation and decision-making, while the harness organizes execution and context through an _agent loop_.",
+          "line_start": 62,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Observation and visual-point navigation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+          "line_start": 90,
+          "line_end": 97,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 8,
+      "section_title": "Overview.",
+      "summary_ko": "범용 시각언어 모델은 요청을 해석하고 관찰에서 후보를 찾으며 다음 행동을 결정한다. 하네스는 그 결정을 반복 실행으로 이어주는 세션과 도구 및 문맥을 관리한다. 실제 이동은 도구 안의 실행기가 맡는다. 이 분담은 모델이 모터 명령의 모든 순간을 직접 생성하는 방식과 다르다. 목표가 여러 개이거나 요청이 추상적일 때 모델은 무엇을 먼저 찾을지 판단하고 도구의 피드백을 보고 계획을 바꾼다. 범용 추론을 유지한다는 주장은 이런 상위 판단에 관한 것이며 하위 이동 정책까지 학습이 필요 없다는 뜻은 아니다. 어떤 층에 학습과 지도 정보가 들어가는지 나눠 읽어야 한다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "The MLLM performs this interpretation and decision-making, while the harness organizes execution and context through an _agent loop_.",
+          "line_start": 62,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 70,
+          "section_title": "Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train Learned Executor on simulator expert trajectories, initializing its visual encoder from pretrained DINOv2 and training the navigation policy independently of released NoMaD navigation weights.",
+          "line_start": 369,
+          "line_end": 376,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 11,
+      "section_title": "Task state and context management.",
+      "summary_ko": "긴 이동에서는 관찰 이미지가 계속 쌓여 문맥과 전송 비용을 키운다. 하네스는 새 관찰로 대체된 이미지의 미디어 내용을 이후 요청에서 제거하지만 텍스트 이력과 목표 상태 및 파일 경로를 유지한다. 모델이 필요하면 이전 이미지를 다시 읽을 수 있다. 이것은 과거 경험을 완전히 삭제하는 방식이 아니라 반복 전달을 줄이는 관리다. 다만 텍스트 요약이 잘못되거나 이전 이미지가 필요하다는 판단을 못 하면 중요한 근거를 놓칠 수 있다. 경로를 남기는 구조적 복구 가능성과 모델이 실제로 올바른 근거를 회수하는 능력은 별도로 평가해야 한다.",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "Task state and context management.",
+          "source": "huggingface_markdown",
+          "excerpt": "It preserves textual history, task state, and image paths; the MLLM can request earlier images from the workspace when needed.",
+          "line_start": 76,
+          "line_end": 79,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 15,
+      "section_title": "Observation and visual-point navigation.",
+      "summary_ko": "도구는 로봇을 기준으로 여러 방향의 이미지를 돌려주고 모델은 그중 하나의 좌표를 선택한다. 목표 물체 자체를 가리킬 수도 있고 더 잘 관찰하기 위한 바닥 지점을 고를 수도 있다. 이동 도구는 내부 실행 뒤 새 방향별 이미지와 실행 상태 및 간단한 진단을 함께 반환한다. 그래서 이동 다음에 관찰을 따로 요청하지 않아도 다음 판단에 필요한 정보가 온다. 중요한 것은 좌표가 물리 공간으로 변환되는 책임을 도구가 맡는다는 점이다. 모델은 의미 있는 목적지를 고르는 데 집중하지만 잘못 가리킨 점이 안전하거나 도달 가능하다는 보장은 없으므로 도구의 실패 피드백을 반영해야 한다.",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Observation and visual-point navigation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+          "line_start": 90,
+          "line_end": 97,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "uses depth, camera calibration, and pose to associate the selected point with an environment location, then plans and follows a path to a reachable goal.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "Interchangeable motion backends.",
+      "summary_ko": "기하 실행기는 깊이와 카메라 보정 및 위치를 사용해 이미지 지점을 환경의 위치로 바꾸고 도달 가능한 경로를 따른다. 학습 실행기는 기준 이미지의 표시된 점과 최근 관찰에서 짧은 이동량과 정지 신호를 예측한다. 둘 다 상위 모델에는 관찰과 실행 결과를 반환하므로 판단 루프를 유지할 수 있다. 하지만 같은 인터페이스가 같은 센서 요구나 같은 경로 효율을 의미하지는 않는다. 기하 정보가 풍부한 시뮬레이터와 실제 로봇의 위치 추정은 조건이 다르다. 학습 제어기도 별도의 전문가 궤적으로 학습되므로 전체 시스템이 학습 없이 움직인다고 표현하면 잘못이다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "uses depth, camera calibration, and pose to associate the selected point with an environment location, then plans and follows a path to a reachable goal.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "It predicts local displacement increments and a stopping signal from the selected image–point pair and recent RGB observations.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 70,
+          "section_title": "Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train Learned Executor on simulator expert trajectories, initializing its visual encoder from pretrained DINOv2 and training the navigation policy independently of released NoMaD navigation weights.",
+          "line_start": 369,
+          "line_end": 376,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 21,
+      "section_title": "Integration with the Agent loop.",
+      "summary_ko": "스킬은 탐색과 후보 재확인 및 실패 복구를 위한 절차적 지침이다. 모델은 필요한 설명을 문맥에 읽어 들이고 현재 관찰에 맞춰 사용할지를 판단한다. 지침을 추가한다고 환경에 새로운 물리 기능이 생기는 것은 아니며 특정 행동 순서를 프로그램이 강제하는 것도 아니다. 따라서 스킬의 효과는 모델이 설명을 올바르게 해석하고 적용하는 데 의존한다. 스킬 제거 실험은 이런 문맥 지침이 도움을 줄 수 있음을 보여주지만 규칙을 읽었다는 사실만으로 완료 판정의 정확성이 보장되는 것은 아니다. 안전이나 의미 검증을 강제해야 할 부분은 별도 실행 경계로 이해해야 한다.",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "Integration with the Agent loop.",
+          "source": "huggingface_markdown",
+          "excerpt": "Skills influence decisions by entering the context; they neither add environment capabilities nor programmatically enforce action sequences or semantic judgments.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 30,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Removing Navigation Skills reduces SR more than restricting the interface to the front view, especially at the stricter threshold",
+          "line_start": 168,
+          "line_end": 171,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "Progress and termination.",
+          "source": "huggingface_markdown",
+          "excerpt": "These records represent the MLLM’s reports rather than independent semantic verification.",
+          "line_start": 102,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "Task termination.",
+      "summary_ko": "종료 도구는 모델의 달성 또는 차단 보고를 기록하고 세션을 닫는다. 이 호출이 정상 반환됐다는 것은 세션을 끝냈다는 뜻이지 실제 목표를 달성했다는 뜻이 아니다. 벤치마크는 위치와 궤적 및 명시적 정지 조건을 별도로 채점한다. 시스템을 구현할 때 특히 중요한 구분이다. 도구 호출 성공 코드를 업무 성공으로 바로 올리면 잘못된 자기보고가 완료 기록을 오염시킬 수 있다. 진행 목록의 찾음 표시도 모델의 보고이고 독립적인 의미 확인이 아니다. 실행 상태, 모델 판단과 외부 평가 결과를 나누어 기록해야 실패 원인을 추적할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Task termination.",
+          "source": "huggingface_markdown",
+          "excerpt": "successful closure confirms that the session ended, not that the task succeeded. Benchmark scoring evaluates success separately from this declaration.",
+          "line_start": 80,
+          "line_end": 83,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "Progress and termination.",
+          "source": "huggingface_markdown",
+          "excerpt": "These records represent the MLLM’s reports rather than independent semantic verification.",
+          "line_start": 102,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 29,
+      "section_title": "4.4 Harness and Model Ablations",
+      "summary_ko": "기하 실행기를 고정하고 스킬을 제거하거나 시야를 전방으로 제한하고 목적지 지정 방식을 바꾸는 실험을 수행한다. 스킬을 뺀 경우 엄격한 기준에서 성공률 하락이 더 컸다는 본문 결과가 있다. 전방만 보게 하면 옆이나 뒤를 확인하려고 명시적인 회전이 더 필요해질 수 있다. 이런 비교는 관찰 도구의 반환값이 모델 행동 비용에도 영향을 준다는 점을 보여준다. 다만 의사결정 모델을 바꾼 비교는 모델 종류와 추론 설정이 함께 달라진 구성 비교다. 하네스가 다른 모델과도 동작한다는 증거와 순수한 단일 변수 효과를 혼동하지 않아야 한다.",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Removing Navigation Skills reduces SR more than restricting the interface to the front view, especially at the stricter threshold",
+          "line_start": 168,
+          "line_end": 171,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "section_order": 33,
+      "section_title": "Limitations.",
+      "summary_ko": "책상을 준비하라는 요청에서 관련 물체를 순서대로 찾아가는 것과 실제로 물건을 옮겨 작업 공간을 완성하는 것은 다르다. 논문의 필요 기반 평가는 전자에 가깝다고 한계 절에서 밝힌다. 거리 판정도 수평 경계 상자 주변에 들어갔는지를 사용하며 추가 가시성이나 수직 거리 확인은 없다. 따라서 이름이 같은 다른 벤치마크의 활동 완료 점수와 직접 비교할 수 없다. 장기 연쇄에서는 성공이 줄고 마지막 단계의 적격 과제 수도 적다. 제목의 폭넓은 표현을 모든 작업과 모든 장면에서의 보장으로 읽지 말아야 하는 이유다.",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our demand-driven evaluation measures ordered navigation to relevant targets rather than completion of the underlying activities.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 55,
+          "section_title": "Demand-driven navigation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our protocol uses a horizontal bounding-box criterion: the distance from the robot to an admissible object’s axis-aligned box must be at most 2 m, including the box interior, without additional visibility, line-of-sight, or vertical-distance tests.",
+          "line_start": 305,
+          "line_end": 308,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 56,
+          "section_title": "Stage denominators and task composition.",
+          "source": "huggingface_markdown",
+          "excerpt": "No method completes six or more stages; only three, two, and one tasks are eligible for stages six, seven, and eight, respectively.",
+          "line_start": 309,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "기하와 학습 실행기는 같은 이미지 목적지 입력을 사용하고 실행 피드백을 돌려준다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "uses depth, camera calibration, and pose to associate the selected point with an environment location, then plans and follows a path to a reachable goal.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Interchangeable motion backends.",
+          "source": "huggingface_markdown",
+          "excerpt": "It predicts local displacement increments and a stopping signal from the selected image–point pair and recent RGB observations.",
+          "line_start": 98,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 15,
+          "section_title": "Observation and visual-point navigation.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Tool executes the movement internally and returns new four-view images, execution status, and concise diagnostics;",
+          "line_start": 90,
+          "line_end": 97,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "스킬 제거와 전방 시야 제한을 고정된 기하 실행기에서 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 30,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Removing Navigation Skills reduces SR more than restricting the interface to the front view, especially at the stricter threshold",
+          "line_start": 168,
+          "line_end": 171,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "다중 목표 성공률은 같고 기하 실행기의 경로 효율이 더 좋다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Results.",
+          "source": "huggingface_markdown",
+          "excerpt": "Both backends achieve the same multi-object success rate, while Geo-based Executor yields more efficient paths.",
+          "line_start": 130,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "목적지 도달 중심 평가는 해당 활동 자체를 완수했는지 검증하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our demand-driven evaluation measures ordered navigation to relevant targets rather than completion of the underlying activities.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "상위 모델에 내비게이션 전용 미세조정을 적용하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "without navigation-specific fine-tuning of the MLLM.",
+          "line_start": 180,
+          "line_end": 183,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "긴 목표 연쇄에서는 어느 방법도 여섯 단계 이상을 완료하지 못했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 56,
+          "section_title": "Stage denominators and task composition.",
+          "source": "huggingface_markdown",
+          "excerpt": "No method completes six or more stages; only three, two, and one tasks are eligible for stages six, seven, and eight, respectively.",
+          "line_start": 309,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "미세조정하지 않는 상위 모델과 별도로 학습된 하위 제어기를 구분해야 한다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 70,
+          "section_title": "Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train Learned Executor on simulator expert trajectories, initializing its visual encoder from pretrained DINOv2 and training the navigation policy independently of released NoMaD navigation weights.",
+          "line_start": 369,
+          "line_end": 376,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 32,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "without navigation-specific fine-tuning of the MLLM.",
+          "line_start": 180,
+          "line_end": 183,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [],
+  "unverified": [
+    "실제 로봇과 시뮬레이터 실행은 독립 재현하지 않았다.",
+    "보존된 HF Markdown의 일부 표는 캡션만 있어 성공률 셀을 임의로 복원하지 않았다. 본문의 비교 결론과 평가 조건을 보존했다.",
+    "긴 단계의 과제 수가 매우 적어 단계별 성공률의 일반화에 주의해야 한다."
+  ],
+  "conflicts": []
+}

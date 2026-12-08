@@ -1,0 +1,277 @@
+{
+  "schema_version": "news-v1",
+  "generated_by": "codex-session",
+  "reference_week": "2026-W44",
+  "search_summary_ko": "2026-10-26~11-01 날짜를 넣어 일반 신규 프로젝트, 모델 공개, 에이전트·추론 도구, 비전·오디오·로보틱스를 검색했다. dsh-superagent는 공식 저장소 생성 시각 10월 31일과 같은 날 사용자 토론으로 공개 사건을 확인했다. 기존 뉴스 event_key·공식 URL과 논문 목록에 중복이 없다. NVIDIA Nemotron 3.5 Transcribe의 10월 28일 공식 기술 페이지도 열람했으나 이번에는 권한·이벤트 처리의 상세 학습 가치로 dsh 1건을 선정했다. 로보틱스 검색의 웨비나는 새 기술 공개로 확인되지 않아 제외했다. 일반 검색에 나온 Mistral Large 4·Nace DrexMax 등은 공식 원문 검증을 끝내지 않아 확정 후보로 세지 않았다. 웹 조사 전체를 망라했다고 주장하지 않는다. 외부 두 도메인의 독립 관심 근거는 확보하지 못해 hot으로 분류하지 않았다. 소스의 설치 지시는 실행하지 않았고 모델·코드를 구동하거나 독립 성능 재현하지 않았다.",
+  "items": [
+    {
+      "event_key": "deepseek-dsh-superagent-prototype-2026-10-31",
+      "title": "dsh-superagent 연구 프로토타입: 이벤트에서 승인 범위가 있는 작업으로",
+      "announcement_url": "https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/README.md",
+      "published_date": "2026-10-31",
+      "label": "noteworthy",
+      "selection_reason_ko": "공개된 이벤트·권한·복구 설계가 에이전트 운영 학습에 유용하고 실제 설치자의 버그 토론이 있다. 공식 제품이나 검증된 운영 시스템으로 소개하지 않고 주목할 기술로 선정했다.",
+      "attention_source_ids": [
+        "discussion"
+      ],
+      "sources": [
+        {
+          "id": "readme",
+          "title": "dsh-superagent readme",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/README.md",
+          "kind": "official",
+          "retrieved_at": "2026-11-03T01:19:17.492117Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-readme.txt",
+          "sha256": "737997cf5b7d4129f12ed5485ebbdd5e9d2ce3859a82ded6ac535d222327b713"
+        },
+        {
+          "id": "domain",
+          "title": "dsh-superagent domain",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/docs/001-domain.md",
+          "kind": "official",
+          "retrieved_at": "2026-11-03T01:19:17.748003Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-domain.txt",
+          "sha256": "cd010379e65cc428ffb335aee46529f2a524b8f573fc72359223060fb5a5111b"
+        },
+        {
+          "id": "authorization",
+          "title": "dsh-superagent authorization",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/docs/002-authorization.md",
+          "kind": "official",
+          "retrieved_at": "2026-11-03T01:19:18.466138Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-authorization.txt",
+          "sha256": "85f559708ac7faef89f88fcad30a405ca62a582a15764a7293686071e609dea0"
+        },
+        {
+          "id": "execution",
+          "title": "dsh-superagent execution",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/docs/003-execution.md",
+          "kind": "official",
+          "retrieved_at": "2026-11-03T01:19:18.752225Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-execution.txt",
+          "sha256": "049aa22a717f75b9dec4cd6969356db6f736c127de4501c3ce1f6d846217f6eb"
+        },
+        {
+          "id": "metadata",
+          "title": "dsh-superagent metadata",
+          "url": "https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype",
+          "kind": "official",
+          "retrieved_at": "2026-11-03T01:19:19.144414Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-metadata.txt",
+          "sha256": "9307bdab91c4df3f6de9d4b4a39cdc65aeb4816b39271ab49616d172249ffb39"
+        },
+        {
+          "id": "discussion",
+          "title": "dsh-superagent discussion",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/11700",
+          "kind": "community",
+          "retrieved_at": "2026-11-03T01:19:19.950760Z",
+          "snapshot_path": "analysis/news/sources/2026-W44/dsh-discussion.txt",
+          "sha256": "29e94d1523f1b8a527a118904d2e3908317f358e1e275799eaf180110afe92c4"
+        }
+      ],
+      "sections": [
+        {
+          "key": "announcement",
+          "title": "무엇이 나왔나",
+          "blocks": [
+            {
+              "title": "단일 저장소용 능동형 코딩 에이전트의 연구 코드",
+              "body_ko": "DeepSeek 조직은 10월 31일 dsh-superagent-prototype 저장소를 공개했다. 공식 API의 저장소 생성 시각과 같은 날의 사용자 토론으로 확인한 공개 사건이며 별도 제품 출시일을 추정한 것이 아니다. README는 DeepSeek Harness 위에서 GitHub 저장소 하나를 담당하고 선택적으로 Feishu를 듣는 코딩 에이전트 번들이라고 설명한다. 코드와 설계 문서는 MIT로 공개돼 있지만 새 모델 가중치나 독립된 서비스 API 출시가 아니다. 공식 DeepSeek 제품이 아닌 연구 프로토타입이며 내부 버전·설계 글과도 동일하지 않다는 경고가 있다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "readme",
+                  "excerpt": "Research prototype for reference only, not an official DeepSeek product."
+                },
+                {
+                  "source_id": "metadata",
+                  "excerpt": "\"created_at\":\"2026-10-31T09:32:46Z\""
+                },
+                {
+                  "source_id": "readme",
+                  "excerpt": "[MIT](LICENSE)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "background",
+          "title": "배경: 알림과 실행 권한은 별개다",
+          "blocks": [
+            {
+              "title": "메시지를 봤다는 이유만으로 일을 시작하면 안 된다",
+              "body_ko": "이벤트는 댓글·알림처럼 외부에서 관측한 사실이고, 작업 권한은 누가 어떤 범위의 행동을 허용했는지에 관한 약속이다. 팀 에이전트는 둘을 분리해야 불필요한 작업과 알림을 줄일 수 있다. 예를 들어 저장소의 CI 실패 알림은 현재 작업을 이해하는 자료일 수 있지만 새 배포를 허가한 요청은 아니다. 상태를 읽는 단계와 일을 받아들이는 단계를 따로 두면 왜 작업이 생겼는지 나중에 추적할 수 있다.",
+              "provenance": "background",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "mechanism",
+          "title": "핵심 동작: Trigger·Ticket·Mandate",
+          "blocks": [
+            {
+              "title": "사건을 평가하고 승인 범위를 붙여 실행한다",
+              "body_ko": "공식 도메인 모델에서 Trigger는 들어온 사건, Ticket은 지속되는 작업 항목, Mandate는 작업을 수락할 때 기록한 허용 범위다. 기존 스레드를 구독하는 Ticket에는 사건이 문맥으로 전달되며, 나머지는 Eval이라는 판단 단계에서 새 작업인지 평가된다. 수락하면 Mandate가 있는 Ticket을 만들고 Assignment가 실행 세션에 연결한다. 결과는 원래 대화 채널로 돌아간다. 예를 들어 허용된 사람의 수정 요청은 새 작업이 될 수 있고 같은 대화의 후속 설명은 기존 작업의 입력이 된다. 이 설명은 공개 문서의 계약이며 구현의 모든 경로를 감사한 결과는 아니다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "domain",
+                  "excerpt": "Work moves from Trigger to Eval to execution. A Source produces Triggers."
+                },
+                {
+                  "source_id": "domain",
+                  "excerpt": "When Eval accepts, it creates a Ticket with a Mandate. An Assignment hands the Ticket to an Executor, and results go back to the Source through a Channel."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comparison",
+          "title": "기존과 차이: 요청과 추론된 작업을 분리",
+          "blocks": [
+            {
+              "title": "자동화 범위를 켜기 전에 관찰할 수 있는 구조",
+              "body_ko": "공식 문서는 명시적 요청과 시스템이 추론한 작업 후보를 구분한다. 추론 후보의 기본 observe 모드에서는 규칙에 맞는다고 평가해도 실제 수락하지 않고 would accept로 기록한다. auto 모드에서 능동 수락하려면 적어도 하나의 활성 규칙이 일치해야 한다. 명시적 요청은 모든 모드에서 작동하므로 observe를 시스템 전체의 실행 금지 스위치로 읽으면 틀린다. 단순히 모든 댓글에 반응하는 설계와 비교할 때 학습할 차이는 판단 기록과 실행 허용을 분리한 점이다. 다른 제품보다 우수하다는 성능 비교는 공개하지 않았다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "authorization",
+                  "excerpt": "Inferred candidates are assessed; a positive assessment is recorded as ignore marked \"would accept\", and nothing is accepted"
+                },
+                {
+                  "source_id": "authorization",
+                  "excerpt": "Explicit requests work in every mode."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "evaluation",
+          "title": "공개 평가: 실사용 보고와 검증의 경계",
+          "blocks": [
+            {
+              "title": "설치자의 버그 보고는 관심 신호이자 운영 과제다",
+              "body_ko": "10월 31일 DeepSeek Harness 토론에는 사용자가 실제 설치 중 프로세스 이름 MainThread 때문에 서비스 탐색이 어긋나는 문제와 늦게 도착한 GitHub 알림을 커서가 지나쳐 놓치는 문제를 보고했다. 커서는 어디까지 읽었는지 표시하는 위치이므로 잘못 앞당기면 나중에 온 사건을 다시 읽지 못할 수 있다. 이는 공개 프로젝트를 사용한 흔적이며 독립 벤치마크나 보편적인 결함 재현 결과가 아니다. 이번 세션은 해당 환경을 설치하거나 제안된 패치·회귀 테스트를 실행하지 않았다. 성공률·비용·속도의 개선 수치를 이 토론에서 추정하지 않았다.",
+              "provenance": "interpretation",
+              "evidence": [
+                {
+                  "source_id": "discussion",
+                  "excerpt": "The comment is never read again"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "applications",
+          "title": "활용 예시: 실패 알림을 작업으로 바꾸기",
+          "blocks": [
+            {
+              "title": "자동 수정보다 먼저 후보 판단을 기록한다",
+              "body_ko": "다음은 측정 결과가 아닌 학습용 예시다. 팀이 특정 테스트 실패에 한해 수정 초안을 만들도록 규칙을 정했다고 가정하자. 처음에는 관찰 모드에서 어떤 알림이 후보로 평가되는지 사람이 확인한다. 기준이 적절하면 자동 수락 범위를 좁게 열고, 만들어진 Ticket에 저장소·목표·허용 작업을 남긴다. 수정 세션이 보고를 보내도 실제 병합·배포 허용은 별도 운영 정책으로 확인한다. 소스 문서에 있는 명령을 실행해 본 사례나 안전한 배포 구성의 보증은 아니다.",
+              "provenance": "example",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "limitations",
+          "title": "한계: 작업 디렉터리는 보안 격리가 아니다",
+          "blocks": [
+            {
+              "title": "정책 계약과 운영체제 실행 권한을 구분해야 한다",
+              "body_ko": "문서는 허용 목록·규칙·Mandate를 호스트가 집행하며 메시지와 인용 문서는 그 권한을 바꾸지 못한다고 규정한다. 동시에 실행 세션의 명령은 운영자의 OS 사용자 권한으로 승인 없이 실행된다고 명시한다. Ticket마다 별도 디렉터리와 세션을 둔다는 설명만으로 파일 시스템·네트워크까지 격리됐다고 결론 내릴 수 없다. 작업 흐름의 범위 제한과 운영체제 수준의 격리는 서로 다른 층이다. README도 연구 코드의 버그 가능성과 운영 준비 부족을 알린다. 실제 도입에는 이 계약이 구현과 배포 설정에서 지켜지는지 추가 검토가 필요하다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "authorization",
+                  "excerpt": "The host enforces allowed lists, rules and Mandates. Messages, comments and quoted documents are inputs to a decision; they cannot change those permissions."
+                },
+                {
+                  "source_id": "execution",
+                  "excerpt": "Executor Sessions run commands without approval as the operator's OS user."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "interpretation",
+          "title": "해석: 자율성은 상태 복구 문제이기도 하다",
+          "blocks": [
+            {
+              "title": "대화를 길게 하는 능력보다 사건을 놓치지 않는 설계",
+              "body_ko": "이 사례에서 재사용할 관점은 에이전트의 지속성을 모델의 긴 대화만으로 설명하지 않는 것이다. 사건을 중복 수락하지 않고 작업 상태와 실행 시도를 구분하며 외부 행동 전에 의도를 저장하는 설계가 함께 필요하다. 공식 문서의 저장 후 실행 흐름은 장애 후 어떤 일을 반복할지 판단할 단서를 남기려는 접근으로 읽을 수 있다. 그러나 외부 시스템의 결과까지 자동으로 한 번만 발생한다고 증명한 것은 아니다. 독립적인 두 외부 도메인의 관심 근거가 없어 인기 뉴스 대신 주목할 기술로 남겼고 관련 논문 링크도 직접 계승 관계로 보지 않는다.",
+              "provenance": "interpretation",
+              "evidence": [
+                {
+                  "source_id": "execution",
+                  "excerpt": "is stored first and done afterwards."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "canonical_name": "Mandate-scoped event-driven work",
+          "aliases": [
+            "승인 범위로 제한한 이벤트 기반 작업"
+          ],
+          "tags": [
+            "agents",
+            "authorization",
+            "event-processing"
+          ],
+          "content": {
+            "overview_ko": "외부 사건의 관측과 새 작업의 수락을 분리하고 수락된 작업에 허용 범위를 기록하는 운영 설계 관점이다. 뉴스 해설을 위해 붙인 학습용 이름이며 보편적인 표준 명칭이라고 주장하지 않는다.",
+            "why_needed_ko": "팀의 모든 알림이 행동 요청은 아니며 새 댓글의 문장이 기존 권한을 확대해서는 안 된다. 작업이 왜 시작됐고 누구의 어떤 허용에 근거했는지 남겨야 자동화의 범위를 검토할 수 있다.",
+            "core_idea_ko": "사건은 문맥으로 전달하거나 평가하고, 수락된 작업에는 요청자·정책·범위를 포함한 Mandate를 연결한다. 실행 세션은 작업 상태와 별도로 관리하고 결과는 원래 채널에 연결한다.",
+            "steps_ko": [
+              "외부 사건을 식별하고 이미 처리된 사건인지 확인한다.",
+              "기존 작업의 문맥인지 새 작업 후보인지 구분한다.",
+              "허용 목록과 규칙을 평가해 수락 범위를 기록한다.",
+              "실행 시도와 결과를 작업에 연결하고 복구 시 외부 상태를 확인한다."
+            ],
+            "formula_or_procedure_ko": "사건 관측 → 문맥 전달 또는 후보 평가 → 허용 범위 기록 → 작업 생성 → 실행 시도 → 결과 전달. 문맥 입력을 받는 행위 자체가 추가 권한 부여는 아니다.",
+            "example_ko": "가상의 테스트 실패 알림은 관찰 대상이고 허용된 담당자의 수정 요청은 수락 후보다. 새 댓글이 배포까지 요구하면 기존 수정 범위에 자동으로 포함시키지 않고 권한 계약을 다시 확인한다.",
+            "advantages_ko": [
+              "자동화가 시작된 이유와 허용 범위를 추적하기 쉽다.",
+              "사건 처리·작업 상태·실행 시도를 나눠 복구 문제를 설명할 수 있다."
+            ],
+            "limitations_ko": [
+              "정책 문서만으로 구현의 강제 집행을 보장하지 않는다.",
+              "작업별 디렉터리 구분은 운영체제 보안 격리를 보장하지 않는다.",
+              "알림 지연과 커서 오류는 별도의 수집 신뢰성 문제다."
+            ],
+            "changed_components_ko": [
+              "새 작업을 수락하는 평가 단계",
+              "작업별 승인 범위와 상태 기록"
+            ],
+            "unchanged_components_ko": [
+              "실행 환경의 최소 권한 검토 필요",
+              "외부 행동 결과와 오류 확인 필요"
+            ],
+            "uncertainty_ko": "뉴스에서 유래한 suggested 개념으로 유지한다. 공개 문서 인용 일치는 안전성·완전한 구현·실사용 성능의 독립 검증이 아니다."
+          },
+          "explanation": {
+            "title": "사건을 받는 것과 일을 맡는 것을 분리하기",
+            "body_ko": "이 뉴스의 학습 포인트는 댓글을 읽는 단계와 작업을 수락하는 단계의 경계를 명시한 점이다. Mandate는 특정 작업에 붙은 허용 범위이며 모델이 읽는 문서가 그 범위를 마음대로 늘릴 수 없도록 호스트가 관리해야 한다. 이 개념은 공개 설계에서 도출한 제안 상태의 읽기 틀이고 실제 코드의 보안 검증을 대신하지 않는다.",
+            "provenance": "interpretation",
+            "evidence": []
+          }
+        }
+      ],
+      "related_paper_ids": [
+        "arxiv:2610.22732",
+        "arxiv:2610.18861"
+      ]
+    }
+  ]
+}

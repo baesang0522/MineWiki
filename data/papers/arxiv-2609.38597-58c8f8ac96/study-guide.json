@@ -1,0 +1,985 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2609.38597",
+  "document_sha256": "2e3163d4e3b14cc90494703ac8d8c4e6d5d91941e39580d6ffbe25d713d11398",
+  "analysis_sha256": "308e3190debc8818d3a47a2170a1249356efe826a910fc9be346101673ba50b9",
+  "paper_card_sha256": "39a4984b0a1df774080b1579c9063d90cf908faa9f3394e187d932dc818d5232",
+  "concept_catalog_sha256": "3abf9517e4c499a9bd3ddeb6a2fef95d507510e55e0d50ddfc55a9bb67458453",
+  "paper_type": "model_algorithm",
+  "intended_audience": "이미지·영상 이해와 생성 모델의 공통 구조를 공부하는 개발자",
+  "assumed_prerequisites": [
+    "패치 기반 시각 처리",
+    "자기회귀 예측"
+  ],
+  "quick_read": {
+    "title": "표현 경계를 단순하게 만드는 실험",
+    "body_ko": "PixelUMM은 이미지와 영상의 이해 및 생성을 같은 픽셀 입력 경계로 연결한다. 별도의 사전학습 시각 인코더와 잠재 토크나이저를 쓰지 않지만 이해와 생성 전문가의 파라미터는 여전히 나뉜다. 이 논문은 최고 점수 한 줄보다 패치 크기와 시간 압축 및 출력 헤드 선택이 무엇을 바꾸는지 보여주는 실험을 중심으로 읽는 편이 유용하다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 3,
+        "section_title": "2.1 Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+        "line_start": 42,
+        "line_end": 66,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 19,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "PixelUMM still uses separate understanding and generation Transformer experts with shared attention, rather than fully unified parameters.",
+        "line_start": 455,
+        "line_end": 458,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "3.1.2 F2: Video Patch Size",
+        "source": "huggingface_markdown",
+        "excerpt": "less aggressive spatiotemporal compression generally yields lower T2V loss, with p32/t1 (F2-R04) attaining the lowest loss.",
+        "line_start": 152,
+        "line_end": 165,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "패치와 튜블릿",
+      "body_ko": "패치는 이미지의 작은 직사각형 묶음이고 튜블릿은 여기에 시간축까지 더한 작은 영상 덩어리다. 둘 다 많은 픽셀을 하나의 토큰 표현으로 바꾸기 위한 단위다. 묶음이 커지면 토큰 수가 줄지만 한 토큰이 보존해야 하는 내용은 늘어난다. 이것은 파일 압축률과 그대로 같은 개념이 아니며 모델 내부의 표현 단위와 계산량을 정하는 선택이다. 공간과 시간에서 무엇을 묶었는지를 함께 보아야 의미를 이해할 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "이해와 생성의 시각 입력이 서로 달랐다",
+      "body_ko": "기존 통합 시스템은 이미지를 이해할 때 시각 인코더의 특징을 쓰고 생성할 때는 별도 잠재표현을 쓰는 경우가 있다. 같은 이미지를 두 표현으로 처리하면 문맥 길이와 연결 구조가 복잡해질 수 있다. 논문은 픽셀 경계에서 이를 단순화하되 텍스트 예측과 연속적인 시각 생성이라는 과제 차이는 남긴다. 단순화의 대상이 인터페이스인지 전체 모델인지 구분하는 것이 핵심이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "Text and clean visual tokens use the understanding route; noisy visual tokens use the generation route.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM still uses separate understanding and generation Transformer experts with shared attention, rather than fully unified parameters.",
+          "line_start": 455,
+          "line_end": 458,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "잠재 표현을 제거한 뒤에도 남는 선택",
+      "body_ko": "별도 압축기를 없애면 그 압축기가 제공하던 표현 구조를 백본과 선형 경계가 감당해야 한다. 그래서 패치 크기와 출력 헤드가 핵심 설계 변수가 된다. 논문은 픽셀과 잠재 공간의 초기 학습을 비교하지만 손실값 차이로 승자를 선언하지 않는다. 이미 잘 학습된 잠재표현을 쓰는 비용과 원시 픽셀을 직접 학습하는 비용을 같은 기준으로 비교해야 한다는 문제는 남는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.1.4 F4: Pixel-Space and VAE-Space Training Dynamics",
+          "source": "huggingface_markdown",
+          "excerpt": "At 10K steps, the logged VAE-space loss is about 4.3\\times the pixel-space loss. Because the losses are measured in different spaces, this numerical gap does not show that pixel-space training learns faster or produces better images.",
+          "line_start": 198,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "같은 픽셀을 다른 역할로 쓰기",
+      "body_ko": "깨끗한 이미지는 관찰이나 생성 조건이 되고 잡음이 섞인 이미지는 복원해야 할 목표가 된다. 모델은 이 역할에 맞게 이해 전문가와 생성 전문가를 선택하지만 주의 계산을 통해 문맥을 공유한다. 덕분에 깨끗한 시각 입력을 이해에 사용하면서 생성의 조건으로도 연결할 수 있다. 그러나 역할별 투영과 내부 파라미터가 존재하므로 모든 능력이 하나의 동일한 계산 경로에서 나온다고 설명해서는 안 된다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "Text and clean visual tokens use the understanding route; noisy visual tokens use the generation route.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM still uses separate understanding and generation Transformer experts with shared attention, rather than fully unified parameters.",
+          "line_start": 455,
+          "line_end": 458,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "시각 입력을 명시적 토큰 단위로 나누기",
+      "body_ko": "이미지는 공간 패치로 나누고 영상은 필요한 시간 단위를 묶어 튜블릿으로 만든다. 펼친 픽셀을 하나의 선형 층으로 백본 차원에 투영한다. 입력의 표본화 조건에 따라 영상도 개별 프레임 경로를 사용할 수 있다. 따라서 실제 문맥 길이를 계산할 때는 해상도만 아니라 프레임 수와 시간 묶음 크기를 함께 확인해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "the evaluation protocols differ only for videos of at most 96 seconds with a source frame rate of at least 4 FPS.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "역할별 전문가와 주의 마스크 적용",
+      "body_ko": "깨끗한 조건과 텍스트는 이해 경로로, 잡음 목표는 생성 경로로 보낸다. 텍스트 안에서는 미래를 가리고 시각 블록 안에서는 양방향 정보를 허용한다. 이전 블록과 목표 블록 사이의 방향도 구분해 생성 정답이 조건으로 새어 들어가지 않도록 한다. 같은 대화 포맷을 쓰면서도 과제에 맞는 정보 흐름을 유지하는 단계다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "Text and clean visual tokens use the understanding route; noisy visual tokens use the generation route.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Unified Multimodal Sequence Modeling",
+          "source": "huggingface_markdown",
+          "excerpt": "Attention is causal inside text, but bidirectional inside each visual block.",
+          "line_start": 67,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "텍스트와 픽셀 목적함수를 함께 학습",
+      "body_ko": "텍스트는 다음 답변 토큰의 예측을 학습하고 생성 경로는 깨끗한 픽셀을 예측한다. 시각 손실은 예측을 속도 표현으로 변환해 계산하며 해당 표본에 관련된 손실만 활성화한다. 잡음 수준을 별도 입력으로 주지 않아도 목표 구성과 샘플러에는 시간이 남는다. 이 구분을 이해하면 출력 값과 손실 공간을 혼동하지 않고 구현을 읽을 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Objectives",
+          "source": "huggingface_markdown",
+          "excerpt": "The head predicts clean pixels",
+          "line_start": 89,
+          "line_end": 96,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Objectives",
+          "source": "huggingface_markdown",
+          "excerpt": "Only loss terms relevant to each sample are active.",
+          "line_start": 89,
+          "line_end": 96,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "The timestep is still used to construct training targets and guide the sampling process.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "출력 경계와 품질을 별도로 점검",
+      "body_ko": "백본 출력을 선형 헤드와 배열 재배치로 픽셀로 되돌린다. 패치 경계의 공간·시간 흔적이 생기는지 실제 출력과 수치 탐침으로 확인한다. 대안 합성곱 헤드를 사용하면 주변 연결이 달라지지만 추가 학습과 비용이 필요하다. 구조가 단순하다는 이유로 아티팩트가 사라진다고 가정하지 않고 기본 모델과 대안 실험을 구분해야 한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.1.3 F3: Patch Artifacts",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM retains the default linear output heads img_linear_outproj and video_linear_outproj unless otherwise specified; this includes the released checkpoint,",
+          "line_start": 166,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.1.3 F3: Patch Artifacts",
+          "source": "huggingface_markdown",
+          "excerpt": "convolutional heads suppress the linear baseline’s grid artifacts:",
+          "line_start": 166,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "order": 4
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "0",
+      "label_ko": "원시 입력",
+      "description_ko": "이미지와 영상을 패치 또는 튜블릿으로 나눈다."
+    },
+    {
+      "node_id": "1",
+      "label_ko": "역할별 투영",
+      "description_ko": "깨끗한 조건과 잡음 목표를 나눈다."
+    },
+    {
+      "node_id": "2",
+      "label_ko": "공유 문맥",
+      "description_ko": "주의 계산과 역할별 전문가를 적용한다."
+    },
+    {
+      "node_id": "3",
+      "label_ko": "출력",
+      "description_ko": "텍스트나 깨끗한 픽셀을 예측한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "0",
+      "target_id": "1",
+      "label_ko": "다음 단계의 조건으로 전달"
+    },
+    {
+      "source_id": "1",
+      "target_id": "2",
+      "label_ko": "다음 단계의 조건으로 전달"
+    },
+    {
+      "source_id": "2",
+      "target_id": "3",
+      "label_ko": "다음 단계의 조건으로 전달"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "절제 실험과 모델 순위의 증거 강도",
+      "body_ko": "패치 크기처럼 설정을 맞춘 실험은 특정 선택의 효과를 좁혀 볼 수 있다. 반면 공개 모델의 벤치마크 표는 학습 데이터와 평가 프로토콜이 서로 다를 수 있다. 원문은 이 표만으로 구조가 더 우수하거나 수렴이 더 빠르다는 결론을 낼 수 없다고 명시한다. 생성 평가에서는 원래 프롬프트와 언어 모델이 다시 쓴 프롬프트도 구별한다. 같은 모델명 아래 다른 입력을 사용한 결과를 하나의 점수로 섞으면 비교 조건이 사라진다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "3.2 Benchmark Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Since training data differ across models, these results cannot establish which architecture is superior or which model converges faster.",
+          "line_start": 313,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.2 Benchmark Results",
+          "source": "huggingface_markdown",
+          "excerpt": "GenEval uses both the original prompts and BAGEL-long rewritten prompts",
+          "line_start": 313,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "시각 조건 학습의 회귀",
+      "reported_value": "2.37 / 2.27 / 5.41",
+      "condition_ko": "다중 과제 미세조정 뒤 두 이미지 벤치마크의 향상과 다른 하나의 하락 크기다.",
+      "meaning_ko": "이해 능력이 전부 좋아지거나 전부 나빠진 것이 아니다. 과제별 변화와 조건부 생성 능력의 상충을 함께 본다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "3.1.7 F7: Multimodal Context Conditioning",
+          "source": "huggingface_markdown",
+          "excerpt": "BLINK improves by 2.37 points and CV-Bench by 2.27, whereas SEED-I decreases by 5.41 points.",
+          "line_start": 240,
+          "line_end": 297,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "label": "밀집 영상 입력 비교",
+      "reported_value": "+0.07 / 0.22 / 0.68",
+      "condition_ko": "첫 지표는 소폭 향상, 다음 두 지표는 하락이며 나머지 하나는 변화가 없다.",
+      "meaning_ko": "더 촘촘한 시간 표본화가 이 평가 조건에서 명확한 이점을 보이지 않았다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "MVBench changes by only +0.07 points, Video-MME and LongVideoBench decrease by 0.22 and 0.68 points, respectively, and LVBench is unchanged.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "the evaluation protocols differ only for videos of at most 96 seconds with a source frame rate of at least 4 FPS.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "label": "원래 프롬프트의 이미지 생성",
+      "reported_value": "0.77",
+      "condition_ko": "GenEval 표의 원래 프롬프트 조건 종합 점수다.",
+      "meaning_ko": "다시 쓴 프롬프트 조건과 구분해야 하며 학습 데이터가 다른 모델 대비 구조적 우월성의 증거는 아니다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "3.2 Benchmark Results",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM (orig.)8B MoT 0.99 0.95 0.65 0.84 0.55 0.64 0.77",
+          "line_start": 313,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.2 Benchmark Results",
+          "source": "huggingface_markdown",
+          "excerpt": "GenEval uses both the original prompts and BAGEL-long rewritten prompts",
+          "line_start": 313,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.2 Benchmark Results",
+          "source": "huggingface_markdown",
+          "excerpt": "Since training data differ across models, these results cannot establish which architecture is superior or which model converges faster.",
+          "line_start": 313,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "통합의 범위",
+      "prior_approach_ko": "별도 인코더 특징과 잠재 압축 표현을 연결하는 구조는 시각 경계가 여러 개다.",
+      "proposed_approach_ko": "원시 픽셀 경계는 단순해지지만 이해·생성 전문가의 내부 파라미터는 나뉜다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 19,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM still uses separate understanding and generation Transformer experts with shared attention, rather than fully unified parameters.",
+          "line_start": 455,
+          "line_end": 458,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "가능성과 다음 설계 질문",
+    "body_ko": "저자는 픽셀 공간의 통합 처리를 영상까지 확장할 수 있음을 보여주고 압축률과 출력 헤드의 설계 경험을 정리한다. 완전히 하나로 합쳐진 파라미터 구조는 아니며 더 큰 패치와 긴 튜블릿이 품질을 유지할지는 미래 연구로 남긴다. 공개 벤치마크의 경쟁력은 이 접근이 가능한 선택이라는 증거지만 모든 대안보다 우수하다는 결론은 아니다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 19,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "PixelUMM still uses separate understanding and generation Transformer experts with shared attention, rather than fully unified parameters.",
+        "line_start": 455,
+        "line_end": 458,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 17,
+        "section_title": "3.2 Benchmark Results",
+        "source": "huggingface_markdown",
+        "excerpt": "Since training data differ across models, these results cannot establish which architecture is superior or which model converges faster.",
+        "line_start": 313,
+        "line_end": 442,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "단순한 경계와 쉬운 학습은 다른 말",
+    "body_ko": "외부 모듈을 제거하면 코드 경계와 데이터 경로는 단순해질 수 있다. 그러나 제거한 표현 학습의 부담이 사라지는 대신 백본과 입력 단위에 옮겨갈 수 있다. 패치를 크게 할수록 학습이 어려워지는 결과는 그 부담을 드러낸다. 구현을 평가할 때 모듈 개수뿐 아니라 학습 자원과 아티팩트 및 과제별 성능을 함께 봐야 단순화의 실제 이익을 판단할 수 있다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 9,
+        "section_title": "3.1.1 F1: Image Patch Size",
+        "source": "huggingface_markdown",
+        "excerpt": "This suggests that stronger spatial compression makes image generation harder to learn.",
+        "line_start": 138,
+        "line_end": 151,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 10,
+        "section_title": "3.1.2 F2: Video Patch Size",
+        "source": "huggingface_markdown",
+        "excerpt": "less aggressive spatiotemporal compression generally yields lower T2V loss, with p32/t1 (F2-R04) attaining the lowest loss.",
+        "line_start": 152,
+        "line_end": 165,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      },
+      {
+        "section_order": 11,
+        "section_title": "3.1.3 F3: Patch Artifacts",
+        "source": "huggingface_markdown",
+        "excerpt": "convolutional heads suppress the linear baseline’s grid artifacts:",
+        "line_start": 166,
+        "line_end": 197,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "학습 스텝을 실제 속도로 읽지 않기",
+      "body_ko": "큰 모델이 더 적은 스텝에 같은 손실에 도달해도 각 스텝의 계산량과 메모리 사용량은 더 클 수 있다. 분산 자원을 늘린 비교도 총 계산량과 실제 시간을 별도로 측정해야 한다. 원문은 수렴 스텝과 벽시계 시간을 구분한다. 서로 다른 표현 공간의 손실 크기까지 직접 비교하면 효율에 대해 이중으로 잘못 해석할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.1.5 F5: Model Size",
+          "source": "huggingface_markdown",
+          "excerpt": "These estimates from the plotted curves indicate approximately 3\\times faster convergence in training steps, rather than wall-clock time.",
+          "line_start": 206,
+          "line_end": 223,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.1.4 F4: Pixel-Space and VAE-Space Training Dynamics",
+          "source": "huggingface_markdown",
+          "excerpt": "At 10K steps, the logged VAE-space loss is about 4.3\\times the pixel-space loss. Because the losses are measured in different spaces, this numerical gap does not show that pixel-space training learns faster or produces better images.",
+          "line_start": 198,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    },
+    {
+      "title": "이해 성능과 생성 기능의 상충",
+      "body_ko": "시각 조건을 추가로 학습한 뒤 영상 이해는 개선되는 경향이 있지만 이미지 벤치마크 일부는 낮아졌다. 따라서 생성 기능을 더하면 이해 성능이 전혀 손상되지 않는다고 일반화할 수 없다. 또한 밀집 관찰의 결과는 특정 길이와 프레임률 및 대체 경로에 묶여 있으므로 빠른 움직임이 중요한 다른 과제에서 똑같을지는 확인되지 않았다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "3.1.7 F7: Multimodal Context Conditioning",
+          "source": "huggingface_markdown",
+          "excerpt": "BLINK improves by 2.37 points and CV-Bench by 2.27, whereas SEED-I decreases by 5.41 points.",
+          "line_start": 240,
+          "line_end": 297,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "the evaluation protocols differ only for videos of at most 96 seconds with a source frame rate of at least 4 FPS.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "MVBench changes by only +0.07 points, Video-MME and LongVideoBench decrease by 0.22 and 0.68 points, respectively, and LVBench is unchanged.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "인코더가 없다는 말의 정확한 범위",
+      "body_ko": "원시 픽셀을 쓴다고 픽셀 값을 아무 변환 없이 언어 모델에 넣는 것은 아니다. 이미지는 공간 패치로, 영상은 연속 프레임과 공간을 함께 묶은 튜블릿으로 나눈다. 각 묶음을 펼쳐 선형 투영으로 백본의 숨은 차원에 맞춘다. 출력은 반대 방향의 투영과 배열 재배치로 픽셀을 복원한다. 사전학습된 시각 인코더나 별도 잠재 압축기를 제거한 것이지 학습 가능한 시각 연결부까지 없앤 것은 아니다. 또한 깨끗한 시각 입력과 잡음 목표는 서로 다른 투영을 쓴다. 인터페이스가 단순하다는 주장과 모든 역할에서 동일한 파라미터를 쓴다는 주장을 구분해야 구조를 정확하게 이해할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "the only transformations between pixels and the backbone are one-layer linear projections and deterministic patchify/unpatchify operations.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "Text and clean visual tokens use the understanding route; noisy visual tokens use the generation route.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 3,
+      "section_title": "2.1 Architecture",
+      "display_title_ko": "인코더가 없다는 말의 정확한 범위"
+    },
+    {
+      "title": "문장과 시각 블록의 정보 흐름",
+      "body_ko": "텍스트는 앞 토큰만 보고 다음 토큰을 예측하지만 한 이미지 안의 패치는 서로 양방향으로 볼 수 있다. 영상의 드문 프레임들은 시간 순서의 블록을 이루고 뒤 프레임이 앞 프레임을 읽되 앞 프레임은 미래를 보지 못한다. 생성할 잡음 블록은 앞선 프롬프트와 목표 블록 전체를 볼 수 있다. 이처럼 한 대화 시퀀스에 담겨도 모든 토큰이 같은 마스크를 쓰지는 않는다. 공통 포맷은 저장과 문맥 연결을 단순하게 하지만 정보 누출을 막는 경계는 여전히 필요하다. 앞선 깨끗한 문맥이 뒤의 생성 목표를 역으로 읽지 못하게 하는 구분도 그 일부다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.2 Unified Multimodal Sequence Modeling",
+          "source": "huggingface_markdown",
+          "excerpt": "Attention is causal inside text, but bidirectional inside each visual block.",
+          "line_start": 67,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 4,
+      "section_title": "2.2 Unified Multimodal Sequence Modeling",
+      "display_title_ko": "문장과 시각 블록의 정보 흐름"
+    },
+    {
+      "title": "깨끗한 픽셀을 예측하고 속도로 채점",
+      "body_ko": "생성 헤드는 잡음을 입력받아 원래의 깨끗한 픽셀을 예측한다. 다만 손실은 그 예측을 잡음 수준에 따라 속도 표현으로 바꾸어 계산한다. 모델이 직접 내는 값과 최적화에서 비교하는 값이 다르다는 점이 중요하다. 텍스트 손실은 답변 토큰에 적용하고 시각 손실은 해당 표본에 필요한 이미지나 영상 부분에만 적용한다. 동시에 여러 과제를 다룬다는 말은 모든 입력에 모든 손실을 무조건 더한다는 뜻이 아니다. 잡음 시간을 별도 임베딩으로 주지 않는 구조라도 목표 생성과 샘플링에는 시간이 계속 쓰인다. 시간 입력 생략을 시간 개념의 완전한 제거라고 설명하면 틀린다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Objectives",
+          "source": "huggingface_markdown",
+          "excerpt": "The head predicts clean pixels",
+          "line_start": 89,
+          "line_end": 96,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Objectives",
+          "source": "huggingface_markdown",
+          "excerpt": "Only loss terms relevant to each sample are active.",
+          "line_start": 89,
+          "line_end": 96,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 3,
+          "section_title": "2.1 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "The timestep is still used to construct training targets and guide the sampling process.",
+          "line_start": 42,
+          "line_end": 66,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 5,
+      "section_title": "2.3 Objectives",
+      "display_title_ko": "깨끗한 픽셀을 예측하고 속도로 채점"
+    },
+    {
+      "title": "큰 패치가 항상 싸고 쉬운 선택은 아니다",
+      "body_ko": "패치를 크게 만들면 한 이미지의 토큰 수가 줄어 같은 시퀀스 예산에서 더 많은 이미지를 처리할 수 있다. 그러나 토큰 하나가 더 많은 픽셀 구조를 대표해야 하므로 학습 문제는 어려워질 수 있다. 본문은 더 큰 패치가 더 많은 데이터를 소비하는 이점에도 불구하고 더 높은 생성 손실을 보인다고 설명한다. 이 실험은 압축률과 학습 난이도의 상충을 보여준다. 토큰 개수만 세어서 전체 시스템 효율을 결론 내리면 필요한 학습량과 최종 품질을 놓칠 수 있다. 반대로 작은 패치가 손실을 낮췄다고 모든 장치에서 더 빠른 선택이라는 결론도 나오지 않는다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.1.1 F1: Image Patch Size",
+          "source": "huggingface_markdown",
+          "excerpt": "This suggests that stronger spatial compression makes image generation harder to learn.",
+          "line_start": 138,
+          "line_end": 151,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 9,
+      "section_title": "3.1.1 F1: Image Patch Size",
+      "display_title_ko": "큰 패치가 항상 싸고 쉬운 선택은 아니다"
+    },
+    {
+      "title": "영상에서는 공간과 시간 압축을 함께 고른다",
+      "body_ko": "영상 토큰은 공간 면적뿐 아니라 몇 개의 프레임을 한꺼번에 묶을지도 결정한다. 따라서 같은 토큰 수라도 공간을 더 많이 압축했는지 시간을 더 많이 압축했는지에 따라 정보가 달라진다. 실험에서는 덜 공격적인 압축이 대체로 낮은 영상 생성 손실을 보였다. 하지만 최종 설정은 실험에서 손실이 가장 낮았던 구성과 같지 않다. 저자들은 다른 영상 표현의 관례와 맞추는 선택을 했다고 설명한다. 최적 손실 설정, 최종 공개 설정과 설계상의 호환성을 구별해서 읽어야 한다. 한 가지 절제 실험의 승자를 곧바로 최종 모델의 구성으로 옮기면 재현 내용이 틀어질 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.1.2 F2: Video Patch Size",
+          "source": "huggingface_markdown",
+          "excerpt": "less aggressive spatiotemporal compression generally yields lower T2V loss, with p32/t1 (F2-R04) attaining the lowest loss.",
+          "line_start": 152,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.1.2 F2: Video Patch Size",
+          "source": "huggingface_markdown",
+          "excerpt": "For the final model, however, we adopt p16/t4 (F2-R03)",
+          "line_start": 152,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 10,
+      "section_title": "3.1.2 F2: Video Patch Size",
+      "display_title_ko": "영상에서는 공간과 시간 압축을 함께 고른다"
+    },
+    {
+      "title": "격자 흔적과 출력 헤드의 대가",
+      "body_ko": "패치를 독립적으로 선형 복원하면 평평한 하늘이나 벽에 패치 경계와 맞물린 밝기 차이가 보일 수 있다. 시간 튜블릿 경계에서도 인접 프레임의 변화가 두드러질 수 있다. 합성곱 출력 헤드는 주변 정보를 섞어 이런 흔적을 줄이지만 계산 비용과 학습 특성이 달라진다. 본문은 대안 헤드의 비교 실험을 제시하면서도 기본 공개 모델은 선형 출력이라고 명확히 구분한다. 따라서 개선 실험의 그림을 공개 체크포인트의 보장된 품질로 소개해서는 안 된다. 경계가 가장 매끈한 출력이 오히려 흐리거나 손실이 높을 수 있다는 점도 아티팩트 지표 하나만으로 품질을 정할 수 없음을 보여준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.1.3 F3: Patch Artifacts",
+          "source": "huggingface_markdown",
+          "excerpt": "convolutional heads suppress the linear baseline’s grid artifacts:",
+          "line_start": 166,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.1.3 F3: Patch Artifacts",
+          "source": "huggingface_markdown",
+          "excerpt": "PixelUMM retains the default linear output heads img_linear_outproj and video_linear_outproj unless otherwise specified; this includes the released checkpoint,",
+          "line_start": 166,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 11,
+      "section_title": "3.1.3 F3: Patch Artifacts",
+      "display_title_ko": "격자 흔적과 출력 헤드의 대가"
+    },
+    {
+      "title": "다른 좌표계의 손실은 서로 다른 자다",
+      "body_ko": "픽셀 공간의 오차와 잠재 공간의 오차는 서로 다른 표현에서 계산한다. 동일한 숫자라고 동일한 시각적 차이를 뜻하지 않으며 크기의 배율도 표현의 스케일에 영향을 받는다. 저자들은 잠재 공간 손실이 더 크다는 관찰을 픽셀 모델이 더 빨리 배우거나 더 좋은 이미지를 만든다는 결론으로 사용하지 말라고 명시한다. 기울기 크기도 함께 보지만 이것 역시 최종 품질을 대체하지 않는다. 효율 주장을 평가할 때는 같은 목표와 평가 기준 및 자원 예산이 맞는지 확인해야 한다. 논문 스스로 설정한 이 해석 경계가 과장된 요약을 막는 중요한 부분이다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.1.4 F4: Pixel-Space and VAE-Space Training Dynamics",
+          "source": "huggingface_markdown",
+          "excerpt": "At 10K steps, the logged VAE-space loss is about 4.3\\times the pixel-space loss. Because the losses are measured in different spaces, this numerical gap does not show that pixel-space training learns faster or produces better images.",
+          "line_start": 198,
+          "line_end": 205,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 12,
+      "section_title": "3.1.4 F4: Pixel-Space and VAE-Space Training Dynamics",
+      "display_title_ko": "다른 좌표계의 손실은 서로 다른 자다"
+    },
+    {
+      "title": "촘촘한 영상 관찰의 이점은 조건부다",
+      "body_ko": "밀집 모드는 프레임을 더 자주 뽑아 튜블릿으로 묶고 희소 모드는 개별 프레임을 처리한다. 그러나 모든 영상에서 두 경로가 다르게 동작하는 것은 아니다. 길거나 원본 프레임률이 낮은 입력에서는 동일하거나 비슷한 대체 경로를 쓴다. 보고된 비교에서는 밀집 입력의 일관된 개선이 없었다. 이것이 움직임 정보가 언제나 쓸모없다는 뜻은 아니다. 시간 압축과 표본화 조건 및 평가 과제 아래에서 얻은 결과다. 더 많은 원본 프레임을 넣는 것과 모델이 더 많은 유효 시간 정보를 이용하는 것은 다른 문제라는 교훈으로 읽을 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "MVBench changes by only +0.07 points, Video-MME and LongVideoBench decrease by 0.22 and 0.68 points, respectively, and LVBench is unchanged.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 16,
+          "section_title": "3.1.8 F8: Video Understanding Interfaces",
+          "source": "huggingface_markdown",
+          "excerpt": "the evaluation protocols differ only for videos of at most 96 seconds with a source frame rate of at least 4 FPS.",
+          "line_start": 298,
+          "line_end": 312,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "section_order": 16,
+      "section_title": "3.1.8 F8: Video Understanding Interfaces",
+      "display_title_ko": "촘촘한 영상 관찰의 이점은 조건부다"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "출력 헤드",
+      "explanation_ko": "백본의 내부 표현을 최종 예측 공간으로 바꾸는 마지막 부분이다. 픽셀 복원의 경우 주변 위치를 섞는 방식이 경계 흔적과 계산량에 영향을 준다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "조건부 생성",
+      "explanation_ko": "텍스트나 이미지 같은 이미 주어진 정보를 참고해 새 출력을 만드는 과정이다. 조건으로 주는 깨끗한 정보와 생성해야 할 잡음 목표는 구별된다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "term": "손실 공간",
+      "explanation_ko": "예측과 정답의 차이를 계산하는 좌표계다. 픽셀과 잠재 특징은 단위와 스케일이 다르므로 오차 숫자만으로 품질을 직접 비교하기 어렵다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "시간 임베딩이 없으면 샘플링 시간도 사라지는가?",
+      "answer_ko": "아니다. 원문은 학습 목표 구성과 생성 과정에 시간 변수를 계속 사용한다고 명시한다."
+    },
+    {
+      "question_ko": "합성곱 헤드 개선은 공개 모델의 기본 동작인가?",
+      "answer_ko": "아니다. 별도 실험이며 기본 공개 체크포인트는 선형 출력 헤드를 유지한다."
+    },
+    {
+      "question_ko": "밀집 영상 입력이 항상 더 좋은가?",
+      "answer_ko": "이 논문의 비교에서는 일관된 이점이 없었다. 표본화와 압축 및 평가 조건을 함께 확인해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "slug": "raw-pixel-multimodal-interface",
+      "name": "Raw-pixel multimodal interface",
+      "reason_ko": "픽셀을 어떤 단위로 나누고 어떤 역할로 전달하는지 알면 인코더 제거와 파라미터 통합의 차이가 분명해진다."
+    }
+  ],
+  "related_papers": [],
+  "unverified": [
+    "모델 학습과 벤치마크는 독립 재현하지 않았다.",
+    "서로 다른 표현 공간의 손실 크기는 직접적인 품질 순위가 아니다.",
+    "합성곱 출력 헤드 실험과 기본 공개 체크포인트를 구분한다."
+  ]
+}

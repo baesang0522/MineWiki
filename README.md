@@ -14,6 +14,31 @@
 주간 보고서, 위키, 뉴스를 발행하거나 HTML을 갱신하면 홈의 검색 목록도 함께 갱신된다.
 기존 카탈로그와 발행된 HTML에서 홈만 다시 만들 때는 `uv run --locked paper-review --build-home`을 실행한다.
 
+## 영구 데이터로 재생성
+
+깨끗한 체크아웃에서 `uv run --locked paper-review --build-from-data`를 실행하면
+`data/manifest.json`의 SHA-256을 확인한 뒤 통합 홈과 검색, 주간 표지와 논문 상세,
+뉴스 및 개념 위키를 기존 URL에 생성한다. 실행에는 `data/`, 설정, 코드와 템플릿이 필요하다.
+원문 캐시, 과거 HTML, 실행 기록이나 네트워크는 필요 없다.
+
+기존 주간·뉴스 발행이 끝나면 `uv run --locked paper-review --migrate-data`로 발행본을 갱신한다.
+같은 입력은 같은 manifest를 만들고 바뀐 파일만 반영한다. 이전 경로와 실행 이력은 보존한다.
+원문 세트가 없는 논문 ID는 manifest의 `unavailable_documents`에서 확인할 수 있다.
+
+| 레코드와 안정 ID | 기존 입력 | 영구 데이터와 파생 필드 |
+| --- | --- | --- |
+| 논문 · stable ID, DOI, arXiv ID | `catalog/papers/<slug>.json`, `analysis/<slug>/`, `cache/documents/<slug>/` | `data/papers/<slug>/`에 카드, 배치별 근거, 분석, 개념 보강, 상세 가이드를 원래 바이트로 보존한다. 확보한 원문·manifest·정규화 문서는 같은 폴더의 `document/`에 둔다. slug는 기존 stable ID에서 계산한다. |
+| 발행 목록 · 기존 상세 URL | `catalog/processed_items.json` | `data/processed_items.json`에 처리 주차, 서지 정보와 상세 URL을 보존한다. 검색어·출처 필터·최근 항목은 빌드 시 계산한다. |
+| 개념과 관계 · slug, 방향 있는 endpoint와 관계 타입 | `catalog/{concepts,relations}.json` | `data/{concepts,relations}.json`에 별칭, 설명, 근거, 검증 상태를 보존한다. 개념 페이지와 연구 맵은 파생물이다. |
+| 뉴스 · 기존 ID와 앵커 | `catalog/news.json`, `analysis/news/`, 주차별 `news.json` | `data/news.json`, `data/news/`, `data/weeks/<week>/news.json`에 레코드, 원문 스냅샷과 발췌 근거를 보존한다. |
+| 주간 발행 · ISO 주차 | `analysis/weeks/<week>/`, 완료 기록, 기존 표지 | `data/weeks/<week>/`에 종합·관계 판단과 `publication.json`을 둔다. 주차 범위, 선정 순서, 출처, 추출 경고로 표지를 다시 그린다. 새 발행은 이 입력을 직접 기록한다. |
+
+상세 가이드가 참조하는 개념 버전만 `data/snapshots/<sha256>.json`에 한 번씩 보존한다.
+원래 JSON의 공백과 개행도 해시에 포함된다. 이전 카탈로그를 갱신해도 잠긴 버전은 유지한다.
+W38 가이드 5편의 스냅샷은 후속 스냅샷 `40c364e0…`에서 나중에 추가된
+`confidence-calibration`과 `output-schema-constraints`를 제외해 복구했다.
+복구 바이트의 SHA-256은 가이드에 기록된 `c3cd25e07276fa2262d0034750988875206814db779eb3623269aae82d06c8c0`와 일치한다.
+
 ## 준비와 실행
 
 Python 3.13은 `.python-version`에 고정되어 있고 의존성과 잠금 파일은 `uv`로 관리한다.

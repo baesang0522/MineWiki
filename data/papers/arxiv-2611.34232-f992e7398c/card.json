@@ -1,0 +1,224 @@
+{
+  "stable_id": "arxiv:2611.34232",
+  "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+  "problem": "교차 플랫폼 장기 작업의 실제 완료 검증",
+  "method": "플랫폼 초기화와 영속 상태 평가",
+  "components": [
+    "final-state evaluator"
+  ],
+  "datasets": [
+    "OS-Omni v1"
+  ],
+  "metrics": [
+    "Macro-Avg. success rate",
+    "Micro-Avg. success rate"
+  ],
+  "conclusions": [
+    "평균 방식과 플랫폼별 결과를 함께 보고해야 한다."
+  ],
+  "limitations": [
+    "교차 기기 표본 수가 작다."
+  ],
+  "concept_ids": [
+    "versioned-cross-platform-final-state-evaluation"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "2307.13854",
+    "2312.13108",
+    "2401.16158",
+    "2403.07718",
+    "2405.14573",
+    "2408.00203",
+    "2409.08264",
+    "2410.08164",
+    "2502.08047",
+    "2505.19897",
+    "2506.04135",
+    "2507.19132",
+    "2507.19478",
+    "2508.09123",
+    "2509.15221",
+    "2510.24411",
+    "2604.15093",
+    "2607.28609",
+    "2610.14157",
+    "2610.40578"
+  ],
+  "evidence_locations": [
+    "2.1 Task Definition (447-452)",
+    "2.2.1 Environment Initialization (457-462)",
+    "3.6 Data Statistics (521-532)",
+    "4.2 Main Results (561-566)",
+    "4.3 Analysis (567-574)"
+  ],
+  "published_date": "2026-11-25",
+  "doi": null,
+  "arxiv_id": "2611.34232",
+  "tasks": [
+    "computer-use workflows"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2611.34232-f992e7398c/paper-analysis.json",
+  "html_path": "reports/2026-W48/papers/arxiv-2611.34232-f992e7398c.html",
+  "source_analysis_sha256": "39aeb034d3b1113fc3aa9335b26863bad123157a2caf8bab81010737fe13821c",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "실행 환경 및 벤치마크",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Task Definition",
+        "source": "huggingface_markdown",
+        "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Task Definition",
+        "source": "huggingface_markdown",
+        "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 19,
+        "section_title": "3.6 Data Statistics",
+        "source": "huggingface_markdown",
+        "excerpt": "OS-Omni v1 contains 300 tasks: 48 tasks on each of the six platforms (16% each) and 12 cross-device workflows (4%).",
+        "line_start": 521,
+        "line_end": 532,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 23,
+        "section_title": "4.2 Main Results",
+        "source": "huggingface_markdown",
+        "excerpt": "68.5%, 8.8 points below the 77.3% human average",
+        "line_start": 561,
+        "line_end": 566,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 23,
+        "section_title": "4.2 Main Results",
+        "source": "huggingface_markdown",
+        "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+        "line_start": 561,
+        "line_end": 566,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 23,
+        "section_title": "4.2 Main Results",
+        "source": "huggingface_markdown",
+        "excerpt": "Under Micro-Avg., which weights every task equally, GPT-6-Astra and Claude Opus 5.5 are nearly tied (67.0% and 66.7%, i.e., 201 and 200 solved tasks): the Macro-Avg. gives the 12 cross-platform workflows, where Claude Opus 5.5 solves three more tasks, the same weight as each 48-task platform.",
+        "line_start": 561,
+        "line_end": 566,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 24,
+        "section_title": "4.3 Analysis",
+        "source": "huggingface_markdown",
+        "excerpt": "Because the split contains only 12 workflows, each task changes the success rate by 8.3 points, so these differences should be read with caution.",
+        "line_start": 567,
+        "line_end": 574,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 5,
+        "section_title": "2.1 Task Definition",
+        "source": "huggingface_markdown",
+        "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 7,
+        "section_title": "2.2.1 Environment Initialization",
+        "source": "huggingface_markdown",
+        "excerpt": "OS-Omni first restores a platform baseline, then materializes task-specific data, and finally arranges the applications that the agent will observe.",
+        "line_start": 457,
+        "line_end": 462,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.1 Task Definition",
+        "source": "huggingface_markdown",
+        "excerpt": "We adopt a final-state evaluation protocol, where task success depends solely on the terminal environment state:",
+        "line_start": 447,
+        "line_end": 452,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 19,
+        "section_title": "3.6 Data Statistics",
+        "source": "huggingface_markdown",
+        "excerpt": "OS-Omni v1 contains 300 tasks: 48 tasks on each of the six platforms (16% each) and 12 cross-device workflows (4%).",
+        "line_start": 521,
+        "line_end": 532,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "해당 원문 구간의 직접 진술과 위치를 확인했다."
+      }
+    ]
+  }
+}

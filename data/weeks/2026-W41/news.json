@@ -1,0 +1,250 @@
+{
+  "schema_version": "news-v1",
+  "generated_by": "codex-session",
+  "reference_week": "2026-W41",
+  "search_summary_ko": "2026-10-05~10-11의 모델·학습·추론·에이전트·비전·오디오·로보틱스를 날짜 포함 일반 검색과 공식 발표 검색으로 조사했다. Clef-omni의 공식 공개일과 모델 카드 및 MLX 커뮤니티 포트를 대조해 1건 선정했다. Reka Rho-1과 Agent Lightning 1.0도 후보로 확인했지만 이번 해설은 구체적 공개 가중치·선택지 인터페이스를 확인한 Clef-omni에 집중했다. 로보틱스 투자·행사와 동일 홍보 재전재는 제외했다. HN의 Clef-omni 검색에서 독립 토론을 확보하지 못했고 외부 두 도메인의 관심 신호는 확인하지 못했다. 검색은 전수조사가 아니며 검색 노출 순서를 인기 순위로 사용하지 않았다. 기존 Jev·Holo4 뉴스와 선정 논문들의 동일 발표 중복을 확인했다.",
+  "items": [
+    {
+      "event_key": "cloudflare-clef-omni-2026-10-09",
+      "title": "Clef-omni: 여러 입력을 선택지 확률로 연결하는 결정 모델",
+      "announcement_url": "https://blog.cloudflare.com/clef-faster-cheaper-multimodal",
+      "published_date": "2026-10-09",
+      "label": "noteworthy",
+      "selection_reason_ko": "정해진 선택지 점수를 반환하는 인터페이스와 공개 가중치·로더가 있어 학습 가치가 높다. MLX 커뮤니티 포트는 실제 외부 활용 신호지만 독립 성능 평가나 폭넓은 인기는 확인하지 못했다.",
+      "attention_source_ids": [
+        "clef-mlx"
+      ],
+      "sources": [
+        {
+          "id": "clef-blog",
+          "title": "Introducing Clef-omni with full multimodality, plus a faster Clef and a cheaper Clef-flash | Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/clef-faster-cheaper-multimodal",
+          "kind": "official",
+          "retrieved_at": "2026-10-12T01:18:05.077786Z",
+          "snapshot_path": "analysis/news/2026-W41/clef-blog.txt",
+          "sha256": "3c649005eea21484d82e0ab041e2fad4e4dfbe5942e686dad647bcb4b8d83ace"
+        },
+        {
+          "id": "clef-model",
+          "title": "Cloudflare/clef-omni · Hugging Face",
+          "url": "https://huggingface.co/Cloudflare/clef-omni",
+          "kind": "official",
+          "retrieved_at": "2026-10-12T01:18:05.703970Z",
+          "snapshot_path": "analysis/news/2026-W41/clef-model.txt",
+          "sha256": "9f21ac16ae29db419b70dbb685286c985a84e667bbb9680b1e353d9cef0cf909"
+        },
+        {
+          "id": "clef-mlx",
+          "title": "mlx-community/clef-omni-4bit · Hugging Face",
+          "url": "https://huggingface.co/mlx-community/clef-omni-4bit",
+          "kind": "community",
+          "retrieved_at": "2026-10-12T01:18:06.091622Z",
+          "snapshot_path": "analysis/news/2026-W41/clef-mlx.txt",
+          "sha256": "628be653d64ac7c61b2741b7e0d80d5126047fc6273f3b3feac85cce9d2eba71"
+        }
+      ],
+      "sections": [
+        {
+          "key": "announcement",
+          "title": "무엇이 나왔나",
+          "blocks": [
+            {
+              "title": "입력 종류를 넓힌 결정 모델",
+              "body_ko": "Cloudflare는 2026년 10월 9일 Clef-omni를 공개했다. 결정 모델은 입력 상황을 읽고 미리 정한 선택지에 점수를 주는 방식이다. 이번 발표는 오디오와 영상을 포함한 입력을 같은 결정 흐름에 연결한다. 공식 블로그의 공개일로 이번 완료 주차에 포함했고, 이전 Jev 소개와 별개의 후속 모델 발표로 처리했다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "clef-blog",
+                  "excerpt": "October 9, 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "background",
+          "title": "핵심 개념의 배경",
+          "blocks": [
+            {
+              "title": "출력 스키마와 업무 판단",
+              "body_ko": "스키마는 결과에 허용하는 필드와 값의 약속이다. 배송 문의를 배송·결제·기타 중 하나로 분류하면 후속 프로그램이 결과를 다루기 쉽다. 그러나 선택지 형식이 맞아도 의미가 틀릴 수 있다. 따라서 형식 검사와 내용 검증 및 실제 실행 권한을 구분해야 한다. 이는 특정 모델의 성능 측정이 아닌 일반 배경 설명이다.",
+              "provenance": "background",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "mechanism",
+          "title": "어떻게 동작하나",
+          "blocks": [
+            {
+              "title": "백본의 표현에서 선택지 점수로",
+              "body_ko": "공식 모델 카드는 Qwen3-Omni 계열 백본의 표현을 공동 스키마 헤드가 읽고 질문별 허용 선택지의 점수를 만든다고 설명한다. 질문별 소프트맥스로 확률을 얻으며 자유로운 답변 문장을 생성해 파싱하는 인터페이스와 구분된다. 예를 들어 상황과 질문 목록을 주면 선택지별 값을 후속 정책에서 사용할 수 있다. 공개 설명 밖의 학습 자료 구성은 추정하지 않는다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "clef-model",
+                  "excerpt": "one logit per allowed option for each question."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comparison",
+          "title": "기존과 무엇이 다른가",
+          "blocks": [
+            {
+              "title": "생성문 대신 명시적 선택지",
+              "body_ko": "학습 관점에서 비교할 축은 대화의 유창함보다 선택지의 완전성과 판단 오류다. 출력 형식이 고정되면 프로그램 연결은 쉬워지지만 미리 정의하지 않은 답이 필요한 업무에는 제약이 된다. 배송·결제만 두고 반품 문의를 넣는 가상 예시처럼, 선택지 설계가 부실하면 모델이 형식을 잘 지켜도 업무적으로 잘못된 결정이 나올 수 있다.",
+              "provenance": "interpretation",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "evaluation",
+          "title": "공개 평가와 읽는 법",
+          "blocks": [
+            {
+              "title": "회사 내부 평가를 독립 검증과 구별",
+              "body_ko": "공식 모델 카드에는 Decision Index 내부 실행과 업무 흐름별 평가가 실려 있다. 표의 지표에는 정확도와 순위 품질 및 확률 오차 등 서로 다른 기준이 포함되므로 숫자를 한 종류의 성공률로 합치지 않는다. 공개 가중치와 로더가 있어 검사 출발점은 확보되지만 이번 작업은 모델을 실행하지 않았다. 회사 표를 독립 재현 결과로 표시하지 않는다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "clef-model",
+                  "excerpt": "Per-benchmark results from our internal run"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "applications",
+          "title": "어디에 쓸 수 있나",
+          "blocks": [
+            {
+              "title": "자동 처리와 검토의 분기",
+              "body_ko": "가상 고객지원 흐름에서는 문의와 첨부 이미지를 입력하고 부서와 긴급도 및 사람 검토 여부를 질문으로 만들 수 있다. 이후 코드가 결과를 읽고 티켓을 분류한다. 낮은 확률이나 충돌하는 답은 검토로 보내는 정책을 둘 수 있으나 확률값만으로 안전이 보장되지는 않는다. 이 예시는 기능을 이해하기 위한 설계 예이며 측정된 고객 사례가 아니다.",
+              "provenance": "example",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "limitations",
+          "title": "공개 범위와 남은 한계",
+          "blocks": [
+            {
+              "title": "가중치 공개가 곧 배포 검증은 아니다",
+              "body_ko": "공식 저장소는 가중치와 공동 스키마 헤드 및 로딩 코드를 제공하고 Apache-2.0 라이선스를 명시한다. 공식 블로그에는 API 호출 형태도 소개된다. 실제 서비스의 지연과 비용 및 특정 입력에서의 정확성은 배포 조건에 맞춰 확인해야 한다. 코드가 공개됐다는 사실만으로 모든 데이터 분포의 확률 보정이나 운영 신뢰성이 검증된 것은 아니다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "clef-model",
+                  "excerpt": "Released under the Apache-2.0 license,"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "interpretation",
+          "title": "이번 주 해석",
+          "blocks": [
+            {
+              "title": "재사용할 것은 판단 계약과 검증 절차",
+              "body_ko": "이 발표에서 배울 부분은 여러 종류의 관찰을 명시적 결정 계약으로 연결한다는 설계다. 선택지 확률을 업무 정책에 쓰려면 정답 빈도와의 일치도도 별도로 평가해야 한다. 커뮤니티의 MLX 포트는 외부 활용 관심의 신호지만 독립적인 성능 검증이나 폭넓은 인기의 증거로는 부족하다. 그래서 주목할 기술로만 분류하고 과장된 순위는 만들지 않는다.",
+              "provenance": "interpretation",
+              "evidence": [
+                {
+                  "source_id": "clef-mlx",
+                  "excerpt": "converted to MLX (4-bit) for Apple Silicon."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "canonical_name": "Output schema constraints",
+          "aliases": [
+            "출력 스키마 제약"
+          ],
+          "tags": [
+            "automation",
+            "structured-output"
+          ],
+          "content": {
+            "overview_ko": "출력 스키마는 결과가 따라야 할 자료형, 필드, 허용 값의 약속입니다. 예를 들어 category 필드는 결제·배송·기타 중 하나라는 규칙을 정합니다.",
+            "why_needed_ko": "프로그램은 자유로운 문장보다 명확한 필드와 값을 다루기 쉽습니다. 입력을 해석하는 모델과 실제 동작을 실행하는 코드 사이의 계약이 됩니다.",
+            "core_idea_ko": "형식적으로 유효한 출력의 범위를 제한하거나 검사합니다. 이 계약은 값이 업무적으로 옳다는 보증과는 다릅니다.",
+            "steps_ko": [
+              "허용할 필드와 선택지를 정한다.",
+              "모델 출력이 그 약속을 지키는지 검사한다.",
+              "의미적 정확성과 실행 권한은 별도로 확인한다."
+            ],
+            "formula_or_procedure_ko": "형식 검사 통과 → 의미 검증 → 권한·정책 검사 → 실행 또는 보류. 형식 검사 하나가 나머지 단계를 대신하지 않습니다.",
+            "example_ko": "배송 문의에 category=결제를 반환했다면 자료형은 맞지만 분류는 틀렸습니다. 이는 형식 오류와 판단 오류를 분리해야 하는 이유입니다.",
+            "advantages_ko": [
+              "후속 코드가 결과를 일관된 방식으로 다룰 수 있습니다."
+            ],
+            "limitations_ko": [
+              "선택지 자체가 부족하거나 의미 판단이 틀리는 문제는 남습니다."
+            ],
+            "changed_components_ko": [],
+            "unchanged_components_ko": [],
+            "uncertainty_ko": "일반 배경 설명입니다. Jev 내부 구현이나 모든 입력에서의 성능을 독립 확인하지 않았습니다."
+          },
+          "explanation": {
+            "title": "Clef-omni를 읽는 개념 연결",
+            "body_ko": "이번 발표를 읽을 때 출력 스키마는 질문마다 허용하는 선택지의 계약으로 이해할 수 있다. 일반적인 형식 유효성과 의미 정확성을 나누는 기존 개념을 재사용한다. 새 모델이 등장해도 선택지를 빠뜨리거나 업무 규칙을 잘못 설정한 오류가 사라지는 것은 아니므로 모델 응답 이후의 검증 책임이 남는다.",
+            "provenance": "background",
+            "evidence": []
+          }
+        },
+        {
+          "canonical_name": "Confidence calibration",
+          "aliases": [
+            "신뢰도 보정",
+            "확률 보정"
+          ],
+          "tags": [
+            "evaluation",
+            "uncertainty"
+          ],
+          "content": {
+            "overview_ko": "확률 보정은 모델이 제시한 확률과 실제 정답 빈도가 얼마나 맞는지 살피는 개념입니다. 높은 확률을 자주 말하는 것 자체가 좋은 보정은 아닙니다.",
+            "why_needed_ko": "확률을 기준으로 자동 처리와 사람 검토를 나누려면 그 숫자를 어느 정도 믿을 수 있어야 합니다.",
+            "core_idea_ko": "정답 확률을 80%라고 제시한 사례들을 많이 모았을 때 실제로 약 80%가 맞는지 봅니다. 특정 사례 하나가 반드시 맞는다는 뜻은 아닙니다.",
+            "steps_ko": [
+              "학습에 쓰지 않은 평가 사례와 정답을 준비한다.",
+              "예측 확률이 비슷한 사례를 모은다.",
+              "그 집단의 평균 확률과 실제 정확도를 비교한다."
+            ],
+            "formula_or_procedure_ko": "예측 확률이 p 근처인 집단의 관측 정확도가 p 근처인지 확인합니다. 표본 수가 적으면 차이가 우연인지 구별하기 어렵습니다.",
+            "example_ko": "확률 0.8인 사례가 100개일 때 80개 정답은 개념을 설명하는 가상 예입니다. 실제 제품의 측정값이 아니며 이 한 집단만으로 전체 보정을 판단할 수도 없습니다.",
+            "advantages_ko": [
+              "확률에 따른 보류·재검토 정책을 설계하는 데 도움이 됩니다."
+            ],
+            "limitations_ko": [
+              "업무 분포가 바뀌면 보정도 다시 확인해야 합니다.",
+              "확률 보정이 좋다는 것과 분류 정확도가 높다는 것은 다른 성질입니다."
+            ],
+            "changed_components_ko": [],
+            "unchanged_components_ko": [],
+            "uncertainty_ko": "일반 학습용 설명입니다. 이번 작업은 Jev의 확률 보정을 측정하거나 검증하지 않았습니다."
+          },
+          "explanation": {
+            "title": "Clef-omni를 읽는 개념 연결",
+            "body_ko": "선택지 확률을 자동 처리 기준으로 쓰려면 예측 확률과 실제 정답 빈도의 관계를 검사해야 한다. 높은 점수를 냈다는 사실과 정확히 맞혔다는 사실은 다르다. 이 발표의 회사 평가만으로 모든 업무 분포의 보정을 보증할 수 없으며 도입하는 조직의 별도 평가 사례로 검토해야 한다.",
+            "provenance": "background",
+            "evidence": []
+          }
+        }
+      ],
+      "related_paper_ids": []
+    }
+  ]
+}

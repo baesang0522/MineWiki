@@ -15,6 +15,7 @@ from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
 from paper_review.rendering.refresh import build_home, refresh_html
 from paper_review.storage.json_store import StorageError
+from paper_review.storage.publication import migrate_data
 from paper_review.weekly_pipeline import (
     ACTION_REQUIRED_EXIT_CODE,
     ActionRequiredError,
@@ -60,6 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
         prog="paper-review", description="개인용 LLM Research Radar와 Concept Wiki"
     )
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--migrate-data", action="store_true", help="발행 자료와 근거를 data/에 보존")
+    mode.add_argument(
+        "--build-from-data", action="store_true", help="data/에서 발행 위키 전체 재생성"
+    )
     mode.add_argument("--build-home", action="store_true", help="통합 홈과 검색 목록만 갱신")
     mode.add_argument("--dry-run", action="store_true", help="fixture만으로 Phase 0 흐름 실행")
     mode.add_argument(
@@ -104,6 +109,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.build_home:
             build_home(root, settings)
             print(f"통합 홈을 갱신했습니다: {root / 'index.html'}")
+            return 0
+        if args.migrate_data:
+            manifest = migrate_data(root, settings)
+            print(f"발행 파일 {len(manifest.files)}개를 보존했습니다.")
+            if manifest.unavailable_documents:
+                print(
+                    f"백업 복구가 필요한 원문: {len(manifest.unavailable_documents)}편",
+                    file=sys.stderr,
+                )
+            return 0
+        if args.build_from_data:
+            count = refresh_html(root, settings, from_data=True)
+            print(f"영구 데이터에서 HTML/CSS {count}개를 생성했습니다.")
             return 0
         if args.refresh_html:
             print(f"기존 HTML/CSS {refresh_html(root, settings)}개를 갱신했습니다.")

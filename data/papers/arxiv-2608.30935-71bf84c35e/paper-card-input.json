@@ -1,0 +1,388 @@
+{
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2608.30935",
+  "analysis_sha256": "d653f661a37d9f6d19869dc466e7de4d0a5066ab30c0f9be04168c446543c45c",
+  "problem": {
+    "value": "다양한 내비게이션 과제의 공간 의도를 하나의 시각언어 모델과 공통 행동 표현으로 연결하는 문제",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "I Introduction",
+        "source": "arxiv_html",
+        "excerpt": "I Introduction Embodied navigation is the capability that enables an agent to move through the physical world and reach a location appropriate for accomplishing a given goal. It encompasses a range of goal-directed behaviors, including following natural-language instructions, searching for specified objects or places, and tracking moving targets [ 4 , 84 , 67 ] . Across these tasks, the agent must ground linguistic or visual goals in its observations, maintain spatial and temporal context, and translate multimodal understanding into executable actions. A general navigation model should therefore transfer not only across environments, but also across tasks and robot embodiments. Most existing systems, however, are optimized for a single task or benchmark and rely on specialized components such as waypoint predictors, topological maps, or action heads [ 36 , 1 , 70 , 67 ] . This fragmentation limits open-vocabulary transfer, hinders the reuse of learned reasoning across platforms, and isolates embodied navigation from the scaling benefits of modern vision-language models (VLMs). Modern",
+        "line_start": 305,
+        "line_end": 323,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 7,
+        "section_title": "III-A Architecture Overview",
+        "source": "arxiv_html",
+        "excerpt": "III-A Architecture Overview LightNav-0 formulates heterogeneous embodied navigation tasks as conditional token generation. At decision step t t , the model receives a natural-language instruction ℐ \\mathcal{I} and an egocentric RGB history 𝒪 1 : t = { 𝐨 1 , … , 𝐨 t } \\mathcal{O}_{1:t}=\\{\\mathbf{o}_{1},\\ldots,\\mathbf{o}_{t}\\} . It generates a dual-channel pointing prefix followed by a short-horizon action sequence. The decoded action is a trajectory of 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints, which provides a common geometric interface to the low-level controllers of different robot embodiments. Task semantics are specified entirely by the instruction and supervision format; we introduce no task-identification token. Fig. 3 : Automatic dual-channel pointing annotation. The affordance channel indicates a feasible local direction or free-space waypoint, whereas the object channel localizes the task goal, either a target object or a goal location. We instantiate LightNav-0 from Qwen3-VL-4B-Instruct [ 5 ] , whose backbone comprises a native-resolution vision transformer and a 36-lay",
+        "line_start": 470,
+        "line_end": 485,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "method": {
+    "value": "시간 이력 압축과 이중 채널 가리키기 및 계층적 잔차 양자화 궤적을 원래 언어 모델 출력으로 결합한다.",
+    "evidence": [
+      {
+        "section_order": 6,
+        "section_title": "III Model Architecture",
+        "source": "arxiv_html",
+        "excerpt": "III Model Architecture Fig. 2 : Overview of LightNav-0 . A compact pretrained VLM consumes a temporally compressed egocentric RGB history and a natural-language goal. It first emits pointing as an explicit spatial reasoning trace, followed by three residual vector-quantized (RVQ) action tokens. The action tokens decode to 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints and are executed by an embodiment-specific low-level controller. The same backbone, token interface, and objective are used for all navigation tasks.",
+        "line_start": 464,
+        "line_end": 469,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 8,
+        "section_title": "III-B Temporally Aware Visual History Compression",
+        "source": "arxiv_html",
+        "excerpt": "III-B Temporally Aware Visual History Compression Navigation requires both recent geometric detail and long-horizon context, but encoding every historical frame at native resolution causes the visual-token count to grow without bound. We therefore compress history according to temporal recency. The design follows the qualitative form of the Ebbinghaus forgetting curve [ 21 ] : recent observations receive a higher sampling rate and finer spatial resolution, whereas older observations are sampled less frequently and pooled more aggressively. For a historical frame acquired at time t i t_{i} , we define its age as Δ ​ T i = t − t i \\Delta T_{i}=t-t_{i} . Its sampling rate decays exponentially, f s ​ ( i ) = f s max ​ exp ⁡ ( − Δ ​ T i τ s ) f_{s}(i)=f_{s}^{\\max}\\exp\\!\\left(-\\frac{\\Delta T_{i}}{\\tau_{s}}\\right) (1) where f s max f_{s}^{\\max} is the maximum sampling rate and τ s \\tau_{s} controls the temporal decay. The selected frames are encoded independently by the native-resolution vision transformer. Given the resulting patch grid 𝐕 i \\mathbf{V}_{i} , we set the spatial pooling strid",
+        "line_start": 486,
+        "line_end": 518,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 9,
+        "section_title": "III-C Dual-Channel Pointing as Latent Spatial Reasoning",
+        "source": "arxiv_html",
+        "excerpt": "III-C Dual-Channel Pointing as Latent Spatial Reasoning A VLM represents visual evidence on a 2D token lattice, whereas navigation requires geometrically precise actions in metric space. We therefore encode each projected point as one channel-specific image-grid token rather than as separate horizontal and vertical coordinate tokens. Let the current view be partitioned into H g H_{g} rows and W g W_{g} columns. A projected point 𝐩 = ( u , v ) ∈ [ 0 , 1 ] 2 \\mathbf{p}=(u,v)\\in[0,1]^{2} is assigned a flattened grid index r ⁡ ( 𝐩 ) \\displaystyle r(\\mathbf{p}) = min ⁡ { H g − 1 , ⌊ H g ​ v ⌋ } \\displaystyle=\\min\\!\\left\\{H_{g}-1,\\left\\lfloor H_{g}v\\right\\rfloor\\right\\} (3) c ⁡ ( 𝐩 ) \\displaystyle c(\\mathbf{p}) = min ⁡ { W g − 1 , ⌊ W g ​ u ⌋ } \\displaystyle=\\min\\!\\left\\{W_{g}-1,\\left\\lfloor W_{g}u\\right\\rfloor\\right\\} i ⁡ ( 𝐩 ) \\displaystyle i(\\mathbf{p}) = r ⁡ ( 𝐩 ) ​ W g + c ⁡ ( 𝐩 ) \\displaystyle=r(\\mathbf{p})W_{g}+c(\\mathbf{p}) The affordance and object channels use distinct token families indexed over this shared lattice. An affordance point 𝐩 a \\mathbf{p}^{a} is encoded directly as t",
+        "line_start": 519,
+        "line_end": 563,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 10,
+        "section_title": "III-D Residual Vector-Quantized Action Tokenizer",
+        "source": "arxiv_html",
+        "excerpt": "III-D Residual Vector-Quantized Action Tokenizer Directly emitting continuous controls from a language-model head creates a mismatch between token prediction and geometric precision. We instead represent each action chunk as 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints and tokenize the complete trajectory with residual vector quantization, as visualized in Fig. 4 . Let 𝐳 t ∈ ℝ 10 × 3 \\mathbf{z}_{t}\\in\\mathbb{R}^{10\\times 3} denote the vectorized waypoint sequence. The tokenizer contains 3 level-specific codebooks 𝒞 ( 0 ) , 𝒞 ( 1 ) , 𝒞 ( 2 ) \\mathcal{C}^{(0)},\\mathcal{C}^{(1)},\\mathcal{C}^{(2)} , each with 256 codewords. The first level captures the coarse trajectory, and the next two levels successively quantize its residual: k ℓ \\displaystyle k_{\\ell} = arg ⁡ min k ​ d J ​ ( 𝐫 ( ℓ ) , 𝐞 k ( ℓ ) ) \\displaystyle=\\arg\\min_{k}d_{J}\\!\\left(\\mathbf{r}^{(\\ell)},\\mathbf{e}^{(\\ell)}_{k}\\right) (5) 𝐫 ( ℓ + 1 ) \\displaystyle\\mathbf{r}^{(\\ell+1)} = 𝐫 ( ℓ ) − 𝐞 k ℓ ( ℓ ) 𝐫 ( 0 ) = 𝐳 t \\displaystyle=\\mathbf{r}^{(\\ell)}-\\mathbf{e}^{(\\ell)}_{k_{\\ell}}\\qquad\\mathbf{r}^{(0)}=\\mathbf{z}_{t} (6) where",
+        "line_start": 564,
+        "line_end": 607,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "research_type": {
+    "value": "model_algorithm",
+    "evidence": [
+      {
+        "section_order": 6,
+        "section_title": "III Model Architecture",
+        "source": "arxiv_html",
+        "excerpt": "III Model Architecture Fig. 2 : Overview of LightNav-0 . A compact pretrained VLM consumes a temporally compressed egocentric RGB history and a natural-language goal. It first emits pointing as an explicit spatial reasoning trace, followed by three residual vector-quantized (RVQ) action tokens. The action tokens decode to 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints and are executed by an embodiment-specific low-level controller. The same backbone, token interface, and objective are used for all navigation tasks.",
+        "line_start": 464,
+        "line_end": 469,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 8,
+        "section_title": "III-B Temporally Aware Visual History Compression",
+        "source": "arxiv_html",
+        "excerpt": "III-B Temporally Aware Visual History Compression Navigation requires both recent geometric detail and long-horizon context, but encoding every historical frame at native resolution causes the visual-token count to grow without bound. We therefore compress history according to temporal recency. The design follows the qualitative form of the Ebbinghaus forgetting curve [ 21 ] : recent observations receive a higher sampling rate and finer spatial resolution, whereas older observations are sampled less frequently and pooled more aggressively. For a historical frame acquired at time t i t_{i} , we define its age as Δ ​ T i = t − t i \\Delta T_{i}=t-t_{i} . Its sampling rate decays exponentially, f s ​ ( i ) = f s max ​ exp ⁡ ( − Δ ​ T i τ s ) f_{s}(i)=f_{s}^{\\max}\\exp\\!\\left(-\\frac{\\Delta T_{i}}{\\tau_{s}}\\right) (1) where f s max f_{s}^{\\max} is the maximum sampling rate and τ s \\tau_{s} controls the temporal decay. The selected frames are encoded independently by the native-resolution vision transformer. Given the resulting patch grid 𝐕 i \\mathbf{V}_{i} , we set the spatial pooling strid",
+        "line_start": 486,
+        "line_end": 518,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 9,
+        "section_title": "III-C Dual-Channel Pointing as Latent Spatial Reasoning",
+        "source": "arxiv_html",
+        "excerpt": "III-C Dual-Channel Pointing as Latent Spatial Reasoning A VLM represents visual evidence on a 2D token lattice, whereas navigation requires geometrically precise actions in metric space. We therefore encode each projected point as one channel-specific image-grid token rather than as separate horizontal and vertical coordinate tokens. Let the current view be partitioned into H g H_{g} rows and W g W_{g} columns. A projected point 𝐩 = ( u , v ) ∈ [ 0 , 1 ] 2 \\mathbf{p}=(u,v)\\in[0,1]^{2} is assigned a flattened grid index r ⁡ ( 𝐩 ) \\displaystyle r(\\mathbf{p}) = min ⁡ { H g − 1 , ⌊ H g ​ v ⌋ } \\displaystyle=\\min\\!\\left\\{H_{g}-1,\\left\\lfloor H_{g}v\\right\\rfloor\\right\\} (3) c ⁡ ( 𝐩 ) \\displaystyle c(\\mathbf{p}) = min ⁡ { W g − 1 , ⌊ W g ​ u ⌋ } \\displaystyle=\\min\\!\\left\\{W_{g}-1,\\left\\lfloor W_{g}u\\right\\rfloor\\right\\} i ⁡ ( 𝐩 ) \\displaystyle i(\\mathbf{p}) = r ⁡ ( 𝐩 ) ​ W g + c ⁡ ( 𝐩 ) \\displaystyle=r(\\mathbf{p})W_{g}+c(\\mathbf{p}) The affordance and object channels use distinct token families indexed over this shared lattice. An affordance point 𝐩 a \\mathbf{p}^{a} is encoded directly as t",
+        "line_start": 519,
+        "line_end": 563,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      },
+      {
+        "section_order": 10,
+        "section_title": "III-D Residual Vector-Quantized Action Tokenizer",
+        "source": "arxiv_html",
+        "excerpt": "III-D Residual Vector-Quantized Action Tokenizer Directly emitting continuous controls from a language-model head creates a mismatch between token prediction and geometric precision. We instead represent each action chunk as 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints and tokenize the complete trajectory with residual vector quantization, as visualized in Fig. 4 . Let 𝐳 t ∈ ℝ 10 × 3 \\mathbf{z}_{t}\\in\\mathbb{R}^{10\\times 3} denote the vectorized waypoint sequence. The tokenizer contains 3 level-specific codebooks 𝒞 ( 0 ) , 𝒞 ( 1 ) , 𝒞 ( 2 ) \\mathcal{C}^{(0)},\\mathcal{C}^{(1)},\\mathcal{C}^{(2)} , each with 256 codewords. The first level captures the coarse trajectory, and the next two levels successively quantize its residual: k ℓ \\displaystyle k_{\\ell} = arg ⁡ min k ​ d J ​ ( 𝐫 ( ℓ ) , 𝐞 k ( ℓ ) ) \\displaystyle=\\arg\\min_{k}d_{J}\\!\\left(\\mathbf{r}^{(\\ell)},\\mathbf{e}^{(\\ell)}_{k}\\right) (5) 𝐫 ( ℓ + 1 ) \\displaystyle\\mathbf{r}^{(\\ell+1)} = 𝐫 ( ℓ ) − 𝐞 k ℓ ( ℓ ) 𝐫 ( 0 ) = 𝐳 t \\displaystyle=\\mathbf{r}^{(\\ell)}-\\mathbf{e}^{(\\ell)}_{k_{\\ell}}\\qquad\\mathbf{r}^{(0)}=\\mathbf{z}_{t} (6) where",
+        "line_start": 564,
+        "line_end": 607,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "embodied navigation",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "I Introduction",
+          "source": "arxiv_html",
+          "excerpt": "I Introduction Embodied navigation is the capability that enables an agent to move through the physical world and reach a location appropriate for accomplishing a given goal. It encompasses a range of goal-directed behaviors, including following natural-language instructions, searching for specified objects or places, and tracking moving targets [ 4 , 84 , 67 ] . Across these tasks, the agent must ground linguistic or visual goals in its observations, maintain spatial and temporal context, and translate multimodal understanding into executable actions. A general navigation model should therefore transfer not only across environments, but also across tasks and robot embodiments. Most existing systems, however, are optimized for a single task or benchmark and rely on specialized components such as waypoint predictors, topological maps, or action heads [ 36 , 1 , 70 , 67 ] . This fragmentation limits open-vocabulary transfer, hinders the reuse of learned reasoning across platforms, and isolates embodied navigation from the scaling benefits of modern vision-language models (VLMs). Modern",
+          "line_start": 305,
+          "line_end": 323,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "VLM",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "III-A Architecture Overview",
+          "source": "arxiv_html",
+          "excerpt": "III-A Architecture Overview LightNav-0 formulates heterogeneous embodied navigation tasks as conditional token generation. At decision step t t , the model receives a natural-language instruction ℐ \\mathcal{I} and an egocentric RGB history 𝒪 1 : t = { 𝐨 1 , … , 𝐨 t } \\mathcal{O}_{1:t}=\\{\\mathbf{o}_{1},\\ldots,\\mathbf{o}_{t}\\} . It generates a dual-channel pointing prefix followed by a short-horizon action sequence. The decoded action is a trajectory of 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints, which provides a common geometric interface to the low-level controllers of different robot embodiments. Task semantics are specified entirely by the instruction and supervision format; we introduce no task-identification token. Fig. 3 : Automatic dual-channel pointing annotation. The affordance channel indicates a feasible local direction or free-space waypoint, whereas the object channel localizes the task goal, either a target object or a goal location. We instantiate LightNav-0 from Qwen3-VL-4B-Instruct [ 5 ] , whose backbone comprises a native-resolution vision transformer and a 36-lay",
+          "line_start": 470,
+          "line_end": 485,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "dual-channel pointing",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "III-C Dual-Channel Pointing as Latent Spatial Reasoning",
+          "source": "arxiv_html",
+          "excerpt": "III-C Dual-Channel Pointing as Latent Spatial Reasoning A VLM represents visual evidence on a 2D token lattice, whereas navigation requires geometrically precise actions in metric space. We therefore encode each projected point as one channel-specific image-grid token rather than as separate horizontal and vertical coordinate tokens. Let the current view be partitioned into H g H_{g} rows and W g W_{g} columns. A projected point 𝐩 = ( u , v ) ∈ [ 0 , 1 ] 2 \\mathbf{p}=(u,v)\\in[0,1]^{2} is assigned a flattened grid index r ⁡ ( 𝐩 ) \\displaystyle r(\\mathbf{p}) = min ⁡ { H g − 1 , ⌊ H g ​ v ⌋ } \\displaystyle=\\min\\!\\left\\{H_{g}-1,\\left\\lfloor H_{g}v\\right\\rfloor\\right\\} (3) c ⁡ ( 𝐩 ) \\displaystyle c(\\mathbf{p}) = min ⁡ { W g − 1 , ⌊ W g ​ u ⌋ } \\displaystyle=\\min\\!\\left\\{W_{g}-1,\\left\\lfloor W_{g}u\\right\\rfloor\\right\\} i ⁡ ( 𝐩 ) \\displaystyle i(\\mathbf{p}) = r ⁡ ( 𝐩 ) ​ W g + c ⁡ ( 𝐩 ) \\displaystyle=r(\\mathbf{p})W_{g}+c(\\mathbf{p}) The affordance and object channels use distinct token families indexed over this shared lattice. An affordance point 𝐩 a \\mathbf{p}^{a} is encoded directly as t",
+          "line_start": 519,
+          "line_end": 563,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "RVQ action tokenizer",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "III-D Residual Vector-Quantized Action Tokenizer",
+          "source": "arxiv_html",
+          "excerpt": "III-D Residual Vector-Quantized Action Tokenizer Directly emitting continuous controls from a language-model head creates a mismatch between token prediction and geometric precision. We instead represent each action chunk as 10 future SE ⁡ ( 2 ) \\mathrm{SE}(2) waypoints and tokenize the complete trajectory with residual vector quantization, as visualized in Fig. 4 . Let 𝐳 t ∈ ℝ 10 × 3 \\mathbf{z}_{t}\\in\\mathbb{R}^{10\\times 3} denote the vectorized waypoint sequence. The tokenizer contains 3 level-specific codebooks 𝒞 ( 0 ) , 𝒞 ( 1 ) , 𝒞 ( 2 ) \\mathcal{C}^{(0)},\\mathcal{C}^{(1)},\\mathcal{C}^{(2)} , each with 256 codewords. The first level captures the coarse trajectory, and the next two levels successively quantize its residual: k ℓ \\displaystyle k_{\\ell} = arg ⁡ min k ​ d J ​ ( 𝐫 ( ℓ ) , 𝐞 k ( ℓ ) ) \\displaystyle=\\arg\\min_{k}d_{J}\\!\\left(\\mathbf{r}^{(\\ell)},\\mathbf{e}^{(\\ell)}_{k}\\right) (5) 𝐫 ( ℓ + 1 ) \\displaystyle\\mathbf{r}^{(\\ell+1)} = 𝐫 ( ℓ ) − 𝐞 k ℓ ( ℓ ) 𝐫 ( 0 ) = 𝐳 t \\displaystyle=\\mathbf{r}^{(\\ell)}-\\mathbf{e}^{(\\ell)}_{k_{\\ell}}\\qquad\\mathbf{r}^{(0)}=\\mathbf{z}_{t} (6) where",
+          "line_start": 564,
+          "line_end": 607,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "R2R",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "VI-C 1 Vision-Language Navigation",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 1 Vision-Language Navigation TABLE III: Performance on continuous vision-and-language navigation. Comparison on the R2R [ 4 ] and RxR [ 39 ] val-unseen splits in continuous environments [ 38 ] . S.RGB, Pano., Depth, and Odom. indicate single-view RGB, panoramic or multi-camera RGB, depth, and odometry inputs, respectively. ∗ \\ast denotes methods using a waypoint predictor. In monocular setting, bold and underlined denote best and second best. Method Observation R2R Val-Unseen RxR Val-Unseen S.RGB Pano. Depth Odom. NE ↓ \\downarrow OS ↑ \\uparrow SR ↑ \\uparrow SPL ↑ \\uparrow NE ↓ \\downarrow SR ↑ \\uparrow SPL ↑ \\uparrow nDTW ↑ \\uparrow Multi-view methods CMA ∗ [ 38 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.20 52.0 41.0 36.0 8.76 26.5 22.1 – HPN+DN ∗ [ 36 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.31 40.0 36.0 34.0 – – – – Sim2Sim ∗ [ 37 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.07 52.0 43.0 36.0 8.76 26.5 22.1 – Reborn ∗ [ 2 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.40 57.0 50.0 46.0 5.98 48.6 42.0 – GridMM ∗ [ 70 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.11 61.0 49.0 41.0 – – –",
+          "line_start": 1302,
+          "line_end": 1730,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "RxR",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "VI-C 1 Vision-Language Navigation",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 1 Vision-Language Navigation TABLE III: Performance on continuous vision-and-language navigation. Comparison on the R2R [ 4 ] and RxR [ 39 ] val-unseen splits in continuous environments [ 38 ] . S.RGB, Pano., Depth, and Odom. indicate single-view RGB, panoramic or multi-camera RGB, depth, and odometry inputs, respectively. ∗ \\ast denotes methods using a waypoint predictor. In monocular setting, bold and underlined denote best and second best. Method Observation R2R Val-Unseen RxR Val-Unseen S.RGB Pano. Depth Odom. NE ↓ \\downarrow OS ↑ \\uparrow SR ↑ \\uparrow SPL ↑ \\uparrow NE ↓ \\downarrow SR ↑ \\uparrow SPL ↑ \\uparrow nDTW ↑ \\uparrow Multi-view methods CMA ∗ [ 38 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.20 52.0 41.0 36.0 8.76 26.5 22.1 – HPN+DN ∗ [ 36 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.31 40.0 36.0 34.0 – – – – Sim2Sim ∗ [ 37 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.07 52.0 43.0 36.0 8.76 26.5 22.1 – Reborn ∗ [ 2 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.40 57.0 50.0 46.0 5.98 48.6 42.0 – GridMM ∗ [ 70 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.11 61.0 49.0 41.0 – – –",
+          "line_start": 1302,
+          "line_end": 1730,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "INSIGHT-Bench",
+      "evidence": [
+        {
+          "section_order": 51,
+          "section_title": "VI-C 3 INSIGHT-Bench",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 3 INSIGHT-Bench TABLE VI: Overall performance on INSIGHT-Bench. Bold and underlined denote best and second best. Method SR ↑ \\uparrow SPL ↑ \\uparrow NE ↓ \\downarrow (m) JanusVLN [ 89 ] 27.4 24.0 4.89 NaVid [ 92 ] 26.9 23.0 4.25 Uni-NaVid [ 91 ] 24.3 22.1 4.91 TAMP-Nav [ 23 ] 16.0 15.8 6.29 InternVLA-N1 [ 32 ] 11.7 11.0 5.45 StreamVLN [ 76 ] 11.6 10.8 6.56 LightNav-0 43.7 41.5 3.88 As shown in Tab. VI , LightNav-0 attains the best result on every aggregate metric. It improves SR over JanusVLN from 27.4 to 43.7 (+16.3; 59.5%) and SPL from 24.0 to 41.5 (+17.5; 72.9%), and reduces NE from NaVid’s 4.25 m to 3.88 m (-0.37 m; 8.7%). TABLE VII: Fine-grained success rate on INSIGHT-Bench. The first 5 columns group episodes by instruction type and the next 5 by scene type. Bold and underlined denote best and second best. Method Instruction type Scene type Avg. Base Direction Relation Extremum Ordinal Apartment House Commercial Institution Outdoor JanusVLN [ 89 ] 32.5 28.5 28.5 22.0 25.8 39.7 35.2 26.7 18.3 16.7 27.4 NaVid [ 92 ] 37.6 29.7 18.7 22.4 24.2 37.7 39.8 24.6 18.3 13.6 26.9 Uni-N",
+          "line_start": 2036,
+          "line_end": 2327,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "EVT-Bench",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "VI-C 4 Embodied Visual Tracking",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 4 Embodied Visual Tracking On EVT-Bench (Tab. VIII ), LightNav-0 achieves the highest SR on both tracking regimes. For single-target tracking, it raises SR from ReferTrack’s 89.4 to 91.7 (+2.3; 2.6%). Under distracted tracking, where the agent must preserve target identity among distractors, the margin increases from 73.3 to 82.6 (+9.3; 12.7%). LightNav-0 also reduces the best prior monocular distracted-tracking CR from 5.51 to 4.62 (-0.89; 16.2% reduction). ReferTrack retains the highest TR in both regimes and the lowest single-target CR, indicating that persistent visual lock remains a complementary strength of the specialist tracker. The cross-modality comparison is especially strong under distraction: LightNav-0 achieves 82.6 SR, exceeding the best multi-view result, CoMaTrack’s 74.2, by +8.4 (11.3%), while its single-target SR is within 0.4 of CoMaTrack’s 92.1. CoMaTrack still attains a lower CR, and ReferTrack retains a higher distracted-tracking TR, so the result establishes stronger episode-level success rather than uniform dominance on every tracking metric. Together wi",
+          "line_start": 2328,
+          "line_end": 2338,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "success rate",
+      "evidence": [
+        {
+          "section_order": 48,
+          "section_title": "VI-C Simulation Benchmark Evaluation",
+          "source": "arxiv_html",
+          "excerpt": "VI-C Simulation Benchmark Evaluation We compare LightNav-0 with reported state-of-the-art systems across instruction following, object goal navigation, and embodied visual tracking. To make the sensing assumptions explicit, all comparisons report whether each method uses single-view RGB, panoramic or multi-camera RGB, depth, and odometry inputs.",
+          "line_start": 1296,
+          "line_end": 1301,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "SPL",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "VI-C 1 Vision-Language Navigation",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 1 Vision-Language Navigation TABLE III: Performance on continuous vision-and-language navigation. Comparison on the R2R [ 4 ] and RxR [ 39 ] val-unseen splits in continuous environments [ 38 ] . S.RGB, Pano., Depth, and Odom. indicate single-view RGB, panoramic or multi-camera RGB, depth, and odometry inputs, respectively. ∗ \\ast denotes methods using a waypoint predictor. In monocular setting, bold and underlined denote best and second best. Method Observation R2R Val-Unseen RxR Val-Unseen S.RGB Pano. Depth Odom. NE ↓ \\downarrow OS ↑ \\uparrow SR ↑ \\uparrow SPL ↑ \\uparrow NE ↓ \\downarrow SR ↑ \\uparrow SPL ↑ \\uparrow nDTW ↑ \\uparrow Multi-view methods CMA ∗ [ 38 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.20 52.0 41.0 36.0 8.76 26.5 22.1 – HPN+DN ∗ [ 36 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.31 40.0 36.0 34.0 – – – – Sim2Sim ∗ [ 37 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.07 52.0 43.0 36.0 8.76 26.5 22.1 – Reborn ∗ [ 2 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.40 57.0 50.0 46.0 5.98 48.6 42.0 – GridMM ∗ [ 70 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.11 61.0 49.0 41.0 – – –",
+          "line_start": 1302,
+          "line_end": 1730,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    },
+    {
+      "value": "nDTW",
+      "evidence": [
+        {
+          "section_order": 49,
+          "section_title": "VI-C 1 Vision-Language Navigation",
+          "source": "arxiv_html",
+          "excerpt": "VI-C 1 Vision-Language Navigation TABLE III: Performance on continuous vision-and-language navigation. Comparison on the R2R [ 4 ] and RxR [ 39 ] val-unseen splits in continuous environments [ 38 ] . S.RGB, Pano., Depth, and Odom. indicate single-view RGB, panoramic or multi-camera RGB, depth, and odometry inputs, respectively. ∗ \\ast denotes methods using a waypoint predictor. In monocular setting, bold and underlined denote best and second best. Method Observation R2R Val-Unseen RxR Val-Unseen S.RGB Pano. Depth Odom. NE ↓ \\downarrow OS ↑ \\uparrow SR ↑ \\uparrow SPL ↑ \\uparrow NE ↓ \\downarrow SR ↑ \\uparrow SPL ↑ \\uparrow nDTW ↑ \\uparrow Multi-view methods CMA ∗ [ 38 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.20 52.0 41.0 36.0 8.76 26.5 22.1 – HPN+DN ∗ [ 36 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.31 40.0 36.0 34.0 – – – – Sim2Sim ∗ [ 37 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 6.07 52.0 43.0 36.0 8.76 26.5 22.1 – Reborn ∗ [ 2 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.40 57.0 50.0 46.0 5.98 48.6 42.0 – GridMM ∗ [ 70 ] ✓ \\checkmark ✓ \\checkmark ✓ \\checkmark 5.11 61.0 49.0 41.0 – – –",
+          "line_start": 1302,
+          "line_end": 1730,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "단안 시각 정책으로 여러 내비게이션 과제를 통합할 수 있지만 고빈도 반응 제어와 느린 의미 판단의 분리는 향후 방향이다.",
+      "evidence": [
+        {
+          "section_order": 60,
+          "section_title": "VII Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "First, the current model uses a single decision pathway and does not explicitly separate high-frequency local control from slower semantic deliberation.",
+          "line_start": 2550,
+          "line_end": 2559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "현실 이전은 표준화된 성공 프로토콜이 없는 정성 평가이며 고속 반응 제어를 별도로 분리하지 않는다.",
+      "evidence": [
+        {
+          "section_order": 53,
+          "section_title": "VI-D Cross-Domain and Real-World Generalization",
+          "source": "arxiv_html",
+          "excerpt": "VI-D Cross-Domain and Real-World Generalization We qualitatively evaluate whether the unified spatial interface transfers beyond the simulation domains used for training. These demonstrations use the same LightNav-0 checkpoint without domain-specific fine-tuning. Because the virtual and physical environments do not share a standardized action space or success protocol, we use the rollouts to assess the breadth of transfer rather than to make a quantitative benchmark comparison.",
+          "line_start": 2339,
+          "line_end": 2344,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 60,
+          "section_title": "VII Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "First, the current model uses a single decision pathway and does not explicitly separate high-frequency local control from slower semantic deliberation.",
+          "line_start": 2550,
+          "line_end": 2559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2611.12805",
+  "analysis_sha256": "81b815cb3ae50ae41646e33ca5cf38ddd5277ed7c26ea6bf067ccce785978349",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Symmetric-correlation elastic registration",
+      "aliases": [
+        "대칭 상관 기반 탄성 정합"
+      ],
+      "tags": [
+        "vision",
+        "registration"
+      ],
+      "content": {
+        "overview_ko": "두 영상의 특징 대응을 양방향 좌표계로 계산하고 제어점의 이동을 통해 매끄러운 변형장을 예측하는 정합 방식이다.",
+        "why_needed_ko": "반복 무늬는 국소적으로 잘 맞는 잘못된 대응을 만들기 쉬우며 실제 변형의 정답을 얻기 어렵다.",
+        "core_idea_ko": "각 영상의 공간 구조를 보존한 상관 지도를 함께 사용하고 적은 제어점에서 밀집 이동장을 구성한다.",
+        "steps_ko": [
+          "가중치를 공유하는 추출기로 두 특징 지도를 만든다.",
+          "양방향 상관 지도에서 대응 정보를 모은다.",
+          "제어점 이동을 회귀하고 보간한다.",
+          "이동 영상을 재표본화하여 유사도와 부드러움 손실을 계산한다."
+        ],
+        "formula_or_procedure_ko": "영상 쌍의 유사도 손실과 제어점 이웃 간 변화량 벌점을 결합하여 정답 변형 없이 학습한다.",
+        "example_ko": "학습용 예시로 손가락을 눌러 생긴 국소 늘어남을 전체 회전으로 맞출 수 없을 때 주변 제어점을 서로 다르게 움직여 보정한다.",
+        "advantages_ko": [
+          "변형 정답 주석이 필요 없다.",
+          "적은 제어점으로 조밀한 이동장을 표현한다."
+        ],
+        "limitations_ko": [
+          "합성에서 실제 자료로의 차이가 남는다.",
+          "부드러운 보간이 모든 변형의 가역성을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "강체 변환 출력 대신 제어점 이동 출력"
+        ],
+        "unchanged_components_ko": [
+          "상관 기반 대응 학습의 기본 원리"
+        ],
+        "uncertainty_ko": "지문에서의 결과가 다른 영상 영역으로 일반화되는지와 독립적인 위상 검증은 추가 확인이 필요하다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.2 Siamese matching module",
+          "source": "arxiv_html",
+          "excerpt": "we therefore propose a symmetric 2D Siamese correlation layer that computes two maps, C a ​ b C_{ab} and C b ​ a C_{ba} , processed in parallel. Given the two outputs of the feature extraction module ( Section 3.1 ), v a ∈ ℝ 512 × 14 × 14 v_{a}\\in\\mathbb{R}^{512\\times 14\\times 14} (reference) and v b ∈ ℝ 512 × 14 × 14 v_{b}\\in\\mathbb{R}^{512\\times 14\\times 14} (moving), we obtain C a ​ b , C b ​ a ∈ ℝ 196 × 14 × 14 C_{ab},C_{ba}\\in\\mathbb{R}^{196\\times 14\\times 14} . The first correlation map, C a ​ b C_{ab} , preserves the spatial coordinates of v a v_{a} . Each element at channel k k (where k ∈ { 1 , … , N } k\\in\\{1,...,N\\} indexes a flattened spatial location of v b v_{b} ) and spatial location ( h , w ) (h,w) of v a v_{a} is the normalized dot product, with C b ​ a C_{ba} defined symmetrically: ( C a ​ b ) k , h , w = ⟨ v a : , h , w , v b : k ⟩ ∑ ⟨ v a , v b ⟩ , ( C b ​ a ) k , h , w = ⟨ v b : , h , w , v a : k ⟩ ∑ ⟨ v b , v a ⟩ (C_{ab})_{k,h,w}=\\frac{\\left\\langle v_{a_{:,h,w}},\\,v_{b_{:k}}\\right\\rangle}{\\sqrt{\\sum\\left\\langle v_{a},\\,v_{b}\\right\\rangle}},\\qquad(C_{ba})_{k,h,w}=",
+          "line_start": 335,
+          "line_end": 358,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 Unsupervised non-linear alignment module",
+          "source": "arxiv_html",
+          "excerpt": "The non-linear alignment module translates the correlation representations from Section 3.2 into a pixel-wise displacement field in two stages: control-point regression and dense flow-field generation. Control point regression: Each correlation branch is reduced by six successive 1024 1024 -channel valid convolutions to spatial size 2 × 2 2\\times 2 and flattened to ℝ 4096 \\mathbb{R}^{4096} ; the two branches are concatenated into a joint representation v c ​ o ​ r ​ r ∈ ℝ 8192 v_{corr}\\in\\mathbb{R}^{8192} that captures the geometric consensus (full architecture in Appendix A ). v c ​ o ​ r ​ r v_{corr} is fed into a multi-layer perceptron with two hidden layers of 2000 ReLU units. The final regressor head projects an output vector d ∈ ℝ 2 ​ G 2 d\\in\\mathbb{R}^{2G^{2}} , where G G is the resolution of the sparse control-point grid. We reshape d d with the operator ℛ : ℝ 2 ​ G 2 → ℝ 2 × G × G \\mathcal{R}:\\mathbb{R}^{2G^{2}}\\rightarrow\\mathbb{R}^{2\\times G\\times G} , mapping the linear activations onto their spatial coordinates on the control-point grid to obtain Δ ​ 𝐏 = ( Δ ​ x , Δ ​ y",
+          "line_start": 359,
+          "line_end": 385,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.4 Training objective",
+          "source": "arxiv_html",
+          "excerpt": "and train with the combined objective ℒ total = ℒ dice + λ reg ​ ℒ smooth . \\mathcal{L}_{\\text{total}}=\\mathcal{L}_{\\text{dice}}+\\lambda_{\\text{reg}}\\mathcal{L}_{\\text{smooth}}. (8) No deformation ground truth, correspondence annotation, or identity label is used at any stage.",
+          "line_start": 386,
+          "line_end": 420,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 해당 위치에서 직접 확인한 근거이며 독립 재현을 뜻하지 않는다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "평면 Gum-Net이 두 방향의 특징 상관에서 제어점 변형을 회귀하는 구조를 제안한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

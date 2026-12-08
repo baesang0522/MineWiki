@@ -1,0 +1,318 @@
+{
+  "one_sentence_summary": "Hy-Nomas는 지속할 장면 설명과 종료할 행동 지시의 접근 범위를 나눠 텍스트·카메라 제어를 번갈아 받는 영상 세계 생성 시스템이야.",
+  "abstract_ko": "대화형 세계 생성은 새 지시를 따르면서도 이전 장면과 물체를 이어 가야 해. Hy-Nomas는 사전학습 영상 확산 모델을 구간별 자기회귀 생성기로 전환하고 자유로운 텍스트 지시와 연속적인 카메라 궤적을 같은 모델에서 지원해. 구조화한 캡션은 지속되는 환경 설명과 시간 범위가 있는 행동을 구분하며 행동 인지 인과 어텐션은 과거 행동의 반복과 순서 오류를 줄이도록 설계돼. 대화와 생성 영상 이력을 읽는 Prompt Enhancer가 다음 구간의 조건을 만들고, 단계별 학습과 생성 이력을 사용한 훈련 및 증류로 실행을 준비해. 자체 벤치마크에서는 텍스트 지시와 혼합 제어의 이점을 보고하지만 공간 기억에서는 Genie 3보다 약한 결과도 보여. 단일 GPU 실행 가능성과 실제 실시간 성능은 구분해야 하며, 영상의 일관성을 실제 물리 상태의 정확성으로 확대해서 해석하면 안 돼.",
+  "problem_motivation": "대화형 영상은 새 행동 지시와 카메라 제어를 반영하면서 이전 장면의 일관성을 유지해야 한다.",
+  "contributions": [
+    {
+      "text": "지속할 환경 설명과 시간 범위가 있는 행동 지시에 다른 인과 어텐션 범위를 적용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1 Segment-wise Causal Attention",
+          "source": "huggingface_markdown",
+          "excerpt": "To address these issues, we introduce action-aware causal attention, which extends segment-wise causal attention with a finer-grained masking scheme to distinguish actions within and across segments, as illustrated in Figure [6](https://arxiv.org/html/2610.36729#S3.F6 \"Figure 6 ‣ Structured text conditioning ‣ 3 Model Architecture ‣ Hy-Nomas: Towards Free-form Interactive World Generation\")(b). Each segment’s text tokens are divided into a descriptive _head_ for the segment’s environment and action _tails_ a_{0},\\ldots,a_{n}, each specifying an individual action and its corresponding temporal window. This masking scheme addresses the two aforementioned issues as follows:\n\n1.   1.\nWithin-segment action alignment. Query tokens within an action window are restricted to attending only to the associated text tokens and the descriptive head tokens from the same segment. This preserves environmental context while reducing action-order errors and premature action execution.\n\n2.   2.\nCross-segment action isolation. Descriptive heads remain accessible to the current and subsequent segments, wh",
+          "line_start": 268,
+          "line_end": 289,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 12,
+      "section_title": "Structured caption",
+      "summary_ko": "캡션은 영상 전체의 설정과 구간별 변화를 구분해 기록해. 대상 식별자는 최초로 분명하게 보인 모습을 기준으로 고정하고 뒤 행동은 그 식별자를 참조해. 첫 장면의 설명을 매번 복사하는 대신 이후에는 변경 사항을 중심으로 적어 같은 장면의 연속성을 유지하려는 방식이야. 행동과 카메라 움직임은 구간 경계를 넘지 않게 표시하고 행동별 시간도 따로 둬. 이 데이터 구조를 알아야 뒤의 어텐션 마스크가 단순한 시간 순서 제한보다 세밀한 이유를 이해할 수 있어. 다만 주석이 구조화됐다는 것만으로 내용이 정확해지는 것은 아니며 대상 식별과 시간 정렬의 품질이 여전히 중요해.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Structured caption",
+          "source": "huggingface_markdown",
+          "excerpt": "Our captions use structured JSON with video-level and segment-level information. Video-level fields specify visual style, camera perspective, and a shared subject list. Each subject has an explicit identifier and a static profile anchored to its earliest clearly identifiable appearance; subsequent actions and state changes reference this identifier to maintain continuity across segments. Within each segment, scene descriptions and camera-motion sentences are interleaved chronologically in the description field. Subject actions and their visible outcomes are recorded separately, with start and end timestamps for each action.\n\nThe first segment establishes the scene; subsequent segments describe changes relative to the preceding segment without repeating unchanged context. Action and camera-motion descriptions are limited to each segment’s temporal boundaries, and action entries form a chronological, non-overlapping sequence. This representation records scene changes and action timing to support segment-wise autoregressive rollout training.",
+          "line_start": 100,
+          "line_end": 105,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 20,
+      "section_title": "3.1 Segment-wise Causal Attention",
+      "summary_ko": "구간별 인과 어텐션은 현재와 과거 구간을 볼 수 있게 하면서 구간 안에서는 양방향으로 정보를 주고받게 해. 하지만 이 기본형에서는 같은 구간의 미래 행동이 너무 일찍 반영되거나 지난 행동이 뒤 구간에서 반복되는 문제가 관찰됐어. 행동 인지 마스크는 행동 시간 창과 구간 경계를 더해 접근 범위를 세분화해. 환경 설명은 유지하고 실행할 행동만 제한하는 것이므로 모든 과거 정보를 일괄 삭제하는 방식은 아니야. 이 절의 개선 주장은 이런 오류를 줄인다는 설계와 관찰이며 정확한 물리 상태 전이가 보장된다는 수학적 명제와 구분해야 해.",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1 Segment-wise Causal Attention",
+          "source": "huggingface_markdown",
+          "excerpt": "Unlike conventional video generation, video-based world models simulate evolving world states in temporal order, requiring a causal modeling framework. However, the fully bidirectional attention in our base text-to-video (T2V) model does not enforce this causal structure. We therefore replace it with segment-wise causal attention aligned with the temporal structure of the input captions. Specifically, each caption includes explicit temporal boundaries that partition the video and text tokens into temporally aligned semantic segments. Attention is bidirectional within each segment and causal across segments, allowing tokens to attend only to the current and preceding segments. We illustrate this design in Figure [6](https://arxiv.org/html/2610.36729#S3.F6 \"Figure 6 ‣ Structured text conditioning ‣ 3 Model Architecture ‣ Hy-Nomas: Towards Free-form Interactive World Generation\")(a). Query tokens in segment j can attend to all key and value tokens from the current and preceding segments 0,\\ldots,j, but not to future segments, enforcing causal information flow when modeling evolving worl",
+          "line_start": 268,
+          "line_end": 289,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 22,
+      "section_title": "Camera trajectory encoding and injection.",
+      "summary_ko": "카메라 조건은 프레임 사이 이동과 회전을 상대 변환으로 나타내고 잠재 영상 프레임에 맞는 토큰으로 바꿔. 영상 특징이 카메라 특징을 읽는 교차 어텐션으로 공간 이동 조건을 전달해. 방향키처럼 몇 개의 범주만 주는 입력보다 세밀한 궤적을 표현할 수 있다는 장점이 있어. 그러나 표현 가능한 입력 범위와 모델이 정확히 재현하는 범위는 같지 않아. 정규화와 구간별 계산 방식도 어떤 이동 정보가 유지되는지를 정하므로 큰 이동이나 긴 탐색의 결과는 별도로 봐야 해. 제어 인터페이스의 연속성과 생성 결과의 일관성을 구분하는 것이 이 절의 핵심이야.",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "Camera trajectory encoding and injection.",
+          "source": "huggingface_markdown",
+          "excerpt": "Hy-Nomas supports continuous camera control during segment-wise autoregressive generation. For each segment, given camera-to-world poses P_{t}, we encode frame-to-frame relative motion as \\Delta P_{t}=P_{t-1}^{-1}P_{t}, with the first increment set to the identity. Relative transformations are computed independently within each segment, avoiding dependence on the global coordinate frame and camera poses from preceding segments.\n\nFrame-to-frame translations are normalized by a single video-level scale, defined as the 99th percentile of translation magnitudes across all frames. This limits the influence of extreme values on the normalization scale while preserving relative motion speeds. We pad the beginning of the camera sequence by repeating its first transformation until the sequence length is divisible by four. Each group of four consecutive 4\\times 4 transformation matrices is then flattened into a 64-dimensional vector and processed by a linear projection followed by a residual MLP, yielding one camera token per VAE latent frame. In each MMDiT block, visual tokens attend to tempo",
+          "line_start": 292,
+          "line_end": 301,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 48,
+      "section_title": "5.4 Segment Forcing",
+      "summary_ko": "현재 구간은 직접적인 흐름 맞춤 손실로 감독하면서 뒤 구간에는 자신의 낮은 잡음 추정치를 이력으로 제공해. 항상 정답만 보는 학습보다 실행 중 마주칠 불완전한 문맥에 가까워지도록 하려는 설계야. 구간마다 역전파 후 그래프를 해제하고 기울기를 누적해서 긴 순서의 메모리 부담을 줄여. 앞 구간 전체의 그래프를 끝까지 유지하지 않는 계산 방식과 실제 캐시 이력의 유지가 서로 다른 일이라는 점에 주의해야 해. 학습 단계의 노출 차이를 줄이는 효과와 모든 장기 오류를 해결했다는 주장은 구분되며, 더 긴 실행에서의 안정성은 여전히 평가 대상이야.",
+      "evidence": [
+        {
+          "section_order": 48,
+          "section_title": "5.4 Segment Forcing",
+          "source": "huggingface_markdown",
+          "excerpt": "Segment Forcing adapts the model to the evolving history it consumes during autoregressive inference. Inspired by training with model-generated context in Self Forcing ([Huang et al., 2026](https://arxiv.org/html/2610.36729#bib.bib17)), we combine sequential segment-wise denoising, one-step context estimation, and streaming backward. This exposes later segments to prediction errors while retaining direct flow-matching supervision for each current segment.\n\nGiven a video divided into multiple segments, the autoregressive DiT processes the segments sequentially. At segment s, the model takes the noisy latent \\mathbf{x}_{s,t} as input and predicts its flow-matching velocity \\hat{\\mathbf{v}}_{s}, conditioned on the KV cache constructed from preceding segments and prompts. We apply the flow-matching MSE objective ([Lipman et al., 2023](https://arxiv.org/html/2610.36729#bib.bib38)) only to the current segment prediction. The resulting loss is immediately backpropagated, after which the computation graph and intermediate activations of the current segment are released to save GPU memory.\n\nT",
+          "line_start": 429,
+          "line_end": 444,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 59,
+      "section_title": "Multi-turn interaction.",
+      "summary_ko": "보강기는 단순히 사용자 문장을 꾸미는 부품이 아니라 현재 대화와 생성 영상을 읽고 다음 구간의 구체적인 조건을 결정하는 연결부야. 전체 파이프라인이 직전 결과를 기반으로 이어지도록 현재 지시와 과거 이력을 함께 사용해. 첫 장면 설정과 이후 변경 캡션의 형식이 다르고 카메라 모드에서는 별도 행동을 만들지 않아 제어 간 충돌을 줄여. 다만 보강기의 해석이 잘못되면 영상 모델이 그 조건을 충실히 따르더라도 사용자 의도와 어긋날 수 있어. 그래서 캡션의 구조 준수와 최종 영상의 지시 준수를 같은 지표로 취급하면 안 돼.",
+      "evidence": [
+        {
+          "section_order": 59,
+          "section_title": "Multi-turn interaction.",
+          "source": "huggingface_markdown",
+          "excerpt": "Prompt Enhancer (PE) converts user instructions into structured dense captions for segment-by-segment video generation. At each turn, PE produces one caption for the next segment, which the DiT then uses to generate the corresponding video. The interaction proceeds causally: each new turn conditions on the current user input and the complete history accumulated so far.\n\nFormally, the caption at turn t is generated as\n\ny_{t}\\sim p_{\\theta}\\!\\left(\\cdot\\mid S,u_{t},H_{t-1},V_{<t},m_{t}\\right),(8)\n\nwhere S is the system prompt, u_{t} is the current user input, and m_{t} specifies the rewriting mode. The dialogue history H_{t-1} contains all preceding user requests and PE responses, while V_{<t}=(V_{1},\\ldots,V_{t-1}) contains all previously generated video segments. Both histories are empty at the first turn. After each round, the dialogue and generated video are retained as context for subsequent turns.",
+          "line_start": 493,
+          "line_end": 502,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 72,
+      "section_title": "Evaluation setup.",
+      "summary_ko": "공개 모델마다 허용하는 입력과 작동 모드가 달라 모든 항목에 동일하게 참여하지 않아. 초기 이미지가 필요한 경우 첫 프레임을 맞추고 기본 해상도와 설정을 사용하지만 텍스트와 카메라를 함께 받기 위해 수정한 기준 모델도 있어. 이런 비교는 현재 사용 가능한 인터페이스를 반영하는 장점이 있는 동시에 방법 하나의 순수 효과를 분리하기 어렵게 해. 표의 빈칸은 해당 공개 인터페이스에서 평가하지 않았다는 뜻으로 읽어야 해. 입력 지원 범위, 비교 모델의 수정 여부, 기본 실행 설정을 함께 봐야 결과 숫자가 말하는 바를 과장하지 않을 수 있어.",
+      "evidence": [
+        {
+          "section_order": 72,
+          "section_title": "Evaluation setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "To evaluate different models with heterogeneous interaction interfaces, we adapt Hy-Nomas-Bench to each model’s native interaction setting while preserving the designed task within each benchmark. Models that require an initial image are initialized with the first frame generated by Hy-Nomas, ensuring a consistent visual starting point. Unless stated otherwise, all models are evaluated at their original resolutions using their default inference settings.\n\nHy-Nomas supports interleaved text and camera control within one unified model. For LingBot-World v2 ([Gao et al., 2026b](https://arxiv.org/html/2610.36729#bib.bib11)), we adapt their open-source model for free-form text and interleaved evaluation. Genie 3 ([Google DeepMind, 2025](https://arxiv.org/html/2610.36729#bib.bib19)) is only evaluated on camera navigation and spatial memory, as the official API does not support text-prompt based interactions. Happy Oyster ([Happy Oyster Team, 2026](https://arxiv.org/html/2610.36729#bib.bib20)) is evaluated separately in _Directing_ mode for text interaction and _Wandering_ mode for navigati",
+          "line_start": 570,
+          "line_end": 587,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    },
+    {
+      "section_order": 78,
+      "section_title": "Bench-4: Spatial memory.",
+      "summary_ko": "공간 기억 평가는 카메라가 떠났다가 돌아왔을 때 대상의 정체성과 배치, 주변 관계가 보존되는지를 확인해. 제안 모델은 일부 비교 대상보다 강하지만 Genie와의 비교에서는 패배가 승리보다 많아 기억 성능의 한계를 드러내. 저자들이 거리 영상 접지나 순환 카메라 경로 데이터의 영향을 언급하는 부분은 원인에 대한 가설과 후속 계획이야. 실제로 그 데이터를 추가한 통제 실험 결과와 혼동하면 안 돼. 한 장면 예시에서 상자가 유지됐다는 사실보다 여러 시나리오의 집계가 더 넓은 근거를 주며, 그 집계 역시 평가한 종류의 재방문 상황에 한정돼.",
+      "evidence": [
+        {
+          "section_order": 78,
+          "section_title": "Bench-4: Spatial memory.",
+          "source": "huggingface_markdown",
+          "excerpt": "For spatial memory evaluation, we assess whether models can maintain consistent object and scene appearance when revisiting previously observed locations. Human annotators compare the revisited views with their original appearances, focusing on the preservation of scene layout, object identities (_e.g_., the anchor object), and spatial relationships. A model is considered more spatially consistent if it accurately reconstructs previously observed regions without introducing inconsistent objects, altering scene geometry, or violating spatial relationships.\n\nFigure [17](https://arxiv.org/html/2610.36729#S7.F17 \"Figure 17 ‣ Bench-3: Interleaved text and camera control. ‣ 7.3 Comparison with Other World Models ‣ 7 Evaluation ‣ Hy-Nomas: Towards Free-form Interactive World Generation\") presents the results of the spatial memory evaluation. Compared with Genie 3, Hy-Nomas achieves a win rate of 13.3%, a tie rate of 56.7%, and a loss rate of 30.0%, indicating that Genie 3 maintains stronger spatial consistency. Genie supports grounding in Street View data ([Rivas et al., 2026](https://arxiv",
+          "line_start": 616,
+          "line_end": 623,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "지속할 환경 설명과 시간 범위가 있는 행동 지시에 다른 인과 어텐션 범위를 적용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1 Segment-wise Causal Attention",
+          "source": "huggingface_markdown",
+          "excerpt": "To address these issues, we introduce action-aware causal attention, which extends segment-wise causal attention with a finer-grained masking scheme to distinguish actions within and across segments, as illustrated in Figure [6](https://arxiv.org/html/2610.36729#S3.F6 \"Figure 6 ‣ Structured text conditioning ‣ 3 Model Architecture ‣ Hy-Nomas: Towards Free-form Interactive World Generation\")(b). Each segment’s text tokens are divided into a descriptive _head_ for the segment’s environment and action _tails_ a_{0},\\ldots,a_{n}, each specifying an individual action and its corresponding temporal window. This masking scheme addresses the two aforementioned issues as follows:\n\n1.   1.\nWithin-segment action alignment. Query tokens within an action window are restricted to attending only to the associated text tokens and the descriptive head tokens from the same segment. This preserves environmental context while reducing action-order errors and premature action execution.\n\n2.   2.\nCross-segment action isolation. Descriptive heads remain accessible to the current and subsequent segments, wh",
+          "line_start": 268,
+          "line_end": 289,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "서로 다른 원래 인터페이스에 맞춘 벤치마크와 쌍별 사람 평가로 제어와 기억을 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 72,
+          "section_title": "Evaluation setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "To evaluate different models with heterogeneous interaction interfaces, we adapt Hy-Nomas-Bench to each model’s native interaction setting while preserving the designed task within each benchmark. Models that require an initial image are initialized with the first frame generated by Hy-Nomas, ensuring a consistent visual starting point. Unless stated otherwise, all models are evaluated at their original resolutions using their default inference settings.\n\nHy-Nomas supports interleaved text and camera control within one unified model. For LingBot-World v2 ([Gao et al., 2026b](https://arxiv.org/html/2610.36729#bib.bib11)), we adapt their open-source model for free-form text and interleaved evaluation. Genie 3 ([Google DeepMind, 2025](https://arxiv.org/html/2610.36729#bib.bib19)) is only evaluated on camera navigation and spatial memory, as the official API does not support text-prompt based interactions. Happy Oyster ([Happy Oyster Team, 2026](https://arxiv.org/html/2610.36729#bib.bib20)) is evaluated separately in _Directing_ mode for text interaction and _Wandering_ mode for navigati",
+          "line_start": 570,
+          "line_end": 587,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 66,
+          "section_title": "7.1 Hy-Nomas-Bench and Metrics",
+          "source": "huggingface_markdown",
+          "excerpt": "We construct four benchmarks totaling 280 test cases that assess model capabilities through free-form text prompts, keyboard-based camera commands, and interleaved text and camera inputs, as well as spatial memory across successive interactions. The benchmarks cover first-person, second-person, third-person following, and third-person observer viewpoints in photorealistic, game-like, and animated environments. We release original user prompts for evaluating other models through their native interfaces, alongside PE-enhanced prompts following our structured caption format to reproduce our results 2 2 2[https://huggingface.co/datasets/tencent/Hy-Nomas-Bench](https://huggingface.co/datasets/tencent/Hy-Nomas-Bench). Camera controls provide frame-aligned keyboard states and reference poses with explicit timing and motion conventions. All four benchmarks cover complex multi-turn interactions with cases that require the model to generate videos longer than 60 seconds.\n\nWe consider four dimensions to evaluate world models. Prompt following measures adherence to free-form text instructions; p",
+          "line_start": 540,
+          "line_end": 547,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "텍스트 지시 준수의 쌍별 승률은 HappyOyster 대비 65.0%, LingBot 대비 75.0%로 보고됐다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 75,
+          "section_title": "Bench-1: Multi-turn free-form text interaction.",
+          "source": "huggingface_markdown",
+          "excerpt": "summarizes the results. For prompt following, Hy-Nomas achieves win rates of 65.0% against HappyOyster-Directing and 75.0% against LingBot-World v2. For physical plausibility, Hy-Nomas achieves win rates of 45.0% and 68.3%. These results demonstrate that Hy-Nomas consistently outperforms both models in instruction following and physical plausibility, with stronger advantages over LingBot-World v2. We hypothesize that our structured captions and attention design contribute to these improvements by providing explicit supervision of actions, scene changes and camera movements. Figures [12](https://arxiv.org/html/2610.36729#S7.F12 \"Figure 12 ‣ Evaluation setup. ‣ 7.2 Evaluation Protocol ‣ 7 Evaluation ‣ Hy-Nomas: Towards Free-form Interactive World Generation\") provides qualitative examples for multi-turn text interaction.",
+          "line_start": 596,
+          "line_end": 599,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "공간 기억에서는 Genie 3보다 낮은 비교 결과이고 인터페이스별 평가 적용 범위도 다르다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 78,
+          "section_title": "Bench-4: Spatial memory.",
+          "source": "huggingface_markdown",
+          "excerpt": "presents the results of the spatial memory evaluation. Compared with Genie 3, Hy-Nomas achieves a win rate of 13.3%, a tie rate of 56.7%, and a loss rate of 30.0%, indicating that Genie 3 maintains stronger spatial consistency. Genie supports grounding in Street View data ([Rivas et al., 2026](https://arxiv.org/html/2610.36729#bib.bib55)); we hypothesize that may contribute to improved spatial consistency. Against HappyOyster, Hy-Nomas achieves comparable performance, with 30.0% wins, 46.7% ties, and 23.3% losses. In contrast, Hy-Nomas substantially outperforms LingBot-World v2, achieving a win rate of 58.3% and a loss rate of only 1.7%. Overall, these results demonstrate the competitive spatial memory capabilities of Hy-Nomas, while highlighting a remaining gap with Genie 3. We hypothesize that incorporating more data with looped camera trajectories during training could further improve spatial memory consistency. We leave this for future research explorations. Figure [18](https://arxiv.org/html/2610.36729#S7.F18 \"Figure 18 ‣ Bench-4: Spatial memory. ‣ 7.3 Comparison with Other Worl",
+          "line_start": 616,
+          "line_end": 623,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        },
+        {
+          "section_order": 72,
+          "section_title": "Evaluation setup.",
+          "source": "huggingface_markdown",
+          "excerpt": "Hy-Nomas supports interleaved text and camera control within one unified model. For LingBot-World v2 ([Gao et al., 2026b](https://arxiv.org/html/2610.36729#bib.bib11)), we adapt their open-source model for free-form text and interleaved evaluation. Genie 3 ([Google DeepMind, 2025](https://arxiv.org/html/2610.36729#bib.bib19)) is only evaluated on camera navigation and spatial memory, as the official API does not support text-prompt based interactions. Happy Oyster ([Happy Oyster Team, 2026](https://arxiv.org/html/2610.36729#bib.bib20)) is evaluated separately in _Directing_ mode for text interaction and _Wandering_ mode for navigation, and it does not support interleaved text and camera control within the same video. Table [3](https://arxiv.org/html/2610.36729#S7.T3 \"Table 3 ‣ Evaluation setup. ‣ 7.2 Evaluation Protocol ‣ 7 Evaluation ‣ Hy-Nomas: Towards Free-form Interactive World Generation\") summarizes the evaluation settings across different models. Due to the interaction limitations of each model, some benchmarks are not applicable to certain models.\n\nSystem Multi-turn free-form",
+          "line_start": 570,
+          "line_end": 587,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "지속할 환경 설명과 시간 범위가 있는 행동 지시에 다른 인과 어텐션 범위를 적용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "3.1 Segment-wise Causal Attention",
+          "source": "huggingface_markdown",
+          "excerpt": "To address these issues, we introduce action-aware causal attention, which extends segment-wise causal attention with a finer-grained masking scheme to distinguish actions within and across segments, as illustrated in Figure [6](https://arxiv.org/html/2610.36729#S3.F6 \"Figure 6 ‣ Structured text conditioning ‣ 3 Model Architecture ‣ Hy-Nomas: Towards Free-form Interactive World Generation\")(b). Each segment’s text tokens are divided into a descriptive _head_ for the segment’s environment and action _tails_ a_{0},\\ldots,a_{n}, each specifying an individual action and its corresponding temporal window. This masking scheme addresses the two aforementioned issues as follows:\n\n1.   1.\nWithin-segment action alignment. Query tokens within an action window are restricted to attending only to the associated text tokens and the descriptive head tokens from the same segment. This preserves environmental context while reducing action-order errors and premature action execution.\n\n2.   2.\nCross-segment action isolation. Descriptive heads remain accessible to the current and subsequent segments, wh",
+          "line_start": 268,
+          "line_end": 289,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "텍스트 지시 준수의 쌍별 승률은 HappyOyster 대비 65.0%, LingBot 대비 75.0%로 보고됐다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 75,
+          "section_title": "Bench-1: Multi-turn free-form text interaction.",
+          "source": "huggingface_markdown",
+          "excerpt": "summarizes the results. For prompt following, Hy-Nomas achieves win rates of 65.0% against HappyOyster-Directing and 75.0% against LingBot-World v2. For physical plausibility, Hy-Nomas achieves win rates of 45.0% and 68.3%. These results demonstrate that Hy-Nomas consistently outperforms both models in instruction following and physical plausibility, with stronger advantages over LingBot-World v2. We hypothesize that our structured captions and attention design contribute to these improvements by providing explicit supervision of actions, scene changes and camera movements. Figures [12](https://arxiv.org/html/2610.36729#S7.F12 \"Figure 12 ‣ Evaluation setup. ‣ 7.2 Evaluation Protocol ‣ 7 Evaluation ‣ Hy-Nomas: Towards Free-form Interactive World Generation\") provides qualitative examples for multi-turn text interaction.",
+          "line_start": 596,
+          "line_end": 599,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [],
+  "concept_candidates": [],
+  "unverified": [
+    "모델 학습과 사람 평가를 독립 재현하지 않았어.",
+    "GPU 메모리 예시는 전체 지연 시간이나 실시간 상호작용의 보장이 아니야."
+  ],
+  "conflicts": []
+}

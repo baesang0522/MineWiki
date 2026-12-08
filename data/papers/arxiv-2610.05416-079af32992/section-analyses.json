@@ -1,0 +1,229 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 3,
+          "section_title": "3 Method",
+          "summary_ko": "방법 개요에서 바뀌는 것은 영상 자기 어텐션이다. 텍스트 조건이나 음성 분기의 모든 처리를 새로운 방식으로 바꾼 것이 아니다. 기존 공동 생성 모델을 계승하고 가장 긴 영상 토큰의 계산을 겨냥한다는 점이 구현 범위를 정한다. 따라서 구조를 이해할 때 입력부터 출력까지 모든 구성요소를 새로 만든 모델로 상상할 필요가 없다. 기존 기반 모델의 능력과 제안된 희소 구조가 함께 결과를 만들며, 제안 부분만의 효과는 같은 기반을 둔 비교로 확인해야 한다. 변경 범위를 좁힌 설명이 다른 시스템으로 옮길 때 필요한 조건도 드러낸다.",
+          "evidence": [
+            {
+              "section_order": 3,
+              "section_title": "3 Method",
+              "source": "huggingface_markdown",
+              "excerpt": "and replaces video self-attention with its sparse attention",
+              "line_start": 41,
+              "line_end": 46,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "3.1 Dynamic Block Shape",
+              "source": "huggingface_markdown",
+              "excerpt": "Prism applies sparse attention only to the video self-attention, since it dominates the cost at 2K, whereas the cross-attention and audio branch operate on a much shorter sequence, making the cost negligible.",
+              "line_start": 47,
+              "line_end": 90,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Dynamic Block Shape",
+          "summary_ko": "한 영역의 변화가 주로 시간 방향에 몰려 있다면 시간으로 길게 묶는 순간 서로 다른 동작을 섞게 된다. 반대로 배경처럼 반복적인 영역은 크게 묶어도 대표값이 덜 손상될 수 있다. Prism은 이런 방향별 차이를 영상 특징 통계에서 얻고 소리와의 결합을 추가 안내로 사용한다. 단순히 소리가 있는 모든 위치에 같은 크기의 세밀한 블록을 주는 방식과도 다르다. 형태와 크기의 결정은 정보 구조를 대략 추정한 것이며 실제 객체 경계의 정답을 알고 분할하는 것은 아니다. 안내 특징이 잘못되면 블록 선택도 영향을 받을 수 있다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "3.1 Dynamic Block Shape",
+              "source": "huggingface_markdown",
+              "excerpt": "The axis with the largest variance receives the shortest edge (finest partitioning), keeping blocks internally coherent.",
+              "line_start": 47,
+              "line_end": 90,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "3.1 Dynamic Block Shape",
+              "source": "huggingface_markdown",
+              "excerpt": "In sound-producing regions (high \\bar{a}), it steers block shape assignment toward audio-visual coupling. In silent regions (low \\bar{a}), the audio term vanishes.",
+              "line_start": 47,
+              "line_end": 90,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "3.1 Dynamic Block Shape",
+              "source": "huggingface_markdown",
+              "excerpt": "We do not apply token-level dynamic shapes (different shapes coexisting within one zone), as the Triton kernel requires memory-contiguous tiles.",
+              "line_start": 47,
+              "line_end": 90,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Dynamic Per-Query Sparsity",
+          "summary_ko": "상위 점수 블록만 일정 수 고르면 넓게 분산된 맥락이 잘릴 수 있다. 누적 확률만 기준으로 삼으면 반대로 최소한의 맥락 보장이 약해질 수 있다. 이 절은 두 규칙의 합집합으로 그런 성향을 조절한다. 중요한 것은 큰 영역의 경계가 전역 키 선택을 막지 않는다는 점이다. 지역별 형태는 묶음 내부 표현을 다듬고, 전역 선택은 묶음 사이의 관계를 찾는다. 이런 구분을 해야 지역 창 계산이나 단순 토큰 삭제와의 차이를 이해할 수 있다. 선택된 블록 개수가 질문에 따라 달라진다는 점도 실제 실행 비용 분석에 포함돼야 한다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.2 Dynamic Per-Query Sparsity",
+              "source": "huggingface_markdown",
+              "excerpt": "Top-p adaptively expands the attended set (Top-k) for queries with dispersed attention, allocating more computation where needed.",
+              "line_start": 91,
+              "line_end": 99,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 10,
+              "section_title": "4.3 Ablation Study",
+              "source": "huggingface_markdown",
+              "excerpt": "Only Top-p lacks minimum coverage, losing critical context.",
+              "line_start": 135,
+              "line_end": 163,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 4,
+              "section_title": "3.1 Dynamic Block Shape",
+              "source": "huggingface_markdown",
+              "excerpt": "Note that zones determine only block shape, not which key blocks each query attends to.",
+              "line_start": 47,
+              "line_end": 90,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Training",
+          "summary_ko": "이 절은 생성 손실 아래에서 영상과 음성 모델을 함께 학습한다는 점을 명시한다. 희소 어텐션을 넣은 뒤 특징 자체가 그 구조에 적응할 기회를 준다. 이미 학습된 전체 어텐션 모델을 실행할 때만 근사하는 방법과는 비교 질문이 다르다. 그러므로 적용 비용을 추론 커널 교체 비용만으로 계산하면 불완전하다. 학습 자료와 기반 체크포인트, 학습량도 결과의 일부다. 동시에 기존 생성 목표를 유지한다는 것은 품질 향상이 완전히 다른 출력 목표를 최적화해서 얻어진 결과는 아니라는 뜻이다. 어느 부분이 동일하고 어느 부분이 변했는지 분리해서 봐야 한다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.3 Training",
+              "source": "huggingface_markdown",
+              "excerpt": "We use the video/audio flow matching loss",
+              "line_start": 100,
+              "line_end": 107,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 3,
+              "section_title": "3 Method",
+              "source": "huggingface_markdown",
+              "excerpt": "and replaces video self-attention with its sparse attention",
+              "line_start": 41,
+              "line_end": 46,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Comparison with State-of-the-Art Methods",
+          "summary_ko": "영상의 사실감과 동작, 발화 문자 오류, 소리와 입 모양의 정렬은 같은 성질이 아니다. 하나의 점수가 좋아졌다고 모든 사용자 경험이 좋아졌다고 단정할 수 없다. 본문은 해상도별 평가 조건을 구분하고 상용 모델과의 간격도 인정한다. 특히 저해상도 생성 뒤 확대하는 비교군은 직접 고해상도 생성과 경로가 달라서 해상도라는 이름만 보고 동일 연산 조건이라고 보면 안 된다. 여러 지표와 정성 결과를 함께 읽되, 저자의 데이터 수집과 평가 모델 선택이 결과에 영향을 줄 수 있음을 남겨야 한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "4.2 Comparison with State-of-the-Art Methods",
+              "source": "huggingface_markdown",
+              "excerpt": "Notably, experiments on VABench and MOVA-Bench are conducted at the default 720p resolution, with Prism trained on our training set resized to 720p.",
+              "line_start": 114,
+              "line_end": 134,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 9,
+              "section_title": "4.2 Comparison with State-of-the-Art Methods",
+              "source": "huggingface_markdown",
+              "excerpt": "Commercial models outperform our model in visual realism and audio aesthetics due to large model parameters and datasets.",
+              "line_start": 114,
+              "line_end": 134,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            },
+            {
+              "section_order": 27,
+              "section_title": "A.13 Speed and GPU Resource Comparison",
+              "source": "huggingface_markdown",
+              "excerpt": "The inference Speed is measured for native 10-second (FPS=24) 2K joint video-audio generation on 4 NVIDIA H800 GPUs.",
+              "line_start": 638,
+              "line_end": 655,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.97,
+              "rationale": "보존 원문과 직접 대조한 인용이며 범위는 해당 절을 가리킨다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

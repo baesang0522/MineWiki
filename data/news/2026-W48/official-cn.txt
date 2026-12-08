@@ -1,0 +1,151 @@
+# Web reader returned text snapshot; not a complete HTML archive.
+sensetime.com (https://sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152)
+citeturn6view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152","lineno":33}); Total lines: 224
+L0: 【0†产品】
+L1: 
+L2: 【1†技术】
+L3: 
+L4: 【2†新闻】
+L5: 
+L6: 【3†投资者】
+L7: 
+L8: 【4†人才招聘†hr.sensetime.com】
+L9: 
+L10: 公司
+L11: 
+L12: 简体中文
+L13: 
+L14: 【5†产品咨询】
+L15: 
+L16: 【0†产品】【1†技术】【2†新闻】【3†投资者】【4†人才招聘†hr.sensetime.com】
+L17: 
+L18: 公司
+L19: 
+L20: 【6†公司介绍】【7†AI 伦理与治理】【8†联系我们】
+L21: 
+L22: 企业社会责任
+L23: 
+L24: 【9†社会与环境】【10†可持续发展报告】
+L25: 
+L26: 商汤生态
+L27: 
+L28: 【11†大模型生态伙伴计划】【12†成为伙伴】
+L29: 
+L30: 【13†致敬创始人†www.sensetime.com】
+L31: 
+L32: 【5†产品咨询】
+L33: # SenseNova U1.6 正式发布：美学进阶，字准意达
+L34: 
+L35: 2026/11/24 10min分享
+L36: 
+L37: 今天，我们正式发布并开源 SenseNova U1.6。
+L38: 
+L39: 一张海报已经好看到想发出去了。放大一看，里面却有个错字。画出这张图的 AI，能自己发现并改掉它吗？
+L40: 
+L41: SenseNova U1.6 延续了 U 系列的理解与生成统一范式，首次为该系列的 8B 开源模型带来原生图像自修正。 开启自修正后，同一个模型可以先生成首稿，再对照原始提示检查画面，并根据发现的文字问题生成修正版。
+L42: 
+L43: 字要写得准，画面也要经得起细看。 人像的光影、插画的笔触、海报里字体与版式的配合，也是 U1.6 这次打磨的细节。
+L44: 
+L45: 
+L46: 
+L47: 在内部用户评测中，U1.6 Lite 的美学得分比 U1.5 Lite 高约10%。在 UltraTextBench 密集信息图测试中，U1.6 Lite 的得分从单次生成的 86.04 升至开启自修正后的 92.28，相对提升 约 7%。
+L48: 
+L49: 
+L50: 
+L51: 【14†Image†oss.sensetime.com】
+L52: 我们已正式开源 SenseNova U1.6 模型权重。用户还可在 商汤小浣熊、Seko、Kapi相机、SenseNova Token Plan、SenseNova Studio 等产品或平台上体验。
+L53: 
+L54: 模型已上线 ComfyUI，创作者可在熟悉的工作流中调用它的图像生成与自修正能力。
+L55: 
+L56: 
+L57: 
+L58: 【15†Image†oss.sensetime.com】
+L59: 当“画得出来”不再是难题，“画得恰到好处”才是真正的分水岭。同一句提示词，有人想要照片般的真实，有人期待风格化的表达——“美”从来没有统一答案。SenseNova U1.6 的选择，是把美学反馈做得更细，让输出更贴合不同题材的审美期待。人像与写实看重真实感、质感与光影，艺术创作强调创意与风格，信息图则需兼顾文字、布局与整体设计。针对不同题材各有侧重的审美逻辑，SenseNova U1.6 训练面向不同内容的美学模型，把审美要求转化为有针对性的训练反馈，细致改善影响最终观感的每一处细节。针对文字生成，我们加强了透视文字、艺术字等复杂表达，引入了面向文字与布局的信息图美学模型，在提升文字准确性的同时，保留字体表现力、空间透视与版面美感——让“写对”与“好看”不再互相牺牲。
+L60: 
+L61: 「 人像 ：把氛围感"拍"进一张图 」
+L62: 人像创作的核心是真实感、质感与光影。SenseNova U1.6 对“相机语言”的理解更进一步：动态模糊的速度感、胶片颗粒与复古色调、不同相机的镜头质感，都能通过一句提示词直接调用。从复古胶片到经典相机风格，数十种胶片质感随心选择——无论是“大片感”还是“随手一拍的真实”，都由你决定。（以下图片皆能点开查看到大图）
+L63: 
+L64: 影像摄影风格
+L65: 
+L66: 【16†Image†oss.sensetime.com】  | 【17†Image†oss.sensetime.com】
+L67: 
+L68: 复古/电影胶片风
+L69: 
+L70: 【18†Image†oss.sensetime.com】  | 【19†Image†oss.sensetime.com】
+L71: 
+L72: 光影与动态模糊
+L73: 
+L74: 【20†Image†oss.sensetime.com】  | 【21†Image†oss.sensetime.com】
+L75: 【22†Image†oss.sensetime.com】  | 【23†Image†oss.sensetime.com】
+L76: 
+L77: 创意镜头：鱼眼、超广角、低机位
+L78: 【24†Image†oss.sensetime.com】  | 【25†Image†oss.sensetime.com】
+L79: 【26†Image†oss.sensetime.com】  | 【27†Image†oss.sensetime.com】
+L80: 
+L81: 超现实风格
+L82: 
+L83: 【28†Image†oss.sensetime.com】  | 【29†Image†oss.sensetime.com】
+L84: 
+L85: 时尚潮流
+L86: 
+L87: 【30†Image†oss.sensetime.com】  | 【31†Image†oss.sensetime.com】
+L88: 
+L89: 微距摄影风
+L90: 
+L91: 【32†Image†oss.sensetime.com】  | 【33†Image†oss.sensetime.com】
+L92: 
+L93: 新中式胶片摄影
+L94: 
+L95: 【34†Image†oss.sensetime.com】  | 【35†Image†oss.sensetime.com】
+L96: 
+L97: 「 插画：笔触即风格 」
+L98: 插画的生命力在于创意与风格。SenseNova U1.6 在笔触层面的进步尤为明显：灵感类、抽象类插画画风更灵动，毛毡风等材质感风格质感细腻，画面分割与构图也更大胆多样。同一主题换一种画风描述，便能得到截然不同的视觉语言。
+L99: 
+L100: 
+L101: 
+L102: 国风
+L103: 
+L104: 【36†Image: image.gif†oss.sensetime.com】
+L105: Prompt：一幅具有厚涂质感的数字概念艺术插画，采用仰视的纵向透视构图。画面展现了一条狭窄且陡峭的青石板阶梯，向画面深处上方延伸。阶梯两侧是高耸入云的朱红色宫墙，墙面在阳光下呈现出鲜艳的橙红色调，而在阴影中则转为深沉的暗红与青灰色。右侧墙壁被明亮的暖黄色阳光照亮，光影界限分明，投射出清晰的几何阴影。左侧墙壁及大部分阶梯处于背光阴影中，色调偏冷青。画面上方可见交错的传统中式建筑屋檐，瓦片呈青灰色，檐角起翘。大量金黄与褐色的秋季树叶从墙头垂下或飘散在空中，左侧前景有大片虚化的深色枝叶作为遮挡，增加了画面的层次感与景深。在阶梯中央，一个微小的人物骑着一匹深褐色的马，正背对观众缓缓向上攀登。人物身着深色古装，似乎戴着斗笠，马匹体态健硕，毛随风微动。整体笔触粗犷豪放，色彩以朱红、石、土黄和青灰为主，营造出一种古朴、静谧且略带苍凉的秋日氛围，光线温暖而富有戏剧性。
+L106: 
+L107: 水墨
+L108: 
+L109: 【37†Image: image.gif†oss.sensetime.com】
+L110: Prompt：一幅横向宽幅的数字绘画插画，展现国风武侠意境。画面左侧站立着一位女性剑客，她头戴宽大的竹编斗笠，帽檐下垂着半透明的薄纱，黑色的长发在风中剧烈地向后飞扬，几缕发丝拂过脸颊。她身穿朱红色的交领古装长袍，外披一件深橄榄绿色的衣式披肩，披肩下摆呈细密的流苏状。她身体微侧，面朝右方，眼神平静地望向远方，双手在胸前交叉，右手紧紧握住背后斜背的长剑剑柄。画面右侧及背景是广阔的青绿色海面与灰白色的天空，多只黑白相间的海鸥在空中翱翔。前景右侧有一只巨大的海鸥正展翅掠过，姿态生动清晰，翅膀细节锐利；远处还有若干较小的海鸥剪影。左下角有深褐色的岩石局部作为前景遮挡。整体画风兼具水墨的写意与数字厚涂的质感，笔触潇洒，色彩以青绿、灰白为主，人物的红衣作为视觉中心，光线柔和漫射，营造出苍茫辽阔且宁静的氛围。
+L111: 
+L112: 壁画/版画
+L113: 
+L114: 【38†Image: image.gif†oss.sensetime.com】
+L115: 
+L116: Prompt：东方古典风景插画，巨大的淡黄满月照着青绿山峦和红柱蓝瓦楼阁，祥云、松树与瀑布穿插其间，细腻工笔线条结合版画颗粒，色彩典雅。
+L117: 
+L118: 渐变颗粒/弥散风渐变插画模糊光效
+L119: 【39†Image: image.gif†oss.sensetime.com】  | 【40†Image: image.gif†oss.sensetime.com】
+L120: 
+L121: 模糊光效
+L122: 
+L123: 【41†Image: image.gif†oss.sensetime.com】  | 【42†Image: image.gif†oss.sensetime.com】
+L124: 
+L125: 厚涂/油画
+L126: 
+L127: 【43†Image: image.gif†oss.sensetime.com】  | 【44†Image: image.gif†oss.sensetime.com】  | 【45†Image: image.gif†oss.sensetime.com】
+L128: 
+L129: 手绘/蜡笔质感/彩铅
+L130: 
+L131: 【46†Image: image.gif†oss.sensetime.com】  | 【47†Image: image.gif†oss.sensetime.com】  | 【48†Image: image.gif†oss.sensetime.com】
+L132: 
+L133: 超现实风格
+L134: 【49†Image: image.gif†oss.sensetime.com】  | 【50†Image: image.gif†oss.sensetime.com】
+L135: 
+L136: 概念插画/抽象
+L137: 
+L138: 【51†Image: image.gif†oss.sensetime.com】  | 【52†Image: image.gif†oss.sensetime.com】
+L139: 
+L140: 
+L141: 
+L142: 「 创意海报：一次出图，字准、有设计感 」
+L143: 
+L144: 
+L145: 
+L146: 中低密度信息图是日常使用频率最高的创作场景之一。SenseNova U1.6 支持一次出图完成图文结合的海报：文字准确、版面有设计感，还能驾驭艺术字、非常规字形与手写体，把“字”本身变成画面的创意元素。这对活动海报、社交媒体封面的创作者尤其友好。
+

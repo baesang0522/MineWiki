@@ -1,0 +1,66 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.18813",
+  "analysis_sha256": "025cc8f9479ee5a833003ebc260a7bfde3aeaedb2b1174eaf5a4bd9f33aac79e",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Fresh-validation harness admission",
+      "aliases": [
+        "새 검증 자료 기반 하네스 채택"
+      ],
+      "tags": [
+        "harness",
+        "validation"
+      ],
+      "content": {
+        "overview_ko": "탐색으로 만든 후보를 고정한 다음 독립된 새 과제로 기존 하네스와 비교해 채택하는 절차야.",
+        "why_needed_ko": "반복해서 본 검사 결과에 맞춘 후보는 검증 자료에도 과적합할 수 있어.",
+        "core_idea_ko": "경험적 개선 차이뿐 아니라 표본 불확실성을 포함한 개선 근거를 요구해.",
+        "steps_ko": [
+          "후보를 고정해.",
+          "독립 과제를 새로 뽑아.",
+          "같은 과제에서 기존 버전과 비교해.",
+          "불확실성을 포함한 개선 조건으로 채택해."
+        ],
+        "formula_or_procedure_ko": "새 검증에서의 손실 차이에 불확실성 여유를 더한 상한이 음수일 때 채택해. 검증을 보고 고친 후보는 새 자료가 필요해.",
+        "example_ko": "학습용 예시로 실패 과제를 보고 만든 패치는 그 실패를 고쳤는지만 확인하지 말고 독립적인 과제 묶음에서도 비교해야 해.",
+        "advantages_ko": [
+          "탐색 점수와 채택 근거의 혼동을 줄여."
+        ],
+        "limitations_ko": [
+          "독립 과제 확보 비용이 있어.",
+          "과거 혼합 분포의 개선이 임의의 미래를 보장하지 않아."
+        ],
+        "changed_components_ko": [
+          "채택용 자료와 탐색용 자료의 관계를 명시해."
+        ],
+        "unchanged_components_ko": [
+          "모델 가중치를 고정한 채 하네스를 수정해."
+        ],
+        "uncertainty_ko": "실제 작업의 상관과 평가 편향이 이론 가정에 미치는 영향은 운영 환경에서 확인해야 해."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Self-evolving Agent Harness Preprint",
+          "source": "arxiv_pdf",
+          "excerpt": "Admission with fresh validation.Let ¯Rk(H) =k −1Pk\ns=1Rs(H)denote risk on the uniform\nhistorical mixture. At each ofTrounds, fix at mostKcandidates, then draw a fresh validation set\nVk ofmindependent tasks from this mixture, independent of candidate construction conditional on\nthe prior history. For candidateH′, define\n∆k(H′) = ¯Rk(H′)− ¯Rk(Hk−1),\nb∆k(H′) = 1\nm\nX\nz∈Vk\n[ℓ(H′,z)−ℓ(H k−1,z)]. (7)\nPaired differences lie in[−1,1], with range width2. Conditional Hoeffding bounds followed by\na union bound over at mostKTcomparisons give, simultaneously with probability at least1−\nδ(Hoeffding, 1963),\n∆k(H′)≤ b∆k(H′) +\nr\n2 ln(KT/δ)\nm .(8)\nAccept only candidates with negative upper bounds. Edits or merges informed byV k need fresh\nvalidation; mixture gains do not ensure groupwise retention. HarnessBank reuses training tasks for\nscreening before a separate final test; Self-Harness reuses a held-out regression split (Luo et al.,\n2026; Zhang et al., 2026a). These search-time checks lack the assumed independence. Secrecy and\ncomparison-count corrections do not remove adaptive dependence; use fresh ",
+          "line_start": null,
+          "line_end": null,
+          "page_start": 7,
+          "page_end": 7,
+          "confidence": 0.95,
+          "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+        }
+      ],
+      "confidence": 0.85,
+      "paper_relation": "introduces",
+      "paper_relation_description": "후보 탐색과 운영 채택의 근거를 분리해 일반화 주장의 조건을 이해해.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

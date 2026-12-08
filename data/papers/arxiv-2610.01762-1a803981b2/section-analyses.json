@@ -1,0 +1,307 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 6,
+          "section_title": "3.1 Overall Architecture",
+          "summary_ko": "전체 구조는 영상 특징과 텍스트 이력을 시간 순서로 함께 입력하는 언어 모델이다. 제어 토큰은 관찰 기록, 사건 요약, 대기, 응답 시작 같은 출력 역할을 구별한다. 기록을 쓰는 것과 사용자에게 답하는 것은 모두 텍스트 생성이지만 조건과 목적이 다르다. 최근 영상 창은 직접적인 시각 증거를 보존하고 텍스트 기록은 창 밖 과거를 대표한다. 이때 입력에는 현재까지 이용 가능한 정보만 들어가야 한다. 제어 토큰 이름이 명확하다고 상태 판단이 항상 정확한 것은 아니므로 실제 근거가 충분할 때 답했는지 별도 평가한다. 상태 표시와 객관적 답변 가능성을 혼동하지 않는 것이 중요하다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.1 Overall Architecture",
+              "source": "arxiv_html",
+              "excerpt": "A Recent- N N FIFO sliding window retains only the visual tokens corresponding to the latest N N observed frames.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 468,
+              "line_end": 480,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 7,
+              "section_title": "3.2 Proactive Hierarchical Caption Memory",
+              "source": "arxiv_html",
+              "excerpt": "Both record types are supervised to describe only content supported by the video observed so far, providing reusable factual context for subsequent predictions.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 481,
+              "line_end": 496,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 8,
+              "section_title": "3.3 Proactive State Transition Learning",
+              "source": "arxiv_html",
+              "excerpt": "At inference, the model generates control states and text directly from its learned conditional distributions without applying PSTL or an external transition policy.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 497,
+              "line_end": 534,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.2 Proactive Hierarchical Caption Memory",
+          "summary_ko": "계층적 기억은 짧은 구간의 대상과 행동 및 상태 변화를 담는 기록과 완료 사건의 더 큰 요약을 함께 둔다. 세부 기록은 나중의 구체적 질문에 도움이 되고 사건 요약은 여러 관찰을 묶는 문맥을 제공한다. 두 종류 모두 이미 본 영상에서 뒷받침되는 내용이어야 한다. 생성된 기록은 원본 프레임이 최근 창에서 사라진 뒤에도 남아 질문과 무관하게 재사용된다. 하지만 텍스트로 압축한 순간 기록에 없는 시각 세부는 빠질 수 있다. 과거 영상을 검색하는 장치가 아니라 모델이 선택한 사실을 유지하는 장치라는 점이 핵심이다. 따라서 기억의 길이뿐 아니라 무엇을 쓰는지와 그 정확도가 성능을 결정한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3.2 Proactive Hierarchical Caption Memory",
+              "source": "arxiv_html",
+              "excerpt": "This heterogeneous representation extends access to past events through compact text while keeping the Recent- N N visual window unchanged.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 481,
+              "line_end": 496,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 7,
+              "section_title": "3.2 Proactive Hierarchical Caption Memory",
+              "source": "arxiv_html",
+              "excerpt": "Both record types are supervised to describe only content supported by the video observed so far, providing reusable factual context for subsequent predictions.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 481,
+              "line_end": 496,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 22,
+              "section_title": "A.2 Online Inference with PHCM",
+              "source": "arxiv_html",
+              "excerpt": "No external retriever, memory encoder, or post-hoc access to discarded visual features is used.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 1753,
+              "line_end": 1760,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.3 Proactive State Transition Learning",
+          "summary_ko": "상태 지도는 출력 시작점이 드문 불균형을 다룬다. 이전 상태와 현재 상태의 전이별로 표본 수를 조절하고 출력 시작점은 모두 남긴다. 선택되지 않은 위치는 상태 손실에 기여하지 않지만 전체 인과적 입력 배열에는 그대로 존재한다. 따라서 뒤의 예측은 그 대기 상태를 문맥으로 볼 수 있고 캡션 및 과제 텍스트의 지도도 유지된다. 이 차이를 놓치면 모델의 입력 길이나 추론 비용이 같은 비율로 줄었다고 오해하기 쉽다. 지도 비율은 손실에 사용한 상태 위치의 비율이지 전체 훈련 토큰 삭제율이 아니다. 추론 시에는 선택 알고리즘 없이 학습한 생성 분포를 사용한다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "3.3 Proactive State Transition Learning",
+              "source": "arxiv_html",
+              "excerpt": "Unselected state tokens remain in the causal sequence but are excluded from the state loss.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 497,
+              "line_end": 534,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 8,
+              "section_title": "3.3 Proactive State Transition Learning",
+              "source": "arxiv_html",
+              "excerpt": "This preserves supervision for all output-initiating tokens while selecting examples of both state changes and state persistence.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 497,
+              "line_end": 534,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 8,
+              "section_title": "3.3 Proactive State Transition Learning",
+              "source": "arxiv_html",
+              "excerpt": "At inference, the model generates control states and text directly from its learned conditional distributions without applying PSTL or an external transition policy.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 497,
+              "line_end": 534,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "4.1 Streaming Caption Synthesis",
+          "summary_ko": "오프라인 영상의 전체 해설은 나중에 일어나는 사건을 알고 작성될 수 있다. 이를 스트리밍 정답으로 사용할 때는 현재까지 본 근거만 포함하도록 내용과 공개 시간을 모두 조정해야 한다. 지역 캡션은 관련 구간을 본 뒤에, 사건 요약은 사건이 완료된 뒤에 배치한다. 전체 영상 요약은 스트림이 끝난 후의 지시 응답으로 쓰므로 지속 기억의 다른 유형과 역할이 다르다. 이런 시간 정렬은 모델이 미래 정보를 언어적 선입견으로 추측하도록 학습되는 위험을 줄이려는 것이다. 자동 주석의 사실성과 시간 경계 검토는 여전히 필요하며 형식상 시간표가 있다고 근거가 충분하다는 보장은 없다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "4.1 Streaming Caption Synthesis",
+              "source": "arxiv_html",
+              "excerpt": "Local descriptions are released only after their supporting visual intervals have been observed, whereas segment-level summaries are released only after the corresponding events or segments are complete.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 545,
+              "line_end": 565,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 7,
+              "section_title": "3.2 Proactive Hierarchical Caption Memory",
+              "source": "arxiv_html",
+              "excerpt": "Both record types are supervised to describe only content supported by the video observed so far, providing reusable factual context for subsequent predictions.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 481,
+              "line_end": 496,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.2 Streaming QA Synthesis",
+          "summary_ko": "질문에 답할 수 있는 넓은 구간을 찾는 것만으로 가장 적절한 응답 시간이 정해지지는 않는다. 필요한 증거가 구간 초반에 충분해질 수도 있고 여러 관찰이 쌓여야 할 수도 있다. 논문은 먼저 제한된 구간만 보고 답을 회복할 수 있는지 확인하고 그 안의 후보 시점들을 비교한다. 부록의 기준은 평활화한 점수가 최고점에 가까운 이른 위치를 고르는 방식이다. 이 시점은 모델 기반 점수와 허용폭에 의존하므로 사람이 판단한 유일한 정답 시간으로 취급하지 않는다. 응답을 앞당기는 것과 근거 충분성을 유지하는 것 사이의 균형을 어떻게 측정했는지 읽는 것이 중요하다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "4.2 Streaming QA Synthesis",
+              "source": "arxiv_html",
+              "excerpt": "We select the earliest timestamp whose score satisfies the corresponding reliability criterion as the calibrated response time.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 566,
+              "line_end": 584,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 26,
+              "section_title": "B.3 Streaming QA Construction",
+              "source": "arxiv_html",
+              "excerpt": "We compute the peak smoothed score over eligible candidates and select the earliest eligible candidate whose smoothed score is no more than 0.04 below this peak.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 2445,
+              "line_end": 2468,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 14,
+          "section_title": "5.2 Ablations and Findings",
+          "summary_ko": "기억 보존은 같은 최근 창 조건에서 과거 질문 점수를 높이는 근거를 제공한다. 현재 지각 점수도 일부 개선되어 과거 기억을 추가하면 반드시 현재 능력이 희생된다는 단순한 가정과 다르다. 그러나 전체 시각 기록 기준과 비교한 모든 기억 지표가 더 높은 것은 아니다. 원문은 특정 하위 지표에서 약간 낮은 결과도 명시한다. 이런 예외를 지우고 지각과 기억 모두 완전히 우월하다고 요약하면 주장 범위를 넓히게 된다. 상태 지도 소거 역시 같은 비율의 무작위 선택과 비교해야 선택 규칙의 기여를 읽을 수 있다. 결과를 개입별·지표별로 나누는 것이 핵심이다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "5.2 Ablations and Findings",
+              "source": "arxiv_html",
+              "excerpt": "retaining these records improves ASI from 63.5 to 71.6 and EPM from 62.0 to 62.6.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 834,
+              "line_end": 963,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 14,
+              "section_title": "5.2 Ablations and Findings",
+              "source": "arxiv_html",
+              "excerpt": "Its EPM score is slightly lower than Full (62.6 vs. 63.0).",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 834,
+              "line_end": 963,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 14,
+              "section_title": "5.2 Ablations and Findings",
+              "source": "arxiv_html",
+              "excerpt": "With only 27.5% of annotated state tokens supervised, it achieves the best results on all three benchmarks: 48.7 on ProactiveVQA, 36.6 on OmniMMI, and 41.6 on OVO-Timing.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 834,
+              "line_end": 963,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "5.3 Efficiency and Latency",
+          "summary_ko": "본문 효율 표는 질문에 답하는 단계에서 전체 시각 기록, 최근 창, 최근 창과 캡션 기억을 비교한다. 캡션 기억은 미리 만들어져 있으므로 이 표는 기억 쓰기 비용을 포함한 전체 스트리밍 처리량을 나타내지 않는다. 최근 창 기준보다 약간 큰 문맥과 비용으로 과거 근거를 이용할 수 있다는 것이 직접적인 관찰이다. 단일 영상과 장치에서 얻은 첫 토큰 지연을 모든 길이의 영상에 일반화해서는 안 된다. 운영에서는 기록 생성, 영상 전처리, 입력 구성, 답변 생성의 비용을 따로 측정한 뒤 전체 지연을 확인해야 한다. 부록의 온라인 생성 실험은 그중 별도의 조건을 다룬다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "5.3 Efficiency and Latency",
+              "source": "arxiv_html",
+              "excerpt": "PHCM (Ours) Recent-16 ✓ \\checkmark 9.98 4,308 0.124",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 964,
+              "line_end": 1009,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 15,
+              "section_title": "5.3 Efficiency and Latency",
+              "source": "arxiv_html",
+              "excerpt": "PHCM additionally uses precomputed caption memory.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 964,
+              "line_end": 1009,
+              "page_start": null,
+              "page_end": null
+            },
+            {
+              "section_order": 34,
+              "section_title": "E.3 Efficiency of Online Memory Construction",
+              "source": "arxiv_html",
+              "excerpt": "PHCM averages 0.636 s per update, remaining below the 1 s input interval even with a 128-frame visual context.",
+              "confidence": 0.96,
+              "rationale": "원문 해당 절의 명시적 서술과 대조했다.",
+              "line_start": 3847,
+              "line_end": 3897,
+              "page_start": null,
+              "page_end": null
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

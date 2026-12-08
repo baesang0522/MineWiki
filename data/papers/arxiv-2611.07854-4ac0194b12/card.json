@@ -1,0 +1,196 @@
+{
+  "stable_id": "arxiv:2611.07854",
+  "title": "Towards Foundation Decision Models: Drex",
+  "problem": "요청마다 다른 후보 집합을 갖는 판단 과제에서 텍스트 생성과 파싱 없이 확률을 직접 얻고 싶다.",
+  "method": "공유 문맥의 질문별 포인터 점수 또는 질문별 양방향 인코딩의 코드별 읽기로 선택지 분포를 반환한다.",
+  "components": [
+    "pointer head"
+  ],
+  "datasets": [
+    "Decision Index"
+  ],
+  "metrics": [
+    "option-order flip rate"
+  ],
+  "conclusions": [
+    "일관성 손실을 뺀 통제 비교에서 순서 변경률이 4.2%에서 6.3%로 높아졌다."
+  ],
+  "limitations": [
+    "Max의 구조·데이터·모델 규모가 함께 바뀌어 개별 구조의 인과적 기여는 분리되지 않았다."
+  ],
+  "concept_ids": [
+    "question-isolated-shared-state-scoring"
+  ],
+  "referenced_dois": [
+    "10.1162/neco.1991.3.1.79",
+    "10.18653/v1/2021.acl-long.29"
+  ],
+  "referenced_arxiv_ids": [
+    "1705.10743",
+    "1901.04085",
+    "1908.09453",
+    "2110.14168",
+    "2207.05221",
+    "2307.09702",
+    "2310.08319",
+    "2501.14249",
+    "2503.23303",
+    "2505.07608",
+    "2505.09388"
+  ],
+  "evidence_locations": [
+    "1 Introduction (18-39)",
+    "4.1 Pointer head (118-127)",
+    "5 Drex Max: a dense multimodal decision model (128-133)",
+    "Definition 1(Decision request). (77-84)",
+    "Effect of the consistency loss terms. (422-425)",
+    "Flip rate and accuracy. (388-391)",
+    "Pointer and readout heads. (466-469)",
+    "Protocol. (352-359)"
+  ],
+  "published_date": "2026-11-05",
+  "doi": null,
+  "arxiv_id": "2611.07854",
+  "tasks": [
+    "decision modeling"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "analysis/arxiv-2611.07854-4ac0194b12/paper-analysis.json",
+  "html_path": "reports/2026-W45/papers/arxiv-2611.07854-4ac0194b12.html",
+  "source_analysis_sha256": "4e7a6204320d8ea6bec07ff952dbe1e2ed06d13279e0e6b2795f2acdccae02cd",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "결정 모델 구조와 사후 학습 비교",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 7,
+        "section_title": "Definition 1(Decision request).",
+        "source": "huggingface_markdown",
+        "excerpt": "A request is a tuple (S,\\mathcal{I},\\{q_{k}\\}_{k=1}^{Q}) where S is the _state_ (text, or JSON rendered as indented text), \\mathcal{I} is an optional, possibly empty set of images, and each question q_{k}=(\\tau_{k},u_{k},O_{k}) has a type \\tau_{k}\\in\\{\\texttt{choice},\\texttt{noul},\\texttt{score}\\}, an instruction u_{k}, and an ordered option list O_{k}=(o_{k,1},\\dots,o_{k,K_{k}}) with K_{k}\\leq 255. A decision model returns, for every k, a distribution p_{k}\\in\\Delta^{K_{k}-1}.\n\nThe three question types all return a probability distribution over a finite list of options; they differ in how the user specifies the options and in how the answer is reported. A choice question lists named options, with K\\leq 255, and the model returns a probability for each option together with the most probable option. A noul question is a yes/no question: it is a question with two options, O=(\\text{no},\\text{yes}), for which the user may supply definitions of what “yes” and “no” mean, and the output is p(\\text{yes}). We provide it as a separate type so that the user does not have to write out the two op",
+        "line_start": 77,
+        "line_end": 84,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "components": [
+      {
+        "section_order": 11,
+        "section_title": "4.1 Pointer head",
+        "source": "huggingface_markdown",
+        "excerpt": "Let h_{d_{k}}\\in\\mathbb{R}^{d} be the final-layer hidden state at the <decide> token of question block k, and let h_{o_{k,j}}\\in\\mathbb{R}^{d} be the hidden state at its j-th </opt> token. The pointer computes\n\nz_{k,j}=\\frac{1}{\\sqrt{d_{p}}}\\,\\bigl(W_{k}h_{o_{k,j}}\\bigr)^{\\!\\top}\\bigl(W_{q}h_{d_{k}}\\bigr),\\qquad p_{k}=\\operatorname{softmax}\\!\\left(z_{k}/T\\right),(2)\n\nwith W_{q},W_{k}\\in\\mathbb{R}^{d_{p}\\times d} and d_{p}=256 on every released pointer checkpoint, which gives 2d_{p}d parameters: 2.1M for v1.5 (d{=}4096) and 1.0M for v2.0 (d{=}2048), under 0.03% of either backbone. Because </opt> sits at the end of its option, causal attention lets its hidden state summarize the whole option in the context of the state, the instruction, and earlier options. The temperature T is set to T{=}1 during training and in the released v1.5 and v2.0 pointer heads. There is no classification over a global label set. Options are supplied per request, so a question with three options and a question with 150 options use the same head, and an option never seen in training is scored by the same mechan",
+        "line_start": 118,
+        "line_end": 127,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 40,
+        "section_title": "Protocol.",
+        "source": "huggingface_markdown",
+        "excerpt": "To measure the calibration of each model, we evaluate the model on Decision Index 0.4.1 and use every choice decision with gold labels, which yields about 230k decisions in 108k requests per model (retrieval decisions scored by nDCG have no single gold option and are excluded). We additionally aim to compare the effect of task-specific temperature tuning on calibration. To do so, the requests are partitioned into two equal subsets uniformly at random with a fixed seed; the temperature T^{\\star} is fitted with [Eq.14](https://arxiv.org/html/2611.07854#S6.E14 \"In 6.6 Calibration ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\") on one subset and we evaluate calibration on the other, so each model is evaluated on about 115k decisions. Each model is evaluated at its deployed temperature T_{\\mathrm{dep}} ([Section 6.6](https://arxiv.org/html/2611.07854#S6.SS6 \"6.6 Calibration ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\")) and at T^{\\star}. ECE is defined in [Eq.15](https://arxiv.org/html/2611.07854#A2.E15 \"In Metrics. ‣ Appendix B Question types and metrics ‣ Towards F",
+        "line_start": 352,
+        "line_end": 359,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 46,
+        "section_title": "Flip rate and accuracy.",
+        "source": "huggingface_markdown",
+        "excerpt": "We find that random permutations of the option set change the most probable option in 4.3% of Drex Max’s decisions, 5.9% of v2.0’s, 5.3% of v1.5’s, and 4.3% of Jev’s ([Table 5](https://arxiv.org/html/2611.07854#S8.T5 \"In Metrics. ‣ 8.5 Option-order robustness ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\"), [Figure 8](https://arxiv.org/html/2611.07854#S8.F8 \"In Metrics. ‣ 8.5 Option-order robustness ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\")). Reversing the option set, which moves every option, has a greater effect on the output of every model (5.7–8.4%). Despite its readout head, whose logits are tied to positions ([Section 5.2](https://arxiv.org/html/2611.07854#S5.SS2 \"5.2 Readout head ‣ 5 Drex Max: a dense multimodal decision model ‣ Towards Foundation Decision Models: Drex\")), Drex Max is as stable as Jev and more stable than the pointer models, whose hybrid backbones cannot isolate options. Accuracy, however, changes little; Max scores 83.6% under the original ordering and 83.4% under the permutation, and the flips are nearly balanced between gains and los",
+        "line_start": 388,
+        "line_end": 391,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 53,
+        "section_title": "Effect of the consistency loss terms.",
+        "source": "huggingface_markdown",
+        "excerpt": "We find that the consistency terms in the loss function matter for the robustness of the model to the ordering of the options, but not for its accuracy. Without these terms, the model after RLAF reaches nearly the same Decision Index score (66.4 vs. 66.9, which is within the variation between repeated evaluations of the same model) and nearly the same accuracy as the model trained with these terms. However, its flip rate rises from 4.2% to 6.3% (about 67 vs. 100 of the 1,591 decisions). On the decisions with K\\geq 6 options, the flip rate is also higher for the model trained without the consistency terms (from 13.0% to 17.8%), but this subset is too small for the difference to be statistically significant. The model trained without the consistency terms in either stage also has a higher flip rate than the model trained with SFT alone with the terms (6.3% vs. 5.3%). This may be due to the judge’s preferences for specific orderings being distilled into the target model during RLAF. However, these two models differ in both training stages, so this comparison does not properly isolate th",
+        "line_start": 422,
+        "line_end": 425,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 63,
+        "section_title": "Pointer and readout heads.",
+        "source": "huggingface_markdown",
+        "excerpt": "Because Drex Max also differs from the pointer models in its attention mask, its dense 27B backbone, and its training data, isolating the contribution of each of these components is future work. One such study would compare two decision models that use the same Qwen3.8-27B backbone and the same training data: one with a pointer head whose query and key projections are 256-dimensional ([Section 4](https://arxiv.org/html/2611.07854#S4 \"4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\")), and one with a readout head, each trained with and without the non-causal attention mask.",
+        "line_start": 466,
+        "line_end": 469,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "huggingface_markdown",
+        "excerpt": "In all three of the above solutions, the shape of the output is fixed before the model is deployed. A classification head has its labels fixed at training time, a reranker returns one number per candidate, an embedding model returns one vector per input. In contrast, we are interested in the setting where the set of candidate outputs changes across inputs: the user supplies a context, a question and the set of candidate outputs, and the model produces one probability per option. A fixed head does not suffice in this setting. One route is to prompt an autoregressive model for the answer and parse the output text; another is to generate the option and constrain the generation to the allowed strings, a technique with a long history in sequence generation[[2](https://arxiv.org/html/2611.07854#bib.bib70), [25](https://arxiv.org/html/2611.07854#bib.bib71), [65](https://arxiv.org/html/2611.07854#bib.bib73), [75](https://arxiv.org/html/2611.07854#bib.bib64)]. The second option guarantees a valid output, and the probability of an option is computed as the product of per-token probabilities, b",
+        "line_start": 18,
+        "line_end": 39,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "method": [
+      {
+        "section_order": 12,
+        "section_title": "5 Drex Max: a dense multimodal decision model",
+        "source": "huggingface_markdown",
+        "excerpt": "Figure 2: Two ways to score the options of a question. Each small square is one token, colored by its type as in [Figure 1](https://arxiv.org/html/2611.07854#S4.F1 \"In 4 Pointer architecture ‣ Towards Foundation Decision Models: Drex\"); the legend at the bottom lists the token types. (a) The pointer models (DLM, v1.5, and v2.0) encode one sequence per request: the state S, followed by one question block per question. Each question block attends to the state but not to other question blocks, so the state is encoded once and shared by all questions. The pointer head scores each option as the scaled dot product of the hidden state at the option’s </opt> token (the key) and the hidden state at the <decide> token of its question block (the query). (b) Drex Max encodes each question as its own sequence: the image tokens that an image encoder (ViT) produces from the input images, the state S, the instruction, the options, and a final answer marker, the single token <ans>. Each option is written after its option code (A, B, …), which is a single token, and a colon. The 48 Gated DeltaNet laye",
+        "line_start": 128,
+        "line_end": 133,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 1,
+        "section_title": "1 Introduction",
+        "source": "huggingface_markdown",
+        "excerpt": "We study these questions by training and studying four models that share one interface ([Section 3](https://arxiv.org/html/2611.07854#S3 \"3 Problem formulation ‣ Towards Foundation Decision Models: Drex\")) and a common training-data base ([Section 6.1](https://arxiv.org/html/2611.07854#S6.SS1 \"6.1 Training data ‣ 6 Training ‣ Towards Foundation Decision Models: Drex\")), which we extend for training Drex Max. Most of the evidence is comparative, across models, training stages, and inference-time interventions. Therefore, outside one ablation of Drex Max’s training ([Section 8.8](https://arxiv.org/html/2611.07854#S8.SS8 \"8.8 Controlled ablations on Drex Max ‣ 8 Results ‣ Towards Foundation Decision Models: Drex\")), we report associations and trade-offs rather than causal relationships; [Section 10](https://arxiv.org/html/2611.07854#S10 \"10 Discussion and limitations ‣ Towards Foundation Decision Models: Drex\") lists the comparisons we did not run, and the hypotheses that require further experimentation, such as which specific changes in the design and training of Max drive its gains. T",
+        "line_start": 18,
+        "line_end": 39,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.95,
+        "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+      }
+    ]
+  }
+}

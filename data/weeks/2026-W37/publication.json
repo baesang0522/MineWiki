@@ -1,0 +1,89 @@
+{
+  "reference_week": "2026-W37",
+  "window_start": "2026-08-17",
+  "window_end": "2026-09-13",
+  "window_weeks": [
+    "2026-W34",
+    "2026-W35",
+    "2026-W36",
+    "2026-W37"
+  ],
+  "papers": [
+    {
+      "title": "AutoResearch: Insight In, Hallucination Out",
+      "source_url": "https://arxiv.org/abs/2608.17906",
+      "doi": null,
+      "arxiv_id": "2608.17906",
+      "stable_id": "arxiv:2608.17906",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-23",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing",
+      "source_url": "https://arxiv.org/abs/2609.08936",
+      "doi": null,
+      "arxiv_id": "2609.08936",
+      "stable_id": "arxiv:2609.08936",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-08",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "LightNav-0: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation",
+      "source_url": "https://arxiv.org/abs/2608.30935",
+      "doi": null,
+      "arxiv_id": "2608.30935",
+      "stable_id": "arxiv:2608.30935",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-31",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+      "source_url": "https://arxiv.org/abs/2609.10522",
+      "doi": null,
+      "arxiv_id": "2609.10522",
+      "stable_id": "arxiv:2609.10522",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-09",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Programmable World Model",
+      "source_url": "https://arxiv.org/abs/2609.10540",
+      "doi": null,
+      "arxiv_id": "2609.10540",
+      "stable_id": "arxiv:2609.10540",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-09-09",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

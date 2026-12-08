@@ -1,0 +1,92 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2608.17906",
+  "analysis_sha256": "b0b73039a068f38fbe96bcee17621326fd940528421bd51f5c16d1e0fd0b8923",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Evidence-grounded autonomous research",
+      "aliases": [
+        "근거 기반 자율 연구"
+      ],
+      "tags": [
+        "agents",
+        "verification",
+        "research"
+      ],
+      "content": {
+        "overview_ko": "자율 연구의 실행 결과를 관찰·지속 파일·독립 판정에 연결해 결론을 승인하는 절차다.",
+        "why_needed_ko": "코드가 실행됐다는 사실과 과학적 주장이 뒷받침된다는 사실을 구분해야 한다.",
+        "core_idea_ko": "결과를 생산하는 역할과 결과의 타당성을 확인하는 역할을 분리한다.",
+        "steps_ko": [
+          "가설과 실험 계약 작성",
+          "작업 실행 및 증거 파일 보존",
+          "새 문맥에서 독립 검토",
+          "계속·수정·중단 결정"
+        ],
+        "formula_or_procedure_ko": "주장마다 대응하는 증거 집합을 지정하고 기준을 통과한 경우에만 채택한다.",
+        "example_ko": "논문 사례: 빠르지만 불안정한 행렬 곱셈 측정을 거절하고 시간 측정 오류를 수정한 뒤 재평가했다.",
+        "advantages_ko": [
+          "결론의 출처를 추적할 수 있다.",
+          "부정적인 결과도 다음 의사결정에 활용한다."
+        ],
+        "limitations_ko": [
+          "신호와 분야 지식의 품질에 의존한다.",
+          "명시적인 실험 기준이 필요하다."
+        ],
+        "changed_components_ko": [
+          "실행 결과의 승인 절차"
+        ],
+        "unchanged_components_ko": [
+          "실제 실험 환경에서 관찰을 얻어야 한다는 요구"
+        ],
+        "uncertainty_ko": "저자가 평가한 사례 범위의 근거이며 모든 환각을 제거한다는 보장은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "2.3 How Does AutoResearch Execute a Research Idea?",
+          "source": "arxiv_html",
+          "excerpt": "2.3 How Does AutoResearch Execute a Research Idea? As illustrated in Figure 1 , Idea Execution takes a validated hypothesis h h and research plan p p and develops them through a stateful, evidence-grounded workflow.\nThe central design principle is to separate producing a research result from establishing that the result is valid.\nAutoResearch therefore decomposes a research plan into executable units, iteratively updates them with observations from the real environment, and subjects critical outcomes to independent review before they are accepted as research conclusions.",
+          "line_start": 469,
+          "line_end": 476,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.3.2 How Are Errors Detected and Corrections Triggered?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.2 How Are Errors Detected and Corrections Triggered? AutoResearch deliberately separates implementation from critical evaluation.\nThe reviewer examines whether the implementation and experimental protocol remain faithful to the original hypothesis, while the critic assesses whether the observed evidence is sufficient to support the emerging research claim.\nCrucially, critical evaluation is performed by a fresh-context agent that does not inherit the producer’s reasoning trajectory.\nInstead, it receives only the information required for independent assessment, such as the hypothesis, research plan, experimental artifacts, and evaluation criteria.\nThis design reduces anchoring to earlier decisions and forces the evaluator to reconstruct the validity of the result from the research record itself. Let ℰ k \\mathcal{E}_{k} denote the evidence accumulated by step k k and Γ \\Gamma the corresponding evaluation criteria.\nThe independent evaluator produces v k = V ⁡ ( h , p , ℰ k , Γ ) ∈ 𝖯𝖠𝖲𝖲 , 𝖯𝖠𝖱𝖳𝖨𝖠𝖫 , 𝖥𝖠𝖨𝖫 . v_{k}=V(h,p,\\mathcal{E}_{k},\\Gamma)\\in{\\mathsf{PASS},\\mathsf{PARTIAL},\\mathsf{FA",
+          "line_start": 519,
+          "line_end": 555,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        },
+        {
+          "section_order": 11,
+          "section_title": "2.3.3 When Does Evidence Support a Research Claim?",
+          "source": "arxiv_html",
+          "excerpt": "2.3.3 When Does Evidence Support a Research Claim? AutoResearch distinguishes an experimental output from admissible research evidence.\nFor an executed action a i a_{i} , we represent an evidence item as e i = ( a i , o i , r i ) , e_{i}=(a_{i},o_{i},r_{i}), (11) where o i o_{i} is the observed environment output and r i r_{i} denotes the corresponding persistent artifact, such as an evaluation record, log, checkpoint, or result file.\nFor a research claim c c , the system identifies the relevant evidence subset ℰ c ⊆ ℰ \\mathcal{E}_{c}\\subseteq\\mathcal{E} and requires independent verification before the claim is accepted, Accept ⁡ ( c ) ⇒ V ⁡ ( c , ℰ c , Γ c ) = 𝖯𝖠𝖲𝖲 . \\operatorname{Accept}(c)\\Rightarrow V(c,\\mathcal{E}_{c},\\Gamma_{c})=\\mathsf{PASS}. (12) In this sense, execution produces observations, while verification determines whether those observations constitute sufficient evidence for a claim. Evidence also determines how the research process proceeds.\nDepending on the current result, AutoResearch may Continue , Revise , Scale , or Stop ; termination may record a supported, fa",
+          "line_start": 556,
+          "line_end": 595,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+        }
+      ],
+      "confidence": 0.93,
+      "paper_relation": "introduces",
+      "paper_relation_description": "AutoResearch가 실행 산출물과 독립 검증을 통해 결론을 승인하는 절차를 이해한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

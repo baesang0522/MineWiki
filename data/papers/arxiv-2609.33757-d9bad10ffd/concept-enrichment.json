@@ -1,0 +1,88 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2609.33757",
+  "analysis_sha256": "bc25b8c71bb70410619c85b11c8f67bd366a498fee7ac551a21c28339b2a13cc",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Progressive musical commitment",
+      "aliases": [
+        "점진적 음악 결정"
+      ],
+      "tags": [
+        "music",
+        "generation"
+      ],
+      "content": {
+        "overview_ko": "곡의 의도, 악보, 의미 표현, 음향을 차례로 연결해 사람이 개입할 수 있는 작곡 상태를 유지한다.",
+        "why_needed_ko": "음원만 다루면 특정 화음이나 선율을 바꾸면서 원래 구성을 보존하기 어렵다.",
+        "core_idea_ko": "상위 악보는 선율과 화성을 결정하고 하위 표현은 악보에 적히지 않은 연주와 음색을 채운다.",
+        "steps_ko": [
+          "가사와 스타일로 악보를 만든다.",
+          "악보를 의미 토큰으로 확장한다.",
+          "전체 조건을 보고 음향 잠재표현을 복원한다."
+        ],
+        "formula_or_procedure_ko": "텍스트 → 악보 → 의미 토큰 → 음향 잠재표현 → 스테레오 음원.",
+        "example_ko": "학습용 예시: 후렴 화음만 바꾼 악보를 입력하고 새 음원을 들으며 선율이 남는지 확인한다.",
+        "advantages_ko": [
+          "중간 결정을 읽고 고칠 수 있다."
+        ],
+        "limitations_ko": [
+          "악보에 없는 음색은 새로 생성되며 파형 보존을 보장하지 않는다."
+        ],
+        "changed_components_ko": [
+          "작곡 상태의 명시적 표현"
+        ],
+        "unchanged_components_ko": [
+          "마지막 음원 품질을 청취로 확인할 필요"
+        ],
+        "uncertainty_ko": "악보의 문법적 완전성과 모든 장르에서의 편집 안정성을 보장하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.1 Generation Overview",
+          "source": "huggingface_markdown",
+          "excerpt": "YuE2 represents composition explicitly and progressively realizes it through semantic tokens and acoustic latents.",
+          "line_start": 47,
+          "line_end": 62,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "2.3 AR–NAR Mixture-of-Transformers",
+          "source": "huggingface_markdown",
+          "excerpt": "Discrete predictions cannot read the acoustic target, while acoustic states attend to all text, score, and semantic tokens and communicate across the full latent sequence.",
+          "line_start": 73,
+          "line_end": 86,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        },
+        {
+          "section_order": 61,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Explicit composition gives a full-song generator musical decisions that can be inspected and revised before they become sound.",
+          "line_start": 447,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "보존 원문의 해당 절에서 직접 확인한 문장이다. 의미 해석과 독립 재현 여부는 해설에서 구분한다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "악보에서 연주와 음향으로 내려가며 음악 결정을 단계적으로 확정하는 인터페이스를 제안한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

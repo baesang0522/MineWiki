@@ -1,0 +1,105 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2611.40122",
+  "analysis_sha256": "27e402b8a060cc4675d4d3ce99203eff4acec786ae258f45ea4a6c0762f922ae",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Spatiotemporal example conditioning for video in-context learning",
+      "aliases": [
+        "비디오 문맥 학습의 시공간 예시 조건화"
+      ],
+      "tags": [
+        "video",
+        "in-context-learning",
+        "evaluation"
+      ],
+      "content": {
+        "overview_ko": "모델 가중치를 바꾸지 않고 이미지·비디오 예시를 문맥에 배치해 원하는 시각 변환을 전달하는 방식이다.",
+        "why_needed_ko": "색 규약이나 움직임 규칙처럼 텍스트만으로 전달하기 까다로운 과제를 시각 사례로 구체화할 수 있다.",
+        "core_idea_ko": "텍스트 규칙을 고정한 채 예시 수와 파일·공간·시간 배치를 바꾸고 실제 요청 영역의 오류를 비교한다.",
+        "steps_ko": [
+          "동일한 과제 설명을 준비한다.",
+          "예시와 질의를 별도 파일 또는 공간·시간 배열로 전달한다.",
+          "생성 결과에서 요청 영역만 추출한다.",
+          "예시 없는 기준과 같은 평가 해상도에서 비교한다."
+        ],
+        "formula_or_procedure_ko": "정규화 오류는 생성 출력의 과제 오차를 입력을 그대로 둔 경우의 오차로 나누어 계산할 수 있다. 이때 100%는 무변경 기준이지 정답률이 아니다.",
+        "example_ko": "색 채널을 바꾸는 규칙의 입력과 결과를 보여준 뒤 새로운 영상에 같은 변환을 요청한다.",
+        "advantages_ko": [
+          "모델 재학습 없이 출력 규약을 전달한다.",
+          "같은 모델에서 여러 시각 과제를 시험할 수 있다."
+        ],
+        "limitations_ko": [
+          "예시가 많으면 간섭과 질의 해상도 감소가 생길 수 있다.",
+          "두 모델의 실험을 모든 비디오 모델로 일반화할 수 없다."
+        ],
+        "changed_components_ko": [
+          "입력 문맥의 예시와 배치"
+        ],
+        "unchanged_components_ko": [
+          "모델 가중치",
+          "실험 조건별 텍스트 규칙"
+        ],
+        "uncertainty_ko": "오류 감소만으로 새로운 규칙을 내부에서 학습했는지 기존 과제를 인식했는지 확정할 수 없다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "Definition",
+          "source": "arxiv_html",
+          "excerpt": "we provide an image or video query alongside a text prompt that describes the task, and measure whether placing one-shot or few-shot task examples in context reduces the model’s error rate.",
+          "line_start": 446,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "Prompt structure",
+          "source": "arxiv_html",
+          "excerpt": "This description is identical across shot counts, so the 0-shot condition is a fully specified text prompt and any improvement",
+          "line_start": 498,
+          "line_end": 518,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 10,
+          "section_title": "Design space",
+          "source": "arxiv_html",
+          "excerpt": "In all cases, we score only the spatiotemporal region that the model was instructed to generate or modify.",
+          "line_start": 519,
+          "line_end": 1030,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        },
+        {
+          "section_order": 20,
+          "section_title": "Computer vision vs. visual reasoning",
+          "source": "arxiv_html",
+          "excerpt": "reasoning tasks frequently exhibit U-shaped scaling curves",
+          "line_start": 1206,
+          "line_end": 1213,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "원문의 직접 진술과 위치를 확인했다."
+        }
+      ],
+      "confidence": 0.9,
+      "paper_relation": "introduces",
+      "paper_relation_description": "비디오 생성 모델에서 시각 예시의 배치와 수를 통제하여 문맥 적응을 평가한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

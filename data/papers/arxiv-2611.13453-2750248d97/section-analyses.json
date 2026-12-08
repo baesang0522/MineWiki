@@ -1,0 +1,191 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 1,
+          "section_title": "1 Introduction",
+          "summary_ko": "시야각 확대와 세부 정확도의 상충 때문에 서로 다른 카메라를 통합해야 한다.",
+          "evidence": [
+            {
+              "section_order": 1,
+              "section_title": "1 Introduction",
+              "source": "arxiv_html",
+              "excerpt": "the heterogeneity in camera models may alter the observations, but not the underlying 3D structures being reconstructed.",
+              "line_start": 242,
+              "line_end": 273,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 2,
+          "section_title": "2 Related Work",
+          "summary_ko": "카메라 특화 모델과 기존 적응 기법의 범위 및 혼합 입력 지원을 비교한다.",
+          "evidence": [
+            {
+              "section_order": 2,
+              "section_title": "2 Related Work",
+              "source": "arxiv_html",
+              "excerpt": "These approaches either specialize in a particular camera model or rely on known camera types during inference.",
+              "line_start": 274,
+              "line_end": 307,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 3,
+          "section_title": "3 Method",
+          "summary_ko": "원근 모델을 고정하고 비원근 입력에만 카메라별 전문가를 적용한다.",
+          "evidence": [
+            {
+              "section_order": 3,
+              "section_title": "3 Method",
+              "source": "arxiv_html",
+              "excerpt": "Perspective frames bypass the adaptation, preserving the original behavior of the pretrained backbone.",
+              "line_start": 308,
+              "line_end": 322,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 4,
+          "section_title": "3.1 Feed-Forward Multi-View 3D Reconstruction",
+          "summary_ko": "프레임별 특징 추출, 시퀀스 공동 처리, 기하 예측으로 기반 구조를 설명한다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "3.1 Feed-Forward Multi-View 3D Reconstruction",
+              "source": "arxiv_html",
+              "excerpt": "extracts features from each frame separately.",
+              "line_start": 323,
+              "line_end": 376,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 1,
+      "section_summaries": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Extension to Non-Perspective Camera Models",
+          "summary_ko": "단일 전문가를 고르는 영상 라우터와 사후 특이값 압축을 정의한다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.2 Extension to Non-Perspective Camera Models",
+              "source": "arxiv_html",
+              "excerpt": "This discrete routing strategy that selects a single LoRA expert is employed instead of the soft mixture over experts",
+              "line_start": 377,
+              "line_end": 474,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Learning",
+          "summary_ko": "카메라 분류기와 개별 전문가를 먼저 학습한 뒤 혼합 시퀀스의 전역 주의를 조정한다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.3 Learning",
+              "source": "arxiv_html",
+              "excerpt": "Global attention LoRA parameters are subsequently finetuned on the mixed-camera sequences.",
+              "line_start": 475,
+              "line_end": 496,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "4.1 Settings",
+          "summary_ko": "같은 기반 모델과 자료를 사용하는 적응 기준선 및 기하 지표를 정한다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "4.1 Settings",
+              "source": "arxiv_html",
+              "excerpt": "We additionally compare with calibration tokens (CT) introduced in [ 4 ] as a baseline of adaptation algorithm, applied in the same models and trained with the same data and loss for an apples-to-apples comparison.",
+              "line_start": 500,
+              "line_end": 3202,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 2,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Results",
+          "summary_ko": "전문가 분리와 원근 우회가 유리하며 압축은 작은 성능 손실을 수반한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "4.2 Results",
+              "source": "arxiv_html",
+              "excerpt": "After rank truncation, the adapter is approximately compressed by 22 times and the performance drops only slightly, presenting an efficiency-performance trade-off.",
+              "line_start": 3203,
+              "line_end": 4394,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.95,
+              "rationale": "원문의 직접 진술과 위치를 확인했다."
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    },
+    {
+      "batch_index": 3,
+      "section_summaries": [],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "one_sentence_summary": "Dream-RSI는 과거 탐색 트리를 재생 시뮬레이터로 삼아 분기·병렬화·중단 정책을 저렴하게 비교하고 선택한 정책을 다음 실제 탐색에 배치한다.",
+  "abstract_ko": "자율 에이전트의 재귀적 자기 개선은 복잡한 영역에서 가치 있는 해법을 발견하는 데 달려 있다. 이를 이끄는 탐색 전략을 관리하고 개선하는 일은 여전히 병목이다. 고정 전략은 커지는 탐색 공간에 적응하지 못하고 온라인 정책 최적화는 긴 실행 끝에 비싸고 지연된 피드백을 받아야 한다. Dream-RSI는 기반 코딩 에이전트를 바꾸지 않는 가벼운 조정 계층으로 탐색을 명시적인 프로그램으로 만든다. 핵심 통찰은 누적된 발견 이력이 실제로 관찰한 탐색 공간의 재생 시뮬레이터가 될 수 있다는 것이다. 과거 탐색 트리에서 여러 정책을 재생하면 비싼 온라인 평가를 반복하지 않고 저렴한 오프폴리시 피드백을 얻을 수 있다. 개선된 정책을 온라인에 다시 배치하면 새로운 발견이 이력과 시뮬레이터를 확장한다. 알고리즘 공학, 수학 최적화, 그래픽 처리 장치 커널 공학의 실험에서 경쟁력 있거나 개선된 결과를 얻으며 여러 조건에서 발견 비용을 줄였다고 보고한다.",
+  "problem_motivation": "좋은 후보를 평가하는 것과 좋은 탐색 전략을 평가하는 것은 다르며 후자는 많은 생성·평가 단계를 기다려야 해서 비싸다.",
+  "contributions": [
+    {
+      "text": "기록된 탐색 트리를 정책 평가용 재생 환경으로 재사용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "Discovery trees and the shared decision interface.",
+          "source": "arxiv_html",
+          "excerpt": "Node v v preserves this\ninherited history and records the outcome of the new\ngeneration–evaluation attempt, including the resulting filesystem\nsnapshot, generated artifact, evaluation diagnostics, and score s v s_{v} .",
+          "line_start": 420,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "text": "기반 모델과 평가기는 고정하고 탐색 정책 코드만 갱신한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "3 Dream-RSI : Recursive Self-Improvement through Evolving Worlds",
+          "source": "arxiv_html",
+          "excerpt": "Only the exploration-policy code\nchanges; the underlying models, evaluator, and execution interfaces\nremain fixed.",
+          "line_start": 403,
+          "line_end": 419,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 3,
+      "section_title": "3 Dream-RSI : Recursive Self-Improvement through Evolving Worlds",
+      "summary_ko": "이 시스템에서 바뀌는 것은 탐색 정책 코드다. 실제 후보 프로그램을 작성하는 코딩 에이전트와 평가기 및 실행 인터페이스는 고정된다. 정책은 어느 작업 공간에서 다음 시도를 시작할지와 몇 개를 병렬로 실행할지 및 언제 멈출지를 결정한다. 이 구분을 하지 않으면 논문의 자기 개선을 모델 가중치가 스스로 좋아지는 현상으로 잘못 읽게 된다. 온라인에서는 정책이 실제 발견 과정을 조정하고 오프라인에서는 고정된 기록을 이용해 다른 정책을 평가한다. 평가 피드백을 받은 개발 에이전트가 코드를 수정하고 가장 잘 평가된 버전을 다음 온라인 실행에 쓴다. 따라서 개선의 대상과 검증의 기준이 분리되어 있으며 한 번의 실행 도중 정책을 계속 바꾸는 방식도 아니다. 이 구조가 비용이 큰 탐색과 비용이 작은 정책 비교를 연결한다.",
+      "evidence": [
+        {
+          "section_order": 3,
+          "section_title": "3 Dream-RSI : Recursive Self-Improvement through Evolving Worlds",
+          "source": "arxiv_html",
+          "excerpt": "Only the exploration-policy code\nchanges; the underlying models, evaluator, and execution interfaces\nremain fixed.",
+          "line_start": 403,
+          "line_end": 419,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Online rollout.",
+          "source": "arxiv_html",
+          "excerpt": "The policy code stays fixed\nthroughout the rollout.",
+          "line_start": 453,
+          "line_end": 481,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 4,
+      "section_title": "Discovery trees and the shared decision interface.",
+      "summary_ko": "탐색 트리의 뿌리는 초기 작업 공간이고 각 노드는 한 번의 생성과 평가 결과다. 노드는 주 부모를 하나 가지며 그 부모의 저장된 작업 공간과 관찰을 이어받는다. 파일 시스템 스냅숏과 생성 산출물 및 진단과 점수를 기록하므로 단순한 성공 사례 목록보다 구조적이다. 정책은 현재 보이는 뿌리와 잎 중에서 후속 시도의 출발점을 고른다. 잎은 아직 확장되지 않은 관찰된 경로의 끝을 뜻하고 뿌리를 고르면 새 탐색 분기를 열 수 있다. 이때 전체 미래 기록을 미리 보여주면 정책이 답을 알고 고르는 문제가 생기므로 관찰된 부분 트리와 완성된 기록을 구별해야 한다. 공유된 결정 인터페이스를 쓰는 덕분에 실제 실행과 재생에서 같은 종류의 정책 코드를 비교할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "Discovery trees and the shared decision interface.",
+          "source": "arxiv_html",
+          "excerpt": "Node v v preserves this\ninherited history and records the outcome of the new\ngeneration–evaluation attempt, including the resulting filesystem\nsnapshot, generated artifact, evaluation diagnostics, and score s v s_{v} .",
+          "line_start": 420,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 6,
+      "section_title": "Offline evaluation.",
+      "summary_ko": "오프라인 평가에서는 완성된 트리가 고정되어 있고 정책에게 보이는 부분만 점차 커진다. 정책이 노드를 고르면 새로운 후보를 생성하는 대신 그 노드에 이미 저장된 후속 결과를 공개한다. 새 분기를 열 때도 기록된 뿌리 자식을 생성 순서에 따라 꺼내므로 임의의 미탐색 세계를 예측하는 학습된 생성 모델과 다르다. 어떤 가지를 더 깊게 볼지와 어떻게 병렬로 묶고 언제 중단할지는 바꿀 수 있지만 가지 내부의 부모·자식 순서는 바꿀 수 없다. 기록된 후속 결과가 없으면 더 나아갈 수 없다. 그러므로 재생 점수가 좋다는 말은 이미 관찰한 공간에서 효율적으로 정보를 드러냈다는 뜻이다. 아직 만들어지지 않은 새로운 프로그램의 품질까지 시뮬레이션했다는 의미로 확장해서는 안 된다.",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "These decisions may differ across policies,\nbut each branch is traversed in its recorded parent–child order,\nand no outcomes beyond 𝒯 i \\mathcal{T}_{i} are generated.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 7,
+      "section_title": "Replay objective.",
+      "summary_ko": "재생 목적함수는 관찰한 후보 중 최고 품질을 보상하고 생성 시도 수에는 비용을 부과하며 한 결정 라운드에 묶은 시도 수에는 병렬 보너스를 준다. 이때 시도 수는 재생 과정에서 실제 모델을 호출한 횟수가 아니라 공개한 기록 노드가 대표하는 생성·평가 요청 수다. 값싼 오프라인 읽기와 원래 그 기록을 만드는 데 들었던 온라인 작업을 구별하기 위한 장치다. 병렬 보너스는 유용한 후속 시도를 묶는 정책을 선호하지만 실제 시스템의 대기 시간과 자원 충돌을 모두 모델링한 것은 아니다. 비용과 병렬성 계수에 따라 선택한 정책도 달라질 수 있으므로 목적함수를 자연의 절대적인 효율 지표로 취급하면 안 된다. 어떤 예산과 품질 목표를 원하는지에 맞춘 탐색 정책 평가 기준으로 읽어야 한다.",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Replay objective.",
+          "source": "arxiv_html",
+          "excerpt": "The first term measures the best solution quality attained during\nreplay. The second penalizes the\nnumber of attempted generations. For a nonempty replay, the third\nrewards the average number of attempts executed per decision round,\nfavoring policies that batch useful continuations rather than\nexecute them sequentially.",
+          "line_start": 532,
+          "line_end": 559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "4 Experiments",
+          "source": "arxiv_html",
+          "excerpt": "The discovery cost is quantified by the total cumulative number of discovery-agent calls.",
+          "line_start": 590,
+          "line_end": 741,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "Policy improvement and selection.",
+      "summary_ko": "정책 후보 집합에는 현재 사용 중인 정책도 포함된다. 따라서 같은 고정 기록에서 평균 점수가 가장 높은 후보를 고르면 현재 정책보다 재생 점수가 낮은 정책을 선택할 이유가 없다. 이것이 논문이 말하는 비악화 보장의 범위다. 실제 온라인 실행에서는 같은 출발 상태에서도 생성 결과가 달라질 수 있고 다음 라운드가 이전 이력과 다른 특성을 보일 수도 있다. 그러므로 과거 기록에서의 선택 보장을 미래 성능의 단조 증가 정리로 바꾸면 안 된다. 선택한 정책을 다시 온라인에 배치하여 새 기록을 얻는 절차가 필요한 것도 이 차이 때문이다. 새 탐색이 기록 풀을 확장한 뒤 다음 오프라인 개선이 진행되며 각각의 오프라인 비교는 그때의 고정된 기록에 조건부로 성립한다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Online rollout.",
+          "source": "arxiv_html",
+          "excerpt": "This transition is stochastic because the discovery agent may\ngenerate different outcomes from the same starting workspace.",
+          "line_start": 453,
+          "line_end": 481,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "Main Results.",
+      "summary_ko": "Lasso 정규화 경로는 여러 규제 강도에 대한 해를 효율적으로 계산하는 문제다. 발견 과정은 새로운 솔버 프로그램을 찾는 작업이고 후속 데이터셋에서의 실행 시간은 발견한 프로그램의 품질이다. 두 비용을 섞으면 에이전트가 빠르게 탐색했다는 사실과 최종 프로그램이 빠르다는 사실을 구별할 수 없다. 이 실험은 고정 탐색보다 적은 발견 호출을 쓰면서 후속 데이터셋 평균 실행 시간도 줄었다고 보고한다. 다만 평균이 좋아졌다고 각 데이터셋에서 항상 같은 순서로 우월한 것은 아니므로 행별 결과도 봐야 한다. 서로 다른 기반 모델을 쓰는 외부 탐색 시스템과 비교한 큰 절감 배수는 동일 모델 조건의 주 대조군보다 해석에 주의가 필요하다. 알고리즘 발견과 정책 탐색 전체의 금전 비용은 별도로 계산해야 한다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Main Results.",
+          "source": "arxiv_html",
+          "excerpt": "With Gemini-3.1 Pro, it reduces the average runtime across the six held-out\ndatasets from 3587.1 ms to 2931.0 ms while using only 317 discovery-agent\ncalls, compared with 550 calls for fixed exploration.",
+          "line_start": 760,
+          "line_end": 777,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 12,
+          "section_title": "Main Results.",
+          "source": "arxiv_html",
+          "excerpt": "With Gemini-3.7-Flash, Dream-RSI further reduces the average runtime\nfrom 2516.7 ms to 2350.6 ms using 1879 calls instead of 3200.",
+          "line_start": 760,
+          "line_end": 777,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 9,
+          "section_title": "4 Experiments",
+          "source": "arxiv_html",
+          "excerpt": "The discovery cost is quantified by the total cumulative number of discovery-agent calls.",
+          "line_start": 590,
+          "line_end": 741,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "Results.",
+      "summary_ko": "수학 최적화의 세 과제는 모두 같은 방식으로 점수를 읽지 않는다. Sum–Difference와 원 채우기에서는 큰 값이 좋지만 자기상관 부등식에서는 작은 값이 좋다. 제안법은 첫 과제에서 개선되고 원 채우기에서는 최상위 보고 값과 같지만 자기상관에서는 고정 탐색의 값보다 약간 높다. 따라서 모든 과제에서 엄밀하게 지배한다고 요약하면 틀린다. 제한된 생성 예산으로 경쟁력 있는 구성을 찾았다는 비용·품질 절충으로 읽어야 한다. 또한 여기서 찾은 수치적 구성이나 검증 가능한 후보와 일반적인 수학 정리의 증명을 혼동하면 안 된다. 과제별 목적과 제약 및 점수 방향을 먼저 확인해야 서로 다른 최적화 결과를 정직하게 비교할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Results.",
+          "source": "arxiv_html",
+          "excerpt": "Dream-RSI achieves a Sum–Difference score of 1.145427 1.145427 , outperforming SimpleTES and Recursive Fixed Exploration.\nOn Circle Packing, it reaches 2.635983 2.635983 , matching the strongest reported result among the compared methods.\nFor Autocorrelation, Dream-RSI obtains 1.456375 1.456375 , remaining competitive with existing discovery systems.",
+          "line_start": 897,
+          "line_end": 941,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 14,
+          "section_title": "Discovered Solver Analysis.",
+          "source": "arxiv_html",
+          "excerpt": "Recursive Fixed Exploration Gemini-3.1-Pro 1.144047 1.456001 2.635983 Dream-RSI Gemini-3.1-Pro 1.145427 1.456375 2.635983",
+          "line_start": 785,
+          "line_end": 887,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "section_order": 20,
+      "section_title": "5.1 Analysis of Historical Inductive Biases in Long-Horizon Discovery",
+      "summary_ko": "과거 기록을 다음 탐색의 방향 지침으로 요약하는 대안도 비교한다. 보고된 커널 과제에서는 명시적인 의미 지침을 넣는 방식이 넣지 않은 방식보다 나빴다. 저자들은 강한 방향 제시가 병렬 탐색의 다양성을 지나치게 제한했을 가능성을 제시한다. 이는 모든 기억이나 자연어 요약이 해롭다는 일반 명제가 아니다. 해당 과제와 지침 구성에서 과거 경험을 사용하는 방식이 중요했다는 관찰이다. 재생은 방향을 문장으로 강제하기보다 여러 정책이 같은 기록을 어떤 순서와 비용으로 방문하는지 비교한다. 따라서 발견 이력을 사용했다는 공통점만으로 두 방식을 동일하게 취급할 수 없다. 미래에는 더 넓은 과제와 여러 지침 설계를 비교해야 해석의 범위를 넓힐 수 있다.",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "5.1 Analysis of Historical Inductive Biases in Long-Horizon Discovery",
+          "source": "arxiv_html",
+          "excerpt": "As illustrated in Figure 5 , explicit directional guidance consistently underperforms its unguided counterpart across both paradigms under equivalent discovery budgets.",
+          "line_start": 968,
+          "line_end": 980,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "재생에서 품질과 시도 비용 및 병렬성의 절충을 평가하여 정책을 선택한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "Replay objective.",
+          "source": "arxiv_html",
+          "excerpt": "The first term measures the best solution quality attained during\nreplay. The second penalizes the\nnumber of attempted generations. For a nonempty replay, the third\nrewards the average number of attempts executed per decision round,\nfavoring policies that batch useful continuations rather than\nexecute them sequentially.",
+          "line_start": 532,
+          "line_end": 559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "초기 정책과 발견 에이전트 및 평가 조건을 맞춘 고정 탐색을 주 대조군으로 사용한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4 Experiments",
+          "source": "arxiv_html",
+          "excerpt": "Across all tasks, Dream-RSI and Recursive Fixed Exploration\nuse the same discovery agent, evaluator, initialization, and resource constraints.\nBoth methods start from the same manually designed exploration policy.",
+          "line_start": 590,
+          "line_end": 741,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "첫 Lasso 조건에서 550회 대신 317회의 발견 에이전트 호출을 사용했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Main Results.",
+          "source": "arxiv_html",
+          "excerpt": "With Gemini-3.1 Pro, it reduces the average runtime across the six held-out\ndatasets from 3587.1 ms to 2931.0 ms while using only 317 discovery-agent\ncalls, compared with 550 calls for fixed exploration.",
+          "line_start": 760,
+          "line_end": 777,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "text": "Sum–Difference에서 1.145427을 기록하고 Circle Packing에서는 2.635983을 기록했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Results.",
+          "source": "arxiv_html",
+          "excerpt": "Dream-RSI achieves a Sum–Difference score of 1.145427 1.145427 , outperforming SimpleTES and Recursive Fixed Exploration.\nOn Circle Packing, it reaches 2.635983 2.635983 , matching the strongest reported result among the compared methods.\nFor Autocorrelation, Dream-RSI obtains 1.456375 1.456375 , remaining competitive with existing discovery systems.",
+          "line_start": 897,
+          "line_end": 941,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "재생은 기록된 가지의 순서를 따르며 기록 밖 결과는 생성하지 않는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "These decisions may differ across policies,\nbut each branch is traversed in its recorded parent–child order,\nand no outcomes beyond 𝒯 i \\mathcal{T}_{i} are generated.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    },
+    {
+      "text": "선택의 비악화 보장은 고정 이력의 평균 재생 점수에만 적용된다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "과거 경험을 단순 문맥이 아닌 상호작용 가능한 재생 피드백으로 바꿀 수 있다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 4,
+          "section_title": "Discovery trees and the shared decision interface.",
+          "source": "arxiv_html",
+          "excerpt": "Node v v preserves this\ninherited history and records the outcome of the new\ngeneration–evaluation attempt, including the resulting filesystem\nsnapshot, generated artifact, evaluation diagnostics, and score s v s_{v} .",
+          "line_start": 420,
+          "line_end": 452,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "다른 Lasso 조건에서는 고정 탐색의 3200회 대신 1879회의 호출을 사용했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Main Results.",
+          "source": "arxiv_html",
+          "excerpt": "With Gemini-3.7-Flash, Dream-RSI further reduces the average runtime\nfrom 2516.7 ms to 2350.6 ms using 1879 calls instead of 3200.",
+          "line_start": 760,
+          "line_end": 777,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "호출 절감은 탐색 효율의 증거지만 전체 금전 비용과 새 분포의 정책 우월성을 동일하게 보장하지 않는다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4 Experiments",
+          "source": "arxiv_html",
+          "excerpt": "The discovery cost is quantified by the total cumulative number of discovery-agent calls.",
+          "line_start": 590,
+          "line_end": 741,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 5,
+          "section_title": "Online rollout.",
+          "source": "arxiv_html",
+          "excerpt": "This transition is stochastic because the discovery agent may\ngenerate different outcomes from the same starting workspace.",
+          "line_start": 453,
+          "line_end": 481,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Discovery-tree replay policy optimization",
+      "explanation_ko": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "Offline evaluation.",
+          "source": "arxiv_html",
+          "excerpt": "Unlike online execution, replay returns recorded children of the\nselected nodes deterministically rather than generating new candidates.",
+          "line_start": 482,
+          "line_end": 531,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 7,
+          "section_title": "Replay objective.",
+          "source": "arxiv_html",
+          "excerpt": "The first term measures the best solution quality attained during\nreplay. The second penalizes the\nnumber of attempted generations. For a nonempty replay, the third\nrewards the average number of attempts executed per decision round,\nfavoring policies that batch useful continuations rather than\nexecute them sequentially.",
+          "line_start": 532,
+          "line_end": 559,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "Policy improvement and selection.",
+          "source": "arxiv_html",
+          "excerpt": "Thus, the selected policy π t + 1 \\pi_{t+1} is no worse than the current policy π t \\pi_{t} in average replay score on the fixed history ℋ t \\mathcal{H}_{t} .",
+          "line_start": 560,
+          "line_end": 589,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.95,
+          "rationale": "저장된 원문의 해당 절에 직접 대조했다. 수치는 저자 보고이며 독립 재현하지 않았다."
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "발견 에이전트 호출 수는 전체 토큰·정책 개발 비용·금전 비용을 모두 합친 지표가 아니다.",
+    "재생의 비악화 보장은 고정 이력에 한정되며 새 온라인 탐색에서의 단조 개선을 보장하지 않는다.",
+    "외부 시스템 비교는 기반 모델과 탐색 예산이 다를 수 있고 실험을 독립 재현하지 않았다."
+  ],
+  "conflicts": []
+}

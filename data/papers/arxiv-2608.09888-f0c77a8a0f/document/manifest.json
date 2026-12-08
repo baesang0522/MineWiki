@@ -1,0 +1,15 @@
+{
+  "stable_id": "arxiv:2608.09888",
+  "source_url": "https://huggingface.co/papers/2608.09888",
+  "source": "huggingface_markdown",
+  "retrieved_at": "2026-09-03T11:27:06.287069Z",
+  "http_status": 200,
+  "content_type": "text/markdown; charset=utf-8",
+  "etag": null,
+  "last_modified": null,
+  "source_sha256": "22692507d4efbdc1b0a05b32b5fda03ff946655b3888a3e0eae0bde7a58deb37",
+  "source_bytes": 61502,
+  "parser_name": "huggingface_markdown_parser",
+  "parser_version": "document-sections-v2",
+  "extraction_warnings": []
+}

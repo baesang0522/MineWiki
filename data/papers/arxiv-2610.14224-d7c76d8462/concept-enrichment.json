@@ -1,0 +1,91 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2610.14224",
+  "analysis_sha256": "230e8433705b2770adb8ff11b3609a2132c9a34274ce20fe89907f135db7eac3",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Contrastive harness improvement",
+      "aliases": [
+        "대조 기반 하네스 개선"
+      ],
+      "tags": [
+        "agent",
+        "harness",
+        "evaluation"
+      ],
+      "content": {
+        "overview_ko": "기준 실행과 후보 실행의 행동 차이를 보고 하네스 변경을 선택적으로 조합하는 방법이다.",
+        "why_needed_ko": "새 업무에서 정답 검사기가 없더라도 관찰 가능한 절차적 결함은 줄이고 싶기 때문이다.",
+        "core_idea_ko": "수정 가설·시험·조합을 분리하고 채택한 파일뿐 아니라 조건과 근거를 경험으로 저장한다.",
+        "steps_ko": [
+          "기준 실행을 관찰한다.",
+          "범용·분야별 수정안을 시험한다.",
+          "근거 있는 변경만 조합하고 다시 실행한다.",
+          "적용 조건과 경험을 기록한다."
+        ],
+        "formula_or_procedure_ko": "기준 경로 → 수정안 → 동일 조건 시험 → 선택적 조합 → 실행 및 경험 축적.",
+        "example_ko": "출력 파일을 다시 열지 않는 결함에 재열람 검사를 추가하고 실제 누락 검출이 달라졌는지 확인한다. 이 예시는 정답 전체가 검증됐다는 뜻이 아니다.",
+        "advantages_ko": [
+          "변경 채택의 근거를 추적할 수 있다.",
+          "특정 답안 대신 개선 전략을 재사용한다."
+        ],
+        "limitations_ko": [
+          "실행 변동성과 공통 모델 편향이 남는다.",
+          "후보 생성과 검증에 추가 계산이 든다."
+        ],
+        "changed_components_ko": [
+          "실행 규칙 파일",
+          "개선 경험 라이브러리"
+        ],
+        "unchanged_components_ko": [
+          "기본 모델 가중치"
+        ],
+        "uncertainty_ko": "행동 대조가 진실성이나 다른 업무로의 전이를 보증하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 A Contrastive Improvement Step",
+          "source": "huggingface_markdown",
+          "excerpt": "These contrasts inform subsequent composition rather than verify task correctness, as execution stochasticity and shared model biases limit the reliability of the evidence.",
+          "line_start": 66,
+          "line_end": 83,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.2.1 A Contrastive Improvement Step",
+          "source": "huggingface_markdown",
+          "excerpt": "Composition is selective: it may merge supported changes, revise conflicting edits, adopt one candidate, or preserve the current harness.",
+          "line_start": 66,
+          "line_end": 83,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.3 Harnessing-Level Recursion",
+          "source": "huggingface_markdown",
+          "excerpt": "Each library entry contains an executable harness and an EXPERIENCE.md recording the applicable situation, lessons, and supporting evidence.",
+          "line_start": 106,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보존 원문의 해당 절과 인용문을 직접 대조했다."
+        }
+      ],
+      "confidence": 0.92,
+      "paper_relation": "introduces",
+      "paper_relation_description": "기준·후보 실행 대조를 이용하는 제안–시험–조합과 개선 경험 축적을 제안한다."
+    }
+  ],
+  "excluded_candidates": {}
+}
