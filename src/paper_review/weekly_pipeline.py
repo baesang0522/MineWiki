@@ -34,10 +34,11 @@ from paper_review.models import (
     WeeklyStage,
     WeeklySynthesis,
 )
-from paper_review.news_models import NewsArtifact
+from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import run_news, validate_news
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer
+from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.study_guide import StudyGuideError, validate_study_guide
@@ -505,6 +506,15 @@ def run_weekly(
             )
         atomic_write_model(staged / processed_path, ProcessedCatalog(items=list(by_id.values())))
         atomic_write_model(staged / relations_path, RelationsCatalog(relations=combined_relations))
+        graph_files = WikiRenderer(
+            resolve_in_workspace(root, settings.paths.templates)
+        ).render_graph(
+            staged / "knowledge",
+            concepts.concepts,
+            combined_relations,
+            display_cards(staged, settings, all_cards),
+            load_news(root, settings).records,
+        )
         statuses: dict[str, StageStatus] = {name: "succeeded" for name in WEEKLY_STAGE_NAMES}
         statuses["browser_open"] = "skipped" if no_open else "succeeded"
         artifact_hashes = {
@@ -600,6 +610,7 @@ def run_weekly(
                 processed_path,
                 relations_path,
                 *relative_rendered,
+                *(path.relative_to(staged) for path in graph_files),
                 shutil_file,
                 run_relative,
                 publication_path,

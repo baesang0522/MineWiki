@@ -84,7 +84,11 @@ def _merge_concepts(
             slug = next(iter(matches))
             record = next(c for c in concepts if c.slug == slug)
             # Preserve curated and paper-backed prose; news contributions render separately.
-            record.aliases = sorted(set(record.aliases) | set(proposal.aliases))
+            record.aliases = sorted(
+                set(record.aliases)
+                | set(proposal.aliases)
+                | ({proposal.canonical_name} - {record.name})
+            )
             record.tags = sorted(set(record.tags) | set(proposal.tags))
             record.sources = sorted(set(record.sources) | {artifact_path})
         else:

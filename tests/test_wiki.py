@@ -227,11 +227,13 @@ def test_existing_human_content_is_not_overwritten(tmp_path: Path) -> None:
     target = next(item for item in catalog.concepts if item.slug == "mixture-of-experts-serving")
     target.content = _content("사람이 고친 설명")
     target.creation_method = "human"
+    target.related_concepts = ["bandwidth-adaptive-execution"]
     catalog_path.write_text(catalog.model_dump_json(indent=2) + "\n")
     run_wiki(root, load_settings(root / "config/settings.yaml"), "2026-W35", "2608.16157")
     updated = ConceptsCatalog.model_validate_json(catalog_path.read_text())
     target = next(item for item in updated.concepts if item.slug == "mixture-of-experts-serving")
     assert target.content is not None and target.content.overview_ko == "사람이 고친 설명"
+    assert target.related_concepts == ["bandwidth-adaptive-execution"]
 
 
 def test_commit_failure_rolls_back_all_replaced_files(tmp_path: Path) -> None:

@@ -26,7 +26,7 @@ def concept_index(records: list[ConceptRecord]) -> dict[str, set[str]]:
     """Map every canonical-name and explicit-alias key to matching slugs."""
     index: dict[str, set[str]] = defaultdict(set)
     for record in records:
-        for value in [record.name, *record.aliases]:
+        for value in [record.slug, record.name, *record.aliases]:
             index[concept_key(value)].add(record.slug)
     return dict(index)
 

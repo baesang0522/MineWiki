@@ -288,7 +288,11 @@ def run_wiki(
             slug = next(iter(matches))
             record = next(item for item in concepts if item.slug == slug)
             before = record.model_dump(mode="json")
-            record.aliases = sorted(set(record.aliases) | set(proposal.aliases))
+            record.aliases = sorted(
+                set(record.aliases)
+                | set(proposal.aliases)
+                | ({proposal.canonical_name} - {record.name})
+            )
             record.sources = sorted(set(record.sources) | {str(analysis_path.relative_to(root))})
             record.paper_links = sorted(set(record.paper_links) | {stable_id})
             record.tags = sorted(set(record.tags) | set(proposal.tags))
@@ -332,7 +336,7 @@ def run_wiki(
                 )
             )
             created.append(slug)
-            index = concept_index(concepts)
+        index = concept_index(concepts)
         proposal_slugs[proposal.canonical_name] = slug
 
     for proposal in artifact.concepts:
@@ -340,6 +344,8 @@ def run_wiki(
         if not linked_slug:
             continue
         concept_record = next(item for item in concepts if item.slug == linked_slug)
+        if concept_record.creation_method == "human":
+            continue
         before_links = concept_record.model_dump(mode="json")
         concept_record.prerequisites = sorted(
             {proposal_slugs[name] for name in proposal.prerequisites if name in proposal_slugs}
@@ -439,6 +445,11 @@ def run_wiki(
                 if _relation_key(current) == _relation_key(relation)
             )
             current = relations[position]
+            if (
+                current.verification_status == RelationVerificationStatus.VERIFIED
+                and relation.verification_status == RelationVerificationStatus.SUGGESTED
+            ):
+                continue
             relation.created_at = current.created_at
             relation.updated_at = current.updated_at
             if current.model_dump(mode="json") != relation.model_dump(mode="json"):
@@ -475,6 +486,7 @@ def run_wiki(
         settings.paths.papers / f"{safe_id}.json",
         Path("knowledge/index.html"),
         Path("knowledge/research-map.html"),
+        Path("knowledge/graph.json"),
         Path("knowledge/assets/style.css"),
         *[Path(f"knowledge/concepts/{item.slug}.html") for item in concepts],
     ]

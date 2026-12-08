@@ -687,6 +687,7 @@ class RunRecord(StrictModel):
 class ResearchRelationType(StrEnum):
     """Supported relation types between stored research records."""
 
+    NARROWER_THAN = "narrower_than"
     CITES = "cites"
     USES = "uses"
     EXTENDS = "extends"
