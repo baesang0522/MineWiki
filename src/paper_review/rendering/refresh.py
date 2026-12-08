@@ -95,6 +95,9 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
     relations = load_model(resolve_in_workspace(root, settings.paths.relations), RelationsCatalog)
     cards = [load_model(resolve_in_workspace(root, p), PaperCard) for p in card_paths]
     news = load_news(root, settings)
+    if manifest is not None:
+        for week in {record.week for record in news.records}:
+            manifest.require(Path("weeks") / week / "news.json")
     linked_cards = display_cards(root, settings, cards)
     with tempfile.TemporaryDirectory(dir=root, prefix=".html-stage-") as temp_name:
         stage = Path(temp_name)

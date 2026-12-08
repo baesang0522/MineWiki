@@ -93,6 +93,7 @@ def load_published_week(
     *,
     artifact_hashes: dict[str, dict[str, str]] | None = None,
     weekly_hashes: dict[str, str] | None = None,
+    publication_sha256: str | None = None,
 ) -> PublishedWeek:
     """Recover the original selection metadata from a publication, extraction, or legacy cover."""
     parse_iso_week(week)
@@ -127,15 +128,20 @@ def load_published_week(
     saved = _path(root, paths.analysis_artifacts / "weeks" / week / "publication.json")
     extraction = _path(root, paths.runs / "extraction" / f"{week}.json")
     if saved.is_file() or extraction.is_file():
-        if saved.is_file():
-            publication = load_model(saved, PublishedWeek)
-        else:
+        if extraction.is_file():
             body = extraction.read_bytes()
             if hashlib.sha256(body).hexdigest() != run.extraction_sha256:
                 raise StorageError(f"추출 기록 SHA-256 불일치: {extraction}")
             publication = PublishedWeek.from_extraction(
                 ExtractionRunRecord.model_validate_json(body)
             )
+            if saved.is_file() and load_model(saved, PublishedWeek) != publication:
+                raise StorageError(f"추출 기록과 발행 입력 불일치: {saved}")
+        else:
+            publication = load_model(saved, PublishedWeek)
+            body = (publication.model_dump_json(indent=2) + "\n").encode()
+            if hashlib.sha256(body).hexdigest() != publication_sha256:
+                raise StorageError(f"보존 발행 입력 SHA-256 불일치: {saved}")
         if publication.reference_week != week or [p.stable_id for p in publication.papers] != (
             run.selected_ids
         ):
@@ -214,6 +220,17 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
     items = {item.report_path: item for item in processed.items}
     if len(items) != len(processed.items):
         raise StorageError("처리 논문의 상세 경로가 중복됩니다")
+    published = {item.processed_week for item in processed.items}
+    existing_weeks = {
+        path.parent.name for path in _path(root, paths.reports).glob("????-W??/index.html")
+    }
+    existing_weeks.update(
+        Path(name).parent.name
+        for name in hashes
+        if Path(name).full_match("weeks/*/publication.json")
+    )
+    if missing := existing_weeks - published:
+        raise StorageError(f"처리 카탈로그에 기존 발행 주차 누락: {', '.join(sorted(missing))}")
 
     with tempfile.TemporaryDirectory(dir=root, prefix=".data-stage-") as temp:
         stage = Path(temp)
@@ -351,7 +368,6 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 raise StorageError(f"복구할 과거 개념 스냅샷: {digest}")
 
         source_weeks = paths.analysis_artifacts / "weeks"
-        published = {item.processed_week for item in processed.items}
         for week in sorted(published):
             parse_iso_week(week)
             folder = Path("weeks") / week
@@ -366,6 +382,7 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
                 items,
                 artifact_hashes=artifact_hashes,
                 weekly_hashes=weekly_hashes,
+                publication_sha256=old.files.get(str(folder / "publication.json")) if old else None,
             )
             selected = {paper.stable_id for paper in publication.papers}
             synthesis = load_model(
@@ -383,7 +400,8 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
 
         records = load_news(root, settings).records
         news_weeks = {record.week for record in records}
-        news_weeks.update(p.stem for p in _path(root, paths.runs / "news").glob("????-W??.json"))
+        news_runs = paths.runs / "news"
+        news_weeks.update(p.stem for p in _path(root, news_runs).glob("????-W??.json"))
         news_weeks.update(p.stem for p in _path(root, paths.reports / "news").glob("????-W??.html"))
         snapshots = {
             (source.snapshot_path, source.sha256)
@@ -398,13 +416,26 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
             )
             if weekly_news.reference_week != week:
                 raise StorageError(f"뉴스 주차 불일치: {news_path}")
+            run_path = _path(root, news_runs / f"{week}.json")
+            if run_path.is_file() and load_model(run_path, NewsArtifact) != weekly_news:
+                raise StorageError(f"뉴스 발행 기록과 작업 입력 불일치: {news_path}")
+            items_by_event = {item.event_key: item for item in weekly_news.items}
+            if any(
+                items_by_event.get(record.item.event_key) != record.item
+                for record in records
+                if record.week == week
+            ):
+                raise StorageError(f"뉴스 카탈로그와 발행 입력 불일치: {news_path}")
             validate_news(root, settings, weekly_news)
             snapshots.update(
                 (source.snapshot_path, source.sha256)
                 for item in weekly_news.items
                 for source in item.sources
             )
-            copy(paths.analysis_artifacts / news_path, news_path)
+            previous_hash = (
+                old.files.get(str(news_path)) if old and not run_path.is_file() else None
+            )
+            copy(paths.analysis_artifacts / news_path, news_path, previous_hash)
         sources = paths.analysis_artifacts / "news"
         for name, digest in sorted(snapshots):
             path = Path(name)

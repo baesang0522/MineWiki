@@ -39,6 +39,7 @@ def legacy(tmp_path: Path) -> Path:
     (legacy / "runs").mkdir()
     for path in (source / "runs").glob("????-W??.json"):
         shutil.copyfile(path, legacy / "runs" / path.name)
+    shutil.copytree(source / "runs/news", legacy / "runs/news")
     shutil.copytree(source / "tests/fixtures/w35/cache/documents", legacy / "cache/documents")
     return legacy
 
@@ -137,10 +138,48 @@ def test_migration_rejects_replaced_document_source(
 
 
 @pytest.mark.parametrize(
+    ("case", "target"),
+    [
+        ("missing_week", "2026-W35"),
+        ("changed_publication", "publication.json"),
+        ("changed_news", "weeks/2026-W38/news.json"),
+    ],
+)
+def test_migration_rejects_changes_to_published_inputs(
+    legacy: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    case: str,
+    target: str,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(legacy)
+    assert main(["--migrate-data"]) == 0
+    before = tree_hashes(Path("data"))
+    if case == "missing_week":
+        path = Path("catalog/processed_items.json")
+        payload = json.loads(path.read_bytes())
+        payload["items"] = [p for p in payload["items"] if p["processed_week"] != target]
+    elif case == "changed_publication":
+        relative = Path("weeks/2026-W35/publication.json")
+        path = Path("analysis") / relative
+        payload = json.loads((Path("data") / relative).read_bytes())
+        payload["papers"][0]["title"] = "발행되지 않은 논문 제목"
+    else:
+        path = Path("analysis") / target
+        payload = json.loads(path.read_bytes())
+        payload["search_summary_ko"] = "발행되지 않은 요약"
+    path.write_text(json.dumps(payload))
+    assert main(["--migrate-data"]) == 1
+    assert target in capsys.readouterr().err
+    assert tree_hashes(Path("data")) == before
+
+
+@pytest.mark.parametrize(
     "name",
     [
         "weeks/2026-W35/publication.json",
         "weeks/2026-W35/weekly-synthesis.json",
+        "weeks/2026-W38/news.json",
         "papers/arxiv-2608.09888-f0c77a8a0f/paper-analysis.json",
         "papers/arxiv-2608.09888-f0c77a8a0f/study-guide.json",
         "concepts.json",
