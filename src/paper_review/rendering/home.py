@@ -23,6 +23,7 @@ class Entry:
     origins: list[tuple[str, str]]
     keywords: str
     added_week: str
+    node_id: str
     created_at: datetime | None = None
 
 
@@ -108,6 +109,7 @@ def stage_home(
             [(paper.processed_week, source) for source in sources],
             " ".join(terms),
             paper.processed_week,
+            f"paper:{matched_card.stable_id}" if matched_card else "",
         )
         entries.append(entry)
         paper_origins[identifier] = entry
@@ -129,6 +131,7 @@ def stage_home(
                 [(record.week, source) for source in sources],
                 " ".join([record.id, item.selection_reason_ko, *record.concept_slugs]),
                 record.week,
+                f"news:{record.id}",
             )
             entries.append(entry)
             for slug in record.concept_slugs.values():
@@ -165,6 +168,7 @@ def stage_home(
                         ]
                     ),
                     added_week,
+                    f"concept:{concept.slug}",
                     created_at,
                 )
             )
@@ -184,6 +188,7 @@ def stage_home(
             weeks=sorted({w for e in entries for w, _ in e.origins}, reverse=True),
             sources=sorted({s for e in entries for _, s in e.origins if s}),
             wiki=link("knowledge/index.html"),
+            research_map=link("knowledge/research-map.html"),
         ),
         encoding="utf-8",
     )

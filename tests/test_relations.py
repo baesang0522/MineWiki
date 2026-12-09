@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+from bs4 import BeautifulSoup
 
 from paper_review.knowledge.graph import build_graph
 from paper_review.models import (
@@ -87,8 +88,35 @@ def test_cross_week_graph_requires_evidence_and_is_deterministic(tmp_path: Path)
     assert {s["record"] for s in edge["sources"]} == {"paper:new", "paper:old"}
     assert "Dataset A" in edge["reason"]
     assert "reports/2026-W35/papers/old.html" in (tmp_path / "research-map.html").read_text()
+    page = BeautifulSoup((tmp_path / "research-map.html").read_bytes(), "html.parser")
+    assert page.find(id="node-paper:old").a["href"] == "../reports/2026-W35/papers/old.html"
+    relation = page.select_one("#relations [data-source][data-target]")
+    assert {relation["data-source"], relation["data-target"]} == {"paper:old", "paper:new"}
+    assert relation["data-status"] == "suggested"
+    assert "Evaluation" in relation.get_text() and "Dataset A" in relation.get_text()
+    assert page.select_one("#map-canvas") and page.select_one("form[role=search]")
     renderer.render(tmp_path, [], [], [old, unsupported, new], [])
     assert path.read_bytes() == first
+
+
+def test_map_preserves_detail_fragments_and_omits_nonlocal_links(tmp_path: Path) -> None:
+    renderer = WikiRenderer(Path("src/paper_review/rendering/templates"))
+    cards = [
+        PaperCard(stable_id=key, title=key, html_path=path)
+        for key, path in [
+            ("local", "reports/paper guide.html#요약"),
+            ("outside", "../outside.html"),
+            ("abs", "/private/report.html"),
+            ("external", "https://example.org/report.html"),
+            ("unpublished", None),
+        ]
+    ]
+    renderer.render_graph(tmp_path, [], [], cards, [])
+    page = BeautifulSoup((tmp_path / "research-map.html").read_bytes(), "html.parser")
+    assert [a["href"] for a in page.select("#records a")] == [
+        "../reports/paper%20guide.html#%EC%9A%94%EC%95%BD"
+    ]
+    assert len(page.select("#records li")) == len(cards)
 
 
 def test_ambiguous_alias_dangling_endpoint_and_missing_evidence_are_not_exported() -> None:

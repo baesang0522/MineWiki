@@ -143,7 +143,7 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
         ("개념", [c.html_path for c in concepts]),
         ("뉴스", [n.html_path for n in news]),
     ):
-        found = [a["href"] for a in soup.select(f'#results [data-kind="{kind}"] a')]
+        found = [a["href"] for a in soup.select(f'#results [data-kind="{kind}"] a:not(.map-link)')]
         assert sorted(paths) == sorted(unquote(str(href)) for href in found)
     weeks = sorted((root / settings.paths.reports).glob("????-W??/index.html"), reverse=True)
     assert soup.select_one("#latest")["href"] == weeks[0].relative_to(root).as_posix()
@@ -151,11 +151,15 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
         p.relative_to(root).as_posix()
         for p in [*weeks, *(root / settings.paths.reports / "news").glob("*.html")]
     }
+    map_page = BeautifulSoup((root / "knowledge/research-map.html").read_bytes(), "html.parser")
+    assert soup.select_one("#results .map-link")
     for href in {unquote(str(a["href"])) for a in soup.select("a[href]")}:
         path, _, fragment = href.partition("#")
         target = root / (path or "index.html")
         assert target.is_file()
-        if fragment:
+        if path == "knowledge/research-map.html" and fragment:
+            assert map_page.find(id=fragment)
+        elif fragment:
             assert BeautifulSoup(target.read_bytes(), "html.parser").find(id=fragment)
 
 
