@@ -6,6 +6,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from bs4 import BeautifulSoup
+
 from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, preferred_identifier
 from paper_review.models import ConceptsCatalog, PaperCard, ProcessedCatalog
@@ -179,6 +181,11 @@ def stage_home(
     template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
         "home.html"
     )
+    map_path = published(Path("knowledge/research-map.html"))
+    map_anchors = set()
+    if map_path.is_file():
+        page = BeautifulSoup(map_path.read_text(encoding="utf-8"), "html.parser")
+        map_anchors = {str(tag["id"]) for tag in page.find_all(id=True)}
     (stage / "index.html").write_text(
         template.render(
             entries=entries,
@@ -189,6 +196,7 @@ def stage_home(
             sources=sorted({s for e in entries for _, s in e.origins if s}),
             wiki=link("knowledge/index.html"),
             research_map=link("knowledge/research-map.html"),
+            map_anchors=map_anchors,
         ),
         encoding="utf-8",
     )

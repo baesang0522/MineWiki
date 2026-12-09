@@ -192,7 +192,7 @@
   }
   $("filters").addEventListener("submit", event => event.preventDefault());
   $("filters").addEventListener("input", filter);
-  $("filters").addEventListener("reset", () => queueMicrotask(filter));
+  $("filters").addEventListener("reset", () => setTimeout(filter, 0));
   $("more").onclick = () => { state.limit += initial.limit; render(); save(); };
   $("expand").onclick = () => { state.neighbors += initial.neighbors; draw(); save(); };
 
@@ -238,6 +238,8 @@
   canvas.addEventListener("pointercancel", endDrag);
   canvas.addEventListener("lostpointercapture", endDrag);
   $("read").addEventListener("click", () => save());
+  $("records").addEventListener("scrollend", () => save());
+  window.addEventListener("pagehide", () => save());
   window.addEventListener("popstate", restore);
   $("filters").hidden = $("explorer").hidden = false;
   restore();

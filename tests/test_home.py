@@ -128,6 +128,24 @@ def test_versioned_paper_inherits_card_search_terms(linked_home: BeautifulSoup) 
     assert "card-only-keyword" in row["data-terms"]
 
 
+def test_build_home_links_only_to_existing_map_anchors(
+    linked_home: BeautifulSoup, tmp_path: Path
+) -> None:
+    assert not linked_home.select(".map-link")
+    research_map = tmp_path / "knowledge/research-map.html"
+    research_map.parent.mkdir()
+    research_map.write_text(
+        '<a href="../concept.html">Linked concept</a><li id="node-paper:arxiv:2608.10000"></li>'
+    )
+    build_home(tmp_path, AppSettings())
+    home = BeautifulSoup((tmp_path / "index.html").read_bytes(), "html.parser")
+    assert home.select_one('nav a[href="knowledge/research-map.html"]')
+    assert home.select_one('#results a[href="concept.html"]')
+    assert [unquote(str(a["href"])) for a in home.select(".map-link")] == [
+        "knowledge/research-map.html#node-paper:arxiv:2608.10000"
+    ]
+
+
 def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> None:
     root = Path.cwd()
     settings = AppSettings()

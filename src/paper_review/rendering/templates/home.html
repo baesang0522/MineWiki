@@ -63,7 +63,7 @@
     {% for e in entries %}
       <li data-kind="{{ e.kind }}" data-origins='{{ e.origins|tojson }}' data-terms="{{ e.keywords }}">
         <small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a><time>{{ e.added_week }}</time>
-        {% if research_map and e.node_id %}<a class="map-link" href="{{ research_map }}#node-{{ e.node_id|urlencode }}" aria-label="{{ e.title }} 연구 맵에서 보기">연구 맵 ↗</a>{% endif %}
+        {% if e.node_id and ('node-' ~ e.node_id) in map_anchors %}<a class="map-link" href="{{ research_map }}#node-{{ e.node_id|urlencode }}" aria-label="{{ e.title }} 연구 맵에서 보기">연구 맵 ↗</a>{% endif %}
       </li>
     {% endfor %}
     </ul>
