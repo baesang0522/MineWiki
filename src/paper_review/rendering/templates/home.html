@@ -13,6 +13,7 @@
   <nav aria-label="주요 탐색">
     <a href="#library">자료 검색</a><a href="#archive-list">전체 주차</a>
     {% if wiki %}<a href="{{ wiki }}">개념 위키</a>{% endif %}
+    {% if research_map %}<a href="{{ research_map }}">연구 맵</a>{% endif %}
   </nav>
 </header>
 <main>
@@ -62,6 +63,7 @@
     {% for e in entries %}
       <li data-kind="{{ e.kind }}" data-origins='{{ e.origins|tojson }}' data-terms="{{ e.keywords }}">
         <small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a><time>{{ e.added_week }}</time>
+        {% if e.node_id and ('node-' ~ e.node_id) in map_anchors %}<a class="map-link" href="{{ research_map }}#node-{{ e.node_id|urlencode }}" aria-label="{{ e.title }} 연구 맵에서 보기">연구 맵 ↗</a>{% endif %}
       </li>
     {% endfor %}
     </ul>
@@ -72,7 +74,8 @@ const form = document.querySelector("#search");
 const rows = Array.from(document.querySelectorAll("#results li"), row => {
   const origins = JSON.parse(row.dataset.origins);
   const sources = origins.map(([, source]) => source).join(" ");
-  const text = (row.textContent + " " + row.dataset.terms + " " + sources).normalize("NFKC").toLowerCase();
+  const text = [row.dataset.kind, row.querySelector("a").textContent, row.querySelector("time").textContent,
+    row.dataset.terms, sources].join(" ").normalize("NFKC").toLowerCase();
   return {row, text, origins};
 });
 function filter() {

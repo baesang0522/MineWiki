@@ -1,6 +1,7 @@
 """Escaped static rendering for the Phase 4 concept wiki."""
 
 from pathlib import Path
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -24,8 +25,24 @@ def display_cards(root: Path, settings: AppSettings, cards: list[PaperCard]) -> 
     ]
 
 
+def _detail_href(path: str | None) -> str:
+    if not path:
+        return ""
+    name, _, fragment = path.partition("#")
+    relative = Path(name)
+    if (
+        relative.is_absolute()
+        or "://" in name
+        or ".." in relative.parts
+        or "\\" in name
+        or relative.suffix != ".html"
+    ):
+        return ""
+    return "../" + quote(name) + ("#" + quote(fragment, safe="") if fragment else "")
+
+
 class WikiRenderer:
-    """Render catalog state into local relative-link HTML without JavaScript."""
+    """Render catalog state into offline, relative-link HTML."""
 
     def __init__(self, template_directory: Path) -> None:
         self.environment = Environment(
@@ -35,6 +52,7 @@ class WikiRenderer:
             lstrip_blocks=True,
         )
         self.environment.filters["display_evidence"] = display_evidence
+        self.environment.filters["detail_href"] = _detail_href
 
     def render(
         self,
@@ -106,18 +124,21 @@ class WikiRenderer:
         directory.mkdir(parents=True, exist_ok=True)
         data = directory / "graph.json"
         data.write_text(graph.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8")
-        paper_edges = [
-            edge
-            for edge in graph.edges
-            if edge.source.startswith("paper:") and edge.target.startswith("paper:")
-        ]
+        summaries = {f"paper:{c.stable_id}": c.problem or c.method for c in cards}
+        summaries.update(
+            {f"concept:{c.slug}": c.content.overview_ko for c in concepts if c.content}
+        )
+        summaries.update({f"news:{n.id}": n.item.selection_reason_ko for n in news})
         research_map = directory / "research-map.html"
         research_map.write_text(
             self.environment.get_template("research_map.html").render(
-                cards=cards,
-                news=news,
                 graph=graph,
-                paper_edges=paper_edges,
+                summaries=summaries,
+                paper_count=len(cards),
+                paper_edges=sum(
+                    e.source.startswith("paper:") and e.target.startswith("paper:")
+                    for e in graph.edges
+                ),
             ),
             encoding="utf-8",
         )

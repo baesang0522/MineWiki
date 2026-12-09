@@ -262,11 +262,14 @@ def test_publication_round_trip(
     assert main(["--build-home"]) == 0
     assert (clean / "index.html").read_bytes() == (source / "index.html").read_bytes()
     home = BeautifulSoup((clean / "index.html").read_bytes(), "html.parser")
+    map_page = BeautifulSoup(Path("knowledge/research-map.html").read_bytes(), "html.parser")
     for link in home.select("#results a[href]"):
         relative, _, anchor = unquote(link["href"]).partition("#")
         target = clean / relative
         assert target.is_file()
-        if anchor:
+        if relative == "knowledge/research-map.html" and anchor:
+            assert map_page.find(id=anchor)
+        elif anchor:
             assert BeautifulSoup(target.read_bytes(), "html.parser").find(id=anchor)
     terms = " ".join(e["data-terms"].lower() for e in home.select("[data-terms]"))
     assert "학습" in terms and "freetoken" in terms

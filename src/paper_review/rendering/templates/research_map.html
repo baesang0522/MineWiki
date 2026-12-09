@@ -1,14 +1,79 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>연구 맵</title><link rel="stylesheet" href="assets/style.css"></head><body><nav><a href="index.html">개념</a><a href="research-map.html">연구 맵</a></nav><h1>연구 맵</h1>
-{% macro node_link(id) %}{% set node = graph.nodes[id] %}{% if node.path %}<a href="../{{ node.path }}">{{ node.label }}</a>{% else %}{{ node.label }}{% endif %}{% endmacro %}
-{% for card in cards %}<article class="card"><h2>{{ card.title }}</h2><p><code>{{ card.stable_id }}</code> · {{ card.published_date }}</p><ul>
-{% for edge in graph.edges if edge.source == 'paper:' ~ card.stable_id and edge.target.startswith('concept:') %}<li class="{{ edge.verification_status.value }}">{{ node_link(edge.target) }} · {{ edge.relation_type }} / {{ edge.verification_status.value }} — {{ edge.reason }}</li>{% endfor %}
-</ul></article>{% endfor %}
-<h2>개념 간 연결</h2><ul>{% for edge in graph.edges if edge.source.startswith('concept:') and edge.target.startswith('concept:') %}<li class="{{ edge.verification_status.value }}">{{ node_link(edge.source) }} → {{ node_link(edge.target) }} · {{ edge.relation_type }} / {{ edge.verification_status.value }} — {{ edge.reason }}</li>{% endfor %}</ul>
-{% if news %}<section><h2>기술 발표와 개념 연결</h2>{% for record in news %}<article class="card"><h3>{{ node_link('news:' ~ record.id) }}</h3><ul>{% for edge in graph.edges if edge.source == 'news:' ~ record.id %}<li>{{ node_link(edge.target) }} · {{ edge.reason }} / {{ edge.verification_status.value }}</li>{% endfor %}</ul></article>{% endfor %}</section>{% endif %}
-<section><h2>논문 간 연결</h2>
-<p>논문 {{ cards|length }}편 · paper→paper 관계: {{ paper_edges|length }}건 · <a href="graph.json">그래프 데이터</a></p>
-{% for edge in paper_edges %}<article class="card"><h3>{% for id in [edge.source, edge.target] %}{% set node = graph.nodes[id] %}{{ node_link(id) }}{% if node.week %} ({{ node.week }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</h3>
-<p>{{ edge.relation_type }} · {{ edge.verification_status.value }} · {{ edge.reason }}</p>
-<details><summary>연결 근거</summary><ul>{% for source in edge.sources %}<li>{{ graph.nodes[source.record].label }} · {{ source.field }} · {{ source.value }}
-{% if source.reference %}{% set ref = source.reference|display_evidence %}<blockquote>{{ ref.excerpt }} — {{ ref.section_title }} · {{ ref.location }}</blockquote>{% endif %}</li>{% endfor %}</ul></details></article>{% endfor %}
-</section>{% if graph.warnings %}<section><h2>검토할 참조</h2><ul>{% for warning in graph.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></section>{% endif %}</body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연구 맵 · MineWiki</title>
+  <style>{% include 'home.css' %}
+  {% include 'research_map.css' %}</style>
+</head>
+<body>
+<a class="skip" href="#directory">자료 목록으로 건너뛰기</a>
+<header><b class="brand" lang="en">MineWiki</b>
+  <nav aria-label="주요 탐색"><a href="../index.html">연구 자료실</a><a href="index.html">개념 위키</a></nav>
+</header>
+<main>
+  <h1>연구 맵</h1>
+  <form id="filters" role="search" hidden>
+    <label>자료 검색<input id="query" type="search" placeholder="제목, 별칭, 식별자"></label>
+    <label>유형<select id="kind"><option value="">전체 유형</option>
+    {% set kinds = {'paper':'논문', 'concept':'개념', 'news':'뉴스', 'topic':'주제'} %}
+    {% for key, name in kinds.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
+    <label>주차<select id="week"><option value="">전체 주차</option>
+    {% for w in graph.nodes.values()|selectattr('week')|map(attribute='week')|unique|sort(reverse=true) %}<option>{{ w }}</option>{% endfor %}</select></label>
+    <label>주제<select id="topic"><option value="">전체 주제</option>
+    {% for id, n in graph.nodes.items() if n.level == 'topic' %}<option value="{{ id }}">{{ n.label }}</option>{% endfor %}</select></label>
+    <button type="reset">초기화</button>
+  </form>
+  <div class="workspace">
+    <section id="explorer" hidden aria-label="연결 그래프">
+      <div class="map-heading"><h2>주변 관계</h2>
+        <div class="tools" aria-label="그래프 배율">
+          <button id="zoom-out" aria-label="축소">−</button><button id="recenter" title="배율과 위치 복원">100%</button><button id="zoom-in" aria-label="확대">+</button>
+        </div>
+      </div>
+      <div id="map-canvas" tabindex="0" aria-label="그래프. 방향키로 이동하고 노드를 선택해 주변 관계를 탐색하세요.">
+        <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="vertices"></div></div>
+      </div>
+      <div class="map-footer"><span class="legend"><i></i>검증됨 <i class="dashed"></i>제안됨</span>
+        <button id="expand">주변 더 보기</button>
+      </div>
+      <section id="panel" aria-labelledby="selected-title">
+        <small id="meta"></small><h2 id="selected-title" tabindex="-1"></h2>
+        <p id="description"></p><a id="read" hidden>해설 전체 읽기 ↗</a>
+        <h3 id="relation-count"></h3><div id="evidence"></div>
+      </section>
+    </section>
+    <section id="directory">
+      <h2>자료 목록</h2><p id="count" role="status">전체 {{ graph.nodes|length }}건</p>
+      <ul id="records">
+      {% for id, node in graph.nodes.items() %}
+        {% set kind = id.split(':', 1)[0] %}{% set href = node.path|detail_href %}
+        <li id="node-{{ id }}" data-kind="{{ kind }}" data-week="{{ node.week or '' }}"
+            data-aliases="{{ node.aliases|join(' ') }}" data-summary="{{ summaries.get(id, '') }}">
+          <small>{{ kinds[kind] }}{% if node.week %} · {{ node.week }}{% endif %}</small>
+          {% if href %}<a class="record-name" href="{{ href }}">{{ node.label }}</a>{% else %}<span class="record-name">{{ node.label }}</span>{% endif %}
+        </li>
+      {% endfor %}
+      </ul><button id="more" hidden>목록 더 보기</button>
+    </section>
+  </div>
+  <details id="relations"><summary>전체 관계와 근거 ({{ graph.edges|length }})</summary>
+    {% for edge in graph.edges %}
+    <details class="relation" data-source="{{ edge.source }}" data-target="{{ edge.target }}" data-status="{{ edge.verification_status.value }}">
+      <summary>{{ graph.nodes[edge.source].label }} → {{ graph.nodes[edge.target].label }}
+        <small>{{ edge.relation_type }} · {{ '검증됨' if edge.verification_status.value == 'verified' else '제안됨' }}</small></summary>
+      <p>{{ edge.reason }}</p>
+      <ul>{% for source in edge.sources %}<li>{{ graph.nodes[source.record].label }} · {{ source.field }} · {{ source.value }}
+        {% if source.reference %}{% set ref = source.reference|display_evidence %}<blockquote>{{ ref.excerpt }}<footer>{{ ref.section_title }} · {{ ref.location }}</footer></blockquote>{% endif %}
+        {% if source.url and source.url.startswith(('https://','http://')) %}<a href="{{ source.url }}">원문 출처</a>{% endif %}
+        {% if source.snapshot %}<code>{{ source.snapshot }}</code>{% endif %}
+      </li>{% endfor %}</ul>
+    </details>
+    {% endfor %}
+  </details>
+  {% if graph.warnings %}<details><summary>검토할 참조 ({{ graph.warnings|length }})</summary><ul>{% for warning in graph.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></details>{% endif %}
+</main>
+<footer>논문 {{ paper_count }}편 · paper→paper 관계: {{ paper_edges }}건 · <a href="graph.json">그래프 데이터</a></footer>
+<script>{% include 'research_map.js' %}</script>
+</body>
+</html>
