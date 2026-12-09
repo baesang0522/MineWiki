@@ -459,3 +459,251 @@ def test_scan_checks_recorded_weekly_synthesis_output_hash(
         in issues
     )
     assert not any(issue.startswith("주간 종합 입력 SHA-256 불일치:") for issue in issues)
+
+
+def test_update_resumes_from_pending_and_publishes_once(tmp_path, monkeypatch):
+    root = _workspace(tmp_path)
+    week = "2026-W35"
+    extraction = root / f"runs/extraction/{week}.json"
+    saved = extraction.read_bytes()
+    extraction.unlink()
+    guide = root / "analysis/arxiv-2608.09888-f0c77a8a0f/study-guide.json"
+    saved_guide = guide.read_bytes()
+    guide.unlink()
+    calls = []
+
+    def extract(*args):
+        calls.append(args[2])
+        extraction.write_bytes(saved)
+
+    monkeypatch.setattr("paper_review.weekly_pipeline.run_extraction", extract)
+    monkeypatch.chdir(root)
+    args = ["update", "--week", week, "--limit", "5", "--no-open"]
+    assert main(args) == 2
+    pending = json.loads((root / f"runs/pending/{week}.json").read_text())
+    assert [task["artifact_type"] for task in pending["artifacts"]] == ["study_guide", "news"]
+    assert pending["artifacts"][0]["inputs"]["paper_card_sha256"]
+    guide.write_bytes(saved_guide)
+    (root / f"analysis/weeks/{week}/news.json").write_text(
+        NewsArtifact(
+            reference_week=week, search_summary_ko="fixture 조사 결과 없음"
+        ).model_dump_json()
+    )
+    from paper_review.rendering.wiki import WikiRenderer
+
+    renders = []
+    render = WikiRenderer.render
+
+    def count_render(self, *args, **kwargs):
+        renders.append(args[0])
+        return render(self, *args, **kwargs)
+
+    monkeypatch.setattr(WikiRenderer, "render", count_render)
+    assert main(["update", "--no-open"]) == 0
+    assert calls == [week]
+    assert len(renders) == 1
+    assert not (root / f"runs/pending/{week}.json").exists()
+    expected = _report_hashes(root)
+    assert main(args) == 0 and _report_hashes(root) == expected
+    assert calls == [week]
+
+
+def test_weekly_publish_failure_restores_catalog_and_html(tmp_path, monkeypatch):
+    import os
+
+    import paper_review.weekly_pipeline as weekly
+    from paper_review.wiki_pipeline import WikiPipelineError, commit_staged
+
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    paper = root / "catalog/papers/arxiv-2608.09888-f0c77a8a0f.json"
+    card = json.loads(paper.read_text())
+    paper.write_text(json.dumps({**card, "method": "기존 값"}))
+    index = root / "index.html"
+    index.write_text("이전 홈")
+
+    def published():
+        return {
+            path.relative_to(root): hashlib.sha256(path.read_bytes()).digest()
+            for name in ("catalog", "knowledge", "reports", "index.html")
+            for path in [root / name]
+            for path in ([path] if path.is_file() else path.rglob("*"))
+            if path.is_file()
+        }
+
+    before = published()
+
+    def fail_commit(staged, root, files):
+        def replace(source, target):
+            if target == root / files[-1]:
+                raise OSError("injected")
+            os.replace(source, target)
+
+        commit_staged(staged, root, files, replace)
+
+    monkeypatch.setattr(weekly, "commit_staged", fail_commit)
+    with pytest.raises(WikiPipelineError):
+        run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    assert published() == before
+    monkeypatch.setattr(weekly, "commit_staged", commit_staged)
+    assert run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True).complete
+
+
+def test_new_paper_response_to_archive_and_offline_build(tmp_path, monkeypatch):
+    root = _workspace(tmp_path / "workspace")
+    week = "2026-W35"
+    slug = "arxiv-2608.09888-f0c77a8a0f"
+    directory = root / "analysis" / slug
+    files = {}
+    for name in (
+        "paper-analysis",
+        "section-analyses",
+        "paper-card-input",
+        "concept-enrichment",
+        "study-guide",
+    ):
+        path = directory / f"{name}.json"
+        files[name] = json.loads(path.read_bytes())
+        path.unlink()
+    relation_path = root / f"analysis/weeks/{week}/research-relations.json"
+    synthesis_path = root / f"analysis/weeks/{week}/weekly-synthesis.json"
+    synthesis = json.loads(synthesis_path.read_bytes())
+    synthesis_path.unlink()
+    relation_path.unlink()
+    monkeypatch.chdir(root)
+    args = ["update", "--week", week, "--no-open"]
+    manifest = root / f"runs/pending/{week}.json"
+    assert main(args) == 2
+    (task,) = json.loads(manifest.read_bytes())["artifacts"]
+    assert task["artifact_type"] == "weekly_paper"
+    card = files["paper-card-input"]
+    semantic = {
+        "schema_version": "weekly-paper-v1",
+        "stable_id": card["stable_id"],
+        "document_sha256": task["document_sha256"],
+        "sections": files["section-analyses"],
+        "analysis": files["paper-analysis"],
+        "concepts": files["concept-enrichment"]["concepts"],
+        "card": {
+            k: v
+            for k, v in card.items()
+            if k
+            not in {"schema_version", "analysis_sha256", "stable_id", "limitations", "conclusions"}
+        },
+    }
+    response = root / task["artifact_path"]
+    assert response.parent.is_dir()
+    response.write_text(json.dumps({**semantic, "document_sha256": "wrong"}))
+    assert main(args) == 1
+    response.write_text(json.dumps({**semantic, "unexpected": True}))
+    assert main(args) == 1
+    response.write_text(json.dumps(semantic))
+    assert main(args) == 2
+    pending = json.loads(manifest.read_bytes())
+    assert pending["concept_candidates"]
+    assert pending["paper_candidates"] == []
+    assert all(task["artifact_type"] != "research_relations" for task in pending["artifacts"])
+    tasks = {item["artifact_type"]: item for item in pending["artifacts"]}
+    guide = files["study-guide"]
+    guide.update(tasks["study_guide"]["inputs"])
+    (directory / "study-guide.json").write_text(json.dumps(guide))
+    (root / tasks["news"]["artifact_path"]).write_text(
+        NewsArtifact(reference_week=week, search_summary_ko="fixture 빈 결과").model_dump_json()
+    )
+    assert main(args) == 2
+    (task,) = json.loads(manifest.read_bytes())["artifacts"]
+    assert task["artifact_type"] == "weekly_synthesis"
+    synthesis.update(task["inputs"])
+    synthesis_path.write_text(json.dumps(synthesis))
+    assert main(args) == 0
+    archived = root / "data/papers" / slug
+    derived = json.loads((archived / "card.json").read_bytes())
+    assert derived["limitations"] == [x["text"] for x in semantic["analysis"]["limitations"]]
+    assert derived["conclusions"] == [x["text"] for x in semantic["analysis"]["results"]]
+    published = _report_hashes(root)
+    clean = tmp_path / "offline"
+    for folder in ("config", "data", "src/paper_review/rendering/templates"):
+        shutil.copytree(root / folder, clean / folder)
+    monkeypatch.chdir(clean)
+    assert main(["build"]) == 0
+    assert _report_hashes(clean) == published
+
+
+@pytest.mark.parametrize("damage", ["excerpt", "topic", "guide", "shortlist", "link"])
+def test_invalid_week_never_changes_publication(tmp_path, monkeypatch, damage):
+    root = _workspace(tmp_path)
+    directory = root / "analysis/arxiv-2608.09888-f0c77a8a0f"
+    week = root / "analysis/weeks/2026-W35"
+    path = {
+        "excerpt": directory / "paper-card-input.json",
+        "topic": week / "weekly-synthesis.json",
+        "guide": directory / "study-guide.json",
+        "shortlist": week / "research-relations.json",
+        "link": week / "weekly-synthesis.json",
+    }[damage]
+    payload = json.loads(path.read_bytes())
+    if damage == "excerpt":
+        payload["problem"]["evidence"][0]["excerpt"] = "fixture의 원문에 없는 인용"
+    elif damage == "topic":
+        payload["topic_groups"]["없는 논문"] = ["arxiv:missing"]
+    elif damage == "guide":
+        payload["quick_read"]["body_ko"] = ""
+    elif damage == "link":
+        template = root / "src/paper_review/rendering/templates/weekly_final.html"
+        template.write_text(template.read_text().replace("#content", "#missing-anchor"))
+    else:
+        payload["shortlist_sha256"] = "0" * 64
+    path.write_text(json.dumps(payload))
+    protected = [
+        root / "catalog/processed_items.json",
+        root / "catalog/concepts.json",
+        root / "catalog/relations.json",
+        root / "knowledge/research-map.html",
+    ]
+    before = [p.read_bytes() for p in protected]
+    monkeypatch.chdir(root)
+    assert main(["--resume", "--week", "2026-W35", "--limit", "5", "--no-open"]) == 1
+    assert [p.read_bytes() for p in protected] == before
+    assert not (week / "publication.json").exists()
+
+
+def test_pending_supplies_prior_paper_and_concept_candidates(tmp_path, monkeypatch):
+    root = _workspace(tmp_path)
+    slug = "arxiv-2608.09888-f0c77a8a0f"
+    old = json.loads((root / f"catalog/papers/{slug}.json").read_bytes())
+    old["arxiv_id"] = "2501.00001"
+    old["stable_id"] = "arxiv:2501.00001"
+    (root / "catalog/papers/prior.json").write_text(json.dumps(old))
+    (root / "analysis/weeks/2026-W35/research-relations.json").unlink()
+    monkeypatch.chdir(root)
+    assert main(["--week", "2026-W35", "--limit", "5", "--resume", "--no-open"]) == 2
+    pending = json.loads(Path("runs/pending/2026-W35.json").read_bytes())
+    assert any(c["target_id"] == old["stable_id"] for c in pending["paper_candidates"])
+    assert set(old["concept_ids"]) <= pending["concept_candidates"].keys()
+    (task,) = pending["artifacts"]
+    assert task["artifact_type"] == "research_relations" and task["inputs"]["shortlist_sha256"]
+
+
+def test_archive_failure_restores_week_and_retries(tmp_path, monkeypatch):
+    root = _workspace(tmp_path)
+    (root / "analysis/weeks/2026-W35/news.json").write_text(
+        NewsArtifact(
+            reference_week="2026-W35", search_summary_ko="fixture 빈 결과"
+        ).model_dump_json()
+    )
+
+    def fail(*args):
+        raise ValueError("fixture archive failure")
+
+    monkeypatch.chdir(root)
+    args = ["update", "--week", "2026-W35", "--no-open"]
+    protected = [root / "catalog/processed_items.json", root / "knowledge/index.html"]
+    before = [p.read_bytes() for p in protected]
+    with monkeypatch.context() as patch:
+        patch.setattr("paper_review.cli.migrate_data", fail)
+        assert main(args) == 1
+    assert [p.read_bytes() for p in protected] == before
+    assert not (root / "reports/2026-W35/index.html").exists()
+    assert not (root / "reports/news/2026-W35.html").exists()
+    assert main(args) == 0
+    assert (root / "data/manifest.json").is_file()

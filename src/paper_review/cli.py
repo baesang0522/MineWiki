@@ -3,6 +3,7 @@
 import argparse
 import sys
 from collections.abc import Sequence
+from functools import partial
 from pathlib import Path
 
 from paper_review.analysis_pipeline import AnalysisPipelineError, run_analysis
@@ -11,11 +12,12 @@ from paper_review.extraction_pipeline import ExtractionPipelineResult
 from paper_review.identifiers import normalize_arxiv_id
 from paper_review.llm.codex_artifact import CodexArtifactProvider
 from paper_review.logging import configure_logging
+from paper_review.models import ExtractionRunRecord, WeeklyPipelineRun
 from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
 from paper_review.rendering.refresh import build_home, refresh_html
-from paper_review.storage.json_store import StorageError
-from paper_review.storage.publication import migrate_data
+from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
+from paper_review.storage.publication import migrate_data, verify_data
 from paper_review.weekly_pipeline import (
     ACTION_REQUIRED_EXIT_CODE,
     ActionRequiredError,
@@ -60,6 +62,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="paper-review", description="개인용 LLM Research Radar와 Concept Wiki"
     )
+    parser.add_argument(
+        "command",
+        nargs="?",
+        choices=("update", "build"),
+        help="주간 작업 자동 재개 또는 영구 데이터에서 전체 빌드",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--migrate-data", action="store_true", help="발행 자료와 근거를 data/에 보존")
     mode.add_argument(
@@ -90,14 +98,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="기준 주를 포함할 완료 ISO 주 수",
     )
     parser.add_argument("--limit", type=positive_limit, help="선정할 논문 수")
-    parser.add_argument("--resume", action="store_true", help="기존 실행 기록 재사용 옵션 골격")
+    parser.add_argument("--resume", action="store_true", help="기존 완료 추출 기록에서 재개")
     parser.add_argument("--no-open", action="store_true", help="완료 후 브라우저를 열지 않음")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run a fixture flow or real metadata preview without opening a browser."""
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command and any(
+        (
+            args.migrate_data,
+            args.build_from_data,
+            args.build_home,
+            args.dry_run,
+            args.refresh_html,
+            args.build_news,
+            args.analyze_paper,
+            args.build_wiki,
+        )
+    ):
+        parser.error("update/build와 개별 실행 모드는 함께 사용할 수 없습니다")
     logger = configure_logging()
     root = Path.cwd().resolve()
 
@@ -106,6 +128,39 @@ def main(argv: Sequence[str] | None = None) -> int:
         week = args.week or recent_completed_week()
         limit = args.limit or settings.default_limit
         window_weeks = args.window_weeks or settings.default_window_weeks
+        if args.command == "update":
+            runs = resolve_in_workspace(root, settings.paths.runs)
+            if not args.week:
+                pending_weeks = {p.stem for p in (runs / "pending").glob("????-W??.json")}
+                pending_weeks.update(
+                    p.stem
+                    for p in (runs / "extraction").glob("????-W??.json")
+                    if not (runs / p.name).exists()
+                )
+                if pending_weeks:
+                    week = min(pending_weeks)
+                    parse_iso_week(week)
+            previous = resolve_in_workspace(
+                root, settings.paths.runs / "extraction" / f"{week}.json"
+            )
+            if previous.exists():
+                extraction = load_model(previous, ExtractionRunRecord)
+                limit = args.limit or extraction.requested_count
+                window_weeks = args.window_weeks or len(extraction.window_weeks)
+            else:
+                run_path = resolve_in_workspace(root, settings.paths.runs / f"{week}.json")
+                publication = Path("weeks") / week / "publication.json"
+                if resolve_in_workspace(root, Path("data") / publication).is_file():
+                    verify_data(root).require(publication)
+                    print(f"{week} 영구 데이터 검증 완료. HTML 재생성은 build를 실행해.")
+                    return 0
+                if (
+                    run_path.is_file()
+                    and load_model(run_path, WeeklyPipelineRun).status == "succeeded"
+                ):
+                    migrate_data(root, settings).require(publication)
+                    print(f"{week} 기존 발행 자료를 data/에 보존했어.")
+                    return 0
         if args.build_home:
             build_home(root, settings)
             print(f"통합 홈을 갱신했습니다: {root / 'index.html'}")
@@ -119,7 +174,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     file=sys.stderr,
                 )
             return 0
-        if args.build_from_data:
+        if args.build_from_data or args.command == "build":
             count = refresh_html(root, settings, from_data=True)
             print(f"영구 데이터에서 발행 파일 {count}개를 생성했습니다.")
             return 0
@@ -181,7 +236,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.dry_run:
             result = run_dry_run(root, settings, week, limit, window_weeks)
         else:
-            result = run_weekly(
+            weekly = (
+                partial(run_weekly, archive=partial(migrate_data, root, settings))
+                if args.command == "update"
+                else run_weekly
+            )
+            result = weekly(
                 root,
                 settings,
                 week,

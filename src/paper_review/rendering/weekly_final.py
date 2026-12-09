@@ -3,7 +3,9 @@
 import shutil
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
+from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from paper_review.models import (
@@ -16,7 +18,36 @@ from paper_review.models import (
     WeeklySynthesis,
 )
 from paper_review.storage.document_store import stable_path_slug
+from paper_review.storage.json_store import resolve_in_workspace
 from paper_review.study_guide import clean_display_text, display_evidence
+
+
+def validate_report_links(root: Path, stage: Path, pages: list[Path]) -> None:
+    """Check local report links and HTML fragments before publishing staged pages."""
+    anchors: dict[Path, set[str]] = {}
+    for page in pages:
+        soup = BeautifulSoup(page.read_bytes(), "html.parser")
+        anchors[page] = {str(node["id"]) for node in soup.select("[id]")}
+        for node in soup.select("[href], [src]"):
+            href = str(node.get("href", node.get("src", "")))
+            url = urlsplit(href)
+            if url.scheme in {"https", "http", "mailto"}:
+                continue
+            if url.scheme or url.netloc or Path(unquote(url.path)).is_absolute():
+                raise ValueError(f"주간 보고서 링크 형식 오류: {href}")
+            target = (
+                resolve_in_workspace(stage, page.parent / unquote(url.path)) if url.path else page
+            )
+            if not target.is_file():
+                target = resolve_in_workspace(root, target.relative_to(stage))
+            if not target.is_file():
+                raise ValueError(f"주간 보고서 링크 누락: {page.name} -> {href}")
+            if url.fragment:
+                if target not in anchors:
+                    html = BeautifulSoup(target.read_bytes(), "html.parser")
+                    anchors[target] = {str(tag["id"]) for tag in html.select("[id]")}
+                if unquote(url.fragment) not in anchors[target]:
+                    raise ValueError(f"주간 보고서 앵커 누락: {page.name} -> {href}")
 
 
 class WeeklyFinalRenderer:

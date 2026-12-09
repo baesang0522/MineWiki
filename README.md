@@ -50,6 +50,8 @@ Python 3.13은 `.python-version`에 고정되어 있고 의존성과 잠금 파�
 
 ```bash
 uv sync
+uv run --locked minewiki update --no-open
+uv run --locked minewiki build
 uv run paper-review --dry-run --week 2026-W35 --window-weeks 4 --no-open
 uv run paper-review --no-open
 uv run paper-review --week 2026-W35 --resume --no-open
@@ -57,19 +59,11 @@ uv run paper-review --analyze-paper 2608.16157 --no-open
 uv run paper-review --build-wiki 2608.16157 --no-open
 ```
 
-`--dry-run`은 네트워크를 전혀 사용하지 않고 fixture 처리 이력만 읽으며,
-`reports/dry-run/YYYY-Www/`와 `runs/dry-run/YYYY-Www.json`에 쓴다. 인자 없는 명령은 실제
-수집부터 최종 주간 실행까지 진행한다. 필요한 Codex artifact가 없으면
-`runs/pending/YYYY-Www.json`을 쓰고 `action_required` 전용 exit code 2로 멈춘다. Codex가
-artifact를 작성한 뒤 `--resume`을 사용하면 동일 extraction과 유효한 성공 artifact를 재사용해
-`reports/YYYY-Www/index.html`과 `runs/YYYY-Www.json`을 완성한다. 최종 성공 때에만 다섯 편을
-`catalog/processed_items.json`에 반영한다.
+`minewiki update`는 미완료 주차를 먼저 찾고 완료된 추출 결과와 실행 당시 편수·윈도우를 재사용한다. `--week`를 주면 그 주차만 실행한다. `minewiki build`는 보존된 `data/`와 템플릿으로 오프라인 HTML을 다시 만든다. 기존 `paper-review`와 개별 옵션도 사용할 수 있다. `--dry-run`은 네트워크 없이 fixture로 실행한다.
 
-Codex 안에서는 사용자가 전체 실행을 한 번 요청하면 현재 세션이 pending manifest 확인,
-원문 기반 artifact 작성, 검증과 resume까지 이어서 수행할 수 있다. 일반 터미널만 사용하는
-경우에는 artifact가 이미 있어야 명령 하나로 끝나며, 새 요약을 Python이 자동 생성하지 않는다.
-외부 API token usage 0은 Python 프로그램의 외부 모델 API 사용량이며 Codex 세션 자체의 사용량
-측정값이 아니다.
+종료 코드 2는 원문 해석이 필요한 상태다. `runs/pending/YYYY-Www.json`의 경로에 응답을 쓰고 같은 명령을 실행한다. 새 논문의 첫 응답은 `schemas/weekly_paper.json`에 정의된 배치 해설, 분석, 카드의 의미 필드, 개념 제안이다. Python이 기존 네 JSON 형식으로 변환하고 원문 근거가 있는 결과·한계에서 생략된 카드 값을 채운다. 이미 분리된 artifact가 있는 논문은 원래 경로와 형식을 사용한다.
+
+다음 pending에는 상세 가이드가 참조할 입력 SHA, 기존 개념 별칭, 논문 관계 후보와 일치 이유가 들어간다. 후보가 0개이면 빈 관계 파일을 자동 생성한다. 관계 판단이 끝나면 주간 종합의 입력 해시가 정해진다. 기술 동향은 조사 결과가 0건이어도 빈 뉴스 artifact가 필요하다. 검증 오류는 코드 1이며 입력을 보정한 뒤 재실행한다. 주간 전체가 유효하면 위키를 한 번 렌더링하고 변경된 파일과 영구 데이터를 반영한다.
 
 기본 기준 주는 진행 중인 현재 주를 제외한 최근 완료 ISO 주다. `--week YYYY-Www`는 창의
 끝점이고 `--window-weeks`는 창 길이다.
