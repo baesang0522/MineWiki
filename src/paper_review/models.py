@@ -784,12 +784,9 @@ class EvidenceBoundValue(StrictModel):
     evidence: list[EvidenceReference] = Field(default_factory=list)
 
 
-class PaperCardInput(StrictModel):
+class PaperCardFields(StrictModel):
     """Codex-authored scientific PaperCard fields, separate from runtime metadata."""
 
-    schema_version: Literal["paper-card-input-v1"]
-    stable_id: NonEmptyText
-    analysis_sha256: NonEmptyText
     problem: EvidenceBoundValue
     method: EvidenceBoundValue
     research_type: EvidenceBoundValue
@@ -804,7 +801,7 @@ class PaperCardInput(StrictModel):
     limitations: list[EvidenceBoundValue] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def require_field_evidence(self) -> "PaperCardInput":
+    def require_field_evidence(self) -> "PaperCardFields":
         """Reject scientific values that cannot be traced to document sections."""
         groups = [
             self.problem,
@@ -823,6 +820,14 @@ class PaperCardInput(StrictModel):
         if any(not item.evidence for item in groups):
             raise ValueError("모든 PaperCard 과학 필드에는 evidence가 필요합니다")
         return self
+
+
+class PaperCardInput(PaperCardFields):
+    """Legacy card artifact bound to the exact paper analysis."""
+
+    schema_version: Literal["paper-card-input-v1"]
+    stable_id: NonEmptyText
+    analysis_sha256: NonEmptyText
 
 
 class ConceptContent(StrictModel):
@@ -864,6 +869,19 @@ class ConceptEnrichmentArtifact(StrictModel):
     stable_id: NonEmptyText
     analysis_sha256: NonEmptyText
     generated_by: Literal["codex-session"]
+    concepts: list[EnrichedConcept]
+    excluded_candidates: dict[str, NonEmptyText] = Field(default_factory=dict)
+
+
+class WeeklyPaperInput(StrictModel):
+    """Semantic input for one newly extracted paper; Python binds legacy artifacts."""
+
+    schema_version: Literal["weekly-paper-v1"]
+    stable_id: NonEmptyText
+    document_sha256: NonEmptyText
+    sections: SectionAnalysisCollection
+    analysis: PaperAnalysisContent
+    card: PaperCardFields
     concepts: list[EnrichedConcept]
     excluded_candidates: dict[str, NonEmptyText] = Field(default_factory=dict)
 
@@ -910,6 +928,7 @@ class PendingArtifact(StrictModel):
     schema_version: NonEmptyText
     status: Literal["missing", "invalid"]
     validation_error: str | None = None
+    inputs: dict[str, str] = Field(default_factory=dict)
 
 
 class PendingManifest(StrictModel):
@@ -918,6 +937,12 @@ class PendingManifest(StrictModel):
     reference_week: NonEmptyText
     status: Literal["action_required"] = "action_required"
     artifacts: list[PendingArtifact]
+    concept_candidates: dict[str, list[str]] = Field(default_factory=dict)
+    paper_candidates: list[PaperRelationCandidate] = Field(default_factory=list)
+    # An empty mapping records a legacy request issued without a shortlist hash.
+    issued_relation_inputs: dict[str, str] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     api_token_usage: int = 0
 
 
@@ -943,6 +968,8 @@ class WeeklyPipelineRun(StrictModel):
     report_path: str | None = None
     processed_count: int = Field(default=0, ge=0)
     api_token_usage: int = 0
+    relation_keys: list[tuple[str, str, ResearchRelationType]] | None = None
+    legacy_relation_shortlist: bool = Field(default=False, exclude_if=lambda value: not value)
 
     def recorded_analysis_hashes(self) -> set[str]:
         """Return the analysis bundle digests recorded by its producing and consuming stages."""

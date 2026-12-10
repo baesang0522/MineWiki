@@ -258,9 +258,6 @@ def validate_study_guide(
         )
         if not locked_concepts.is_file():
             raise StudyGuideError("concept catalog SHA snapshot이 없습니다")
-        locked_slugs = {item.slug for item in load_model(locked_concepts, ConceptsCatalog).concepts}
-        if any(item.slug not in locked_slugs for item in guide.further_reading_concepts):
-            raise StudyGuideError("concept 링크가 잠긴 catalog에 없습니다")
     expected = {
         "document": (file_sha256(document_path), guide.document_sha256),
         "analysis": (file_sha256(analysis_path), guide.analysis_sha256),
@@ -270,6 +267,9 @@ def validate_study_guide(
     mismatches = [name for name, values in expected.items() if values[0] != values[1]]
     if mismatches:
         raise StudyGuideError(f"입력 SHA 불일치: {', '.join(mismatches)}")
+    locked_slugs = {item.slug for item in load_model(locked_concepts, ConceptsCatalog).concepts}
+    if any(item.slug not in locked_slugs for item in guide.further_reading_concepts):
+        raise StudyGuideError("concept 링크가 잠긴 catalog에 없습니다")
 
     explanations = _all_explanations(guide)
     for block in explanations:

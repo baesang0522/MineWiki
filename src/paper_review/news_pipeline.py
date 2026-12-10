@@ -2,6 +2,7 @@
 
 import hashlib
 import tempfile
+from os.path import relpath
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -9,22 +10,25 @@ from bs4 import BeautifulSoup
 
 from paper_review.config import AppSettings
 from paper_review.knowledge.catalog import concept_index, concept_key, concept_slug
-from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard, RelationsCatalog
-from paper_review.news_models import NewsArtifact, NewsItem, NewsRecord, load_news
+from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard
+from paper_review.news_models import NewsArtifact, NewsCatalog, NewsItem, NewsRecord, load_news
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.weeks import build_week_window
-from paper_review.wiki_pipeline import commit_staged
+from paper_review.wiki_pipeline import WikiCatalogs, changed_files, commit_staged, stage_concepts
 
 
-def validate_news(root: Path, settings: AppSettings, artifact: NewsArtifact) -> None:
+def validate_news(
+    root: Path, settings: AppSettings, artifact: NewsArtifact, *, paper_ids: set[str] | None = None
+) -> None:
     """Verify snapshots, excerpts, attribution, dates and existing paper endpoints."""
     window = build_week_window(artifact.reference_week, 4)
-    paper_ids = {
-        load_model(path, PaperCard).stable_id
-        for path in resolve_in_workspace(root, settings.paths.papers).glob("*.json")
-    }
+    if paper_ids is None:
+        paper_ids = {
+            load_model(path, PaperCard).stable_id
+            for path in resolve_in_workspace(root, settings.paths.papers).glob("*.json")
+        }
     snapshot_root = resolve_in_workspace(root, settings.paths.analysis_artifacts / "news")
     for item in artifact.items:
         if not window.start <= item.published_date <= window.end:
@@ -112,21 +116,23 @@ def _merge_concepts(
     return slugs
 
 
-def run_news(root: Path, settings: AppSettings, week: str) -> Path:
-    """Import a reviewed artifact, merge exact concepts and commit all outputs together."""
+def stage_news(
+    root: Path,
+    settings: AppSettings,
+    week: str,
+    stage: Path,
+    concepts: ConceptsCatalog,
+    cards: list[PaperCard],
+    *,
+    publishing_weekly: bool = False,
+) -> NewsCatalog:
+    """Validate news against the proposed paper catalog and stage the reviewed bulletin."""
     relative = settings.paths.analysis_artifacts / "weeks" / week / "news.json"
     artifact = load_model(resolve_in_workspace(root, relative), NewsArtifact)
     if artifact.reference_week != week:
         raise ValueError("뉴스 artifact 주차가 일치하지 않습니다")
-    validate_news(root, settings, artifact)
+    validate_news(root, settings, artifact, paper_ids={card.stable_id for card in cards})
     catalog = load_news(root, settings)
-    concepts = load_model(resolve_in_workspace(root, settings.paths.concepts), ConceptsCatalog)
-    relations = load_model(resolve_in_workspace(root, settings.paths.relations), RelationsCatalog)
-    cards = [
-        load_model(p, PaperCard)
-        for p in sorted(resolve_in_workspace(root, settings.paths.papers).glob("*.json"))
-    ]
-    cards = display_cards(root, settings, cards)
     selected: list[NewsRecord] = []
     skipped: list[str] = []
     seen: set[str] = set()
@@ -167,63 +173,81 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
     concepts.concepts.sort(key=lambda c: c.slug)
     report = settings.paths.reports / "news" / f"{week}.html"
     renderer = WikiRenderer(resolve_in_workspace(root, settings.paths.templates))
-    with tempfile.TemporaryDirectory(dir=root, prefix=".news-stage-") as temp_name:
-        stage = Path(temp_name)
-        atomic_write_model(stage / settings.paths.concepts, concepts)
-        original = resolve_in_workspace(root, settings.paths.concepts).read_bytes()
-        if original != (stage / settings.paths.concepts).read_bytes():
-            snapshot = (
-                settings.paths.concepts.parent
-                / "snapshots"
-                / f"{hashlib.sha256(original).hexdigest()}.json"
-            )
-            (stage / snapshot).parent.mkdir(parents=True, exist_ok=True)
-            (stage / snapshot).write_bytes(original)
-        catalog_path = settings.paths.concepts.parent / "news.json"
-        atomic_write_model(stage / catalog_path, catalog)
-        renderer.render(
+    catalog_path = settings.paths.concepts.parent / "news.json"
+    atomic_write_model(stage / catalog_path, catalog)
+    (stage / report).parent.mkdir(parents=True, exist_ok=True)
+    (stage / report).write_text(
+        renderer.environment.get_template("news.html").render(
+            artifact=artifact,
+            records=selected,
+            skipped=skipped,
+            cards=cards,
+            week_start=build_week_window(week, 1).start,
+            has_weekly=publishing_weekly
+            or (stage / settings.paths.reports / week / "index.html").exists()
+            or resolve_in_workspace(root, settings.paths.reports / week / "index.html").exists(),
+        ),
+        encoding="utf-8",
+    )
+    run_path = settings.paths.runs / "news" / f"{week}.json"
+    atomic_write_model(stage / run_path, artifact)
+    weekly = settings.paths.reports / week / "index.html"
+    existing_weekly = resolve_in_workspace(root, weekly)
+    if not publishing_weekly and not (stage / weekly).exists() and existing_weekly.exists():
+        soup = BeautifulSoup(existing_weekly.read_text("utf-8"), "html.parser")
+        nav = soup.select_one(".top-nav")
+        if nav is not None and not soup.select_one("a[data-news-link]"):
+            link = soup.new_tag("a", href=f"../news/{week}.html")
+            link["data-news-link"] = "true"
+            link.string = "논문 밖 기술 동향"
+            nav.append(link)
+            (stage / weekly).parent.mkdir(parents=True, exist_ok=True)
+            (stage / weekly).write_text(str(soup), "utf-8")
+    return catalog
+
+
+def validate_news_concept_links(
+    stage: Path, settings: AppSettings, week: str, records: list[NewsRecord]
+) -> None:
+    """Require reciprocal links between each staged news entry and its concept pages."""
+    bulletin = resolve_in_workspace(stage, settings.paths.reports / "news" / f"{week}.html")
+    news = BeautifulSoup(bulletin.read_bytes(), "html.parser")
+    concept_links: dict[Path, set[str]] = {}
+    for record in records:
+        if record.week != week:
+            continue
+        entry = news.find("article", id=record.id)
+        if entry is None:
+            raise ValueError(f"뉴스·개념 링크 대상 앵커 누락: {record.id}")
+        links = {str(link["href"]) for link in entry.select("a[href]")}
+        for slug in set(record.concept_slugs.values()):
+            page = resolve_in_workspace(stage, Path("knowledge/concepts") / f"{slug}.html")
+            if not page.is_file() or relpath(page, bulletin.parent) not in links:
+                raise ValueError(f"뉴스·개념 링크 누락: {record.id} -> {slug}")
+            if page not in concept_links:
+                html = BeautifulSoup(page.read_bytes(), "html.parser")
+                concept_links[page] = {str(link["href"]) for link in html.select("a[href]")}
+            if f"{relpath(bulletin, page.parent)}#{record.id}" not in concept_links[page]:
+                raise ValueError(f"뉴스·개념 링크 누락: {slug} -> {record.id}")
+
+
+def run_news(root: Path, settings: AppSettings, week: str) -> Path:
+    """Publish a reviewed bulletin and refresh its shared wiki in one commit."""
+    catalogs = WikiCatalogs.load(root, settings)
+    cards = display_cards(root, settings, list(catalogs.cards.values()))
+    with tempfile.TemporaryDirectory(dir=root, prefix=".news-stage-") as temp:
+        stage = Path(temp)
+        catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
+        stage_concepts(root, settings, stage, catalogs.concepts)
+        WikiRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
             stage / "knowledge",
-            concepts.concepts,
-            relations.relations,
+            catalogs.concepts.concepts,
+            catalogs.relations.relations,
             cards,
             [],
             news=catalog.records,
         )
-        (stage / report).parent.mkdir(parents=True, exist_ok=True)
-        (stage / report).write_text(
-            renderer.environment.get_template("news.html").render(
-                artifact=artifact,
-                records=selected,
-                skipped=skipped,
-                cards=cards,
-                week_start=build_week_window(week, 1).start,
-                has_weekly=resolve_in_workspace(
-                    root, settings.paths.reports / week / "index.html"
-                ).exists(),
-            ),
-            encoding="utf-8",
-        )
-        run_path = settings.paths.runs / "news" / f"{week}.json"
-        atomic_write_model(stage / run_path, artifact)
-        weekly = settings.paths.reports / week / "index.html"
-        existing_weekly = resolve_in_workspace(root, weekly)
-        if existing_weekly.exists():
-            soup = BeautifulSoup(existing_weekly.read_text("utf-8"), "html.parser")
-            nav = soup.select_one(".top-nav")
-            if nav is not None and not soup.select_one("a[data-news-link]"):
-                link = soup.new_tag("a", href=f"../news/{week}.html")
-                link["data-news-link"] = "true"
-                link.string = "논문 밖 기술 동향"
-                nav.append(link)
-                (stage / weekly).parent.mkdir(parents=True, exist_ok=True)
-                (stage / weekly).write_text(str(soup), "utf-8")
+        validate_news_concept_links(stage, settings, week, catalog.records)
         stage_home(root, settings, stage)
-        files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
-        changed = [
-            p
-            for p in files
-            if not resolve_in_workspace(root, p).exists()
-            or (stage / p).read_bytes() != resolve_in_workspace(root, p).read_bytes()
-        ]
-        commit_staged(stage, root, changed)
-    return resolve_in_workspace(root, report)
+        commit_staged(stage, root, changed_files(root, stage))
+    return resolve_in_workspace(root, settings.paths.reports / "news" / f"{week}.html")
