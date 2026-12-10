@@ -385,6 +385,7 @@ def run_weekly(
     relation_relative = (
         settings.paths.analysis_artifacts / "weeks" / week / "research-relations.json"
     )
+    synthesis_filename = Path("weekly-synthesis.json")
     pending_path = resolve_in_workspace(root, settings.paths.runs / "pending" / f"{week}.json")
     issued_relation_inputs = None
     if pending_path.is_file():
@@ -402,6 +403,22 @@ def run_weekly(
                     ),
                     None,
                 )
+                if (
+                    issued_relation_inputs is None
+                    and "paper_candidates" not in manifest.model_fields_set
+                    and len(manifest.artifacts) == 1
+                ):
+                    task = manifest.artifacts[0]
+                    if (
+                        task.artifact_type == "weekly_synthesis"
+                        and task.artifact_path == str(relation_relative.parent / synthesis_filename)
+                        and task.prompt_version == "codex-local-phase5-v1"
+                        and task.schema_version == "weekly-synthesis-v1"
+                        and task.status == "missing"
+                        and "inputs" not in task.model_fields_set
+                    ):
+                        # Main omitted the relation task once the response file existed.
+                        issued_relation_inputs = {}
     with tempfile.TemporaryDirectory(dir=root, prefix=".weekly-stage-") as temp_name:
         staged = Path(temp_name)
         analysis_paths, missing = _paper_artifacts(root, settings, extraction, staged)
@@ -481,7 +498,7 @@ def run_weekly(
             root, settings.paths.analysis_artifacts / "weeks" / week
         )
         relation_path = resolve_in_workspace(root, relation_relative)
-        synthesis_path = resolve_in_workspace(week_artifacts, Path("weekly-synthesis.json"))
+        synthesis_path = resolve_in_workspace(week_artifacts, synthesis_filename)
         pending: list[PendingArtifact] = []
         for extracted in extraction.successful:
             stable_id = extracted.document.stable_id

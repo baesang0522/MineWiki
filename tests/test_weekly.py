@@ -929,6 +929,59 @@ def test_legacy_relation_work_remains_readable(tmp_path, monkeypatch, capsys, le
     assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("args", [_UPDATE, _RESUME], ids=["update", "legacy-cli"])
+@pytest.mark.parametrize("manifest_kind", ["legacy", "legacy-reissued", "current"])
+def test_resume_synthesis_only_pending(tmp_path, monkeypatch, capsys, args, manifest_kind):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    monkeypatch.chdir(root)
+    week = Path(f"analysis/weeks/{_REVIEW_WEEK}")
+    relation_path = week / "research-relations.json"
+    synthesis_path = week / "weekly-synthesis.json"
+    synthesis_bytes = synthesis_path.read_bytes()
+    synthesis_path.unlink()
+    pending_path = Path(f"runs/pending/{_REVIEW_WEEK}.json")
+
+    assert main(args) == 2
+    pending = json.loads(pending_path.read_bytes())
+    (task,) = pending["artifacts"]
+    assert task["artifact_type"] == "weekly_synthesis"
+    assert "issued_relation_inputs" not in pending
+    legacy_manifest = manifest_kind != "current"
+    if legacy_manifest:
+        # Main wrote the missing file request without candidate metadata or input hashes.
+        for key in ("concept_candidates", "paper_candidates"):
+            del pending[key]
+        del task["inputs"]
+        _write_json(pending_path, pending)
+
+    _prior_card(root)
+    relation_bytes = relation_path.read_bytes()
+    if manifest_kind == "legacy-reissued":
+        assert main(args) == 2
+        pending = json.loads(pending_path.read_bytes())
+        (task,) = pending["artifacts"]
+        assert task["artifact_type"] == "weekly_synthesis"
+        assert task["inputs"]["input_sha256"] == json.loads(synthesis_bytes)["input_sha256"]
+        assert pending["issued_relation_inputs"] == {}
+
+    synthesis_path.write_bytes(synthesis_bytes)
+    capsys.readouterr()
+    if legacy_manifest:
+        assert main(args) == 0
+        assert "5건을 처리했습니다." in capsys.readouterr().out
+        assert not pending_path.exists()
+        run = json.loads(Path(f"runs/{_REVIEW_WEEK}.json").read_bytes())
+        assert run["processed_count"] == 5
+        assert run["legacy_relation_shortlist"] is True
+    else:
+        before = _publication_files(root)
+        assert main(args) == 1
+        assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
+        assert _publication_files(root) == before
+    assert relation_path.read_bytes() == relation_bytes
+
+
 def test_news_concept_is_in_first_update_and_offline_cover(tmp_path, monkeypatch):
     root = _workspace(tmp_path / "workspace")
     _review_news(root)
