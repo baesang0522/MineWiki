@@ -19,11 +19,11 @@ from paper_review.models import (
     WeeklySynthesis,
 )
 from paper_review.news_models import NewsArtifact, load_news
-from paper_review.rendering.home import stage_home
+from paper_review.rendering.home import HOME_SOURCE, stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import stable_path_slug
-from paper_review.storage.json_store import load_model, resolve_in_workspace
+from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.storage.publication import (
     load_published_week,
     validate_publication_paths,
@@ -49,10 +49,19 @@ def _archive_settings(settings: AppSettings) -> AppSettings:
 def build_home(root: Path, settings: AppSettings) -> None:
     """Rebuild only the offline home without requiring original analysis artifacts."""
     wiki = Path("knowledge")
-    if resolve_in_workspace(root, Path("wiki/research-map.html")).is_file():
+    from_data = False
+    marker = resolve_in_workspace(root, HOME_SOURCE)
+    if marker.is_file():
+        source = marker.read_bytes().strip()
+        if source not in (b"wiki", b"archive", b"catalog"):
+            raise StorageError(f"발행 홈의 출처가 유효하지 않습니다: {HOME_SOURCE}")
+        if source == b"wiki":
+            wiki = Path("wiki")
+        from_data = source != b"catalog"
+    elif resolve_in_workspace(root, Path("wiki/research-map.html")).is_file():
+        # Workspaces published before the source was recorded may still have the old home.
         home = root / "index.html"
         legacy_map = resolve_in_workspace(root, wiki / "research-map.html")
-        # Each publisher commits the home alongside the map it used.
         if not (
             legacy_map.is_file()
             and not home.is_symlink()
@@ -62,10 +71,9 @@ def build_home(root: Path, settings: AppSettings) -> None:
             )
         ):
             wiki = Path("wiki")
+            from_data = resolve_in_workspace(root, Path("data/manifest.json")).is_file()
     card_paths = None
-    if (
-        wiki == Path("wiki") and resolve_in_workspace(root, Path("data/manifest.json")).is_file()
-    ) or not resolve_in_workspace(root, settings.paths.concepts).exists():
+    if from_data or not resolve_in_workspace(root, settings.paths.concepts).exists():
         card_paths = verify_data(root).card_paths()
         settings = _archive_settings(settings)
     with tempfile.TemporaryDirectory(dir=root, prefix=".home-stage-") as temp_name:

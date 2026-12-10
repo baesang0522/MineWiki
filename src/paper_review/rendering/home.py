@@ -16,6 +16,8 @@ from paper_review.rendering.wiki import WikiRenderer
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.weeks import iso_week_label
 
+HOME_SOURCE = Path("reports/.home-source")
+
 
 @dataclass
 class Entry:
@@ -203,3 +205,11 @@ def stage_home(
         ),
         encoding="utf-8",
     )
+    # Record the publisher's inputs in the same staged commit as the map and home.
+    if (stage / wiki_path / "research-map.html").is_file():
+        source = "archive" if staged_publications_only else "catalog"
+        if wiki_path == Path("wiki"):
+            source = "wiki"
+        marker = stage / HOME_SOURCE
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(f"{source}\n", encoding="utf-8")

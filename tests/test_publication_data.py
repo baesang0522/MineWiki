@@ -87,9 +87,15 @@ def test_archive_build_ignores_unlisted_cards(
     for folder in ("data", "config", "src/paper_review/rendering/templates"):
         shutil.copytree(folder, tmp_path / folder)
     monkeypatch.chdir(tmp_path)
+    Path("catalog").mkdir()
+    Path("catalog/concepts.json").write_text('{"concepts": []}')
     assert main(["--build-from-data"]) == 0
     home = Path("index.html").read_bytes()
     wiki = tree_hashes(Path("knowledge"))
+    Path("index.html").rename("legacy-archive-home.html")
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == home
+    assert main(["build"]) == 0
     cards = Path("data/papers")
     card = json.loads(next(cards.glob("*/card.json")).read_bytes())
     backup = cards / "zzz-backup/card.json"
@@ -98,6 +104,7 @@ def test_archive_build_ignores_unlisted_cards(
     assert main(["--build-from-data"]) == 0
     assert tree_hashes(Path("knowledge")) == wiki
     assert Path("index.html").read_bytes() == home
+    Path("index.html").rename("archived-home.html")
     assert main(["--build-home"]) == 0
     assert Path("index.html").read_bytes() == home
 
@@ -150,6 +157,10 @@ def test_default_build_uses_wiki_directory_and_preserves_old_urls(
     before = tree_hashes(Path("wiki"))
     assert main(["build"]) == 0
     assert tree_hashes(Path("wiki")) == before
+    Path("reports/.home-source").unlink()
+    Path("index.html").unlink()
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
 
 
 @pytest.mark.parametrize("publication", ["news", "wiki", "weekly"])
@@ -213,7 +224,14 @@ def test_build_home_preserves_later_publication(
 
     assert main(["--build-home"]) == 0
     assert index.read_bytes() == published_home
+    index.rename("published-home.html")
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
+    index.write_bytes(canonical_home)
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
     assert main(["build"]) == 0
+    index.rename("canonical-home.html")
     assert main(["--build-home"]) == 0
     home = BeautifulSoup(index.read_bytes(), "html.parser")
     assert home.select_one('nav a[href="wiki/research-map.html"]')
