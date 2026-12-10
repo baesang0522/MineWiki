@@ -5,6 +5,7 @@ from pathlib import Path
 from paper_review.models import (
     ConceptEnrichmentArtifact,
     EvidenceBoundValue,
+    PaperAnalysisContent,
     PaperCardInput,
     PaperDocument,
     WeeklyPaperInput,
@@ -13,16 +14,23 @@ from paper_review.storage.json_store import atomic_write_model, load_model
 from paper_review.study_guide import file_sha256
 
 
+def projected_analysis(paper: WeeklyPaperInput) -> PaperAnalysisContent:
+    """Return the analysis that a weekly response contributes to the staged files."""
+    analysis = paper.analysis
+    if not analysis.section_summaries:
+        summaries = [
+            summary for batch in paper.sections.items for summary in batch.section_summaries
+        ]
+        return analysis.model_copy(update={"section_summaries": summaries})
+    return analysis
+
+
 def stage_paper_input(path: Path, directory: Path, document: PaperDocument) -> None:
     """Create compatibility files in staging; reject a response for a different source."""
     paper = load_model(path, WeeklyPaperInput)
     if paper.stable_id != document.stable_id or paper.document_sha256 != document.source_sha256:
         raise ValueError(f"주간 논문 입력과 원문 ID 또는 SHA가 다릅니다: {path}")
-    analysis = paper.analysis
-    if not analysis.section_summaries:
-        analysis.section_summaries = [
-            summary for batch in paper.sections.items for summary in batch.section_summaries
-        ]
+    analysis = projected_analysis(paper)
     analysis_path = directory / "paper-analysis.json"
     atomic_write_model(analysis_path, analysis)
     atomic_write_model(directory / "section-analyses.json", paper.sections)

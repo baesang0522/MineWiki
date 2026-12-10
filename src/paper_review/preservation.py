@@ -1,6 +1,7 @@
 """Read-only inventory and integrity checks for the existing MineWiki layout."""
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -14,7 +15,7 @@ from typing import Literal
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, normalize_doi, normalize_url
@@ -37,14 +38,16 @@ from paper_review.models import (
     SectionAnalysisCollection,
     StrictModel,
     StudyGuide,
+    WeeklyPaperInput,
     WeeklyPipelineRun,
     WeeklySynthesis,
 )
 from paper_review.news_models import NewsArtifact, NewsCatalog
 from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
-from paper_review.storage.json_store import StorageError, load_model
+from paper_review.storage.json_store import StorageError, load_model, model_file_bytes
 from paper_review.study_guide import file_sha256
+from paper_review.weekly_inputs import projected_analysis
 from paper_review.weekly_pipeline import (
     WEEKLY_STAGE_NAMES,
     analysis_artifacts_sha256,
@@ -73,6 +76,8 @@ class Snapshot(StrictModel):
     files: dict[str, FileRecord]
     identifiers: dict[str, list[str]]
     references: dict[str, list[str]]
+    # Derived for retention decisions; keep the persisted Phase 0 inventory compatible.
+    pending_analysis_inputs: list[str] = Field(default_factory=list, exclude=True)
     issues: list[str]
     bytes_by_directory: dict[str, int]
     weekly_stages: dict[str, dict[str, str]]
@@ -182,6 +187,9 @@ class Inventory:
 
     def file(self, owner: str, target: str, sha256: str | None = None) -> FileRecord | None:
         self.references.setdefault(owner, set()).add(target)
+        return self.check_file(owner, target, sha256)
+
+    def check_file(self, owner: str, target: str, sha256: str | None = None) -> FileRecord | None:
         record = self.files.get(target)
         if record is None:
             self.issues.append(f"파일 참조 누락: {owner} -> {target}")
@@ -250,7 +258,40 @@ def _document(inventory: Inventory, owner: str, stable_id: str) -> PaperDocument
     return document
 
 
-def _pending_inputs(inv: Inventory, path: str) -> None:
+def _pending_guide_analysis(
+    inv: Inventory, owner: str, document: PaperDocument, digest: str
+) -> list[str]:
+    slug = stable_path_slug(document.stable_id)
+    directory = f"analysis/{slug}"
+    inputs: dict[str, type[BaseModel]] = {
+        "paper-analysis.json": PaperAnalysisContent,
+        **{name: kind for name, kind in ARTIFACTS.items() if kind is not StudyGuide},
+    }
+    # Resume selects the individual artifacts if even one exists, ahead of a weekly bundle.
+    paths = [f"{directory}/{name}" for name in inputs]
+    if any(target in inv.files for target in paths):
+        for name, kind in inputs.items():
+            target = f"{directory}/{name}"
+            inv.check_file(owner, target, digest if kind is PaperAnalysisContent else None)
+            artifact = inv.model(target, kind)
+            if isinstance(artifact, (PaperCardInput, ConceptEnrichmentArtifact)) and (
+                artifact.stable_id != document.stable_id or artifact.analysis_sha256 != digest
+            ):
+                inv.issues.append(f"대기 작업 분석 ID 또는 SHA-256 불일치: {target}")
+        return paths
+
+    bundle = f"runs/inputs/{Path(owner).stem}/{slug}.json"
+    inv.check_file(owner, bundle)
+    paper = inv.model(bundle, WeeklyPaperInput)
+    if paper:
+        if paper.stable_id != document.stable_id or paper.document_sha256 != document.source_sha256:
+            inv.issues.append(f"주간 논문 입력과 원문 ID 또는 SHA 불일치: {bundle}")
+        if hashlib.sha256(model_file_bytes(projected_analysis(paper))).hexdigest() != digest:
+            inv.issues.append(f"대기 작업 분석 SHA-256 불일치: {owner} -> {bundle}")
+    return [bundle]
+
+
+def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> None:
     week = Path(path).stem
     pending = inv.model(path, PendingManifest)
     if pending is None:
@@ -305,6 +346,12 @@ def _pending_inputs(inv: Inventory, path: str) -> None:
             continue
         # Top-level document_sha256 locks the raw source. The guide also locks JSON bytes.
         inv.file(path, item.document_path, task.inputs.get("document_sha256"))
+        if task.artifact_type == "study_guide":
+            analysis_inputs.update(
+                _pending_guide_analysis(
+                    inv, path, item.document, task.inputs.get("analysis_sha256", "")
+                )
+            )
 
 
 def _paper(
@@ -452,9 +499,10 @@ def scan(root: Path) -> Snapshot:
     started = perf_counter()
     inv = Inventory(root)
     filenames = sorted(inv.files)
+    pending_analysis_inputs: set[str] = set()
     for path in filenames:
         if Path(path).full_match("runs/pending/*.json"):
-            _pending_inputs(inv, path)
+            _pending_inputs(inv, path, pending_analysis_inputs)
     for path in ("catalog/processed_items.json", "catalog/concepts.json", "catalog/relations.json"):
         inv.file("catalog", path)
     processed = inv.model("catalog/processed_items.json", ProcessedCatalog) or ProcessedCatalog()
@@ -690,6 +738,7 @@ def scan(root: Path) -> Snapshot:
             "relation": inv.unique("catalog/relations.json", relation_ids),
         },
         references={key: sorted(values) for key, values in sorted(inv.references.items())},
+        pending_analysis_inputs=sorted(pending_analysis_inputs),
         issues=sorted(set(inv.issues)),
         bytes_by_directory={directory: inv.sizes[directory] for directory in ROOTS},
         weekly_stages=stages,

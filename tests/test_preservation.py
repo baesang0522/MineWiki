@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -458,6 +459,115 @@ def test_verify_rechecks_pending_input_links_after_matching_backup_file_hashes(
     assert not (tmp_path / ".local/recovery").exists()
 
 
+def _issue_pending_guide(root: Path, *, bundled: bool = False) -> Path:
+    slug = Path(_issue_pending(root)).parent.name
+    directory = Path("analysis") / slug
+    source = Path.cwd() / directory
+    if bundled:
+        card = json.loads((source / "paper-card-input.json").read_bytes())
+        task = json.loads((root / PENDING).read_bytes())["artifacts"][0]
+        artifact = Path(task["artifact_path"])
+        bundle = {
+            "schema_version": "weekly-paper-v1",
+            "stable_id": card.pop("stable_id"),
+            "document_sha256": task["document_sha256"],
+            "analysis": json.loads((source / "paper-analysis.json").read_bytes()),
+            "sections": json.loads((source / "section-analyses.json").read_bytes()),
+            "concepts": json.loads((source / "concept-enrichment.json").read_bytes())["concepts"],
+            "card": card,
+        }
+        del card["schema_version"], card["analysis_sha256"]
+        _write(root, str(artifact), json.dumps(bundle))
+    else:
+        shutil.copytree(source, root / directory, ignore=shutil.ignore_patterns("study-guide.json"))
+        artifact = directory / "paper-analysis.json"
+    _resume_pending(root)
+    (guide,) = json.loads((root / PENDING).read_bytes())["artifacts"]
+    assert guide["artifact_type"] == "study_guide"
+    assert not (root / f"catalog/papers/{slug}.json").exists()
+    if not bundled:
+        assert file_sha256(root / artifact) == guide["inputs"]["analysis_sha256"]
+    return artifact
+
+
+@pytest.mark.parametrize("bundled", [False, True])
+@pytest.mark.parametrize("damage", ["missing", "hash", None])
+def test_pending_guide_requires_the_analysis_used_on_resume(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    bundled: bool,
+    damage: str | None,
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    artifact = _issue_pending_guide(tmp_path, bundled=bundled)
+    pending = (tmp_path / PENDING).read_bytes()
+    source = tmp_path / artifact
+    if damage == "missing":
+        source.unlink()
+    elif damage == "hash":
+        if bundled:
+            value = json.loads(source.read_bytes())
+            value["analysis"]["section_summaries"].reverse()
+            _write(tmp_path, str(artifact), json.dumps(value))
+        else:
+            source.write_bytes(source.read_bytes() + b"\n")
+    monkeypatch.chdir(tmp_path)
+    if damage:
+        for mode in ("audit", "migrate"):
+            assert migrate([mode]) == 1
+            issues = json.loads(capsys.readouterr().out)["issues"]
+            diagnostic = "파일 참조 누락" if damage == "missing" else "SHA-256 불일치"
+            assert any(str(artifact) in issue and diagnostic in issue for issue in issues)
+        assert not (tmp_path / CHECKPOINT).exists()
+    else:
+        for mode in ("migrate", "verify", "restore"):
+            assert migrate([mode]) == 0
+            plan = json.loads(capsys.readouterr().out)
+            assert "미완료" in plan["files"][str(artifact)]["reason"]
+        recovery = tmp_path / ".local/recovery"
+        _resume_pending(recovery)
+        assert (recovery / PENDING).read_bytes() == pending
+
+
+def test_verify_rechecks_issued_guide_hash_in_an_existing_backup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    artifact = _issue_pending_guide(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    entry = plan["files"][str(artifact)]
+    saved = tmp_path / entry["target"]
+    saved.write_bytes(saved.read_bytes() + b"\n")
+    entry.update(bytes=saved.stat().st_size, sha256=file_sha256(saved))
+    _write(tmp_path, CHECKPOINT, json.dumps(plan))
+    for mode in ("verify", "restore"):
+        assert migrate([mode]) == 2
+        assert f"SHA-256 불일치: {PENDING} -> {artifact}" in capsys.readouterr().err
+    assert not (tmp_path / ".local/recovery").exists()
+
+
+def test_guide_cannot_use_a_bundle_shadowed_by_partial_analysis(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    bundle = _issue_pending_guide(tmp_path, bundled=True)
+    directory = Path("analysis") / bundle.stem
+    target = tmp_path / directory / "section-analyses.json"
+    target.parent.mkdir(exist_ok=True)
+    shutil.copyfile(directory / target.name, target)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 1
+    issues = json.loads(capsys.readouterr().out)["issues"]
+    assert f"파일 참조 누락: {PENDING} -> {directory}/paper-analysis.json" in issues
+    assert not (tmp_path / CHECKPOINT).exists()
+
+
 def test_actual_preservation_stage_is_git_ignored(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -618,3 +728,47 @@ def test_dispositions_distinguish_duplicates_required_paths_and_private_edits(
     ):
         assert entries[name]["disposition"] == "retain"
         assert reason in entries[name]["reason"]
+
+
+@pytest.mark.parametrize("attribute", ["href", "src"])
+def test_html_link_retains_only_the_referenced_duplicate(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    attribute: str,
+) -> None:
+    _, card = _workspace(tmp_path)
+    _publication(tmp_path)
+    report = json.loads((tmp_path / card).read_bytes())["html_path"]
+    if attribute == "src":
+        report = "knowledge/index.html"
+    linked = "knowledge/appendix 1.json"
+    unlinked = "knowledge/copy.json"
+    for name in (linked, unlinked):
+        shutil.copyfile(tmp_path / "catalog/processed_items.json", tmp_path / name)
+    href = os.path.relpath(tmp_path / linked, (tmp_path / report).parent).replace(" ", "%20")
+    tag = "a" if attribute == "href" else "img"
+    _write(
+        tmp_path,
+        report,
+        f'<{tag} {attribute}="{href}?edition=1#part"></{tag}>'
+        f'<a href="https://example.org/{unlinked}">외부 자료</a>',
+    )
+    monkeypatch.chdir(tmp_path)
+    for mode in ("audit", "migrate", "verify", "restore"):
+        assert migrate([mode]) == 0
+        files = json.loads(capsys.readouterr().out)["files"]
+        assert files[linked]["target"] == files[unlinked]["target"]
+        assert files[linked]["disposition"] == "retain"
+        assert "참조" in files[linked]["reason"]
+        assert report in files[linked]["reason"]
+        assert files[unlinked]["disposition"] == "remove_candidate"
+        if mode == "migrate":
+            # Older checkpoints did not account for HTML links in the removal decision.
+            plan = json.loads((tmp_path / CHECKPOINT).read_bytes())
+            plan["files"][linked].update(disposition="remove_candidate", reason="동일한 공개 사본")
+            _write(tmp_path, CHECKPOINT, json.dumps(plan))
+            previous = (tmp_path / CHECKPOINT).read_bytes()
+            assert migrate(["migrate"]) == 0
+            assert json.loads(capsys.readouterr().out)["files"][linked] == files[linked]
+            assert (tmp_path / CHECKPOINT).read_bytes() == previous

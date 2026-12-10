@@ -2,14 +2,18 @@
 
 import argparse
 import os
+import posixpath
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections.abc import Sequence
+from contextlib import suppress
 from pathlib import Path
 from typing import Literal
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
+from bs4 import BeautifulSoup
 from pydantic import ValidationError
 
 from paper_review.config import PathSettings
@@ -88,6 +92,47 @@ def _materialize(root: Path, stage: Path, legacy: str, source: Path, record: Fil
 def _document_files(root: Path, manifest_path: Path) -> tuple[str, ...]:
     manifest = load_model(_path(root, manifest_path), DocumentManifest)
     return ("manifest.json", "document.json", DocumentStore.source_filename(manifest))
+
+
+def _retain_dependencies(
+    stage: Path, files: dict[str, BackupFile], pending_analysis_inputs: Sequence[str]
+) -> None:
+    for name in pending_analysis_inputs:
+        if entry := files.get(name):
+            entry.disposition = "retain"
+            entry.reason = "미완료 작업 재개에 필요한 자료"
+    candidates = {name for name, entry in files.items() if entry.disposition == "remove_candidate"}
+    for name in sorted(files):
+        if not candidates:
+            break
+        page = Path(name)
+        if page.parts[0] not in {"reports", "knowledge"} or page.suffix.lower() not in {
+            ".htm",
+            ".html",
+        }:
+            continue
+        soup = BeautifulSoup(
+            (stage / page).read_text(encoding="utf-8", errors="replace"), "html.parser"
+        )
+        base = "/" + quote(name)
+        if base_tag := soup.find("base", href=True):
+            with suppress(ValueError):
+                base = urljoin(base, str(base_tag["href"]))
+        for node in soup.select("[href], [src]"):
+            for attribute in ("href", "src"):
+                if node.name == "base" or not (link := node.get(attribute)):
+                    continue
+                try:
+                    url = urlsplit(urljoin(base, str(link)))
+                except ValueError:
+                    continue
+                if url.scheme or url.netloc:
+                    continue
+                target = posixpath.normpath(unquote(url.path)).lstrip("/")
+                if target in candidates and target != name:
+                    files[target].disposition = "retain"
+                    files[target].reason = f"HTML에서 참조: {name}"
+                    candidates.remove(target)
 
 
 def _inspect(
@@ -235,6 +280,7 @@ def _inspect(
         plan_files[name] = BackupFile(
             **record.model_dump(), target=str(target), disposition=disposition, reason=reason
         )
+    _retain_dependencies(stage, plan_files, snapshot.pending_analysis_inputs)
     return BackupPlan(
         publication_manifest_sha256=publication_sha,
         files=plan_files,
@@ -307,6 +353,7 @@ def _verify(
         )
     if file_sha256(_path(root, Path("data/manifest.json"))) != publication_sha:
         raise StorageError("검증 중 공개 manifest가 변경됐습니다: data/manifest.json")
+    _retain_dependencies(stage, plan.files, snapshot.pending_analysis_inputs)
 
 
 def _check_recovery(root: Path, files: dict[str, BackupFile], *, allow_missing: bool) -> None:
@@ -358,8 +405,13 @@ def run(root: Path, mode: str) -> BackupPlan:
         plan = _inspect(root, stage, archive, publication_sha)
         if mode == "audit" or plan.issues or plan.unavailable_documents:
             return plan
-        if index.exists() and load_model(index, BackupPlan) != plan:
-            raise StorageError(f"기존 보존 목록과 현재 입력이 다릅니다: {INDEX}")
+        if index.exists() and (previous := load_model(index, BackupPlan)) != plan:
+            # Older indexes can differ only in their assessment of which files must be retained.
+            with tempfile.TemporaryDirectory(dir=stage) as recovery:
+                _verify(root, Path(recovery), archive, previous, publication_sha)
+            if previous != plan:
+                raise StorageError(f"기존 보존 목록과 현재 입력이 다릅니다: {INDEX}")
+            return plan
         for name, entry in plan.files.items():
             if not Path(entry.target).is_relative_to("data"):
                 _save(stage / name, _path(root, Path(entry.target)), entry)

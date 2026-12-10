@@ -34,6 +34,12 @@ def load_model[ModelT: BaseModel](path: Path, model_type: type[ModelT]) -> Model
         raise StorageError(f"상태 파일이 유효하지 않습니다: {path}") from exc
 
 
+def model_file_bytes(model: BaseModel) -> bytes:
+    """Encode the on-disk representation used for persisted models and their digests."""
+    text = model.model_dump_json(indent=2) + "\n"
+    return text.replace("\n", os.linesep).encode("utf-8")
+
+
 def atomic_write_model(path: Path, model: BaseModel) -> None:
     """Persist a model via a same-directory temporary file and atomic replace.
 
@@ -47,9 +53,8 @@ def atomic_write_model(path: Path, model: BaseModel) -> None:
             dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
         )
         temporary = Path(temporary_name)
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            handle.write(model.model_dump_json(indent=2))
-            handle.write("\n")
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(model_file_bytes(model))
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary, path)
