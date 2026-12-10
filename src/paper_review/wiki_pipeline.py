@@ -22,6 +22,7 @@ from paper_review.knowledge.catalog import (
 )
 from paper_review.llm.evidence import (
     EvidenceValidationError,
+    section_summary_errors,
     validate_analysis_evidence,
     validate_evidence_references,
 )
@@ -270,9 +271,12 @@ def prepare_paper(
         raise WikiPipelineError("concept artifact의 paper ID 또는 analysis SHA가 일치하지 않습니다")
     try:
         validate_analysis_evidence(analysis, document)
-        for batch in sections.items:
-            for summary in batch.section_summaries:
-                validate_evidence_references(summary.evidence, document)
+        for batch_index, batch in enumerate(sections.items):
+            errors = section_summary_errors(batch.section_summaries, document)
+            if errors:
+                raise EvidenceValidationError(
+                    [f"batch[{batch_index}]: {error}" for error in errors]
+                )
             for claim in batch.claims:
                 validate_evidence_references(claim.evidence, document)
             for candidate in batch.concept_candidates:

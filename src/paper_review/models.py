@@ -964,6 +964,7 @@ class WeeklyPipelineRun(StrictModel):
     report_path: str | None = None
     processed_count: int = Field(default=0, ge=0)
     api_token_usage: int = 0
+    relation_keys: list[tuple[str, str, ResearchRelationType]] | None = None
 
     def recorded_analysis_hashes(self) -> set[str]:
         """Return the analysis bundle digests recorded by its producing and consuming stages."""

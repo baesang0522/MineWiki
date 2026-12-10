@@ -237,7 +237,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = run_dry_run(root, settings, week, limit, window_weeks)
         else:
             weekly = (
-                partial(run_weekly, archive=partial(migrate_data, root, settings))
+                partial(
+                    run_weekly, archive=partial(migrate_data, root, settings), reuse_extraction=True
+                )
                 if args.command == "update"
                 else run_weekly
             )

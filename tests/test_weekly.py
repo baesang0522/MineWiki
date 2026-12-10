@@ -1,6 +1,7 @@
 import hashlib
 import json
 import shutil
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
@@ -707,3 +708,368 @@ def test_archive_failure_restores_week_and_retries(tmp_path, monkeypatch):
     assert not (root / "reports/news/2026-W35.html").exists()
     assert main(args) == 0
     assert (root / "data/manifest.json").is_file()
+
+
+_REVIEW_WEEK = "2026-W35"
+_REVIEW_SLUG = "arxiv-2608.09888-f0c77a8a0f"
+_UPDATE = ["update", "--week", _REVIEW_WEEK, "--no-open"]
+_LEGACY = ["--week", _REVIEW_WEEK, "--no-open"]
+_RESUME = ["--resume", *_LEGACY, "--limit", "5"]
+
+
+def _write_json(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False))
+
+
+def _publication_files(root):
+    return {
+        path.relative_to(root): path.read_bytes()
+        for folder in ("catalog", "knowledge", "reports", "data")
+        for path in (root / folder).rglob("*")
+        if path.is_file()
+    }
+
+
+def _review_news(root, *, empty=False):
+    from test_news import workspace
+
+    if empty:
+        artifact = NewsArtifact(reference_week=_REVIEW_WEEK, search_summary_ko="빈 결과")
+    else:
+        fixture_root = root.parent / "news-fixture"
+        payload = workspace(fixture_root)
+        shutil.copytree(fixture_root / "analysis/news", root / "analysis/news", dirs_exist_ok=True)
+        artifact = NewsArtifact.model_validate(payload)
+        artifact.reference_week = _REVIEW_WEEK
+        artifact.items[0].published_date = date(2026, 8, 25)
+    _write_json(root / f"analysis/weeks/{_REVIEW_WEEK}/news.json", artifact.model_dump(mode="json"))
+
+
+def _prior_card(root):
+    payload = json.loads((root / f"catalog/papers/{_REVIEW_SLUG}.json").read_bytes())
+    payload.update(stable_id="arxiv:2501.00001", arxiv_id="2501.00001")
+    from paper_review.storage.document_store import stable_path_slug
+
+    slug = stable_path_slug(payload["stable_id"])
+    _write_json(root / "catalog/papers" / f"{slug}.json", payload)
+    shutil.copytree(
+        root / "analysis" / _REVIEW_SLUG,
+        root / "analysis" / slug,
+        ignore=shutil.ignore_patterns("study-guide.json"),
+    )
+
+
+def test_guide_requires_concept_in_locked_catalog_on_first_update(tmp_path, monkeypatch, capsys):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    concepts = root / "catalog/concepts.json"
+    slug = "demonstration-conditioned-operator-schema"
+    payload = json.loads(concepts.read_bytes())
+    payload["concepts"] = [item for item in payload["concepts"] if item["slug"] != slug]
+    _write_json(concepts, payload)
+    path = root / f"analysis/{_REVIEW_SLUG}/study-guide.json"
+    guide = json.loads(path.read_bytes())
+    assert slug in {item["slug"] for item in guide["further_reading_concepts"]}
+    guide["concept_catalog_sha256"] = hashlib.sha256(concepts.read_bytes()).hexdigest()
+    _write_json(path, guide)
+    before = _publication_files(root)
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 1
+    assert "concept 링크가 잠긴 catalog에 없습니다" in capsys.readouterr().err
+    assert _publication_files(root) == before
+
+
+@pytest.mark.parametrize("completed_before", [False, True])
+def test_new_relation_pending_rejects_legacy_shortlist(
+    tmp_path, monkeypatch, capsys, completed_before
+):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    _prior_card(root)
+    path = root / f"analysis/weeks/{_REVIEW_WEEK}/research-relations.json"
+    legacy = path.read_bytes()
+    path.unlink()
+    if completed_before:
+        shutil.copyfile(Path(f"runs/{_REVIEW_WEEK}.json"), root / f"runs/{_REVIEW_WEEK}.json")
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 2
+    pending = json.loads(Path(f"runs/pending/{_REVIEW_WEEK}.json").read_bytes())
+    (candidate,) = pending["paper_candidates"]
+    assert candidate["target_id"] == "arxiv:2501.00001"
+    (task,) = pending["artifacts"]
+    assert task["inputs"]["shortlist_sha256"] != json.loads(legacy)["shortlist_sha256"]
+    before = _publication_files(root)
+    path.write_bytes(legacy)
+    if completed_before:
+        guide = root / "analysis" / _REVIEW_SLUG / "study-guide.json"
+        saved = guide.read_bytes()
+        guide.unlink()
+        assert main(_UPDATE) == 2
+        guide.write_bytes(saved)
+    assert main(_UPDATE) == 1
+    assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
+    assert _publication_files(root) == before
+
+
+@pytest.mark.parametrize("legacy_pending", [False, True])
+def test_legacy_relation_work_remains_readable(tmp_path, monkeypatch, legacy_pending):
+    root = _workspace(tmp_path / "workspace")
+    _prior_card(root)
+    week = root / f"analysis/weeks/{_REVIEW_WEEK}"
+    if legacy_pending:
+        _write_json(
+            root / f"runs/pending/{_REVIEW_WEEK}.json",
+            {
+                "reference_week": _REVIEW_WEEK,
+                "artifacts": [
+                    {
+                        "artifact_type": "research_relations",
+                        "artifact_path": str(week.relative_to(root) / "research-relations.json"),
+                        "prompt_version": "codex-local-phase5-v1",
+                        "schema_version": "research-relations-v1",
+                        "status": "missing",
+                    }
+                ],
+            },
+        )
+    else:
+        shutil.copyfile(Path(f"runs/{_REVIEW_WEEK}.json"), root / f"runs/{_REVIEW_WEEK}.json")
+    monkeypatch.chdir(root)
+    assert main(_RESUME) == 0
+    assert main(_RESUME) == 0
+
+
+def test_news_concept_is_in_first_update_and_offline_cover(tmp_path, monkeypatch):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root)
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 0
+    cover = Path(f"reports/{_REVIEW_WEEK}/index.html")
+    first = cover.read_bytes()
+    assert b"../../knowledge/concepts/typed-decision.html" in first
+    clean = tmp_path / "offline"
+    for folder in ("config", "data", "src/paper_review/rendering/templates"):
+        shutil.copytree(root / folder, clean / folder)
+    monkeypatch.chdir(clean)
+    assert main(["build"]) == 0
+    assert cover.read_bytes() == first
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 0
+    assert cover.read_bytes() == first
+
+
+@pytest.mark.parametrize("archived_ownership", [False, True])
+def test_weekly_withdrawal_keeps_other_relations(tmp_path, monkeypatch, archived_ownership):
+    from paper_review.models import PaperCard, ResearchRelationsArtifact
+    from paper_review.weekly_pipeline import weekly_synthesis_input_sha256
+
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    _prior_card(root)
+    week = root / f"analysis/weeks/{_REVIEW_WEEK}"
+    path = week / "research-relations.json"
+    relation_artifact = json.loads(path.read_bytes())
+    path.unlink()
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 2
+    pending = json.loads(Path(f"runs/pending/{_REVIEW_WEEK}.json").read_bytes())
+    (task,) = pending["artifacts"]
+    relation_artifact.update(task["inputs"])
+    relation = {
+        "source_id": "arxiv:2608.09888",
+        "target_id": "arxiv:2501.00001",
+        "relation_type": "contradicts",
+        "generation_method": "codex_inferred",
+        "evidence": "fixture 관계 판단",
+        "confidence": 0.8,
+        "verification_status": "suggested",
+    }
+    catalog = Path("catalog/relations.json")
+    body = json.loads(catalog.read_bytes())
+    other = {**relation, "source_id": "arxiv:2501.00001", "target_id": "arxiv:2608.23552"}
+    body["relations"].append(other)
+    _write_json(catalog, body)
+
+    def publish(relations):
+        payload = {**relation_artifact, "relations": relations}
+        _write_json(path, payload)
+        synthesis = week / "weekly-synthesis.json"
+        data = json.loads(synthesis.read_bytes())
+        hashes = {}
+        cards = {}
+        for item in data["papers"]:
+            stable_id = item["stable_id"]
+            card_path = next(Path("catalog/papers").glob(stable_id.replace(":", "-") + "-*.json"))
+            analysis_path = Path("analysis") / card_path.stem / "paper-analysis.json"
+            hashes[stable_id] = hashlib.sha256(analysis_path.read_bytes()).hexdigest()
+            cards[stable_id] = PaperCard.model_validate_json(card_path.read_bytes())
+        data["input_sha256"] = weekly_synthesis_input_sha256(
+            hashes, cards, ResearchRelationsArtifact.model_validate(payload)
+        )
+        _write_json(synthesis, data)
+        assert main(_UPDATE) == 0
+
+    def published(path, item):
+        data = json.loads(path.read_bytes())
+        if "edges" in data:
+            return any(
+                edge["source"] == "paper:" + item["source_id"]
+                and edge["target"] == "paper:" + item["target_id"]
+                and edge["relation_type"] == item["relation_type"]
+                for edge in data["edges"]
+            )
+        return any(
+            all(row[key] == value for key, value in item.items()) for row in data["relations"]
+        )
+
+    graph = Path("knowledge/graph.json")
+    publish([relation])
+    assert all(published(file, relation) and published(file, other) for file in (graph, catalog))
+    if archived_ownership:
+        run = Path(f"runs/{_REVIEW_WEEK}.json")
+        older_record = json.loads(run.read_bytes())
+        del older_record["relation_keys"]
+        _write_json(run, older_record)
+    publish([])
+    assert all(
+        not published(file, relation) and published(file, other) for file in (graph, catalog)
+    )
+
+
+@pytest.mark.parametrize("bundled", [False, True])
+@pytest.mark.parametrize("field, bad", [("section_order", 99999), ("section_title", "없는 제목")])
+def test_batch_summary_must_match_source(tmp_path, monkeypatch, capsys, bundled, field, bad):
+    root = _workspace(tmp_path / "workspace")
+    directory = root / "analysis" / _REVIEW_SLUG
+    sections = directory / "section-analyses.json"
+    payload = json.loads(sections.read_bytes())
+    payload["items"][0]["section_summaries"][0][field] = bad
+    _write_json(sections, payload)
+    if bundled:
+        files = {
+            path.stem: json.loads(path.read_bytes())
+            for path in (
+                sections,
+                directory / "paper-analysis.json",
+                directory / "paper-card-input.json",
+                directory / "concept-enrichment.json",
+            )
+        }
+        card = files["paper-card-input"]
+        source = root / "cache/documents" / _REVIEW_SLUG / "document.json"
+        _write_json(
+            root / f"runs/inputs/{_REVIEW_WEEK}/{_REVIEW_SLUG}.json",
+            {
+                "schema_version": "weekly-paper-v1",
+                "stable_id": card["stable_id"],
+                "document_sha256": json.loads(source.read_bytes())["source_sha256"],
+                "sections": files["section-analyses"],
+                "analysis": files["paper-analysis"],
+                "concepts": files["concept-enrichment"]["concepts"],
+                "card": {
+                    key: value
+                    for key, value in card.items()
+                    if key not in {"schema_version", "analysis_sha256", "stable_id"}
+                },
+            },
+        )
+        for name in files:
+            (directory / f"{name}.json").unlink()
+    _review_news(root, empty=True)
+    before = _publication_files(root)
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 1
+    assert "섹션" in capsys.readouterr().err
+    assert _publication_files(root) == before
+
+
+@pytest.mark.parametrize("fault", ["missing.html", "missing-anchor", "omitted", "forward"])
+def test_broken_news_concept_link_preserves_publication(tmp_path, monkeypatch, capsys, fault):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root)
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 0
+    before = _publication_files(root)
+    templates = root / "src/paper_review/rendering/templates"
+    if fault == "forward":
+        template = templates / "news.html"
+        template.write_text(
+            template.read_text().replace('href="../../knowledge/concepts/{{ slug }}.html"', "")
+        )
+    else:
+        template = templates / "wiki_concept.html"
+        href = 'href="../../{{ record.html_path }}"'
+        replacement = {
+            "missing.html": 'href="../../reports/news/missing.html"',
+            "missing-anchor": 'href="../../reports/news/2026-W35.html#missing"',
+            "omitted": "",
+        }[fault]
+        template.write_text(template.read_text().replace(href, replacement))
+    assert main(_UPDATE) == 1
+    assert "뉴스·개념 링크" in capsys.readouterr().err
+    assert _publication_files(root) == before
+
+
+def test_legacy_collection_runs_with_new_limits_but_resume_reuses_cache(tmp_path, monkeypatch):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    calls = []
+
+    def extract(root, settings, week, limit, window_weeks):
+        calls.append((week, limit, window_weeks))
+
+    monkeypatch.setattr("paper_review.weekly_pipeline.run_extraction", extract)
+    monkeypatch.chdir(root)
+    assert main([*_LEGACY, "--limit", "1", "--window-weeks", "3"]) == 1
+    assert calls == [(_REVIEW_WEEK, 1, 3)]
+    assert main([*_LEGACY, "--limit", "5"]) == 0
+    assert calls == [(_REVIEW_WEEK, 1, 3), (_REVIEW_WEEK, 5, 4)]
+    assert main(_RESUME) == 0
+    assert main(_UPDATE) == 0
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize("direction", ["forward", "reverse", "both"])
+def test_weekly_pending_keeps_directed_citation_once(tmp_path, monkeypatch, direction):
+    import paper_review.weekly_pipeline as weekly
+    from paper_review.models import PaperCard
+
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    (root / f"analysis/weeks/{_REVIEW_WEEK}/research-relations.json").unlink()
+    original = weekly.prepare_paper
+    stable_ids = sorted(
+        item["document"]["stable_id"]
+        for item in json.loads((root / f"runs/extraction/{_REVIEW_WEEK}.json").read_bytes())[
+            "successful"
+        ]
+    )
+    lower, higher = stable_ids[:2]
+    source, target = (higher, lower) if direction == "reverse" else (lower, higher)
+
+    def prepare(root, settings, week, extracted, catalogs, now, *, analysis_path):
+        result = original(
+            root, settings, week, extracted, catalogs, now, analysis_path=analysis_path
+        )
+        key = extracted.document.stable_id
+        refs = (
+            [target] if key == source else [source] if direction == "both" and key == target else []
+        )
+        catalogs.cards[key] = PaperCard(
+            stable_id=key,
+            title=key,
+            arxiv_id=key.split(":")[1],
+            referenced_arxiv_ids=[ref.split(":")[1] for ref in refs],
+        )
+        return result
+
+    monkeypatch.setattr(weekly, "prepare_paper", prepare)
+    monkeypatch.chdir(root)
+    assert main(_UPDATE) == 2
+    pending = json.loads(Path(f"runs/pending/{_REVIEW_WEEK}.json").read_bytes())
+    (candidate,) = pending["paper_candidates"]
+    assert (candidate["source_id"], candidate["target_id"]) == (source, target)
+    assert candidate["reasons"] == ["citation"]
+    (task,) = pending["artifacts"]
+    assert task["artifact_type"] == "research_relations"

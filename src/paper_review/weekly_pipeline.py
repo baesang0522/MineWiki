@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import tempfile
 import webbrowser
 from collections.abc import Callable
@@ -25,14 +26,16 @@ from paper_review.models import (
     ProcessedItem,
     PublishedWeek,
     RelationsCatalog,
+    ResearchRelation,
     ResearchRelationsArtifact,
+    ResearchRelationType,
     StudyGuide,
     WeeklyPipelineRun,
     WeeklyStage,
     WeeklySynthesis,
 )
 from paper_review.news_models import load_news
-from paper_review.news_pipeline import stage_news
+from paper_review.news_pipeline import stage_news, validate_news_concept_links
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer, validate_report_links
 from paper_review.rendering.wiki import WikiRenderer, display_cards
@@ -181,6 +184,15 @@ def _pending(
     path = resolve_in_workspace(root, settings.paths.runs / "pending" / f"{week}.json")
     if concepts is None:
         concepts = load_model(resolve_in_workspace(root, settings.paths.concepts), ConceptsCatalog)
+    if path.is_file() and not any(task.artifact_type == "research_relations" for task in missing):
+        previous = load_model(path, PendingManifest)
+        relation_tasks = [
+            task for task in previous.artifacts if task.artifact_type == "research_relations"
+        ]
+        if previous.reference_week == week and relation_tasks:
+            # Keep the issued shortlist binding while other artifacts are still pending.
+            missing.extend(relation_tasks)
+            candidates = previous.paper_candidates
     for task in missing:
         resolve_in_workspace(root, Path(task.artifact_path)).parent.mkdir(
             parents=True, exist_ok=True
@@ -314,8 +326,13 @@ def _study_guides(
         if any(link.stable_id not in cards for link in guide.related_papers):
             raise WeeklyPipelineError(f"study guide의 관련 논문이 없습니다: {stable_id}")
         locked_catalog = concepts_path
-        if guide.concept_catalog_sha256 != _sha(concepts_path):
+        digest = guide.concept_catalog_sha256
+        if digest != _sha(concepts_path):
             locked_catalog = resolve_in_workspace(root, settings.paths.concepts)
+            if re.fullmatch(r"[a-f0-9]{64}", digest):
+                staged_snapshot = concepts_path.parent / "snapshots" / f"{digest}.json"
+                if staged_snapshot.is_file():
+                    locked_catalog = concepts_path
         try:
             validate_study_guide(
                 guide,
@@ -345,13 +362,15 @@ def run_weekly(
     no_open: bool,
     opener: Callable[[Path], bool] = _open,
     archive: Callable[[], object] | None = None,
+    reuse_extraction: bool = False,
 ) -> WeeklyPipelineResult:
     """Resume extraction, validate the week, then publish changed files and archive together."""
     extraction_path = resolve_in_workspace(
         root, settings.paths.runs / "extraction" / f"{week}.json"
     )
     if not resume and (
-        not extraction_path.exists()
+        not reuse_extraction
+        or not extraction_path.exists()
         or not load_model(extraction_path, ExtractionRunRecord).complete
     ):
         run_extraction(root, settings, week, limit, window_weeks)
@@ -397,15 +416,22 @@ def run_weekly(
             warnings.extend(record.warnings)
         cards = {key: catalogs.cards[key] for key in selected_ids}
         selected_cards = list(cards.values())
-        within_week = sorted(
+        directed = sorted(
             (
                 candidate
                 for card in selected_cards
                 for candidate in shortlist_paper_relations(card, selected_cards)
-                if candidate.source_id < candidate.target_id
             ),
             key=lambda candidate: (candidate.source_id, candidate.target_id),
         )
+        within_week: dict[frozenset[str], PaperRelationCandidate] = {}
+        for match in directed:
+            endpoints = frozenset((match.source_id, match.target_id))
+            previous = within_week.get(endpoints)
+            if previous is None or (
+                "citation" in match.reasons and "citation" not in previous.reasons
+            ):
+                within_week[endpoints] = match
         report_relative = settings.paths.reports / week
         processed_path = settings.paths.processed_items
         relations_path = settings.paths.relations
@@ -415,8 +441,10 @@ def run_weekly(
             atomic_write_model(
                 staged / settings.paths.papers / f"{stable_path_slug(key)}.json", card
             )
-        legacy_sha = _payload_sha([item.model_dump(mode="json") for item in within_week])
-        candidates = list(within_week)
+        legacy_candidates = [item for item in directed if item.source_id < item.target_id]
+        candidates = sorted(
+            within_week.values(), key=lambda candidate: (candidate.source_id, candidate.target_id)
+        )
         existing = load_model(resolve_in_workspace(root, processed_path), ProcessedCatalog)
         later_ids = {
             item.arxiv_id for item in existing.items if item.processed_week > week and item.arxiv_id
@@ -437,6 +465,20 @@ def run_weekly(
         )
         relation_path = resolve_in_workspace(root, relation_relative)
         synthesis_path = resolve_in_workspace(week_artifacts, Path("weekly-synthesis.json"))
+        pending_path = resolve_in_workspace(root, settings.paths.runs / "pending" / f"{week}.json")
+        issued_relation = None
+        if pending_path.is_file():
+            manifest = load_model(pending_path, PendingManifest)
+            if manifest.reference_week == week:
+                issued_relation = next(
+                    (
+                        task
+                        for task in manifest.artifacts
+                        if task.artifact_type == "research_relations"
+                        and task.artifact_path == str(relation_relative)
+                    ),
+                    None,
+                )
         pending: list[PendingArtifact] = []
         for extracted in extraction.successful:
             stable_id = extracted.document.stable_id
@@ -479,7 +521,7 @@ def run_weekly(
                     inputs={"schema": "schemas/news.json"},
                 )
             )
-        if not relation_path.exists() and not candidates:
+        if not relation_path.exists() and not candidates and issued_relation is None:
             relation_path = staged / relation_relative
             atomic_write_model(
                 relation_path,
@@ -511,12 +553,43 @@ def run_weekly(
                 concepts=concepts,
             )
         relation_artifact = load_model(relation_path, ResearchRelationsArtifact)
-        if relation_artifact.shortlist_sha256 == legacy_sha:
-            candidates = list(within_week)
-            shortlist_sha = legacy_sha
+        run_path = resolve_in_workspace(root, run_relative)
+        previous_run = load_model(run_path, WeeklyPipelineRun) if run_path.is_file() else None
+        published_relation = None
+        if (
+            previous_run
+            and previous_run.status == "succeeded"
+            and previous_run.reference_week == week
+        ):
+            published_relation = next(
+                (
+                    stage
+                    for stage in previous_run.stages
+                    if stage.name == "relation_artifact" and stage.status == "succeeded"
+                ),
+                None,
+            )
+        issued_sha = issued_relation.inputs.get("shortlist_sha256") if issued_relation else None
+        if issued_relation is not None:
+            legacy_work = (
+                issued_relation.prompt_version == "codex-local-phase5-v1"
+                and not issued_relation.inputs
+            )
+        else:
+            legacy_work = (
+                published_relation is not None
+                and published_relation.input_sha256 == relation_artifact.shortlist_sha256
+                and published_relation.output_sha256 == _sha(relation_path)
+            )
+        if legacy_work and relation_artifact.shortlist_sha256 != shortlist_sha:
+            legacy_sha = _payload_sha([item.model_dump(mode="json") for item in legacy_candidates])
+            if relation_artifact.shortlist_sha256 == legacy_sha:
+                candidates = legacy_candidates
+                shortlist_sha = legacy_sha
         if (
             relation_artifact.reference_week != week
             or relation_artifact.shortlist_sha256 != shortlist_sha
+            or (issued_sha is not None and issued_sha != shortlist_sha)
         ):
             raise WeeklyPipelineError(
                 "research relation artifact가 현재 shortlist와 일치하지 않습니다"
@@ -536,21 +609,36 @@ def run_weekly(
                 if document is None:
                     raise WeeklyPipelineError("근거가 있는 주간 관계의 출발 논문 원문이 없습니다")
                 validate_evidence_references(relation.evidence_refs, document)
-        judged = {
-            (item.source_id, item.target_id, item.relation_type)
-            for item in relation_artifact.relations
-        }
+
+        def relation_key(item: ResearchRelation) -> tuple[str, str, ResearchRelationType]:
+            return item.source_id, item.target_id, item.relation_type
+
+        judged = {relation_key(item) for item in relation_artifact.relations}
         if len(judged) != len(relation_artifact.relations):
             raise WeeklyPipelineError("주간 논문 관계가 중복됩니다")
+        owned = (
+            set(previous_run.relation_keys or []) if published_relation and previous_run else set()
+        )
+        if published_relation and previous_run and previous_run.relation_keys is None:
+            archived = resolve_in_workspace(
+                root, Path("data/weeks") / week / relation_relative.name
+            )
+            if archived.is_file() and _sha(archived) == published_relation.output_sha256:
+                owned = {
+                    relation_key(item)
+                    for item in load_model(archived, ResearchRelationsArtifact).relations
+                }
+        replaced = owned | judged
         combined_relations = [
             item
             for item in relations_catalog.relations
             if not (
                 item.source_kind == item.target_kind == "paper"
-                and item.source_id in selected_ids
-                and item.target_id in selected_ids
+                and (
+                    (item.source_id in selected_ids and item.target_id in selected_ids)
+                    or relation_key(item) in replaced
+                )
             )
-            and (item.source_id, item.target_id, item.relation_type) not in judged
         ] + relation_artifact.relations
         all_cards = sorted(catalogs.cards.values(), key=lambda card: card.stable_id)
         validate_relation_endpoints(combined_relations, concepts.concepts, all_cards)
@@ -580,9 +668,6 @@ def run_weekly(
                 candidates=candidates,
                 concepts=concepts,
             )
-        guides = _study_guides(
-            root, settings, extraction, concepts, catalogs.cards, staged, analysis_paths
-        )
         synthesis = load_model(synthesis_path, WeeklySynthesis)
         if synthesis.reference_week != week or synthesis.input_sha256 != synthesis_input_sha:
             raise WeeklyPipelineError("weekly synthesis가 현재 입력과 일치하지 않습니다")
@@ -602,17 +687,6 @@ def run_weekly(
         publication = PublishedWeek.from_extraction(extraction)
         publication_path = settings.paths.analysis_artifacts / "weeks" / week / "publication.json"
         atomic_write_model(staged / publication_path, publication)
-        rendered = WeeklyFinalRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
-            staged / report_relative,
-            publication,
-            analyses,
-            cards,
-            guides,
-            concepts.concepts,
-            combined_relations,
-            synthesis,
-            news_available=news_path.exists(),
-        )
         by_id = {
             preferred_identifier(doi=item.doi, arxiv_id=item.arxiv_id, url=item.source_url): item
             for item in existing.items
@@ -643,9 +717,26 @@ def run_weekly(
         display = display_cards(staged, settings, all_cards)
         records = load_news(root, settings).records
         if news_path.exists():
-            records = stage_news(root, settings, week, staged, concepts, display).records
+            records = stage_news(
+                root, settings, week, staged, concepts, display, publishing_weekly=True
+            ).records
             stage_concepts(root, settings, staged, concepts)
-        WikiRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
+        guides = _study_guides(
+            root, settings, extraction, concepts, catalogs.cards, staged, analysis_paths
+        )
+        templates = resolve_in_workspace(root, settings.paths.templates)
+        rendered = WeeklyFinalRenderer(templates).render(
+            staged / report_relative,
+            publication,
+            analyses,
+            cards,
+            guides,
+            concepts.concepts,
+            combined_relations,
+            synthesis,
+            news_available=news_path.exists(),
+        )
+        WikiRenderer(templates).render(
             staged / "knowledge",
             concepts.concepts,
             combined_relations,
@@ -653,6 +744,8 @@ def run_weekly(
             warnings,
             news=records,
         )
+        if news_path.exists():
+            validate_news_concept_links(staged, settings, week, records)
         news_pages = (
             [staged / settings.paths.reports / "news" / f"{week}.html"]
             if news_path.exists()
@@ -743,6 +836,7 @@ def run_weekly(
             selected_ids=selected_ids,
             report_path=str(report_relative / "index.html"),
             processed_count=len(extraction.successful),
+            relation_keys=sorted(judged),
         )
         atomic_write_model(staged / run_relative, run_record)
         stage_home(root, settings, staged)

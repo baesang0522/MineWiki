@@ -2,6 +2,7 @@
 
 import hashlib
 import tempfile
+from os.path import relpath
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -122,6 +123,8 @@ def stage_news(
     stage: Path,
     concepts: ConceptsCatalog,
     cards: list[PaperCard],
+    *,
+    publishing_weekly: bool = False,
 ) -> NewsCatalog:
     """Validate news against the proposed paper catalog and stage the reviewed bulletin."""
     relative = settings.paths.analysis_artifacts / "weeks" / week / "news.json"
@@ -180,7 +183,8 @@ def stage_news(
             skipped=skipped,
             cards=cards,
             week_start=build_week_window(week, 1).start,
-            has_weekly=(stage / settings.paths.reports / week / "index.html").exists()
+            has_weekly=publishing_weekly
+            or (stage / settings.paths.reports / week / "index.html").exists()
             or resolve_in_workspace(root, settings.paths.reports / week / "index.html").exists(),
         ),
         encoding="utf-8",
@@ -189,7 +193,7 @@ def stage_news(
     atomic_write_model(stage / run_path, artifact)
     weekly = settings.paths.reports / week / "index.html"
     existing_weekly = resolve_in_workspace(root, weekly)
-    if not (stage / weekly).exists() and existing_weekly.exists():
+    if not publishing_weekly and not (stage / weekly).exists() and existing_weekly.exists():
         soup = BeautifulSoup(existing_weekly.read_text("utf-8"), "html.parser")
         nav = soup.select_one(".top-nav")
         if nav is not None and not soup.select_one("a[data-news-link]"):
@@ -200,6 +204,31 @@ def stage_news(
             (stage / weekly).parent.mkdir(parents=True, exist_ok=True)
             (stage / weekly).write_text(str(soup), "utf-8")
     return catalog
+
+
+def validate_news_concept_links(
+    stage: Path, settings: AppSettings, week: str, records: list[NewsRecord]
+) -> None:
+    """Require reciprocal links between each staged news entry and its concept pages."""
+    bulletin = resolve_in_workspace(stage, settings.paths.reports / "news" / f"{week}.html")
+    news = BeautifulSoup(bulletin.read_bytes(), "html.parser")
+    concept_links: dict[Path, set[str]] = {}
+    for record in records:
+        if record.week != week:
+            continue
+        entry = news.find("article", id=record.id)
+        if entry is None:
+            raise ValueError(f"뉴스·개념 링크 대상 앵커 누락: {record.id}")
+        links = {str(link["href"]) for link in entry.select("a[href]")}
+        for slug in set(record.concept_slugs.values()):
+            page = resolve_in_workspace(stage, Path("knowledge/concepts") / f"{slug}.html")
+            if not page.is_file() or relpath(page, bulletin.parent) not in links:
+                raise ValueError(f"뉴스·개념 링크 누락: {record.id} -> {slug}")
+            if page not in concept_links:
+                html = BeautifulSoup(page.read_bytes(), "html.parser")
+                concept_links[page] = {str(link["href"]) for link in html.select("a[href]")}
+            if f"{relpath(bulletin, page.parent)}#{record.id}" not in concept_links[page]:
+                raise ValueError(f"뉴스·개념 링크 누락: {slug} -> {record.id}")
 
 
 def run_news(root: Path, settings: AppSettings, week: str) -> Path:
@@ -218,6 +247,7 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
             [],
             news=catalog.records,
         )
+        validate_news_concept_links(stage, settings, week, catalog.records)
         stage_home(root, settings, stage)
         commit_staged(stage, root, changed_files(root, stage))
     return resolve_in_workspace(root, settings.paths.reports / "news" / f"{week}.html")

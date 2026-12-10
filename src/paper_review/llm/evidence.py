@@ -10,6 +10,7 @@ from paper_review.models import (
     EvidenceReference,
     PaperAnalysisContent,
     PaperDocument,
+    SectionSummary,
 )
 
 _NUMBER_WITH_UNIT = re.compile(
@@ -69,6 +70,21 @@ def validate_evidence_references(
         raise EvidenceValidationError(errors)
 
 
+def section_summary_errors(summaries: list[SectionSummary], document: PaperDocument) -> list[str]:
+    """Check each summary's own section identity and its evidence locations."""
+    errors = []
+    for index, summary in enumerate(summaries):
+        label = f"section_summaries[{index}]"
+        if summary.section_order >= len(document.sections):
+            errors.append(f"{label}: 존재하지 않는 섹션")
+            continue
+        if summary.section_title != document.sections[summary.section_order].title:
+            errors.append(f"{label}: 섹션 제목 불일치")
+        for reference in summary.evidence:
+            errors.extend(f"{label}: {error}" for error in _reference_errors(reference, document))
+    return errors
+
+
 def _statement_errors(
     label: str, statement: AnalysisStatement, document: PaperDocument
 ) -> list[str]:
@@ -115,18 +131,7 @@ def validate_analysis_evidence(analysis: PaperAnalysisContent, document: PaperDo
         for index, statement in enumerate(statement_groups[group]):
             if statement.category != category:
                 errors.append(f"{group}[{index}]: category가 {category.value}가 아님")
-    for index, summary in enumerate(analysis.section_summaries):
-        if summary.section_order >= len(document.sections):
-            errors.append(f"section_summaries[{index}]: 존재하지 않는 섹션")
-            continue
-        section = document.sections[summary.section_order]
-        if summary.section_title != section.title:
-            errors.append(f"section_summaries[{index}]: 섹션 제목 불일치")
-        for reference in summary.evidence:
-            errors.extend(
-                f"section_summaries[{index}]: {error}"
-                for error in _reference_errors(reference, document)
-            )
+    errors.extend(section_summary_errors(analysis.section_summaries, document))
     for index, concept in enumerate(analysis.concept_candidates):
         if concept.provenance == AnalysisProvenance.PAPER_SUPPORTED and not concept.evidence:
             errors.append(f"concept_candidates[{index}]: paper_supported 근거가 없음")
