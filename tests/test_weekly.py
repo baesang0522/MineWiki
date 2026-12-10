@@ -277,6 +277,10 @@ def test_missing_artifact_writes_pending_and_preserves_processed(tmp_path: Path)
 def test_optional_news_resume_and_presentation_refresh(tmp_path: Path) -> None:
     root = _workspace(tmp_path)
     settings = load_settings(root / "config/settings.yaml")
+    concepts = root / "catalog/concepts.json"
+    original = concepts.read_bytes() + b"\n"
+    concepts.write_bytes(original)
+    snapshot = concepts.parent / "snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
     news = root / "analysis/weeks/2026-W35/news.json"
     news.write_text(
         NewsArtifact(
@@ -284,6 +288,8 @@ def test_optional_news_resume_and_presentation_refresh(tmp_path: Path) -> None:
         ).model_dump_json()
     )
     run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True)
+    assert concepts.read_bytes() != original
+    assert not snapshot.exists()
     assert (root / "reports/news/2026-W35.html").exists()
     index = root / "reports/2026-W35/index.html"
     assert "data-news-link" in index.read_text()

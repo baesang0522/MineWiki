@@ -46,13 +46,17 @@ def _archive_settings(settings: AppSettings) -> AppSettings:
 
 def build_home(root: Path, settings: AppSettings) -> None:
     """Rebuild only the offline home without requiring original analysis artifacts."""
+    canonical = resolve_in_workspace(root, Path("wiki/research-map.html")).is_file()
+    wiki = Path("wiki" if canonical else "knowledge")
+    card_paths = None
+    if (
+        canonical and resolve_in_workspace(root, Path("data/manifest.json")).is_file()
+    ) or not resolve_in_workspace(root, settings.paths.concepts).exists():
+        card_paths = verify_data(root).card_paths()
+        settings = _archive_settings(settings)
     with tempfile.TemporaryDirectory(dir=root, prefix=".home-stage-") as temp_name:
         stage = Path(temp_name)
-        if not resolve_in_workspace(root, settings.paths.concepts).exists():
-            manifest = verify_data(root)
-            stage_home(root, _archive_settings(settings), stage, card_paths=manifest.card_paths())
-        else:
-            stage_home(root, settings, stage)
+        stage_home(root, settings, stage, card_paths=card_paths, wiki_path=wiki)
         commit_staged(stage, root, [Path("index.html")])
 
 

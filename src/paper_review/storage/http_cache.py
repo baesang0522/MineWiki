@@ -1,6 +1,7 @@
 """Raw HTTP response cache that never persists request credentials."""
 
 import hashlib
+import json
 import os
 import re
 import sys
@@ -130,34 +131,53 @@ class HttpResponseCache:
         finally:
             os.close(descriptor)
 
-    def prune(self, cutoff: datetime, *, apply: bool) -> list[tuple[Path, int]]:
-        """Report or remove only complete expired response entries with known filenames."""
-        removed: list[tuple[Path, int]] = []
-        if not self.root.is_dir():
-            return removed
+    def prune(
+        self, cutoff: datetime, *, approved_plan: str | None
+    ) -> tuple[list[tuple[tuple[Path, Path], int]], str]:
+        """Save a candidate plan or remove only unchanged entries from the approved plan."""
+        entries: list[tuple[tuple[Path, Path], int]] = []
+        self.root.mkdir(parents=True, exist_ok=True)
         with self._write_lock():
-            entries = [
+            plan_path = self.root / ".prune-plan.json"
+            approved: dict[str, str] = {}
+            if approved_plan is not None:
+                if plan_path.is_symlink() or not plan_path.is_file():
+                    raise ValueError("확인할 삭제 목록이 없어. clean-cache로 다시 조회해.")
+                plan_bytes = plan_path.read_bytes()
+                if hashlib.sha256(plan_bytes).hexdigest() != approved_plan:
+                    raise ValueError("삭제 목록 확인값이 달라. clean-cache로 다시 조회해.")
+                approved = json.loads(plan_bytes)
+            candidates: dict[str, str] = {}
+            directories = [
                 entry
                 for source in self.root.iterdir()
                 if not source.is_symlink() and source.is_dir()
                 for entry in source.iterdir()
             ]
-            for entry in sorted(entries):
+            for entry in sorted(directories):
                 if (
                     entry.is_symlink()
                     or not entry.is_dir()
                     or not re.fullmatch(r"[a-f0-9]{24}", entry.name)
                 ):
                     continue
-                metadata_path = entry / "metadata.json"
-                bodies = [p for p in entry.iterdir() if re.fullmatch(r"body\.[a-z0-9]+", p.name)]
-                files = [metadata_path, *bodies]
-                if not bodies or any(p.is_symlink() or not p.is_file() for p in files):
+                name = entry.relative_to(self.root).as_posix()
+                if approved_plan is not None and name not in approved:
                     continue
-                if set(entry.iterdir()) != set(files):
+                metadata_path = entry / "metadata.json"
+                children = set(entry.iterdir())
+                bodies = children - {metadata_path}
+                if len(bodies) != 1:
+                    continue
+                (body,) = bodies
+                files = (body, metadata_path)
+                if body.name not in {"body.html", "body.json", "body.pdf", "body.xml"} or any(
+                    p.is_symlink() or not p.is_file() for p in files
+                ):
                     continue
                 try:
-                    metadata = HttpCacheMetadata.model_validate_json(metadata_path.read_bytes())
+                    metadata_bytes = metadata_path.read_bytes()
+                    metadata = HttpCacheMetadata.model_validate_json(metadata_bytes)
                 except (OSError, ValueError):
                     continue
                 if (
@@ -168,13 +188,32 @@ class HttpResponseCache:
                     != entry.name
                 ):
                     continue
-                size = sum(p.stat().st_size for p in files)
-                if apply:
+                with body.open("rb") as handle:
+                    body_digest = hashlib.file_digest(handle, "sha256").hexdigest()
+                stats = [p.stat() for p in files]
+                version = hashlib.sha256(
+                    json.dumps(
+                        [
+                            body.name,
+                            body_digest,
+                            hashlib.sha256(metadata_bytes).hexdigest(),
+                            [(s.st_dev, s.st_ino, s.st_ctime_ns, s.st_mtime_ns) for s in stats],
+                        ]
+                    ).encode()
+                ).hexdigest()
+                if approved_plan is not None:
+                    if approved[name] != version:
+                        continue
                     for file in files:
                         file.unlink()
                     entry.rmdir()
-                removed.append((entry, size))
-        return removed
+                candidates[name] = version
+                entries.append((files, sum(s.st_size for s in stats)))
+            if approved_plan is None:
+                plan_bytes = json.dumps(candidates, sort_keys=True).encode()
+                self._atomic_write(plan_path, plan_bytes)
+                approved_plan = hashlib.sha256(plan_bytes).hexdigest()
+        return entries, approved_plan
 
     @staticmethod
     def _atomic_write(path: Path, content: bytes) -> None:

@@ -124,6 +124,24 @@ def test_default_build_uses_wiki_directory_and_preserves_old_urls(
     assert (legacy.parent / unquote(link["href"])).resolve() == Path(target).resolve()
     assert existing.read_text() == "보존할 기존 위키 페이지"
     assert not Path(".local").exists()
+    expected_links = {unquote(a["href"]) for a in home.select(".map-link")}
+    assert expected_links
+    assert main(["--build-home"]) == 0
+    rebuilt_html = Path("index.html").read_bytes()
+    rebuilt = BeautifulSoup(rebuilt_html, "html.parser")
+    assert {unquote(a["href"]) for a in rebuilt.select(".map-link")} == expected_links
+    for href in expected_links:
+        relative, _, anchor = href.partition("#")
+        assert relative == "wiki/research-map.html"
+        assert anchor
+    map_page = BeautifulSoup(Path("wiki/research-map.html").read_bytes(), "html.parser")
+    assert {href.split("#", 1)[1] for href in expected_links} <= {
+        node["id"] for node in map_page.select("[id]")
+    }
+    Path("catalog").mkdir()
+    Path("catalog/concepts.json").write_text('{"concepts": []}')
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
     before = tree_hashes(Path("wiki"))
     assert main(["build"]) == 0
     assert tree_hashes(Path("wiki")) == before
@@ -289,7 +307,10 @@ def test_publication_round_trip(
     for detail in (source / "reports").glob("????-W??/papers/*.html"):
         assert (clean / detail.relative_to(source)).read_bytes() == detail.read_bytes()
     assert main(["--build-home"]) == 0
-    assert (clean / "index.html").read_bytes() == (source / "index.html").read_bytes()
+    legacy_sha = Path(__file__).with_name("fixtures") / "legacy-home.sha256"
+    assert hashlib.sha256((clean / "index.html").read_bytes()).hexdigest() == (
+        legacy_sha.read_text().strip()
+    )
     home = BeautifulSoup((clean / "index.html").read_bytes(), "html.parser")
     map_page = BeautifulSoup(Path("knowledge/research-map.html").read_bytes(), "html.parser")
     for link in home.select("#results a[href]"):

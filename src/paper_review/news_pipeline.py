@@ -16,7 +16,13 @@ from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.weeks import build_week_window
-from paper_review.wiki_pipeline import WikiCatalogs, changed_files, commit_staged, stage_concepts
+from paper_review.wiki_pipeline import (
+    WikiCatalogs,
+    changed_files,
+    commit_staged,
+    discard_unreferenced_staged_snapshots,
+    stage_concepts,
+)
 
 
 def validate_news(
@@ -249,5 +255,6 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
         )
         validate_news_concept_links(stage, settings, week, catalog.records)
         stage_home(root, settings, stage)
+        discard_unreferenced_staged_snapshots(root, settings, stage)
         commit_staged(stage, root, changed_files(root, stage))
     return resolve_in_workspace(root, settings.paths.reports / "news" / f"{week}.html")

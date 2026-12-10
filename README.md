@@ -258,7 +258,9 @@ uv run --locked minewiki build
 | `src/`, `tests/`, `config/`, `prompts/`, `schemas/` | 소스, 오프라인 fixture, 설정과 주간 실행 계약을 담는다. |
 
 `uv run --locked minewiki clean-cache`는 최근 완료 ISO 8주 이전의 `.local/http/` 응답과 용량을 보여준다.
-삭제할 목록을 승인한 뒤 `--apply`를 붙여 실행한다. 미완료 주간 실행이 있으면 정리를 보류한다.
+목록을 승인한 뒤 `uv run --locked minewiki clean-cache --apply --plan <확인값>`으로 실행한다.
+조회 후 내용이 바뀐 파일과 새로 만료된 응답은 보존한다. 미완료 주간 실행이 있으면 정리를 보류한다.
+다시 조회해 목록이 바뀌면 새 확인값이 필요하다.
 수집기는 만료 응답을 자동으로 다시 가져온다. 원문, 해설 근거, 기존 캐시, 테스트 입력과 실행 이력은 별도 보존 대상이다.
 
 ## 뉴스 해설과 공통 개념 위키

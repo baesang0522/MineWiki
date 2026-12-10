@@ -112,7 +112,8 @@
 4. `cache/analysis/`는 검증 및 재실행에 사용하고 크기가 작으므로 보존한다.
 5. `.local/http/`는 최근 완료 ISO 주차 8주 이전의 수집 응답을 자동 만료한다.
    `uv run --locked minewiki clean-cache`로 파일과 용량을 확인하고, 해당 목록을 승인한
-   뒤 `--apply`로 정리한다. 코드가 미완료 실행을 감지하면 정리를 보류한다.
+   뒤 `uv run --locked minewiki clean-cache --apply --plan <확인값>`으로 정리한다.
+   조회 후 바뀌거나 새로 만료된 응답은 보존한다. 미완료 주간 실행이 있으면 정리를 보류한다.
    기존 `cache/http/`는 보존한다.
 6. `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/`는 모든 검사 완료 후 삭제해도
    되는 도구 캐시이므로 주간 작업 마지막에 정리한다.

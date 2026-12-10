@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -151,7 +152,8 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     settings = AppSettings()
     stage_home(root, settings, tmp_path)
     html = (tmp_path / "index.html").read_bytes()
-    assert html == (root / "index.html").read_bytes()
+    legacy_sha = Path(__file__).with_name("fixtures") / "legacy-home.sha256"
+    assert hashlib.sha256(html).hexdigest() == legacy_sha.read_text().strip()
     soup = BeautifulSoup(html, "html.parser")
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items
     concepts = load_model(root / settings.paths.concepts, ConceptsCatalog).concepts

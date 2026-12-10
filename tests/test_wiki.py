@@ -184,7 +184,13 @@ def test_wiki_repeat_is_idempotent_and_processed_catalog_unchanged(tmp_path: Pat
     def clock() -> datetime:
         return datetime(2030, 1, 2, tzinfo=UTC)
 
+    concepts_path = root / "catalog/concepts.json"
+    original = concepts_path.read_bytes()
+    snapshot = concepts_path.parent / "snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
+    assert not snapshot.exists()
     run_wiki(root, settings, "2026-W35", "2608.16157", clock=clock)
+    assert concepts_path.read_bytes() != original
+    assert not snapshot.exists()
     first = _hashes(root)
     run_wiki(root, settings, "2026-W35", "2608.16157", clock=clock)
     assert _hashes(root) == first
