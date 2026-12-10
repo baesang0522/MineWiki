@@ -27,7 +27,7 @@ class PathSettings(BaseModel):
     runs: Path = Path("runs")
     reports: Path = Path("reports")
     templates: Path = Path("src/paper_review/rendering/templates")
-    http_cache: Path = Path("cache/http")
+    http_cache: Path = Path(".local/http")
     document_cache: Path = Path("cache/documents")
     analysis_cache: Path = Path("cache/analysis")
     analysis_artifacts: Path = Path("analysis")

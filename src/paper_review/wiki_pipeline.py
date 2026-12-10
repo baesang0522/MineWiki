@@ -39,19 +39,26 @@ from paper_review.models import (
     PaperCard,
     PaperCardInput,
     PaperDocument,
+    PendingManifest,
     RelationGenerationMethod,
     RelationsCatalog,
     RelationVerificationStatus,
     ResearchRelation,
     ResearchRelationType,
     SectionAnalysisCollection,
+    StudyGuide,
     WikiRunRecord,
 )
 from paper_review.news_models import load_news
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
-from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
+from paper_review.storage.json_store import (
+    StorageError,
+    atomic_write_model,
+    load_model,
+    resolve_in_workspace,
+)
 
 
 class WikiPipelineError(RuntimeError):
@@ -565,6 +572,35 @@ def stage_concepts(
         snapshot.write_bytes(original)
 
 
+def discard_unreferenced_staged_snapshots(root: Path, settings: AppSettings, staged: Path) -> None:
+    """Keep staged concept versions pinned by guides or issued work."""
+    snapshots = staged / settings.paths.concepts.parent / "snapshots"
+    if not snapshots.is_dir():
+        return
+    protected: set[str] = set()
+    paths = settings.paths
+    try:
+        manifests = resolve_in_workspace(root, paths.runs / "pending").glob("*.json")
+        for path in manifests:
+            manifest = load_model(resolve_in_workspace(root, path), PendingManifest)
+            protected.update(
+                task.inputs["concept_catalog_sha256"]
+                for task in manifest.artifacts
+                if "concept_catalog_sha256" in task.inputs
+            )
+        for directory in (paths.analysis_artifacts, Path("data/papers")):
+            guides = resolve_in_workspace(root, directory).glob("*/study-guide.json")
+            for path in guides:
+                guide = load_model(resolve_in_workspace(root, path), StudyGuide)
+                protected.add(guide.concept_catalog_sha256)
+    except StorageError:
+        # Retain all candidate versions if a work record cannot be inspected.
+        return
+    for snapshot in snapshots.glob("*.json"):
+        if snapshot.stem not in protected:
+            snapshot.unlink()
+
+
 def run_wiki(
     root: Path,
     settings: AppSettings,
@@ -616,6 +652,7 @@ def run_wiki(
                 news=load_news(root, settings).records,
             )
             stage_home(root, settings, staged)
+            discard_unreferenced_staged_snapshots(root, settings, staged)
             changed = changed_files(root, staged)
             record.changed_files = [str(path) for path in changed]
             record.idempotent = not changed

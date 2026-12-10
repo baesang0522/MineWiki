@@ -16,6 +16,8 @@ from paper_review.rendering.wiki import WikiRenderer
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.weeks import iso_week_label
 
+HOME_SOURCE = Path("reports/.home-source")
+
 
 @dataclass
 class Entry:
@@ -36,10 +38,18 @@ def stage_home(
     *,
     card_paths: list[Path] | None = None,
     staged_publications_only: bool = False,
+    wiki_path: Path = Path("knowledge"),
 ) -> None:
     """Render index.html using staged publication files in preference to existing ones."""
     if (root / "index.html").is_symlink():
         raise StorageError("통합 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다")
+    map_staged = (stage / wiki_path / "research-map.html").is_file()
+    if map_staged:
+        output = root / HOME_SOURCE
+        if output.is_symlink() or output.parent.is_symlink():
+            raise StorageError(
+                f"발행 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다: {HOME_SOURCE}"
+            )
     paths = settings.paths
 
     def published(relative: Path) -> Path:
@@ -66,6 +76,8 @@ def stage_home(
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".html":
             raise StorageError(f"로컬 HTML 상세 경로가 유효하지 않습니다: {value}")
+        if relative.is_relative_to("knowledge"):
+            relative = wiki_path / relative.relative_to("knowledge")
         if not published(relative).is_file():
             return ""
         return quote(relative.as_posix()) + ("#" + quote(fragment, safe="") if fragment else "")
@@ -181,7 +193,7 @@ def stage_home(
     template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
         "home.html"
     )
-    map_path = published(Path("knowledge/research-map.html"))
+    map_path = published(wiki_path / "research-map.html")
     map_anchors = set()
     if map_path.is_file():
         page = BeautifulSoup(map_path.read_text(encoding="utf-8"), "html.parser")
@@ -200,3 +212,11 @@ def stage_home(
         ),
         encoding="utf-8",
     )
+    # Record the publisher's inputs in the same staged commit as the map and home.
+    if map_staged:
+        source = "archive" if staged_publications_only else "catalog"
+        if wiki_path == Path("wiki"):
+            source = "wiki"
+        marker = stage / HOME_SOURCE
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(f"{source}\n", encoding="utf-8")

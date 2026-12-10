@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -9,7 +10,7 @@ from bs4 import BeautifulSoup
 from paper_review.config import AppSettings
 from paper_review.models import ConceptsCatalog, ProcessedCatalog
 from paper_review.news_models import load_news
-from paper_review.rendering.home import stage_home
+from paper_review.rendering.home import HOME_SOURCE, stage_home
 from paper_review.rendering.refresh import build_home
 from paper_review.storage.json_store import StorageError, load_model
 
@@ -151,7 +152,8 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     settings = AppSettings()
     stage_home(root, settings, tmp_path)
     html = (tmp_path / "index.html").read_bytes()
-    assert html == (root / "index.html").read_bytes()
+    legacy_sha = Path(__file__).with_name("fixtures") / "legacy-home.sha256"
+    assert hashlib.sha256(html).hexdigest() == legacy_sha.read_text().strip()
     soup = BeautifulSoup(html, "html.parser")
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items
     concepts = load_model(root / settings.paths.concepts, ConceptsCatalog).concepts
@@ -181,10 +183,19 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
             assert BeautifulSoup(target.read_bytes(), "html.parser").find(id=fragment)
 
 
-def test_home_rejects_symlink_output_before_publication(tmp_path: Path) -> None:
+@pytest.mark.parametrize("output", [Path("index.html"), HOME_SOURCE, HOME_SOURCE.parent])
+def test_home_rejects_symlink_output_before_publication(tmp_path: Path, output: Path) -> None:
     preserved = tmp_path / "catalog.json"
     preserved.write_text("{}")
-    (tmp_path / "index.html").symlink_to(preserved)
+    link = tmp_path / output
+    link.parent.mkdir(parents=True, exist_ok=True)
+    target = preserved if output == Path("index.html") else tmp_path / "missing"
+    link.symlink_to(target, target_is_directory=output == HOME_SOURCE.parent)
+    staged_map = tmp_path / "stage/knowledge/research-map.html"
+    staged_map.parent.mkdir(parents=True)
+    staged_map.touch()
     with pytest.raises(StorageError, match="심볼릭 링크"):
         stage_home(tmp_path, AppSettings(), tmp_path / "stage")
+    assert link.readlink() == target
     assert preserved.read_text() == "{}"
+    assert not (tmp_path / "missing").exists()

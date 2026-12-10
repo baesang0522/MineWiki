@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from paper_review.config import AppSettings
-from paper_review.models import ConceptsCatalog
+from paper_review.models import ConceptsCatalog, StudyGuide
 from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import run_news
 from paper_review.rendering.refresh import refresh_html
@@ -153,14 +153,17 @@ def test_migration_restores_missing_news_page(tmp_path: Path, empty: bool) -> No
     assert (tmp_path / "index.html").read_bytes() == expected_home
 
 
-def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path) -> None:
+@pytest.mark.parametrize("reference", [None, "pending", "guide"])
+def test_news_accumulates_idempotently_and_preserves_human_prose(
+    tmp_path: Path, reference: str | None
+) -> None:
     payload = workspace(tmp_path)
     save(tmp_path, payload)
     settings = AppSettings()
     original = (tmp_path / "catalog/concepts.json").read_bytes()
     report = run_news(tmp_path, settings, "2026-W38")
     snapshot = tmp_path / "catalog/snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
-    assert snapshot.read_bytes() == original
+    assert not snapshot.exists()
     assert "&lt;script&gt;" in report.read_text()
     home = (tmp_path / "index.html").read_text()
     assert load_news(tmp_path, settings).records[0].html_path in home
@@ -184,7 +187,42 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(tmp_path: Path)
     next_week["items"][0]["announcement_url"] = "https://example.org/v2"
     next_week["items"][0]["sources"][0]["url"] = "https://example.org/v2"
     save(tmp_path, next_week)
+    previous = concept_path.read_bytes()
+    previous_sha = hashlib.sha256(previous).hexdigest()
+    if reference == "pending":
+        pending = tmp_path / "runs/pending/2026-W39.json"
+        pending.parent.mkdir(parents=True)
+        pending.write_text(
+            json.dumps(
+                {
+                    "reference_week": "2026-W39",
+                    "artifacts": [
+                        {
+                            "artifact_type": "study_guide",
+                            "artifact_path": "analysis/paper/study-guide.json",
+                            "prompt_version": "test-v1",
+                            "schema_version": "test-v1",
+                            "status": "missing",
+                            "inputs": {"concept_catalog_sha256": previous_sha},
+                        }
+                    ],
+                }
+            )
+        )
+    elif reference == "guide":
+        public_guide = Path("analysis/arxiv-2608.09888-f0c77a8a0f/study-guide.json")
+        guide = load_model(public_guide, StudyGuide)
+        guide.concept_catalog_sha256 = previous_sha
+        target = tmp_path / "analysis/paper/study-guide.json"
+        target.parent.mkdir(parents=True)
+        target.write_text(guide.model_dump_json())
     run_news(tmp_path, settings, "2026-W39")
+    assert concept_path.read_bytes() != previous
+    previous_snapshot = snapshot.parent / f"{previous_sha}.json"
+    if reference:
+        assert previous_snapshot.read_bytes() == previous
+    else:
+        assert not previous_snapshot.exists()
     assert len(load_news(tmp_path, settings).records) == 2
     updated = load_model(concept_path, ConceptsCatalog)
     assert len(updated.concepts) == 1

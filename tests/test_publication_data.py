@@ -3,6 +3,7 @@
 import hashlib
 import json
 import shutil
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -11,6 +12,8 @@ from bs4 import BeautifulSoup
 
 from paper_review.cli import main
 from paper_review.models import ConceptsCatalog, PaperDocument, StudyGuide
+from paper_review.news_models import NewsArtifact
+from paper_review.rendering.home import HOME_SOURCE
 from paper_review.storage.json_store import load_model
 from paper_review.study_guide import validate_study_guide
 
@@ -85,9 +88,15 @@ def test_archive_build_ignores_unlisted_cards(
     for folder in ("data", "config", "src/paper_review/rendering/templates"):
         shutil.copytree(folder, tmp_path / folder)
     monkeypatch.chdir(tmp_path)
+    Path("catalog").mkdir()
+    Path("catalog/concepts.json").write_text('{"concepts": []}')
     assert main(["--build-from-data"]) == 0
     home = Path("index.html").read_bytes()
     wiki = tree_hashes(Path("knowledge"))
+    Path("index.html").rename("legacy-archive-home.html")
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == home
+    assert main(["build"]) == 0
     cards = Path("data/papers")
     card = json.loads(next(cards.glob("*/card.json")).read_bytes())
     backup = cards / "zzz-backup/card.json"
@@ -96,8 +105,158 @@ def test_archive_build_ignores_unlisted_cards(
     assert main(["--build-from-data"]) == 0
     assert tree_hashes(Path("knowledge")) == wiki
     assert Path("index.html").read_bytes() == home
+    Path("index.html").rename("archived-home.html")
     assert main(["--build-home"]) == 0
     assert Path("index.html").read_bytes() == home
+
+
+def test_default_build_uses_wiki_directory_and_preserves_old_urls(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for folder in ("data", "config", "src/paper_review/rendering/templates"):
+        shutil.copytree(folder, tmp_path / folder)
+    monkeypatch.chdir(tmp_path)
+    existing = Path("knowledge/index.html")
+    existing.parent.mkdir()
+    existing.write_text("보존할 기존 위키 페이지")
+    assert main(["build"]) == 0
+    home = BeautifulSoup(Path("index.html").read_bytes(), "html.parser")
+    assert home.select_one('nav a[href="wiki/research-map.html"]')
+    graph = json.loads(Path("wiki/graph.json").read_bytes())
+    target = next(
+        node["path"] for key, node in graph["nodes"].items() if key.startswith("concept:")
+    )
+    assert target.startswith("wiki/concepts/")
+    assert Path(target).is_file()
+    legacy = Path("knowledge/concepts") / Path(target).name
+    link = BeautifulSoup(legacy.read_bytes(), "html.parser").select_one("a[href]")
+    assert link is not None
+    assert (legacy.parent / unquote(link["href"])).resolve() == Path(target).resolve()
+    assert existing.read_text() == "보존할 기존 위키 페이지"
+    assert not Path(".local").exists()
+    expected_links = {unquote(a["href"]) for a in home.select(".map-link")}
+    assert expected_links
+    assert main(["--build-home"]) == 0
+    rebuilt_html = Path("index.html").read_bytes()
+    rebuilt = BeautifulSoup(rebuilt_html, "html.parser")
+    assert {unquote(a["href"]) for a in rebuilt.select(".map-link")} == expected_links
+    for href in expected_links:
+        relative, _, anchor = href.partition("#")
+        assert relative == "wiki/research-map.html"
+        assert anchor
+    map_page = BeautifulSoup(Path("wiki/research-map.html").read_bytes(), "html.parser")
+    assert {href.split("#", 1)[1] for href in expected_links} <= {
+        node["id"] for node in map_page.select("[id]")
+    }
+    Path("catalog").mkdir()
+    Path("catalog/concepts.json").write_text('{"concepts": []}')
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
+    Path("index.html").unlink()
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
+    before = tree_hashes(Path("wiki"))
+    assert main(["build"]) == 0
+    assert tree_hashes(Path("wiki")) == before
+    Path("reports/.home-source").unlink()
+    Path("index.html").unlink()
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
+
+
+@pytest.mark.parametrize("publication", ["news", "wiki", "weekly"])
+def test_build_home_preserves_later_publication(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    publication: str,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    if publication == "news":
+        from test_news import save, workspace
+
+        artifact = NewsArtifact.model_validate(workspace(tmp_path))
+        artifact.reference_week = "2026-W50"
+        artifact.items[0].published_date = date(2026, 12, 8)
+        save(tmp_path, artifact.model_dump(mode="json"))
+        for folder in ("catalog", "config"):
+            shutil.copytree(folder, tmp_path / folder, dirs_exist_ok=True)
+        args = ["--build-news", "--week", "2026-W50"]
+    elif publication == "wiki":
+        from test_wiki import _workspace
+
+        _workspace(tmp_path)
+        args = ["--build-wiki", "2608.16157", "--week", "2026-W35"]
+    else:
+        from test_weekly import _RESUME, _review_news, _workspace
+
+        tmp_path = _workspace(tmp_path / "workspace")
+        _review_news(tmp_path)
+        args = _RESUME
+
+    shutil.copytree("data", tmp_path / "data")
+    monkeypatch.chdir(tmp_path)
+    index = Path("index.html")
+    assert main(["build"]) == 0
+    canonical_home = index.read_bytes()
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == canonical_home
+
+    source = HOME_SOURCE.read_bytes()
+    preserved = Path("preserved.txt")
+    preserved.write_bytes(b"keep the original bytes\n")
+    HOME_SOURCE.unlink()
+    HOME_SOURCE.symlink_to(preserved.resolve())
+    published_dirs = ("catalog", "data", "knowledge", "reports", "wiki")
+    before = {folder: tree_hashes(Path(folder)) for folder in published_dirs}
+    status = main(args)
+    assert preserved.read_bytes() == b"keep the original bytes\n"
+    assert status == 1
+    assert f"심볼릭 링크를 사용할 수 없습니다: {HOME_SOURCE}" in capsys.readouterr().err
+    assert HOME_SOURCE.readlink() == preserved.resolve()
+    assert index.read_bytes() == canonical_home
+    assert {folder: tree_hashes(Path(folder)) for folder in published_dirs} == before
+
+    HOME_SOURCE.unlink()
+    HOME_SOURCE.write_bytes(source)
+    assert main(args) == 0
+    published_home = index.read_bytes()
+    home = BeautifulSoup(published_home, "html.parser")
+    expected_concept = "semantic-aware-state-caching" if publication == "wiki" else "typed-decision"
+    assert home.select_one(f'#results a[href="knowledge/concepts/{expected_concept}.html"]')
+    assert home.select_one(f'#results .map-link[href$="node-concept%3A{expected_concept}"]')
+    if publication != "wiki":
+        news = next(
+            a
+            for a in home.select('#results [data-kind="뉴스"] a:not(.map-link)')
+            if a.get_text() == "Example <script>alert(1)</script>"
+        )
+        assert news.parent.select_one(".map-link")
+    links = {unquote(str(a["href"])) for a in home.select("#results a[href]")}
+    anchors = {}
+    for href in links:
+        relative, _, anchor = href.partition("#")
+        target = Path(relative)
+        assert target.is_file()
+        if anchor:
+            if target not in anchors:
+                page = BeautifulSoup(target.read_bytes(), "html.parser")
+                anchors[target] = {node["id"] for node in page.select("[id]")}
+            assert anchor in anchors[target]
+
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
+    index.rename("published-home.html")
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
+    index.write_bytes(canonical_home)
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
+    assert main(["build"]) == 0
+    index.rename("canonical-home.html")
+    assert main(["--build-home"]) == 0
+    home = BeautifulSoup(index.read_bytes(), "html.parser")
+    assert home.select_one('nav a[href="wiki/research-map.html"]')
+    assert not home.select('#results .map-link[href^="knowledge/"]')
 
 
 @pytest.mark.parametrize("name", ["weekly-synthesis.json", "research-relations.json"])
@@ -260,7 +419,10 @@ def test_publication_round_trip(
     for detail in (source / "reports").glob("????-W??/papers/*.html"):
         assert (clean / detail.relative_to(source)).read_bytes() == detail.read_bytes()
     assert main(["--build-home"]) == 0
-    assert (clean / "index.html").read_bytes() == (source / "index.html").read_bytes()
+    legacy_sha = Path(__file__).with_name("fixtures") / "legacy-home.sha256"
+    assert hashlib.sha256((clean / "index.html").read_bytes()).hexdigest() == (
+        legacy_sha.read_text().strip()
+    )
     home = BeautifulSoup((clean / "index.html").read_bytes(), "html.parser")
     map_page = BeautifulSoup(Path("knowledge/research-map.html").read_bytes(), "html.parser")
     for link in home.select("#results a[href]"):
