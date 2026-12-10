@@ -110,9 +110,10 @@
 3. `cache/documents/`는 선정 논문의 당시 원문, provenance와 정규화 문서이므로
    계속 보존한다.
 4. `cache/analysis/`는 검증 및 재실행에 사용하고 크기가 작으므로 보존한다.
-5. `cache/http/`는 재다운로드 가능한 수집 응답만 담으므로 최근 완료 ISO 주차
-   8주에 필요한 항목만 유지한다. `metadata.json`의 `retrieved_at`을 기준으로
-   보존 기한을 계산하고, 미완료 실행이 참조하는 항목은 삭제하지 않는다.
+5. `.local/http/`는 최근 완료 ISO 주차 8주 이전의 수집 응답을 자동 만료한다.
+   `uv run --locked minewiki clean-cache`로 파일과 용량을 확인하고, 해당 목록을 승인한
+   뒤 `--apply`로 정리한다. 코드가 미완료 실행을 감지하면 정리를 보류한다.
+   기존 `cache/http/`는 보존한다.
 6. `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/`는 모든 검사 완료 후 삭제해도
    되는 도구 캐시이므로 주간 작업 마지막에 정리한다.
 7. `.DS_Store`와 명백한 임시 파일은 정식 산출물이 아님을 확인한 뒤 정리한다.

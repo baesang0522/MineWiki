@@ -50,7 +50,7 @@ paths:
   runs: runs
   reports: reports
   templates: src/paper_review/rendering/templates
-  http_cache: cache/http
+  http_cache: .local/http
   document_cache: cache/documents
   analysis_cache: cache/analysis
   analysis_artifacts: analysis

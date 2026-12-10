@@ -1,6 +1,6 @@
 # Paper Review
 
-개인용 Research Radar와 Concept Wiki의 Phase 5 구현이다. 최근 완료된 ISO 주를 끝점으로
+개인용 Research Radar와 Concept Wiki다. 최근 완료된 ISO 주를 끝점으로
 하는 기본 4주 창에서 공개 논문을 수집·선정·추출하고, Codex가 작성한 근거 기반 로컬 artifact를
 검증해 다섯 편의 정적 주간 HTML과 개념 위키를 만든다. Python 실행 코드는 OpenAI API나
 로컬 LLM을 호출하지 않는다.
@@ -21,9 +21,10 @@
 
 ## 영구 데이터로 재생성
 
-깨끗한 체크아웃에서 `uv run --locked paper-review --build-from-data`를 실행하면
+깨끗한 체크아웃에서 `uv run --locked minewiki build`를 실행하면
 `data/manifest.json`의 SHA-256을 확인한 뒤 통합 홈과 검색, 주간 표지와 논문 상세,
-뉴스 및 개념 위키를 기존 URL에 생성한다. 실행에는 `data/`, 설정, 코드와 템플릿이 필요하다.
+뉴스와 `wiki/`의 개념 위키를 생성한다. 기존 `reports/` 주소를 유지하고 누락된 `knowledge/`
+HTML 주소에서 새 위치로 연결한다. 실행에는 `data/`, 설정, 코드와 템플릿이 필요하다.
 원문 캐시, 과거 HTML, 실행 기록이나 네트워크는 필요 없다.
 
 기존 주간·뉴스 발행이 끝나면 `uv run --locked paper-review --migrate-data`로 발행본을 갱신한다.
@@ -202,7 +203,7 @@ Google 공식 페이지의 정확한 날짜 → arXiv 최초 제출일 → OpenA
 
 ## HTTP 캐시와 부분 실패
 
-원본 응답은 파싱 결과와 분리해 `cache/http/<source>/<request-key>/body.*`와
+원본 응답은 파싱 결과와 분리해 `.local/http/<source>/<request-key>/body.*`와
 `metadata.json`에 저장한다. 명시적 connect/read timeout, 식별 가능한 User-Agent, 제한된
 429/5xx/timeout 재시도, UTF-8/content-type/크기 검증을 적용한다. 캐시에는 Authorization,
 쿠키, 토큰, API 키, mailto를 저장하지 않는다. 선택적 OpenAlex 값은
@@ -231,10 +232,11 @@ References와 Appendix는 삭제하지 않고 정규화된 섹션 유형으로 �
 ## 개발 검증
 
 ```bash
-uv run ruff format --check .
-uv run ruff check .
-uv run mypy
-uv run pytest
+uv run --locked ruff format --no-cache --check .
+uv run --locked ruff check --no-cache .
+uv run --locked mypy
+uv run --locked pytest
+uv run --locked minewiki build
 ```
 
 단위 테스트는 저장된 최소 JSON/HTML/XML fixture와 주입 transport만 사용한다. 실제 사이트를
@@ -243,23 +245,21 @@ uv run pytest
 개편 전후 자료의 보존 기준, 무결성 비교 명령, 복구 절차는 [Phase 0 기준선](MIGRATION_PHASE_0.md)에
 정리되어 있다.
 
-## 디렉터리
+## 디렉터리와 보존 정책
 
-- `src/paper_review/collectors/`: 소스별 수집, 파싱, arXiv/OpenAlex 보강
-- `src/paper_review/http.py`: 제한·재시도 가능한 공통 HTTP 계층
-- `cache/http/`: Git에서 제외한 원본 응답 캐시
-- `cache/documents/`: Git에서 제외한 원문, manifest, 정규화 document JSON
-- `catalog/`: 처리 항목, 개념, 관계와 향후 논문 카드 골격
-- `reports/dry-run/`, `runs/dry-run/`: 격리된 fixture 산출물
-- `reports/preview/`, `runs/preview/`: Git에서 제외한 Phase 1 실제 메타데이터 프리뷰
-- `reports/extraction/`, `runs/extraction/`: Git에서 제외한 Phase 2 추출 진단
-- `tests/fixtures/http/`: 비밀값과 불필요한 개인정보를 제거한 파서 계약 fixture
-- `analysis/<safe-id>/concept-enrichment.json`: Codex가 작성한 Phase 4 로컬 개념 artifact
-- `catalog/papers/`: 관계 후보 축소용 작은 paper card
-- `knowledge/`: file://로 탐색 가능한 개념 인덱스·상세 페이지·연구 맵
-- `runs/wiki/`: Phase 4 병합·제외·관계 수와 artifact SHA 실행 기록
-- `analysis/<safe-id>/study-guide.json`: 다섯 논문의 canonical 상세 학습 artifact
-- `reports/YYYY-Www/papers/`: 기존 URL을 유지하는 정식 상세 논문 페이지
+| 기존 위치 | 현재 사용 위치 및 보존 정책 |
+| --- | --- |
+| `index.html` | 연구 자료실과 검색을 여는 진입점 |
+| `catalog/`, `analysis/` | 발행된 카탈로그, 해설과 근거는 `data/`에서 검증하고 오프라인으로 재생성한다. 기존 경로는 주간 입력과 과거 참조를 위해 보존한다. |
+| `cache/documents/` | 영구 보존 대상이다. 확보된 발행 원문은 원본, manifest, 정규화 문서를 `data/papers/<safe-id>/document/`에 함께 보존한다. 로컬 원문은 별도로 백업한다. |
+| `knowledge/` | `minewiki build`가 생성하는 개념 위키와 연구 맵은 `wiki/`에 있다. 기존 페이지와 주소를 보존한다. |
+| `reports/`, `runs/` | 정식 보고서 URL, 실행 이력, pending과 진단 자료를 보존한다. |
+| `cache/analysis/`, `cache/http/` | 기존 파일을 보존한다. 새 HTTP 응답은 `.local/http/`에 저장한다. |
+| `src/`, `tests/`, `config/`, `prompts/`, `schemas/` | 소스, 오프라인 fixture, 설정과 주간 실행 계약을 담는다. |
+
+`uv run --locked minewiki clean-cache`는 최근 완료 ISO 8주 이전의 `.local/http/` 응답과 용량을 보여준다.
+삭제할 목록을 승인한 뒤 `--apply`를 붙여 실행한다. 미완료 주간 실행이 있으면 정리를 보류한다.
+수집기는 만료 응답을 자동으로 다시 가져온다. 원문, 해설 근거, 기존 캐시, 테스트 입력과 실행 이력은 별도 보존 대상이다.
 
 ## 뉴스 해설과 공통 개념 위키
 
@@ -286,8 +286,3 @@ Python은 검색·해설 생성 대신 경계 검증과 렌더링을 수행한�
 이 명령은 기존 분석·원문 캐시를 읽으며 분석 artifact와 카탈로그·실행 기록을 바꾸지 않는다.
 원문 및 분석 입력이 없는 과거 주차는 명시적으로 실패하며 임의 내용으로 채우지 않는다.
 휴대폰에 파일을 옮길 때 HTML뿐 아니라 연결된 CSS·위키·보고서 폴더 구조도 유지해야 한다.
-
-## 다음 단계
-
-Phase 6에서는 다음 주차의 StudyGuide artifact 작성 handshake와 논문 유형 profile을 일반화할 수
-있다. 그 밖의 후보는 Industry Radar, 학습 진도, 선택적 검색 인덱스다.

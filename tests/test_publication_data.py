@@ -100,6 +100,35 @@ def test_archive_build_ignores_unlisted_cards(
     assert Path("index.html").read_bytes() == home
 
 
+def test_default_build_uses_wiki_directory_and_preserves_old_urls(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for folder in ("data", "config", "src/paper_review/rendering/templates"):
+        shutil.copytree(folder, tmp_path / folder)
+    monkeypatch.chdir(tmp_path)
+    existing = Path("knowledge/index.html")
+    existing.parent.mkdir()
+    existing.write_text("보존할 기존 위키 페이지")
+    assert main(["build"]) == 0
+    home = BeautifulSoup(Path("index.html").read_bytes(), "html.parser")
+    assert home.select_one('nav a[href="wiki/research-map.html"]')
+    graph = json.loads(Path("wiki/graph.json").read_bytes())
+    target = next(
+        node["path"] for key, node in graph["nodes"].items() if key.startswith("concept:")
+    )
+    assert target.startswith("wiki/concepts/")
+    assert Path(target).is_file()
+    legacy = Path("knowledge/concepts") / Path(target).name
+    link = BeautifulSoup(legacy.read_bytes(), "html.parser").select_one("a[href]")
+    assert link is not None
+    assert (legacy.parent / unquote(link["href"])).resolve() == Path(target).resolve()
+    assert existing.read_text() == "보존할 기존 위키 페이지"
+    assert not Path(".local").exists()
+    before = tree_hashes(Path("wiki"))
+    assert main(["build"]) == 0
+    assert tree_hashes(Path("wiki")) == before
+
+
 @pytest.mark.parametrize("name", ["weekly-synthesis.json", "research-relations.json"])
 def test_migration_rejects_changed_weekly_input(
     legacy: Path, monkeypatch: pytest.MonkeyPatch, name: str, capsys: pytest.CaptureFixture[str]

@@ -40,7 +40,12 @@ from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer, validate_report_links
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.storage.document_store import stable_path_slug
-from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
+from paper_review.storage.json_store import (
+    StorageError,
+    atomic_write_model,
+    load_model,
+    resolve_in_workspace,
+)
 from paper_review.study_guide import StudyGuideError, validate_study_guide
 from paper_review.weekly_inputs import stage_paper_input
 from paper_review.wiki_pipeline import (
@@ -342,6 +347,34 @@ def _study_guides(
             raise WeeklyPipelineError(f"canonical study guide 검증 실패: {exc}") from exc
         guides[stable_id] = guide
     return guides
+
+
+def _discard_unreferenced_staged_snapshots(root: Path, settings: AppSettings, staged: Path) -> None:
+    """Keep staged concept versions pinned by guides or issued work."""
+    snapshots = staged / settings.paths.concepts.parent / "snapshots"
+    if not snapshots.is_dir():
+        return
+    protected: set[str] = set()
+    paths = settings.paths
+    try:
+        manifests = resolve_in_workspace(root, paths.runs / "pending").glob("*.json")
+        for path in manifests:
+            manifest = load_model(resolve_in_workspace(root, path), PendingManifest)
+            protected.update(
+                task.inputs["concept_catalog_sha256"]
+                for task in manifest.artifacts
+                if "concept_catalog_sha256" in task.inputs
+            )
+        guides = resolve_in_workspace(root, paths.analysis_artifacts).glob("*/study-guide.json")
+        for path in guides:
+            guide = load_model(resolve_in_workspace(root, path), StudyGuide)
+            protected.add(guide.concept_catalog_sha256)
+    except StorageError:
+        # Retain all candidate versions if a work record cannot be inspected.
+        return
+    for snapshot in snapshots.glob("*.json"):
+        if snapshot.stem not in protected:
+            snapshot.unlink()
 
 
 def run_weekly(
@@ -865,6 +898,8 @@ def run_weekly(
         )
         atomic_write_model(staged / run_relative, run_record)
         stage_home(root, settings, staged)
+        if archive is not None:
+            _discard_unreferenced_staged_snapshots(root, settings, staged)
         files = changed_files(root, staged)
         if archive is None:
             commit_staged(staged, root, files)

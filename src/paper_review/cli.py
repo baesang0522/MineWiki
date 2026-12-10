@@ -3,6 +3,7 @@
 import argparse
 import sys
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from paper_review.models import ExtractionRunRecord, WeeklyPipelineRun
 from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
 from paper_review.rendering.refresh import build_home, refresh_html
+from paper_review.storage.http_cache import HttpResponseCache, cache_cutoff
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.storage.publication import migrate_data, verify_data
 from paper_review.weekly_pipeline import (
@@ -65,8 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("update", "build"),
-        help="주간 작업 자동 재개 또는 영구 데이터에서 전체 빌드",
+        choices=("update", "build", "clean-cache"),
+        help="주간 작업 재개, 오프라인 빌드, 만료된 HTTP 캐시 점검",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--migrate-data", action="store_true", help="발행 자료와 근거를 data/에 보존")
@@ -100,7 +102,36 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--limit", type=positive_limit, help="선정할 논문 수")
     parser.add_argument("--resume", action="store_true", help="기존 완료 추출 기록에서 재개")
     parser.add_argument("--no-open", action="store_true", help="완료 후 브라우저를 열지 않음")
+    parser.add_argument("--apply", action="store_true", help="clean-cache에서 만료된 캐시 삭제")
     return parser
+
+
+def clean_cache(root: Path, runs_path: Path, cache_path: Path, *, apply: bool) -> None:
+    """Report expired managed HTTP entries, deferring while any weekly run is incomplete."""
+    runs = resolve_in_workspace(root, runs_path)
+    pending = resolve_in_workspace(root, runs_path / "pending")
+    if (
+        any(pending.glob("*.json"))
+        or any(
+            load_model(resolve_in_workspace(root, p), WeeklyPipelineRun).status != "succeeded"
+            for p in runs.glob("????-W??.json")
+        )
+        or any(
+            not (runs / p.name).is_file()
+            for step in ("preview", "extraction")
+            for p in resolve_in_workspace(root, runs_path / step).glob("????-W??.json")
+        )
+    ):
+        print("미완료 주간 실행이 있어 HTTP 캐시 정리를 보류했어.")
+        return
+    cache = resolve_in_workspace(root, cache_path)
+    if cache_path != Path(".local/http") or cache != root / cache_path:
+        raise StorageError("정리 대상은 심볼릭 링크가 없는 .local/http 경로여야 합니다")
+    entries = HttpResponseCache(cache).prune(cache_cutoff(datetime.now(UTC)), apply=apply)
+    for path, size in entries:
+        print(f"{path.relative_to(root)}\t{size} bytes")
+    action = "삭제" if apply else "삭제 후보"
+    print(f"HTTP 캐시 {action} {len(entries)}건, {sum(size for _, size in entries)} bytes")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -119,12 +150,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.build_wiki,
         )
     ):
-        parser.error("update/build와 개별 실행 모드는 함께 사용할 수 없습니다")
+        parser.error("명령과 개별 실행 모드는 함께 사용할 수 없습니다")
+    if args.apply and args.command != "clean-cache":
+        parser.error("--apply는 clean-cache에서만 사용할 수 있습니다")
     logger = configure_logging()
     root = Path.cwd().resolve()
 
     try:
         settings = load_settings(root / "config/settings.yaml")
+        if args.command == "clean-cache":
+            clean_cache(root, settings.paths.runs, settings.paths.http_cache, apply=args.apply)
+            return 0
         week = args.week or recent_completed_week()
         limit = args.limit or settings.default_limit
         window_weeks = args.window_weeks or settings.default_window_weeks
@@ -175,7 +211,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             return 0
         if args.build_from_data or args.command == "build":
-            count = refresh_html(root, settings, from_data=True)
+            count = refresh_html(
+                root, settings, from_data=True, canonical_wiki=args.command == "build"
+            )
             print(f"영구 데이터에서 발행 파일 {count}개를 생성했습니다.")
             return 0
         if args.refresh_html:

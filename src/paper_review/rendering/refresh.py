@@ -1,7 +1,9 @@
 """Re-render completed local reports after template updates without running analysis."""
 
 import tempfile
+from os.path import relpath
 from pathlib import Path
+from urllib.parse import quote
 
 from paper_review.config import AppSettings
 from paper_review.models import (
@@ -26,7 +28,7 @@ from paper_review.storage.publication import (
     verify_data,
 )
 from paper_review.weeks import build_week_window, parse_iso_week
-from paper_review.wiki_pipeline import commit_staged
+from paper_review.wiki_pipeline import changed_files, commit_staged
 
 
 def _archive_settings(settings: AppSettings) -> AppSettings:
@@ -54,7 +56,32 @@ def build_home(root: Path, settings: AppSettings) -> None:
         commit_staged(stage, root, [Path("index.html")])
 
 
-def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) -> int:
+def _stage_legacy_wiki_links(root: Path, stage: Path, wiki: Path) -> None:
+    """Restore missing public URLs without replacing the existing legacy pages."""
+    for source in sorted((stage / wiki).rglob("*")):
+        if not source.is_file():
+            continue
+        legacy = Path("knowledge") / source.relative_to(stage / wiki)
+        if resolve_in_workspace(root, legacy).is_file():
+            continue
+        target = stage / legacy
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if source.suffix != ".html":
+            target.write_bytes(source.read_bytes())
+            continue
+        href = quote(relpath(source, target.parent))
+        target.write_text(
+            '<!doctype html><html lang="ko"><meta charset="utf-8"><title>개념 위키</title>'
+            f'<a id="wiki" href="{href}">개념 위키 열기</a>'
+            '<script>location.replace(document.getElementById("wiki").href + location.hash)'
+            "</script>",
+            encoding="utf-8",
+        )
+
+
+def refresh_html(
+    root: Path, settings: AppSettings, *, from_data: bool = False, canonical_wiki: bool = False
+) -> int:
     """Update presentation only, preserving original artifacts, catalog and run records."""
     paper_inputs = settings.paths.analysis_artifacts
     week_inputs = paper_inputs / "weeks"
@@ -104,17 +131,28 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
                 manifest.require(snapshot)
                 source.snapshot_path = str(Path("data") / snapshot)
     linked_cards = display_cards(root, settings, cards)
+    wiki = Path("wiki" if canonical_wiki else "knowledge")
     with tempfile.TemporaryDirectory(dir=root, prefix=".html-stage-") as temp_name:
         stage = Path(temp_name)
         wiki_renderer = WikiRenderer(templates)
+        wiki_concepts = [
+            item.model_copy(
+                update={"html_path": f"wiki/{item.html_path.removeprefix('knowledge/')}"}
+            )
+            if canonical_wiki and item.html_path.startswith("knowledge/")
+            else item
+            for item in concepts.concepts
+        ]
         wiki_renderer.render(
-            stage / "knowledge",
-            concepts.concepts,
+            stage / wiki,
+            wiki_concepts,
             relations.relations,
             linked_cards,
             [],
             news=news.records,
         )
+        if canonical_wiki:
+            _stage_legacy_wiki_links(root, stage, wiki)
         for week in sorted(news_weeks):
             artifact = load_model(
                 resolve_in_workspace(root, week_inputs / week / "news.json"),
@@ -198,10 +236,11 @@ def refresh_html(root: Path, settings: AppSettings, *, from_data: bool = False) 
             stage,
             card_paths=card_paths if from_data else None,
             staged_publications_only=from_data,
+            wiki_path=wiki,
         )
         files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
         for relative in files:
             if resolve_in_workspace(root, relative) != root / relative:
                 raise ValueError(f"발행 경로에 심볼릭 링크가 있습니다: {relative}")
-        commit_staged(stage, root, files)
+        commit_staged(stage, root, changed_files(root, stage))
     return len(files)

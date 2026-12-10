@@ -36,6 +36,7 @@ def stage_home(
     *,
     card_paths: list[Path] | None = None,
     staged_publications_only: bool = False,
+    wiki_path: Path = Path("knowledge"),
 ) -> None:
     """Render index.html using staged publication files in preference to existing ones."""
     if (root / "index.html").is_symlink():
@@ -66,6 +67,8 @@ def stage_home(
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".html":
             raise StorageError(f"로컬 HTML 상세 경로가 유효하지 않습니다: {value}")
+        if relative.is_relative_to("knowledge"):
+            relative = wiki_path / relative.relative_to("knowledge")
         if not published(relative).is_file():
             return ""
         return quote(relative.as_posix()) + ("#" + quote(fragment, safe="") if fragment else "")
@@ -181,7 +184,7 @@ def stage_home(
     template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
         "home.html"
     )
-    map_path = published(Path("knowledge/research-map.html"))
+    map_path = published(wiki_path / "research-map.html")
     map_anchors = set()
     if map_path.is_file():
         page = BeautifulSoup(map_path.read_text(encoding="utf-8"), "html.parser")
