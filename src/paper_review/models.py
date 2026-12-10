@@ -939,6 +939,10 @@ class PendingManifest(StrictModel):
     artifacts: list[PendingArtifact]
     concept_candidates: dict[str, list[str]] = Field(default_factory=dict)
     paper_candidates: list[PaperRelationCandidate] = Field(default_factory=list)
+    # An empty mapping records a legacy request issued without a shortlist hash.
+    issued_relation_inputs: dict[str, str] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     api_token_usage: int = 0
 
 
@@ -965,6 +969,7 @@ class WeeklyPipelineRun(StrictModel):
     processed_count: int = Field(default=0, ge=0)
     api_token_usage: int = 0
     relation_keys: list[tuple[str, str, ResearchRelationType]] | None = None
+    legacy_relation_shortlist: bool = Field(default=False, exclude_if=lambda value: not value)
 
     def recorded_analysis_hashes(self) -> set[str]:
         """Return the analysis bundle digests recorded by its producing and consuming stages."""

@@ -812,8 +812,91 @@ def test_new_relation_pending_rejects_legacy_shortlist(
     assert _publication_files(root) == before
 
 
+@pytest.mark.parametrize("args", [_UPDATE, _RESUME], ids=["update", "legacy-cli"])
+def test_new_completed_week_rejects_stale_shortlist(tmp_path, monkeypatch, capsys, args):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    monkeypatch.chdir(root)
+    path = Path(f"analysis/weeks/{_REVIEW_WEEK}/research-relations.json")
+    path.unlink()
+    assert main(args) == 0
+    run = Path(f"runs/{_REVIEW_WEEK}.json")
+    assert json.loads(run.read_bytes())["relation_keys"] == []
+    assert main(args) == 0
+
+    _prior_card(root)
+    before = _publication_files(root)
+    prior_run = run.read_bytes()
+    prior_artifact = path.read_bytes()
+    assert main(args) == 1
+    assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
+    assert _publication_files(root) == before
+    assert run.read_bytes() == prior_run
+    assert path.read_bytes() == prior_artifact
+
+    path.unlink()
+    assert main(args) == 2
+    pending = json.loads(Path(f"runs/pending/{_REVIEW_WEEK}.json").read_bytes())
+    (candidate,) = pending["paper_candidates"]
+    assert candidate["target_id"] == "arxiv:2501.00001"
+    (task,) = pending["artifacts"]
+    assert task["inputs"]["shortlist_sha256"] != json.loads(prior_artifact)["shortlist_sha256"]
+
+
+@pytest.mark.parametrize("args", [_UPDATE, _RESUME], ids=["update", "legacy-cli"])
+def test_relation_response_leaves_only_synthesis_pending(tmp_path, monkeypatch, capsys, args):
+    root = _workspace(tmp_path / "workspace")
+    _review_news(root, empty=True)
+    _prior_card(root)
+    monkeypatch.chdir(root)
+    week = Path(f"analysis/weeks/{_REVIEW_WEEK}")
+    relation_path = week / "research-relations.json"
+    synthesis_path = week / "weekly-synthesis.json"
+    relation = json.loads(relation_path.read_bytes())
+    synthesis = json.loads(synthesis_path.read_bytes())
+    relation_path.unlink()
+    synthesis_path.unlink()
+
+    assert main(args) == 2
+    pending_path = Path(f"runs/pending/{_REVIEW_WEEK}.json")
+    issued = json.loads(pending_path.read_bytes())
+    (task,) = issued["artifacts"]
+    assert task["artifact_type"] == "research_relations"
+    relation.update(task["inputs"])
+    _write_json(relation_path, relation)
+    relation_bytes = relation_path.read_bytes()
+
+    assert main(args) == 2
+    (task,) = json.loads(pending_path.read_bytes())["artifacts"]
+    assert task["artifact_type"] == "weekly_synthesis"
+    synthesis.update(task["inputs"])
+    _write_json(synthesis_path, synthesis)
+
+    analysis_path = Path("analysis") / _REVIEW_SLUG / "section-analyses.json"
+    analysis_bytes = analysis_path.read_bytes()
+    analysis_path.unlink()
+    assert main(args) == 2
+    (task,) = json.loads(pending_path.read_bytes())["artifacts"]
+    assert task["artifact_type"] == "section_analysis"
+    analysis_path.write_bytes(analysis_bytes)
+
+    # A replacement response still has to match the issued shortlist.
+    (card_path,) = Path("catalog/papers").glob("arxiv-2501.00001-*.json")
+    card_bytes = card_path.read_bytes()
+    card_path.unlink()
+    _write_json(relation_path, {**relation, "shortlist_sha256": hashlib.sha256(b"[]").hexdigest()})
+    assert main(args) == 1
+    assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
+    card_path.write_bytes(card_bytes)
+    relation_path.write_bytes(relation_bytes)
+
+    assert main(args) == 0
+    assert relation_path.read_bytes() == relation_bytes
+    assert not pending_path.exists()
+
+
 @pytest.mark.parametrize("legacy_pending", [False, True])
-def test_legacy_relation_work_remains_readable(tmp_path, monkeypatch, legacy_pending):
+def test_legacy_relation_work_remains_readable(tmp_path, monkeypatch, capsys, legacy_pending):
     root = _workspace(tmp_path / "workspace")
     _prior_card(root)
     week = root / f"analysis/weeks/{_REVIEW_WEEK}"
@@ -838,6 +921,12 @@ def test_legacy_relation_work_remains_readable(tmp_path, monkeypatch, legacy_pen
     monkeypatch.chdir(root)
     assert main(_RESUME) == 0
     assert main(_RESUME) == 0
+    run_path = Path(f"runs/{_REVIEW_WEEK}.json")
+    assert json.loads(run_path.read_bytes())["legacy_relation_shortlist"] is True
+    path = week / "research-relations.json"
+    path.write_bytes(path.read_bytes() + b"\n")
+    assert main(_RESUME) == 1
+    assert "현재 shortlist와 일치하지 않습니다" in capsys.readouterr().err
 
 
 def test_news_concept_is_in_first_update_and_offline_cover(tmp_path, monkeypatch):
