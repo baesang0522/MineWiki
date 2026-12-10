@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from paper_review.cli import main
 from paper_review.models import ConceptsCatalog, PaperDocument, StudyGuide
 from paper_review.news_models import NewsArtifact
+from paper_review.rendering.home import HOME_SOURCE
 from paper_review.storage.json_store import load_model
 from paper_review.study_guide import validate_study_guide
 
@@ -165,7 +166,10 @@ def test_default_build_uses_wiki_directory_and_preserves_old_urls(
 
 @pytest.mark.parametrize("publication", ["news", "wiki", "weekly"])
 def test_build_home_preserves_later_publication(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, publication: str
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    publication: str,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     if publication == "news":
         from test_news import save, workspace
@@ -197,6 +201,23 @@ def test_build_home_preserves_later_publication(
     assert main(["--build-home"]) == 0
     assert index.read_bytes() == canonical_home
 
+    source = HOME_SOURCE.read_bytes()
+    preserved = Path("preserved.txt")
+    preserved.write_bytes(b"keep the original bytes\n")
+    HOME_SOURCE.unlink()
+    HOME_SOURCE.symlink_to(preserved.resolve())
+    published_dirs = ("catalog", "data", "knowledge", "reports", "wiki")
+    before = {folder: tree_hashes(Path(folder)) for folder in published_dirs}
+    status = main(args)
+    assert preserved.read_bytes() == b"keep the original bytes\n"
+    assert status == 1
+    assert f"심볼릭 링크를 사용할 수 없습니다: {HOME_SOURCE}" in capsys.readouterr().err
+    assert HOME_SOURCE.readlink() == preserved.resolve()
+    assert index.read_bytes() == canonical_home
+    assert {folder: tree_hashes(Path(folder)) for folder in published_dirs} == before
+
+    HOME_SOURCE.unlink()
+    HOME_SOURCE.write_bytes(source)
     assert main(args) == 0
     published_home = index.read_bytes()
     home = BeautifulSoup(published_home, "html.parser")

@@ -43,6 +43,13 @@ def stage_home(
     """Render index.html using staged publication files in preference to existing ones."""
     if (root / "index.html").is_symlink():
         raise StorageError("통합 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다")
+    map_staged = (stage / wiki_path / "research-map.html").is_file()
+    if map_staged:
+        output = root / HOME_SOURCE
+        if output.is_symlink() or output.parent.is_symlink():
+            raise StorageError(
+                f"발행 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다: {HOME_SOURCE}"
+            )
     paths = settings.paths
 
     def published(relative: Path) -> Path:
@@ -206,7 +213,7 @@ def stage_home(
         encoding="utf-8",
     )
     # Record the publisher's inputs in the same staged commit as the map and home.
-    if (stage / wiki_path / "research-map.html").is_file():
+    if map_staged:
         source = "archive" if staged_publications_only else "catalog"
         if wiki_path == Path("wiki"):
             source = "wiki"
