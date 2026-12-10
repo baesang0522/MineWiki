@@ -243,7 +243,8 @@ uv run --locked minewiki build
 호출하지 않는다.
 
 개편 전후 자료의 보존 기준, 무결성 비교 명령, 복구 절차는 [Phase 0 기준선](MIGRATION_PHASE_0.md)에
-정리되어 있다.
+정리되어 있다. 로컬 원문과 사용자 편집본의 영구 보존 및 복구는
+[Phase 7 보존 절차](MIGRATION_PHASE_7.md)를 따른다.
 
 ## 디렉터리와 보존 정책
 

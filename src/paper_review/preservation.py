@@ -79,11 +79,11 @@ class Snapshot(StrictModel):
     elapsed_seconds: float
 
 
-def _tracked_files(root: Path) -> set[str] | None:
+def _tracked_files(root: Path, roots: Sequence[str]) -> set[str] | None:
     if not (root / ".git").exists():
         return None
     result = subprocess.run(
-        ["git", "ls-files", "-z", "--", *ROOTS],
+        ["git", "ls-files", "-z", "--", *roots],
         cwd=root,
         capture_output=True,
         check=True,
@@ -121,27 +121,35 @@ class AnchorFinder(HTMLParser):
 class Inventory:
     """Collect file metadata and check references without reading outside the inventory."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(
+        self, root: Path, roots: Sequence[str] = ROOTS, *, excluded: str | None = None
+    ) -> None:
         self.root = root.resolve()
         self.files: dict[str, FileRecord] = {}
         self.references: dict[str, set[str]] = {}
         self.issues: list[str] = []
         self.symlinks: set[str] = set()
         self.sizes: Counter[str] = Counter()
-        tracked = _tracked_files(self.root)
-        for directory in ROOTS:
+        tracked = _tracked_files(self.root, roots)
+        for directory in roots:
             path = self.root / directory
             if any(parent.is_symlink() for parent in [path, *path.parents] if parent != self.root):
                 self.issues.append(f"symlink: {directory}")
                 self.symlinks.add(directory)
                 continue
-            if path.exists() and not path.is_dir():
+            if not path.exists():
+                continue
+            if not path.is_dir():
                 self.issues.append(f"디렉터리 필요: {directory}")
                 continue
-            for folder, dirs, names in path.walk():
+            for folder, dirs, names in path.walk(on_error=self._walk_error):
                 for name in sorted(dirs + names):
                     child = folder / name
                     key = child.relative_to(self.root).as_posix()
+                    if key == excluded:
+                        if name in dirs:
+                            dirs.remove(name)
+                        continue
                     if child.is_symlink():
                         self.issues.append(f"symlink: {key}")
                         self.symlinks.add(key)
@@ -157,8 +165,13 @@ class Inventory:
                         self.issues.append(f"일반 파일 필요: {key}")
         if tracked is not None:
             self.issues.extend(
-                f"Git 추적 파일 누락: {path}" for path in tracked - self.files.keys()
+                f"Git 추적 파일 누락: {path}"
+                for path in tracked - self.files.keys()
+                if excluded is None or not Path(path).is_relative_to(excluded)
             )
+
+    def _walk_error(self, exc: OSError) -> None:
+        self.issues.append(f"목록 조회 실패: {exc}")
 
     def file(self, owner: str, target: str, sha256: str | None = None) -> FileRecord | None:
         self.references.setdefault(owner, set()).add(target)
@@ -248,6 +261,8 @@ def _paper(
                 document.source_sha256 != manifest.source_sha256
                 or document.source != manifest.source
                 or document.source_url != manifest.source_url
+                or document.parser_name != manifest.parser_name
+                or document.parser_version != manifest.parser_version
             )
         ):
             inventory.issues.append(f"원문 provenance 불일치: {manifest_path}")
