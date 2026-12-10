@@ -8,11 +8,14 @@ from pathlib import Path
 
 import pytest
 
+from paper_review import preservation_migration
+from paper_review.config import AppSettings
 from paper_review.models import PaperCard, StudyGuide
 from paper_review.preservation import main
 from paper_review.preservation_migration import main as migrate
 from paper_review.storage.json_store import load_model
 from paper_review.study_guide import file_sha256
+from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 
 PAPER = "arxiv-2608.09888-f0c77a8a0f"
 FIXTURE = Path(__file__).parent / "fixtures/w35"
@@ -213,16 +216,37 @@ def _publication(root: Path, *, publish_documents: bool = False) -> None:
     )
 
 
+WEEK = "2026-W35"
+PENDING = f"runs/pending/{WEEK}.json"
+EXTRACTION = f"runs/extraction/{WEEK}.json"
+CHECKPOINT = ".local/jobs/legacy-preservation.json"
+
+
+def _issue_pending(root: Path) -> str:
+    extraction = json.loads((FIXTURE / EXTRACTION).read_bytes())
+    selected = extraction["successful"][1]
+    extraction.update(requested_count=1, successful=[selected])
+    _write(root, EXTRACTION, json.dumps(extraction))
+    document = selected["document_path"]
+    shutil.copytree((FIXTURE / document).parent, (root / document).parent)
+    _resume_pending(root)
+    return str(document)
+
+
+def _resume_pending(root: Path) -> None:
+    with pytest.raises(ActionRequiredError):
+        run_weekly(root, AppSettings(), WEEK, 1, 4, resume=True, no_open=True)
+
+
 def test_private_migration_is_idempotent_and_restores_without_legacy(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     _, card = _workspace(tmp_path)
     _publication(tmp_path)
     edits = "knowledge/user-edited.html"
-    pending = "runs/pending/2026-W36.json"
     raw = f"cache/documents/{PAPER}/source.md"
     _write(tmp_path, edits, "사용자 편집")
-    _write(tmp_path, pending, "미완료 작업 상태")
+    pending_document = _issue_pending(tmp_path)
     (tmp_path / "cache/http").symlink_to(tmp_path.parent, target_is_directory=True)
     destination = tmp_path / f".local/sources/{PAPER}/source.md"
     destination.parent.mkdir(parents=True)
@@ -239,7 +263,8 @@ def test_private_migration_is_idempotent_and_restores_without_legacy(
     assert plan["files"][card]["target"] == f"data/papers/{PAPER}/card.json"
     assert plan["files"][raw]["target"] == f".local/sources/{PAPER}/source.md"
     assert plan["files"][edits]["target"] == f".local/jobs/legacy/{edits}"
-    assert plan["files"][pending]["target"] == f".local/jobs/legacy/{pending}"
+    assert plan["files"][PENDING]["target"] == f".local/jobs/legacy/{PENDING}"
+    assert "cache/http" in plan["manual_retention"]
 
     assert destination.stat().st_mtime_ns == mtime
     assert migrate(["migrate"]) == 0
@@ -261,6 +286,13 @@ def test_private_migration_is_idempotent_and_restores_without_legacy(
         restored = recovery / ".local/recovery" / name
         assert file_sha256(restored) == entry["sha256"]
         assert restored.read_bytes() == (tmp_path / name).read_bytes()
+    assert migrate(["restore"]) == 0
+    assert capsys.readouterr().out == first
+    restored_root = recovery / ".local/recovery"
+    pending = json.loads((restored_root / PENDING).read_bytes())
+    assert pending["artifacts"][0]["document_path"] == pending_document
+    assert not (restored_root / pending["artifacts"][0]["artifact_path"]).exists()
+    _resume_pending(restored_root)
 
     damaged = recovery / plan["files"][raw]["target"]
     damaged.write_bytes(b"!" * damaged.stat().st_size)
@@ -345,3 +377,244 @@ def test_verify_rejects_a_backup_index_with_path_traversal(
     assert migrate(["restore"]) == 2
     assert "workspace 상대 경로" in capsys.readouterr().err
     assert not (tmp_path / ".local/recovery").exists()
+
+
+@pytest.mark.parametrize(
+    ("damage", "diagnostic"),
+    [
+        ("task_path", "대기 작업 입력"),
+        ("task_id", "대기 작업 입력"),
+        ("task_hash", "대기 작업 입력"),
+        ("missing_document", "파일 참조 누락"),
+        ("document_data", "추출 문서 불일치"),
+        ("normalized_hash", "SHA-256 불일치"),
+        ("raw_bytes", "SHA-256 불일치"),
+        ("missing_extraction", "파일 참조 누락"),
+        ("extraction_bytes", "SHA-256 불일치"),
+    ],
+)
+def test_pending_inputs_without_paper_card_block_checkpoint(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    damage: str,
+    diagnostic: str,
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    document = _issue_pending(tmp_path)
+    if damage.startswith("task_"):
+        pending = json.loads((tmp_path / PENDING).read_bytes())
+        field = {
+            "task_path": "document_path",
+            "task_id": "stable_id",
+            "task_hash": "document_sha256",
+        }
+        pending["artifacts"][0][field[damage]] = "invalid"
+        _write(tmp_path, PENDING, json.dumps(pending))
+    elif damage == "missing_document":
+        (tmp_path / document).unlink()
+    elif damage == "document_data":
+        value = json.loads((tmp_path / document).read_bytes())
+        value["title"] += " changed"
+        _write(tmp_path, document, json.dumps(value))
+    elif damage == "normalized_hash":
+        pending = json.loads((tmp_path / PENDING).read_bytes())
+        pending["artifacts"][0]["inputs"]["document_sha256"] = "invalid"
+        _write(tmp_path, PENDING, json.dumps(pending))
+    elif damage == "raw_bytes":
+        with (tmp_path / document).with_name("source.html").open("ab") as handle:
+            handle.write(b"\n")
+    elif damage == "missing_extraction":
+        (tmp_path / EXTRACTION).unlink()
+    else:
+        with (tmp_path / EXTRACTION).open("ab") as handle:
+            handle.write(b"\n")
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 1
+    assert any(diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"])
+    assert not (tmp_path / CHECKPOINT).exists()
+
+
+def test_verify_rechecks_pending_input_links_after_matching_backup_file_hashes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    _issue_pending(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    record = plan["files"][PENDING]
+    saved = tmp_path / record["target"]
+    pending = json.loads(saved.read_bytes())
+    pending["artifacts"][0]["document_path"] = "missing/document.json"
+    saved.write_text(json.dumps(pending), encoding="utf-8")
+    record.update(bytes=saved.stat().st_size, sha256=file_sha256(saved))
+    _write(tmp_path, CHECKPOINT, json.dumps(plan))
+    for mode in ("verify", "restore"):
+        assert migrate([mode]) == 2
+        assert "대기 작업 입력 불일치" in capsys.readouterr().err
+    assert not (tmp_path / ".local/recovery").exists()
+
+
+def test_actual_preservation_stage_is_git_ignored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    shutil.copyfile(Path(".gitignore"), tmp_path / ".gitignore")
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    _issue_pending(tmp_path)
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=30)
+    inspect = preservation_migration._inspect
+
+    def check_stage(
+        root: Path,
+        stage: Path,
+        archive: preservation_migration.PublicationManifest,
+        publication_sha: str,
+    ) -> preservation_migration.BackupPlan:
+        plan = inspect(root, stage, archive, publication_sha)
+        paths = [
+            str((stage / name).relative_to(root))
+            for name in (f"cache/documents/{PAPER}/source.md", PENDING)
+        ]
+        assert all((root / name).is_file() for name in paths)
+        ignored = subprocess.check_output(
+            ["git", "check-ignore", *paths], cwd=root, text=True, timeout=30
+        )
+        assert ignored.splitlines() == paths
+        return plan
+
+    monkeypatch.setattr(preservation_migration, "_inspect", check_stage)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+
+
+@pytest.mark.parametrize("missing_tracked", [False, True])
+def test_http_cache_remains_deferred_through_restore(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    missing_tracked: bool,
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    path = "cache/http/example/body.txt"
+    _write(tmp_path, path, "synthetic HTTP response")
+    if missing_tracked:
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=30)
+        subprocess.run(["git", "add", "--", path], cwd=tmp_path, check=True, timeout=30)
+        (tmp_path / path).unlink()
+    monkeypatch.chdir(tmp_path)
+    for mode in ("audit", "migrate", "verify", "restore"):
+        assert migrate([mode]) == 0
+        plan = json.loads(capsys.readouterr().out)
+        assert path not in plan["files"]
+        assert plan["manual_retention"]["cache/http"]
+        assert "수동" in plan["manual_retention"]["cache/http"]
+    if not missing_tracked:
+        assert (tmp_path / path).read_text() == "synthetic HTTP response"
+    assert not (tmp_path / ".local/recovery" / path).exists()
+
+
+def test_backup_pins_publication_even_when_public_card_is_not_recovery_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _, legacy_card = _workspace(tmp_path)
+    _publication(tmp_path)
+    archived_name = f"papers/{PAPER}/card.json"
+    manifest = json.loads((tmp_path / "data/manifest.json").read_bytes())
+    card = json.loads((tmp_path / legacy_card).read_bytes())
+
+    def publish_title(title: str) -> None:
+        card["title"] = title
+        _write(tmp_path, f"data/{archived_name}", json.dumps(card))
+        manifest["files"][archived_name] = file_sha256(tmp_path / "data" / archived_name)
+        _write(tmp_path, "data/manifest.json", json.dumps(manifest))
+
+    publish_title("First publication")
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+    entry = json.loads(capsys.readouterr().out)["files"][legacy_card]
+    assert entry["target"] == f".local/jobs/legacy/{legacy_card}"
+    assert migrate(["verify"]) == 0
+    publish_title("Second publication")
+    for mode in ("verify", "restore"):
+        assert migrate([mode]) == 2
+        assert "공개 manifest" in capsys.readouterr().err
+    assert not (tmp_path / ".local/recovery").exists()
+
+
+@pytest.mark.parametrize("during_restore", [False, True])
+def test_restore_rejects_unlisted_recovery_file_without_touching_it(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    during_restore: bool,
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+    old = ".local/recovery/catalog/papers/old.json"
+    if during_restore:
+        save = preservation_migration._save
+
+        def save_with_extra(
+            source: Path, destination: Path, record: preservation_migration.FileRecord
+        ) -> None:
+            save(source, destination, record)
+            if destination.name == f"{PAPER}.json":
+                _write(tmp_path, old, "bad card")
+
+        monkeypatch.setattr(preservation_migration, "_save", save_with_extra)
+    else:
+        _write(tmp_path, old, "bad card")
+    assert migrate(["restore"]) == 2
+    assert old in capsys.readouterr().err
+    assert (tmp_path / old).read_text() == "bad card"
+    assert (tmp_path / f".local/recovery/catalog/papers/{PAPER}.json").exists() == during_restore
+
+
+def test_migration_fills_only_missing_document_file_from_publication(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path, publish_documents=True)
+    documents = f"cache/documents/{PAPER}"
+    (tmp_path / documents / "source.md").unlink()
+    monkeypatch.chdir(tmp_path)
+    for mode in ("migrate", "verify", "restore"):
+        assert migrate([mode]) == 0
+    plan = json.loads((tmp_path / CHECKPOINT).read_bytes())
+    for name in ("manifest.json", "document.json", "source.md"):
+        archived = f"data/papers/{PAPER}/document/{name}"
+        legacy = f"{documents}/{name}"
+        assert plan["files"][legacy]["target"] == archived
+        assert file_sha256(tmp_path / ".local/recovery" / legacy) == file_sha256(
+            tmp_path / archived
+        )
+
+
+def test_dispositions_distinguish_duplicates_required_paths_and_private_edits(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    pending_document = _issue_pending(tmp_path)
+    _write(tmp_path, "knowledge/user-edited.html", "user edits")
+    duplicate = "knowledge/copy.json"
+    shutil.copyfile(tmp_path / "catalog/processed_items.json", tmp_path / duplicate)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["migrate"]) == 0
+    entries = json.loads(capsys.readouterr().out)["files"]
+    assert entries[duplicate]["disposition"] == "remove_candidate"
+    for name, reason in (
+        ("catalog/processed_items.json", "운영"),
+        ("knowledge/user-edited.html", "비공개"),
+        (PENDING, "미완료"),
+        (pending_document, "미완료"),
+    ):
+        assert entries[name]["disposition"] == "retain"
+        assert reason in entries[name]["reason"]

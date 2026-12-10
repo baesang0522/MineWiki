@@ -25,10 +25,12 @@ from paper_review.models import (
     ConceptsCatalog,
     DocumentManifest,
     EvidenceReference,
+    ExtractionRunRecord,
     PaperAnalysisContent,
     PaperCard,
     PaperCardInput,
     PaperDocument,
+    PendingManifest,
     ProcessedCatalog,
     RelationsCatalog,
     ResearchRelationsArtifact,
@@ -131,6 +133,10 @@ class Inventory:
         self.symlinks: set[str] = set()
         self.sizes: Counter[str] = Counter()
         tracked = _tracked_files(self.root, roots)
+        self.excluded_present = bool(
+            excluded is not None
+            and any(Path(path).is_relative_to(excluded) for path in tracked or ())
+        )
         for directory in roots:
             path = self.root / directory
             if any(parent.is_symlink() for parent in [path, *path.parents] if parent != self.root):
@@ -147,6 +153,7 @@ class Inventory:
                     child = folder / name
                     key = child.relative_to(self.root).as_posix()
                     if key == excluded:
+                        self.excluded_present = True
                         if name in dirs:
                             dirs.remove(name)
                         continue
@@ -211,6 +218,95 @@ class Inventory:
         return sorted(counts)
 
 
+def _document(inventory: Inventory, owner: str, stable_id: str) -> PaperDocument | None:
+    raw_directory = f"cache/documents/{stable_path_slug(stable_id)}"
+    manifest_path = f"{raw_directory}/manifest.json"
+    document_path = f"{raw_directory}/document.json"
+    inventory.file(owner, manifest_path)
+    inventory.file(owner, document_path)
+    manifest = inventory.model(manifest_path, DocumentManifest)
+    document = inventory.model(document_path, PaperDocument)
+    if manifest:
+        raw = inventory.file(
+            manifest_path,
+            f"{raw_directory}/{DocumentStore.source_filename(manifest)}",
+            manifest.source_sha256,
+        )
+        if raw and raw.bytes != manifest.source_bytes:
+            inventory.issues.append(f"원문 크기 불일치: {manifest_path}")
+        if manifest.stable_id != stable_id or (
+            document
+            and (
+                document.source_sha256 != manifest.source_sha256
+                or document.source != manifest.source
+                or document.source_url != manifest.source_url
+                or document.parser_name != manifest.parser_name
+                or document.parser_version != manifest.parser_version
+            )
+        ):
+            inventory.issues.append(f"원문 provenance 불일치: {manifest_path}")
+    if document and document.stable_id != stable_id:
+        inventory.issues.append(f"문서 ID 불일치: {document_path}")
+    return document
+
+
+def _pending_inputs(inv: Inventory, path: str) -> None:
+    week = Path(path).stem
+    pending = inv.model(path, PendingManifest)
+    if pending is None:
+        return
+    if not WEEK.fullmatch(week) or pending.reference_week != week:
+        inv.issues.append(f"대기 작업 주차 불일치: {path}")
+        return
+
+    run_path = f"runs/{week}.json"
+    run = inv.model(run_path, WeeklyPipelineRun)
+    if run_path in inv.files:
+        inv.file(path, run_path)
+    extraction_path = f"runs/extraction/{week}.json"
+    inv.file(path, extraction_path, run.extraction_sha256 if run else None)
+    extraction = inv.model(extraction_path, ExtractionRunRecord)
+    if extraction is None:
+        return
+    selected = {item.document.stable_id: item for item in extraction.successful}
+    if (
+        extraction.reference_week != week
+        or not extraction.complete
+        or len(selected) != len(extraction.successful)
+        or len(selected) != extraction.requested_count
+        or (run and (run.reference_week != week or run.selected_ids != list(selected)))
+    ):
+        inv.issues.append(f"대기 작업 추출 기록 불일치: {extraction_path}")
+    for stable_id, extracted in selected.items():
+        document_path = f"cache/documents/{stable_path_slug(stable_id)}/document.json"
+        document = _document(inv, path, stable_id)
+        if extracted.document_path != document_path or (
+            document and document != extracted.document
+        ):
+            inv.issues.append(f"추출 문서 불일치: {extraction_path} -> {document_path}")
+
+    for task in pending.artifacts:
+        if task.artifact_path in inv.files:
+            inv.file(path, task.artifact_path)
+        if (
+            task.artifact_type in {"news", "research_relations", "weekly_synthesis"}
+            and task.stable_id is None
+            and task.document_path is None
+            and task.document_sha256 is None
+        ):
+            continue
+        item = selected.get(task.stable_id or "")
+        if (
+            item is None
+            or task.document_path != item.document_path
+            or task.document_sha256 != item.document.source_sha256
+        ):
+            inv.issues.append(f"대기 작업 입력 불일치: {path} -> {task.document_path}")
+            continue
+        # Top-level document_sha256 locks the raw source. The guide also locks JSON bytes.
+        inv.file(path, item.document_path, task.inputs.get("document_sha256"))
+
+
 def _paper(
     inventory: Inventory,
     card_path: str,
@@ -222,12 +318,10 @@ def _paper(
     slug = stable_path_slug(card.stable_id)
     directory = f"analysis/{slug}"
     raw_directory = f"cache/documents/{slug}"
-    manifest_path = f"{raw_directory}/manifest.json"
     document_path = f"{raw_directory}/document.json"
     analysis_path = f"{directory}/paper-analysis.json"
 
-    inventory.file(card_path, manifest_path)
-    inventory.file(card_path, document_path)
+    document = _document(inventory, card_path, card.stable_id)
     inventory.file(card_path, analysis_path, card.source_analysis_sha256)
     if card.analysis_path and card.analysis_path != analysis_path:
         inventory.file(card_path, card.analysis_path, card.source_analysis_sha256)
@@ -244,30 +338,6 @@ def _paper(
             target = report_path
         inventory.file(card_path, target)
     inventory.ids(card_path, "concept", card.concept_ids, concept_ids)
-
-    manifest = inventory.model(manifest_path, DocumentManifest)
-    document = inventory.model(document_path, PaperDocument)
-    if manifest:
-        raw = inventory.file(
-            manifest_path,
-            f"{raw_directory}/{DocumentStore.source_filename(manifest)}",
-            manifest.source_sha256,
-        )
-        if raw and raw.bytes != manifest.source_bytes:
-            inventory.issues.append(f"원문 크기 불일치: {manifest_path}")
-        if manifest.stable_id != card.stable_id or (
-            document
-            and (
-                document.source_sha256 != manifest.source_sha256
-                or document.source != manifest.source
-                or document.source_url != manifest.source_url
-                or document.parser_name != manifest.parser_name
-                or document.parser_version != manifest.parser_version
-            )
-        ):
-            inventory.issues.append(f"원문 provenance 불일치: {manifest_path}")
-    if document and document.stable_id != card.stable_id:
-        inventory.issues.append(f"문서 ID 불일치: {document_path}")
 
     analysis = inventory.model(analysis_path, PaperAnalysisContent)
     if analysis and document:
@@ -382,6 +452,9 @@ def scan(root: Path) -> Snapshot:
     started = perf_counter()
     inv = Inventory(root)
     filenames = sorted(inv.files)
+    for path in filenames:
+        if Path(path).full_match("runs/pending/*.json"):
+            _pending_inputs(inv, path)
     for path in ("catalog/processed_items.json", "catalog/concepts.json", "catalog/relations.json"):
         inv.file("catalog", path)
     processed = inv.model("catalog/processed_items.json", ProcessedCatalog) or ProcessedCatalog()

@@ -12,6 +12,7 @@ from typing import Literal
 
 from pydantic import ValidationError
 
+from paper_review.config import PathSettings
 from paper_review.models import ConceptsCatalog, DocumentManifest, PaperCard, StrictModel
 from paper_review.news_models import NewsCatalog
 from paper_review.preservation import FileRecord, Inventory, scan
@@ -21,7 +22,7 @@ from paper_review.storage.publication import PublicationManifest, verify_data
 from paper_review.study_guide import file_sha256
 
 LEGACY = ("analysis", "catalog", "cache", "knowledge", "reports", "runs")
-DISPOSABLE = Path("cache/http")
+HTTP_CACHE = Path("cache/http")
 DOCUMENTS = Path("cache/documents")
 SOURCES = Path(".local/sources")
 JOBS = Path(".local/jobs/legacy")
@@ -31,11 +32,15 @@ RECOVERY = Path(".local/recovery")
 
 class BackupFile(FileRecord):
     target: str
+    disposition: Literal["retain", "remove_candidate"]
+    reason: str
 
 
 class BackupPlan(StrictModel):
-    version: Literal[1] = 1
+    version: Literal[2] = 2
+    publication_manifest_sha256: str
     files: dict[str, BackupFile]
+    manual_retention: dict[str, str]
     identifiers: dict[str, list[str]]
     references: dict[str, list[str]]
     unpublished_documents: list[str]
@@ -85,14 +90,16 @@ def _document_files(root: Path, manifest_path: Path) -> tuple[str, ...]:
     return ("manifest.json", "document.json", DocumentStore.source_filename(manifest))
 
 
-def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPlan:
-    inventory = Inventory(root, LEGACY, excluded=str(DISPOSABLE))
+def _inspect(
+    root: Path, stage: Path, archive: PublicationManifest, publication_sha: str
+) -> BackupPlan:
+    inventory = Inventory(root, LEGACY, excluded=str(HTTP_CACHE))
     files = inventory.files
     by_digest: dict[str, Path] = {}
     for name, digest in sorted(archive.files.items()):
         by_digest.setdefault(digest, Path("data") / name)
 
-    plan_files: dict[str, BackupFile] = {}
+    targets: dict[str, tuple[FileRecord, Path]] = {}
     for name, record in sorted(files.items()):
         legacy = Path(name)
         if legacy.is_relative_to(DOCUMENTS):
@@ -106,7 +113,7 @@ def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPla
         else:
             public = by_digest.get(record.sha256)
         target = public or _private_target(legacy)
-        plan_files[name] = BackupFile(**record.model_dump(), target=str(target))
+        targets[name] = (record, target)
 
     cards: dict[str, str] = {}
     for card_path in archive.card_paths():
@@ -120,7 +127,6 @@ def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPla
         for stable_id in set(archive.unavailable_documents) - cards.keys()
     )
 
-    # A published copy may supply a complete set when the legacy directory has no files.
     for stable_id, slug in sorted(cards.items()):
         public_dir = Path("papers") / slug / "document"
         if str(public_dir / "manifest.json") not in archive.files:
@@ -129,7 +135,6 @@ def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPla
             continue
         public_manifest = Path("data") / public_dir / "manifest.json"
         legacy_dir = DOCUMENTS / slug
-        has_legacy = any(Path(name).parent == legacy_dir for name in files)
         if stable_id in archive.unavailable_documents:
             inventory.issues.append(f"공개 manifest의 원문 상태 불일치: {stable_id}")
         for filename in _document_files(root, public_manifest):
@@ -138,22 +143,24 @@ def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPla
             public_path = Path("data") / public_dir / filename
             if public_digest is None:
                 inventory.issues.append(f"공개 manifest에 원문 파일 누락: {public_path}")
-            elif has_legacy:
-                if (legacy_record := files.get(name)) and legacy_record.sha256 != public_digest:
+            elif legacy_record := files.get(name):
+                if legacy_record.sha256 != public_digest:
                     inventory.issues.append(f"공개 원문과 로컬 원문 충돌: {name}")
             else:
-                plan_files[name] = BackupFile(
-                    sha256=public_digest,
-                    bytes=_path(root, public_path).stat().st_size,
-                    git_tracked=None,
-                    target=str(public_path),
+                targets[name] = (
+                    FileRecord(
+                        sha256=public_digest,
+                        bytes=_path(root, public_path).stat().st_size,
+                        git_tracked=None,
+                    ),
+                    public_path,
                 )
 
-    for name, entry in sorted(plan_files.items()):
-        _materialize(root, stage, name, Path(name if name in files else entry.target), entry)
-        destination = _path(root, Path(entry.target))
+    for name, (entry, target) in sorted(targets.items()):
+        _materialize(root, stage, name, Path(name) if name in files else target, entry)
+        destination = _path(root, target)
         if destination.exists() and not _matches(destination, entry):
-            inventory.issues.append(f"보존 대상 충돌: {entry.target}")
+            inventory.issues.append(f"보존 대상 충돌: {target}")
 
     snapshot = scan(stage)
     expected = {
@@ -188,16 +195,59 @@ def _inspect(root: Path, stage: Path, archive: PublicationManifest) -> BackupPla
         except StorageError:
             unavailable.append(stable_id)
             continue
-        if any(str(directory / name) not in plan_files for name in filenames):
+        if any(str(directory / name) not in targets for name in filenames):
             unavailable.append(stable_id)
 
+    issues = sorted(set(inventory.issues + snapshot.issues))
+    referenced = {target for links in snapshot.references.values() for target in links}
+    pending = {
+        target
+        for owner, links in snapshot.references.items()
+        if Path(owner).full_match("runs/pending/*.json")
+        for target in [owner, *links]
+    }
+    pending.update(
+        target for name in tuple(pending) for target in snapshot.references.get(name, [])
+    )
+    operational = {
+        *PathSettings().model_dump().values(),
+        Path("catalog/news.json"),
+        Path("knowledge/assets"),
+        Path("knowledge/index.html"),
+        Path("knowledge/research-map.html"),
+    }
+    plan_files: dict[str, BackupFile] = {}
+    for name, (record, target) in sorted(targets.items()):
+        disposition: Literal["retain", "remove_candidate"] = "retain"
+        if name in pending or Path(name).is_relative_to("runs/pending"):
+            reason = "미완료 작업 재개에 필요한 자료"
+        elif name not in files:
+            reason = "로컬 사본이 없어 검증된 공개본에서 복구"
+        elif name in referenced or any(Path(name).is_relative_to(path) for path in operational):
+            reason = "현재 운영 경로 또는 기존 자료에서 참조"
+        elif not target.is_relative_to("data"):
+            reason = "고유 자료로 비공개 백업 및 복구 확인 필요"
+        elif issues or unavailable:
+            reason = "보존 목록의 무결성 확인 대기"
+        else:
+            disposition = "remove_candidate"
+            reason = "동일한 공개 사본이 있고 기본 운영 경로와 자료에서 참조하지 않음"
+        plan_files[name] = BackupFile(
+            **record.model_dump(), target=str(target), disposition=disposition, reason=reason
+        )
     return BackupPlan(
-        files=dict(sorted(plan_files.items())),
+        publication_manifest_sha256=publication_sha,
+        files=plan_files,
+        manual_retention=(
+            {str(HTTP_CACHE): "원래 경로에 유지하고 별도 백업 및 복구를 수동 확인"}
+            if inventory.excluded_present
+            else {}
+        ),
         identifiers=snapshot.identifiers,
         references=snapshot.references,
         unpublished_documents=sorted(archive.unavailable_documents),
         unavailable_documents=unavailable,
-        issues=sorted(set(inventory.issues + snapshot.issues)),
+        issues=issues,
     )
 
 
@@ -222,15 +272,19 @@ def _save(source: Path, destination: Path, record: FileRecord) -> None:
                 raise StorageError(f"보존 대상 충돌: {destination}") from None
 
 
-def _verify(root: Path, stage: Path, archive: PublicationManifest, plan: BackupPlan) -> None:
+def _verify(
+    root: Path, stage: Path, archive: PublicationManifest, plan: BackupPlan, publication_sha: str
+) -> None:
     if plan.issues or plan.unavailable_documents:
         raise StorageError("완료되지 않은 보존 목록입니다")
+    if plan.publication_manifest_sha256 != publication_sha:
+        raise StorageError("백업 시점과 공개 manifest SHA-256이 다릅니다: data/manifest.json")
     for name, record in plan.files.items():
         legacy, target = Path(name), Path(record.target)
         if (
             len(legacy.parts) < 2
             or legacy.parts[0] not in LEGACY
-            or legacy.is_relative_to(DISPOSABLE)
+            or legacy.is_relative_to(HTTP_CACHE)
             or name != str(legacy)
             or record.target != str(target)
         ):
@@ -251,24 +305,57 @@ def _verify(root: Path, stage: Path, archive: PublicationManifest, plan: BackupP
         raise StorageError(
             "복구본의 식별자 또는 참조 관계가 다릅니다: " + ", ".join(snapshot.issues)
         )
+    if file_sha256(_path(root, Path("data/manifest.json"))) != publication_sha:
+        raise StorageError("검증 중 공개 manifest가 변경됐습니다: data/manifest.json")
+
+
+def _check_recovery(root: Path, files: dict[str, BackupFile], *, allow_missing: bool) -> None:
+    recovery = _path(root, RECOVERY)
+    directories = {parent for name in files for parent in Path(name).parents}
+    remaining = set(files)
+
+    def walk_error(exc: OSError) -> None:
+        raise exc
+
+    if recovery.exists():
+        if not recovery.is_dir():
+            raise StorageError(f"복구 경로 충돌: {RECOVERY}")
+        for folder, dirs, names in recovery.walk(on_error=walk_error):
+            for child in sorted(dirs + names):
+                relative = (folder / child).relative_to(recovery)
+                path = _path(root, RECOVERY / relative)
+                if child in dirs and relative in directories:
+                    continue
+                name = str(relative)
+                if name not in files or not _matches(path, files[name]):
+                    raise StorageError(f"복구 경로 충돌: {RECOVERY / relative}")
+                remaining.remove(name)
+    if remaining and not allow_missing:
+        raise StorageError(f"실제 복구 파일 누락: {RECOVERY / min(remaining)}")
 
 
 def run(root: Path, mode: str) -> BackupPlan:
     """Inspect or preserve legacy data, or verify and restore it using only the archive."""
     root = root.resolve()
+    manifest_path = _path(root, Path("data/manifest.json"))
+    publication_sha = file_sha256(manifest_path)
     archive = verify_data(root)
+    if file_sha256(manifest_path) != publication_sha:
+        raise StorageError("검증 중 공개 manifest가 변경됐습니다: data/manifest.json")
     index = _path(root, INDEX)
     with tempfile.TemporaryDirectory(dir=root, prefix=".preservation-") as temp:
         stage = Path(temp)
         if mode in {"verify", "restore"}:
             plan = load_model(index, BackupPlan)
-            _verify(root, stage, archive, plan)
+            _verify(root, stage, archive, plan, publication_sha)
             if mode == "restore":
+                _check_recovery(root, plan.files, allow_missing=True)
                 for name, entry in plan.files.items():
                     _save(stage / name, _path(root, RECOVERY / name), entry)
+                _check_recovery(root, plan.files, allow_missing=False)
             return plan
 
-        plan = _inspect(root, stage, archive)
+        plan = _inspect(root, stage, archive, publication_sha)
         if mode == "audit" or plan.issues or plan.unavailable_documents:
             return plan
         if index.exists() and load_model(index, BackupPlan) != plan:
@@ -277,7 +364,7 @@ def run(root: Path, mode: str) -> BackupPlan:
             if not Path(entry.target).is_relative_to("data"):
                 _save(stage / name, _path(root, Path(entry.target)), entry)
         with tempfile.TemporaryDirectory(dir=stage) as recovery:
-            _verify(root, Path(recovery), archive, plan)
+            _verify(root, Path(recovery), archive, plan, publication_sha)
         entry_path = stage / "backup-plan.json"
         entry_path.write_text(plan.model_dump_json(indent=2) + "\n", encoding="utf-8")
         record = FileRecord(
