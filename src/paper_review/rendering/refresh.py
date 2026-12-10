@@ -5,6 +5,8 @@ from os.path import relpath
 from pathlib import Path
 from urllib.parse import quote
 
+from bs4 import BeautifulSoup
+
 from paper_review.config import AppSettings
 from paper_review.models import (
     ConceptsCatalog,
@@ -46,11 +48,23 @@ def _archive_settings(settings: AppSettings) -> AppSettings:
 
 def build_home(root: Path, settings: AppSettings) -> None:
     """Rebuild only the offline home without requiring original analysis artifacts."""
-    canonical = resolve_in_workspace(root, Path("wiki/research-map.html")).is_file()
-    wiki = Path("wiki" if canonical else "knowledge")
+    wiki = Path("knowledge")
+    if resolve_in_workspace(root, Path("wiki/research-map.html")).is_file():
+        home = root / "index.html"
+        legacy_map = resolve_in_workspace(root, wiki / "research-map.html")
+        # Each publisher commits the home alongside the map it used.
+        if not (
+            legacy_map.is_file()
+            and not home.is_symlink()
+            and home.is_file()
+            and BeautifulSoup(home.read_bytes(), "html.parser").select_one(
+                'nav a[href="knowledge/research-map.html"]'
+            )
+        ):
+            wiki = Path("wiki")
     card_paths = None
     if (
-        canonical and resolve_in_workspace(root, Path("data/manifest.json")).is_file()
+        wiki == Path("wiki") and resolve_in_workspace(root, Path("data/manifest.json")).is_file()
     ) or not resolve_in_workspace(root, settings.paths.concepts).exists():
         card_paths = verify_data(root).card_paths()
         settings = _archive_settings(settings)

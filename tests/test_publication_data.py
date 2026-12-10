@@ -3,6 +3,7 @@
 import hashlib
 import json
 import shutil
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -11,6 +12,7 @@ from bs4 import BeautifulSoup
 
 from paper_review.cli import main
 from paper_review.models import ConceptsCatalog, PaperDocument, StudyGuide
+from paper_review.news_models import NewsArtifact
 from paper_review.storage.json_store import load_model
 from paper_review.study_guide import validate_study_guide
 
@@ -142,9 +144,80 @@ def test_default_build_uses_wiki_directory_and_preserves_old_urls(
     Path("catalog/concepts.json").write_text('{"concepts": []}')
     assert main(["--build-home"]) == 0
     assert Path("index.html").read_bytes() == rebuilt_html
+    Path("index.html").unlink()
+    assert main(["--build-home"]) == 0
+    assert Path("index.html").read_bytes() == rebuilt_html
     before = tree_hashes(Path("wiki"))
     assert main(["build"]) == 0
     assert tree_hashes(Path("wiki")) == before
+
+
+@pytest.mark.parametrize("publication", ["news", "wiki", "weekly"])
+def test_build_home_preserves_later_publication(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, publication: str
+) -> None:
+    if publication == "news":
+        from test_news import save, workspace
+
+        artifact = NewsArtifact.model_validate(workspace(tmp_path))
+        artifact.reference_week = "2026-W50"
+        artifact.items[0].published_date = date(2026, 12, 8)
+        save(tmp_path, artifact.model_dump(mode="json"))
+        for folder in ("catalog", "config"):
+            shutil.copytree(folder, tmp_path / folder, dirs_exist_ok=True)
+        args = ["--build-news", "--week", "2026-W50"]
+    elif publication == "wiki":
+        from test_wiki import _workspace
+
+        _workspace(tmp_path)
+        args = ["--build-wiki", "2608.16157", "--week", "2026-W35"]
+    else:
+        from test_weekly import _RESUME, _review_news, _workspace
+
+        tmp_path = _workspace(tmp_path / "workspace")
+        _review_news(tmp_path)
+        args = _RESUME
+
+    shutil.copytree("data", tmp_path / "data")
+    monkeypatch.chdir(tmp_path)
+    index = Path("index.html")
+    assert main(["build"]) == 0
+    canonical_home = index.read_bytes()
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == canonical_home
+
+    assert main(args) == 0
+    published_home = index.read_bytes()
+    home = BeautifulSoup(published_home, "html.parser")
+    expected_concept = "semantic-aware-state-caching" if publication == "wiki" else "typed-decision"
+    assert home.select_one(f'#results a[href="knowledge/concepts/{expected_concept}.html"]')
+    assert home.select_one(f'#results .map-link[href$="node-concept%3A{expected_concept}"]')
+    if publication != "wiki":
+        news = next(
+            a
+            for a in home.select('#results [data-kind="뉴스"] a:not(.map-link)')
+            if a.get_text() == "Example <script>alert(1)</script>"
+        )
+        assert news.parent.select_one(".map-link")
+    links = {unquote(str(a["href"])) for a in home.select("#results a[href]")}
+    anchors = {}
+    for href in links:
+        relative, _, anchor = href.partition("#")
+        target = Path(relative)
+        assert target.is_file()
+        if anchor:
+            if target not in anchors:
+                page = BeautifulSoup(target.read_bytes(), "html.parser")
+                anchors[target] = {node["id"] for node in page.select("[id]")}
+            assert anchor in anchors[target]
+
+    assert main(["--build-home"]) == 0
+    assert index.read_bytes() == published_home
+    assert main(["build"]) == 0
+    assert main(["--build-home"]) == 0
+    home = BeautifulSoup(index.read_bytes(), "html.parser")
+    assert home.select_one('nav a[href="wiki/research-map.html"]')
+    assert not home.select('#results .map-link[href^="knowledge/"]')
 
 
 @pytest.mark.parametrize("name", ["weekly-synthesis.json", "research-relations.json"])
