@@ -532,20 +532,52 @@ def test_pending_guide_requires_the_analysis_used_on_resume(
         assert (recovery / PENDING).read_bytes() == pending
 
 
+def _advance_pending_past_guide(root: Path, stage: str) -> None:
+    manifest = json.loads((root / PENDING).read_bytes())
+    (task,) = manifest["artifacts"]
+    guide = Path(task["artifact_path"])
+    shutil.copyfile(Path.cwd() / guide, root / guide)
+    # Keep a relation response pending even when this fixture has no relation candidates.
+    manifest["issued_relation_inputs"] = {}
+    _write(root, PENDING, json.dumps(manifest))
+    _resume_pending(root)
+    (relation,) = json.loads((root / PENDING).read_bytes())["artifacts"]
+    assert relation["artifact_type"] == "research_relations"
+    if stage == "weekly_synthesis":
+        _write(
+            root,
+            relation["artifact_path"],
+            json.dumps(
+                {
+                    "schema_version": relation["schema_version"],
+                    "reference_week": WEEK,
+                    "shortlist_sha256": relation["inputs"]["shortlist_sha256"],
+                }
+            ),
+        )
+        _resume_pending(root)
+    (pending,) = json.loads((root / PENDING).read_bytes())["artifacts"]
+    assert pending["artifact_type"] == stage
+
+
 @pytest.mark.parametrize("bundled", [False, True], ids=["individual", "bundle"])
 @pytest.mark.parametrize("existing_backup", [False, True], ids=["new", "existing"])
 @pytest.mark.parametrize("damage", ["section_order", "excerpt"])
-def test_pending_guide_rechecks_card_evidence_used_on_resume(
+@pytest.mark.parametrize("stage", ["study_guide", "research_relations", "weekly_synthesis"])
+def test_pending_rechecks_card_evidence_used_on_resume(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
     bundled: bool,
     existing_backup: bool,
     damage: str,
+    stage: str,
 ) -> None:
     _workspace(tmp_path)
     _publication(tmp_path)
     artifact = _issue_pending_guide(tmp_path, bundled=bundled)
+    if stage != "study_guide":
+        _advance_pending_past_guide(tmp_path, stage)
     card_path = artifact if bundled else artifact.with_name("paper-card-input.json")
     monkeypatch.chdir(tmp_path)
     if existing_backup:

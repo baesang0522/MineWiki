@@ -263,8 +263,8 @@ def _document(inventory: Inventory, owner: str, stable_id: str) -> PaperDocument
     return document
 
 
-def _pending_guide_analysis(
-    inv: Inventory, owner: str, document: PaperDocument, digest: str
+def _pending_analysis(
+    inv: Inventory, owner: str, document: PaperDocument, digest: str | None = None
 ) -> list[str]:
     slug = stable_path_slug(document.stable_id)
     directory = f"analysis/{slug}"
@@ -275,15 +275,17 @@ def _pending_guide_analysis(
     paths = [analysis_path, sections_path, card_path, concept_path]
     # Resume selects the individual artifacts if even one exists, ahead of a weekly bundle.
     if any(target in inv.files for target in paths):
-        for target in paths:
-            inv.check_file(owner, target, digest if target == analysis_path else None)
+        analysis_record = inv.check_file(owner, analysis_path, digest)
+        for target in paths[1:]:
+            inv.check_file(owner, target)
         analysis = inv.model(analysis_path, PaperAnalysisContent)
         sections = inv.model(sections_path, SectionAnalysisCollection)
         card_input = inv.model(card_path, PaperCardInput)
         enrichment = inv.model(concept_path, ConceptEnrichmentArtifact)
         for target, artifact in ((card_path, card_input), (concept_path, enrichment)):
             if artifact and (
-                artifact.stable_id != document.stable_id or artifact.analysis_sha256 != digest
+                artifact.stable_id != document.stable_id
+                or (analysis_record and artifact.analysis_sha256 != analysis_record.sha256)
             ):
                 inv.issues.append(f"대기 작업 분석 ID 또는 SHA-256 불일치: {target}")
         if analysis is None or sections is None or card_input is None or enrichment is None:
@@ -301,7 +303,7 @@ def _pending_guide_analysis(
         if paper.stable_id != document.stable_id or paper.document_sha256 != document.source_sha256:
             inv.issues.append(f"주간 논문 입력과 원문 ID 또는 SHA 불일치: {bundle}")
         analysis = projected_analysis(paper)
-        if hashlib.sha256(model_file_bytes(analysis)).hexdigest() != digest:
+        if digest is not None and hashlib.sha256(model_file_bytes(analysis)).hexdigest() != digest:
             inv.issues.append(f"대기 작업 분석 SHA-256 불일치: {owner} -> {bundle}")
         sections, card, concepts = paper.sections, paper.card, paper.concepts
         source = bundle
@@ -347,6 +349,8 @@ def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> Non
         ):
             inv.issues.append(f"추출 문서 불일치: {extraction_path} -> {document_path}")
 
+    checked_guides: set[str] = set()
+    needs_all_analysis = False
     for task in pending.artifacts:
         if task.artifact_path in inv.files:
             inv.file(path, task.artifact_path)
@@ -356,6 +360,7 @@ def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> Non
             and task.document_path is None
             and task.document_sha256 is None
         ):
+            needs_all_analysis |= task.artifact_type != "news"
             continue
         item = selected.get(task.stable_id or "")
         if (
@@ -369,10 +374,15 @@ def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> Non
         inv.file(path, item.document_path, task.inputs.get("document_sha256"))
         if task.artifact_type == "study_guide":
             analysis_inputs.update(
-                _pending_guide_analysis(
-                    inv, path, item.document, task.inputs.get("analysis_sha256", "")
-                )
+                _pending_analysis(inv, path, item.document, task.inputs.get("analysis_sha256", ""))
             )
+            checked_guides.add(item.document.stable_id)
+
+    # Resuming either late artifact rebuilds cards for every selected paper.
+    if needs_all_analysis:
+        for stable_id, item in selected.items():
+            if stable_id not in checked_guides:
+                analysis_inputs.update(_pending_analysis(inv, path, item.document))
 
 
 def _paper(
