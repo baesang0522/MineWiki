@@ -360,7 +360,7 @@ def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> Non
             and task.document_path is None
             and task.document_sha256 is None
         ):
-            needs_all_analysis |= task.artifact_type != "news"
+            needs_all_analysis = True
             continue
         item = selected.get(task.stable_id or "")
         if (
@@ -373,12 +373,13 @@ def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> Non
         # Top-level document_sha256 locks the raw source. The guide also locks JSON bytes.
         inv.file(path, item.document_path, task.inputs.get("document_sha256"))
         if task.artifact_type == "study_guide":
+            needs_all_analysis = True
             analysis_inputs.update(
                 _pending_analysis(inv, path, item.document, task.inputs.get("analysis_sha256", ""))
             )
             checked_guides.add(item.document.stable_id)
 
-    # Resuming either late artifact rebuilds cards for every selected paper.
+    # Every task issued after card preparation resumes by rebuilding all selected cards.
     if needs_all_analysis:
         for stable_id, item in selected.items():
             if stable_id not in checked_guides:

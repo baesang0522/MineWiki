@@ -224,20 +224,30 @@ EXTRACTION = f"runs/extraction/{WEEK}.json"
 CHECKPOINT = ".local/jobs/legacy-preservation.json"
 
 
-def _issue_pending(root: Path) -> str:
+def _issue_pending(root: Path, indices: tuple[int, ...] = (1,)) -> str:
     extraction = json.loads((FIXTURE / EXTRACTION).read_bytes())
-    selected = extraction["successful"][1]
-    extraction.update(requested_count=1, successful=[selected])
+    selected = [extraction["successful"][index] for index in indices]
+    extraction.update(requested_count=len(selected), successful=selected)
     _write(root, EXTRACTION, json.dumps(extraction))
-    document = selected["document_path"]
-    shutil.copytree((FIXTURE / document).parent, (root / document).parent)
-    _resume_pending(root)
-    return str(document)
+    for item in selected:
+        document = item["document_path"]
+        shutil.copytree((FIXTURE / document).parent, (root / document).parent)
+    _resume_pending(root, limit=len(selected))
+    return str(selected[0]["document_path"])
 
 
-def _resume_pending(root: Path) -> None:
+def _resume_pending(root: Path, *, limit: int = 1, with_news: bool = False) -> None:
     with pytest.raises(ActionRequiredError):
-        run_weekly(root, AppSettings(), WEEK, 1, 4, resume=True, no_open=True)
+        run_weekly(
+            root,
+            AppSettings(),
+            WEEK,
+            limit,
+            4,
+            resume=True,
+            no_open=True,
+            archive=(lambda: None) if with_news else None,
+        )
 
 
 def test_private_migration_is_idempotent_and_restores_without_legacy(
@@ -537,6 +547,11 @@ def _advance_pending_past_guide(root: Path, stage: str) -> None:
     (task,) = manifest["artifacts"]
     guide = Path(task["artifact_path"])
     shutil.copyfile(Path.cwd() / guide, root / guide)
+    if stage == "news":
+        _resume_pending(root, with_news=True)
+        (news,) = json.loads((root / PENDING).read_bytes())["artifacts"]
+        assert news["artifact_type"] == stage
+        return
     # Keep a relation response pending even when this fixture has no relation candidates.
     manifest["issued_relation_inputs"] = {}
     _write(root, PENDING, json.dumps(manifest))
@@ -563,7 +578,7 @@ def _advance_pending_past_guide(root: Path, stage: str) -> None:
 @pytest.mark.parametrize("bundled", [False, True], ids=["individual", "bundle"])
 @pytest.mark.parametrize("existing_backup", [False, True], ids=["new", "existing"])
 @pytest.mark.parametrize("damage", ["section_order", "excerpt"])
-@pytest.mark.parametrize("stage", ["study_guide", "research_relations", "weekly_synthesis"])
+@pytest.mark.parametrize("stage", ["study_guide", "research_relations", "weekly_synthesis", "news"])
 def test_pending_rechecks_card_evidence_used_on_resume(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -607,13 +622,54 @@ def test_pending_rechecks_card_evidence_used_on_resume(
         assert not (tmp_path / ".local/recovery").exists()
     else:
         with pytest.raises(WikiPipelineError, match=diagnostic):
-            run_weekly(tmp_path, AppSettings(), WEEK, 1, 4, resume=True, no_open=True)
+            run_weekly(
+                tmp_path,
+                AppSettings(),
+                WEEK,
+                1,
+                4,
+                resume=True,
+                no_open=True,
+                archive=(lambda: None) if stage == "news" else None,
+            )
         for mode in ("audit", "migrate"):
             assert migrate([mode]) == 1
             assert any(
                 diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"]
             )
         assert not (tmp_path / CHECKPOINT).exists()
+
+
+def test_pending_guide_rechecks_card_of_paper_with_completed_guide(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    _issue_pending(tmp_path, (1, 2))
+    tasks = json.loads((tmp_path / PENDING).read_bytes())["artifacts"]
+    first, second = [Path(task["document_path"]).parent.name for task in tasks]
+    for slug in (first, second):
+        directory = Path("analysis") / slug
+        shutil.copytree(
+            directory,
+            tmp_path / directory,
+            ignore=shutil.ignore_patterns("study-guide.json") if slug == second else None,
+        )
+    _resume_pending(tmp_path, limit=2)
+    (pending,) = json.loads((tmp_path / PENDING).read_bytes())["artifacts"]
+    assert pending["artifact_type"] == "study_guide"
+    assert Path(pending["document_path"]).parent.name == second
+
+    card = tmp_path / "analysis" / first / "paper-card-input.json"
+    value = json.loads(card.read_bytes())
+    value["problem"]["evidence"][0]["section_order"] = 999999
+    card.write_text(json.dumps(value), encoding="utf-8")
+    diagnostic = "존재하지 않는 section_order=999999"
+    with pytest.raises(WikiPipelineError, match=diagnostic):
+        run_weekly(tmp_path, AppSettings(), WEEK, 2, 4, resume=True, no_open=True)
+    monkeypatch.chdir(tmp_path)
+    assert migrate(["audit"]) == 1
+    assert any(diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"])
 
 
 def test_verify_rechecks_issued_guide_hash_in_an_existing_backup(
