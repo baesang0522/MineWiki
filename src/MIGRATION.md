@@ -1,5 +1,7 @@
 # MineWiki 레거시 자료 보존 및 복구
 
+이 절차는 자료 소유자가 **기존 체크아웃을 업데이트하기 전에** 수행한다. 작업을 멈추고 Git 추적 파일의 수정본과 Git 제외 자료를 포함한 비공개 백업을 만든다. 이미 업데이트했다면 백업 당시 코드와 자료를 격리한 복사본에서 진행한다.
+
 공개 기준 커밋 `94277ee`에서 논문 78편, 개념 94개, 뉴스 10건, 정식 주간 보고서 12개를 확인했다.
 `analysis/` 465개, `catalog/` 134개, `runs/` 9개는 `data/`의 manifest에 있는 파일과
 SHA-256이 같았다. 공개 보존본에서 원문·manifest·정규화 문서 세트 5편을 확보했고,
@@ -61,4 +63,31 @@ uv run --locked python -m paper_review.preservation_migration verify
 검사된 자료에서 참조하지 않는 기존 파일이다. `retain`의 `reason`에는 미완료 작업, 운영 참조,
 비공개 백업 필요 등 보류 근거가 나온다. 운영 경로를 별도로 설정했다면 해당 참조도 확인한다.
 `manual_retention`에 남은 경로의 보존은 자동 검증 범위 밖이다. 실제 경로 전환과 폐기는
-후속 Phase에서 수행한다.
+아래 확인을 마친 뒤 소유자가 승인한 경로에서만 수행한다.
+
+## 전환 전후 대조
+
+이전 레이아웃에서 아래 명령으로 파일의 크기·SHA-256, 논문·개념·뉴스·주차 ID와 참조를 기록한다.
+기준 목록을 비공개 백업에 보관하고, 같은 시점의 복원본 루트에서 두 번째 명령을 실행한다.
+
+```bash
+uv run --locked python -m paper_review.preservation scan > /path/to/private/baseline.json
+uv run --locked python -m paper_review.preservation compare < /path/to/private/baseline.json
+```
+
+누락·변경·새 오류와 기존 오류 중 근거 누락을 확인한다. 공개 기준선은 논문 78편, 개념 94개,
+뉴스 10건, 주간 보고서 12개다. 기준 커밋 `d704256f24880b63096d0255fd060cc50ce1ab91`의
+추적본은 `git archive <커밋> -- <기존 경로>`로 꺼낼 수 있다. 로컬 수정본과 미추적 파일은
+별도 백업에서 복원해야 한다. 사용자가 수정한 `prompts/`와 `schemas/`도 따로 대조한다.
+
+1. `verify`와 `restore`가 성공하고 모든 원문과 미완료 작업의 입력이 복구되는지 확인한다.
+   비공개 원문은 `.local/sources/`, 진행 중 작업은 `.local/jobs/`에서 재개한다.
+   백업의 `.local/jobs/legacy/`에는 과거 상대 경로가 보존되므로 대기 작업이 가리키는 원문과
+   응답 해시를 대조하고 새 작업 위치에서 재개를 검증한다.
+2. `manual_retention`에 남은 `cache/http/`는 소유자가 개별 확인한다. 재사용할 응답은
+   본문·메타데이터 쌍을 같은 상대 경로로 `.local/cache/http/`에 복사하고 크기와 SHA-256을 대조한다.
+   기존 대상과 내용이 다르거나 링크·알 수 없는 파일이 있으면 중단하고 원본을 보존한다.
+   만료 응답은 새 위치에서 `minewiki clean-cache`가 제시한 파일과 용량을 확인해 정리한다.
+3. 새 체크아웃에서 `uv run --locked minewiki build`와 오프라인 재개를 확인한다.
+   자료 소유자가 백업·복구 결과와 삭제할 개별 경로를 확인하고 승인한 뒤에만 기존 원본을 정리한다.
+   승인이나 복구 검증이 남은 자료는 보존하고 이전을 미완료로 기록한다.

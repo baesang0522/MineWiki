@@ -6,13 +6,35 @@ import shutil
 from pathlib import Path
 
 import pytest
-from archive_workspace import weekly_workspace
+from archive_workspace import assert_project_roots, weekly_workspace
 
 from paper_review import news_pipeline, wiki_pipeline
 from paper_review.cli import main
 from paper_review.config import AppSettings, SettingsError, load_settings
+from paper_review.rendering.weekly_final import validate_report_links
 from paper_review.storage.archive import verify_data
+from paper_review.storage.http_cache import HttpResponseCache
 from paper_review.storage.weekly_lock import weekly_lock
+
+
+def test_checkout_roots() -> None:
+    assert_project_roots(Path(__file__).resolve().parents[1])
+
+
+def test_layout_detects_empty_directories_and_broken_links(tmp_path: Path) -> None:
+    (tmp_path / "backup").mkdir()
+    (tmp_path / "catalog").symlink_to("missing", target_is_directory=True)
+    with pytest.raises(AssertionError, match="backup.*catalog"):
+        assert_project_roots(tmp_path)
+
+
+def test_published_internal_links() -> None:
+    root = Path(__file__).resolve().parents[1]
+    wiki = root / "wiki"
+    pages = [root / "index.html", *wiki.glob("*.html"), *wiki.glob("concepts/*.html")]
+    pages.extend(wiki.glob("news/*.html"))
+    pages.extend(wiki.glob("weeks/????-W??/**/*.html"))
+    validate_report_links(root, root, pages)
 
 
 def test_runtime_paths_and_packaged_inputs() -> None:
@@ -71,12 +93,13 @@ def test_standalone_publication_refuses_held_weekly_lock(
 
 
 def test_offline_publication_uses_only_canonical_roots(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = weekly_workspace(tmp_path / "job")
     monkeypatch.chdir(root)
     args = ["update", "--week", "2026-W35", "--no-open"]
     assert main(args) == 2
+    assert_project_roots(root)
     pending = root / ".local/jobs/pending/2026-W35.json"
     (task,) = json.loads(pending.read_bytes())["artifacts"]
     assert task["artifact_type"] == "news"
@@ -94,6 +117,7 @@ def test_offline_publication_uses_only_canonical_roots(
     )
     private.write_text('{"private": "fixture"}')
     assert main(args) == 0
+    assert_project_roots(root)
     assert not pending.exists()
     manifest = verify_data(root)
     assert not any(name.endswith("scratch.json") for name in manifest.files)
@@ -104,7 +128,21 @@ def test_offline_publication_uses_only_canonical_roots(
     for folder in ("config", "data"):
         shutil.copytree(root / folder, clean / folder)
     monkeypatch.chdir(clean)
-    assert main(["build"]) == main(["clean-cache"]) == 0
+    assert main(["build"]) == 0
+    assert_project_roots(clean)
+    cache = HttpResponseCache(Path(".local/cache/http"))
+    cache.store("fixture", "https://example.test", "v1", "json", b"{}", 200, "json", None, None)
+    (metadata,) = cache.root.glob("*/*/metadata.json")
+    record = json.loads(metadata.read_bytes())
+    record["retrieved_at"] = "2000-01-01T00:00:00Z"
+    metadata.write_text(json.dumps(record))
+    capsys.readouterr()
+    assert main(["clean-cache"]) == 0
+    token = capsys.readouterr().out.split("--plan ")[1].strip()
+    assert main(["clean-cache", "--apply", "--plan", token]) == 0
+    assert not metadata.parent.exists()
+    assert_project_roots(clean)
+    assert main(["build"]) == 0
     cover = Path("wiki/weeks/2026-W35/index.html")
     assert (
         hashlib.sha256(cover.read_bytes()).digest()
@@ -113,7 +151,4 @@ def test_offline_publication_uses_only_canonical_roots(
     assert Path("wiki/research-map.html").is_file()
     assert "wiki/weeks/2026-W35/" in Path("index.html").read_text()
     for workspace in (root, clean):
-        assert not (
-            {"analysis", "catalog", "cache", "runs", "knowledge", "reports", "prompts", "schemas"}
-            & {p.name for p in workspace.iterdir()}
-        )
+        assert_project_roots(workspace)
