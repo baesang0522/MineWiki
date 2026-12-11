@@ -1,6 +1,7 @@
 """Read-only inventory and integrity checks for the existing MineWiki layout."""
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -14,7 +15,7 @@ from typing import Literal
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, normalize_doi, normalize_url
@@ -25,30 +26,39 @@ from paper_review.models import (
     ConceptsCatalog,
     DocumentManifest,
     EvidenceReference,
+    ExtractionRunRecord,
     PaperAnalysisContent,
     PaperCard,
+    PaperCardFields,
     PaperCardInput,
     PaperDocument,
+    PendingManifest,
     ProcessedCatalog,
     RelationsCatalog,
     ResearchRelationsArtifact,
     SectionAnalysisCollection,
     StrictModel,
     StudyGuide,
+    WeeklyPaperInput,
     WeeklyPipelineRun,
     WeeklySynthesis,
 )
 from paper_review.news_models import NewsArtifact, NewsCatalog
 from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
-from paper_review.storage.json_store import StorageError, load_model
+from paper_review.storage.json_store import StorageError, load_model, model_file_bytes
 from paper_review.study_guide import file_sha256
+from paper_review.weekly_inputs import projected_analysis
 from paper_review.weekly_pipeline import (
     WEEKLY_STAGE_NAMES,
     analysis_artifacts_sha256,
     weekly_synthesis_input_sha256,
 )
-from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
+from paper_review.wiki_pipeline import (
+    WikiPipelineError,
+    validate_paper_evidence,
+    validate_relation_endpoints,
+)
 
 ROOTS = ("catalog", "analysis", "cache/documents", "cache/analysis", "knowledge", "reports", "runs")
 ARTIFACTS: dict[str, type[BaseModel]] = {
@@ -71,6 +81,8 @@ class Snapshot(StrictModel):
     files: dict[str, FileRecord]
     identifiers: dict[str, list[str]]
     references: dict[str, list[str]]
+    # Derived for retention decisions; keep the persisted Phase 0 inventory compatible.
+    pending_analysis_inputs: list[str] = Field(default_factory=list, exclude=True)
     issues: list[str]
     bytes_by_directory: dict[str, int]
     weekly_stages: dict[str, dict[str, str]]
@@ -79,11 +91,11 @@ class Snapshot(StrictModel):
     elapsed_seconds: float
 
 
-def _tracked_files(root: Path) -> set[str] | None:
+def _tracked_files(root: Path, roots: Sequence[str]) -> set[str] | None:
     if not (root / ".git").exists():
         return None
     result = subprocess.run(
-        ["git", "ls-files", "-z", "--", *ROOTS],
+        ["git", "ls-files", "-z", "--", *roots],
         cwd=root,
         capture_output=True,
         check=True,
@@ -121,27 +133,40 @@ class AnchorFinder(HTMLParser):
 class Inventory:
     """Collect file metadata and check references without reading outside the inventory."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(
+        self, root: Path, roots: Sequence[str] = ROOTS, *, excluded: str | None = None
+    ) -> None:
         self.root = root.resolve()
         self.files: dict[str, FileRecord] = {}
         self.references: dict[str, set[str]] = {}
         self.issues: list[str] = []
         self.symlinks: set[str] = set()
         self.sizes: Counter[str] = Counter()
-        tracked = _tracked_files(self.root)
-        for directory in ROOTS:
+        tracked = _tracked_files(self.root, roots)
+        self.excluded_present = bool(
+            excluded is not None
+            and any(Path(path).is_relative_to(excluded) for path in tracked or ())
+        )
+        for directory in roots:
             path = self.root / directory
             if any(parent.is_symlink() for parent in [path, *path.parents] if parent != self.root):
                 self.issues.append(f"symlink: {directory}")
                 self.symlinks.add(directory)
                 continue
-            if path.exists() and not path.is_dir():
+            if not path.exists():
+                continue
+            if not path.is_dir():
                 self.issues.append(f"디렉터리 필요: {directory}")
                 continue
-            for folder, dirs, names in path.walk():
+            for folder, dirs, names in path.walk(on_error=self._walk_error):
                 for name in sorted(dirs + names):
                     child = folder / name
                     key = child.relative_to(self.root).as_posix()
+                    if key == excluded:
+                        self.excluded_present = True
+                        if name in dirs:
+                            dirs.remove(name)
+                        continue
                     if child.is_symlink():
                         self.issues.append(f"symlink: {key}")
                         self.symlinks.add(key)
@@ -157,11 +182,19 @@ class Inventory:
                         self.issues.append(f"일반 파일 필요: {key}")
         if tracked is not None:
             self.issues.extend(
-                f"Git 추적 파일 누락: {path}" for path in tracked - self.files.keys()
+                f"Git 추적 파일 누락: {path}"
+                for path in tracked - self.files.keys()
+                if excluded is None or not Path(path).is_relative_to(excluded)
             )
+
+    def _walk_error(self, exc: OSError) -> None:
+        self.issues.append(f"목록 조회 실패: {exc}")
 
     def file(self, owner: str, target: str, sha256: str | None = None) -> FileRecord | None:
         self.references.setdefault(owner, set()).add(target)
+        return self.check_file(owner, target, sha256)
+
+    def check_file(self, owner: str, target: str, sha256: str | None = None) -> FileRecord | None:
         record = self.files.get(target)
         if record is None:
             self.issues.append(f"파일 참조 누락: {owner} -> {target}")
@@ -198,6 +231,161 @@ class Inventory:
         return sorted(counts)
 
 
+def _document(inventory: Inventory, owner: str, stable_id: str) -> PaperDocument | None:
+    raw_directory = f"cache/documents/{stable_path_slug(stable_id)}"
+    manifest_path = f"{raw_directory}/manifest.json"
+    document_path = f"{raw_directory}/document.json"
+    inventory.file(owner, manifest_path)
+    inventory.file(owner, document_path)
+    manifest = inventory.model(manifest_path, DocumentManifest)
+    document = inventory.model(document_path, PaperDocument)
+    if manifest:
+        raw = inventory.file(
+            manifest_path,
+            f"{raw_directory}/{DocumentStore.source_filename(manifest)}",
+            manifest.source_sha256,
+        )
+        if raw and raw.bytes != manifest.source_bytes:
+            inventory.issues.append(f"원문 크기 불일치: {manifest_path}")
+        if manifest.stable_id != stable_id or (
+            document
+            and (
+                document.source_sha256 != manifest.source_sha256
+                or document.source != manifest.source
+                or document.source_url != manifest.source_url
+                or document.parser_name != manifest.parser_name
+                or document.parser_version != manifest.parser_version
+            )
+        ):
+            inventory.issues.append(f"원문 provenance 불일치: {manifest_path}")
+    if document and document.stable_id != stable_id:
+        inventory.issues.append(f"문서 ID 불일치: {document_path}")
+    return document
+
+
+def _pending_analysis(
+    inv: Inventory, owner: str, document: PaperDocument, digest: str | None = None
+) -> list[str]:
+    slug = stable_path_slug(document.stable_id)
+    directory = f"analysis/{slug}"
+    analysis_path = f"{directory}/paper-analysis.json"
+    sections_path = f"{directory}/section-analyses.json"
+    card_path = f"{directory}/paper-card-input.json"
+    concept_path = f"{directory}/concept-enrichment.json"
+    paths = [analysis_path, sections_path, card_path, concept_path]
+    # Resume selects the individual artifacts if even one exists, ahead of a weekly bundle.
+    if any(target in inv.files for target in paths):
+        analysis_record = inv.check_file(owner, analysis_path, digest)
+        for target in paths[1:]:
+            inv.check_file(owner, target)
+        analysis = inv.model(analysis_path, PaperAnalysisContent)
+        sections = inv.model(sections_path, SectionAnalysisCollection)
+        card_input = inv.model(card_path, PaperCardInput)
+        enrichment = inv.model(concept_path, ConceptEnrichmentArtifact)
+        for target, artifact in ((card_path, card_input), (concept_path, enrichment)):
+            if artifact and (
+                artifact.stable_id != document.stable_id
+                or (analysis_record and artifact.analysis_sha256 != analysis_record.sha256)
+            ):
+                inv.issues.append(f"대기 작업 분석 ID 또는 SHA-256 불일치: {target}")
+        if analysis is None or sections is None or card_input is None or enrichment is None:
+            return paths
+        card: PaperCardFields = card_input
+        concepts = enrichment.concepts
+        source = directory
+    else:
+        bundle = f"runs/inputs/{Path(owner).stem}/{slug}.json"
+        paths = [bundle]
+        inv.check_file(owner, bundle)
+        paper = inv.model(bundle, WeeklyPaperInput)
+        if paper is None:
+            return paths
+        if paper.stable_id != document.stable_id or paper.document_sha256 != document.source_sha256:
+            inv.issues.append(f"주간 논문 입력과 원문 ID 또는 SHA 불일치: {bundle}")
+        analysis = projected_analysis(paper)
+        if digest is not None and hashlib.sha256(model_file_bytes(analysis)).hexdigest() != digest:
+            inv.issues.append(f"대기 작업 분석 SHA-256 불일치: {owner} -> {bundle}")
+        sections, card, concepts = paper.sections, paper.card, paper.concepts
+        source = bundle
+    try:
+        validate_paper_evidence(document, analysis, sections, card, concepts)
+    except WikiPipelineError as exc:
+        inv.issues.append(f"대기 작업 근거 오류: {owner} -> {source}: {exc}")
+    return paths
+
+
+def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> None:
+    week = Path(path).stem
+    pending = inv.model(path, PendingManifest)
+    if pending is None:
+        return
+    if not WEEK.fullmatch(week) or pending.reference_week != week:
+        inv.issues.append(f"대기 작업 주차 불일치: {path}")
+        return
+
+    run_path = f"runs/{week}.json"
+    run = inv.model(run_path, WeeklyPipelineRun)
+    if run_path in inv.files:
+        inv.file(path, run_path)
+    extraction_path = f"runs/extraction/{week}.json"
+    inv.file(path, extraction_path, run.extraction_sha256 if run else None)
+    extraction = inv.model(extraction_path, ExtractionRunRecord)
+    if extraction is None:
+        return
+    selected = {item.document.stable_id: item for item in extraction.successful}
+    if (
+        extraction.reference_week != week
+        or not extraction.complete
+        or len(selected) != len(extraction.successful)
+        or len(selected) != extraction.requested_count
+        or (run and (run.reference_week != week or run.selected_ids != list(selected)))
+    ):
+        inv.issues.append(f"대기 작업 추출 기록 불일치: {extraction_path}")
+    for stable_id, extracted in selected.items():
+        document_path = f"cache/documents/{stable_path_slug(stable_id)}/document.json"
+        document = _document(inv, path, stable_id)
+        if extracted.document_path != document_path or (
+            document and document != extracted.document
+        ):
+            inv.issues.append(f"추출 문서 불일치: {extraction_path} -> {document_path}")
+
+    checked_guides: set[str] = set()
+    needs_all_analysis = False
+    for task in pending.artifacts:
+        if task.artifact_path in inv.files:
+            inv.file(path, task.artifact_path)
+        if (
+            task.artifact_type in {"news", "research_relations", "weekly_synthesis"}
+            and task.stable_id is None
+            and task.document_path is None
+            and task.document_sha256 is None
+        ):
+            needs_all_analysis = True
+            continue
+        item = selected.get(task.stable_id or "")
+        if (
+            item is None
+            or task.document_path != item.document_path
+            or task.document_sha256 != item.document.source_sha256
+        ):
+            inv.issues.append(f"대기 작업 입력 불일치: {path} -> {task.document_path}")
+            continue
+        # Top-level document_sha256 locks the raw source. The guide also locks JSON bytes.
+        inv.file(path, item.document_path, task.inputs.get("document_sha256"))
+        if task.artifact_type == "study_guide":
+            needs_all_analysis = True
+            analysis_inputs.update(
+                _pending_analysis(inv, path, item.document, task.inputs.get("analysis_sha256", ""))
+            )
+            checked_guides.add(item.document.stable_id)
+
+    # Every task issued after card preparation resumes by rebuilding all selected cards.
+    if needs_all_analysis:
+        for stable_id, item in selected.items():
+            if stable_id not in checked_guides:
+                analysis_inputs.update(_pending_analysis(inv, path, item.document))
+
+
 def _paper(
     inventory: Inventory,
     card_path: str,
@@ -209,12 +397,10 @@ def _paper(
     slug = stable_path_slug(card.stable_id)
     directory = f"analysis/{slug}"
     raw_directory = f"cache/documents/{slug}"
-    manifest_path = f"{raw_directory}/manifest.json"
     document_path = f"{raw_directory}/document.json"
     analysis_path = f"{directory}/paper-analysis.json"
 
-    inventory.file(card_path, manifest_path)
-    inventory.file(card_path, document_path)
+    document = _document(inventory, card_path, card.stable_id)
     inventory.file(card_path, analysis_path, card.source_analysis_sha256)
     if card.analysis_path and card.analysis_path != analysis_path:
         inventory.file(card_path, card.analysis_path, card.source_analysis_sha256)
@@ -231,28 +417,6 @@ def _paper(
             target = report_path
         inventory.file(card_path, target)
     inventory.ids(card_path, "concept", card.concept_ids, concept_ids)
-
-    manifest = inventory.model(manifest_path, DocumentManifest)
-    document = inventory.model(document_path, PaperDocument)
-    if manifest:
-        raw = inventory.file(
-            manifest_path,
-            f"{raw_directory}/{DocumentStore.source_filename(manifest)}",
-            manifest.source_sha256,
-        )
-        if raw and raw.bytes != manifest.source_bytes:
-            inventory.issues.append(f"원문 크기 불일치: {manifest_path}")
-        if manifest.stable_id != card.stable_id or (
-            document
-            and (
-                document.source_sha256 != manifest.source_sha256
-                or document.source != manifest.source
-                or document.source_url != manifest.source_url
-            )
-        ):
-            inventory.issues.append(f"원문 provenance 불일치: {manifest_path}")
-    if document and document.stable_id != card.stable_id:
-        inventory.issues.append(f"문서 ID 불일치: {document_path}")
 
     analysis = inventory.model(analysis_path, PaperAnalysisContent)
     if analysis and document:
@@ -367,6 +531,10 @@ def scan(root: Path) -> Snapshot:
     started = perf_counter()
     inv = Inventory(root)
     filenames = sorted(inv.files)
+    pending_analysis_inputs: set[str] = set()
+    for path in filenames:
+        if Path(path).full_match("runs/pending/*.json"):
+            _pending_inputs(inv, path, pending_analysis_inputs)
     for path in ("catalog/processed_items.json", "catalog/concepts.json", "catalog/relations.json"):
         inv.file("catalog", path)
     processed = inv.model("catalog/processed_items.json", ProcessedCatalog) or ProcessedCatalog()
@@ -602,6 +770,7 @@ def scan(root: Path) -> Snapshot:
             "relation": inv.unique("catalog/relations.json", relation_ids),
         },
         references={key: sorted(values) for key, values in sorted(inv.references.items())},
+        pending_analysis_inputs=sorted(pending_analysis_inputs),
         issues=sorted(set(inv.issues)),
         bytes_by_directory={directory: inv.sizes[directory] for directory in ROOTS},
         weekly_stages=stages,
