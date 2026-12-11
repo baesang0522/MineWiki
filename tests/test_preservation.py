@@ -15,6 +15,7 @@ from paper_review.models import PaperCard, StudyGuide
 from paper_review.preservation import main
 from paper_review.preservation_migration import main as migrate
 from paper_review.storage.json_store import load_model
+from paper_review.storage.legacy import LegacyPaths
 from paper_review.study_guide import file_sha256
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
 from paper_review.wiki_pipeline import WikiPipelineError
@@ -31,14 +32,19 @@ def _write(root: Path, path: str, content: str) -> None:
 
 def _workspace(root: Path) -> tuple[str, str]:
     source = Path.cwd()
-    for directory, origin in ((f"cache/documents/{PAPER}", FIXTURE), (f"analysis/{PAPER}", source)):
-        shutil.copytree(origin / directory, root / directory)
+    directory = f"cache/documents/{PAPER}"
+    shutil.copytree(FIXTURE / directory, root / directory)
+    shutil.copytree(
+        source / f"data/papers/{PAPER}",
+        root / f"analysis/{PAPER}",
+        ignore=shutil.ignore_patterns("card.json", "document"),
+    )
     card_path = f"catalog/papers/{PAPER}.json"
-    card = load_model(source / card_path, PaperCard)
+    card = load_model(source / f"data/papers/{PAPER}/card.json", PaperCard)
     guide = load_model(root / f"analysis/{PAPER}/study-guide.json", StudyGuide)
     snapshot = f"catalog/snapshots/{guide.concept_catalog_sha256}.json"
-    _write(root, card_path, (source / card_path).read_text())
-    _write(root, snapshot, (source / snapshot).read_text())
+    _write(root, card_path, (source / f"data/papers/{PAPER}/card.json").read_text())
+    _write(root, snapshot, (source / "data/snapshots" / Path(snapshot).name).read_text())
     _write(root, "catalog/processed_items.json", '{"items":[]}')
     _write(root, "catalog/relations.json", '{"relations":[]}')
     concepts = []
@@ -240,14 +246,18 @@ def _resume_pending(root: Path, *, limit: int = 1, with_news: bool = False) -> N
     with pytest.raises(ActionRequiredError):
         run_weekly(
             root,
-            AppSettings(),
+            AppSettings(paths=LegacyPaths()),
             WEEK,
             limit,
             4,
             resume=True,
             no_open=True,
-            archive=(lambda: None) if with_news else None,
+            require_news=with_news,
         )
+    # The historical scanner expects the run log alongside the pending inputs.
+    log = root / ".local/logs" / f"{WEEK}.json"
+    if log.exists():
+        shutil.copyfile(log, root / "runs" / log.name)
 
 
 def test_private_migration_is_idempotent_and_restores_without_legacy(
@@ -473,7 +483,7 @@ def test_verify_rechecks_pending_input_links_after_matching_backup_file_hashes(
 def _issue_pending_guide(root: Path, *, bundled: bool = False) -> Path:
     slug = Path(_issue_pending(root)).parent.name
     directory = Path("analysis") / slug
-    source = Path.cwd() / directory
+    source = Path.cwd() / "data/papers" / slug
     if bundled:
         card = json.loads((source / "paper-card-input.json").read_bytes())
         task = json.loads((root / PENDING).read_bytes())["artifacts"][0]
@@ -490,7 +500,11 @@ def _issue_pending_guide(root: Path, *, bundled: bool = False) -> Path:
         del card["schema_version"], card["analysis_sha256"]
         _write(root, str(artifact), json.dumps(bundle))
     else:
-        shutil.copytree(source, root / directory, ignore=shutil.ignore_patterns("study-guide.json"))
+        shutil.copytree(
+            source,
+            root / directory,
+            ignore=shutil.ignore_patterns("study-guide.json", "card.json", "document"),
+        )
         artifact = directory / "paper-analysis.json"
     _resume_pending(root)
     (guide,) = json.loads((root / PENDING).read_bytes())["artifacts"]
@@ -546,7 +560,7 @@ def _advance_pending_past_guide(root: Path, stage: str) -> None:
     manifest = json.loads((root / PENDING).read_bytes())
     (task,) = manifest["artifacts"]
     guide = Path(task["artifact_path"])
-    shutil.copyfile(Path.cwd() / guide, root / guide)
+    shutil.copyfile(Path("data/papers") / guide.relative_to("analysis"), root / guide)
     if stage == "news":
         _resume_pending(root, with_news=True)
         (news,) = json.loads((root / PENDING).read_bytes())["artifacts"]
@@ -624,13 +638,13 @@ def test_pending_rechecks_card_evidence_used_on_resume(
         with pytest.raises(WikiPipelineError, match=diagnostic):
             run_weekly(
                 tmp_path,
-                AppSettings(),
+                AppSettings(paths=LegacyPaths()),
                 WEEK,
                 1,
                 4,
                 resume=True,
                 no_open=True,
-                archive=(lambda: None) if stage == "news" else None,
+                require_news=stage == "news",
             )
         for mode in ("audit", "migrate"):
             assert migrate([mode]) == 1
@@ -651,9 +665,11 @@ def test_pending_guide_rechecks_card_of_paper_with_completed_guide(
     for slug in (first, second):
         directory = Path("analysis") / slug
         shutil.copytree(
-            directory,
+            Path("data/papers") / slug,
             tmp_path / directory,
-            ignore=shutil.ignore_patterns("study-guide.json") if slug == second else None,
+            ignore=shutil.ignore_patterns("study-guide.json", "card.json", "document")
+            if slug == second
+            else shutil.ignore_patterns("card.json", "document"),
         )
     _resume_pending(tmp_path, limit=2)
     (pending,) = json.loads((tmp_path / PENDING).read_bytes())["artifacts"]
@@ -666,7 +682,9 @@ def test_pending_guide_rechecks_card_of_paper_with_completed_guide(
     card.write_text(json.dumps(value), encoding="utf-8")
     diagnostic = "존재하지 않는 section_order=999999"
     with pytest.raises(WikiPipelineError, match=diagnostic):
-        run_weekly(tmp_path, AppSettings(), WEEK, 2, 4, resume=True, no_open=True)
+        run_weekly(
+            tmp_path, AppSettings(paths=LegacyPaths()), WEEK, 2, 4, resume=True, no_open=True
+        )
     monkeypatch.chdir(tmp_path)
     assert migrate(["audit"]) == 1
     assert any(diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"])
@@ -701,7 +719,7 @@ def test_guide_cannot_use_a_bundle_shadowed_by_partial_analysis(
     directory = Path("analysis") / bundle.stem
     target = tmp_path / directory / "section-analyses.json"
     target.parent.mkdir(exist_ok=True)
-    shutil.copyfile(directory / target.name, target)
+    shutil.copyfile(Path("data/papers") / bundle.stem / target.name, target)
     monkeypatch.chdir(tmp_path)
     assert migrate(["migrate"]) == 1
     issues = json.loads(capsys.readouterr().out)["issues"]

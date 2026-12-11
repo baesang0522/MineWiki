@@ -23,8 +23,8 @@ class CodexArtifactProvider:
             workspace,
             artifact_root / stable_path_slug(stable_id),
         )
-        section_path = directory / "section-analyses.json"
-        paper_path = directory / "paper-analysis.json"
+        section_path = resolve_in_workspace(directory, Path("section-analyses.json"))
+        paper_path = resolve_in_workspace(directory, Path("paper-analysis.json"))
         self.sections = load_model(section_path, SectionAnalysisCollection)
         self.paper = load_model(paper_path, PaperAnalysisContent)
         digest = hashlib.sha256()

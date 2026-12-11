@@ -14,24 +14,30 @@ class SettingsError(ValueError):
 
 
 class PathSettings(BaseModel):
-    """Workspace-relative locations used by the Phase 0 pipeline."""
+    """Publication, local job, and resource paths relative to the workspace."""
 
     model_config = ConfigDict(extra="forbid")
 
     fixture_candidates: Path = Path("tests/fixtures/candidates.json")
     fixture_processed_items: Path = Path("tests/fixtures/processed_items.json")
-    processed_items: Path = Path("catalog/processed_items.json")
-    concepts: Path = Path("catalog/concepts.json")
-    relations: Path = Path("catalog/relations.json")
-    papers: Path = Path("catalog/papers")
-    runs: Path = Path("runs")
-    reports: Path = Path("reports")
+    processed_items: Path = Path("data/processed_items.json")
+    concepts: Path = Path("data/concepts.json")
+    relations: Path = Path("data/relations.json")
+    papers: Path = Path("data/papers")
+    runs: Path = Path(".local/jobs")
+    reports: Path = Path("wiki/weeks")
     templates: Path = Path("src/paper_review/rendering/templates")
-    http_cache: Path = Path(".local/http")
-    document_cache: Path = Path("cache/documents")
-    analysis_cache: Path = Path("cache/analysis")
-    analysis_artifacts: Path = Path("analysis")
-    prompts: Path = Path("prompts")
+    http_cache: Path = Path(".local/cache/http")
+    document_cache: Path = Path(".local/sources")
+    analysis_cache: Path = Path(".local/cache/analysis")
+    analysis_artifacts: Path = Path(".local/jobs/analysis")
+    prompts: Path = Path("src/paper_review/resources/prompts")
+
+    def card(self, slug: str) -> Path:
+        return self.papers / slug / "card.json"
+
+    def card_pattern(self) -> str:
+        return "*/card.json"
 
     @field_validator("*")
     @classmethod
@@ -189,6 +195,24 @@ def load_settings(path: Path) -> AppSettings:
     if not isinstance(raw, dict):
         raise SettingsError("설정 파일의 최상위 값은 객체여야 합니다.")
     try:
-        return AppSettings.model_validate(raw)
+        settings = AppSettings.model_validate(raw)
+        defaults = PathSettings()
+        for field in ("processed_items", "concepts", "relations", "papers", "reports"):
+            if getattr(settings.paths, field) != getattr(defaults, field):
+                raise SettingsError(f"발행 경로 {field}는 {getattr(defaults, field)}이어야 합니다")
+        retired = {
+            "analysis",
+            "catalog",
+            "runs",
+            "cache",
+            "reports",
+            "knowledge",
+            "prompts",
+            "schemas",
+        }
+        for value in settings.paths.model_dump().values():
+            if not value.parts or value.parts[0] in retired:
+                raise SettingsError(f"폐기된 루트 또는 빈 작업 경로: {value}")
+        return settings
     except ValidationError as exc:
         raise SettingsError(f"설정 값이 유효하지 않습니다: {exc}") from exc

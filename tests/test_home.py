@@ -10,8 +10,9 @@ from bs4 import BeautifulSoup
 from paper_review.config import AppSettings
 from paper_review.models import ConceptsCatalog, ProcessedCatalog
 from paper_review.news_models import load_news
-from paper_review.rendering.home import HOME_SOURCE, stage_home
+from paper_review.rendering.home import RESEARCH_MAP, stage_home
 from paper_review.rendering.refresh import build_home
+from paper_review.rendering.wiki import public_path
 from paper_review.storage.json_store import StorageError, load_model
 
 
@@ -20,8 +21,8 @@ def linked_home(tmp_path: Path) -> BeautifulSoup:
     """Render two publications from different weeks linked to a newly created concept."""
     settings = AppSettings()
     shutil.copytree(settings.paths.templates, tmp_path / settings.paths.templates)
-    catalog = tmp_path / "catalog"
-    (catalog / "papers").mkdir(parents=True)
+    catalog = tmp_path / "data"
+    (catalog / "papers/old").mkdir(parents=True)
     papers = [
         {
             "title": "Old paper",
@@ -45,7 +46,7 @@ def linked_home(tmp_path: Path) -> BeautifulSoup:
         "title": "Old paper",
         "method": "card-only-keyword",
     }
-    (catalog / "papers/old.json").write_text(json.dumps(card))
+    (catalog / "papers/old/card.json").write_text(json.dumps(card))
     concept = {
         "slug": "linked",
         "name": "Linked concept",
@@ -133,17 +134,17 @@ def test_build_home_links_only_to_existing_map_anchors(
     linked_home: BeautifulSoup, tmp_path: Path
 ) -> None:
     assert not linked_home.select(".map-link")
-    research_map = tmp_path / "knowledge/research-map.html"
+    research_map = tmp_path / "wiki/research-map.html"
     research_map.parent.mkdir()
     research_map.write_text(
         '<a href="../concept.html">Linked concept</a><li id="node-paper:arxiv:2608.10000"></li>'
     )
     build_home(tmp_path, AppSettings())
     home = BeautifulSoup((tmp_path / "index.html").read_bytes(), "html.parser")
-    assert home.select_one('nav a[href="knowledge/research-map.html"]')
+    assert home.select_one('nav a[href="wiki/research-map.html"]')
     assert home.select_one('#results a[href="concept.html"]')
     assert [unquote(str(a["href"])) for a in home.select(".map-link")] == [
-        "knowledge/research-map.html#node-paper:arxiv:2608.10000"
+        "wiki/research-map.html#node-paper:arxiv:2608.10000"
     ]
 
 
@@ -152,8 +153,8 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     settings = AppSettings()
     stage_home(root, settings, tmp_path)
     html = (tmp_path / "index.html").read_bytes()
-    legacy_sha = Path(__file__).with_name("fixtures") / "legacy-home.sha256"
-    assert hashlib.sha256(html).hexdigest() == legacy_sha.read_text().strip()
+    home_sha = Path(__file__).with_name("fixtures") / "wiki-home.sha256"
+    assert hashlib.sha256(html).hexdigest() == home_sha.read_text().strip()
     soup = BeautifulSoup(html, "html.parser")
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items
     concepts = load_model(root / settings.paths.concepts, ConceptsCatalog).concepts
@@ -164,34 +165,35 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
         ("뉴스", [n.html_path for n in news]),
     ):
         found = [a["href"] for a in soup.select(f'#results [data-kind="{kind}"] a:not(.map-link)')]
-        assert sorted(paths) == sorted(unquote(str(href)) for href in found)
+        assert sorted(public_path(path) for path in paths) == sorted(
+            unquote(str(href)) for href in found
+        )
     weeks = sorted((root / settings.paths.reports).glob("????-W??/index.html"), reverse=True)
     assert soup.select_one("#latest")["href"] == weeks[0].relative_to(root).as_posix()
     assert {str(a["href"]) for a in soup.select("#archive a")} == {
-        p.relative_to(root).as_posix()
-        for p in [*weeks, *(root / settings.paths.reports / "news").glob("*.html")]
+        p.relative_to(root).as_posix() for p in [*weeks, *(root / "wiki/news").glob("*.html")]
     }
-    map_page = BeautifulSoup((root / "knowledge/research-map.html").read_bytes(), "html.parser")
+    map_page = BeautifulSoup((root / "wiki/research-map.html").read_bytes(), "html.parser")
     assert soup.select_one("#results .map-link")
     for href in {unquote(str(a["href"])) for a in soup.select("a[href]")}:
         path, _, fragment = href.partition("#")
         target = root / (path or "index.html")
         assert target.is_file()
-        if path == "knowledge/research-map.html" and fragment:
+        if path == "wiki/research-map.html" and fragment:
             assert map_page.find(id=fragment)
         elif fragment:
             assert BeautifulSoup(target.read_bytes(), "html.parser").find(id=fragment)
 
 
-@pytest.mark.parametrize("output", [Path("index.html"), HOME_SOURCE, HOME_SOURCE.parent])
+@pytest.mark.parametrize("output", [Path("index.html"), RESEARCH_MAP, RESEARCH_MAP.parent])
 def test_home_rejects_symlink_output_before_publication(tmp_path: Path, output: Path) -> None:
     preserved = tmp_path / "catalog.json"
     preserved.write_text("{}")
     link = tmp_path / output
     link.parent.mkdir(parents=True, exist_ok=True)
     target = preserved if output == Path("index.html") else tmp_path / "missing"
-    link.symlink_to(target, target_is_directory=output == HOME_SOURCE.parent)
-    staged_map = tmp_path / "stage/knowledge/research-map.html"
+    link.symlink_to(target, target_is_directory=output == RESEARCH_MAP.parent)
+    staged_map = tmp_path / "stage/wiki/research-map.html"
     staged_map.parent.mkdir(parents=True)
     staged_map.touch()
     with pytest.raises(StorageError, match="심볼릭 링크"):

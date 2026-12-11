@@ -23,21 +23,21 @@
 
 깨끗한 체크아웃에서 `uv run --locked minewiki build`를 실행하면
 `data/manifest.json`의 SHA-256을 확인한 뒤 통합 홈과 검색, 주간 표지와 논문 상세,
-뉴스와 `wiki/`의 개념 위키를 생성한다. 기존 `reports/` 주소를 유지하고 누락된 `knowledge/`
-HTML 주소에서 새 위치로 연결한다. 실행에는 `data/`, 설정, 코드와 템플릿이 필요하다.
-원문 캐시, 과거 HTML, 실행 기록이나 네트워크는 필요 없다.
+뉴스와 개념 위키를 생성한다. 주간 리뷰와 논문 상세는 `wiki/weeks/`, 뉴스는
+`wiki/news/`, 개념은 `wiki/concepts/`, 연구 맵은 `wiki/research-map.html`에서 연다.
+기존 가이드의 입력 해시를 보존하기 위해 과거 레코드의 URL은 빌드할 때 현재 주소로 해석한다.
 
-기존 주간·뉴스 발행이 끝나면 `uv run --locked paper-review --migrate-data`로 발행본을 갱신한다.
-같은 입력은 같은 manifest를 만들고 바뀐 파일만 반영한다. 이전 경로와 실행 이력은 보존한다.
-원문 세트가 없는 논문 ID는 manifest의 `unavailable_documents`에서 확인할 수 있다.
+주간 발행은 검증을 마친 입력과 카탈로그, manifest, HTML을 함께 반영한다.
+`--migrate-data`는 구버전 자료를 처음 가져오는 명령이다. 공개 원문 세트가 없는
+논문 ID는 manifest의 `unavailable_documents`에서 확인할 수 있다.
 
-| 레코드와 안정 ID | 기존 입력 | 영구 데이터와 파생 필드 |
-| --- | --- | --- |
-| 논문 · stable ID, DOI, arXiv ID | `catalog/papers/<slug>.json`, `analysis/<slug>/`, `cache/documents/<slug>/` | `data/papers/<slug>/`에 카드, 배치별 근거, 분석, 개념 보강, 상세 가이드를 원래 바이트로 보존한다. 확보한 원문·manifest·정규화 문서는 같은 폴더의 `document/`에 둔다. slug는 기존 stable ID에서 계산한다. |
-| 발행 목록 · 기존 상세 URL | `catalog/processed_items.json` | `data/processed_items.json`에 처리 주차, 서지 정보와 상세 URL을 보존한다. 검색어·출처 필터·최근 항목은 빌드 시 계산한다. |
-| 개념과 관계 · slug, 방향 있는 endpoint와 관계 타입 | `catalog/{concepts,relations}.json` | `data/{concepts,relations}.json`에 별칭, 설명, 근거, 검증 상태를 보존한다. 개념 페이지와 연구 맵은 파생물이다. |
-| 뉴스 · 기존 ID와 앵커 | `catalog/news.json`, `analysis/news/`, 주차별 `news.json` | `data/news.json`, `data/news/`, `data/weeks/<week>/news.json`에 레코드, 원문 스냅샷과 발췌 근거를 보존한다. |
-| 주간 발행 · ISO 주차 | `analysis/weeks/<week>/`, 완료 기록, 기존 표지 | `data/weeks/<week>/`에 종합·관계 판단과 `publication.json`을 둔다. 주차 범위, 선정 순서, 출처, 추출 경고로 표지를 다시 그린다. 새 발행은 이 입력을 직접 기록한다. |
+| 위치 | 보존 내용 |
+| --- | --- |
+| `data/papers/<slug>/` | 카드, 섹션별 근거, 분석, 개념 보강, 상세 가이드와 이미 공개된 원문 세트 |
+| `data/processed_items.json` | 발행 주차, 서지 정보와 상세 URL |
+| `data/{concepts,relations}.json` | 개념·별칭과 검토된 관계 및 근거 |
+| `data/news.json`, `data/news/` | 뉴스 목록과 검증된 출처 스냅샷 |
+| `data/weeks/<week>/` | 선정 목록·수집 기간, 주간 종합, 관계 판단, 뉴스와 완료 기록 |
 
 상세 가이드가 참조하는 개념 버전만 `data/snapshots/<sha256>.json`에 한 번씩 보존한다.
 원래 JSON의 공백과 개행도 해시에 포함된다. 이전 카탈로그를 갱신해도 잠긴 버전은 유지한다.
@@ -62,26 +62,26 @@ uv run paper-review --build-wiki 2608.16157 --no-open
 
 `minewiki update`는 미완료 주차를 먼저 찾고 완료된 추출 결과와 실행 당시 편수·윈도우를 재사용한다. `--week`를 주면 그 주차만 실행한다. `minewiki build`는 보존된 `data/`와 템플릿으로 오프라인 HTML을 다시 만든다. 기존 `paper-review`와 개별 옵션도 사용할 수 있다. `--dry-run`은 네트워크 없이 fixture로 실행한다.
 
-종료 코드 2는 원문 해석이 필요한 상태다. `runs/pending/YYYY-Www.json`의 경로에 응답을 쓰고 같은 명령을 실행한다. 새 논문의 첫 응답은 `schemas/weekly_paper.json`에 정의된 배치 해설, 분석, 카드의 의미 필드, 개념 제안이다. Python이 기존 네 JSON 형식으로 변환하고 원문 근거가 있는 결과·한계에서 생략된 카드 값을 채운다. 이미 분리된 artifact가 있는 논문은 원래 경로와 형식을 사용한다.
+종료 코드 2는 원문 해석이 필요한 상태다. `.local/jobs/pending/YYYY-Www.json`의 경로에 응답을 쓰고 같은 명령을 실행한다. 새 논문의 첫 응답은 `src/paper_review/resources/schemas/weekly_paper.json`에 정의된 배치 해설, 분석, 카드의 의미 필드, 개념 제안이다. Python이 기존 네 JSON 형식으로 변환하고 원문 근거가 있는 결과·한계에서 생략된 카드 값을 채운다. 분리된 입력도 pending에 표시된 작업 경로에서 검증한다.
 
 다음 pending에는 상세 가이드가 참조할 입력 SHA, 기존 개념 별칭, 논문 관계 후보와 일치 이유가 들어간다. 후보가 0개이면 빈 관계 파일을 자동 생성한다. 관계 판단이 끝나면 주간 종합의 입력 해시가 정해진다. 기술 동향은 조사 결과가 0건이어도 빈 뉴스 artifact가 필요하다. 검증 오류는 코드 1이며 입력을 보정한 뒤 재실행한다. 주간 전체가 유효하면 위키를 한 번 렌더링하고 변경된 파일과 영구 데이터를 반영한다.
 
 기본 기준 주는 진행 중인 현재 주를 제외한 최근 완료 ISO 주다. `--week YYYY-Www`는 창의
 끝점이고 `--window-weeks`는 창 길이다.
 
-`--analyze-paper`는 현재 Codex 세션이 작성해 `analysis/<safe-id>/`에 둔 구조화 artifact를
+`--analyze-paper`는 현재 Codex 세션이 작성해 `.local/jobs/analysis/<safe-id>/`에 둔 구조화 artifact를
 검증하고 HTML로 저장한다. Phase 3에서는 선택된 임의의 유효한 arXiv ID를 처리할 수 있으며
 분석 전 Phase 2 품질 검증을 다시 통과해야
 한다. OpenAI API, API 키, 별도 SDK 호출은 사용하지 않는다.
 
 `--build-wiki`는 해당 논문의 검증된 Phase 3 artifact와 원문을 다시
-검사한 뒤 `concept-enrichment.json`을 개념·관계 catalog와 `knowledge/` 정적 HTML에 원자적으로
+검사한 뒤 `concept-enrichment.json`을 개념·관계 catalog와 `wiki/` 정적 HTML에 원자적으로
 반영한다. `--dry-run`, `--analyze-paper`, `--build-wiki`는 서로 배타적이며 이 명령들은
 외부 모델을 호출하지 않는다.
 
 ## Phase 5.2 정식 학습용 상세 양식
 
-W35 다섯 논문은 모두 `analysis/<safe-id>/study-guide.json`의 canonical 상세 양식을 사용한다.
+W35 다섯 논문은 모두 `data/papers/<safe-id>/study-guide.json`의 canonical 상세 양식을 사용한다.
 시스템, 모델·알고리즘, agent harness, 이론·문헌 분석, research agenda 유형에 따라 방법 또는
 논증과 evidence 구조를 달리하며, 기존 한 문장 요약은 각 상세 페이지의 30초 요약으로만
 사용한다. 기본 및 `--resume` 주간 실행은 이 artifact 다섯 개를 모두 검증한 뒤 기존 정식 URL의
@@ -105,8 +105,8 @@ HTML을 staging에서 교체한다.
 ## Phase 4 개념 위키
 
 현재 Codex 세션이 Phase 3 분석과 `document.json`의 원문 근거를 읽어
-`analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json`을 작성한다. Python은 Pydantic
-모델과 `schemas/concept_enrichment.json` 경계를 적용하고 analysis SHA, 근거 excerpt·섹션·줄
+`.local/jobs/analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json`을 작성한다. Python은 Pydantic
+모델과 `src/paper_review/resources/schemas/concept_enrichment.json` 경계를 적용하고 analysis SHA, 근거 excerpt·섹션·줄
 범위를 재검증한다. 검증이 끝나기 전에는 어떤 catalog도 변경하지 않는다.
 
 개념명과 명시적 alias는 Unicode NFKC·casefold·구두점/공백 정규화 exact key로만 병합한다.
@@ -122,8 +122,8 @@ Phase 4.1에서는 FreeToken baseline을 `llama.cpp`, `Ollama`, `KTransformers`,
 
 ### 연구 그래프
 
-[연구 맵](knowledge/research-map.html)에서 서로 다른 주차의 논문과 연결 근거를 볼 수 있다.
-위키·뉴스·주간 발행과 `--build-from-data`는 [그래프 JSON](knowledge/graph.json)을 함께 만든다.
+[연구 맵](wiki/research-map.html)에서 서로 다른 주차의 논문과 연결 근거를 볼 수 있다.
+위키·뉴스·주간 발행과 `--build-from-data`는 [그래프 JSON](wiki/graph.json)을 함께 만든다.
 빌드는 전체 논문 카드와 개념·뉴스·관계 카탈로그만 대조한다. 기존 주간 후보 목록과 분석 해시는 유지한다.
 
 - `nodes`의 키는 종류와 기존 ID의 조합이다. 예를 들어 `paper:arxiv:…`는 논문, `concept:<slug>`는 개념이다. `path`는 저장소 루트 기준 상세 주소다.
@@ -137,7 +137,7 @@ Phase 4.1에서는 FreeToken baseline을 `llama.cpp`, `Ollama`, `KTransformers`,
 W37부터 새 논문에도 공통 상세 가이드 검증을 적용한다. 원문 근거·입력 SHA·수치와
 링크 검증, 주요 절 7개 이상, 한국어 해설 4,500자 이상 및 방법 단계별 설명 깊이를
 요구하며, W35의 논문별 추가 coverage 규칙도 유지한다. 개념 카탈로그를 갱신할 때에는
-이전 내용을 `catalog/snapshots/<sha256>.json`에 보존하여 기존 가이드의 입력 해시를
+이전 내용을 `data/snapshots/<sha256>.json`에 보존하여 기존 가이드의 입력 해시를
 검증할 수 있게 한다. 주간 재실행은 다른 주차의 논문 관계를 보존하고 전체 카탈로그를
 기준으로 관계 endpoint를 확인한다.
 
@@ -151,7 +151,7 @@ artifact는 analysis SHA에 묶인다. extraction SHA, parser/prompt/schema 또�
 렌더링과 processed catalog는 임시 staging에서 먼저 검증한 뒤 성공 시 반영한다. 여러 파일을
 파일시스템 차원의 단일 원자 transaction으로 과장하지 않으며, commit 중간 실패 시 기존 파일을
 복원하는 best-effort rollback을 사용한다. `--no-open`이면 opener를 호출하지 않고, 생략하면
-최종 `reports/YYYY-Www/index.html`을 기본 브라우저로 연다.
+최종 `wiki/weeks/YYYY-Www/index.html`을 기본 브라우저로 연다.
 
 본문은 정상 섹션을 자르지 않는 24,000자 배치로 구성하고, 긴 단일 섹션만 문단 경계로 나눈다.
 References는 별도 6,000자로 제한하며 Appendix는 기본 제외한다. 핵심 실험·한계 때문에 필요할
@@ -164,10 +164,10 @@ References는 별도 6,000자로 제한하며 Appendix는 기본 제외한다. �
 artifact를 수동 보정한 뒤 다시 검증한다.
 저자 주장, 측정 결과, 모델 해석과 `paper_supported`/`model_background`를 별도로 보존한다.
 
-성공 캐시는 `cache/analysis/<safe-id>/<analysis-key>/`에 원자적으로 쓰며 문서 SHA, parser,
+성공 캐시는 `.local/cache/analysis/<safe-id>/<analysis-key>/`에 원자적으로 쓰며 문서 SHA, parser,
 배칭, 프롬프트+Schema 해시, Codex artifact 해시가 바뀌면 무효화된다. 사용자 HTML은
-`reports/analysis/<week>/index.html`과 `papers/<safe-id>.html`, 실행 기록은
-`runs/analysis/<week>.json`에 생성된다. 이 경로들은 로컬 생성물이므로 Git에서 제외한다.
+`wiki/weeks/analysis/<week>/index.html`과 `papers/<safe-id>.html`, 실행 기록은
+`.local/logs/analysis/<week>.json`에 생성된다. 이 경로들은 로컬 생성물이므로 Git에서 제외한다.
 
 ## 실제 소스와 접근 방식
 
@@ -203,7 +203,7 @@ Google 공식 페이지의 정확한 날짜 → arXiv 최초 제출일 → OpenA
 
 ## HTTP 캐시와 부분 실패
 
-원본 응답은 파싱 결과와 분리해 `.local/http/<source>/<request-key>/body.*`와
+원본 응답은 파싱 결과와 분리해 `.local/cache/http/<source>/<request-key>/body.*`와
 `metadata.json`에 저장한다. 명시적 connect/read timeout, 식별 가능한 User-Agent, 제한된
 429/5xx/timeout 재시도, UTF-8/content-type/크기 검증을 적용한다. 캐시에는 Authorization,
 쿠키, 토큰, API 키, mailto를 저장하지 않는다. 선택적 OpenAlex 값은
@@ -224,7 +224,7 @@ Google 공식 페이지의 정확한 날짜 → arXiv 최초 제출일 → OpenA
 Markdown/HTML은 heading·anchor·줄 범위를, PDF는 페이지별 텍스트와 페이지 번호를 보존한다.
 References와 Appendix는 삭제하지 않고 정규화된 섹션 유형으로 구분한다.
 
-원문은 `cache/documents/<safe-id>/source.*`, provenance는 `manifest.json`, Phase 3 입력은
+원문은 `.local/sources/<safe-id>/source.*`, provenance는 `manifest.json`, Phase 3 입력은
 `document.json`에 저장한다. 같은 원문 SHA-256과 파서 버전이면 문서를 재사용하고, 파서 버전만
 달라지면 저장된 원문으로 다시 추출한다. 최초 후보가 세 원문 소스에서 모두 실패하면 Phase 1의
 다음 결정적 후보를 시도하며 기본 최대 시도 수는 12다. 5편 미만이면 진단을 남기고 non-zero다.
@@ -248,17 +248,16 @@ uv run --locked minewiki build
 
 ## 디렉터리와 보존 정책
 
-| 기존 위치 | 현재 사용 위치 및 보존 정책 |
+| 위치 | 역할 |
 | --- | --- |
-| `index.html` | 연구 자료실과 검색을 여는 진입점 |
-| `catalog/`, `analysis/` | 발행된 카탈로그, 해설과 근거는 `data/`에서 검증하고 오프라인으로 재생성한다. 기존 경로는 주간 입력과 과거 참조를 위해 보존한다. |
-| `cache/documents/` | 영구 보존 대상이다. 확보된 발행 원문은 원본, manifest, 정규화 문서를 `data/papers/<safe-id>/document/`에 함께 보존한다. 로컬 원문은 별도로 백업한다. |
-| `knowledge/` | `minewiki build`가 생성하는 개념 위키와 연구 맵은 `wiki/`에 있다. 기존 페이지와 주소를 보존한다. |
-| `reports/`, `runs/` | 정식 보고서 URL, 실행 이력, pending과 진단 자료를 보존한다. |
-| `cache/analysis/`, `cache/http/` | 기존 파일을 보존한다. 새 HTTP 응답은 `.local/http/`에 저장한다. |
-| `src/`, `tests/`, `config/`, `prompts/`, `schemas/` | 소스, 오프라인 fixture, 설정과 주간 실행 계약을 담는다. |
+| `index.html`, `wiki/` | 홈·검색과 재생성 가능한 발행 HTML |
+| `data/` | 검증된 영구 지식과 발행 이력 |
+| `.local/sources/` | 재검증에 필요한 원문과 추출 문서 |
+| `.local/jobs/`, `.local/logs/` | 수집·추출·응답·재개 입력과 실행 로그 |
+| `.local/cache/` | HTTP 응답과 재생성 가능한 분석 캐시 |
+| `src/paper_review/resources/` | 설치 패키지에 포함한 프롬프트와 스키마 |
 
-`uv run --locked minewiki clean-cache`는 최근 완료 ISO 8주 이전의 `.local/http/` 응답과 용량을 보여준다.
+`uv run --locked minewiki clean-cache`는 최근 완료 ISO 8주 이전의 `.local/cache/http/` 응답과 용량을 보여준다.
 목록을 승인한 뒤 `uv run --locked minewiki clean-cache --apply --plan <확인값>`으로 실행한다.
 조회 후 내용이 바뀐 파일과 새로 만료된 응답은 보존한다. 미완료 주간 실행이 있으면 정리를 보류한다.
 다시 조회해 목록이 바뀌면 새 확인값이 필요하다.
@@ -266,9 +265,9 @@ uv run --locked minewiki build
 
 ## 뉴스 해설과 공통 개념 위키
 
-Codex가 웹 조사 후 `schemas/news.json`에 맞춰
-`analysis/weeks/YYYY-Www/news.json`을 작성한다. 발표·배경·원리·비교·평가·활용·한계·해석을
-구분하고, 사실 주장에는 `analysis/news/`의 원문 snapshot과 SHA-256·인용 근거를 붙인다.
+Codex가 웹 조사 후 `src/paper_review/resources/schemas/news.json`에 맞춰
+`.local/jobs/analysis/weeks/YYYY-Www/news.json`을 작성한다. 발표·배경·원리·비교·평가·활용·한계·해석을
+구분하고, 사실 주장에는 `.local/jobs/analysis/news/`의 원문 snapshot과 SHA-256·인용 근거를 붙인다.
 Python은 검색·해설 생성 대신 경계 검증과 렌더링을 수행한다. 외부 모델 API는 사용하지 않는다.
 
 `uv run paper-review --week YYYY-Www --build-news --no-open`으로 뉴스만 반영할 수 있다.
@@ -276,7 +275,7 @@ Python은 검색·해설 생성 대신 경계 검증과 렌더링을 수행한�
 없는 artifact를 강제하지 않으므로 주간 작업자는 WEEKLY_RUN.md에 따라 0건도 명시해야 한다.
 논문 완료와 뉴스 반영은 별도 단계이며 뉴스 실패는 non-zero로 보고하고 재실행으로 복구한다.
 
-뉴스는 `catalog/news.json`에 누적된다. 공식 URL·사건 키로 중복을 막고, 동일 개념은 exact
+뉴스는 `data/news.json`에 누적된다. 공식 URL·사건 키로 중복을 막고, 동일 개념은 exact
 이름·alias로 병합하되 기존 위키 본문을 덮어쓰지 않는다. 개념 페이지에 발표별 설명과
 근거를 더하며 뉴스↔개념, 공통 개념을 가진 논문 탐색을 제공한다. 링크는 연구 관계의 증명이
 아니다. 원문 일치 검사는 주장 자체의 진실성·독립 재현을 보장하지 않는다.

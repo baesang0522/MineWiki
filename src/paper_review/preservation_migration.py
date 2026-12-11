@@ -16,12 +16,12 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 from pydantic import ValidationError
 
-from paper_review.config import PathSettings
 from paper_review.models import ConceptsCatalog, DocumentManifest, PaperCard, StrictModel
 from paper_review.news_models import NewsCatalog
 from paper_review.preservation import FileRecord, Inventory, scan
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import StorageError, load_model
+from paper_review.storage.legacy import LegacyPaths
 from paper_review.storage.publication import PublicationManifest, verify_data
 from paper_review.study_guide import file_sha256
 
@@ -255,7 +255,7 @@ def _inspect(
         target for name in tuple(pending) for target in snapshot.references.get(name, [])
     )
     operational = {
-        *PathSettings().model_dump().values(),
+        *LegacyPaths().model_dump().values(),
         Path("catalog/news.json"),
         Path("knowledge/assets"),
         Path("knowledge/index.html"),

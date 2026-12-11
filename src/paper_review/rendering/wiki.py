@@ -14,13 +14,29 @@ from paper_review.storage.json_store import load_model, resolve_in_workspace
 from paper_review.study_guide import display_evidence
 
 
+def public_path(path: str) -> str:
+    """Resolve historical URLs in pinned records without changing their signed bytes."""
+    for prefix, destination in (
+        ("reports/news/", "wiki/news/"),
+        ("reports/", "wiki/weeks/"),
+        ("knowledge/", "wiki/"),
+    ):
+        if path.startswith(prefix):
+            return destination + path.removeprefix(prefix)
+    return path
+
+
 def display_cards(root: Path, settings: AppSettings, cards: list[PaperCard]) -> list[PaperCard]:
     """Use the published catalog's canonical filenames without altering analysis hashes."""
     path = resolve_in_workspace(root, settings.paths.processed_items)
     published = load_model(path, ProcessedCatalog).items if path.exists() else []
     links = {item.arxiv_id: item.report_path for item in published if item.arxiv_id}
     return [
-        card.model_copy(update={"html_path": links.get(card.arxiv_id or "") or card.html_path})
+        card.model_copy(
+            update={
+                "html_path": public_path(links.get(card.arxiv_id or "") or card.html_path or "")
+            }
+        )
         for card in cards
     ]
 
@@ -65,6 +81,17 @@ class WikiRenderer:
         news: list[NewsRecord] | None = None,
     ) -> list[Path]:
         """Render index, detail pages, map, and a stable local stylesheet."""
+        concepts = [c.model_copy(update={"html_path": public_path(c.html_path)}) for c in concepts]
+        news = [
+            n.model_copy(deep=True, update={"html_path": public_path(n.html_path)})
+            for n in news or []
+        ]
+        for record in news:
+            for source in record.item.sources:
+                if source.snapshot_path.startswith("analysis/news/"):
+                    source.snapshot_path = "data/news/" + source.snapshot_path.removeprefix(
+                        "analysis/news/"
+                    )
         aliases = concept_index(concepts)
         relations = [
             r.model_copy(

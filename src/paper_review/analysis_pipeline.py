@@ -30,8 +30,11 @@ from paper_review.models import (
     TokenUsage,
 )
 from paper_review.rendering.analysis import AnalysisRenderer
+from paper_review.resources import package_file
+from paper_review.resources import templates as template_directory
 from paper_review.storage.analysis_store import AnalysisStore, analysis_cache_key
-from paper_review.storage.document_store import DocumentStore
+from paper_review.storage.archive import verify_data
+from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, resolve_in_workspace
 
 SCHEMA_VERSION = "paper-analysis-v1"
@@ -57,7 +60,11 @@ def _model_schema(model: type[BaseModel]) -> dict[str, object]:
 
 
 def _load_prompt(root: Path, settings: AppSettings, filename: str) -> str:
-    path = resolve_in_workspace(root, settings.paths.prompts / filename)
+    path = (
+        package_file(f"prompts/{filename}")
+        if settings.paths.prompts == Path("src/paper_review/resources/prompts")
+        else resolve_in_workspace(root, settings.paths.prompts / filename)
+    )
     try:
         value = path.read_text(encoding="utf-8").strip()
     except OSError as exc:
@@ -75,7 +82,20 @@ def _stable_id(value: str) -> str:
 
 
 def _load_document(root: Path, settings: AppSettings, stable_id: str) -> PaperDocument:
-    stored = DocumentStore(root, settings.paths.document_cache).load(stable_id)
+    store = DocumentStore(root, settings.paths.document_cache)
+    if store.directory(stable_id).exists():
+        stored = store.load(stable_id)
+    else:
+        relative = settings.paths.papers / stable_path_slug(stable_id) / "document"
+        directory = resolve_in_workspace(root, relative)
+        stored = None
+        if directory.is_dir():
+            archive = verify_data(root)
+            for name in ("manifest.json", "document.json"):
+                archive.require((relative / name).relative_to("data"))
+            stored = store.load(stable_id, source_directory=directory)
+            if stored is not None:
+                archive.require((relative / store.source_filename(stored[0])).relative_to("data"))
     if stored is None or stored[2] is None:
         raise AnalysisPipelineError(
             f"Phase 2 document.json을 찾거나 검증할 수 없습니다: {stable_id}"
@@ -180,7 +200,7 @@ def _write_run(
 ) -> Path:
     path = resolve_in_workspace(
         root,
-        settings.paths.runs / "analysis" / f"{week}.json",
+        Path(".local/logs/analysis") / f"{week}.json",
     )
     atomic_write_model(path, record)
     return path
@@ -219,7 +239,7 @@ def run_analysis(
     report_directory = resolve_in_workspace(root, settings.paths.reports / "analysis" / week)
     if cached is not None:
         _, _, analysis = cached
-        index_path = AnalysisRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
+        index_path = AnalysisRenderer(template_directory(root, settings.paths.templates)).render(
             analysis, report_directory, cache_used=True
         )
         record = AnalysisRunRecord(
@@ -371,7 +391,7 @@ def run_analysis(
         _write_run(root, settings, week, stable_id, record)
         raise AnalysisPipelineError(str(exc)) from exc
 
-    index_path = AnalysisRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
+    index_path = AnalysisRenderer(template_directory(root, settings.paths.templates)).render(
         analysis, report_directory, cache_used=False
     )
     record = AnalysisRunRecord(

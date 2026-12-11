@@ -17,6 +17,7 @@ from paper_review.models import (
 )
 from paper_review.pipeline import PreviewDependencies, run_preview
 from paper_review.rendering.extraction import ExtractionRenderer
+from paper_review.resources import templates as template_directory
 from paper_review.storage.document_store import DocumentStore
 from paper_review.storage.http_cache import HttpResponseCache
 from paper_review.storage.json_store import atomic_write_model, resolve_in_workspace
@@ -104,7 +105,9 @@ def run_extraction(
                 replacement_order=replacement_order if original_rank is None else None,
                 candidate=candidate,
                 document=result.document,
-                document_path=result.document_path,
+                document_path=str(
+                    resolve_in_workspace(root, Path(result.document_path)).relative_to(root)
+                ),
                 cache_used=result.cache_used,
                 failed_sources=list(result.failed_sources),
             )
@@ -131,7 +134,7 @@ def run_extraction(
         root, settings.paths.reports / "extraction" / window.reference_week
     )
     index_path = ExtractionRenderer(
-        resolve_in_workspace(root, settings.paths.templates),
+        template_directory(root, settings.paths.templates),
         extraction_settings.preview_characters_per_section,
     ).render(record, report_directory)
     return ExtractionPipelineResult(index_path, run_path, len(successes), record.complete)

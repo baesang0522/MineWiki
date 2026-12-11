@@ -29,18 +29,42 @@ class DocumentStore:
             self.workspace, self.root.relative_to(self.workspace) / stable_path_slug(stable_id)
         )
 
-    def load(self, stable_id: str) -> tuple[DocumentManifest, bytes, PaperDocument | None] | None:
+    def load(
+        self, stable_id: str, *, source_directory: Path | None = None
+    ) -> tuple[DocumentManifest, bytes, PaperDocument | None] | None:
         """Load a complete manifest/raw pair and optional validated document."""
-        directory = self.directory(stable_id)
+        directory = (
+            self.directory(stable_id)
+            if source_directory is None
+            else resolve_in_workspace(self.workspace, source_directory)
+        )
         try:
-            manifest = load_model(directory / "manifest.json", DocumentManifest)
-            raw = (directory / self.source_filename(manifest)).read_bytes()
+            manifest = load_model(
+                resolve_in_workspace(directory, Path("manifest.json")), DocumentManifest
+            )
+            raw = resolve_in_workspace(directory, Path(self.source_filename(manifest))).read_bytes()
         except (OSError, RuntimeError):
             return None
-        if hashlib.sha256(raw).hexdigest() != manifest.source_sha256:
+        if (
+            manifest.stable_id != stable_id
+            or len(raw) != manifest.source_bytes
+            or hashlib.sha256(raw).hexdigest() != manifest.source_sha256
+        ):
             return None
+        document: PaperDocument | None
         try:
-            document = load_model(directory / "document.json", PaperDocument)
+            document = load_model(
+                resolve_in_workspace(directory, Path("document.json")), PaperDocument
+            )
+            if (
+                document.stable_id != stable_id
+                or document.source_sha256 != manifest.source_sha256
+                or document.source_url != manifest.source_url
+                or document.source != manifest.source
+                or document.parser_name != manifest.parser_name
+                or document.parser_version != manifest.parser_version
+            ):
+                document = None
         except RuntimeError:
             document = None
         return manifest, raw, document

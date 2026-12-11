@@ -234,15 +234,14 @@ class FakeProvider:
 
 def workspace(tmp_path: Path) -> tuple[AppSettings, PaperDocument, bytes]:
     (tmp_path / "config").mkdir()
-    (tmp_path / "catalog").mkdir()
+    (tmp_path / "data").mkdir()
     (tmp_path / "src/paper_review/rendering").mkdir(parents=True)
     shutil.copy(PROJECT_ROOT / "config/settings.yaml", tmp_path / "config/settings.yaml")
-    shutil.copytree(PROJECT_ROOT / "prompts", tmp_path / "prompts")
     shutil.copytree(
         PROJECT_ROOT / "src/paper_review/rendering/templates",
         tmp_path / "src/paper_review/rendering/templates",
     )
-    catalog = tmp_path / "catalog/processed_items.json"
+    catalog = tmp_path / "data/processed_items.json"
     catalog.write_text('{"items": []}\n', encoding="utf-8")
     raw = (DOCUMENT_FIXTURES / "paper.md").read_bytes()
     document = parse_markdown(
@@ -297,8 +296,8 @@ def test_pipeline_repairs_once_caches_and_escapes_without_touching_catalog(tmp_p
     assert first.analysis.repair_attempted
     assert provider.synthesis_calls == 2
     assert "&lt;unsafe&gt;" in first.index_path.read_text(encoding="utf-8")
-    assert (tmp_path / "catalog/processed_items.json").read_bytes() == catalog_before
-    cache_directory = tmp_path / "cache/analysis"
+    assert (tmp_path / "data/processed_items.json").read_bytes() == catalog_before
+    cache_directory = tmp_path / ".local/cache/analysis"
     assert cache_directory.exists()
 
     cached_provider = FakeProvider(document, cache_identity="same-artifact")
@@ -327,8 +326,8 @@ def test_artifact_boundary_failure_records_non_success_without_cache(tmp_path: P
     provider = FakeProvider(document, model=f"failure-{failure}", failure=failure)
     with pytest.raises(AnalysisPipelineError, match=failure):
         run_analysis(tmp_path, settings, "2026-W35", "2608.16157", provider)
-    assert not list((tmp_path / "cache/analysis").rglob("manifest.json"))
-    run = next((tmp_path / "runs/analysis").rglob("*.json"))
+    assert not list((tmp_path / ".local/cache/analysis").rglob("manifest.json"))
+    run = next((tmp_path / ".local/logs/analysis").rglob("*.json"))
     assert json.loads(run.read_text())["status"] == "failed"
 
 
@@ -345,7 +344,7 @@ def test_evidence_repair_is_attempted_at_most_once(tmp_path: Path) -> None:
     with pytest.raises(AnalysisPipelineError, match="99 tok/s"):
         run_analysis(tmp_path, settings, "2026-W35", "2608.16157", provider)
     assert provider.synthesis_calls == 2
-    assert not list((tmp_path / "cache/analysis").rglob("manifest.json"))
+    assert not list((tmp_path / ".local/cache/analysis").rglob("manifest.json"))
 
 
 def test_missing_document_is_rejected_before_analysis(tmp_path: Path) -> None:
@@ -396,7 +395,7 @@ def test_cache_identity_changes_and_paper_directories_are_isolated(tmp_path: Pat
     original = analysis_cache_key(base)
     for field in base:
         assert analysis_cache_key({**base, field: f"{base[field]}-changed"}) != original
-    store = AnalysisStore(tmp_path, Path("cache/analysis"))
+    store = AnalysisStore(tmp_path, Path(".local/cache/analysis"))
     assert store.directory("arxiv:2608.16157", original) != store.directory(
         "arxiv:2608.99999", original
     )

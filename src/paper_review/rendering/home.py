@@ -12,11 +12,13 @@ from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, preferred_identifier
 from paper_review.models import ConceptsCatalog, PaperCard, ProcessedCatalog
 from paper_review.news_models import NewsCatalog
-from paper_review.rendering.wiki import WikiRenderer
+from paper_review.rendering.wiki import WikiRenderer, public_path
+from paper_review.resources import templates as template_directory
+from paper_review.storage.archive import published_cards
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
 from paper_review.weeks import iso_week_label
 
-HOME_SOURCE = Path("reports/.home-source")
+RESEARCH_MAP = Path("wiki/research-map.html")
 
 
 @dataclass
@@ -38,17 +40,15 @@ def stage_home(
     *,
     card_paths: list[Path] | None = None,
     staged_publications_only: bool = False,
-    wiki_path: Path = Path("knowledge"),
 ) -> None:
     """Render index.html using staged publication files in preference to existing ones."""
     if (root / "index.html").is_symlink():
         raise StorageError("통합 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다")
-    map_staged = (stage / wiki_path / "research-map.html").is_file()
-    if map_staged:
-        output = root / HOME_SOURCE
+    if (stage / RESEARCH_MAP).is_file():
+        output = root / RESEARCH_MAP
         if output.is_symlink() or output.parent.is_symlink():
             raise StorageError(
-                f"발행 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다: {HOME_SOURCE}"
+                f"발행 홈의 출력 경로에는 심볼릭 링크를 사용할 수 없습니다: {RESEARCH_MAP}"
             )
     paths = settings.paths
 
@@ -72,23 +72,24 @@ def stage_home(
         )
 
     def link(value: str) -> str:
-        name, _, fragment = value.partition("#")
+        name, _, fragment = public_path(value).partition("#")
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".html":
             raise StorageError(f"로컬 HTML 상세 경로가 유효하지 않습니다: {value}")
-        if relative.is_relative_to("knowledge"):
-            relative = wiki_path / relative.relative_to("knowledge")
         if not published(relative).is_file():
             return ""
         return quote(relative.as_posix()) + ("#" + quote(fragment, safe="") if fragment else "")
 
     reports = {p.parent.name: link(str(p)) for p in files(paths.reports, "????-W??/index.html")}
-    bulletins = {p.stem: link(str(p)) for p in files(paths.reports / "news", "????-W??.html")}
+    bulletins = {p.stem: link(str(p)) for p in files(Path("wiki/news"), "????-W??.html")}
     entries: list[Entry] = []
     concept_origins: dict[str, list[Entry]] = defaultdict(list)
     cards: dict[str, PaperCard] = {}
     if card_paths is None:
-        card_paths = files(paths.papers, "*.json")
+        staged_cards = (
+            p.relative_to(stage) for p in (stage / paths.papers).glob(paths.card_pattern())
+        )
+        card_paths = sorted(set(published_cards(root, paths)).union(staged_cards))
     for path in card_paths:
         card = load_model(published(path), PaperCard)
         cards[card.stable_id] = card
@@ -190,10 +191,10 @@ def stage_home(
     entries.sort(key=lambda e: e.title.casefold())
     earliest = datetime.min.replace(tzinfo=UTC)
     entries.sort(key=lambda e: (e.added_week, e.created_at or earliest), reverse=True)
-    template = WikiRenderer(resolve_in_workspace(root, paths.templates)).environment.get_template(
+    template = WikiRenderer(template_directory(root, paths.templates)).environment.get_template(
         "home.html"
     )
-    map_path = published(wiki_path / "research-map.html")
+    map_path = published(RESEARCH_MAP)
     map_anchors = set()
     if map_path.is_file():
         page = BeautifulSoup(map_path.read_text(encoding="utf-8"), "html.parser")
@@ -206,17 +207,9 @@ def stage_home(
             archive=sorted(reports.keys() | bulletins.keys(), reverse=True),
             weeks=sorted({w for e in entries for w, _ in e.origins}, reverse=True),
             sources=sorted({s for e in entries for _, s in e.origins if s}),
-            wiki=link("knowledge/index.html"),
-            research_map=link("knowledge/research-map.html"),
+            wiki=link("wiki/index.html"),
+            research_map=link("wiki/research-map.html"),
             map_anchors=map_anchors,
         ),
         encoding="utf-8",
     )
-    # Record the publisher's inputs in the same staged commit as the map and home.
-    if map_staged:
-        source = "archive" if staged_publications_only else "catalog"
-        if wiki_path == Path("wiki"):
-            source = "wiki"
-        marker = stage / HOME_SOURCE
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        marker.write_text(f"{source}\n", encoding="utf-8")

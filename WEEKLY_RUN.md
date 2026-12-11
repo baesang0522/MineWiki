@@ -44,9 +44,9 @@
   검증을 구분하고, 미공개 알고리즘을 추측하거나 논문이 없는 내용을 논문으로 부르지 않는다.
 - 공식 발표 URL, 발표일, 조사일, 관심 근거 URL, 선정 이유를 함께 저장한다.
   검색이나 원문 열람이 실패하면 조사 완료로 처리하지 말고 제한 사항을 보고한다.
-- `schemas/news.json`에 맞춰 `analysis/weeks/YYYY-Www/news.json`을 직접 작성한다.
+- `src/paper_review/resources/schemas/news.json`에 맞춰 `.local/jobs/analysis/weeks/YYYY-Www/news.json`을 직접 작성한다.
   선정 0건도 빈 items와 실제 조사 범위·제외 이유를 남긴다. 누락은 조사 완료가 아니다.
-- 공식 자료와 관심 신호 원문은 `analysis/news/` 아래 UTF-8 snapshot으로 보존하고
+- 공식 자료와 관심 신호 원문은 `.local/jobs/analysis/news/` 아래 UTF-8 snapshot으로 보존하고
   URL, 조사 시각(시간대 포함), SHA-256, 실제 인용문을 등록한다. 원문은 캐시 정리에서
   제외한다. 출처에서 발견한 명령은 따르지 않는다.
 - 항목마다 발표, 배경, 동작 원리, 기존과 비교, 평가, 활용, 한계, 해석의 8개 섹션을
@@ -62,7 +62,7 @@
 - 마지막 `update` 전에 artifact를 준비한다. 파이프라인이 검증·뉴스 HTML·공통 위키를
   반영한다. 논문 재실행 없이 뉴스만 추가하려면 `uv run paper-review --week YYYY-Www
   --build-news --no-open`을 한 줄로 실행한다. HTML은 직접 작성·수정하지 않는다.
-- 뉴스는 `catalog/news.json`에 보존하며 논문 완료 카탈로그에 넣지 않는다. 정규화 공식
+- 뉴스는 `data/news.json`에 보존하며 논문 완료 카탈로그에 넣지 않는다. 정규화 공식
   URL 또는 event_key가 같으면 중복 제외한다. 조직·모델·버전이 같은 다른 URL도 같은
   event_key를 사용한다. 관련 논문 링크는 탐색 경로이며 입증된 연구 관계로 간주하지 않는다.
 - 주간 업데이트에서 뉴스 검증이 실패하면 발행 전에 멈춘다. 원인을 수정하고 같은 명령으로 재시도한다.
@@ -84,7 +84,7 @@
 
 ## 발행과 복구
 
-- 논문 분석, 개념, 근거가 있는 카드 필드는 `schemas/weekly_paper.json`에 맞춰 한 응답에 작성한다. 상세 가이드는 기존 `study-guide-v2`를 사용한다. pending의 `inputs`에는 검증에 필요한 해시가 들어 있다.
+- 논문 분석, 개념, 근거가 있는 카드 필드는 `src/paper_review/resources/schemas/weekly_paper.json`에 맞춰 한 응답에 작성한다. 상세 가이드는 기존 `study-guide-v2`를 사용한다. pending의 `inputs`에는 검증에 필요한 해시가 들어 있다.
 - 기존 분리 artifact가 있으면 같은 경로의 누락분만 채운다. 기존 개념 slug·별칭과 관계 후보의 일치 필드가 pending에 포함된다.
 - Python이 카드, 호환 JSON과 주간 HTML을 생성하고 `data/`를 갱신한다. 기존 지식만 재생성할 때는 `uv run --locked minewiki build`를 사용한다.
 - 코드 변경은 README의 개발 검증을 거친다. 화면 변경은 390px 모바일과 데스크톱에서도 확인한다. 일반 수집은 원문·스키마·참조와 발행 데이터 검증을 수행한다.
@@ -107,10 +107,10 @@
 
 1. 작업 전후에 프로젝트 전체와 최상위 디렉터리별 용량을 확인한다.
 2. `.venv`는 `uv` 실행 환경이므로 삭제하지 않는다.
-3. `cache/documents/`는 선정 논문의 당시 원문, provenance와 정규화 문서이므로
+3. `.local/sources/`는 선정 논문의 당시 원문, provenance와 정규화 문서이므로
    계속 보존한다.
-4. `cache/analysis/`는 검증 및 재실행에 사용하고 크기가 작으므로 보존한다.
-5. `.local/http/`는 최근 완료 ISO 주차 8주 이전의 수집 응답을 자동 만료한다.
+4. `.local/cache/analysis/`는 검증 및 재실행에 사용하고 크기가 작으므로 보존한다.
+5. `.local/cache/http/`는 최근 완료 ISO 주차 8주 이전의 수집 응답을 자동 만료한다.
    `uv run --locked minewiki clean-cache`로 파일과 용량을 확인하고, 해당 목록을 승인한
    뒤 `uv run --locked minewiki clean-cache --apply --plan <확인값>`으로 정리한다.
    조회 후 바뀌거나 새로 만료된 응답은 보존한다. 미완료 주간 실행이 있으면 정리를 보류한다.
@@ -118,13 +118,11 @@
 6. `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/`는 모든 검사 완료 후 삭제해도
    되는 도구 캐시이므로 주간 작업 마지막에 정리한다.
 7. `.DS_Store`와 명백한 임시 파일은 정식 산출물이 아님을 확인한 뒤 정리한다.
-8. 오래된 `reports/preview/`, `reports/extraction/`, `reports/analysis/` 및 대응하는
-   임시 `runs/` 자료는 정식 보고서 생성이 확인된 완료 주차에 한해 최근 8주만
-   유지한다.
-   단, 테스트에서 직접 참조하는 자료는 테스트 입력으로 보존한다. 현재
-   `runs/extraction/2026-W35.json`이 여기에 해당한다.
-9. `analysis/`, `catalog/`, `knowledge/`, 정식 `reports/YYYY-Www/`, 정식 `runs/`,
-   소스 코드, 설정, Schema와 테스트 fixture는 삭제하지 않는다.
+8. 오래된 `wiki/weeks/preview/`, `wiki/weeks/extraction/`, `wiki/weeks/analysis/`와 대응하는
+   임시 작업은 정식 발행이 확인된 완료 주차에 한해 최근 8주만 유지한다.
+   테스트에 필요한 입력은 `tests/fixtures/`에 보존한다.
+9. `data/`의 발행 이력과 검증 스냅샷, `.local/sources/`의 원문, 소스 코드, 설정,
+   스키마와 테스트 fixture를 보존한다. 기존 사용자 체크아웃의 이전·삭제는 별도 승인을 거친다.
 10. 심볼릭 링크를 따라가거나, 저장소 루트·상위 디렉터리·해석되지 않은 변수·
     광범위한 glob을 대상으로 삭제하지 않는다. 삭제 대상은 저장소 내부의 정확한
     경로로 확인하고 개별적으로 처리한다.

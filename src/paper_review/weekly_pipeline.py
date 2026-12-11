@@ -39,12 +39,16 @@ from paper_review.news_pipeline import stage_news, validate_news_concept_links
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.weekly_final import WeeklyFinalRenderer, validate_report_links
 from paper_review.rendering.wiki import WikiRenderer, display_cards
+from paper_review.resources import package_file
+from paper_review.resources import templates as template_directory
+from paper_review.storage.archive import stage_manifest
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.storage.weekly_lock import weekly_lock
 from paper_review.study_guide import StudyGuideError, validate_study_guide
 from paper_review.weekly_inputs import stage_paper_input
 from paper_review.wiki_pipeline import (
+    ANALYSIS_FILES,
     WikiCatalogs,
     changed_files,
     commit_staged,
@@ -156,7 +160,7 @@ def _write_state(
     processed_count: int = 0,
     stage_details: dict[str, dict[str, str]] | None = None,
 ) -> Path:
-    path = resolve_in_workspace(root, settings.paths.runs / f"{week}.json")
+    path = resolve_in_workspace(root, Path(".local/logs") / f"{week}.json")
     atomic_write_model(
         path,
         WeeklyPipelineRun(
@@ -209,7 +213,7 @@ def _pending(
         "extraction": "succeeded",
         "analysis_artifacts": "action_required",
     }
-    run_path = resolve_in_workspace(root, settings.paths.runs / f"{week}.json")
+    run_path = resolve_in_workspace(root, Path("data/weeks") / week / "run.json")
     if run_path.is_file() and load_model(run_path, WeeklyPipelineRun).status == "succeeded":
         raise ActionRequiredError(path)
     _write_state(
@@ -254,7 +258,7 @@ def _paper_artifacts(
             relative = settings.paths.runs / "inputs" / extraction.reference_week / f"{slug}.json"
             bundle = resolve_in_workspace(root, relative)
             if bundle.exists():
-                directory = staged / settings.paths.analysis_artifacts / slug
+                directory = staged / settings.paths.papers / slug
                 stage_paper_input(bundle, directory, item.document)
             else:
                 missing.append(
@@ -267,10 +271,12 @@ def _paper_artifacts(
                         prompt_version="codex-local-weekly-v1",
                         schema_version="weekly-paper-v1",
                         status="missing",
-                        inputs={"schema": "schemas/weekly_paper.json"},
+                        inputs={"schema": str(package_file("schemas/weekly_paper.json"))},
                     )
                 )
                 continue
+        destination = staged / settings.paths.papers / slug
+        destination.mkdir(parents=True, exist_ok=True)
         for artifact_type, filename, schema in specs:
             path = resolve_in_workspace(directory, Path(filename))
             if not path.exists():
@@ -286,7 +292,9 @@ def _paper_artifacts(
                         status="missing",
                     )
                 )
-        analysis_path = resolve_in_workspace(directory, Path("paper-analysis.json"))
+            elif path != destination / filename:
+                (destination / filename).write_bytes(path.read_bytes())
+        analysis_path = destination / "paper-analysis.json"
         if analysis_path.exists():
             analysis_paths[stable_id] = analysis_path
     return analysis_paths, missing
@@ -312,7 +320,11 @@ def _study_guides(
         stable_id = extracted.document.stable_id
         safe_id = stable_path_slug(stable_id)
         directory = resolve_in_workspace(root, settings.paths.analysis_artifacts / safe_id)
-        guide = load_model(resolve_in_workspace(directory, Path("study-guide.json")), StudyGuide)
+        guide_path = staged / settings.paths.papers / safe_id / "study-guide.json"
+        guide_path.write_bytes(
+            resolve_in_workspace(directory, Path("study-guide.json")).read_bytes()
+        )
+        guide = load_model(guide_path, StudyGuide)
         if guide.stable_id != stable_id:
             raise WeeklyPipelineError(f"study guide stable_id 불일치: {stable_id}")
         document_path = resolve_in_workspace(
@@ -333,9 +345,7 @@ def _study_guides(
                 guide,
                 document_path=document_path,
                 analysis_path=analysis_hash_paths[stable_id],
-                paper_card_path=resolve_in_workspace(
-                    staged, settings.paths.papers / f"{safe_id}.json"
-                ),
+                paper_card_path=resolve_in_workspace(staged, settings.paths.card(safe_id)),
                 concept_catalog_path=locked_catalog,
                 document=extracted.document,
                 concept_slugs={item.slug for item in concepts.concepts},
@@ -356,7 +366,7 @@ def run_weekly(
     resume: bool,
     no_open: bool,
     opener: Callable[[Path], bool] = _open,
-    archive: Callable[[], object] | None = None,
+    require_news: bool = False,
     reuse_extraction: bool = False,
 ) -> WeeklyPipelineResult:
     """Resume extraction, validate the week, then publish changed files and archive together."""
@@ -372,7 +382,7 @@ def run_weekly(
             resume=resume,
             no_open=no_open,
             opener=opener,
-            archive=archive,
+            require_news=require_news,
             reuse_extraction=reuse_extraction,
         )
 
@@ -387,7 +397,7 @@ def _run_weekly(
     resume: bool,
     no_open: bool,
     opener: Callable[[Path], bool],
-    archive: Callable[[], object] | None,
+    require_news: bool,
     reuse_extraction: bool,
 ) -> WeeklyPipelineResult:
     extraction_path = resolve_in_workspace(
@@ -504,12 +514,10 @@ def _run_weekly(
         report_relative = settings.paths.reports / week
         processed_path = settings.paths.processed_items
         relations_path = settings.paths.relations
-        run_relative = settings.paths.runs / f"{week}.json"
+        run_relative = Path("data/weeks") / week / "run.json"
         stage_concepts(root, settings, staged, concepts)
         for key, card in cards.items():
-            atomic_write_model(
-                staged / settings.paths.papers / f"{stable_path_slug(key)}.json", card
-            )
+            atomic_write_model(staged / settings.paths.card(stable_path_slug(key)), card)
         legacy_candidates = [item for item in directed if item.source_id < item.target_id]
         candidates = sorted(
             within_week.values(), key=lambda candidate: (candidate.source_id, candidate.target_id)
@@ -555,14 +563,12 @@ def _run_weekly(
                                 )
                             ),
                             "analysis_sha256": _sha(analysis_paths[stable_id]),
-                            "paper_card_sha256": _sha(
-                                staged / settings.paths.papers / f"{slug}.json"
-                            ),
+                            "paper_card_sha256": _sha(staged / settings.paths.card(slug)),
                             "concept_catalog_sha256": _sha(staged / settings.paths.concepts),
                         },
                     )
                 )
-        if archive is not None and not news_path.exists():
+        if require_news and not news_path.exists():
             pending.append(
                 PendingArtifact(
                     artifact_type="news",
@@ -570,11 +576,11 @@ def _run_weekly(
                     prompt_version="codex-local-phase5-v1",
                     schema_version="news-v1",
                     status="missing",
-                    inputs={"schema": "schemas/news.json"},
+                    inputs={"schema": str(package_file("schemas/news.json"))},
                 )
             )
         if not relation_path.exists() and not candidates and issued_relation_inputs is None:
-            relation_path = staged / relation_relative
+            relation_path = staged / "data/weeks" / week / relation_relative.name
             atomic_write_model(
                 relation_path,
                 ResearchRelationsArtifact(
@@ -741,7 +747,7 @@ def _run_weekly(
                 "주간 종합의 읽기 순서 또는 주제에 잘못된 논문 참조가 있습니다"
             )
         publication = PublishedWeek.from_extraction(extraction)
-        publication_path = settings.paths.analysis_artifacts / "weeks" / week / "publication.json"
+        publication_path = Path("data/weeks") / week / "publication.json"
         atomic_write_model(staged / publication_path, publication)
         by_id = {
             preferred_identifier(doi=item.doi, arxiv_id=item.arxiv_id, url=item.source_url): item
@@ -760,7 +766,7 @@ def _run_weekly(
                 doi=candidate.doi,
                 arxiv_id=candidate.arxiv_id,
                 processed_week=week,
-                report_path=f"reports/{week}/papers/{order:02d}-{stable_path_slug(extracted.document.stable_id)}.html",
+                report_path=f"{report_relative}/papers/{order:02d}-{stable_path_slug(extracted.document.stable_id)}.html",
                 discovered_from=sorted(
                     {item.source for item in candidate.discovered_from},
                     key=lambda value: value.value,
@@ -780,7 +786,7 @@ def _run_weekly(
         guides = _study_guides(
             root, settings, extraction, concepts, catalogs.cards, staged, analysis_paths
         )
-        templates = resolve_in_workspace(root, settings.paths.templates)
+        templates = template_directory(root, settings.paths.templates)
         rendered = WeeklyFinalRenderer(templates).render(
             staged / report_relative,
             publication,
@@ -793,7 +799,7 @@ def _run_weekly(
             news_available=news_path.exists(),
         )
         WikiRenderer(templates).render(
-            staged / "knowledge",
+            staged / "wiki",
             concepts.concepts,
             combined_relations,
             display,
@@ -802,25 +808,18 @@ def _run_weekly(
         )
         if news_path.exists():
             validate_news_concept_links(staged, settings, week, records)
-        news_pages = (
-            [staged / settings.paths.reports / "news" / f"{week}.html"]
-            if news_path.exists()
-            else []
-        )
+        news_pages = [staged / "wiki/news" / f"{week}.html"] if news_path.exists() else []
         validate_report_links(root, staged, [*rendered, *news_pages])
         statuses: dict[str, StageStatus] = {name: "succeeded" for name in WEEKLY_STAGE_NAMES}
         statuses["browser_open"] = "skipped" if no_open else "succeeded"
         artifact_hashes = {
-            str(path.relative_to(base)): _sha(resolve_in_workspace(base, path.relative_to(base)))
-            for base in (root, staged)
-            for item in extraction.successful
-            for path in sorted(
-                resolve_in_workspace(
-                    base,
-                    settings.paths.analysis_artifacts / stable_path_slug(item.document.stable_id),
-                ).glob("*.json")
-            )
+            str((analysis.parent / name).relative_to(staged)): _sha(analysis.parent / name)
+            for analysis in analysis_paths.values()
+            for name in (*ANALYSIS_FILES, "study-guide.json")
         }
+        week_dir = staged / publication_path.parent
+        (week_dir / relation_relative.name).write_bytes(relation_path.read_bytes())
+        (week_dir / synthesis_filename).write_bytes(synthesis_path.read_bytes())
         artifacts_sha = analysis_artifacts_sha256(artifact_hashes)
         cards_sha = _payload_sha(
             {key: value.model_dump(mode="json") for key, value in sorted(cards.items())}
@@ -866,12 +865,12 @@ def _run_weekly(
             "relation_artifact": {
                 "input_sha256": shortlist_sha,
                 "output_sha256": _sha(relation_path),
-                "cache_path": str(relation_relative),
+                "cache_path": str(publication_path.parent / relation_relative.name),
             },
             "weekly_synthesis": {
                 "input_sha256": synthesis_input_sha,
                 "output_sha256": _sha(synthesis_path),
-                "cache_path": str(synthesis_path.relative_to(root)),
+                "cache_path": str(publication_path.parent / synthesis_filename),
             },
             "rendering": {
                 "input_sha256": _sha(synthesis_path),
@@ -898,11 +897,8 @@ def _run_weekly(
         atomic_write_model(staged / run_relative, run_record)
         stage_home(root, settings, staged)
         discard_unreferenced_staged_snapshots(root, settings, staged)
-        files = changed_files(root, staged)
-        if archive is None:
-            commit_staged(staged, root, files)
-        else:
-            commit_staged(staged, root, files, finalize=archive)
+        stage_manifest(root, staged)
+        commit_staged(staged, root, changed_files(root, staged))
     index_path = resolve_in_workspace(root, report_relative / "index.html")
     if not no_open and not opener(index_path):
         raise WeeklyPipelineError("최종 보고서를 브라우저로 열지 못했습니다")

@@ -18,7 +18,7 @@ from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endp
 
 
 def test_source_catalog_has_no_self_relations() -> None:
-    catalog = load_model(Path("catalog/relations.json"), RelationsCatalog)
+    catalog = load_model(Path("data/relations.json"), RelationsCatalog)
     assert all(
         (r.source_kind, r.source_id) != (r.target_kind, r.target_id) for r in catalog.relations
     )
@@ -30,7 +30,7 @@ def test_source_catalog_has_no_self_relations() -> None:
 
 
 def test_published_graph_has_cross_week_links() -> None:
-    graph = json.loads(Path("knowledge/graph.json").read_bytes())
+    graph = json.loads(Path("wiki/graph.json").read_bytes())
     paper_edges = [
         e
         for e in graph["edges"]
@@ -47,9 +47,7 @@ def test_published_graph_has_cross_week_links() -> None:
         and e["reason"]
         for e in graph["edges"]
     )
-    assert (
-        f"paper→paper 관계: {len(paper_edges)}건" in Path("knowledge/research-map.html").read_text()
-    )
+    assert f"paper→paper 관계: {len(paper_edges)}건" in Path("wiki/research-map.html").read_text()
 
 
 def test_cross_week_graph_requires_evidence_and_is_deterministic(tmp_path: Path) -> None:
@@ -67,7 +65,7 @@ def test_cross_week_graph_requires_evidence_and_is_deterministic(tmp_path: Path)
         PaperCard(
             stable_id=key,
             title=key,
-            html_path=f"reports/{week}/papers/{key}.html",
+            html_path=f"wiki/weeks/{week}/papers/{key}.html",
             datasets=["Dataset A"],
             field_evidence={"datasets": [ref]} if supported else {},
         )
@@ -87,9 +85,9 @@ def test_cross_week_graph_requires_evidence_and_is_deterministic(tmp_path: Path)
     assert edge["verification_status"] == "suggested"
     assert {s["record"] for s in edge["sources"]} == {"paper:new", "paper:old"}
     assert "Dataset A" in edge["reason"]
-    assert "reports/2026-W35/papers/old.html" in (tmp_path / "research-map.html").read_text()
+    assert "wiki/weeks/2026-W35/papers/old.html" in (tmp_path / "research-map.html").read_text()
     page = BeautifulSoup((tmp_path / "research-map.html").read_bytes(), "html.parser")
-    assert page.find(id="node-paper:old").a["href"] == "../reports/2026-W35/papers/old.html"
+    assert page.find(id="node-paper:old").a["href"] == "../wiki/weeks/2026-W35/papers/old.html"
     relation = page.select_one("#relations [data-source][data-target]")
     assert {relation["data-source"], relation["data-target"]} == {"paper:old", "paper:new"}
     assert relation["data-status"] == "suggested"
@@ -104,7 +102,7 @@ def test_map_preserves_detail_fragments_and_omits_nonlocal_links(tmp_path: Path)
     cards = [
         PaperCard(stable_id=key, title=key, html_path=path)
         for key, path in [
-            ("local", "reports/paper guide.html#요약"),
+            ("local", "wiki/weeks/paper guide.html#요약"),
             ("outside", "../outside.html"),
             ("abs", "/private/report.html"),
             ("external", "https://example.org/report.html"),
@@ -114,7 +112,7 @@ def test_map_preserves_detail_fragments_and_omits_nonlocal_links(tmp_path: Path)
     renderer.render_graph(tmp_path, [], [], cards, [])
     page = BeautifulSoup((tmp_path / "research-map.html").read_bytes(), "html.parser")
     assert [a["href"] for a in page.select("#records a")] == [
-        "../reports/paper%20guide.html#%EC%9A%94%EC%95%BD"
+        "../wiki/weeks/paper%20guide.html#%EC%9A%94%EC%95%BD"
     ]
     assert len(page.select("#records li")) == len(cards)
 
@@ -160,14 +158,14 @@ def test_forward_citation_and_reviewed_relation_precedence() -> None:
         title="Old",
         arxiv_id="2301.00001",
         doi="10.1234/example",
-        html_path="reports/2023-W01/papers/z.html",
+        html_path="wiki/weeks/2023-W01/papers/z.html",
     )
     new = PaperCard(
         stable_id="a",
         title="New",
         referenced_arxiv_ids=["2301.00001v2", "2301.00001v1"],
         referenced_dois=["10.1234/example"],
-        html_path="reports/2024-W01/papers/a.html",
+        html_path="wiki/weeks/2024-W01/papers/a.html",
     )
     (citation,) = build_graph([], [], [old, new], []).edges
     assert (citation.source, citation.target, citation.relation_type) == (

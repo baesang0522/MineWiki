@@ -1,8 +1,8 @@
 {% from 'news_blocks.html' import block %}
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ artifact.reference_week }} 기술 동향 해설</title><link rel="stylesheet" href="../../knowledge/assets/style.css"></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ artifact.reference_week }} 기술 동향 해설</title><link rel="stylesheet" href="../assets/style.css"></head><body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-<nav aria-label="주요 탐색"><a href="../../knowledge/index.html">개념 위키</a><a href="../../knowledge/research-map.html">연구 맵</a>{% if has_weekly %}<a href="../{{ artifact.reference_week }}/index.html">주간 논문</a>{% endif %}</nav>
+<nav aria-label="주요 탐색"><a href="../index.html">개념 위키</a><a href="../research-map.html">연구 맵</a>{% if has_weekly %}<a href="../weeks/{{ artifact.reference_week }}/index.html">주간 논문</a>{% endif %}</nav>
 <h1>{{ artifact.reference_week }} 논문 밖 기술 동향</h1>
 <p>{{ artifact.search_summary_ko }}</p>
 <p>공식 주장은 독립 검증과 구분합니다. 출처 대조는 인용의 일치를 확인하며 주장 자체의 사실성을 보증하지 않습니다.</p>
@@ -14,7 +14,7 @@
 <p><a href="{{ item.announcement_url }}">공식 발표 읽기</a></p>
 <details class="reading-toc"><summary>해설 목차 펼치기</summary><nav aria-label="뉴스 해설 목차">{% for section in item.sections %}<a href="#{{ record.id }}-{{ section.key }}">{{ section.title }}</a>{% endfor %}</nav></details>
 {% for section in item.sections %}<section id="{{ record.id }}-{{ section.key }}"><h3>{{ section.title }}</h3>{% for paragraph in section.blocks %}{{ block(paragraph, item.sources) }}{% endfor %}</section>{% endfor %}
-<section><h3>함께 공부할 개념</h3><ul>{% for name, slug in record.concept_slugs.items() %}<li><a href="../../knowledge/concepts/{{ slug }}.html">{{ name }}</a></li>{% endfor %}</ul></section>
+<section><h3>함께 공부할 개념</h3><ul>{% for name, slug in record.concept_slugs.items() %}<li><a href="../concepts/{{ slug }}.html">{{ name }}</a></li>{% endfor %}</ul></section>
 <section><h3>관련 논문</h3><p>아래 연결은 명시된 관련 논문 또는 공통 개념에 따른 탐색 경로이며 성능 우열이나 직접적인 후속 연구를 뜻하지 않습니다.</p><ul>{% for card in cards %}{% if card.stable_id in item.related_paper_ids or card.concept_ids|select('in', record.concept_slugs.values())|list %}<li><a href="../../{{ card.html_path }}">{{ card.title }}</a></li>{% endif %}{% endfor %}</ul></section>
 <section><h3>자료와 관심 근거</h3><ul>{% for source in item.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a> · {{ {'official':'공식 발표·문서', 'independent':'독립 평가', 'community':'커뮤니티'}[source.kind] }} · 확인 {{ source.retrieved_at.date() }}{% if source.id in item.attention_source_ids %} · 관심 신호{% endif %}</li>{% endfor %}</ul></section>
 </article>{% else %}<p>선정할 새로운 기술 동향이 없습니다.</p>{% endfor %}

@@ -1,0 +1,121 @@
+{
+  "reference_week": "2026-W38",
+  "status": "succeeded",
+  "extraction_sha256": "5ab09f18165a666e7ae32ec8d604dcd65dbe2cfe5e7eee20e2210b1950169a55",
+  "stages": [
+    {
+      "name": "collection",
+      "status": "succeeded",
+      "input_sha256": null,
+      "output_sha256": "5ab09f18165a666e7ae32ec8d604dcd65dbe2cfe5e7eee20e2210b1950169a55",
+      "cache_path": "runs/preview/2026-W38.json",
+      "error": null
+    },
+    {
+      "name": "selection",
+      "status": "succeeded",
+      "input_sha256": null,
+      "output_sha256": "9376aa266380fc8067853ba774d1890713ae95c9c09bd097ca6d840074922e3d",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "extraction",
+      "status": "succeeded",
+      "input_sha256": "9376aa266380fc8067853ba774d1890713ae95c9c09bd097ca6d840074922e3d",
+      "output_sha256": "5ab09f18165a666e7ae32ec8d604dcd65dbe2cfe5e7eee20e2210b1950169a55",
+      "cache_path": "runs/extraction/2026-W38.json",
+      "error": null
+    },
+    {
+      "name": "analysis_artifacts",
+      "status": "succeeded",
+      "input_sha256": "5ab09f18165a666e7ae32ec8d604dcd65dbe2cfe5e7eee20e2210b1950169a55",
+      "output_sha256": "9fb5d54417130d9220bd813ab375199af13c9822241e10a3f87e82a6505b15ac",
+      "cache_path": "analysis",
+      "error": null
+    },
+    {
+      "name": "analysis_validation",
+      "status": "succeeded",
+      "input_sha256": "9fb5d54417130d9220bd813ab375199af13c9822241e10a3f87e82a6505b15ac",
+      "output_sha256": "e10edacd6cfe8fc73c9863163a04338134163c99ebcc6ebef6fced37d6a666fb",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "paper_cards",
+      "status": "succeeded",
+      "input_sha256": "9fb5d54417130d9220bd813ab375199af13c9822241e10a3f87e82a6505b15ac",
+      "output_sha256": "b8a75d5515b1430cff51b26dabd1350bc5f2ccfb685435c8d46312848ecad0e2",
+      "cache_path": "catalog/papers",
+      "error": null
+    },
+    {
+      "name": "concepts",
+      "status": "succeeded",
+      "input_sha256": "b8a75d5515b1430cff51b26dabd1350bc5f2ccfb685435c8d46312848ecad0e2",
+      "output_sha256": "c3cd25e07276fa2262d0034750988875206814db779eb3623269aae82d06c8c0",
+      "cache_path": "catalog/concepts.json",
+      "error": null
+    },
+    {
+      "name": "relation_shortlist",
+      "status": "succeeded",
+      "input_sha256": "b8a75d5515b1430cff51b26dabd1350bc5f2ccfb685435c8d46312848ecad0e2",
+      "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "relation_artifact",
+      "status": "succeeded",
+      "input_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "output_sha256": "f094341b7770e45f89e0ea1edb0170edc0b13db546e1f13658cad34b0389f0b3",
+      "cache_path": "analysis/weeks/2026-W38/research-relations.json",
+      "error": null
+    },
+    {
+      "name": "weekly_synthesis",
+      "status": "succeeded",
+      "input_sha256": "d9a50ef8179495b56423e121db8bb61e301b80c690917264977a241e58d16037",
+      "output_sha256": "34e21941f23013e443a6d1eddbbb682f9d607dd0caedbdc5f2ea66b19e2eb215",
+      "cache_path": "analysis/weeks/2026-W38/weekly-synthesis.json",
+      "error": null
+    },
+    {
+      "name": "rendering",
+      "status": "succeeded",
+      "input_sha256": "34e21941f23013e443a6d1eddbbb682f9d607dd0caedbdc5f2ea66b19e2eb215",
+      "output_sha256": "9304995826e8e97150aae38caa42d1841d2f11e3847ef627d0cbc19c1b7f8ac5",
+      "cache_path": "reports/2026-W38",
+      "error": null
+    },
+    {
+      "name": "catalog_commit",
+      "status": "succeeded",
+      "input_sha256": "9304995826e8e97150aae38caa42d1841d2f11e3847ef627d0cbc19c1b7f8ac5",
+      "output_sha256": "de93e088665475df0f8661158373b36ae6666d4327fb484dcaf36ad2c5fa8ad6",
+      "cache_path": "catalog/processed_items.json",
+      "error": null
+    },
+    {
+      "name": "browser_open",
+      "status": "skipped",
+      "input_sha256": null,
+      "output_sha256": null,
+      "cache_path": null,
+      "error": null
+    }
+  ],
+  "selected_ids": [
+    "arxiv:2608.23283",
+    "arxiv:2609.20519",
+    "arxiv:2609.14858",
+    "arxiv:2609.20423",
+    "arxiv:2609.20800"
+  ],
+  "report_path": "reports/2026-W38/index.html",
+  "processed_count": 5,
+  "api_token_usage": 0
+}

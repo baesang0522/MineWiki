@@ -29,20 +29,20 @@ def _guides() -> list[tuple[StudyGuide, ExtractedPaperRecord, Path]]:
     values: list[tuple[StudyGuide, ExtractedPaperRecord, Path]] = []
     for extracted in extraction.successful:
         safe_id = stable_path_slug(extracted.document.stable_id)
-        base = PROJECT_ROOT / "analysis" / safe_id
+        base = PROJECT_ROOT / "data/papers" / safe_id
         values.append((load_model(base / "study-guide.json", StudyGuide), extracted, base))
     return values
 
 
 def _validate(guide: StudyGuide, extracted: ExtractedPaperRecord, base: Path) -> None:
     safe_id = stable_path_slug(guide.stable_id)
-    concepts = load_model(PROJECT_ROOT / "catalog/concepts.json", ConceptsCatalog)
+    concepts = load_model(PROJECT_ROOT / "data/concepts.json", ConceptsCatalog)
     validate_study_guide(
         guide,
         document_path=W35_FIXTURES / f"cache/documents/{safe_id}/document.json",
         analysis_path=base / "paper-analysis.json",
-        paper_card_path=PROJECT_ROOT / f"catalog/papers/{safe_id}.json",
-        concept_catalog_path=PROJECT_ROOT / "catalog/concepts.json",
+        paper_card_path=PROJECT_ROOT / f"data/papers/{safe_id}/card.json",
+        concept_catalog_path=PROJECT_ROOT / "data/concepts.json",
         document=extracted.document,
         concept_slugs={item.slug for item in concepts.concepts},
     )
@@ -59,13 +59,13 @@ def test_all_five_canonical_guides_validate_with_distinct_types() -> None:
             / f"cache/documents/{stable_path_slug(guide.stable_id)}/document.json",
             analysis_path=base / "paper-analysis.json",
             paper_card_path=PROJECT_ROOT
-            / f"catalog/papers/{stable_path_slug(guide.stable_id)}.json",
-            concept_catalog_path=PROJECT_ROOT / "catalog/concepts.json",
+            / f"data/papers/{stable_path_slug(guide.stable_id)}/card.json",
+            concept_catalog_path=PROJECT_ROOT / "data/concepts.json",
             document=extracted.document,
             concept_slugs={
                 item.slug
                 for item in load_model(
-                    PROJECT_ROOT / "catalog/concepts.json", ConceptsCatalog
+                    PROJECT_ROOT / "data/concepts.json", ConceptsCatalog
                 ).concepts
             },
         )
@@ -161,12 +161,12 @@ def test_new_paper_profile_keeps_depth_validation(monkeypatch: pytest.MonkeyPatc
 def test_catalog_snapshot_is_hash_checked(tmp_path: Path) -> None:
     guide, extracted, base = _guides()[0]
     catalog_path = tmp_path / "concepts.json"
-    catalog_path.write_bytes((PROJECT_ROOT / "catalog/concepts.json").read_bytes() + b"\n")
+    catalog_path.write_bytes((PROJECT_ROOT / "data/concepts.json").read_bytes() + b"\n")
     snapshot = tmp_path / "snapshots" / f"{guide.concept_catalog_sha256}.json"
     snapshot.parent.mkdir()
-    original = PROJECT_ROOT / "catalog" / "snapshots" / snapshot.name
+    original = PROJECT_ROOT / "data" / "snapshots" / snapshot.name
     if not original.exists():
-        original = PROJECT_ROOT / "catalog/concepts.json"
+        original = PROJECT_ROOT / "data/concepts.json"
     snapshot.write_bytes(original.read_bytes())
 
     def validate() -> None:
@@ -175,8 +175,9 @@ def test_catalog_snapshot_is_hash_checked(tmp_path: Path) -> None:
             document_path=W35_FIXTURES / extracted.document_path,
             analysis_path=base / "paper-analysis.json",
             paper_card_path=PROJECT_ROOT
-            / "catalog/papers"
-            / f"{stable_path_slug(guide.stable_id)}.json",
+            / "data/papers"
+            / stable_path_slug(guide.stable_id)
+            / "card.json",
             concept_catalog_path=catalog_path,
             document=extracted.document,
             concept_slugs={
