@@ -1,6 +1,0 @@
-{
-  "status": "passed",
-  "files_checked": 280,
-  "changed_files": [],
-  "note": "첫 재실행은 뉴스 개념 반영 이후의 concepts stage hash만 갱신했다. 두 번째 재실행에서 정식 산출물과 실행 기록까지 불변임을 확인했다."
-}

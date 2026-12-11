@@ -1,8 +1,0 @@
-{
-  "path": "runs/extraction/2026-W35.json",
-  "reason": "W43 cleanup removed W35 extraction state required by tests; reconstructed from preserved documents and processed catalog, not an exact copy of the original run. Original formal W35 record remains unchanged.",
-  "original_sha256": "006d1fc6b4b8a8b1a7844d03fb10f55a9caf513ca71bfd53911dec3f142a56da",
-  "restored_sha256": "acfe014289ae70f9a4a00787610c12660ebe82b9e68dbaf9a746a6e6de7429d6",
-  "restored_at": "2026-11-03T01:26:06.890282+00:00",
-  "retention_exception": "Referenced test input, preserve beyond eight weeks."
-}

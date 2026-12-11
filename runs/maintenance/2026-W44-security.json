@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "candidate_paths": 768,
-  "largest_file_bytes": 414767,
-  "findings": [],
-  "scope": "Git tracked and nonignored untracked candidates; 20MiB, PDF, regenerable caches, credential filenames and common token/private-key patterns. Pattern matching is not proof that all secret formats are absent."
-}
