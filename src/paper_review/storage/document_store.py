@@ -51,6 +51,7 @@ class DocumentStore:
             or hashlib.sha256(raw).hexdigest() != manifest.source_sha256
         ):
             return None
+        document: PaperDocument | None
         try:
             document = load_model(
                 resolve_in_workspace(directory, Path("document.json")), PaperDocument
