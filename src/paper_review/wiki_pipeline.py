@@ -31,12 +31,14 @@ from paper_review.models import (
     ConceptEnrichmentArtifact,
     ConceptRecord,
     ConceptsCatalog,
+    EnrichedConcept,
     EvidenceBoundValue,
     ExtractedPaperRecord,
     ExtractionRunRecord,
     PaperAnalysisContent,
     PaperCandidate,
     PaperCard,
+    PaperCardFields,
     PaperCardInput,
     PaperDocument,
     PendingManifest,
@@ -231,6 +233,51 @@ class WikiCatalogs:
         )
 
 
+def validate_paper_evidence(
+    document: PaperDocument,
+    analysis: PaperAnalysisContent,
+    sections: SectionAnalysisCollection,
+    card_input: PaperCardFields,
+    concepts: list[EnrichedConcept],
+) -> None:
+    """Reject analysis, section, card or concept evidence unsupported by the source."""
+    try:
+        validate_analysis_evidence(analysis, document)
+        for batch_index, batch in enumerate(sections.items):
+            errors = section_summary_errors(batch.section_summaries, document)
+            if errors:
+                raise EvidenceValidationError(
+                    [f"batch[{batch_index}]: {error}" for error in errors]
+                )
+            for claim in batch.claims:
+                validate_evidence_references(claim.evidence, document)
+            for candidate in batch.concept_candidates:
+                validate_evidence_references(candidate.evidence, document)
+        for value in [
+            card_input.problem,
+            card_input.method,
+            card_input.research_type,
+            *card_input.tasks,
+            *card_input.components,
+            *card_input.datasets,
+            *card_input.workloads,
+            *card_input.baselines,
+            *card_input.metrics,
+            *card_input.model_families,
+            *card_input.conclusions,
+            *card_input.limitations,
+        ]:
+            validate_evidence_references(value.evidence, document)
+        for item in concepts:
+            if item.provenance == AnalysisProvenance.PAPER_SUPPORTED and not item.evidence:
+                raise WikiPipelineError(
+                    f"paper_supported 개념에 근거가 없습니다: {item.canonical_name}"
+                )
+            validate_evidence_references(item.evidence, document)
+    except EvidenceValidationError as exc:
+        raise WikiPipelineError(f"Phase 3/4 근거 재검증 실패: {exc}") from exc
+
+
 def prepare_paper(
     root: Path,
     settings: AppSettings,
@@ -276,41 +323,7 @@ def prepare_paper(
         or card_input.analysis_sha256 != analysis_sha
     ):
         raise WikiPipelineError("concept artifact의 paper ID 또는 analysis SHA가 일치하지 않습니다")
-    try:
-        validate_analysis_evidence(analysis, document)
-        for batch_index, batch in enumerate(sections.items):
-            errors = section_summary_errors(batch.section_summaries, document)
-            if errors:
-                raise EvidenceValidationError(
-                    [f"batch[{batch_index}]: {error}" for error in errors]
-                )
-            for claim in batch.claims:
-                validate_evidence_references(claim.evidence, document)
-            for candidate in batch.concept_candidates:
-                validate_evidence_references(candidate.evidence, document)
-        for value in [
-            card_input.problem,
-            card_input.method,
-            card_input.research_type,
-            *card_input.tasks,
-            *card_input.components,
-            *card_input.datasets,
-            *card_input.workloads,
-            *card_input.baselines,
-            *card_input.metrics,
-            *card_input.model_families,
-            *card_input.conclusions,
-            *card_input.limitations,
-        ]:
-            validate_evidence_references(value.evidence, document)
-        for item in artifact.concepts:
-            if item.provenance == AnalysisProvenance.PAPER_SUPPORTED and not item.evidence:
-                raise WikiPipelineError(
-                    f"paper_supported 개념에 근거가 없습니다: {item.canonical_name}"
-                )
-            validate_evidence_references(item.evidence, document)
-    except EvidenceValidationError as exc:
-        raise WikiPipelineError(f"Phase 3/4 근거 재검증 실패: {exc}") from exc
+    validate_paper_evidence(document, analysis, sections, card_input, artifact.concepts)
 
     concepts = catalogs.concepts.concepts
     if now.tzinfo is None or now.utcoffset() is None:

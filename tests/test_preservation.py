@@ -17,6 +17,7 @@ from paper_review.preservation_migration import main as migrate
 from paper_review.storage.json_store import load_model
 from paper_review.study_guide import file_sha256
 from paper_review.weekly_pipeline import ActionRequiredError, run_weekly
+from paper_review.wiki_pipeline import WikiPipelineError
 
 PAPER = "arxiv-2608.09888-f0c77a8a0f"
 FIXTURE = Path(__file__).parent / "fixtures/w35"
@@ -529,6 +530,58 @@ def test_pending_guide_requires_the_analysis_used_on_resume(
         recovery = tmp_path / ".local/recovery"
         _resume_pending(recovery)
         assert (recovery / PENDING).read_bytes() == pending
+
+
+@pytest.mark.parametrize("bundled", [False, True], ids=["individual", "bundle"])
+@pytest.mark.parametrize("existing_backup", [False, True], ids=["new", "existing"])
+@pytest.mark.parametrize("damage", ["section_order", "excerpt"])
+def test_pending_guide_rechecks_card_evidence_used_on_resume(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    bundled: bool,
+    existing_backup: bool,
+    damage: str,
+) -> None:
+    _workspace(tmp_path)
+    _publication(tmp_path)
+    artifact = _issue_pending_guide(tmp_path, bundled=bundled)
+    card_path = artifact if bundled else artifact.with_name("paper-card-input.json")
+    monkeypatch.chdir(tmp_path)
+    if existing_backup:
+        assert migrate(["migrate"]) == 0
+        plan = json.loads(capsys.readouterr().out)
+        entry = plan["files"][str(card_path)]
+        source = tmp_path / entry["target"]
+    else:
+        source = tmp_path / card_path
+    value = json.loads(source.read_bytes())
+    card = value["card"] if bundled else value
+    if damage == "section_order":
+        card["problem"]["evidence"][0]["section_order"] = 999999
+        diagnostic = "존재하지 않는 section_order=999999"
+    else:
+        card["limitations"][-1]["evidence"][0]["excerpt"] = "absent from the fixture document"
+        diagnostic = "excerpt를 찾을 수 없음"
+    source.write_text(json.dumps(value), encoding="utf-8")
+
+    if existing_backup:
+        # An older backup can have matching file hashes for an already-invalid card.
+        entry.update(bytes=source.stat().st_size, sha256=file_sha256(source))
+        _write(tmp_path, CHECKPOINT, json.dumps(plan))
+        for mode in ("verify", "restore"):
+            assert migrate([mode]) == 2
+            assert diagnostic in capsys.readouterr().err
+        assert not (tmp_path / ".local/recovery").exists()
+    else:
+        with pytest.raises(WikiPipelineError, match=diagnostic):
+            run_weekly(tmp_path, AppSettings(), WEEK, 1, 4, resume=True, no_open=True)
+        for mode in ("audit", "migrate"):
+            assert migrate([mode]) == 1
+            assert any(
+                diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"]
+            )
+        assert not (tmp_path / CHECKPOINT).exists()
 
 
 def test_verify_rechecks_issued_guide_hash_in_an_existing_backup(

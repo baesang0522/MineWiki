@@ -29,6 +29,7 @@ from paper_review.models import (
     ExtractionRunRecord,
     PaperAnalysisContent,
     PaperCard,
+    PaperCardFields,
     PaperCardInput,
     PaperDocument,
     PendingManifest,
@@ -53,7 +54,11 @@ from paper_review.weekly_pipeline import (
     analysis_artifacts_sha256,
     weekly_synthesis_input_sha256,
 )
-from paper_review.wiki_pipeline import WikiPipelineError, validate_relation_endpoints
+from paper_review.wiki_pipeline import (
+    WikiPipelineError,
+    validate_paper_evidence,
+    validate_relation_endpoints,
+)
 
 ROOTS = ("catalog", "analysis", "cache/documents", "cache/analysis", "knowledge", "reports", "runs")
 ARTIFACTS: dict[str, type[BaseModel]] = {
@@ -263,32 +268,48 @@ def _pending_guide_analysis(
 ) -> list[str]:
     slug = stable_path_slug(document.stable_id)
     directory = f"analysis/{slug}"
-    inputs: dict[str, type[BaseModel]] = {
-        "paper-analysis.json": PaperAnalysisContent,
-        **{name: kind for name, kind in ARTIFACTS.items() if kind is not StudyGuide},
-    }
+    analysis_path = f"{directory}/paper-analysis.json"
+    sections_path = f"{directory}/section-analyses.json"
+    card_path = f"{directory}/paper-card-input.json"
+    concept_path = f"{directory}/concept-enrichment.json"
+    paths = [analysis_path, sections_path, card_path, concept_path]
     # Resume selects the individual artifacts if even one exists, ahead of a weekly bundle.
-    paths = [f"{directory}/{name}" for name in inputs]
     if any(target in inv.files for target in paths):
-        for name, kind in inputs.items():
-            target = f"{directory}/{name}"
-            inv.check_file(owner, target, digest if kind is PaperAnalysisContent else None)
-            artifact = inv.model(target, kind)
-            if isinstance(artifact, (PaperCardInput, ConceptEnrichmentArtifact)) and (
+        for target in paths:
+            inv.check_file(owner, target, digest if target == analysis_path else None)
+        analysis = inv.model(analysis_path, PaperAnalysisContent)
+        sections = inv.model(sections_path, SectionAnalysisCollection)
+        card_input = inv.model(card_path, PaperCardInput)
+        enrichment = inv.model(concept_path, ConceptEnrichmentArtifact)
+        for target, artifact in ((card_path, card_input), (concept_path, enrichment)):
+            if artifact and (
                 artifact.stable_id != document.stable_id or artifact.analysis_sha256 != digest
             ):
                 inv.issues.append(f"대기 작업 분석 ID 또는 SHA-256 불일치: {target}")
-        return paths
-
-    bundle = f"runs/inputs/{Path(owner).stem}/{slug}.json"
-    inv.check_file(owner, bundle)
-    paper = inv.model(bundle, WeeklyPaperInput)
-    if paper:
+        if analysis is None or sections is None or card_input is None or enrichment is None:
+            return paths
+        card: PaperCardFields = card_input
+        concepts = enrichment.concepts
+        source = directory
+    else:
+        bundle = f"runs/inputs/{Path(owner).stem}/{slug}.json"
+        paths = [bundle]
+        inv.check_file(owner, bundle)
+        paper = inv.model(bundle, WeeklyPaperInput)
+        if paper is None:
+            return paths
         if paper.stable_id != document.stable_id or paper.document_sha256 != document.source_sha256:
             inv.issues.append(f"주간 논문 입력과 원문 ID 또는 SHA 불일치: {bundle}")
-        if hashlib.sha256(model_file_bytes(projected_analysis(paper))).hexdigest() != digest:
+        analysis = projected_analysis(paper)
+        if hashlib.sha256(model_file_bytes(analysis)).hexdigest() != digest:
             inv.issues.append(f"대기 작업 분석 SHA-256 불일치: {owner} -> {bundle}")
-    return [bundle]
+        sections, card, concepts = paper.sections, paper.card, paper.concepts
+        source = bundle
+    try:
+        validate_paper_evidence(document, analysis, sections, card, concepts)
+    except WikiPipelineError as exc:
+        inv.issues.append(f"대기 작업 근거 오류: {owner} -> {source}: {exc}")
+    return paths
 
 
 def _pending_inputs(inv: Inventory, path: str, analysis_inputs: set[str]) -> None:
