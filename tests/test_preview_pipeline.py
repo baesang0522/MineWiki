@@ -3,6 +3,8 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+from archive_workspace import assert_project_roots
+
 from paper_review.collectors.arxiv import ArxivResult
 from paper_review.collectors.base import CollectionResult
 from paper_review.collectors.openalex import OpenAlexResult
@@ -104,6 +106,7 @@ def test_preview_survives_one_source_failure_and_never_changes_catalog(tmp_path:
     catalog = tmp_path / "data/processed_items.json"
     before = catalog.read_bytes()
     result = run_preview(tmp_path, settings, "2026-W35", 5, 4, dependencies(4))
+    assert_project_roots(tmp_path)
     assert result.complete and result.selected_count == 5
     assert catalog.read_bytes() == before
     assert result.index_path == tmp_path / "wiki/weeks/preview/2026-W35/index.html"

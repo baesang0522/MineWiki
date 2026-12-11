@@ -1,9 +1,0 @@
-{
-  "schema_version": "research-relations-v1",
-  "reference_week": "2026-W40",
-  "shortlist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "relations": [],
-  "no_relation_pairs": [
-    "결정적 shortlist 후보 없음. 공통 주제만으로 직접 계승·개선·비교 관계를 만들지 않았다."
-  ]
-}

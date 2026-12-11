@@ -10,6 +10,22 @@ DATA = ROOT / "data"
 W35 = ROOT / "tests/fixtures/w35"
 
 
+def assert_project_roots(root: Path) -> None:
+    allowed = {"config", "data", "src", "tests", "wiki"}
+    retired = {"analysis", "cache", "catalog", "knowledge", "prompts", "reports", "runs", "schemas"}
+    unexpected = sorted(
+        path.name
+        for path in root.iterdir()
+        if path.name in retired
+        or (
+            not path.name.startswith(".")
+            and path.name not in allowed
+            and (path.is_symlink() or path.is_dir())
+        )
+    )
+    assert not unexpected, f"허용되지 않은 루트 경로: {unexpected}"
+
+
 def copy(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)

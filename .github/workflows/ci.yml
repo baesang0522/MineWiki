@@ -15,24 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: |
-            .github
-            config
-            data
-            src
-            tests
-            wiki
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv run --locked ruff format --no-cache --check .
       - run: uv run --locked ruff check --no-cache .
       - run: uv run --locked mypy
       - run: uv run --locked pytest
+      - run: uv run --locked pytest -q tests/test_storage_layout.py::test_checkout_roots
       - run: uv run --locked minewiki build
       - run: uv run --locked pytest
       - run: uv run --locked minewiki clean-cache
-      - name: Check retired roots after tests and offline build
-        run: |
-          for name in analysis catalog cache runs reports knowledge prompts schemas; do
-            test ! -e "$name" || exit 1
-          done
+      - run: uv run --locked pytest -q tests/test_storage_layout.py::test_checkout_roots

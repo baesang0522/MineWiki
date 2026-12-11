@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "candidate_count": 858,
-  "issues": [],
-  "exceptions": [
-    "cache/.gitkeep은 기존 빈 디렉터리 표식으로 실제 캐시가 아니야."
-  ],
-  "scope": "크기·원문 PDF·재생성 캐시·인증 파일명·주요 토큰 및 개인키 패턴 검사. 모든 비밀값의 부재를 증명하지는 않아."
-}

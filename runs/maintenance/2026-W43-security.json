@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "candidate_files": 692,
-  "files_over_20mb": [],
-  "pdf_or_cache_candidates": [],
-  "credential_pattern_findings": [],
-  "allowed_placeholder": "cache/.gitkeep",
-  "scope": "tracked and untracked nonignored paths; pattern scan, not a proof of absence"
-}

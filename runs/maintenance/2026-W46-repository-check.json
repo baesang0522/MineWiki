@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "git_visible_files_scanned": 954,
-  "issues": [],
-  "retained_hashes_unchanged": true,
-  "hashes_exempted_as_authorized_cleanup": 21,
-  "note": "Pattern scan; cache/.gitkeep is an existing empty placeholder, not cached data. No staging, commit or push."
-}
