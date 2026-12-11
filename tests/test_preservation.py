@@ -719,7 +719,7 @@ def test_guide_cannot_use_a_bundle_shadowed_by_partial_analysis(
     directory = Path("analysis") / bundle.stem
     target = tmp_path / directory / "section-analyses.json"
     target.parent.mkdir(exist_ok=True)
-    shutil.copyfile(directory / target.name, target)
+    shutil.copyfile(Path("data/papers") / bundle.stem / target.name, target)
     monkeypatch.chdir(tmp_path)
     assert migrate(["migrate"]) == 1
     issues = json.loads(capsys.readouterr().out)["issues"]
