@@ -1,0 +1,748 @@
+{
+  "$defs": {
+    "AnalysisProvenance": {
+      "description": "Whether analysis content is paper-grounded or model background knowledge.",
+      "enum": [
+        "paper_supported",
+        "model_background"
+      ],
+      "title": "AnalysisProvenance",
+      "type": "string"
+    },
+    "AnalysisStatement": {
+      "additionalProperties": false,
+      "description": "One categorized statement with explicit provenance and supporting evidence.",
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ClaimCategory"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AnalysisProvenance"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "category",
+        "provenance"
+      ],
+      "title": "AnalysisStatement",
+      "type": "object"
+    },
+    "ClaimCategory": {
+      "description": "Keep author claims, measurements, and model interpretation distinct.",
+      "enum": [
+        "author_claim",
+        "measured_result",
+        "model_interpretation"
+      ],
+      "title": "ClaimCategory",
+      "type": "string"
+    },
+    "ConceptCandidate": {
+      "additionalProperties": false,
+      "description": "Future concept candidate with paper/model provenance kept explicit.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "explanation_ko": {
+          "minLength": 1,
+          "title": "Explanation Ko",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AnalysisProvenance"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "explanation_ko",
+        "provenance"
+      ],
+      "title": "ConceptCandidate",
+      "type": "object"
+    },
+    "ConceptContent": {
+      "additionalProperties": false,
+      "description": "Reviewable Korean concept explanation stored as catalog source of truth.",
+      "properties": {
+        "overview_ko": {
+          "minLength": 1,
+          "title": "Overview Ko",
+          "type": "string"
+        },
+        "why_needed_ko": {
+          "minLength": 1,
+          "title": "Why Needed Ko",
+          "type": "string"
+        },
+        "core_idea_ko": {
+          "minLength": 1,
+          "title": "Core Idea Ko",
+          "type": "string"
+        },
+        "steps_ko": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps Ko",
+          "type": "array"
+        },
+        "formula_or_procedure_ko": {
+          "minLength": 1,
+          "title": "Formula Or Procedure Ko",
+          "type": "string"
+        },
+        "example_ko": {
+          "minLength": 1,
+          "title": "Example Ko",
+          "type": "string"
+        },
+        "advantages_ko": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Advantages Ko",
+          "type": "array"
+        },
+        "limitations_ko": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations Ko",
+          "type": "array"
+        },
+        "changed_components_ko": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Changed Components Ko",
+          "type": "array"
+        },
+        "unchanged_components_ko": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unchanged Components Ko",
+          "type": "array"
+        },
+        "uncertainty_ko": {
+          "minLength": 1,
+          "title": "Uncertainty Ko",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overview_ko",
+        "why_needed_ko",
+        "core_idea_ko",
+        "formula_or_procedure_ko",
+        "example_ko",
+        "uncertainty_ko"
+      ],
+      "title": "ConceptContent",
+      "type": "object"
+    },
+    "DocumentSource": {
+      "description": "Supported full-text provenance in fallback order.",
+      "enum": [
+        "huggingface_markdown",
+        "arxiv_html",
+        "arxiv_pdf"
+      ],
+      "title": "DocumentSource",
+      "type": "string"
+    },
+    "EnrichedConcept": {
+      "additionalProperties": false,
+      "description": "One Codex-authored concept proposal with paper-grounded provenance.",
+      "properties": {
+        "canonical_name": {
+          "minLength": 1,
+          "title": "Canonical Name",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "content": {
+          "$ref": "#/$defs/ConceptContent"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AnalysisProvenance"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "paper_relation": {
+          "$ref": "#/$defs/RelationType"
+        },
+        "paper_relation_description": {
+          "minLength": 1,
+          "title": "Paper Relation Description",
+          "type": "string"
+        },
+        "prerequisites": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "related_concepts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Concepts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "canonical_name",
+        "content",
+        "provenance",
+        "confidence",
+        "paper_relation",
+        "paper_relation_description"
+      ],
+      "title": "EnrichedConcept",
+      "type": "object"
+    },
+    "EvidenceBoundValue": {
+      "additionalProperties": false,
+      "description": "One PaperCard value with its document evidence.",
+      "properties": {
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "EvidenceBoundValue",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "description": "Verifiable excerpt and exact normalized-document location for one claim.",
+      "properties": {
+        "section_order": {
+          "minimum": 0,
+          "title": "Section Order",
+          "type": "integer"
+        },
+        "section_title": {
+          "minLength": 1,
+          "title": "Section Title",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/DocumentSource"
+        },
+        "excerpt": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Start"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page End"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_order",
+        "section_title",
+        "source",
+        "excerpt",
+        "confidence",
+        "rationale"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "PaperAnalysisContent": {
+      "additionalProperties": false,
+      "description": "Model-produced synthesis; it deliberately excludes pipeline metadata.",
+      "properties": {
+        "one_sentence_summary": {
+          "minLength": 1,
+          "title": "One Sentence Summary",
+          "type": "string"
+        },
+        "abstract_ko": {
+          "minLength": 1,
+          "title": "Abstract Ko",
+          "type": "string"
+        },
+        "problem_motivation": {
+          "minLength": 1,
+          "title": "Problem Motivation",
+          "type": "string"
+        },
+        "contributions": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Contributions",
+          "type": "array"
+        },
+        "section_summaries": {
+          "items": {
+            "$ref": "#/$defs/SectionSummary"
+          },
+          "title": "Section Summaries",
+          "type": "array"
+        },
+        "methods": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Methods",
+          "type": "array"
+        },
+        "experiments": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Experiments",
+          "type": "array"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "author_claims": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Author Claims",
+          "type": "array"
+        },
+        "measured_results": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Measured Results",
+          "type": "array"
+        },
+        "model_interpretations": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Model Interpretations",
+          "type": "array"
+        },
+        "concept_candidates": {
+          "items": {
+            "$ref": "#/$defs/ConceptCandidate"
+          },
+          "title": "Concept Candidates",
+          "type": "array"
+        },
+        "unverified": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unverified",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "one_sentence_summary",
+        "abstract_ko",
+        "problem_motivation"
+      ],
+      "title": "PaperAnalysisContent",
+      "type": "object"
+    },
+    "PaperCardFields": {
+      "additionalProperties": false,
+      "description": "Codex-authored scientific PaperCard fields, separate from runtime metadata.",
+      "properties": {
+        "problem": {
+          "$ref": "#/$defs/EvidenceBoundValue"
+        },
+        "method": {
+          "$ref": "#/$defs/EvidenceBoundValue"
+        },
+        "research_type": {
+          "$ref": "#/$defs/EvidenceBoundValue"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Tasks",
+          "type": "array"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Datasets",
+          "type": "array"
+        },
+        "workloads": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Workloads",
+          "type": "array"
+        },
+        "baselines": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Baselines",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "model_families": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Model Families",
+          "type": "array"
+        },
+        "conclusions": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Conclusions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "$ref": "#/$defs/EvidenceBoundValue"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem",
+        "method",
+        "research_type"
+      ],
+      "title": "PaperCardFields",
+      "type": "object"
+    },
+    "RelationType": {
+      "description": "Supported relationship types between a paper and a concept.",
+      "enum": [
+        "uses",
+        "applies",
+        "extends",
+        "modifies",
+        "combines",
+        "replaces",
+        "evaluates",
+        "refutes",
+        "introduces",
+        "related_background",
+        "prerequisite_of"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    },
+    "SectionAnalysisCollection": {
+      "additionalProperties": false,
+      "description": "Atomic cache payload containing every intermediate batch analysis.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/SectionBatchAnalysis"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "SectionAnalysisCollection",
+      "type": "object"
+    },
+    "SectionBatchAnalysis": {
+      "additionalProperties": false,
+      "description": "Structured intermediate result for one deterministic section batch.",
+      "properties": {
+        "batch_index": {
+          "minimum": 0,
+          "title": "Batch Index",
+          "type": "integer"
+        },
+        "section_summaries": {
+          "items": {
+            "$ref": "#/$defs/SectionSummary"
+          },
+          "title": "Section Summaries",
+          "type": "array"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/AnalysisStatement"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "concept_candidates": {
+          "items": {
+            "$ref": "#/$defs/ConceptCandidate"
+          },
+          "title": "Concept Candidates",
+          "type": "array"
+        },
+        "unverified": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unverified",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "batch_index"
+      ],
+      "title": "SectionBatchAnalysis",
+      "type": "object"
+    },
+    "SectionSummary": {
+      "additionalProperties": false,
+      "description": "Korean summary tied to an original section rather than reordered prose.",
+      "properties": {
+        "section_order": {
+          "minimum": 0,
+          "title": "Section Order",
+          "type": "integer"
+        },
+        "section_title": {
+          "minLength": 1,
+          "title": "Section Title",
+          "type": "string"
+        },
+        "summary_ko": {
+          "minLength": 1,
+          "title": "Summary Ko",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section_order",
+        "section_title",
+        "summary_ko"
+      ],
+      "title": "SectionSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Semantic input for one newly extracted paper; Python binds legacy artifacts.",
+  "properties": {
+    "schema_version": {
+      "const": "weekly-paper-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stable_id": {
+      "minLength": 1,
+      "title": "Stable Id",
+      "type": "string"
+    },
+    "document_sha256": {
+      "minLength": 1,
+      "title": "Document Sha256",
+      "type": "string"
+    },
+    "sections": {
+      "$ref": "#/$defs/SectionAnalysisCollection"
+    },
+    "analysis": {
+      "$ref": "#/$defs/PaperAnalysisContent"
+    },
+    "card": {
+      "$ref": "#/$defs/PaperCardFields"
+    },
+    "concepts": {
+      "items": {
+        "$ref": "#/$defs/EnrichedConcept"
+      },
+      "title": "Concepts",
+      "type": "array"
+    },
+    "excluded_candidates": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Excluded Candidates",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "stable_id",
+    "document_sha256",
+    "sections",
+    "analysis",
+    "card",
+    "concepts"
+  ],
+  "title": "WeeklyPaperInput",
+  "type": "object"
+}

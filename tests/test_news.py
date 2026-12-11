@@ -4,14 +4,15 @@ import shutil
 from pathlib import Path
 
 import pytest
+from archive_workspace import pin_edit
 
 from paper_review.config import AppSettings
 from paper_review.models import ConceptsCatalog, StudyGuide
 from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import run_news
 from paper_review.rendering.refresh import refresh_html
+from paper_review.storage.archive import verify_data
 from paper_review.storage.json_store import load_model
-from paper_review.storage.publication import migrate_data
 from paper_review.wiki_pipeline import WikiPipelineError
 
 
@@ -19,10 +20,11 @@ def workspace(root: Path) -> dict[str, object]:
     shutil.copytree(
         Path("src/paper_review/rendering/templates"), root / "src/paper_review/rendering/templates"
     )
-    (root / "catalog/papers").mkdir(parents=True)
-    (root / "catalog/concepts.json").write_text('{"concepts": []}')
-    (root / "catalog/relations.json").write_text('{"relations": []}')
-    snapshot = root / "analysis/news/sources/example.txt"
+    (root / "data/papers").mkdir(parents=True)
+    (root / "data/concepts.json").write_text('{"concepts": []}')
+    (root / "data/relations.json").write_text('{"relations": []}')
+    (root / "data/processed_items.json").write_text('{"items": []}')
+    snapshot = root / ".local/jobs/analysis/news/sources/example.txt"
     snapshot.parent.mkdir(parents=True)
     snapshot.write_text("This system returns typed decisions with confidence scores.")
     block = {
@@ -95,7 +97,7 @@ def workspace(root: Path) -> dict[str, object]:
 
 
 def save(root: Path, payload: dict[str, object]) -> None:
-    path = root / "analysis/weeks" / str(payload["reference_week"]) / "news.json"
+    path = root / ".local/jobs/analysis/weeks" / str(payload["reference_week"]) / "news.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False))
 
@@ -103,7 +105,7 @@ def save(root: Path, payload: dict[str, object]) -> None:
 def hashes(root: Path) -> dict[str, str]:
     return {
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for folder in ("catalog", "knowledge", "reports", "runs")
+        for folder in ("data", "wiki")
         for p in (root / folder).rglob("*")
         if p.is_file()
     }
@@ -111,7 +113,7 @@ def hashes(root: Path) -> dict[str, str]:
 
 def test_migration_archives_referenced_markdown_snapshot(tmp_path: Path) -> None:
     payload = workspace(tmp_path)
-    snapshot = Path("analysis/news/sources/example.md")
+    snapshot = Path(".local/jobs/analysis/news/sources/example.md")
     (tmp_path / snapshot.with_suffix(".txt")).rename(tmp_path / snapshot)
     artifact = NewsArtifact.model_validate(payload)
     artifact.items[0].sources[0].snapshot_path = str(snapshot)
@@ -119,15 +121,15 @@ def test_migration_archives_referenced_markdown_snapshot(tmp_path: Path) -> None
     settings = AppSettings()
     run_news(tmp_path, settings, artifact.reference_week)
     (tmp_path / settings.paths.processed_items).write_text('{"items": []}')
-    manifest = migrate_data(tmp_path, settings)
-    name = snapshot.relative_to("analysis")
+    manifest = verify_data(tmp_path)
+    name = snapshot.relative_to(".local/jobs/analysis")
     assert manifest.files[str(name)] == artifact.items[0].sources[0].sha256
     assert (tmp_path / "data" / name).read_bytes() == (tmp_path / snapshot).read_bytes()
     clean = tmp_path / "clean"
     shutil.copytree(tmp_path / "data", clean / "data")
     shutil.copytree(tmp_path / settings.paths.templates, clean / settings.paths.templates)
-    refresh_html(clean, settings, from_data=True)
-    graph = json.loads((clean / "knowledge/graph.json").read_bytes())
+    refresh_html(clean, settings)
+    graph = json.loads((clean / "wiki/graph.json").read_bytes())
     (edge,) = [e for e in graph["edges"] if e["relation_type"] == "discusses"]
     source = edge["sources"][0]
     assert (clean / source["snapshot"]).read_text() == source["value"]
@@ -145,10 +147,10 @@ def test_migration_restores_missing_news_page(tmp_path: Path, empty: bool) -> No
     expected_home = (tmp_path / "index.html").read_bytes()
     report.unlink()
     if not empty:
-        (tmp_path / "runs/news/2026-W38.json").unlink()
+        (tmp_path / ".local/jobs/analysis/weeks/2026-W38/news.json").unlink()
     (tmp_path / settings.paths.processed_items).write_text('{"items": []}')
-    migrate_data(tmp_path, settings)
-    refresh_html(tmp_path, settings, from_data=True)
+    verify_data(tmp_path)
+    refresh_html(tmp_path, settings)
     assert report.read_bytes() == expected_page
     assert (tmp_path / "index.html").read_bytes() == expected_home
 
@@ -160,27 +162,28 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(
     payload = workspace(tmp_path)
     save(tmp_path, payload)
     settings = AppSettings()
-    original = (tmp_path / "catalog/concepts.json").read_bytes()
+    original = (tmp_path / "data/concepts.json").read_bytes()
     report = run_news(tmp_path, settings, "2026-W38")
-    snapshot = tmp_path / "catalog/snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
+    snapshot = tmp_path / "data/snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
     assert not snapshot.exists()
     assert "&lt;script&gt;" in report.read_text()
     home = (tmp_path / "index.html").read_text()
     assert load_news(tmp_path, settings).records[0].html_path in home
-    assert "knowledge/concepts/typed-decision.html" in home
+    assert "wiki/concepts/typed-decision.html" in home
     assert "Example &lt;script&gt;" in home
-    graph = json.loads((tmp_path / "knowledge/graph.json").read_bytes())
+    graph = json.loads((tmp_path / "wiki/graph.json").read_bytes())
     (edge,) = [e for e in graph["edges"] if e["relation_type"] == "discusses"]
     assert edge["target"] == "concept:typed-decision"
     assert edge["sources"][0]["value"] == (tmp_path / edge["sources"][0]["snapshot"]).read_text()
     first = hashes(tmp_path)
     run_news(tmp_path, settings, "2026-W38")
     assert hashes(tmp_path) == first
-    concept_path = tmp_path / "catalog/concepts.json"
+    concept_path = tmp_path / "data/concepts.json"
     catalog = load_model(concept_path, ConceptsCatalog)
     catalog.concepts[0].creation_method = "human"
     catalog.concepts[0].content.overview_ko = "사람이 작성한 설명"  # type: ignore[union-attr]
     concept_path.write_text(catalog.model_dump_json())
+    pin_edit(tmp_path, concept_path)
     next_week = json.loads(json.dumps(payload))
     next_week["reference_week"] = "2026-W39"
     next_week["items"][0]["event_key"] = "example-v2-launch"
@@ -190,7 +193,7 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(
     previous = concept_path.read_bytes()
     previous_sha = hashlib.sha256(previous).hexdigest()
     if reference == "pending":
-        pending = tmp_path / "runs/pending/2026-W39.json"
+        pending = tmp_path / ".local/jobs/pending/2026-W39.json"
         pending.parent.mkdir(parents=True)
         pending.write_text(
             json.dumps(
@@ -199,7 +202,7 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(
                     "artifacts": [
                         {
                             "artifact_type": "study_guide",
-                            "artifact_path": "analysis/paper/study-guide.json",
+                            "artifact_path": ".local/jobs/analysis/paper/study-guide.json",
                             "prompt_version": "test-v1",
                             "schema_version": "test-v1",
                             "status": "missing",
@@ -210,10 +213,10 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(
             )
         )
     elif reference == "guide":
-        public_guide = Path("analysis/arxiv-2608.09888-f0c77a8a0f/study-guide.json")
+        public_guide = Path("data/papers/arxiv-2608.09888-f0c77a8a0f/study-guide.json")
         guide = load_model(public_guide, StudyGuide)
         guide.concept_catalog_sha256 = previous_sha
-        target = tmp_path / "analysis/paper/study-guide.json"
+        target = tmp_path / ".local/jobs/analysis/paper/study-guide.json"
         target.parent.mkdir(parents=True)
         target.write_text(guide.model_dump_json())
     run_news(tmp_path, settings, "2026-W39")
@@ -227,7 +230,7 @@ def test_news_accumulates_idempotently_and_preserves_human_prose(
     updated = load_model(concept_path, ConceptsCatalog)
     assert len(updated.concepts) == 1
     assert updated.concepts[0].content.overview_ko == "사람이 작성한 설명"  # type: ignore[union-attr]
-    html = (tmp_path / "knowledge/concepts/typed-decision.html").read_text()
+    html = (tmp_path / "wiki/concepts/typed-decision.html").read_text()
     assert "2026-W38.html#" in html and "2026-W39.html#" in html
     duplicate = json.loads(json.dumps(payload))
     duplicate["reference_week"] = "2026-W40"
@@ -294,18 +297,44 @@ def test_empty_news_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     assert NewsArtifact.model_json_schema()["additionalProperties"] is False
 
 
+def legacy_news(root: Path) -> None:
+    """Exercise the historical scanner with a pre-transition news layout."""
+    mappings = {
+        ".local/jobs/analysis": "analysis",
+        "data": "catalog",
+        "wiki/concepts": "knowledge/concepts",
+        "wiki/news": "reports/news",
+    }
+    for current, old in mappings.items():
+        directory = root / current
+        if directory.is_dir():
+            shutil.copytree(directory, root / old, dirs_exist_ok=True)
+    for folder in ("catalog", "analysis", "knowledge", "reports"):
+        for path in (root / folder).rglob("*"):
+            if path.suffix not in (".json", ".html"):
+                continue
+            text = path.read_text()
+            for current, old in {**mappings, "data/news/": "analysis/news/"}.items():
+                text = text.replace(current + "/", old + "/")
+            path.write_text(text.replace("catalog/news/sources/", "analysis/news/sources/"))
+    for artifact in (root / "analysis/weeks").glob("*/news.json"):
+        run = root / "runs/news" / f"{artifact.parent.name}.json"
+        run.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(artifact, run)
+
+
 def test_preservation_detects_removed_published_news_and_allows_duplicate_skip(
     tmp_path: Path,
 ) -> None:
     from paper_review.preservation import scan
 
     payload = workspace(tmp_path)
-    (tmp_path / "catalog/processed_items.json").write_text('{"items": []}')
     save(tmp_path, payload)
     run_news(tmp_path, AppSettings(), "2026-W38")
     payload["reference_week"] = "2026-W39"
     save(tmp_path, payload)
     run_news(tmp_path, AppSettings(), "2026-W39")
+    legacy_news(tmp_path)
     assert not scan(tmp_path).issues
     (tmp_path / "catalog/news.json").write_text('{"records": []}')
     issues = scan(tmp_path).issues
@@ -319,6 +348,7 @@ def test_preservation_checks_news_evidence_despite_unrelated_symlink(tmp_path: P
     payload = json.loads(json.dumps(workspace(tmp_path)))
     payload["items"][0]["sections"][0]["blocks"][0]["evidence"][0]["excerpt"] = "absent text"
     save(tmp_path, payload)
+    legacy_news(tmp_path)
     issue = "뉴스 근거 또는 참조 오류: analysis/weeks/2026-W38/news.json"
     assert issue in scan(tmp_path).issues
     reports = tmp_path / "reports"
@@ -341,6 +371,7 @@ def test_preservation_does_not_read_news_symlink_inputs(
     root = tmp_path / "workspace"
     payload = workspace(root)
     save(root, payload)
+    legacy_news(root)
     if linked == "source":
         linked = "analysis/news/sources/example.txt"
     path = root / linked

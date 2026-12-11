@@ -1,10 +1,10 @@
 import hashlib
 import json
-import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from archive_workspace import weekly_workspace
 
 from paper_review.config import load_settings
 from paper_review.knowledge.catalog import (
@@ -61,37 +61,27 @@ def _proposal(name: str, aliases: list[str]) -> EnrichedConcept:
 
 
 def _workspace(tmp_path: Path, *, empty_catalogs: bool = True) -> Path:
-    root = Path.cwd()
-    for relative in [
-        "config",
-        "analysis",
-        "src/paper_review/rendering/templates",
-    ]:
-        shutil.copytree(root / relative, tmp_path / relative, dirs_exist_ok=True)
-    shutil.copytree(Path(__file__).parent / "fixtures/w35", tmp_path, dirs_exist_ok=True)
-    shutil.copytree(root / "catalog", tmp_path / "catalog", dirs_exist_ok=True)
+    weekly_workspace(tmp_path)
     if empty_catalogs:
-        (tmp_path / "catalog/concepts.json").write_text(
+        (tmp_path / "data/concepts.json").write_text(
             ConceptsCatalog().model_dump_json(indent=2) + "\n"
         )
-        (tmp_path / "catalog/relations.json").write_text(
+        (tmp_path / "data/relations.json").write_text(
             RelationsCatalog().model_dump_json(indent=2) + "\n"
         )
-        for path in (tmp_path / "catalog/papers").glob("*.json"):
+        for path in (tmp_path / "data/papers").glob("*/card.json"):
             path.unlink()
-    (tmp_path / "knowledge").mkdir()
-    (tmp_path / "runs").mkdir(exist_ok=True)
     return tmp_path
 
 
 def _hashes(root: Path) -> dict[str, str]:
     paths = [
-        root / "catalog/concepts.json",
-        root / "catalog/relations.json",
-        root / "catalog/papers/arxiv-2608.16157-30bf922dbb.json",
-        root / "knowledge/index.html",
-        root / "knowledge/research-map.html",
-        *sorted((root / "knowledge/concepts").glob("*.html")),
+        root / "data/concepts.json",
+        root / "data/relations.json",
+        root / "data/papers/arxiv-2608.16157-30bf922dbb/card.json",
+        root / "wiki/index.html",
+        root / "wiki/research-map.html",
+        *sorted((root / "wiki/concepts").glob("*.html")),
     ]
     return {
         str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths
@@ -103,7 +93,7 @@ def test_concept_normalization_alias_merge_and_no_fuzzy_merge() -> None:
         slug="moe-serving",
         name="Mixture-of-Experts  Serving",
         aliases=["MoE"],
-        html_path="knowledge/concepts/moe-serving.html",
+        html_path="wiki/concepts/moe-serving.html",
     )
     index = concept_index([record])
     assert concept_key("ｍｏｅ") == concept_key("MoE")
@@ -177,14 +167,12 @@ def test_relation_endpoint_and_model_background_rules() -> None:
 def test_wiki_repeat_is_idempotent_and_processed_catalog_unchanged(tmp_path: Path) -> None:
     root = _workspace(tmp_path)
     settings = load_settings(root / "config/settings.yaml")
-    processed_before = hashlib.sha256(
-        (root / "catalog/processed_items.json").read_bytes()
-    ).hexdigest()
+    processed_before = hashlib.sha256((root / "data/processed_items.json").read_bytes()).hexdigest()
 
     def clock() -> datetime:
         return datetime(2030, 1, 2, tzinfo=UTC)
 
-    concepts_path = root / "catalog/concepts.json"
+    concepts_path = root / "data/concepts.json"
     original = concepts_path.read_bytes()
     snapshot = concepts_path.parent / "snapshots" / f"{hashlib.sha256(original).hexdigest()}.json"
     assert not snapshot.exists()
@@ -195,41 +183,41 @@ def test_wiki_repeat_is_idempotent_and_processed_catalog_unchanged(tmp_path: Pat
     run_wiki(root, settings, "2026-W35", "2608.16157", clock=clock)
     assert _hashes(root) == first
     assert (
-        hashlib.sha256((root / "catalog/processed_items.json").read_bytes()).hexdigest()
+        hashlib.sha256((root / "data/processed_items.json").read_bytes()).hexdigest()
         == processed_before
     )
-    concepts = json.loads((root / "catalog/concepts.json").read_text())["concepts"]
-    relations = json.loads((root / "catalog/relations.json").read_text())["relations"]
+    concepts = json.loads((root / "data/concepts.json").read_text())["concepts"]
+    relations = json.loads((root / "data/relations.json").read_text())["relations"]
     assert len(concepts) == len({item["slug"] for item in concepts}) == 3
     assert len(relations) == 4
     assert not [item for item in relations if item["source_kind"] == item["target_kind"] == "paper"]
-    card = json.loads((root / "catalog/papers/arxiv-2608.16157-30bf922dbb.json").read_text())
+    card = json.loads((root / "data/papers/arxiv-2608.16157-30bf922dbb/card.json").read_text())
     assert card["baselines"] == ["llama.cpp", "Ollama", "KTransformers", "MoE-Infinity"]
     assert "PowerInfer-2" not in card["baselines"] and "AirLLM" not in card["baselines"]
     assert card["published_date"] == "2026-08-17"
-    assert card["html_path"] == "reports/2026-W35/papers/arxiv-2608.16157-30bf922dbb.html"
+    assert card["html_path"] == "wiki/weeks/2026-W35/papers/arxiv-2608.16157-30bf922dbb.html"
     semantic = next(item for item in concepts if item["slug"] == "semantic-aware-state-caching")
     assert semantic["prerequisites"] == []
-    run_record = json.loads((root / "runs/wiki/2026-W35.json").read_text())
+    run_record = json.loads((root / ".local/logs/wiki/2026-W35.json").read_text())
     assert run_record["changed_files"] == [] and run_record["idempotent"] is True
 
 
 def test_invalid_artifact_leaves_catalog_unchanged(tmp_path: Path) -> None:
     root = _workspace(tmp_path)
-    before = (root / "catalog/concepts.json").read_bytes()
-    path = root / "analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json"
+    before = (root / "data/concepts.json").read_bytes()
+    path = root / ".local/jobs/analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json"
     payload = json.loads(path.read_text())
     payload["analysis_sha256"] = "0" * 64
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(WikiPipelineError, match="SHA"):
         run_wiki(root, load_settings(root / "config/settings.yaml"), "2026-W35", "2608.16157")
-    assert (root / "catalog/concepts.json").read_bytes() == before
+    assert (root / "data/concepts.json").read_bytes() == before
 
 
 @pytest.mark.parametrize("use_alias", [False, True])
 def test_republication_preserves_verified_relation(tmp_path: Path, use_alias: bool) -> None:
     root = _workspace(tmp_path, empty_catalogs=False)
-    path = root / "catalog/relations.json"
+    path = root / "data/relations.json"
     catalog = json.loads(path.read_bytes())
     slug = "mixture-of-experts-serving"
     relation = next(
@@ -241,7 +229,9 @@ def test_republication_preserves_verified_relation(tmp_path: Path, use_alias: bo
         relation["target_id"] = "MoE serving"
         path.write_text(json.dumps(catalog))
     else:
-        artifact_path = root / "analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json"
+        artifact_path = (
+            root / ".local/jobs/analysis/arxiv-2608.16157-30bf922dbb/concept-enrichment.json"
+        )
         artifact = json.loads(artifact_path.read_bytes())
         proposal = next(
             p for p in artifact["concepts"] if p["canonical_name"] == "Mixture-of-Experts serving"
@@ -253,7 +243,7 @@ def test_republication_preserves_verified_relation(tmp_path: Path, use_alias: bo
 
     run_wiki(root, load_settings(root / "config/settings.yaml"), "2026-W35", "2608.16157")
     assert relation in json.loads(path.read_bytes())["relations"]
-    graph = json.loads((root / "knowledge/graph.json").read_bytes())
+    graph = json.loads((root / "wiki/graph.json").read_bytes())
     (edge,) = [
         e
         for e in graph["edges"]
@@ -262,12 +252,12 @@ def test_republication_preserves_verified_relation(tmp_path: Path, use_alias: bo
     ]
     assert edge["verification_status"] == "verified"
     assert edge["sources"][0]["reference"]["excerpt"] == relation["evidence_refs"][0]["excerpt"]
-    assert relation["evidence"] in (root / f"knowledge/concepts/{slug}.html").read_text()
+    assert relation["evidence"] in (root / f"wiki/concepts/{slug}.html").read_text()
 
 
 def test_existing_human_content_is_not_overwritten(tmp_path: Path) -> None:
     root = _workspace(tmp_path, empty_catalogs=False)
-    catalog_path = root / "catalog/concepts.json"
+    catalog_path = root / "data/concepts.json"
     catalog = ConceptsCatalog.model_validate_json(catalog_path.read_text())
     target = next(item for item in catalog.concepts if item.slug == "mixture-of-experts-serving")
     target.content = _content("사람이 고친 설명")
@@ -308,7 +298,7 @@ def test_renderer_escapes_external_text_and_uses_relative_links(tmp_path: Path) 
         slug="safe",
         name="<script>alert(1)</script>",
         content=_content("<b>unsafe</b>"),
-        html_path="knowledge/concepts/safe.html",
+        html_path="wiki/concepts/safe.html",
     )
     WikiRenderer(Path("src/paper_review/rendering/templates")).render(
         tmp_path, [concept], [], [], []

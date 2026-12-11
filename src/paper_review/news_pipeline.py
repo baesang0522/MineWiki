@@ -14,6 +14,8 @@ from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard
 from paper_review.news_models import NewsArtifact, NewsCatalog, NewsItem, NewsRecord, load_news
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
+from paper_review.resources import templates as template_directory
+from paper_review.storage.archive import stage_manifest
 from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
 from paper_review.weeks import build_week_window
 from paper_review.wiki_pipeline import (
@@ -33,7 +35,9 @@ def validate_news(
     if paper_ids is None:
         paper_ids = {
             load_model(path, PaperCard).stable_id
-            for path in resolve_in_workspace(root, settings.paths.papers).glob("*.json")
+            for path in resolve_in_workspace(root, settings.paths.papers).glob(
+                settings.paths.card_pattern()
+            )
         }
     snapshot_root = resolve_in_workspace(root, settings.paths.analysis_artifacts / "news")
     for item in artifact.items:
@@ -46,7 +50,9 @@ def validate_news(
         for source in item.sources:
             path = resolve_in_workspace(root, Path(source.snapshot_path))
             if not path.is_relative_to(snapshot_root):
-                raise ValueError("뉴스 원문 snapshot은 analysis/news 아래에 보존해야 합니다")
+                raise ValueError(
+                    f"뉴스 원문 snapshot은 {snapshot_root.relative_to(root)} 아래에 보존해야 합니다"
+                )
             raw = path.read_bytes()
             if hashlib.sha256(raw).hexdigest() != source.sha256:
                 raise ValueError(f"뉴스 원문 SHA 불일치: {source.id}")
@@ -112,7 +118,7 @@ def _merge_concepts(
                     aliases=sorted(set(proposal.aliases)),
                     tags=sorted(set(proposal.tags)),
                     sources=[artifact_path],
-                    html_path=f"knowledge/concepts/{slug}.html",
+                    html_path=f"wiki/concepts/{slug}.html",
                     content=proposal.content,
                     creation_method="codex_news",
                     confidence=0.0,
@@ -138,6 +144,23 @@ def stage_news(
     if artifact.reference_week != week:
         raise ValueError("뉴스 artifact 주차가 일치하지 않습니다")
     validate_news(root, settings, artifact, paper_ids={card.stable_id for card in cards})
+    for item in artifact.items:
+        for source in item.sources:
+            path = Path(source.snapshot_path)
+            target = Path("data/news") / path.relative_to(
+                settings.paths.analysis_artifacts / "news"
+            )
+            raw = resolve_in_workspace(root, path).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != source.sha256:
+                raise ValueError(f"뉴스 원문 SHA 불일치: {source.id}")
+            existing = resolve_in_workspace(root, target)
+            staged = resolve_in_workspace(stage, target)
+            for saved in (existing, staged):
+                if saved.is_file() and saved.read_bytes() != raw:
+                    raise ValueError(f"기존 뉴스 원문과 충돌: {target}")
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(raw)
+            source.snapshot_path = str(target)
     catalog = load_news(root, settings)
     selected: list[NewsRecord] = []
     skipped: list[str] = []
@@ -163,13 +186,13 @@ def stage_news(
         if old and old.week != week:
             skipped.append(f"{item.title}: {old.week}에 이미 처리됨")
             continue
-        slugs = _merge_concepts(item, concepts.concepts, str(relative))
+        slugs = _merge_concepts(item, concepts.concepts, f"data/weeks/{week}/news.json")
         record = NewsRecord(
             id=identifier,
             week=week,
             item=item,
             concept_slugs=slugs,
-            html_path=f"{settings.paths.reports}/news/{week}.html#{identifier}",
+            html_path=f"wiki/news/{week}.html#{identifier}",
         )
         catalog.records = [r for r in catalog.records if r.id != identifier] + [record]
         selected.append(record)
@@ -177,8 +200,8 @@ def stage_news(
         raise ValueError("기존 완료 뉴스의 제거는 별도 검토가 필요합니다")
     catalog.records.sort(key=lambda r: (r.week, r.id))
     concepts.concepts.sort(key=lambda c: c.slug)
-    report = settings.paths.reports / "news" / f"{week}.html"
-    renderer = WikiRenderer(resolve_in_workspace(root, settings.paths.templates))
+    report = Path("wiki/news") / f"{week}.html"
+    renderer = WikiRenderer(template_directory(root, settings.paths.templates))
     catalog_path = settings.paths.concepts.parent / "news.json"
     atomic_write_model(stage / catalog_path, catalog)
     (stage / report).parent.mkdir(parents=True, exist_ok=True)
@@ -195,7 +218,7 @@ def stage_news(
         ),
         encoding="utf-8",
     )
-    run_path = settings.paths.runs / "news" / f"{week}.json"
+    run_path = Path("data/weeks") / week / "news.json"
     atomic_write_model(stage / run_path, artifact)
     weekly = settings.paths.reports / week / "index.html"
     existing_weekly = resolve_in_workspace(root, weekly)
@@ -203,7 +226,7 @@ def stage_news(
         soup = BeautifulSoup(existing_weekly.read_text("utf-8"), "html.parser")
         nav = soup.select_one(".top-nav")
         if nav is not None and not soup.select_one("a[data-news-link]"):
-            link = soup.new_tag("a", href=f"../news/{week}.html")
+            link = soup.new_tag("a", href=f"../../news/{week}.html")
             link["data-news-link"] = "true"
             link.string = "논문 밖 기술 동향"
             nav.append(link)
@@ -216,7 +239,7 @@ def validate_news_concept_links(
     stage: Path, settings: AppSettings, week: str, records: list[NewsRecord]
 ) -> None:
     """Require reciprocal links between each staged news entry and its concept pages."""
-    bulletin = resolve_in_workspace(stage, settings.paths.reports / "news" / f"{week}.html")
+    bulletin = resolve_in_workspace(stage, Path("wiki/news") / f"{week}.html")
     news = BeautifulSoup(bulletin.read_bytes(), "html.parser")
     concept_links: dict[Path, set[str]] = {}
     for record in records:
@@ -227,7 +250,7 @@ def validate_news_concept_links(
             raise ValueError(f"뉴스·개념 링크 대상 앵커 누락: {record.id}")
         links = {str(link["href"]) for link in entry.select("a[href]")}
         for slug in set(record.concept_slugs.values()):
-            page = resolve_in_workspace(stage, Path("knowledge/concepts") / f"{slug}.html")
+            page = resolve_in_workspace(stage, Path("wiki/concepts") / f"{slug}.html")
             if not page.is_file() or relpath(page, bulletin.parent) not in links:
                 raise ValueError(f"뉴스·개념 링크 누락: {record.id} -> {slug}")
             if page not in concept_links:
@@ -245,8 +268,8 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
         stage = Path(temp)
         catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
         stage_concepts(root, settings, stage, catalogs.concepts)
-        WikiRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
-            stage / "knowledge",
+        WikiRenderer(template_directory(root, settings.paths.templates)).render(
+            stage / "wiki",
             catalogs.concepts.concepts,
             catalogs.relations.relations,
             cards,
@@ -256,5 +279,6 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
         validate_news_concept_links(stage, settings, week, catalog.records)
         stage_home(root, settings, stage)
         discard_unreferenced_staged_snapshots(root, settings, stage)
+        stage_manifest(root, stage)
         commit_staged(stage, root, changed_files(root, stage))
-    return resolve_in_workspace(root, settings.paths.reports / "news" / f"{week}.html")
+    return resolve_in_workspace(root, Path("wiki/news") / f"{week}.html")

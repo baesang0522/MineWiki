@@ -47,6 +47,7 @@ from paper_review.news_models import NewsArtifact, NewsCatalog
 from paper_review.news_pipeline import validate_news
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import StorageError, load_model, model_file_bytes
+from paper_review.storage.legacy import LegacyPaths
 from paper_review.study_guide import file_sha256
 from paper_review.weekly_inputs import projected_analysis
 from paper_review.weekly_pipeline import (
@@ -650,7 +651,7 @@ def scan(root: Path) -> Snapshot:
                 and not unsafe_news_papers
             ):
                 try:
-                    validate_news(inv.root, AppSettings(), artifact)
+                    validate_news(inv.root, AppSettings(paths=LegacyPaths()), artifact)
                 except (ValueError, StorageError, OSError):
                     inv.issues.append(f"뉴스 근거 또는 참조 오류: {path}")
             elif any(not source.snapshot_path.startswith("analysis/news/") for source in sources):

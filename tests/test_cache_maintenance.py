@@ -27,7 +27,7 @@ def test_clean_cache_plans_and_protects_pending_work(
     monkeypatch.chdir(tmp_path)
     Path("config").mkdir()
     Path("config/settings.yaml").write_text("{}")
-    cache = HttpResponseCache(Path(".local/http"))
+    cache = HttpResponseCache(Path(".local/cache/http"))
 
     def entry(name: str) -> Path:
         url = f"https://example.test/{name}"
@@ -56,7 +56,7 @@ def test_clean_cache_plans_and_protects_pending_work(
     assert cache.load("example", "https://example.test/fresh", "v1", "json") is not None
     assert cache.load("example", "https://example.test/boundary", "v1", "json") is not None
 
-    preserved = Path("cache/documents/paper/source.txt")
+    preserved = Path(".local/sources/paper/source.txt")
     preserved.parent.mkdir(parents=True)
     preserved.write_text("fixture")
     outside_cache = Path("outside-cache")
@@ -70,7 +70,7 @@ def test_clean_cache_plans_and_protects_pending_work(
     apply = approved_args(output)
     assert expired.is_dir()
 
-    pending = Path("runs/pending/2026-W01.json")
+    pending = Path(".local/jobs/pending/2026-W01.json")
     pending.parent.mkdir(parents=True)
     pending.write_text("{}")
     assert main(apply) == 0
@@ -104,7 +104,7 @@ def test_cache_apply_respects_preview_versions_and_week_boundary(
             return clock
 
     monkeypatch.setattr("paper_review.cli.datetime", FixedClock)
-    cache = HttpResponseCache(Path(".local/http"))
+    cache = HttpResponseCache(Path(".local/cache/http"))
 
     def entry(label: str, retrieved_at: str) -> Path:
         url = f"https://example.test/{label}"
@@ -147,7 +147,7 @@ def test_cache_cleanup_defers_during_collection_before_preview(
     monkeypatch.chdir(tmp_path)
     Path("config").mkdir()
     Path("config/settings.yaml").write_text("{}")
-    cache = HttpResponseCache(Path(".local/http"))
+    cache = HttpResponseCache(Path(".local/cache/http"))
     url = "https://example.test/stale"
     cache.store("example", url, "v1", "json", b"{}", 200, "application/json", None, None)
     expired = cache.root / "example" / cache.request_key("example", url, "v1")
@@ -166,7 +166,7 @@ def test_cache_cleanup_defers_during_collection_before_preview(
         source = PaperSource.HUGGINGFACE
 
         def collect(self, window: object) -> None:
-            attempts.append((Path("runs/preview").exists(), main(apply)))
+            attempts.append((Path(".local/jobs/preview").exists(), main(apply)))
             raise CollectionStopped
 
     monkeypatch.setattr(
@@ -195,15 +195,15 @@ def test_cache_cleanup_defers_during_collection_before_preview(
 def test_only_unreferenced_staged_catalog_versions_are_discarded(tmp_path: Path) -> None:
     root = tmp_path / "workspace"
     staged = tmp_path / "stage"
-    snapshots = staged / "catalog/snapshots"
+    snapshots = staged / "data/snapshots"
     snapshots.mkdir(parents=True)
     pinned, obsolete = (snapshots / f"{c * 64}.json" for c in ("a", "b"))
     for path in (pinned, obsolete):
         path.write_text("{}")
-    old = root / "catalog/snapshots" / obsolete.name
+    old = root / "data/snapshots" / obsolete.name
     old.parent.mkdir(parents=True)
     old.write_text("previously preserved bytes")
-    manifest = root / "runs/pending/2026-W01.json"
+    manifest = root / ".local/jobs/pending/2026-W01.json"
     manifest.parent.mkdir(parents=True)
     manifest.write_text(
         json.dumps(
@@ -212,7 +212,7 @@ def test_only_unreferenced_staged_catalog_versions_are_discarded(tmp_path: Path)
                 "artifacts": [
                     {
                         "stable_id": "arxiv:1234.5678",
-                        "document_path": "cache/documents/paper/document.json",
+                        "document_path": ".local/sources/paper/document.json",
                         "artifact_path": "analysis/paper/study-guide.json",
                         "prompt_version": "test-v1",
                         "schema_version": "test-v1",

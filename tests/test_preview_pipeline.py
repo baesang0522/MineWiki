@@ -15,7 +15,7 @@ PROJECT_ROOT = Path(__file__).parents[1]
 
 def prepare_workspace(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
-    (tmp_path / "catalog").mkdir()
+    (tmp_path / "data").mkdir()
     (tmp_path / "src/paper_review/rendering").mkdir(parents=True)
     # Keep this five-paper fixture independent of the live weekly allocation.
     (tmp_path / "config/settings.yaml").write_text(
@@ -25,7 +25,7 @@ def prepare_workspace(tmp_path: Path) -> None:
         PROJECT_ROOT / "src/paper_review/rendering/templates",
         tmp_path / "src/paper_review/rendering/templates",
     )
-    (tmp_path / "catalog/processed_items.json").write_text('{"items": []}\n')
+    (tmp_path / "data/processed_items.json").write_text('{"items": []}\n')
 
 
 def candidate(source: PaperSource, rank: int, title: str) -> PaperCandidate:
@@ -101,12 +101,12 @@ def dependencies(count: int) -> PreviewDependencies:
 def test_preview_survives_one_source_failure_and_never_changes_catalog(tmp_path: Path) -> None:
     prepare_workspace(tmp_path)
     settings = load_settings(tmp_path / "config/settings.yaml")
-    catalog = tmp_path / "catalog/processed_items.json"
+    catalog = tmp_path / "data/processed_items.json"
     before = catalog.read_bytes()
     result = run_preview(tmp_path, settings, "2026-W35", 5, 4, dependencies(4))
     assert result.complete and result.selected_count == 5
     assert catalog.read_bytes() == before
-    assert result.index_path == tmp_path / "reports/preview/2026-W35/index.html"
+    assert result.index_path == tmp_path / "wiki/weeks/preview/2026-W35/index.html"
     html = result.index_path.read_text()
     assert "아직 분석·번역되지 않은 Phase 1 후보 프리뷰" in html
     assert "HF &lt;unsafe&gt;" in html
@@ -118,7 +118,7 @@ def test_preview_survives_one_source_failure_and_never_changes_catalog(tmp_path:
 def test_incomplete_preview_is_recorded_and_catalog_is_unchanged(tmp_path: Path) -> None:
     prepare_workspace(tmp_path)
     settings = load_settings(tmp_path / "config/settings.yaml")
-    catalog = tmp_path / "catalog/processed_items.json"
+    catalog = tmp_path / "data/processed_items.json"
     before = catalog.read_bytes()
     result = run_preview(tmp_path, settings, "2026-W35", 5, 4, dependencies(1))
     assert not result.complete

@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).parents[1]
 def prepare_workspace(tmp_path: Path) -> Path:
     (tmp_path / "config").mkdir()
     (tmp_path / "tests").mkdir()
-    (tmp_path / "catalog").mkdir()
+    (tmp_path / "data").mkdir()
     (tmp_path / "src/paper_review/rendering").mkdir(parents=True)
     shutil.copy(PROJECT_ROOT / "config/settings.yaml", tmp_path / "config/settings.yaml")
     shutil.copytree(PROJECT_ROOT / "tests/fixtures", tmp_path / "tests/fixtures")
@@ -19,7 +19,7 @@ def prepare_workspace(tmp_path: Path) -> Path:
         PROJECT_ROOT / "src/paper_review/rendering/templates",
         tmp_path / "src/paper_review/rendering/templates",
     )
-    live_catalog = tmp_path / "catalog/processed_items.json"
+    live_catalog = tmp_path / "data/processed_items.json"
     live_catalog.write_text('{"items": []}\n', encoding="utf-8")
     return live_catalog
 
@@ -36,10 +36,10 @@ def test_dry_run_is_isolated_reproducible_and_escaped(tmp_path: Path) -> None:
     second = run_dry_run(tmp_path, settings, "2026-W35", 5, 4)
 
     assert first.selected_count == 5
-    assert first.index_path == tmp_path / "reports/dry-run/2026-W35/index.html"
-    assert first.run_path == tmp_path / "runs/dry-run/2026-W35.json"
-    assert first.index_path != tmp_path / "reports/2026-W35/index.html"
-    assert first.run_path != tmp_path / "runs/2026-W35.json"
+    assert first.index_path == tmp_path / "wiki/weeks/dry-run/2026-W35/index.html"
+    assert first.run_path == tmp_path / ".local/jobs/dry-run/2026-W35.json"
+    assert first.index_path != tmp_path / "wiki/weeks/2026-W35/index.html"
+    assert first.run_path != tmp_path / ".local/jobs/2026-W35.json"
     assert live_catalog.read_bytes() == original_catalog
     assert first_html == second.index_path.read_text(encoding="utf-8")
     assert "<script>alert" not in first_html

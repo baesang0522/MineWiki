@@ -204,7 +204,7 @@ def processor(tmp_path: Path, hf: FakeHf, http: FakeHttp) -> DocumentProcessor:
     return DocumentProcessor(
         ExtractionSettings(min_body_characters=100),
         http,  # type: ignore[arg-type]
-        DocumentStore(tmp_path, Path("cache/documents")),
+        DocumentStore(tmp_path, Path(".local/sources")),
         hf,
         retries=0,
         sleep=lambda _: None,
@@ -255,21 +255,21 @@ class ReplacementProcessor:
         document = parse_markdown(
             f"arxiv:{item.arxiv_id}", item.title, item.source_url, raw("paper.md")
         )
-        return ExtractionResult(document, "/tmp/document.json", False, ())
+        return ExtractionResult(document, ".local/sources/fixture/document.json", False, ())
 
 
 def test_pipeline_replaces_failed_candidate_and_escapes_html(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (tmp_path / "config").mkdir()
-    (tmp_path / "catalog").mkdir()
+    (tmp_path / "data").mkdir()
     (tmp_path / "src/paper_review/rendering").mkdir(parents=True)
     shutil.copy(PROJECT_ROOT / "config/settings.yaml", tmp_path / "config/settings.yaml")
     shutil.copytree(
         PROJECT_ROOT / "src/paper_review/rendering/templates",
         tmp_path / "src/paper_review/rendering/templates",
     )
-    catalog = tmp_path / "catalog/processed_items.json"
+    catalog = tmp_path / "data/processed_items.json"
     catalog.write_text('{"items": []}\n')
     before = catalog.read_bytes()
     candidates = tuple(candidate(index, f"Paper <unsafe> {index}") for index in range(1, 7))

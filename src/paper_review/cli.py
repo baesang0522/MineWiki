@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 
 from paper_review.analysis_pipeline import AnalysisPipelineError, run_analysis
-from paper_review.config import SettingsError, load_settings
+from paper_review.config import AppSettings, SettingsError, load_settings
 from paper_review.extraction_pipeline import ExtractionPipelineResult
 from paper_review.identifiers import normalize_arxiv_id
 from paper_review.llm.codex_artifact import CodexArtifactProvider
@@ -17,9 +17,10 @@ from paper_review.models import ExtractionRunRecord, WeeklyPipelineRun
 from paper_review.news_pipeline import run_news
 from paper_review.pipeline import PipelineError, PipelineResult, run_dry_run
 from paper_review.rendering.refresh import build_home, refresh_html
+from paper_review.storage.archive import verify_data
+from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.http_cache import HttpResponseCache, cache_cutoff
 from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
-from paper_review.storage.publication import migrate_data, verify_data
 from paper_review.storage.weekly_lock import weekly_lock
 from paper_review.weekly_pipeline import (
     ACTION_REQUIRED_EXIT_CODE,
@@ -111,17 +112,17 @@ def build_parser() -> argparse.ArgumentParser:
 def clean_cache(root: Path, runs_path: Path, cache_path: Path, *, plan: str | None) -> None:
     """Report expired managed HTTP entries, deferring while any weekly run is incomplete."""
     with weekly_lock(root) as locked:
-        runs = resolve_in_workspace(root, runs_path)
         pending = resolve_in_workspace(root, runs_path / "pending")
         if (
             not locked
             or any(pending.glob("*.json"))
             or any(
                 load_model(resolve_in_workspace(root, p), WeeklyPipelineRun).status != "succeeded"
-                for p in runs.glob("????-W??.json")
+                for p in resolve_in_workspace(root, Path(".local/logs")).glob("????-W??.json")
+                if not resolve_in_workspace(root, Path("data/weeks") / p.stem / "run.json").exists()
             )
             or any(
-                not (runs / p.name).is_file()
+                not resolve_in_workspace(root, Path("data/weeks") / p.stem / "run.json").is_file()
                 for step in ("preview", "extraction")
                 for p in resolve_in_workspace(root, runs_path / step).glob("????-W??.json")
             )
@@ -129,8 +130,12 @@ def clean_cache(root: Path, runs_path: Path, cache_path: Path, *, plan: str | No
             print("미완료 주간 실행 또는 다른 정리 명령이 있어 HTTP 캐시 정리를 보류했어.")
             return
         cache = resolve_in_workspace(root, cache_path)
-        if cache_path != Path(".local/http") or cache != root / cache_path or cache.is_symlink():
-            raise StorageError("정리 대상은 심볼릭 링크가 없는 .local/http 경로여야 합니다")
+        if (
+            cache_path != Path(".local/cache/http")
+            or cache != root / cache_path
+            or cache.is_symlink()
+        ):
+            raise StorageError("정리 대상은 심볼릭 링크가 없는 .local/cache/http 경로여야 합니다")
         entries, token = HttpResponseCache(cache).prune(
             cache_cutoff(datetime.now(UTC)), approved_plan=plan
         )
@@ -167,7 +172,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     root = Path.cwd().resolve()
 
     try:
-        settings = load_settings(root / "config/settings.yaml")
+        if args.migrate_data:
+            from paper_review.storage.publication import migrate_data
+
+            manifest = migrate_data(root, AppSettings())
+            print(f"발행 파일 {len(manifest.files)}개를 보존했습니다.")
+            if manifest.unavailable_documents:
+                print(
+                    f"백업 복구가 필요한 원문: {len(manifest.unavailable_documents)}편",
+                    file=sys.stderr,
+                )
+            return 0
+        settings = load_settings(resolve_in_workspace(root, Path("config/settings.yaml")))
         if args.command == "clean-cache":
             clean_cache(root, settings.paths.runs, settings.paths.http_cache, plan=args.plan)
             return 0
@@ -177,11 +193,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "update":
             runs = resolve_in_workspace(root, settings.paths.runs)
             if not args.week:
-                pending_weeks = {p.stem for p in (runs / "pending").glob("????-W??.json")}
+                pending_weeks = {
+                    p.stem
+                    for p in resolve_in_workspace(root, runs / "pending").glob("????-W??.json")
+                }
                 pending_weeks.update(
                     p.stem
-                    for p in (runs / "extraction").glob("????-W??.json")
-                    if not (runs / p.name).exists()
+                    for p in resolve_in_workspace(root, runs / "extraction").glob("????-W??.json")
+                    if not resolve_in_workspace(
+                        root, Path("data/weeks") / p.stem / "run.json"
+                    ).exists()
                 )
                 if pending_weeks:
                     week = min(pending_weeks)
@@ -194,36 +215,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 limit = args.limit or extraction.requested_count
                 window_weeks = args.window_weeks or len(extraction.window_weeks)
             else:
-                run_path = resolve_in_workspace(root, settings.paths.runs / f"{week}.json")
                 publication = Path("weeks") / week / "publication.json"
                 if resolve_in_workspace(root, Path("data") / publication).is_file():
                     verify_data(root).require(publication)
                     print(f"{week} 영구 데이터 검증 완료. HTML 재생성은 build를 실행해.")
                     return 0
-                if (
-                    run_path.is_file()
-                    and load_model(run_path, WeeklyPipelineRun).status == "succeeded"
-                ):
-                    migrate_data(root, settings).require(publication)
-                    print(f"{week} 기존 발행 자료를 data/에 보존했어.")
-                    return 0
         if args.build_home:
             build_home(root, settings)
             print(f"통합 홈을 갱신했습니다: {root / 'index.html'}")
             return 0
-        if args.migrate_data:
-            manifest = migrate_data(root, settings)
-            print(f"발행 파일 {len(manifest.files)}개를 보존했습니다.")
-            if manifest.unavailable_documents:
-                print(
-                    f"백업 복구가 필요한 원문: {len(manifest.unavailable_documents)}편",
-                    file=sys.stderr,
-                )
-            return 0
         if args.build_from_data or args.command == "build":
-            count = refresh_html(
-                root, settings, from_data=True, canonical_wiki=args.command == "build"
-            )
+            count = refresh_html(root, settings)
             print(f"영구 데이터에서 발행 파일 {count}개를 생성했습니다.")
             return 0
         if args.refresh_html:
@@ -259,11 +261,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             arxiv_id = normalize_arxiv_id(args.analyze_paper)
             if arxiv_id is None:
                 raise ValueError("--analyze-paper에는 유효한 arXiv ID가 필요합니다")
-            provider = CodexArtifactProvider(
-                root,
-                settings.paths.analysis_artifacts,
-                f"arxiv:{arxiv_id}",
-            )
+            stable_id = f"arxiv:{arxiv_id}"
+            slug = stable_path_slug(stable_id)
+            inputs = settings.paths.analysis_artifacts
+            if not resolve_in_workspace(root, inputs / slug).exists():
+                archive = verify_data(root)
+                for name in ("paper-analysis.json", "section-analyses.json"):
+                    archive.require(Path("papers") / slug / name)
+                inputs = settings.paths.papers
+            provider = CodexArtifactProvider(root, inputs, stable_id)
             analysis_result = run_analysis(
                 root,
                 settings,
@@ -285,9 +291,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = run_dry_run(root, settings, week, limit, window_weeks)
         else:
             weekly = (
-                partial(
-                    run_weekly, archive=partial(migrate_data, root, settings), reuse_extraction=True
-                )
+                partial(run_weekly, require_news=True, reuse_extraction=True)
                 if args.command == "update"
                 else run_weekly
             )

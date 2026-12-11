@@ -155,7 +155,10 @@ activemq-data/
 # Local runtime cache and legacy workspace files
 /.local/
 /.preservation-*/
-/wiki/
+/wiki/weeks/preview/
+/wiki/weeks/dry-run/
+/wiki/weeks/extraction/
+/wiki/weeks/analysis/
 /reports/.home-source
 cache/http/
 cache/documents/

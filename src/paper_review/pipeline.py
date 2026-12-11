@@ -30,6 +30,7 @@ from paper_review.models import (
     WeeklyDigest,
 )
 from paper_review.rendering.html import HtmlRenderer
+from paper_review.resources import templates as template_directory
 from paper_review.selection import (
     SelectionOutcome,
     build_identifier_sets,
@@ -169,7 +170,7 @@ def run_dry_run(
         report_directory = resolve_in_workspace(
             root, settings.paths.reports / "dry-run" / window.reference_week
         )
-        index_path = HtmlRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
+        index_path = HtmlRenderer(template_directory(root, settings.paths.templates)).render(
             digest, report_directory
         )
         stages.append(
@@ -396,7 +397,7 @@ def run_preview(
         )
     )
     digest = _digest(window, outcome, "preview", statuses, exclusions)
-    index_path = HtmlRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
+    index_path = HtmlRenderer(template_directory(root, settings.paths.templates)).render(
         digest, report_directory
     )
     stages.append(RunStage(name="render_preview", status=RunStageStatus.SUCCEEDED))

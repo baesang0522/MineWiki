@@ -4,7 +4,6 @@ import hashlib
 import re
 import tempfile
 from pathlib import Path
-from typing import Literal
 
 from bs4 import BeautifulSoup
 from pydantic import ValidationError
@@ -26,63 +25,22 @@ from paper_review.models import (
     PublishedWeek,
     RelationsCatalog,
     SectionAnalysisCollection,
-    StrictModel,
     StudyGuide,
     WeeklyPipelineRun,
     WeeklySynthesis,
 )
 from paper_review.news_models import NewsArtifact, load_news
 from paper_review.news_pipeline import validate_news
+from paper_review.storage.archive import PublicationManifest as PublicationManifest
+from paper_review.storage.archive import _path, validate_publication_paths
+from paper_review.storage.archive import verify_data as verify_data
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
-from paper_review.storage.json_store import StorageError, load_model, resolve_in_workspace
+from paper_review.storage.json_store import StorageError, load_model
+from paper_review.storage.legacy import LegacyPaths
 from paper_review.study_guide import file_sha256
 from paper_review.weekly_pipeline import analysis_artifacts_sha256
 from paper_review.weeks import build_week_window, parse_iso_week
 from paper_review.wiki_pipeline import commit_staged
-
-
-class PublicationManifest(StrictModel):
-    version: Literal[1] = 1
-    files: dict[str, str]
-    unavailable_documents: list[str]
-
-    def require(self, name: Path) -> None:
-        """Reject a build input absent from the verified archive."""
-        if str(name) not in self.files:
-            raise StorageError(f"보존 manifest에 입력 누락: {name}")
-
-    def card_paths(self) -> list[Path]:
-        """List verified paper cards in the same order as the legacy catalog."""
-        return [
-            Path("data") / name
-            for name in sorted(self.files)
-            if Path(name).full_match("papers/*/card.json")
-        ]
-
-
-def _path(root: Path, relative: Path) -> Path:
-    if relative.is_absolute() or ".." in relative.parts:
-        raise StorageError(f"상대 경로가 필요합니다: {relative}")
-    path = resolve_in_workspace(root, relative)
-    if path != root.resolve() / relative:
-        raise StorageError(f"보존 경로에 심볼릭 링크가 있습니다: {relative}")
-    return path
-
-
-def verify_data(root: Path) -> PublicationManifest:
-    """Check every archived byte against the last migration before rebuilding."""
-    data = _path(root, Path("data"))
-    manifest = load_model(_path(data, Path("manifest.json")), PublicationManifest)
-    for name, digest in manifest.files.items():
-        if str(Path(name)) != name:
-            raise StorageError(f"보존 파일 경로 표기 불일치: {name}")
-        if file_sha256(_path(data, Path(name))) != digest:
-            raise StorageError(f"보존 파일 SHA-256 불일치: {name}")
-    for name in ("concepts.json", "relations.json", "processed_items.json"):
-        manifest.require(Path(name))
-    if _path(data, Path("news.json")).exists():
-        manifest.require(Path("news.json"))
-    return manifest
 
 
 def load_published_week(
@@ -194,21 +152,9 @@ def load_published_week(
     )
 
 
-def validate_publication_paths(
-    reports: Path, week: str, publication: PublishedWeek, processed: ProcessedCatalog
-) -> None:
-    """Check the publication week and its numbered detail URLs against the processed catalog."""
-    expected = [item.report_path for item in processed.items if item.processed_week == week]
-    details = [
-        str(reports / week / "papers" / f"{order:02d}-{stable_path_slug(paper.stable_id)}.html")
-        for order, paper in enumerate(publication.papers, 1)
-    ]
-    if publication.reference_week != week or not expected or sorted(details) != sorted(expected):
-        raise StorageError(f"처리 논문과 주간 상세 경로 불일치: {week}")
-
-
 def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
     """Stage published records, verify pinned inputs and commit only changed bytes."""
+    settings = settings.model_copy(update={"paths": LegacyPaths()})
     paths = settings.paths
     data = _path(root, Path("data"))
     index = _path(data, Path("manifest.json"))
@@ -371,6 +317,7 @@ def migrate_data(root: Path, settings: AppSettings) -> PublicationManifest:
         for week in sorted(published):
             parse_iso_week(week)
             folder = Path("weeks") / week
+            copy(paths.runs / f"{week}.json", folder / "run.json")
             weekly_hashes = {}
             for name in ("weekly-synthesis.json", "research-relations.json"):
                 copy(source_weeks / week / name, folder / name)

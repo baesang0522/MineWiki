@@ -54,12 +54,21 @@ from paper_review.models import (
 from paper_review.news_models import load_news
 from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
+from paper_review.resources import templates as template_directory
+from paper_review.storage.archive import published_cards, stage_manifest
 from paper_review.storage.document_store import DocumentStore, stable_path_slug
 from paper_review.storage.json_store import (
     StorageError,
     atomic_write_model,
     load_model,
     resolve_in_workspace,
+)
+
+ANALYSIS_FILES = (
+    "section-analyses.json",
+    "paper-analysis.json",
+    "paper-card-input.json",
+    "concept-enrichment.json",
 )
 
 
@@ -174,8 +183,8 @@ def _paper_card(
             }
         ),
         field_evidence=fields,
-        analysis_path=f"analysis/{stable_path_slug(document.stable_id)}/paper-analysis.json",
-        html_path=f"reports/{week}/papers/{stable_path_slug(document.stable_id)}.html",
+        analysis_path=f"data/papers/{stable_path_slug(document.stable_id)}/paper-analysis.json",
+        html_path=f"wiki/weeks/{week}/papers/{stable_path_slug(document.stable_id)}.html",
         source_analysis_sha256=analysis_sha,
         card_schema_version="paper-card-v2",
     )
@@ -186,8 +195,6 @@ def commit_staged(
     root: Path,
     relative_files: list[Path],
     replace: Callable[[Path, Path], None] = os.replace,
-    *,
-    finalize: Callable[[], object] | None = None,
 ) -> None:
     originals: dict[Path, bytes | None] = {}
     committed: list[Path] = []
@@ -199,8 +206,6 @@ def commit_staged(
             target.parent.mkdir(parents=True, exist_ok=True)
             replace(source, target)
             committed.append(target)
-        if finalize is not None:
-            finalize()
     except BaseException as exc:
         for target in reversed(committed):
             old = originals[target]
@@ -221,10 +226,9 @@ class WikiCatalogs:
 
     @classmethod
     def load(cls, root: Path, settings: AppSettings) -> "WikiCatalogs":
-        papers = resolve_in_workspace(root, settings.paths.papers)
         cards = [
-            load_model(resolve_in_workspace(papers, Path(path.name)), PaperCard)
-            for path in sorted(papers.glob("*.json"))
+            load_model(resolve_in_workspace(root, path), PaperCard)
+            for path in published_cards(root, settings.paths)
         ]
         return cls(
             load_model(resolve_in_workspace(root, settings.paths.concepts), ConceptsCatalog),
@@ -348,8 +352,7 @@ def prepare_paper(
                 | ({proposal.canonical_name} - {record.name})
             )
             record.sources = sorted(
-                set(record.sources)
-                | {str(settings.paths.analysis_artifacts / safe_id / "paper-analysis.json")}
+                set(record.sources) | {str(settings.paths.papers / safe_id / "paper-analysis.json")}
             )
             record.paper_links = sorted(set(record.paper_links) | {stable_id})
             record.tags = sorted(set(record.tags) | set(proposal.tags))
@@ -379,11 +382,9 @@ def prepare_paper(
                     content=proposal.content,
                     prerequisites=[],
                     related_concepts=[],
-                    sources=[
-                        str(settings.paths.analysis_artifacts / safe_id / "paper-analysis.json")
-                    ],
+                    sources=[str(settings.paths.papers / safe_id / "paper-analysis.json")],
                     paper_links=[stable_id],
-                    html_path=f"knowledge/concepts/{slug}.html",
+                    html_path=f"wiki/concepts/{slug}.html",
                     verification_status=(
                         RelationVerificationStatus.VERIFIED
                         if proposal.provenance == AnalysisProvenance.PAPER_SUPPORTED
@@ -529,6 +530,10 @@ def prepare_paper(
 
     card = _paper_card(document, extracted.candidate, card_input, analysis_sha, week)
     card.concept_ids = sorted(proposal_slugs.values())
+    if previous := catalogs.cards.get(stable_id):
+        # Existing guides and synthesis records pin the original serialized card.
+        card.analysis_path = previous.analysis_path
+        card.html_path = previous.html_path
     catalogs.cards[stable_id] = card
     catalogs.relations.relations = relations
     candidates = shortlist_paper_relations(card, list(catalogs.cards.values()))
@@ -563,6 +568,8 @@ def changed_files(root: Path, staged: Path) -> list[Path]:
         if source.is_file():
             relative = source.relative_to(staged)
             target = resolve_in_workspace(root, relative)
+            if target != root.resolve() / relative:
+                raise StorageError(f"발행 경로에 심볼릭 링크가 있습니다: {relative}")
             if not target.exists() or source.read_bytes() != target.read_bytes():
                 changed.append(relative)
     return changed
@@ -639,25 +646,28 @@ def run_wiki(
     if extracted is None:
         raise WikiPipelineError(f"extraction record에서 논문을 찾을 수 없습니다: {stable_id}")
     catalogs = WikiCatalogs.load(root, settings)
-    analysis_path = resolve_in_workspace(
-        root, settings.paths.analysis_artifacts / safe_id / "paper-analysis.json"
-    )
-    _, record = prepare_paper(
-        root, settings, week, extracted, catalogs, clock(), analysis_path=analysis_path
-    )
-    cards = sorted(catalogs.cards.values(), key=lambda card: card.stable_id)
-    validate_relation_endpoints(catalogs.relations.relations, catalogs.concepts.concepts, cards)
-    run_relative = settings.paths.runs / "wiki" / f"{week}.json"
+    run_relative = Path(".local/logs/wiki") / f"{week}.json"
     try:
         with tempfile.TemporaryDirectory(dir=root, prefix=".wiki-stage-") as temp_name:
             staged = Path(temp_name)
+            job = resolve_in_workspace(root, settings.paths.analysis_artifacts / safe_id)
+            directory = staged / settings.paths.papers / safe_id
+            directory.mkdir(parents=True)
+            for name in ANALYSIS_FILES:
+                (directory / name).write_bytes(resolve_in_workspace(job, Path(name)).read_bytes())
+            analysis_path = directory / "paper-analysis.json"
+            _, record = prepare_paper(
+                root, settings, week, extracted, catalogs, clock(), analysis_path=analysis_path
+            )
+            cards = sorted(catalogs.cards.values(), key=lambda card: card.stable_id)
+            validate_relation_endpoints(
+                catalogs.relations.relations, catalogs.concepts.concepts, cards
+            )
             stage_concepts(root, settings, staged, catalogs.concepts)
             atomic_write_model(staged / settings.paths.relations, catalogs.relations)
-            atomic_write_model(
-                staged / settings.paths.papers / f"{safe_id}.json", catalogs.cards[stable_id]
-            )
-            WikiRenderer(resolve_in_workspace(root, settings.paths.templates)).render(
-                staged / "knowledge",
+            atomic_write_model(staged / settings.paths.card(safe_id), catalogs.cards[stable_id])
+            WikiRenderer(template_directory(root, settings.paths.templates)).render(
+                staged / "wiki",
                 catalogs.concepts.concepts,
                 catalogs.relations.relations,
                 display_cards(root, settings, cards),
@@ -666,6 +676,7 @@ def run_wiki(
             )
             stage_home(root, settings, staged)
             discard_unreferenced_staged_snapshots(root, settings, staged)
+            stage_manifest(root, staged)
             changed = changed_files(root, staged)
             record.changed_files = [str(path) for path in changed]
             record.idempotent = not changed
@@ -674,7 +685,7 @@ def run_wiki(
     except (OSError, ValidationError) as exc:
         raise WikiPipelineError(f"위키 staging 검증 실패: {exc}") from exc
     return WikiPipelineResult(
-        resolve_in_workspace(root, Path("knowledge/index.html")),
+        resolve_in_workspace(root, Path("wiki/index.html")),
         resolve_in_workspace(root, run_relative),
         len(catalogs.concepts.concepts),
         len(catalogs.relations.relations),

@@ -40,18 +40,3 @@ analysis:
   batch_character_limit: 24000
   reference_character_limit: 6000
   appendix_character_limit: 0
-paths:
-  fixture_candidates: tests/fixtures/candidates.json
-  fixture_processed_items: tests/fixtures/processed_items.json
-  processed_items: catalog/processed_items.json
-  concepts: catalog/concepts.json
-  relations: catalog/relations.json
-  papers: catalog/papers
-  runs: runs
-  reports: reports
-  templates: src/paper_review/rendering/templates
-  http_cache: .local/http
-  document_cache: cache/documents
-  analysis_cache: cache/analysis
-  analysis_artifacts: analysis
-  prompts: prompts
