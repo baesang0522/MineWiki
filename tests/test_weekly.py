@@ -360,6 +360,87 @@ def test_resume_commits_five_once_is_deterministic_and_no_open_is_honored(
     assert ":focus-visible" in css and "@media (max-width: 640px)" in css
 
 
+@pytest.mark.parametrize(
+    ("artifact", "protected"),
+    [
+        ("paper-analysis.json", "card.json"),
+        ("section-analyses.json", "section-analyses.json"),
+        ("paper-card-input.json", "card.json"),
+    ],
+)
+def test_standalone_wiki_cannot_replace_weekly_evidence(
+    tmp_path, monkeypatch, capsys, artifact, protected
+):
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    assert run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True).complete
+    monkeypatch.chdir(root)
+    args = ["--build-wiki", "2608.09888", "--week", "2026-W35"]
+    assert main(args) == 0
+    before = {**_publication_files(root), Path("index.html"): Path("index.html").read_bytes()}
+    directory = Path(".local/jobs/analysis/arxiv-2608.09888-f0c77a8a0f")
+    path = directory / artifact
+    if artifact == "paper-card-input.json":
+        card = json.loads(path.read_bytes())
+        card["problem"]["value"] += " 카드 설명을 보완했다."
+        _write_json(path, card)
+    else:
+        path.write_bytes(path.read_bytes() + b"\n")
+    if artifact == "paper-analysis.json":
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        for dependent in ("paper-card-input.json", "concept-enrichment.json"):
+            input_path = directory / dependent
+            payload = json.loads(input_path.read_bytes())
+            payload["analysis_sha256"] = digest
+            _write_json(input_path, payload)
+
+    assert main(args) == 1
+    diagnostic = capsys.readouterr().err
+    assert (
+        f"주간 발행 근거를 단독으로 갱신할 수 없습니다: papers/{directory.name}/{protected}"
+        in diagnostic
+    )
+    assert {
+        **_publication_files(root),
+        Path("index.html"): Path("index.html").read_bytes(),
+    } == before
+
+
+def test_republication_rejects_guide_with_different_public_document(tmp_path, monkeypatch, capsys):
+    root = _workspace(tmp_path)
+    settings = load_settings(root / "config/settings.yaml")
+    assert run_weekly(root, settings, "2026-W35", 5, 4, resume=True, no_open=True).complete
+
+    slug = "arxiv-2608.09888-f0c77a8a0f"
+    local = root / ".local/sources" / slug
+    archived = root / "data/papers" / slug / "document"
+    shutil.copytree(local, archived)
+    for path in archived.iterdir():
+        pin_edit(root, path)
+    manifest = root / "data/manifest.json"
+    index = json.loads(manifest.read_bytes())
+    index["unavailable_documents"].remove("arxiv:2608.09888")
+    _write_json(manifest, index)
+
+    monkeypatch.chdir(root)
+    args = ["--resume", "--week", "2026-W35", "--limit", "5", "--no-open"]
+    assert main(args) == 0
+    before = {**_publication_files(root), Path("index.html"): Path("index.html").read_bytes()}
+    document = local / "document.json"
+    document.write_bytes(document.read_bytes() + b"\n")
+    guide = root / ".local/jobs/analysis" / slug / "study-guide.json"
+    body = json.loads(guide.read_bytes())
+    body["document_sha256"] = hashlib.sha256(document.read_bytes()).hexdigest()
+    _write_json(guide, body)
+
+    assert main(args) == 1
+    assert "공개 원문과 상세 가이드의 입력 SHA-256 불일치" in capsys.readouterr().err
+    assert {
+        **_publication_files(root),
+        Path("index.html"): Path("index.html").read_bytes(),
+    } == before
+
+
 def test_successful_open_uses_injected_opener(tmp_path: Path) -> None:
     root = _workspace(tmp_path)
     opened: list[Path] = []

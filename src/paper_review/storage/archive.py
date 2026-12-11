@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 
 from paper_review.config import PathSettings
-from paper_review.models import PaperCard, ProcessedCatalog, PublishedWeek, StrictModel
+from paper_review.models import PaperCard, ProcessedCatalog, PublishedWeek, StrictModel, StudyGuide
 from paper_review.storage.document_store import stable_path_slug
 from paper_review.storage.json_store import (
     StorageError,
@@ -108,11 +108,33 @@ def stage_manifest(root: Path, stage: Path) -> None:
                 hashes[str(relative)] = digest
                 if relative.full_match("papers/*/card.json"):
                     unavailable.add(load_model(source, PaperCard).stable_id)
-    for source in sorted((stage / "data").rglob("*")):
+    staged_data = stage / "data"
+    for source in sorted(staged_data.rglob("*")):
         if not source.is_file():
             continue
-        relative = source.relative_to(stage / "data")
-        hashes[str(relative)] = file_sha256(source)
+        relative = source.relative_to(staged_data)
+        name = str(relative)
+        digest = file_sha256(source)
+        if relative.full_match("papers/*/*.json"):
+            guide_path = relative.with_name("study-guide.json")
+            if relative == guide_path:
+                document_path = relative.parent / "document/document.json"
+                archived_document = hashes.get(str(document_path))
+                if archived_document is not None:
+                    guide = load_model(source, StudyGuide)
+                    if guide.document_sha256 != archived_document:
+                        raise StorageError(
+                            f"공개 원문과 상세 가이드의 입력 SHA-256 불일치: {document_path}"
+                        )
+            elif (
+                str(guide_path) in hashes
+                and name in hashes
+                and hashes[name] != digest
+                and not (staged_data / guide_path).is_file()
+            ):
+                # A standalone wiki update cannot replace inputs of a published week.
+                raise StorageError(f"주간 발행 근거를 단독으로 갱신할 수 없습니다: {relative}")
+        hashes[name] = digest
         if relative.full_match("papers/*/card.json"):
             card = load_model(source, PaperCard)
             if str(relative.parent / "document/document.json") not in hashes:

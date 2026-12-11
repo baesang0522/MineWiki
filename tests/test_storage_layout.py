@@ -8,9 +8,11 @@ from pathlib import Path
 import pytest
 from archive_workspace import weekly_workspace
 
+from paper_review import news_pipeline, wiki_pipeline
 from paper_review.cli import main
 from paper_review.config import AppSettings, SettingsError, load_settings
 from paper_review.storage.archive import verify_data
+from paper_review.storage.weekly_lock import weekly_lock
 
 
 def test_runtime_paths_and_packaged_inputs() -> None:
@@ -36,6 +38,36 @@ def test_old_runtime_overrides_fail_before_writing(tmp_path: Path, key: str, old
     with pytest.raises(SettingsError):
         load_settings(config)
     assert list(tmp_path.iterdir()) == [config]
+
+
+@pytest.mark.parametrize("mode", [["--build-news"], ["--build-wiki", "2608.09888"]])
+def test_standalone_publication_refuses_held_weekly_lock(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    mode: list[str],
+) -> None:
+    root = weekly_workspace(tmp_path)
+    news = root / ".local/jobs/analysis/weeks/2026-W35/news.json"
+    news.write_text('{"reference_week":"2026-W35","items":[],"search_summary_ko":"fixture"}')
+    monkeypatch.chdir(root)
+    with weekly_lock(root) as locked:
+        assert locked
+        assert main([*mode, "--week", "2026-W35"]) == 1
+    assert "다른 발행 또는 HTTP 캐시 정리가 진행 중입니다" in capsys.readouterr().err
+    assert not (root / "data/manifest.json").exists()
+
+    publisher = news_pipeline if mode[0] == "--build-news" else wiki_pipeline
+    commit = publisher.commit_staged
+
+    def commit_while_locked(stage: Path, workspace: Path, files: list[Path]) -> None:
+        with weekly_lock(workspace) as locked:
+            assert not locked
+        commit(stage, workspace, files)
+
+    monkeypatch.setattr(publisher, "commit_staged", commit_while_locked)
+    assert main([*mode, "--week", "2026-W35"]) == 0
+    assert (root / "data/manifest.json").is_file()
 
 
 def test_offline_publication_uses_only_canonical_roots(

@@ -16,7 +16,13 @@ from paper_review.rendering.home import stage_home
 from paper_review.rendering.wiki import WikiRenderer, display_cards
 from paper_review.resources import templates as template_directory
 from paper_review.storage.archive import stage_manifest
-from paper_review.storage.json_store import atomic_write_model, load_model, resolve_in_workspace
+from paper_review.storage.json_store import (
+    StorageError,
+    atomic_write_model,
+    load_model,
+    resolve_in_workspace,
+)
+from paper_review.storage.weekly_lock import weekly_lock
 from paper_review.weeks import build_week_window
 from paper_review.wiki_pipeline import (
     WikiCatalogs,
@@ -262,23 +268,26 @@ def validate_news_concept_links(
 
 def run_news(root: Path, settings: AppSettings, week: str) -> Path:
     """Publish a reviewed bulletin and refresh its shared wiki in one commit."""
-    catalogs = WikiCatalogs.load(root, settings)
-    cards = display_cards(root, settings, list(catalogs.cards.values()))
-    with tempfile.TemporaryDirectory(dir=root, prefix=".news-stage-") as temp:
-        stage = Path(temp)
-        catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
-        stage_concepts(root, settings, stage, catalogs.concepts)
-        WikiRenderer(template_directory(root, settings.paths.templates)).render(
-            stage / "wiki",
-            catalogs.concepts.concepts,
-            catalogs.relations.relations,
-            cards,
-            [],
-            news=catalog.records,
-        )
-        validate_news_concept_links(stage, settings, week, catalog.records)
-        stage_home(root, settings, stage)
-        discard_unreferenced_staged_snapshots(root, settings, stage)
-        stage_manifest(root, stage)
-        commit_staged(stage, root, changed_files(root, stage))
-    return resolve_in_workspace(root, Path("wiki/news") / f"{week}.html")
+    with weekly_lock(root) as locked:
+        if not locked:
+            raise StorageError("다른 발행 또는 HTTP 캐시 정리가 진행 중입니다")
+        catalogs = WikiCatalogs.load(root, settings)
+        cards = display_cards(root, settings, list(catalogs.cards.values()))
+        with tempfile.TemporaryDirectory(dir=root, prefix=".news-stage-") as temp:
+            stage = Path(temp)
+            catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
+            stage_concepts(root, settings, stage, catalogs.concepts)
+            WikiRenderer(template_directory(root, settings.paths.templates)).render(
+                stage / "wiki",
+                catalogs.concepts.concepts,
+                catalogs.relations.relations,
+                cards,
+                [],
+                news=catalog.records,
+            )
+            validate_news_concept_links(stage, settings, week, catalog.records)
+            stage_home(root, settings, stage)
+            discard_unreferenced_staged_snapshots(root, settings, stage)
+            stage_manifest(root, stage)
+            commit_staged(stage, root, changed_files(root, stage))
+        return resolve_in_workspace(root, Path("wiki/news") / f"{week}.html")

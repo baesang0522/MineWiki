@@ -63,6 +63,7 @@ from paper_review.storage.json_store import (
     load_model,
     resolve_in_workspace,
 )
+from paper_review.storage.weekly_lock import weekly_lock
 
 ANALYSIS_FILES = (
     "section-analyses.json",
@@ -629,7 +630,20 @@ def run_wiki(
     *,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> WikiPipelineResult:
-    """Validate FreeToken inputs, merge catalogs in memory, then atomically publish all files."""
+    """Publish wiki changes while holding the same lock as weekly publication."""
+    with weekly_lock(root) as locked:
+        if not locked:
+            raise WikiPipelineError("다른 발행 또는 HTTP 캐시 정리가 진행 중입니다")
+        return _run_wiki(root, settings, week, paper_id, clock)
+
+
+def _run_wiki(
+    root: Path,
+    settings: AppSettings,
+    week: str,
+    paper_id: str,
+    clock: Callable[[], datetime],
+) -> WikiPipelineResult:
     arxiv_id = normalize_arxiv_id(paper_id)
     if arxiv_id is None:
         raise WikiPipelineError("--build-wiki에는 유효한 arXiv ID가 필요합니다")
