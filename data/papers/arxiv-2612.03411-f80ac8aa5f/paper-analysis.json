@@ -1,0 +1,1085 @@
+{
+  "one_sentence_summary": "USDCraft v2는 생활용품의 부품마다 변형 방식을 지정하고 시뮬레이션 실패를 다음 물체에도 적용할 생성 규칙으로 바꾼다.",
+  "abstract_ko": "케이블과 단단한 단자가 달린 물건을 하나의 재료로 만들면 어느 한쪽의 움직임이 부자연스럽다. 저자들은 부품마다 강체와 막대, 얇은 면과 부피 중 알맞은 물리 유형을 고르고 연결 방법을 적는 프로그램을 도입했다. 개발용 물체에 일상 동작을 가해 생긴 실패를 공통 규칙과 검사에 반영한다. 생성한 물체의 안정성과 동작 결과를 비교하고, 가상 환경에서만 시범을 학습한 정책을 실제 로봇에서도 시험했다.",
+  "problem_motivation": "케이블은 길이를 따라 굽고 비틀리며 수건은 넓은 면을 따라 늘어나고 접힌다. 쿠션은 내부 부피까지 눌린다. 단단한 정도를 한 숫자로 조절해도 어떤 방향의 변형을 표현할 수 있는지까지 바뀌지는 않는다. 서로 다른 방식으로 움직이는 부품이 만나는 곳에서 힘이 전달되도록 연결을 정의하는 일도 남는다.",
+  "contributions": [
+    {
+      "text": "계산 설정으로 해결할 수 있으면 물성과 형상에서 설정을 계산하는 규칙을 고친다. 모양이나 지지 위치를 바꿔야 한다면 정적 검사에서 생성자에게 이유를 돌려준다. 누르는 위치가 잘못됐거나 측정 방식에 문제가 있을 때는 시험 프로그램을 고친다. 이렇게 생성 절차 전체를 감싸는 도구와 규칙을 논문에서는 하네스라고 부른다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "We therefore build a loop in which the agent improves the harness system from simulation failures on a set of development objects.\nThe loop consists of tools that the agent calls, listed in Table 2 , which generate and compile assets with the current harness, run their everyday actions in Isaac Sim, and return the failed checks and the video of each run.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "Afterwards the agent works alone, and it may edit the three modules of the harness but never a generated asset.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "The agent then reruns the failing objects with a regression subset, and keeps the update only if the failures are removed, no passing object regresses and the unit tests of the harness pass.\nThe kept updates are committed with the failures they came from and yield H k + 1 H_{k+1} .",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "A correctly typed and coupled asset can still diverge or collapse, because its stability also depends on solver and discretization variables such as joint armature, segment length and solver iterations.\nEngine defaults are tuned for rigid bodies, and the agent has no physical basis for choosing them.\nA stability rule expresses stability by a dimensionless number of the discretized model and derives the solver variables from it at compile time.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "The generating agent therefore decides only the physical quantities and the geometry of an object, and the compiler decides the solver variables.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "Some instabilities can only be removed by changing the object, for example a cloth authored standing far taller than it can support or an object whose center of mass lies outside its support.\nSimulation-free validation evaluates these conditions statically on the compiled model.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "We rely on these offline checks and run no simulation during generation, which makes generation faster and cheaper.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 8,
+      "section_title": "Part typing.",
+      "summary_ko": "유형을 지정한다는 것은 변형을 계산할 공간을 선택한다는 뜻이다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Part typing.",
+          "source": "arxiv_html",
+          "excerpt": "A cable bends and twists along a curve, cloth stretches and bends as a surface, and a cushion deforms in volume, and no choice of Young’s modulus E E turns one of these models into another.\nWe therefore type each part in the program as a rigid body, a 1D rod, a 2D shell or a 3D volume, and couplings join parts of different types.",
+          "line_start": 477,
+          "line_end": 488,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품의 차원은 무엇을 결정하나"
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "Part coupling.",
+      "summary_ko": "시뮬레이터가 허용하는 연결은 현실에서 맞닿는 모든 부품 조합을 그대로 표현하지 못한다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Typing each part is necessary but not sufficient, because a PhysX [ 16 ] articulation requires its joints to form a tree, and a deformable body connects to another body only by pinning its nodes inside the partner’s geometry.\nThese defaults fail for common couplings.",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Each of these couplings thus takes a form that the engine can simulate, and the agent states only which parts are joined and how, without writing engine attachments, as in Fig. 2 .",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "3.2 Harness self-improvement",
+      "summary_ko": "개선 과정은 실패한 개발 물체를 다시 돌리고 이미 통과한 물체 일부와 도구 자체의 단위 시험까지 확인한다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "We therefore build a loop in which the agent improves the harness system from simulation failures on a set of development objects.\nThe loop consists of tools that the agent calls, listed in Table 2 , which generate and compile assets with the current harness, run their everyday actions in Isaac Sim, and return the failed checks and the video of each run.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "Afterwards the agent works alone, and it may edit the three modules of the harness but never a generated asset.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "The agent then reruns the failing objects with a regression subset, and keeps the update only if the failures are removed, no passing object regresses and the unit tests of the harness pass.\nThe kept updates are committed with the failures they came from and yield H k + 1 H_{k+1} .",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        }
+      ]
+    },
+    {
+      "section_order": 11,
+      "section_title": "3.3 Stability rules",
+      "summary_ko": "물체의 유형과 결합이 맞아도 계산할 구간의 길이나 반복 횟수가 부적절하면 움직임이 발산할 수 있다.",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "A correctly typed and coupled asset can still diverge or collapse, because its stability also depends on solver and discretization variables such as joint armature, segment length and solver iterations.\nEngine defaults are tuned for rigid bodies, and the agent has no physical basis for choosing them.\nA stability rule expresses stability by a dimensionless number of the discretized model and derives the solver variables from it at compile time.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "The generating agent therefore decides only the physical quantities and the geometry of an object, and the compiler decides the solver variables.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "3.4 Simulation-free validation",
+      "summary_ko": "무게중심이 받침 바깥에 있는 물체는 계산 반복을 늘린다고 바로 설 수 없다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "Some instabilities can only be removed by changing the object, for example a cloth authored standing far taller than it can support or an object whose center of mass lies outside its support.\nSimulation-free validation evaluates these conditions statically on the compiled model.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "We rely on these offline checks and run no simulation during generation, which makes generation faster and cheaper.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        }
+      ]
+    },
+    {
+      "section_order": 13,
+      "section_title": "3.5 In-simulation validation",
+      "summary_ko": "스펀지를 누르면 줄어들고 힘을 빼면 돌아와야 한다는 기대는 사람이 정한다.",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The two modules above act in every generation, whereas in-simulation validation runs only in the self-improving loop and in evaluation, where it tests a finished asset as it is used.\nIt holds a library of everyday actions, such as picking up, squeezing, hanging, folding, pulling and opening, and each object lists the actions that apply to it with the expected response of each, such as a squeezed sponge that gives way and recovers.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "A run is stable if the asset loads, comes to rest and neither diverges, collapses nor comes apart during the action, and the action succeeds if the recorded response matches the expected one in direction and magnitude.\nThese criteria define the failures ℱ k \\mathcal{F}_{k} that drive the loop.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The expected responses and the two criteria are defined by humans from how the real object behaves, and the agent cannot change them.\nIt may only fix the test program, for example a press that is applied in the wrong way or an asset parameter that fails to take effect.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        }
+      ]
+    },
+    {
+      "section_order": 23,
+      "section_title": "4.6 Ablation",
+      "summary_ko": "구성 요소를 하나씩 더하고 매번 물체를 새로 만든 표에서 물리 유형을 맞힌 비율만으로는 성공의 변화를 설명하기 어렵다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.6 Ablation",
+          "source": "arxiv_html",
+          "excerpt": "Cumulative ablation on the 60 DailyAct test objects (%). Each row adds one component. Best and second best . Configuration Stable Comp. Acc. Action SR A0 Mini Workflow 13.3 95.8 12.3 A1 + Physics-Typed Parts 70.0 92.2 64.6 A2 + Stability Rules 90.0 94.9 81.8 A3 + Simulation-Free Validation 98.3 95.8 91.3 Table 6 adds the components of USDCraft v2 to Mini Workflow one at a time and regenerates the test set after each step.",
+          "line_start": 1015,
+          "line_end": 1065,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "누적 실험의 표를 세로로 읽기"
+        },
+        {
+          "section_order": 23,
+          "section_title": "4.6 Ablation",
+          "source": "arxiv_html",
+          "excerpt": "This check detects 123 of the 170 unstable assets across all methods and ablations.",
+          "line_start": 1015,
+          "line_end": 1065,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "누적 실험의 표를 세로로 읽기"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "사진에서 물체를 구성하는 부분을 구분하고 각 부분이 어떤 식으로 휘거나 형태를 유지해야 하는지 정한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Part typing.",
+          "source": "arxiv_html",
+          "excerpt": "A cable bends and twists along a curve, cloth stretches and bends as a surface, and a cushion deforms in volume, and no choice of Young’s modulus E E turns one of these models into another.\nWe therefore type each part in the program as a rigid body, a 1D rod, a 2D shell or a 3D volume, and couplings join parts of different types.",
+          "line_start": 477,
+          "line_end": 488,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품의 차원은 무엇을 결정하나"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Typing each part is necessary but not sufficient, because a PhysX [ 16 ] articulation requires its joints to form a tree, and a deformable body connects to another body only by pinning its nodes inside the partner’s geometry.\nThese defaults fail for common couplings.",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Each of these couplings thus takes a form that the engine can simulate, and the agent states only which parts are joined and how, without writing engine attachments, as in Fig. 2 .",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        }
+      ]
+    },
+    {
+      "text": "규칙으로 계산 설정을 얻고 실행하기 전에 지지 상태와 같은 조건을 확인한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "A correctly typed and coupled asset can still diverge or collapse, because its stability also depends on solver and discretization variables such as joint armature, segment length and solver iterations.\nEngine defaults are tuned for rigid bodies, and the agent has no physical basis for choosing them.\nA stability rule expresses stability by a dimensionless number of the discretized model and derives the solver variables from it at compile time.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "The generating agent therefore decides only the physical quantities and the geometry of an object, and the compiler decides the solver variables.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "Some instabilities can only be removed by changing the object, for example a cloth authored standing far taller than it can support or an object whose center of mass lies outside its support.\nSimulation-free validation evaluates these conditions statically on the compiled model.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "We rely on these offline checks and run no simulation during generation, which makes generation faster and cheaper.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        }
+      ]
+    },
+    {
+      "text": "개발 물체에 정해진 동작을 가해 궤적을 기대 반응과 비교한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "We therefore build a loop in which the agent improves the harness system from simulation failures on a set of development objects.\nThe loop consists of tools that the agent calls, listed in Table 2 , which generate and compile assets with the current harness, run their everyday actions in Isaac Sim, and return the failed checks and the video of each run.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "Afterwards the agent works alone, and it may edit the three modules of the harness but never a generated asset.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "The agent then reruns the failing objects with a regression subset, and keeps the update only if the failures are removed, no passing object regresses and the unit tests of the harness pass.\nThe kept updates are committed with the failures they came from and yield H k + 1 H_{k+1} .",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The two modules above act in every generation, whereas in-simulation validation runs only in the self-improving loop and in evaluation, where it tests a finished asset as it is used.\nIt holds a library of everyday actions, such as picking up, squeezing, hanging, folding, pulling and opening, and each object lists the actions that apply to it with the expected response of each, such as a squeezed sponge that gives way and recovers.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "A run is stable if the asset loads, comes to rest and neither diverges, collapses nor comes apart during the action, and the action succeeds if the recorded response matches the expected one in direction and magnitude.\nThese criteria define the failures ℱ k \\mathcal{F}_{k} that drive the loop.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The expected responses and the two criteria are defined by humans from how the real object behaves, and the agent cannot change them.\nIt may only fix the test program, for example a press that is applied in the wrong way or an asset parameter that fails to take effect.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "같은 사진을 주고 각 방법이 만든 물체가 모든 동작을 버티는지 확인한다. 동작별로는 예상한 방향과 크기로 반응하는지 따로 본다. 이후 수건을 접거나 줄을 배치하고 케이블을 건네는 과제에서는 가상 시범만으로 배운 정책이 실제 장비에서 목표를 이루는지 관찰한다. 앞 단계와 뒤 단계의 성공 단위가 서로 다르다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Benchmark.",
+          "source": "arxiv_html",
+          "excerpt": "We build DailyAct to test whether an asset stays stable and responds as its real counterpart does under the everyday actions people apply to an object.\nIt contains 60 everyday objects given as photographs, of which 8 are rigid articulated objects and 52 contain deformable parts.\nEvery method receives the same photograph of an object as its only input.",
+          "line_start": 832,
+          "line_end": 845,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Benchmark."
+        },
+        {
+          "section_order": 16,
+          "section_title": "Benchmark.",
+          "source": "arxiv_html",
+          "excerpt": "This gives 130 actions and 390 action runs, 51 on rigid and 339 on deformable objects.\nWe also evaluate on the articulated objects of Lightwheel [ 32 ] .",
+          "line_start": 832,
+          "line_end": 845,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Benchmark."
+        },
+        {
+          "section_order": 17,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "Stable is the share of objects whose asset loads, comes to rest and survives every action without diverging, collapsing or falling apart.\nAction success rate (Action SR) is the share of action runs whose response matches the expected one in direction and magnitude, and component accuracy (Comp. Acc.) is the share of parts given the annotated physical type.",
+          "line_start": 846,
+          "line_end": 857,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Metrics."
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "We use a UR7e arm and an AgileX PiPER arm on three tasks, folding a towel on both robots, arranging a rope into a square and handing over a USB cable.\nFor each task, we collect 100 demonstrations in simulation with our asset, train one π 0.5 \\pi_{0.5} [ 38 ] policy per robot on the 200 demonstrations of its two tasks and deploy it on the real robot without real-world data.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "The assets of the other methods use the wrong material or do not simulate stably, so they yield no valid demonstrations for these tasks and we report only ours.\nOver 20 real trials per setting, the policies succeed in 65% to 85% of the trials.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "변형 물체의 행동 시도 중 90.0%가 성공했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "4.3 Main results",
+          "source": "arxiv_html",
+          "excerpt": "On objects with deformable parts, USDCraft v2 succeeds on 90.0% of the action runs and keeps 98.1% of the objects stable, against 50.1% and 76.9% for the best prior generator, PhysAg3D.\nArticraft and USDCraft support only rigid parts, so their deformable parts cannot give way.",
+          "line_start": 884,
+          "line_end": 896,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.3 Main results"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "Stable is the share of objects whose asset loads, comes to rest and survives every action without diverging, collapsing or falling apart.\nAction success rate (Action SR) is the share of action runs whose response matches the expected one in direction and magnitude, and component accuracy (Comp. Acc.) is the share of parts given the annotated physical type.",
+          "line_start": 846,
+          "line_end": 857,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Metrics."
+        }
+      ]
+    },
+    {
+      "text": "변형 부품이 있는 물체의 98.1%가 안정적이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "4.3 Main results",
+          "source": "arxiv_html",
+          "excerpt": "On objects with deformable parts, USDCraft v2 succeeds on 90.0% of the action runs and keeps 98.1% of the objects stable, against 50.1% and 76.9% for the best prior generator, PhysAg3D.\nArticraft and USDCraft support only rigid parts, so their deformable parts cannot give way.",
+          "line_start": 884,
+          "line_end": 896,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.3 Main results"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "Stable is the share of objects whose asset loads, comes to rest and survives every action without diverging, collapsing or falling apart.\nAction success rate (Action SR) is the share of action runs whose response matches the expected one in direction and magnitude, and component accuracy (Comp. Acc.) is the share of parts given the annotated physical type.",
+          "line_start": 846,
+          "line_end": 857,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Metrics."
+        }
+      ]
+    },
+    {
+      "text": "실제 시험에서 설정별 성공률은 65%에서 85%였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "We use a UR7e arm and an AgileX PiPER arm on three tasks, folding a towel on both robots, arranging a rope into a square and handing over a USB cable.\nFor each task, we collect 100 demonstrations in simulation with our asset, train one π 0.5 \\pi_{0.5} [ 38 ] policy per robot on the 200 demonstrations of its two tasks and deploy it on the real robot without real-world data.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "The assets of the other methods use the wrong material or do not simulate stably, so they yield no valid demonstrations for these tasks and we report only ours.\nOver 20 real trials per setting, the policies succeed in 65% to 85% of the trials.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "다른 방법에서는 해당 과제에 쓸 유효한 시범을 얻지 못해 실제 전이 실험에 저자들의 결과만 제시됐다. 집게의 충돌 형상과 물리 설정에 따른 영향도 체계적으로 비교하지 않았다. 실제 시험에서의 성공은 가능성을 보여 주지만 모든 생성기 사이의 실제 장비 성공률 차이를 산출할 자료는 없다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "We use a UR7e arm and an AgileX PiPER arm on three tasks, folding a towel on both robots, arranging a rope into a square and handing over a USB cable.\nFor each task, we collect 100 demonstrations in simulation with our asset, train one π 0.5 \\pi_{0.5} [ 38 ] policy per robot on the 200 demonstrations of its two tasks and deploy it on the real robot without real-world data.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "The assets of the other methods use the wrong material or do not simulate stably, so they yield no valid demonstrations for these tasks and we report only ours.\nOver 20 real trials per setting, the policies succeed in 65% to 85% of the trials.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 25,
+          "section_title": "5 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "We presented USDCraft v2, self-improving physics-typed programmatic modeling of everyday objects, whose loop writes fixes into the harness system instead of repairing single assets.\nIt generates more stable and functional objects than prior generators, its improvements carry over to unseen objects, the same loop adds support for liquids, and policies trained on its assets transfer to a real robot. Limitations. An asset that simulates correctly may still interact differently with a robot, since this also depends on the collision geometry and physical settings of the gripper, and we have not yet evaluated this effect systematically.",
+          "line_start": 1114,
+          "line_end": 1122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 5 Conclusion"
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "저자들은 개발용 물체에서 찾아낸 수정이 보지 못한 물체에도 도움이 됐으며 변형되는 물체를 다룰 때 기존 생성기보다 안정성과 기능이 개선됐다고 보고한다. 생성한 자산을 이용한 시뮬레이션 학습이 실제 로봇의 일부 조작으로 이어졌다는 점도 결과로 제시한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "5 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "We presented USDCraft v2, self-improving physics-typed programmatic modeling of everyday objects, whose loop writes fixes into the harness system instead of repairing single assets.\nIt generates more stable and functional objects than prior generators, its improvements carry over to unseen objects, the same loop adds support for liquids, and policies trained on its assets transfer to a real robot. Limitations. An asset that simulates correctly may still interact differently with a robot, since this also depends on the collision geometry and physical settings of the gripper, and we have not yet evaluated this effect systematically.",
+          "line_start": 1114,
+          "line_end": 1122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 5 Conclusion"
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "변형 물체의 행동 시도 중 90.0%가 성공했다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "4.3 Main results",
+          "source": "arxiv_html",
+          "excerpt": "On objects with deformable parts, USDCraft v2 succeeds on 90.0% of the action runs and keeps 98.1% of the objects stable, against 50.1% and 76.9% for the best prior generator, PhysAg3D.\nArticraft and USDCraft support only rigid parts, so their deformable parts cannot give way.",
+          "line_start": 884,
+          "line_end": 896,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.3 Main results"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "Stable is the share of objects whose asset loads, comes to rest and survives every action without diverging, collapsing or falling apart.\nAction success rate (Action SR) is the share of action runs whose response matches the expected one in direction and magnitude, and component accuracy (Comp. Acc.) is the share of parts given the annotated physical type.",
+          "line_start": 846,
+          "line_end": 857,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Metrics."
+        }
+      ]
+    },
+    {
+      "text": "변형 부품이 있는 물체의 98.1%가 안정적이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "4.3 Main results",
+          "source": "arxiv_html",
+          "excerpt": "On objects with deformable parts, USDCraft v2 succeeds on 90.0% of the action runs and keeps 98.1% of the objects stable, against 50.1% and 76.9% for the best prior generator, PhysAg3D.\nArticraft and USDCraft support only rigid parts, so their deformable parts cannot give way.",
+          "line_start": 884,
+          "line_end": 896,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.3 Main results"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Metrics.",
+          "source": "arxiv_html",
+          "excerpt": "Stable is the share of objects whose asset loads, comes to rest and survives every action without diverging, collapsing or falling apart.\nAction success rate (Action SR) is the share of action runs whose response matches the expected one in direction and magnitude, and component accuracy (Comp. Acc.) is the share of parts given the annotated physical type.",
+          "line_start": 846,
+          "line_end": 857,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Metrics."
+        }
+      ]
+    },
+    {
+      "text": "실제 시험에서 설정별 성공률은 65%에서 85%였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "We use a UR7e arm and an AgileX PiPER arm on three tasks, folding a towel on both robots, arranging a rope into a square and handing over a USB cable.\nFor each task, we collect 100 demonstrations in simulation with our asset, train one π 0.5 \\pi_{0.5} [ 38 ] policy per robot on the 200 demonstrations of its two tasks and deploy it on the real robot without real-world data.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "The assets of the other methods use the wrong material or do not simulate stably, so they yield no valid demonstrations for these tasks and we report only ours.\nOver 20 real trials per setting, the policies succeed in 65% to 85% of the trials.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "수건을 딱딱한 판처럼 만들어 두면 계산이 흔들리지 않고 오래 버티면서도 접기에는 계속 실패할 수 있다. 반응의 방향과 크기를 따로 검사한 이유다. 실제 로봇 전이까지 보려면 여기서 다시 집게와 물체의 접촉이 얼마나 맞는지 확인해야 한다. 내게 가장 유용한 결과는 각 단계의 실패를 다른 기준으로 찾아낼 수 있다는 점이다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "4.6 Ablation",
+          "source": "arxiv_html",
+          "excerpt": "Cumulative ablation on the 60 DailyAct test objects (%). Each row adds one component. Best and second best . Configuration Stable Comp. Acc. Action SR A0 Mini Workflow 13.3 95.8 12.3 A1 + Physics-Typed Parts 70.0 92.2 64.6 A2 + Stability Rules 90.0 94.9 81.8 A3 + Simulation-Free Validation 98.3 95.8 91.3 Table 6 adds the components of USDCraft v2 to Mini Workflow one at a time and regenerates the test set after each step.",
+          "line_start": 1015,
+          "line_end": 1065,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "누적 실험의 표를 세로로 읽기"
+        },
+        {
+          "section_order": 23,
+          "section_title": "4.6 Ablation",
+          "source": "arxiv_html",
+          "excerpt": "This check detects 123 of the 170 unstable assets across all methods and ablations.",
+          "line_start": 1015,
+          "line_end": 1065,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "누적 실험의 표를 세로로 읽기"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "We use a UR7e arm and an AgileX PiPER arm on three tasks, folding a towel on both robots, arranging a rope into a square and handing over a USB cable.\nFor each task, we collect 100 demonstrations in simulation with our asset, train one π 0.5 \\pi_{0.5} [ 38 ] policy per robot on the 200 demonstrations of its two tasks and deploy it on the real robot without real-world data.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 24,
+          "section_title": "4.7 Real-to-sim-to-real manipulation",
+          "source": "arxiv_html",
+          "excerpt": "The assets of the other methods use the wrong material or do not simulate stably, so they yield no valid demonstrations for these tasks and we report only ours.\nOver 20 real trials per setting, the policies succeed in 65% to 85% of the trials.",
+          "line_start": 1066,
+          "line_end": 1113,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 4.7 Real-to-sim-to-real manipulation"
+        },
+        {
+          "section_order": 25,
+          "section_title": "5 Conclusion",
+          "source": "arxiv_html",
+          "excerpt": "We presented USDCraft v2, self-improving physics-typed programmatic modeling of everyday objects, whose loop writes fixes into the harness system instead of repairing single assets.\nIt generates more stable and functional objects than prior generators, its improvements carry over to unseen objects, the same loop adds support for liquids, and policies trained on its assets transfer to a real robot. Limitations. An asset that simulates correctly may still interact differently with a robot, since this also depends on the collision geometry and physical settings of the gripper, and we have not yet evaluated this effect systematically.",
+          "line_start": 1114,
+          "line_end": 1122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · 5 Conclusion"
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Physics-typed part programs",
+      "explanation_ko": "각 부품에 허용할 변형과 연결을 구분해야 안정성 검사에서 어떤 조건을 적용할지 정할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Part typing.",
+          "source": "arxiv_html",
+          "excerpt": "A cable bends and twists along a curve, cloth stretches and bends as a surface, and a cushion deforms in volume, and no choice of Young’s modulus E E turns one of these models into another.\nWe therefore type each part in the program as a rigid body, a 1D rod, a 2D shell or a 3D volume, and couplings join parts of different types.",
+          "line_start": 477,
+          "line_end": 488,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품의 차원은 무엇을 결정하나"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Typing each part is necessary but not sufficient, because a PhysX [ 16 ] articulation requires its joints to form a tree, and a deformable body connects to another body only by pinning its nodes inside the partner’s geometry.\nThese defaults fail for common couplings.",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Part coupling.",
+          "source": "arxiv_html",
+          "excerpt": "Each of these couplings thus takes a form that the engine can simulate, and the agent states only which parts are joined and how, without writing engine attachments, as in Fig. 2 .",
+          "line_start": 489,
+          "line_end": 505,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+        }
+      ]
+    },
+    {
+      "name": "Simulation failure rule reuse",
+      "explanation_ko": "개발용 물체의 실패가 어떻게 다음 생성의 계산 규칙과 정적 검사에 남는지 설명한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "We therefore build a loop in which the agent improves the harness system from simulation failures on a set of development objects.\nThe loop consists of tools that the agent calls, listed in Table 2 , which generate and compile assets with the current harness, run their everyday actions in Isaac Sim, and return the failed checks and the video of each run.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "Afterwards the agent works alone, and it may edit the three modules of the harness but never a generated asset.",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.2 Harness self-improvement",
+          "source": "arxiv_html",
+          "excerpt": "The agent then reruns the failing objects with a regression subset, and keeps the update only if the failures are removed, no passing object regresses and the unit tests of the harness pass.\nThe kept updates are committed with the failures they came from and yield H k + 1 H_{k+1} .",
+          "line_start": 506,
+          "line_end": 580,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "A correctly typed and coupled asset can still diverge or collapse, because its stability also depends on solver and discretization variables such as joint armature, segment length and solver iterations.\nEngine defaults are tuned for rigid bodies, and the agent has no physical basis for choosing them.\nA stability rule expresses stability by a dimensionless number of the discretized model and derives the solver variables from it at compile time.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.3 Stability rules",
+          "source": "arxiv_html",
+          "excerpt": "The generating agent therefore decides only the physical quantities and the geometry of an object, and the compiler decides the solver variables.",
+          "line_start": 581,
+          "line_end": 616,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "물성과 계산 설정의 역할 분담"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "Some instabilities can only be removed by changing the object, for example a cloth authored standing far taller than it can support or an object whose center of mass lies outside its support.\nSimulation-free validation evaluates these conditions statically on the compiled model.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.4 Simulation-free validation",
+          "source": "arxiv_html",
+          "excerpt": "We rely on these offline checks and run no simulation during generation, which makes generation faster and cheaper.",
+          "line_start": 617,
+          "line_end": 638,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "돌려 보기 전에 걸러낼 조건"
+        }
+      ]
+    },
+    {
+      "name": "Frozen behavioral specification",
+      "explanation_ko": "기대 반응을 고정해 두면 검사 동작을 고치면서 성공의 정의까지 바꾸는 일을 막을 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The two modules above act in every generation, whereas in-simulation validation runs only in the self-improving loop and in evaluation, where it tests a finished asset as it is used.\nIt holds a library of everyday actions, such as picking up, squeezing, hanging, folding, pulling and opening, and each object lists the actions that apply to it with the expected response of each, such as a squeezed sponge that gives way and recovers.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "A run is stable if the asset loads, comes to rest and neither diverges, collapses nor comes apart during the action, and the action succeeds if the recorded response matches the expected one in direction and magnitude.\nThese criteria define the failures ℱ k \\mathcal{F}_{k} that drive the loop.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        },
+        {
+          "section_order": 13,
+          "section_title": "3.5 In-simulation validation",
+          "source": "arxiv_html",
+          "excerpt": "The expected responses and the two criteria are defined by humans from how the real object behaves, and the agent cannot change them.\nIt may only fix the test program, for example a press that is applied in the wrong way or an asset parameter that fails to take effect.",
+          "line_start": 639,
+          "line_end": 654,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시험 동작도 잘못될 수 있다"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "실제 집게의 충돌 형상과 물리 설정이 개별 실패에 얼마나 기여했는지, 다른 장비나 재료에도 같은 전이 성능이 나타나는지는 미확인이다."
+  ],
+  "conflicts": []
+}

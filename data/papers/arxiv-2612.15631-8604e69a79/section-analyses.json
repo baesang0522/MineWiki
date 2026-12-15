@@ -1,0 +1,273 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "summary_ko": "그림에서는 물체를 이루는 경로와 도형을 하나의 묶음에 담고 외양을 정하는 속성을 붙인다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Images.",
+              "source": "huggingface_markdown",
+              "excerpt": "An SVG group collects the parts of an object. Paths and primitives define its geometry, while fills, strokes, gradients, and opacity determine how it appears when composited with other objects. Figure [3](https://arxiv.org/html/2612.15631#S3.F3 \"Figure 3 ‣ Images.",
+              "line_start": 80,
+              "line_end": 87,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "그림 안에서 물체를 찾는 주소"
+            },
+            {
+              "section_order": 9,
+              "section_title": "Images.",
+              "source": "huggingface_markdown",
+              "excerpt": "The g-bouquet group uses a <linearGradient> that shades the petals from pale to dark purple. In g-cup, the tea path references an amber-to-brown gradient that darkens the liquid. In g-saucer, an ellipse combines a visible rim with a partially transparent fill.",
+              "line_start": 80,
+              "line_end": 87,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "그림 안에서 물체를 찾는 주소"
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "summary_ko": "고개를 기울이는 동작에는 머리 묶음을 정해진 축 둘레로 돌리는 변환이 쓰이고 팔에는 다른 윤곽을 보이게 하는 시점이 지정된다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "Videos.",
+              "source": "huggingface_markdown",
+              "excerpt": "CodeVideo animates SVG objects by changing a group’s transform or switching which paths are visible. The left column of Figure [4](https://arxiv.org/html/2612.15631#S3.F4 \"Figure 4 ‣ Videos.",
+              "line_start": 88,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "회전과 자세 교체가 맡는 역할"
+            },
+            {
+              "section_order": 10,
+              "section_title": "Videos.",
+              "source": "huggingface_markdown",
+              "excerpt": "The right column shows how the hand changes shape. At 0.375 s, a stepped keyframe with steps(1,end) reveals the pose-thought group. Its arm path places the fingertips at the cheek, producing the pose already visible at 0.40 s.",
+              "line_start": 88,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "회전과 자세 교체가 맡는 역할"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "Typography rendering.",
+          "summary_ko": "조판 방식은 글자를 유니코드 문자열로 남기고 위치와 글꼴, 크기, 간격, 색을 속성으로 지정한다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Typography rendering.",
+              "source": "huggingface_markdown",
+              "excerpt": "For multilingual text, a <text> element stores a Unicode string together with its position, font family, size, spacing, and fill. The renderer uses the selected font to shape and place the glyphs.",
+              "line_start": 98,
+              "line_end": 103,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "문자 내용과 보이는 글자 사이"
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "summary_ko": "붓글씨에서는 잉크가 덮을 경계선을 따라 닫힌 경로를 그려 획 자체를 전달할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "Calligraphic drawing.",
+              "source": "huggingface_markdown",
+              "excerpt": "To specify the shape of the ink directly, we can also represent the glyph as filled SVG paths.",
+              "line_start": 104,
+              "line_end": 107,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "획의 모양을 직접 전달하는 선택"
+            },
+            {
+              "section_order": 13,
+              "section_title": "Calligraphic drawing.",
+              "source": "huggingface_markdown",
+              "excerpt": "In each excerpt, M sets the starting point, Q traces a quadratic Bézier segment, and Z closes the contour. Moving a control point changes the curvature of the corresponding ink boundary.",
+              "line_start": 104,
+              "line_end": 107,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "획의 모양을 직접 전달하는 선택"
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "summary_ko": "저자들은 곡선을 만드는 제어점과 소리의 한 성분에 곱하는 계수를 대응시킨다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "From CodeImage to CodeAudio.",
+              "source": "huggingface_markdown",
+              "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+              "line_start": 110,
+              "line_end": 123,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "그림의 곡선을 소리로 옮긴 비유"
+            },
+            {
+              "section_order": 15,
+              "section_title": "From CodeImage to CodeAudio.",
+              "source": "huggingface_markdown",
+              "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+              "line_start": 110,
+              "line_end": 123,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "그림의 곡선을 소리로 옮긴 비유"
+            }
+          ]
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "summary_ko": "소리는 일부가 서로 겹치는 창으로 나뉘고 각 행에는 창의 위치와 주파수 칸의 시작 번호가 기록된다.",
+          "evidence": [
+            {
+              "section_order": 17,
+              "section_title": "Encoding the coefficients.",
+              "source": "huggingface_markdown",
+              "excerpt": "CodeAudio represents speech, sound effects, and music with a custom <audio> element. In the main component, each <cosine> row carries an absolute frame address (at) on the hop grid.",
+              "line_start": 132,
+              "line_end": 139,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 파형 속의 짧은 주소"
+            },
+            {
+              "section_order": 17,
+              "section_title": "Encoding the coefficients.",
+              "source": "huggingface_markdown",
+              "excerpt": "The waveform is divided into 64 ms windows spaced 32 ms apart. In the highlighted window, the colors connect three cosine components to their bin indices and signed quantized coefficients.",
+              "line_start": 132,
+              "line_end": 139,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 파형 속의 짧은 주소"
+            }
+          ]
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "summary_ko": "주요 성분의 행은 묶음 단위의 기본 이득에 각 행의 보정량을 더해 재생 크기를 정한다.",
+          "evidence": [
+            {
+              "section_order": 18,
+              "section_title": "Gain control and playback.",
+              "source": "huggingface_markdown",
+              "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+              "line_start": 140,
+              "line_end": 147,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "계수의 크기와 실제 소리의 크기"
+            },
+            {
+              "section_order": 18,
+              "section_title": "Gain control and playback.",
+              "source": "huggingface_markdown",
+              "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+              "line_start": 140,
+              "line_end": 147,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "계수의 크기와 실제 소리의 크기"
+            },
+            {
+              "section_order": 18,
+              "section_title": "Gain control and playback.",
+              "source": "huggingface_markdown",
+              "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+              "line_start": 140,
+              "line_end": 147,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "계수의 크기와 실제 소리의 크기"
+            }
+          ]
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "summary_ko": "찻잔 장면의 요청에는 한 모금을 마시는 동작과 레몬 맛을 묻는 목소리가 함께 들어 있다.",
+          "evidence": [
+            {
+              "section_order": 27,
+              "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+              "source": "huggingface_markdown",
+              "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+              "line_start": 204,
+              "line_end": 211,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "소리와 움직임이 문서를 공유할 때"
+            },
+            {
+              "section_order": 27,
+              "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+              "source": "huggingface_markdown",
+              "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+              "line_start": 204,
+              "line_end": 211,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "소리와 움직임이 문서를 공유할 때"
+            },
+            {
+              "section_order": 27,
+              "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+              "source": "huggingface_markdown",
+              "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+              "line_start": 204,
+              "line_end": 211,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "소리와 움직임이 문서를 공유할 때"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

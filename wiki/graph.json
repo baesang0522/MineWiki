@@ -1,11 +1,27 @@
 {
   "nodes": {
+    "concept:asymmetric-retrieval-instructions": {
+      "label": "Asymmetric retrieval instructions",
+      "path": "wiki/concepts/asymmetric-retrieval-instructions.html",
+      "level": "common_concept",
+      "aliases": [
+        "비대칭 검색 지시"
+      ]
+    },
     "concept:audiovisual-guided-adaptive-attention-blocks": {
       "label": "Audiovisual-guided adaptive attention blocks",
       "path": "wiki/concepts/audiovisual-guided-adaptive-attention-blocks.html",
       "level": "technique",
       "aliases": [
         "시청각 안내 적응형 어텐션 블록"
+      ]
+    },
+    "concept:audited-observation-action-pairs": {
+      "label": "Audited observation-action pairs",
+      "path": "wiki/concepts/audited-observation-action-pairs.html",
+      "level": "common_concept",
+      "aliases": [
+        "출처 검사를 거친 관찰과 행동 쌍"
       ]
     },
     "concept:bandwidth-adaptive-execution": {
@@ -15,6 +31,14 @@
       "aliases": [
         "bandwidth adaptive execution",
         "q-star policy"
+      ]
+    },
+    "concept:block-causal-video-streaming": {
+      "label": "Block-causal video streaming",
+      "path": "wiki/concepts/block-causal-video-streaming.html",
+      "level": "common_concept",
+      "aliases": [
+        "블록 인과 영상 스트리밍"
       ]
     },
     "concept:boundary-preserving-multi-view-depth-consistency": {
@@ -49,6 +73,14 @@
         "카메라 라우팅 기반 저랭크 기하 적응"
       ]
     },
+    "concept:capability-knock-out-testing": {
+      "label": "Capability knock-out testing",
+      "path": "wiki/concepts/capability-knock-out-testing.html",
+      "level": "common_concept",
+      "aliases": [
+        "기능 비활성화 검사"
+      ]
+    },
     "concept:card-set-geometry-and-rig-generation": {
       "label": "Card-set geometry and rig generation",
       "path": "wiki/concepts/card-set-geometry-and-rig-generation.html",
@@ -79,6 +111,14 @@
       "level": "technique",
       "aliases": [
         "주장 단위 비대칭 검증"
+      ]
+    },
+    "concept:codeaudio": {
+      "label": "CodeAudio",
+      "path": "wiki/concepts/codeaudio.html",
+      "level": "technique",
+      "aliases": [
+        "코드 오디오"
       ]
     },
     "concept:compatibility-gated-policy-model-retention": {
@@ -174,6 +214,22 @@
         "내비게이션 이중 채널 가리키기"
       ]
     },
+    "concept:engine-conditioned-neural-rendering": {
+      "label": "Engine-conditioned neural rendering",
+      "path": "wiki/concepts/engine-conditioned-neural-rendering.html",
+      "level": "common_concept",
+      "aliases": [
+        "엔진 조건부 신경 렌더링"
+      ]
+    },
+    "concept:event-guided-local-future-credit": {
+      "label": "Event-guided local future credit",
+      "path": "wiki/concepts/event-guided-local-future-credit.html",
+      "level": "technique",
+      "aliases": [
+        "사건 중심 국소 보상 할당"
+      ]
+    },
     "concept:evidence-grounded-autonomous-research": {
       "label": "Evidence-grounded autonomous research",
       "path": "wiki/concepts/evidence-grounded-autonomous-research.html",
@@ -198,6 +254,14 @@
       "level": "technique",
       "aliases": [
         "정확 재생 기반 이력 학습"
+      ]
+    },
+    "concept:executable-visual-programs": {
+      "label": "Executable visual programs",
+      "path": "wiki/concepts/executable-visual-programs.html",
+      "level": "common_concept",
+      "aliases": [
+        "실행형 시각 프로그램"
       ]
     },
     "concept:executable-world-state": {
@@ -230,6 +294,14 @@
       "level": "technique",
       "aliases": [
         "새 검증 자료 기반 하네스 채택"
+      ]
+    },
+    "concept:frozen-behavioral-specification": {
+      "label": "Frozen behavioral specification",
+      "path": "wiki/concepts/frozen-behavioral-specification.html",
+      "level": "common_concept",
+      "aliases": [
+        "고정 행동 명세"
       ]
     },
     "concept:gap-conditioned-future-chunk-supervision": {
@@ -434,6 +506,22 @@
         "물리 실행에 연결된 의미 행동 인터페이스"
       ]
     },
+    "concept:physics-typed-part-programs": {
+      "label": "Physics-typed part programs",
+      "path": "wiki/concepts/physics-typed-part-programs.html",
+      "level": "technique",
+      "aliases": [
+        "물리 유형별 부품 프로그램"
+      ]
+    },
+    "concept:pixel-difference-masked-rendering": {
+      "label": "Pixel-difference masked rendering",
+      "path": "wiki/concepts/pixel-difference-masked-rendering.html",
+      "level": "common_concept",
+      "aliases": [
+        "픽셀 차이 기반 영역 렌더링"
+      ]
+    },
     "concept:policy-aware-confidence-calibration": {
       "label": "Policy-aware confidence calibration",
       "path": "wiki/concepts/policy-aware-confidence-calibration.html",
@@ -464,6 +552,14 @@
       "level": "technique",
       "aliases": [
         "점진적 음악 결정"
+      ]
+    },
+    "concept:projected-end-effector-conditioning": {
+      "label": "Projected end-effector conditioning",
+      "path": "wiki/concepts/projected-end-effector-conditioning.html",
+      "level": "common_concept",
+      "aliases": [
+        "말단 장치 투영 조건화"
       ]
     },
     "concept:prompt-conditioned-native-image-self-correction": {
@@ -570,6 +666,14 @@
       "level": "technique",
       "aliases": [
         "알파 수준과 경계의 분리 보정"
+      ]
+    },
+    "concept:simulation-failure-rule-reuse": {
+      "label": "Simulation failure rule reuse",
+      "path": "wiki/concepts/simulation-failure-rule-reuse.html",
+      "level": "common_concept",
+      "aliases": [
+        "시뮬레이션 실패 규칙 재사용"
       ]
     },
     "concept:situated-theory-of-value": {
@@ -762,6 +866,12 @@
       "label": "Jev: 소프트웨어가 사용할 선택과 확률을 반환하는 모델",
       "path": "wiki/news/2026-W38.html#news-0605bcba6b5c7739",
       "week": "2026-W38",
+      "aliases": []
+    },
+    "news:news-134fd6ffe07bb911": {
+      "label": "SPECTER3로 논문을 찾을 때 질문과 문서를 다르게 읽는 이유",
+      "path": "wiki/news/2026-W50.html#news-134fd6ffe07bb911",
+      "week": "2026-W50",
       "aliases": []
     },
     "news:news-155c7b54b4cbd80e": {
@@ -1280,10 +1390,52 @@
       "week": "2026-W49",
       "aliases": []
     },
+    "paper:arxiv:2612.03411": {
+      "label": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+      "path": "wiki/weeks/2026-W50/papers/05-arxiv-2612.03411-f80ac8aa5f.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
     "paper:arxiv:2612.04209": {
       "label": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing",
       "path": "wiki/weeks/2026-W49/papers/03-arxiv-2612.04209-6917e53060.html",
       "week": "2026-W49",
+      "aliases": []
+    },
+    "paper:arxiv:2612.05429": {
+      "label": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "path": "wiki/weeks/2026-W50/papers/02-arxiv-2612.05429-8fb5cd42cc.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
+    "paper:arxiv:2612.10354": {
+      "label": "Nanolize Code with Agents",
+      "path": "wiki/weeks/2026-W50/papers/03-arxiv-2612.10354-dbbc2803e4.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
+    "paper:arxiv:2612.13700": {
+      "label": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "path": "wiki/weeks/2026-W50/papers/04-arxiv-2612.13700-4e08161acf.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
+    "paper:arxiv:2612.15631": {
+      "label": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "path": "wiki/weeks/2026-W50/papers/01-arxiv-2612.15631-8604e69a79.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
+    "paper:arxiv:2612.17346": {
+      "label": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "path": "wiki/weeks/2026-W50/papers/07-arxiv-2612.17346-d99cf6e521.html",
+      "week": "2026-W50",
+      "aliases": []
+    },
+    "paper:arxiv:2612.18985": {
+      "label": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "path": "wiki/weeks/2026-W50/papers/06-arxiv-2612.18985-2cbb7f5675.html",
+      "week": "2026-W50",
       "aliases": []
     },
     "topic:3d": {
@@ -1955,9 +2107,47 @@
       "label": "world-state",
       "level": "topic",
       "aliases": []
+    },
+    "topic:과학 문헌 검색": {
+      "label": "과학 문헌 검색",
+      "level": "topic",
+      "aliases": []
+    },
+    "topic:임베딩": {
+      "label": "임베딩",
+      "level": "topic",
+      "aliases": []
     }
   },
   "edges": [
+    {
+      "source": "concept:asymmetric-retrieval-instructions",
+      "target": "topic:과학 문헌 검색",
+      "relation_type": "tagged_with",
+      "reason": "개념의 주제 태그 · 과학 문헌 검색",
+      "sources": [
+        {
+          "record": "concept:asymmetric-retrieval-instructions",
+          "field": "tags",
+          "value": "과학 문헌 검색"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:asymmetric-retrieval-instructions",
+      "target": "topic:임베딩",
+      "relation_type": "tagged_with",
+      "reason": "개념의 주제 태그 · 임베딩",
+      "sources": [
+        {
+          "record": "concept:asymmetric-retrieval-instructions",
+          "field": "tags",
+          "value": "임베딩"
+        }
+      ],
+      "verification_status": "suggested"
+    },
     {
       "source": "concept:audiovisual-guided-adaptive-attention-blocks",
       "target": "topic:audio",
@@ -2038,6 +2228,20 @@
           "record": "concept:bandwidth-adaptive-execution",
           "field": "tags",
           "value": "scheduling"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:block-causal-video-streaming",
+      "target": "concept:event-guided-local-future-credit",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:block-causal-video-streaming",
+          "field": "relations",
+          "value": "model_background"
         }
       ],
       "verification_status": "suggested"
@@ -2192,6 +2396,20 @@
           "record": "concept:camera-routed-low-rank-geometric-adaptation",
           "field": "tags",
           "value": "lora"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:capability-knock-out-testing",
+      "target": "concept:frozen-behavioral-specification",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:capability-knock-out-testing",
+          "field": "relations",
+          "value": "model_background"
         }
       ],
       "verification_status": "suggested"
@@ -2906,6 +3124,34 @@
           "record": "concept:exact-replay-history-learning",
           "field": "tags",
           "value": "world-model"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:executable-visual-programs",
+      "target": "concept:pixel-difference-masked-rendering",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:executable-visual-programs",
+          "field": "relations",
+          "value": "model_background"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:executable-world-state",
+      "target": "concept:engine-conditioned-neural-rendering",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:executable-world-state",
+          "field": "relations",
+          "value": "model_background"
         }
       ],
       "verification_status": "suggested"
@@ -4073,6 +4319,20 @@
       "verification_status": "suggested"
     },
     {
+      "source": "concept:physics-typed-part-programs",
+      "target": "concept:simulation-failure-rule-reuse",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:physics-typed-part-programs",
+          "field": "relations",
+          "value": "model_background"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
       "source": "concept:policy-aware-confidence-calibration",
       "target": "concept:confidence-calibration",
       "relation_type": "narrower_than",
@@ -4241,6 +4501,20 @@
           "record": "concept:progressive-musical-commitment",
           "field": "tags",
           "value": "music"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "concept:projected-end-effector-conditioning",
+      "target": "concept:audited-observation-action-pairs",
+      "relation_type": "prerequisite_of",
+      "reason": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "sources": [
+        {
+          "record": "concept:projected-end-effector-conditioning",
+          "field": "relations",
+          "value": "model_background"
         }
       ],
       "verification_status": "suggested"
@@ -5646,6 +5920,43 @@
       "verification_status": "suggested"
     },
     {
+      "source": "news:news-134fd6ffe07bb911",
+      "target": "concept:asymmetric-retrieval-instructions",
+      "relation_type": "discusses",
+      "reason": "SPECTER3의 검색 지시",
+      "sources": [
+        {
+          "record": "news:news-134fd6ffe07bb911",
+          "field": "concepts/Asymmetric retrieval instructions/card",
+          "value": "the query is prefixed with a short natural-language task instruction",
+          "snapshot": "data/news/2026-W50/card.txt",
+          "url": "https://huggingface.co/allenai/specter3-base"
+        },
+        {
+          "record": "news:news-134fd6ffe07bb911",
+          "field": "concepts/Asymmetric retrieval instructions/card",
+          "value": "one stored embedding per paper",
+          "snapshot": "data/news/2026-W50/card.txt",
+          "url": "https://huggingface.co/allenai/specter3-base"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "news:news-134fd6ffe07bb911",
+      "target": "paper:arxiv:2612.13700",
+      "relation_type": "related_paper",
+      "reason": "뉴스 편집자가 관련 논문으로 연결",
+      "sources": [
+        {
+          "record": "news:news-134fd6ffe07bb911",
+          "field": "related_paper_ids",
+          "value": "arxiv:2612.13700"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
       "source": "news:news-155c7b54b4cbd80e",
       "target": "concept:intent-to-layout-specification",
       "relation_type": "discusses",
@@ -6402,6 +6713,84 @@
             "line_end": 188,
             "confidence": 0.95,
             "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+          }
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2609.10522",
+      "target": "paper:arxiv:2612.03411",
+      "relation_type": "shared_task",
+      "reason": "두 논문 카드의 tasks 값 일치 · robot manipulation",
+      "sources": [
+        {
+          "record": "paper:arxiv:2609.10522",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 23,
+            "section_title": "Tasks and metrics",
+            "source": "arxiv_html",
+            "excerpt": "Tasks and metrics We construct ten real-robot manipulation tasks by pairing five objects with two target receptacles (a plate and a bowl). Each task requires locating, approaching, grasping, transporting, and placing appropriately. Objects span diverse physical properties: rigid geometry (block), irregular shape (banana), rolling dynamics (tennis ball), deformability (teddy bear), and precision manipulation (chess piece). For fine-tuned open-sourced VLMs, only the block, banana, and tennis ball appear in the demonstrations. The teddy bear and chess piece are held out for OOD evaluation.\nBeyond these tasks, Secs. 5.3 and 5.4 introduce targeted scenarios to probe broader capabilities and design choices.\nWe report success rate and average steps per episode. Unless noted otherwise, we run 10 trials per task with randomized object placements. Episodes are capped at 50 steps, with timeouts counted as failures.",
+            "line_start": 731,
+            "line_end": 739,
+            "confidence": 0.95,
+            "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 0,
+            "section_title": "Abstract",
+            "source": "arxiv_html",
+            "excerpt": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts.\nExisting generators cannot give every part of an object its own physical model.\nEven with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next.\nTo address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent.",
+            "line_start": 263,
+            "line_end": 287,
+            "confidence": 0.98,
+            "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Abstract"
+          }
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2609.10522",
+      "target": "paper:arxiv:2612.18985",
+      "relation_type": "shared_task",
+      "reason": "두 논문 카드의 tasks 값 일치 · robot manipulation",
+      "sources": [
+        {
+          "record": "paper:arxiv:2609.10522",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 23,
+            "section_title": "Tasks and metrics",
+            "source": "arxiv_html",
+            "excerpt": "Tasks and metrics We construct ten real-robot manipulation tasks by pairing five objects with two target receptacles (a plate and a bowl). Each task requires locating, approaching, grasping, transporting, and placing appropriately. Objects span diverse physical properties: rigid geometry (block), irregular shape (banana), rolling dynamics (tennis ball), deformability (teddy bear), and precision manipulation (chess piece). For fine-tuned open-sourced VLMs, only the block, banana, and tennis ball appear in the demonstrations. The teddy bear and chess piece are held out for OOD evaluation.\nBeyond these tasks, Secs. 5.3 and 5.4 introduce targeted scenarios to probe broader capabilities and design choices.\nWe report success rate and average steps per episode. Unless noted otherwise, we run 10 trials per task with randomized object placements. Episodes are capped at 50 steps, with timeouts counted as failures.",
+            "line_start": 731,
+            "line_end": 739,
+            "confidence": 0.95,
+            "rationale": "정규화 원문의 해당 절에서 직접 확인한 근거. 수치는 저자 보고이며 독립 재현하지 않음."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 0,
+            "section_title": "Abstract",
+            "source": "huggingface_markdown",
+            "excerpt": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited _H-pack_ pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label.",
+            "line_start": 10,
+            "line_end": 13,
+            "confidence": 0.98,
+            "rationale": "행동 조건부 로봇 영상 생성 및 학습 자료 실험 · Abstract"
           }
         }
       ],
@@ -8799,6 +9188,84 @@
       "verification_status": "suggested"
     },
     {
+      "source": "paper:arxiv:2611.01560",
+      "target": "paper:arxiv:2612.03411",
+      "relation_type": "shared_task",
+      "reason": "두 논문 카드의 tasks 값 일치 · robot manipulation",
+      "sources": [
+        {
+          "record": "paper:arxiv:2611.01560",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 19,
+            "section_title": "3.1.1 Setup",
+            "source": "huggingface_markdown",
+            "excerpt": "We evaluate 42 RoboDojo ([Chen et al., 2026a](https://arxiv.org/html/2611.01560#bib.bib11)) tasks spanning generalization, memory, precision, long-horizon execution, and open-vocabulary instruction following. We report the success rate and the score (incorporating partial success, scaled to 0–100) following the RoboDojo’s evaluation protocol. The result is averaged over three seeds with two layouts (six episodes per task, 252 episodes in total). The 12 generalization tasks pair equally weight standard and randomized layouts per seed to test robustness to object and scene changes. Following the official protocol, we average the result of each tasks within the dimension, and average those results over the five dimensions.\n\nNo Privileged Inputs. Our simulation uses the inputs of realistic robotics applications, providing only RGB images and camera calibration, robot proprioception and descriptions, and task instructions. We do not allow access to ground-truth depth from simulators, CAD assets of the object, hidden scene annotations, task-verifier feedback, and external web access. We al",
+            "line_start": 181,
+            "line_end": 188,
+            "confidence": 0.95,
+            "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 0,
+            "section_title": "Abstract",
+            "source": "arxiv_html",
+            "excerpt": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts.\nExisting generators cannot give every part of an object its own physical model.\nEven with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next.\nTo address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent.",
+            "line_start": 263,
+            "line_end": 287,
+            "confidence": 0.98,
+            "rationale": "물리 시뮬레이션 자산 생성과 로봇 전이 실험 · Abstract"
+          }
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2611.01560",
+      "target": "paper:arxiv:2612.18985",
+      "relation_type": "shared_task",
+      "reason": "두 논문 카드의 tasks 값 일치 · robot manipulation",
+      "sources": [
+        {
+          "record": "paper:arxiv:2611.01560",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 19,
+            "section_title": "3.1.1 Setup",
+            "source": "huggingface_markdown",
+            "excerpt": "We evaluate 42 RoboDojo ([Chen et al., 2026a](https://arxiv.org/html/2611.01560#bib.bib11)) tasks spanning generalization, memory, precision, long-horizon execution, and open-vocabulary instruction following. We report the success rate and the score (incorporating partial success, scaled to 0–100) following the RoboDojo’s evaluation protocol. The result is averaged over three seeds with two layouts (six episodes per task, 252 episodes in total). The 12 generalization tasks pair equally weight standard and randomized layouts per seed to test robustness to object and scene changes. Following the official protocol, we average the result of each tasks within the dimension, and average those results over the five dimensions.\n\nNo Privileged Inputs. Our simulation uses the inputs of realistic robotics applications, providing only RGB images and camera calibration, robot proprioception and descriptions, and task instructions. We do not allow access to ground-truth depth from simulators, CAD assets of the object, hidden scene annotations, task-verifier feedback, and external web access. We al",
+            "line_start": 181,
+            "line_end": 188,
+            "confidence": 0.95,
+            "rationale": "보존된 원문의 해당 절·페이지에서 직접 확인한 근거야."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "tasks",
+          "value": "robot manipulation",
+          "reference": {
+            "section_order": 0,
+            "section_title": "Abstract",
+            "source": "huggingface_markdown",
+            "excerpt": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited _H-pack_ pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label.",
+            "line_start": 10,
+            "line_end": 13,
+            "confidence": 0.98,
+            "rationale": "행동 조건부 로봇 영상 생성 및 학습 자료 실험 · Abstract"
+          }
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
       "source": "paper:arxiv:2611.02501",
       "target": "concept:ceiling-guided-exact-verification-optimization",
       "relation_type": "introduces",
@@ -10219,6 +10686,266 @@
       "verification_status": "suggested"
     },
     {
+      "source": "paper:arxiv:2612.03411",
+      "target": "concept:frozen-behavioral-specification",
+      "relation_type": "uses",
+      "reason": "기대 반응을 고정해 두면 검사 동작을 고치면서 성공의 정의까지 바꾸는 일을 막을 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 13,
+            "section_title": "3.5 In-simulation validation",
+            "source": "arxiv_html",
+            "excerpt": "The two modules above act in every generation, whereas in-simulation validation runs only in the self-improving loop and in evaluation, where it tests a finished asset as it is used.\nIt holds a library of everyday actions, such as picking up, squeezing, hanging, folding, pulling and opening, and each object lists the actions that apply to it with the expected response of each, such as a squeezed sponge that gives way and recovers.",
+            "line_start": 639,
+            "line_end": 654,
+            "confidence": 0.98,
+            "rationale": "시험 동작도 잘못될 수 있다"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 13,
+            "section_title": "3.5 In-simulation validation",
+            "source": "arxiv_html",
+            "excerpt": "A run is stable if the asset loads, comes to rest and neither diverges, collapses nor comes apart during the action, and the action succeeds if the recorded response matches the expected one in direction and magnitude.\nThese criteria define the failures ℱ k \\mathcal{F}_{k} that drive the loop.",
+            "line_start": 639,
+            "line_end": 654,
+            "confidence": 0.98,
+            "rationale": "시험 동작도 잘못될 수 있다"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 13,
+            "section_title": "3.5 In-simulation validation",
+            "source": "arxiv_html",
+            "excerpt": "The expected responses and the two criteria are defined by humans from how the real object behaves, and the agent cannot change them.\nIt may only fix the test program, for example a press that is applied in the wrong way or an asset parameter that fails to take effect.",
+            "line_start": 639,
+            "line_end": 654,
+            "confidence": 0.98,
+            "rationale": "시험 동작도 잘못될 수 있다"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.03411",
+      "target": "concept:physics-typed-part-programs",
+      "relation_type": "introduces",
+      "reason": "각 부품에 허용할 변형과 연결을 구분해야 안정성 검사에서 어떤 조건을 적용할지 정할 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 8,
+            "section_title": "Part typing.",
+            "source": "arxiv_html",
+            "excerpt": "A cable bends and twists along a curve, cloth stretches and bends as a surface, and a cushion deforms in volume, and no choice of Young’s modulus E E turns one of these models into another.\nWe therefore type each part in the program as a rigid body, a 1D rod, a 2D shell or a 3D volume, and couplings join parts of different types.",
+            "line_start": 477,
+            "line_end": 488,
+            "confidence": 0.98,
+            "rationale": "부품의 차원은 무엇을 결정하나"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "Part coupling.",
+            "source": "arxiv_html",
+            "excerpt": "Typing each part is necessary but not sufficient, because a PhysX [ 16 ] articulation requires its joints to form a tree, and a deformable body connects to another body only by pinning its nodes inside the partner’s geometry.\nThese defaults fail for common couplings.",
+            "line_start": 489,
+            "line_end": 505,
+            "confidence": 0.98,
+            "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "Part coupling.",
+            "source": "arxiv_html",
+            "excerpt": "Each of these couplings thus takes a form that the engine can simulate, and the agent states only which parts are joined and how, without writing engine attachments, as in Fig. 2 .",
+            "line_start": 489,
+            "line_end": 505,
+            "confidence": 0.98,
+            "rationale": "부품을 붙인다는 말의 구체적인 뜻"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.03411",
+      "target": "concept:simulation-failure-rule-reuse",
+      "relation_type": "uses",
+      "reason": "개발용 물체의 실패가 어떻게 다음 생성의 계산 규칙과 정적 검사에 남는지 설명한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 10,
+            "section_title": "3.2 Harness self-improvement",
+            "source": "arxiv_html",
+            "excerpt": "We therefore build a loop in which the agent improves the harness system from simulation failures on a set of development objects.\nThe loop consists of tools that the agent calls, listed in Table 2 , which generate and compile assets with the current harness, run their everyday actions in Isaac Sim, and return the failed checks and the video of each run.",
+            "line_start": 506,
+            "line_end": 580,
+            "confidence": 0.98,
+            "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 10,
+            "section_title": "3.2 Harness self-improvement",
+            "source": "arxiv_html",
+            "excerpt": "Afterwards the agent works alone, and it may edit the three modules of the harness but never a generated asset.",
+            "line_start": 506,
+            "line_end": 580,
+            "confidence": 0.98,
+            "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 10,
+            "section_title": "3.2 Harness self-improvement",
+            "source": "arxiv_html",
+            "excerpt": "The agent then reruns the failing objects with a regression subset, and keeps the update only if the failures are removed, no passing object regresses and the unit tests of the harness pass.\nThe kept updates are committed with the failures they came from and yield H k + 1 H_{k+1} .",
+            "line_start": 506,
+            "line_end": 580,
+            "confidence": 0.98,
+            "rationale": "수정안을 채택하기 전에 되돌아볼 사례"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 11,
+            "section_title": "3.3 Stability rules",
+            "source": "arxiv_html",
+            "excerpt": "A correctly typed and coupled asset can still diverge or collapse, because its stability also depends on solver and discretization variables such as joint armature, segment length and solver iterations.\nEngine defaults are tuned for rigid bodies, and the agent has no physical basis for choosing them.\nA stability rule expresses stability by a dimensionless number of the discretized model and derives the solver variables from it at compile time.",
+            "line_start": 581,
+            "line_end": 616,
+            "confidence": 0.98,
+            "rationale": "물성과 계산 설정의 역할 분담"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 11,
+            "section_title": "3.3 Stability rules",
+            "source": "arxiv_html",
+            "excerpt": "The generating agent therefore decides only the physical quantities and the geometry of an object, and the compiler decides the solver variables.",
+            "line_start": 581,
+            "line_end": 616,
+            "confidence": 0.98,
+            "rationale": "물성과 계산 설정의 역할 분담"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 12,
+            "section_title": "3.4 Simulation-free validation",
+            "source": "arxiv_html",
+            "excerpt": "Some instabilities can only be removed by changing the object, for example a cloth authored standing far taller than it can support or an object whose center of mass lies outside its support.\nSimulation-free validation evaluates these conditions statically on the compiled model.",
+            "line_start": 617,
+            "line_end": 638,
+            "confidence": 0.98,
+            "rationale": "돌려 보기 전에 걸러낼 조건"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 12,
+            "section_title": "3.4 Simulation-free validation",
+            "source": "arxiv_html",
+            "excerpt": "We rely on these offline checks and run no simulation during generation, which makes generation faster and cheaper.",
+            "line_start": 617,
+            "line_end": 638,
+            "confidence": 0.98,
+            "rationale": "돌려 보기 전에 걸러낼 조건"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.03411",
+      "target": "paper:arxiv:2609.20519",
+      "relation_type": "cites",
+      "reason": "USDCraft v2는 프로그램을 수정한 호출 안에서 검증도 실행해 에이전트의 왕복을 줄이는 방식을 SoL-Pi에서 가져왔다고 명시한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "explicit_citation",
+          "reference": {
+            "section_order": 19,
+            "section_title": "4.2 Implementation details",
+            "source": "arxiv_html",
+            "excerpt": "To reduce agent turns, we adopt the action fusion of SoL-Pi [ 37 ] , in which an edit of the program runs validation in the same tool call.",
+            "line_start": 873,
+            "line_end": 883,
+            "confidence": 0.99,
+            "rationale": "수정과 검증을 같은 호출에 묶는 설계의 출처"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.03411",
+      "target": "paper:arxiv:2612.10354",
+      "relation_type": "shared_foundation",
+      "reason": "USDCraft v2는 물체의 기대 반응을, Nanolize는 공개 호출의 기대 출력을 미리 정한다. 두 시스템 모두 개선 과정에서 성공 기준이 따라 바뀌지 않도록 하지만 시험 코드를 수정할 수 있는 범위는 다르다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.03411",
+          "field": "relations",
+          "value": "codex_inferred"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
       "source": "paper:arxiv:2612.04209",
       "target": "concept:local-successor-and-global-precedence-document-ordering",
       "relation_type": "introduces",
@@ -10267,6 +10994,912 @@
             "line_end": 184,
             "confidence": 0.95,
             "rationale": "원문의 직접 진술과 위치를 확인했다."
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "concept:block-causal-video-streaming",
+      "relation_type": "uses",
+      "reason": "영상 묶음 안팎에서 사용할 수 있는 시간 정보의 차이를 아바타와 실시간 편집의 공통 기반으로 살펴본다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 47,
+            "section_title": "Causal Streaming Training.",
+            "source": "huggingface_markdown",
+            "excerpt": "We initialize the streaming editor from the bidirectional model and apply block-causal temporal attention to the target stream.",
+            "line_start": 297,
+            "line_end": 304,
+            "confidence": 0.98,
+            "rationale": "실시간 영상 생성 시스템 보고서 · Causal Streaming Training."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 19,
+            "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+            "source": "huggingface_markdown",
+            "excerpt": "we replace bidirectional temporal attention with block-causal temporal attention. In _Hybrid Forcing_, we sample between Teacher Forcing (TF), which conditions on clean ground-truth history, and Diffusion Forcing (DF) [[36](https://arxiv.org/html/2612.05429#bib.bib18)], which adds noise to the ground-truth history at sampled noise levels.\n\nIn _Self-Replay Forcing_ (SRF; Figure [5](https://arxiv.org/html/2612.05429#S2.F5 \"Figure 5 ‣ Bidirectional Training.",
+            "line_start": 143,
+            "line_end": 156,
+            "confidence": 0.98,
+            "rationale": "과거를 보여 주는 방법"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "concept:engine-conditioned-neural-rendering",
+      "relation_type": "uses",
+      "reason": "게임 엔진의 단순한 화면을 기준으로 동작을 고정하고 표현 양식은 다른 자료에서 가져오는 분업을 설명한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 61,
+            "section_title": "Streaming Game Rendering.",
+            "source": "huggingface_markdown",
+            "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+            "line_start": 373,
+            "line_end": 382,
+            "confidence": 0.98,
+            "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 59,
+            "section_title": "Agent-Based Game Generation.",
+            "source": "huggingface_markdown",
+            "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+            "line_start": 357,
+            "line_end": 366,
+            "confidence": 0.98,
+            "rationale": "세션을 다시 시작하지 않는 변경"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 59,
+            "section_title": "Agent-Based Game Generation.",
+            "source": "huggingface_markdown",
+            "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+            "line_start": 357,
+            "line_end": 366,
+            "confidence": 0.98,
+            "rationale": "세션을 다시 시작하지 않는 변경"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "concept:executable-world-state",
+      "relation_type": "uses",
+      "reason": "게임에서 코드가 정하는 사실과 생성 영상의 외관이 어긋날 수 있는 이유를 이전의 실행 상태 개념과 함께 읽을 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 59,
+            "section_title": "Agent-Based Game Generation.",
+            "source": "huggingface_markdown",
+            "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+            "line_start": 357,
+            "line_end": 366,
+            "confidence": 0.98,
+            "rationale": "세션을 다시 시작하지 않는 변경"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 59,
+            "section_title": "Agent-Based Game Generation.",
+            "source": "huggingface_markdown",
+            "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+            "line_start": 357,
+            "line_end": 366,
+            "confidence": 0.98,
+            "rationale": "세션을 다시 시작하지 않는 변경"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "paper:arxiv:2609.10540",
+      "relation_type": "shared_foundation",
+      "reason": "Vidu S3-Game과 Programmable World Model은 실행 규칙이 관리하는 상태와 영상으로 보여 줄 외관을 분리한다. 이 공통점만으로 직접 계승 관계를 단정하지 않는다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "codex_inferred"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "paper:arxiv:2610.39633",
+      "relation_type": "cites",
+      "reason": "Vidu S3는 적은 단계로 생성하는 선행 연구를 설명하며 내부 특징 통계를 활용한 분포 정합 연구를 인용한다. 해당 손실을 그대로 채택했다고 해석하지 않는다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "explicit_citation",
+          "reference": {
+            "section_order": 103,
+            "section_title": "References",
+            "source": "huggingface_markdown",
+            "excerpt": "Intrinsic distribution matching. arXiv preprint arXiv:2610.39633.",
+            "line_start": 769,
+            "line_end": 869,
+            "confidence": 0.99,
+            "rationale": "직접 인용 문헌과 연구 식별자 대조"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.05429",
+      "target": "paper:arxiv:2612.13700",
+      "relation_type": "same_problem",
+      "reason": "Vidu S3-Editing과 WearAct는 입력 동작을 지키면서 실시간으로 외관을 바꾼다. 전자는 범용 편집, 후자는 손과 의상 사이에 필요한 반응과 억제를 따로 평가한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.05429",
+          "field": "relations",
+          "value": "codex_inferred"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2612.10354",
+      "target": "concept:capability-knock-out-testing",
+      "relation_type": "uses",
+      "reason": "의도적으로 기능을 꺼서 기존 시험이 결함을 실제로 알아채는지 확인한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "First, nanolize adapts existing checks onto public behavior and records the _baseline_. It retains checks that already target public interfaces, adapts tests that touch internal helpers or excluded features onto public entry points, and marks assertions on purely descriptive comments or docstrings as unverified. Repeated runs on the original repository record a stable baseline and filter out flaky checks.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "To verify that the suite detects broken features, nanolize temporarily disables (_knocks out_) each selected capability leaf in an isolated copy of the original repository via automated fault instrumentation across interpreted and compiled languages, then reruns the related checks. When a knock-out goes undetected, the _test designer_ adds public-interface tests whose expected outputs are captured on the original repository; each addition is accepted only after passing repeated stability runs and catching the knock-out.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "idden. Each repair screens failed and related checks before rerunning the full suite, up to a bounded repair limit. At termination, nanolize selects the strongest saved version and assigns one of three statuses: _Succeeded_ when every frozen check passes without unverified items; _Completed with gaps_ when all executed checks pass but verification gaps remain (such as skipped flaky original tests or unresolved speed checks); and _Delivered with failures_ when behavior check failures remain.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.10354",
+      "target": "concept:frozen-behavioral-specification",
+      "relation_type": "uses",
+      "reason": "원본에서 결정한 검사를 구현 수정과 분리해 어떤 동작을 보존했는지 추적한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 5,
+            "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+            "source": "huggingface_markdown",
+            "excerpt": "Without this boundary, shortcuts are easier than genuine simplification: test designers could tailor tests to bugs in the new code, authors could hard-code visible test cases, and the controller could weaken editable checks to pass.",
+            "line_start": 60,
+            "line_end": 75,
+            "confidence": 0.98,
+            "rationale": "통과한 파일과 전달하는 파일의 일치"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 5,
+            "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+            "source": "huggingface_markdown",
+            "excerpt": "the test designer reads the original code, existing tests and capability specifications, never the new code.",
+            "line_start": 60,
+            "line_end": 75,
+            "confidence": 0.98,
+            "rationale": "통과한 파일과 전달하는 파일의 일치"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 5,
+            "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+            "source": "huggingface_markdown",
+            "excerpt": "Every verification pass is bound to the tested files’ exact content hashes, so any subsequent edit, even to shrink code size, invalidates the pass and requires a full retest before delivery.",
+            "line_start": 60,
+            "line_end": 75,
+            "confidence": 0.98,
+            "rationale": "통과한 파일과 전달하는 파일의 일치"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "First, nanolize adapts existing checks onto public behavior and records the _baseline_. It retains checks that already target public interfaces, adapts tests that touch internal helpers or excluded features onto public entry points, and marks assertions on purely descriptive comments or docstrings as unverified. Repeated runs on the original repository record a stable baseline and filter out flaky checks.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "To verify that the suite detects broken features, nanolize temporarily disables (_knocks out_) each selected capability leaf in an isolated copy of the original repository via automated fault instrumentation across interpreted and compiled languages, then reruns the related checks. When a knock-out goes undetected, the _test designer_ adds public-interface tests whose expected outputs are captured on the original repository; each addition is accepted only after passing repeated stability runs and catching the knock-out.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "2.4 Freezing Behavior Checks and Verification",
+            "source": "huggingface_markdown",
+            "excerpt": "idden. Each repair screens failed and related checks before rerunning the full suite, up to a bounded repair limit. At termination, nanolize selects the strongest saved version and assigns one of three statuses: _Succeeded_ when every frozen check passes without unverified items; _Completed with gaps_ when all executed checks pass but verification gaps remain (such as skipped flaky original tests or unresolved speed checks); and _Delivered with failures_ when behavior check failures remain.",
+            "line_start": 76,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 7,
+            "section_title": "2.5 Specification-Driven Rewriting",
+            "source": "huggingface_markdown",
+            "excerpt": "On the writing side of the firewall, the author implements the nano repository from the behavioral specification in an empty workspace, reorganizing modules and functions freely around the selected capabilities ([Fig.4](https://arxiv.org/html/2612.10354#S2.F4 \"In 2.3 Anti-Hacking Firewall and Safeguards ‣ 2 Method ‣ nanolize Code with Agents\")b).",
+            "line_start": 92,
+            "line_end": 99,
+            "confidence": 0.98,
+            "rationale": "바깥에 약속한 것과 안에서 바꿔도 되는 것"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.10354",
+      "target": "paper:arxiv:2609.20519",
+      "relation_type": "cites",
+      "reason": "Nanolize는 에이전트의 작업 비용을 줄이는 관련 연구로 SoL-Pi를 인용한다. 실행 절차를 줄이는 방법과 에이전트가 읽을 저장소를 줄이는 방법을 나눠 볼 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.10354",
+          "field": "relations",
+          "value": "explicit_citation",
+          "reference": {
+            "section_order": 20,
+            "section_title": "References",
+            "source": "huggingface_markdown",
+            "excerpt": "SoL-Pi: recursively scaling auto-research loops for efficient agent harness. arXiv preprint arXiv:2609.20519.",
+            "line_start": 195,
+            "line_end": 248,
+            "confidence": 0.99,
+            "rationale": "직접 인용 문헌과 연구 식별자 대조"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.13700",
+      "target": "concept:block-causal-video-streaming",
+      "relation_type": "uses",
+      "reason": "과거는 캐시에 남기고 새 묶음을 차례로 생성하는 제약을 이해해야 미래 정보를 언제 쓸 수 있는지 구분할 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.13700",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 8,
+            "section_title": "Chunk-wise causal generation.",
+            "source": "huggingface_markdown",
+            "excerpt": "For streaming, we partition the latent sequence into chunks of two latent frames and generate them in order. Let z_{j} be the j-th chunk of the edited video, z_{j}^{\\sigma} its noisy version, and s_{j} the corresponding source chunk.",
+            "line_start": 80,
+            "line_end": 87,
+            "confidence": 0.98,
+            "rationale": "실시간 가상 착용 모델과 사건별 평가 · Chunk-wise causal generation."
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.13700",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 25,
+            "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+            "source": "huggingface_markdown",
+            "excerpt": "The first stage changes only the attention structure. We initialize from the bidirectional model, restrict attention to Eq.([1](https://arxiv.org/html/2612.13700#S3.E1 \"In Chunk-wise causal generation.",
+            "line_start": 177,
+            "line_end": 184,
+            "confidence": 0.98,
+            "rationale": "볼 수 있는 시간의 범위부터 줄인다"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.13700",
+      "target": "concept:event-guided-local-future-credit",
+      "relation_type": "introduces",
+      "reason": "옷이 늦게 반응할 때 뒤의 관찰을 앞선 생성 선택에 연결하는 이유를 설명한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.13700",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 31,
+            "section_title": "Event-guided pivot forking.",
+            "source": "huggingface_markdown",
+            "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+            "line_start": 221,
+            "line_end": 228,
+            "confidence": 0.98,
+            "rationale": "가장 어려운 순간부터 후보를 나누기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.13700",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 32,
+            "section_title": "Local future credit.",
+            "source": "huggingface_markdown",
+            "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+            "line_start": 229,
+            "line_end": 236,
+            "confidence": 0.98,
+            "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.13700",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 32,
+            "section_title": "Local future credit.",
+            "source": "huggingface_markdown",
+            "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+            "line_start": 229,
+            "line_end": 236,
+            "confidence": 0.98,
+            "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.15631",
+      "target": "concept:codeaudio",
+      "relation_type": "introduces",
+      "reason": "음향의 주소와 이득을 읽는 방법을 알면 한 행의 수정이 어느 구간에 퍼지는지 이해할 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 15,
+            "section_title": "From CodeImage to CodeAudio.",
+            "source": "huggingface_markdown",
+            "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+            "line_start": 110,
+            "line_end": 123,
+            "confidence": 0.98,
+            "rationale": "그림의 곡선을 소리로 옮긴 비유"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 15,
+            "section_title": "From CodeImage to CodeAudio.",
+            "source": "huggingface_markdown",
+            "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+            "line_start": 110,
+            "line_end": 123,
+            "confidence": 0.98,
+            "rationale": "그림의 곡선을 소리로 옮긴 비유"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 17,
+            "section_title": "Encoding the coefficients.",
+            "source": "huggingface_markdown",
+            "excerpt": "CodeAudio represents speech, sound effects, and music with a custom <audio> element. In the main component, each <cosine> row carries an absolute frame address (at) on the hop grid.",
+            "line_start": 132,
+            "line_end": 139,
+            "confidence": 0.98,
+            "rationale": "긴 파형 속의 짧은 주소"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 17,
+            "section_title": "Encoding the coefficients.",
+            "source": "huggingface_markdown",
+            "excerpt": "The waveform is divided into 64 ms windows spaced 32 ms apart. In the highlighted window, the colors connect three cosine components to their bin indices and signed quantized coefficients.",
+            "line_start": 132,
+            "line_end": 139,
+            "confidence": 0.98,
+            "rationale": "긴 파형 속의 짧은 주소"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 18,
+            "section_title": "Gain control and playback.",
+            "source": "huggingface_markdown",
+            "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+            "line_start": 140,
+            "line_end": 147,
+            "confidence": 0.98,
+            "rationale": "계수의 크기와 실제 소리의 크기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 18,
+            "section_title": "Gain control and playback.",
+            "source": "huggingface_markdown",
+            "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+            "line_start": 140,
+            "line_end": 147,
+            "confidence": 0.98,
+            "rationale": "계수의 크기와 실제 소리의 크기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 18,
+            "section_title": "Gain control and playback.",
+            "source": "huggingface_markdown",
+            "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+            "line_start": 140,
+            "line_end": 147,
+            "confidence": 0.98,
+            "rationale": "계수의 크기와 실제 소리의 크기"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.15631",
+      "target": "concept:executable-visual-programs",
+      "relation_type": "uses",
+      "reason": "도형과 변환을 명령으로 남기면 그림의 어느 부분이 어떤 지시를 따르는지 추적할 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "Images.",
+            "source": "huggingface_markdown",
+            "excerpt": "An SVG group collects the parts of an object. Paths and primitives define its geometry, while fills, strokes, gradients, and opacity determine how it appears when composited with other objects. Figure [3](https://arxiv.org/html/2612.15631#S3.F3 \"Figure 3 ‣ Images.",
+            "line_start": 80,
+            "line_end": 87,
+            "confidence": 0.98,
+            "rationale": "그림 안에서 물체를 찾는 주소"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "Images.",
+            "source": "huggingface_markdown",
+            "excerpt": "The g-bouquet group uses a <linearGradient> that shades the petals from pale to dark purple. In g-cup, the tea path references an amber-to-brown gradient that darkens the liquid. In g-saucer, an ellipse combines a visible rim with a partially transparent fill.",
+            "line_start": 80,
+            "line_end": 87,
+            "confidence": 0.98,
+            "rationale": "그림 안에서 물체를 찾는 주소"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 10,
+            "section_title": "Videos.",
+            "source": "huggingface_markdown",
+            "excerpt": "CodeVideo animates SVG objects by changing a group’s transform or switching which paths are visible. The left column of Figure [4](https://arxiv.org/html/2612.15631#S3.F4 \"Figure 4 ‣ Videos.",
+            "line_start": 88,
+            "line_end": 95,
+            "confidence": 0.98,
+            "rationale": "회전과 자세 교체가 맡는 역할"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 10,
+            "section_title": "Videos.",
+            "source": "huggingface_markdown",
+            "excerpt": "The right column shows how the hand changes shape. At 0.375 s, a stepped keyframe with steps(1,end) reveals the pose-thought group. Its arm path places the fingertips at the cheek, producing the pose already visible at 0.40 s.",
+            "line_start": 88,
+            "line_end": 95,
+            "confidence": 0.98,
+            "rationale": "회전과 자세 교체가 맡는 역할"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 19,
+            "section_title": "4 Unified Multimodal Code Generation",
+            "source": "huggingface_markdown",
+            "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+            "line_start": 148,
+            "line_end": 151,
+            "confidence": 0.98,
+            "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.15631",
+      "target": "paper:arxiv:2609.33757",
+      "relation_type": "cites",
+      "reason": "Qwen-SVG는 음악의 기호 표현과 음향을 잇는 YuE2를 인용한다. 악보에서 음향으로 이어지는 접근과 코사인 계수를 적는 접근을 비교해 읽을 수 있다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "explicit_citation",
+          "reference": {
+            "section_order": 31,
+            "section_title": "References",
+            "source": "huggingface_markdown",
+            "excerpt": "YuE2: unifying symbolic and audio music generation at frontier quality. arXiv preprint arXiv:2609.33757.",
+            "line_start": 230,
+            "line_end": 303,
+            "confidence": 0.99,
+            "rationale": "직접 인용 문헌과 연구 식별자 대조"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.15631",
+      "target": "paper:arxiv:2612.17346",
+      "relation_type": "shared_foundation",
+      "reason": "Qwen-SVG와 Code as Pixels는 위치와 형상을 프로그램으로 조절한다. 앞에서는 코드 자체가 재생할 문서이고 뒤에서는 국소 합성을 이끄는 중간 그림을 만든다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.15631",
+          "field": "relations",
+          "value": "codex_inferred"
+        }
+      ],
+      "verification_status": "suggested"
+    },
+    {
+      "source": "paper:arxiv:2612.17346",
+      "target": "concept:executable-visual-programs",
+      "relation_type": "uses",
+      "reason": "그리기 명령이 최종 결과가 될 수도 있고 다른 생성기가 읽을 임시 초안이 될 수도 있다는 차이를 살펴본다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.17346",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 8,
+            "section_title": "3.1 Pixel-Space Code Editing and Masking",
+            "source": "huggingface_markdown",
+            "excerpt": "Given an input image I_{\\text{in}} and a text instruction, a vision-language coding agent writes and runs a short Python script to produce an edited pixel draft I_{\\text{edit}}. Operating directly on pixels handles discrete constraints that text prompts often miss, including exact object counts, spatial coordinates, rendered text, and local removals.\n\nComparing I_{\\text{edit}} with I_{\\text{in}} locates the modified region without an external segmentation model. We threshold and dilate the absolute RGB difference to form a feathered pixel mask for final compositing, and pool it onto the latent grid to obtain a binary latent mask m\\in\\{0,1\\}.",
+            "line_start": 71,
+            "line_end": 76,
+            "confidence": 0.98,
+            "rationale": "외부 분할 모델 없이 변경 영역 얻기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.17346",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 33,
+            "section_title": "7 Conclusion",
+            "source": "huggingface_markdown",
+            "excerpt": "We introduced Code as Pixels, a training-free framework pairing pixel-space Python programs with frozen diffusion and flow-matching models. By editing decoded intermediate or source images in code, a vision-language agent controls text, counts, layout, and state changes before a frozen model denoises only the modified region. Across four backbones and 14 benchmarks, it sets open-source state of the art in generation and turns frozen models into single-turn and drift-free multi-turn editors that match or outperform fine-tuned and proprietary systems. Pairing deterministic code with diffusion offers a practical foundation for controllable image generation and editing.",
+            "line_start": 250,
+            "line_end": 253,
+            "confidence": 0.98,
+            "rationale": "추가 학습 없는 이미지 생성과 편집 실험 · 7 Conclusion"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.17346",
+      "target": "concept:pixel-difference-masked-rendering",
+      "relation_type": "uses",
+      "reason": "수정한 픽셀의 위치가 압축 공간의 복원 범위와 마지막 합성 경계로 어떻게 이어지는지 설명한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.17346",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 8,
+            "section_title": "3.1 Pixel-Space Code Editing and Masking",
+            "source": "huggingface_markdown",
+            "excerpt": "Given an input image I_{\\text{in}} and a text instruction, a vision-language coding agent writes and runs a short Python script to produce an edited pixel draft I_{\\text{edit}}. Operating directly on pixels handles discrete constraints that text prompts often miss, including exact object counts, spatial coordinates, rendered text, and local removals.\n\nComparing I_{\\text{edit}} with I_{\\text{in}} locates the modified region without an external segmentation model. We threshold and dilate the absolute RGB difference to form a feathered pixel mask for final compositing, and pool it onto the latent grid to obtain a binary latent mask m\\in\\{0,1\\}.",
+            "line_start": 71,
+            "line_end": 76,
+            "confidence": 0.98,
+            "rationale": "외부 분할 모델 없이 변경 영역 얻기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.17346",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 12,
+            "section_title": "Masked denoising.",
+            "source": "huggingface_markdown",
+            "excerpt": "At starting level \\sigma_{k}, we blend the noised source and draft inside mask m with weight \\beta\\in[0,1] and keep the source outside m,setting\n\nx_{\\sigma_{k}}=m\\odot\\bigl((1-\\beta)\\,x_{\\sigma_{k}}^{\\text{src}}+\\beta\\,x_{\\sigma_{k}}^{\\text",
+            "line_start": 98,
+            "line_end": 109,
+            "confidence": 0.98,
+            "rationale": "처음 섞는 양과 매 단계의 보존"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.17346",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 12,
+            "section_title": "Masked denoising.",
+            "source": "huggingface_markdown",
+            "excerpt": "Under masked denoising, each step resets the unmasked region to the noised source latent\n\nx_{\\sigma}\\leftarrow m\\odot x_{\\sigma}+(1-m)\\odot x_{\\sigma}^{\\text{src}}.(4)\n\nAt \\sigma=0, we decode \\mathcal{D}(x_{0}) and composite it with I_{\\text{in}} using the feathered pixel mask, keeping unedited pixels identical to I_{\\text{in}} without reconstruction error.",
+            "line_start": 98,
+            "line_end": 109,
+            "confidence": 0.98,
+            "rationale": "처음 섞는 양과 매 단계의 보존"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.18985",
+      "target": "concept:audited-observation-action-pairs",
+      "relation_type": "uses",
+      "reason": "합성 관찰의 추적 가능성과 과제 성공을 분리해 학습 자료의 사용 범위를 설명한다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 8,
+            "section_title": "3.4 Audited H-packs and training consumers",
+            "source": "huggingface_markdown",
+            "excerpt": "The actions specify intended motion, not what the generated gripper actually executed.\n\nAudit and supervision. We distinguish real teleoperation (R), simulator demonstrations or independently verified executions (S), and generated video with source actions (H). The audit checks completeness and provenance (G0) and valid trajectories and video–action alignment (G1). We exclude failed checks, including undecodable videos. Verified execution, success, or preference evidence (G2) is separate. H-packs always leave task success unknown.",
+            "line_start": 96,
+            "line_end": 109,
+            "confidence": 0.98,
+            "rationale": "검사에 합격한 자료가 뜻하는 것"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "3.4.1 Training datasets",
+            "source": "huggingface_markdown",
+            "excerpt": "Mixture-H contains 982{,}430 training windows and 4{,}096 holdout windows from disjoint source episodes. To continue OpenWAM \\alpha training, we pair nine generated frames and scene text with absolute EEF targets from the source.",
+            "line_start": 110,
+            "line_end": 117,
+            "confidence": 0.98,
+            "rationale": "행동 조건부 로봇 영상 생성 및 학습 자료 실험 · 3.4.1 Training datasets"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 9,
+            "section_title": "3.4.1 Training datasets",
+            "source": "huggingface_markdown",
+            "excerpt": "A downstream learner can substitute the generated head-camera view while keeping the original wrist views, controller targets, and simulator-only normalization. Pairing does not verify the generated outcome.",
+            "line_start": 110,
+            "line_end": 117,
+            "confidence": 0.98,
+            "rationale": "행동 조건부 로봇 영상 생성 및 학습 자료 실험 · 3.4.1 Training datasets"
+          }
+        }
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "source": "paper:arxiv:2612.18985",
+      "target": "concept:projected-end-effector-conditioning",
+      "relation_type": "uses",
+      "reason": "손끝의 위치와 열림 정도를 시각적 조건으로 바꿀 때 명령과 관찰을 구분하는 출발점이다.",
+      "sources": [
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "3.2 Decoupled EEF conditioning and scene text",
+            "source": "huggingface_markdown",
+            "excerpt": "On the trajectory branch, we express each valid arm’s pose relative to frame 0 in its source coordinate frame:\n\n\\Delta p_{t}=p_{t}-p_{0},\\qquad\\Delta R_{t}=R_{0}^{\\top}R_{t},(3)\n\nand normalize pose changes within each em",
+            "line_start": 70,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "양팔을 한 화면 안에 표시하기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "3.2 Decoupled EEF conditioning and scene text",
+            "source": "huggingface_markdown",
+            "excerpt": "When neither arm has valid position and rotation, the action branch contributes zero and generation falls back to image and text. To localize the hands, we project valid tool tips with verified calibration and retain only projections inside the image with depth z>0.05 m. Each arm contributes three channels on the latent patch grid: a Gaussian heatmap (\\sigma{=}1.5 cells), normalized depth weighted by that heatmap, and aperture weighted by the same heatmap.\n\nSpatial residual conditioning. Frame-level modulation broadcasts an action across all image patches and cannot specify where it occurs.",
+            "line_start": 70,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "양팔을 한 화면 안에 표시하기"
+          }
+        },
+        {
+          "record": "paper:arxiv:2612.18985",
+          "field": "relations",
+          "value": "paper_evidence",
+          "reference": {
+            "section_order": 6,
+            "section_title": "3.2 Decoupled EEF conditioning and scene text",
+            "source": "huggingface_markdown",
+            "excerpt": "PE-v3 captions describe the robot, workspace, and target objects from the initial frame alone. They omit arm motion and gripper timing so that the EEF trajectory specifies motion. We exclude candidates without a matching caption.",
+            "line_start": 70,
+            "line_end": 91,
+            "confidence": 0.98,
+            "rationale": "양팔을 한 화면 안에 표시하기"
           }
         }
       ],

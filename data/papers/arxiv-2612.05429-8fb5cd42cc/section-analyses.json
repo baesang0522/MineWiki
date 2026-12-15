@@ -1,0 +1,182 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 19,
+          "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+          "summary_ko": "아바타 학습은 시간 묶음 사이에 미래를 보지 못하게 하고 과거 입력의 깨끗한 정도를 바꾼다.",
+          "evidence": [
+            {
+              "section_order": 19,
+              "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+              "source": "huggingface_markdown",
+              "excerpt": "we replace bidirectional temporal attention with block-causal temporal attention. In _Hybrid Forcing_, we sample between Teacher Forcing (TF), which conditions on clean ground-truth history, and Diffusion Forcing (DF) [[36](https://arxiv.org/html/2612.05429#bib.bib18)], which adds noise to the ground-truth history at sampled noise levels.\n\nIn _Self-Replay Forcing_ (SRF; Figure [5](https://arxiv.org/html/2612.05429#S2.F5 \"Figure 5 ‣ Bidirectional Training.",
+              "line_start": 143,
+              "line_end": 156,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "과거를 보여 주는 방법"
+            }
+          ]
+        },
+        {
+          "section_order": 20,
+          "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+          "summary_ko": "아바타는 낮은 해상도의 압축 표현을 받은 뒤 별도 모델이 한 묶음을 한 번 통과시켜 높은 해상도의 표현으로 다듬는다.",
+          "evidence": [
+            {
+              "section_order": 20,
+              "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+              "source": "huggingface_markdown",
+              "excerpt": "FastVS 2 R-Avatar refines low-resolution (LR) video latents from the streaming backbone to high-resolution (HR) latents in a single bidirectional DiT pass per refinement chunk.",
+              "line_start": 157,
+              "line_end": 170,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "저해상도에서 세부를 보태는 시점"
+            },
+            {
+              "section_order": 20,
+              "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+              "source": "huggingface_markdown",
+              "excerpt": "During training, we feed the refiner its own generated references to match streaming inference.",
+              "line_start": 157,
+              "line_end": 170,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "저해상도에서 세부를 보태는 시점"
+            }
+          ]
+        },
+        {
+          "section_order": 29,
+          "section_title": "State and Scene Awareness.",
+          "summary_ko": "시각과 언어를 함께 읽는 모델은 현재 자세와 소품, 장면 설명을 이용해 요청을 구체화한다.",
+          "evidence": [
+            {
+              "section_order": 29,
+              "section_title": "State and Scene Awareness.",
+              "source": "huggingface_markdown",
+              "excerpt": "The VLM uses the character’s pose, the props the character holds, and the scene description supplied by the state machine to identify the objects involved in a request and the starting conditions for the action. In Figure [9](https://arxiv.org/html/2612.05429#S2.F9 \"Figure 9 ‣ 2.4 Agentic System ‣ 2 Vidu S3-Avatar ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\") (left), the character holds a bouquet in one hand. To carry out the request to wave, the VLM assigns the wave to the free hand so the character can continue holding the bouquet.",
+              "line_start": 211,
+              "line_end": 214,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "꽃다발을 쥔 손을 어떻게 피하는가"
+            }
+          ]
+        },
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "summary_ko": "편집기는 아바타의 영상 처리 구조를 가져오되 소리 조건을 빼고 입력 영상과 지시, 선택적인 참고 이미지를 받는다.",
+          "evidence": [
+            {
+              "section_order": 45,
+              "section_title": "Model Overview.",
+              "source": "huggingface_markdown",
+              "excerpt": "Vidu S3-Editing adapts the DiT backbone of Vidu S3-Avatar for streaming visual editing, omitting audio conditioning. The model takes an incoming source-video stream, an editing instruction, and optional visual references: the source video supplies the content and motion to preserve, while the instruction and visual references specify the intended edit.",
+              "line_start": 279,
+              "line_end": 288,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "편집의 시계는 원본이 정한다"
+            },
+            {
+              "section_order": 45,
+              "section_title": "Model Overview.",
+              "source": "huggingface_markdown",
+              "excerpt": "Frame alignment preserves the timing of the source motion while the model applies the requested visual changes.",
+              "line_start": 279,
+              "line_end": 288,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "편집의 시계는 원본이 정한다"
+            }
+          ]
+        },
+        {
+          "section_order": 48,
+          "section_title": "FastVS 2 R-Editing.",
+          "summary_ko": "편집 결과를 고해상도로 다듬을 때는 직전 구간의 마지막 출력 화면을 다시 부호화해 현재 구간의 참조로 삼는다.",
+          "evidence": [
+            {
+              "section_order": 48,
+              "section_title": "FastVS 2 R-Editing.",
+              "source": "huggingface_markdown",
+              "excerpt": "The editing refiner shares the learned latent upsampler and one-step DiT architecture of FastVS 2 R-Avatar, but uses video-only conditioning. Each step refines one new video latent frame at the target resolution before passing it to the streaming VAE decoder, which retains its temporal state across windows. When a preceding refinement window is available, the VAE encoder re-encodes its last refined RGB frame as the clean HR reference for the current window.",
+              "line_start": 305,
+              "line_end": 308,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "바로 전 화면을 다시 압축하는 까닭"
+            }
+          ]
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "summary_ko": "게임에서는 처음에 코드 작성 역할이 장면과 기본 규칙을 만들고 진행 중에는 여러 역할이 상태와 변경 사항을 관리한다.",
+          "evidence": [
+            {
+              "section_order": 59,
+              "section_title": "Agent-Based Game Generation.",
+              "source": "huggingface_markdown",
+              "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+              "line_start": 357,
+              "line_end": 366,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "세션을 다시 시작하지 않는 변경"
+            },
+            {
+              "section_order": 59,
+              "section_title": "Agent-Based Game Generation.",
+              "source": "huggingface_markdown",
+              "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+              "line_start": 357,
+              "line_end": 366,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "세션을 다시 시작하지 않는 변경"
+            }
+          ]
+        },
+        {
+          "section_order": 100,
+          "section_title": "Tie-Adjusted vs. Direct Preference Breakdown.",
+          "summary_ko": "화면을 비교한 사람이 차이를 고르지 못한 사례를 양쪽에 절반씩 주면 직접 이긴 비율과 다른 값이 나온다.",
+          "evidence": [
+            {
+              "section_order": 100,
+              "section_title": "Tie-Adjusted vs. Direct Preference Breakdown.",
+              "source": "huggingface_markdown",
+              "excerpt": "For example, in the Overall comparison with SolarRenderer, raters preferred Vidu S3-Game in 37 of the 89 rendering cases, recorded 27 ties, and preferred SolarRenderer in 25. These outcomes account for 41.6%, 30.3%, and 28.1% of the cases. Splitting the ties equally gives Vidu S3-Game a tie-adjusted rate of (37+27/2)/89\\approx 0.5674.",
+              "line_start": 725,
+              "line_end": 752,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "비겼다는 표를 읽는 법"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

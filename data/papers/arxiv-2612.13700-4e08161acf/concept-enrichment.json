@@ -1,0 +1,125 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.13700",
+  "analysis_sha256": "3b9b7d184d33a0ee3d9db6dea0750b5834ee63c39ae719ffc2ab56eb8cc57ef6",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Block-causal video streaming",
+      "aliases": [],
+      "tags": [],
+      "content": {
+        "overview_ko": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
+        "why_needed_ko": "입력이 끝나기 전에 출력을 계속 내야 한다.",
+        "core_idea_ko": "완성한 과거의 문맥을 다음 묶음에 전달한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 입력을 받아 이전 문맥과 함께 처리하고 결과를 다음 시점에 넘긴다.",
+        "example_ko": "한 동작을 여러 구간에 걸쳐 그린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "묶음이 커지면 대기 시간이 늘 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Chunk-wise causal generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "For streaming, we partition the latent sequence into chunks of two latent frames and generate them in order. Let z_{j} be the j-th chunk of the edited video, z_{j}^{\\sigma} its noisy version, and s_{j} the corresponding source chunk.",
+          "line_start": 80,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Chunk-wise causal generation."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first stage changes only the attention structure. We initialize from the bidirectional model, restrict attention to Eq.([1](https://arxiv.org/html/2612.13700#S3.E1 \"In Chunk-wise causal generation.",
+          "line_start": 177,
+          "line_end": 184,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "볼 수 있는 시간의 범위부터 줄인다"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "과거는 캐시에 남기고 새 묶음을 차례로 생성하는 제약을 이해해야 미래 정보를 언제 쓸 수 있는지 구분할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Event-guided local future credit",
+      "aliases": [
+        "사건 중심 국소 보상 할당"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "사건 주변에서 같은 이력을 공유하는 후보를 나누고 뒤에 드러나는 결과를 앞의 선택에 반영한다.",
+        "why_needed_ko": "짧은 접촉의 결과가 다음 구간에서야 보일 수 있다.",
+        "core_idea_ko": "판단 구간은 넓히고 수정할 지점은 좁힌다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "사건을 골라 후보를 나누고 다음 묶음과 함께 평가해 첫 묶음만 갱신한다.",
+        "example_ko": "손을 움직인 뒤 끈이 팽팽해졌는지 살핀다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "더 늦게 나타나는 효과는 짧은 관찰에서 빠질 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "source": "huggingface_markdown",
+          "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+          "line_start": 221,
+          "line_end": 228,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "가장 어려운 순간부터 후보를 나누기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+          "line_start": 229,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+          "line_start": 229,
+          "line_end": 236,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "옷이 늦게 반응할 때 뒤의 관찰을 앞선 생성 선택에 연결하는 이유를 설명한다.",
+      "prerequisites": [
+        "Block-causal video streaming"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

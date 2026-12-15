@@ -1,0 +1,113 @@
+{
+  "reference_week": "2026-W50",
+  "window_start": "2026-11-16",
+  "window_end": "2026-12-13",
+  "window_weeks": [
+    "2026-W47",
+    "2026-W48",
+    "2026-W49",
+    "2026-W50"
+  ],
+  "papers": [
+    {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "source_url": "https://arxiv.org/abs/2612.15631",
+      "doi": null,
+      "arxiv_id": "2612.15631",
+      "stable_id": "arxiv:2612.15631",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-09",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "source_url": "https://arxiv.org/abs/2612.05429",
+      "doi": null,
+      "arxiv_id": "2612.05429",
+      "stable_id": "arxiv:2612.05429",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-03",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Nanolize Code with Agents",
+      "source_url": "https://arxiv.org/abs/2612.10354",
+      "doi": null,
+      "arxiv_id": "2612.10354",
+      "stable_id": "arxiv:2612.10354",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-07",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "source_url": "https://arxiv.org/abs/2612.13700",
+      "doi": null,
+      "arxiv_id": "2612.13700",
+      "stable_id": "arxiv:2612.13700",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-08",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+      "source_url": "https://arxiv.org/abs/2612.03411",
+      "doi": null,
+      "arxiv_id": "2612.03411",
+      "stable_id": "arxiv:2612.03411",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-02",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "source_url": "https://arxiv.org/abs/2612.18985",
+      "doi": null,
+      "arxiv_id": "2612.18985",
+      "stable_id": "arxiv:2612.18985",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-11",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "source_url": "https://arxiv.org/abs/2612.17346",
+      "doi": null,
+      "arxiv_id": "2612.17346",
+      "stable_id": "arxiv:2612.17346",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-10",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

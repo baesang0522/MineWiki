@@ -1,0 +1,4 @@
+up to 32K tokens
+SPECTER3-late: up to 8,192 tokens
+the query is prefixed with a short natural-language task instruction
+one stored embedding per paper

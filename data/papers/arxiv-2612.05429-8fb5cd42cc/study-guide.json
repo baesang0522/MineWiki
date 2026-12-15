@@ -1,0 +1,756 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2612.05429",
+  "paper_type": "system",
+  "intended_audience": "영상 생성 속도와 상호작용 품질을 함께 평가하려는 독자",
+  "assumed_prerequisites": [
+    "잠재 표현",
+    "전문가 혼합"
+  ],
+  "quick_read": {
+    "title": "무엇을 계속 기억해야 하나",
+    "body_ko": "아바타에게 꽃을 든 채 손을 흔들게 할 때와 사용자가 움직이는 대로 게임 속 거리를 그릴 때는 보존해야 할 정보가 다르다. 아바타는 말과 지시, 참고 이미지에 반응한다. 편집기는 들어오는 영상의 동작을 유지하며 외관을 바꾼다. 게임에서는 에이전트가 코드를 고치고 엔진이 그린 간략한 화면에 생성기가 질감을 입힌다. 저자들은 전문가 혼합 구조를 쓰는 세 모델이 소비자용 그래픽 장치에서 고해상도 영상을 실시간으로 내보내고 양쪽 눈에 맞춘 화면도 지원한다고 설명한다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs. Vidu S3-Avatar generates character videos from speech, text instructions, and visual references. Users can ask characters to move, handle objects, or change clothes and backgrounds during a stream. Vidu S3-Editing edits incoming video streams, covering clothing changes, style transfer, background replacement, subject replacement, local editing, and visual effects. Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style.",
+        "line_start": 12,
+        "line_end": 20,
+        "confidence": 0.98,
+        "rationale": "실시간 영상 생성 시스템 보고서 · Abstract"
+      },
+      {
+        "section_order": 102,
+        "section_title": "7 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Vidu S3 lets users steer an ongoing video stream through character interaction, live editing, and gameplay. S3-Avatar responds to speech, text instructions, and updated visual references. S3-Editing applies instructions to incoming video and aligns each output frame with its source frame to preserve motion and timing. In S3-Game, agents write and update the code that governs play, the game engine renders low-fidelity RGB frames, and a streaming neural renderer gives those frames the chosen visual style. All three systems stream 1080p video in real time on consumer GPUs. They also support synchronized left- and right-eye views. On S3-Bench, Vidu S3 achieved the highest overall scores on all seven avatar tasks and on video editing. On the selected game-rendering and world-model generation subsets, human evaluators gave S3-Game higher overall preference scores than every baseline in the pairwise comparisons.",
+        "line_start": 765,
+        "line_end": 768,
+        "confidence": 0.98,
+        "rationale": "실시간 영상 생성 시스템 보고서 · 7 Conclusion"
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "처리량이 충분해도 반응이 늦는 경우",
+      "body_ko": "영상 한 묶음이 완성된 뒤에야 첫 화면을 보여 주는 재생기를 생각해 보자. 계산 장치가 일을 시작하기 전에 입력이 쌓이는 시간이 있고 계산이 끝난 뒤에도 화면으로 전송하고 표시할 시간이 필요하다. 긴 구간의 총 화면 수를 총 작업 시간으로 나눈 값은 공급 속도를 알려 준다. 반면 사용자가 지금 자세를 바꾼 순간부터 그 변화가 화면에 나타날 때까지 재면 대기 시간이 모두 들어간다. 묶음을 키우면 준비 비용을 나눠 낼 수 있어 공급 속도는 높아지지만 먼저 들어온 화면은 더 기다릴 수 있다. 따라서 실시간이라는 표현을 볼 때는 입력을 어떤 크기로 묶었는지, 첫 출력 전에 무엇을 미리 계산했는지, 측정이 어느 장치에서 끝났는지를 찾아야 한다. 평균 속도가 같아도 가끔 길게 끊기는 서비스와 일정하게 늦는 서비스의 체감은 달라진다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "과거를 이어 붙이는 두 가지 연습",
+      "body_ko": "다음 장면을 그리는 학생에게 직전까지의 모범 답안을 보여 주며 연습시킬 수 있다. 처음부터 좋은 맥락을 보니 한 장면의 정답을 배우기 쉽다. 실제 시연에서는 방금 자신이 그린 그림을 받아 다음 그림을 그려야 한다. 처음에 소매가 조금 짧아지면 다음 그림에서는 그 길이가 기준이 되고 차이가 더 커질 수 있다. 자기 출력을 다시 입력하는 연습은 이런 어긋남을 직접 만나게 한다. 다만 처음부터 크게 잘못 그린 그림만 보게 되면 무엇을 배워야 할지도 불분명해진다. 그래서 학습 과정에서 어떤 시점에 참고 답안을 쓰고 언제 자신의 결과로 바꾸는지 살펴볼 가치가 있다. 한 묶음 안에서 뒤쪽 화면까지 함께 볼 수 있는지와 다음 묶음을 미리 참조할 수 있는지도 서로 다른 조건이다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "이전 요청이 아직 끝나지 않았을 때",
+      "body_ko": "방송 중 사용자가 먼저 무대를 낮에서 밤으로 바꿔 달라고 하고 곧이어 배우의 셔츠를 흰색으로 바꿔 달라고 했다고 하자. 최신 요청 한 줄만 보관하면 셔츠를 바꾸면서 배경이 낮으로 돌아갈 수 있다. 그렇다고 지난 명령을 언제나 모두 적용하면 사용자가 다시 아침으로 바꿔 달라고 했을 때 밤과 아침이 충돌한다. 이 예에서는 배경의 시간대와 의상의 색을 따로 기록하고 새 요청이 어느 항목을 덮어쓰는지 표시하면 된다. 다음 화면을 볼 때는 새 변경이 들어갔는지, 계속 유지돼야 할 상태가 사라지지 않았는지, 취소된 조건이 되살아나지 않았는지를 살핀다. 이렇게 구분하면 긴 편집 도중 생긴 오류를 마지막 요청의 실패로만 기록하지 않고 어느 명령 사이에서 기억이 끊겼는지 찾을 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "같은 장면을 그리는 두 화면",
+      "body_ko": "양쪽 눈은 물체를 조금씩 다른 각도에서 본다. 손에 든 컵처럼 가까운 물체는 먼 벽보다 두 화면에서 위치가 더 많이 어긋난다. 이 작은 차이가 깊이를 느끼게 한다. 두 장의 그림을 픽셀 단위로 똑같게 만들면 이런 깊이 단서가 사라진다. 반대로 한쪽에서 의상의 색을 바꾸고 다른 쪽에서 그대로 두면 같은 물체로 보기 어렵다. 두 화면의 시간도 중요하다. 빠르게 움직이는 손의 위치가 서로 다를 때 그 차이가 두 눈 사이 거리 때문인지, 한쪽 화면이 늦게 갱신됐기 때문인지 따져야 한다. 입체 영상 시연을 평가한다면 한쪽 눈으로 볼 때의 화질과 양쪽에서 보이는 동작의 일치 여부를 나눠 살피는 것이 좋다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "지시가 도착하기 전에 벌어진 일",
+      "body_ko": "진행 중인 방송에서 새 지시는 이미 만들어진 상황에 더해진다. 인물이 물건을 들고 있다면 어느 손을 쓸 수 있는지부터 알아야 한다. 편집 도중 배경을 바꾸더라도 원래의 동작 시각을 지켜야 하며 게임에서는 앞서 바꾼 규칙이 남아야 한다. 이전 화면을 기억하는 것만으로 이 조건들을 모두 표현하기는 어렵다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 29,
+          "section_title": "State and Scene Awareness.",
+          "source": "huggingface_markdown",
+          "excerpt": "The VLM uses the character’s pose, the props the character holds, and the scene description supplied by the state machine to identify the objects involved in a request and the starting conditions for the action. In Figure [9](https://arxiv.org/html/2612.05429#S2.F9 \"Figure 9 ‣ 2.4 Agentic System ‣ 2 Vidu S3-Avatar ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\") (left), the character holds a bouquet in one hand. To carry out the request to wave, the VLM assigns the wave to the free hand so the character can continue holding the bouquet.",
+          "line_start": 211,
+          "line_end": 214,
+          "confidence": 0.98,
+          "rationale": "꽃다발을 쥔 손을 어떻게 피하는가"
+        },
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Vidu S3-Editing adapts the DiT backbone of Vidu S3-Avatar for streaming visual editing, omitting audio conditioning. The model takes an incoming source-video stream, an editing instruction, and optional visual references: the source video supplies the content and motion to preserve, while the instruction and visual references specify the intended edit.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        },
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Frame alignment preserves the timing of the source motion while the model applies the requested visual changes.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "완성된 영상을 보던 모델을 바꾸기",
+      "body_ko": "앞뒤 장면을 함께 읽는 모델은 뒤의 동작을 보고 현재 자세를 조정할 수 있다. 실시간 입력에서는 다음 구간이 아직 도착하지 않았다. 저자들은 대상 영상에서 묶음 사이의 참조 방향을 제한한다. 과거의 정답을 그대로 보거나 잡음을 섞어 보는 학습을 조합해 이전 문맥의 품질이 달라지는 상황에 대비한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "we replace bidirectional temporal attention with block-causal temporal attention. In _Hybrid Forcing_, we sample between Teacher Forcing (TF), which conditions on clean ground-truth history, and Diffusion Forcing (DF) [[36](https://arxiv.org/html/2612.05429#bib.bib18)], which adds noise to the ground-truth history at sampled noise levels.\n\nIn _Self-Replay Forcing_ (SRF; Figure [5](https://arxiv.org/html/2612.05429#S2.F5 \"Figure 5 ‣ Bidirectional Training.",
+          "line_start": 143,
+          "line_end": 156,
+          "confidence": 0.98,
+          "rationale": "과거를 보여 주는 방법"
+        },
+        {
+          "section_order": 47,
+          "section_title": "Causal Streaming Training.",
+          "source": "huggingface_markdown",
+          "excerpt": "We initialize the streaming editor from the bidirectional model and apply block-causal temporal attention to the target stream.",
+          "line_start": 297,
+          "line_end": 304,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Causal Streaming Training."
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "상태를 관리하는 곳과 그리는 곳",
+      "body_ko": "화면을 생성하기 전에 무엇이 장면의 사실을 정하는지 작업마다 구분한다. 실시간 편집에서는 원본의 같은 시점이 자세를 정한다. 게임에서는 코드와 엔진이 다음 장면을 결정하고 참고 이미지는 표현 양식을 정한다. 이 구분을 두면 화면의 질감을 바꾸면서도 동작의 근거를 따로 유지할 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Vidu S3-Editing adapts the DiT backbone of Vidu S3-Avatar for streaming visual editing, omitting audio conditioning. The model takes an incoming source-video stream, an editing instruction, and optional visual references: the source video supplies the content and motion to preserve, while the instruction and visual references specify the intended edit.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        },
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Frame alignment preserves the timing of the source motion while the model applies the requested visual changes.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 61,
+          "section_title": "Streaming Game Rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+          "line_start": 373,
+          "line_end": 382,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "게임의 사실 정하기",
+      "body_ko": "코드 작성 에이전트가 설명을 바탕으로 조작할 장면과 규칙을 만든다. 실행 중에는 행동과 대화에 따라 상태가 바뀐다. 규칙을 고치더라도 세션의 이전 기록을 이어받아야 다음 행동의 결과가 앞선 사건과 연결된다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "공간과 화풍 나누기",
+      "body_ko": "엔진이 단순하게 그린 영상에서 배치와 인물 동작, 카메라가 지나가는 경로를 가져온다. 별도 그림은 다른 장면을 담고 있어도 원하는 화풍을 알려 줄 수 있다. 두 자료가 다를 때 무엇을 보존해야 하는지 입력의 역할로 분리하는 단계다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 61,
+          "section_title": "Streaming Game Rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+          "line_start": 373,
+          "line_end": 382,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "연속된 장면 그리기",
+      "body_ko": "렌더러는 단순한 영상과 참고 이미지, 아직 잡음이 남은 목표 표현을 함께 처리한다. 앞 구간의 문맥을 이어받으며 정해진 동작에 외양을 입힌다. 이 경로에서는 화면의 사실성이 높아져도 게임 규칙이 자동으로 고쳐지지 않으므로 두 결과를 따로 살펴야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 61,
+          "section_title": "Streaming Game Rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+          "line_start": 373,
+          "line_end": 382,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+        },
+        {
+          "section_order": 102,
+          "section_title": "7 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Vidu S3 lets users steer an ongoing video stream through character interaction, live editing, and gameplay. S3-Avatar responds to speech, text instructions, and updated visual references. S3-Editing applies instructions to incoming video and aligns each output frame with its source frame to preserve motion and timing. In S3-Game, agents write and update the code that governs play, the game engine renders low-fidelity RGB frames, and a streaming neural renderer gives those frames the chosen visual style. All three systems stream 1080p video in real time on consumer GPUs. They also support synchronized left- and right-eye views. On S3-Bench, Vidu S3 achieved the highest overall scores on all seven avatar tasks and on video editing. On the selected game-rendering and world-model generation subsets, human evaluators gave S3-Game higher overall preference scores than every baseline in the pairwise comparisons.",
+          "line_start": 765,
+          "line_end": 768,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · 7 Conclusion"
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "s0",
+      "label_ko": "게임의 사실 정하기",
+      "description_ko": "코드 작성 에이전트가 설명을 바탕으로 조작할 장면과 규칙을 만든다."
+    },
+    {
+      "node_id": "s1",
+      "label_ko": "공간과 화풍 나누기",
+      "description_ko": "엔진이 단순하게 그린 영상에서 배치와 인물 동작, 카메라가 지나가는 경로를 가져온다."
+    },
+    {
+      "node_id": "s2",
+      "label_ko": "연속된 장면 그리기",
+      "description_ko": "렌더러는 단순한 영상과 참고 이미지, 아직 잡음이 남은 목표 표현을 함께 처리한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "s0",
+      "target_id": "s1",
+      "label_ko": "엔진 화면 전달"
+    },
+    {
+      "source_id": "s1",
+      "target_id": "s2",
+      "label_ko": "동작에 화풍 적용"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "서로 다른 평가의 질문",
+      "body_ko": "자체 편집 평가에서는 원본과 출력의 시간이 겹치는 구간을 대상으로 요청 수행과 참고 자료 일치, 원본 보존, 시간 안정성, 화질을 자동 채점한다. 게임 비교는 짧은 영상 쌍을 사람이 보고 선호를 고르는 방식이다. 전자의 종합점수와 후자의 선택 비율은 단위와 판단 주체가 모두 다르다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 72,
+          "section_title": "S3-Bench-Editing.",
+          "source": "huggingface_markdown",
+          "excerpt": "S3-Bench-Editing is a 229-case benchmark for reference-guided and instruction-guided streaming video editing across six core capabilities: clothing changes, style transfer, background replacement, subject replacement, local editing (addition, removal, and modification), and visual effects, spanning eight fine-grained tags with 169 multi-tag cases (73.8%).",
+          "line_start": 427,
+          "line_end": 430,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · S3-Bench-Editing."
+        },
+        {
+          "section_order": 80,
+          "section_title": "S3-Bench-Editing Evaluation Protocol.",
+          "source": "huggingface_markdown",
+          "excerpt": "S3-Bench-Editing is scored with gemini-4-argon over the temporal intersection of the source and output videos across five 1–5 dimensions (Table [3](https://arxiv.org/html/2612.05429#S6.T3 \"Table 3 ‣ In-House Video Editing Evaluation. ‣ 6.3 Streaming Video Editing ‣ 6 Experiments ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\")): edit fulfillment (E), reference adherence (R), source preservation (P), temporal stability (T), and visual quality (Q).",
+          "line_start": 457,
+          "line_end": 460,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · S3-Bench-Editing Evaluation Protocol."
+        },
+        {
+          "section_order": 97,
+          "section_title": "6.4 Code-Driven Gaming",
+          "source": "huggingface_markdown",
+          "excerpt": "Our evaluation in this section focuses on rendered gameplay clips in the 5 s rendering track and the 10 s world-model track. The reported comparisons assess perceived video quality, motion quality, consistency, and human preference in these clips; they do not test runtime code updates, interaction-rule correctness, or the persistence of executable state across scenes.",
+          "line_start": 705,
+          "line_end": 714,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · 6.4 Code-Driven Gaming"
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "자체 편집 종합점수",
+      "reported_value": "3.53",
+      "condition_ko": "전체 편집 사례에서 비교한 상대 중 엑스맥스의 점수는 3.13이다. 해당하지 않는 항목은 빼고 가중치를 다시 맞춘다.",
+      "meaning_ko": "자동 평가의 여러 기준을 합친 결과다. 사람이 느끼는 반응 속도나 특정 의상 무늬의 보존율로 읽을 수 없다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 91,
+          "section_title": "In-House Video Editing Evaluation.",
+          "source": "huggingface_markdown",
+          "excerpt": "On S3-Bench-Editing (Table [3](https://arxiv.org/html/2612.05429#S6.T3 \"Table 3 ‣ In-House Video Editing Evaluation. ‣ 6.3 Streaming Video Editing ‣ 6 Experiments ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\")), Vidu S3-Editing achieves the highest Overall score among all compared models on both the full 229-case benchmark (3.53 vs. 3.13 for XMAX X2.1, 2.25 for SANA-Streaming, and 2.24 for EdenLive) and the short-video subset (3.50 vs.",
+          "line_start": 597,
+          "line_end": 626,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · In-House Video Editing Evaluation."
+        },
+        {
+          "section_order": 80,
+          "section_title": "S3-Bench-Editing Evaluation Protocol.",
+          "source": "huggingface_markdown",
+          "excerpt": "S3-Bench-Editing is scored with gemini-4-argon over the temporal intersection of the source and output videos across five 1–5 dimensions (Table [3](https://arxiv.org/html/2612.05429#S6.T3 \"Table 3 ‣ In-House Video Editing Evaluation. ‣ 6.3 Streaming Video Editing ‣ 6 Experiments ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\")): edit fulfillment (E), reference adherence (R), source preservation (P), temporal stability (T), and visual quality (Q).",
+          "line_start": 457,
+          "line_end": 460,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · S3-Bench-Editing Evaluation Protocol."
+        }
+      ]
+    },
+    {
+      "label": "렌더링 선호",
+      "reported_value": "0.5674",
+      "condition_ko": "솔라렌더러와 비교한 89건에서 직접 승리 37건, 무승부 27건, 상대 승리 25건이다.",
+      "meaning_ko": "직접 이긴 비율은 41.6%다. 비긴 경우를 나눠 얻은 수치와 함께 보면 우위의 크기와 불분명한 경우를 동시에 알 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 100,
+          "section_title": "Tie-Adjusted vs. Direct Preference Breakdown.",
+          "source": "huggingface_markdown",
+          "excerpt": "For example, in the Overall comparison with SolarRenderer, raters preferred Vidu S3-Game in 37 of the 89 rendering cases, recorded 27 ties, and preferred SolarRenderer in 25. These outcomes account for 41.6%, 30.3%, and 28.1% of the cases. Splitting the ties equally gives Vidu S3-Game a tie-adjusted rate of (37+27/2)/89\\approx 0.5674.",
+          "line_start": 725,
+          "line_end": 752,
+          "confidence": 0.98,
+          "rationale": "비겼다는 표를 읽는 법"
+        },
+        {
+          "section_order": 99,
+          "section_title": "Code-Driven Gaming: Rendering Track.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the score-selected 89-case, 5 s rendering subset (Table [6](https://arxiv.org/html/2612.05429#S6.T6 \"Table 6 ‣ 6.4 Code-Driven Gaming ‣ 6 Experiments ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\"); Figure [42](https://arxiv.org/html/2612.05429#S6.F42 \"Figure 42 ‣ Code-Driven Gaming: World-Model Track.",
+          "line_start": 721,
+          "line_end": 724,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Code-Driven Gaming: Rendering Track."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "게임을 바꾸는 지점",
+      "prior_approach_ko": "기존 게임은 시작 전에 이야기 분기와 동작 규칙을 정해 두는 경우가 많다. 그래픽을 교체해도 규칙은 그대로일 수 있다.",
+      "proposed_approach_ko": "게임 도중에 코드와 상태를 갱신하는 역할을 두고 화면의 시각적 변환은 별도 단계에 맡긴다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 61,
+          "section_title": "Streaming Game Rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+          "line_start": 373,
+          "line_end": 382,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자들이 확인한 성과",
+    "body_ko": "저자들은 자체 평가에서 아바타의 모든 과제와 영상 편집의 종합점수가 비교군 중 가장 높았으며 선별한 두 종류의 게임 영상에서도 종합 선호가 앞섰다고 보고한다. 여러 형태의 조작을 진행 중인 영상으로 표현할 수 있다는 점을 공통 성과로 든다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 102,
+        "section_title": "7 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Vidu S3 lets users steer an ongoing video stream through character interaction, live editing, and gameplay. S3-Avatar responds to speech, text instructions, and updated visual references. S3-Editing applies instructions to incoming video and aligns each output frame with its source frame to preserve motion and timing. In S3-Game, agents write and update the code that governs play, the game engine renders low-fidelity RGB frames, and a streaming neural renderer gives those frames the chosen visual style. All three systems stream 1080p video in real time on consumer GPUs. They also support synchronized left- and right-eye views. On S3-Bench, Vidu S3 achieved the highest overall scores on all seven avatar tasks and on video editing. On the selected game-rendering and world-model generation subsets, human evaluators gave S3-Game higher overall preference scores than every baseline in the pairwise comparisons.",
+        "line_start": 765,
+        "line_end": 768,
+        "confidence": 0.98,
+        "rationale": "실시간 영상 생성 시스템 보고서 · 7 Conclusion"
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "장시간 상호작용을 검사하려면",
+    "body_ko": "게임 규칙을 바꾼 직후 화면을 저장하고 다른 장면을 거쳐 돌아온 뒤 같은 행동을 다시 넣어 보는 검사가 필요해 보인다. 이때 실행 기록과 화면을 함께 남기면 규칙 자체가 사라진 경우와 규칙은 유지됐지만 잘못 그린 경우를 가를 수 있다. 이는 보고된 선호 비교를 보완할 후속 평가 제안이다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 59,
+        "section_title": "Agent-Based Game Generation.",
+        "source": "huggingface_markdown",
+        "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+        "line_start": 357,
+        "line_end": 366,
+        "confidence": 0.98,
+        "rationale": "세션을 다시 시작하지 않는 변경"
+      },
+      {
+        "section_order": 59,
+        "section_title": "Agent-Based Game Generation.",
+        "source": "huggingface_markdown",
+        "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+        "line_start": 357,
+        "line_end": 366,
+        "confidence": 0.98,
+        "rationale": "세션을 다시 시작하지 않는 변경"
+      },
+      {
+        "section_order": 97,
+        "section_title": "6.4 Code-Driven Gaming",
+        "source": "huggingface_markdown",
+        "excerpt": "Our evaluation in this section focuses on rendered gameplay clips in the 5 s rendering track and the 10 s world-model track. The reported comparisons assess perceived video quality, motion quality, consistency, and human preference in these clips; they do not test runtime code updates, interaction-rule correctness, or the persistence of executable state across scenes.",
+        "line_start": 705,
+        "line_end": 714,
+        "confidence": 0.98,
+        "rationale": "실시간 영상 생성 시스템 보고서 · 6.4 Code-Driven Gaming"
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "짧은 클립의 한계",
+      "body_ko": "게임의 렌더링 비교는 점수로 선별한 짧은 구간을 다룬다. 저자들도 실행 중 코드 변경과 상호작용 규칙의 정확성, 장면이 바뀐 뒤 상태가 유지되는지는 이 비교에서 검사하지 않았다고 밝힌다. 따라서 임의의 긴 세션에서도 같은 선호와 동작을 얻는다고 확대하기 어렵다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 97,
+          "section_title": "6.4 Code-Driven Gaming",
+          "source": "huggingface_markdown",
+          "excerpt": "Our evaluation in this section focuses on rendered gameplay clips in the 5 s rendering track and the 10 s world-model track. The reported comparisons assess perceived video quality, motion quality, consistency, and human preference in these clips; they do not test runtime code updates, interaction-rule correctness, or the persistence of executable state across scenes.",
+          "line_start": 705,
+          "line_end": 714,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · 6.4 Code-Driven Gaming"
+        },
+        {
+          "section_order": 99,
+          "section_title": "Code-Driven Gaming: Rendering Track.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the score-selected 89-case, 5 s rendering subset (Table [6](https://arxiv.org/html/2612.05429#S6.T6 \"Table 6 ‣ 6.4 Code-Driven Gaming ‣ 6 Experiments ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\"); Figure [42](https://arxiv.org/html/2612.05429#S6.F42 \"Figure 42 ‣ Code-Driven Gaming: World-Model Track.",
+          "line_start": 721,
+          "line_end": 724,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Code-Driven Gaming: Rendering Track."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "과거를 보여 주는 방법",
+      "body_ko": "아바타 학습은 시간 묶음 사이에 미래를 보지 못하게 하고 과거 입력의 깨끗한 정도를 바꾼다. 정답 이력을 그대로 주면 자세와 동작을 잇는 기준이 명확해진다. 반면 일부 잡음을 넣으면 이전 정보가 완벽하지 않아도 다음 장면을 만들도록 연습할 수 있다. 여기서 주의할 점은 잡음이 섞인 정답과 모델이 실제로 잘못 만든 손 모양은 분포가 다를 수 있다는 것이다. 어떤 이력으로 연습했는지가 긴 방송에서 중요해진다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "we replace bidirectional temporal attention with block-causal temporal attention. In _Hybrid Forcing_, we sample between Teacher Forcing (TF), which conditions on clean ground-truth history, and Diffusion Forcing (DF) [[36](https://arxiv.org/html/2612.05429#bib.bib18)], which adds noise to the ground-truth history at sampled noise levels.\n\nIn _Self-Replay Forcing_ (SRF; Figure [5](https://arxiv.org/html/2612.05429#S2.F5 \"Figure 5 ‣ Bidirectional Training.",
+          "line_start": 143,
+          "line_end": 156,
+          "confidence": 0.98,
+          "rationale": "과거를 보여 주는 방법"
+        }
+      ],
+      "section_order": 19,
+      "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+      "display_title_ko": "과거를 보여 주는 방법"
+    },
+    {
+      "title": "저해상도에서 세부를 보태는 시점",
+      "body_ko": "아바타는 낮은 해상도의 압축 표현을 받은 뒤 별도 모델이 한 묶음을 한 번 통과시켜 높은 해상도의 표현으로 다듬는다. 이 단계에서 묶음 안의 앞뒤를 함께 보는 것은 앞으로 들어올 모든 방송을 미리 본다는 뜻이 아니다. 이미 확보한 짧은 구간을 함께 처리하는 것이다. 훈련 중에도 다듬는 모델이 만든 참조를 다시 쓰면 실제 출력에서 생기는 작은 흔들림이 다음 구간으로 넘어가는 상황을 경험할 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+          "source": "huggingface_markdown",
+          "excerpt": "FastVS 2 R-Avatar refines low-resolution (LR) video latents from the streaming backbone to high-resolution (HR) latents in a single bidirectional DiT pass per refinement chunk.",
+          "line_start": 157,
+          "line_end": 170,
+          "confidence": 0.98,
+          "rationale": "저해상도에서 세부를 보태는 시점"
+        },
+        {
+          "section_order": 20,
+          "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+          "source": "huggingface_markdown",
+          "excerpt": "During training, we feed the refiner its own generated references to match streaming inference.",
+          "line_start": 157,
+          "line_end": 170,
+          "confidence": 0.98,
+          "rationale": "저해상도에서 세부를 보태는 시점"
+        }
+      ],
+      "section_order": 20,
+      "section_title": "FastVS 2 R-Avatar: One-Step Video Streaming Super-Resolution.",
+      "display_title_ko": "저해상도에서 세부를 보태는 시점"
+    },
+    {
+      "title": "꽃다발을 쥔 손을 어떻게 피하는가",
+      "body_ko": "시각과 언어를 함께 읽는 모델은 현재 자세와 소품, 장면 설명을 이용해 요청을 구체화한다. 꽃다발을 한 손에 들고 있을 때 손을 흔들라는 말만 들어오면 어느 쪽 손을 써야 할지 문장에는 적혀 있지 않다. 현재 상태에서 빈손을 찾아 동작을 맡기면 원래 물건을 계속 들 수 있다. 이는 손의 세부 묘사를 선명하게 만드는 문제와 별개로 동작을 정하는 단계에서 이미 보존 조건을 반영하는 사례다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 29,
+          "section_title": "State and Scene Awareness.",
+          "source": "huggingface_markdown",
+          "excerpt": "The VLM uses the character’s pose, the props the character holds, and the scene description supplied by the state machine to identify the objects involved in a request and the starting conditions for the action. In Figure [9](https://arxiv.org/html/2612.05429#S2.F9 \"Figure 9 ‣ 2.4 Agentic System ‣ 2 Vidu S3-Avatar ‣ Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming\") (left), the character holds a bouquet in one hand. To carry out the request to wave, the VLM assigns the wave to the free hand so the character can continue holding the bouquet.",
+          "line_start": 211,
+          "line_end": 214,
+          "confidence": 0.98,
+          "rationale": "꽃다발을 쥔 손을 어떻게 피하는가"
+        }
+      ],
+      "section_order": 29,
+      "section_title": "State and Scene Awareness.",
+      "display_title_ko": "꽃다발을 쥔 손을 어떻게 피하는가"
+    },
+    {
+      "title": "편집의 시계는 원본이 정한다",
+      "body_ko": "편집기는 아바타의 영상 처리 구조를 가져오되 소리 조건을 빼고 입력 영상과 지시, 선택적인 참고 이미지를 받는다. 팔을 올리는 사람이 있다면 그 시점을 원본에서 얻고 새 옷의 무늬는 참고 자료에서 얻는다. 같은 프레임끼리 대응시키면 참고 이미지 속 다른 자세를 그대로 따라가는 현상을 줄일 단서가 생긴다. 출력에서 옷은 바뀌었지만 손을 드는 때가 늦어졌다면 외양과 시간 중 후자가 실패한 것이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Vidu S3-Editing adapts the DiT backbone of Vidu S3-Avatar for streaming visual editing, omitting audio conditioning. The model takes an incoming source-video stream, an editing instruction, and optional visual references: the source video supplies the content and motion to preserve, while the instruction and visual references specify the intended edit.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        },
+        {
+          "section_order": 45,
+          "section_title": "Model Overview.",
+          "source": "huggingface_markdown",
+          "excerpt": "Frame alignment preserves the timing of the source motion while the model applies the requested visual changes.",
+          "line_start": 279,
+          "line_end": 288,
+          "confidence": 0.98,
+          "rationale": "편집의 시계는 원본이 정한다"
+        }
+      ],
+      "section_order": 45,
+      "section_title": "Model Overview.",
+      "display_title_ko": "편집의 시계는 원본이 정한다"
+    },
+    {
+      "title": "바로 전 화면을 다시 압축하는 까닭",
+      "body_ko": "편집 결과를 고해상도로 다듬을 때는 직전 구간의 마지막 출력 화면을 다시 부호화해 현재 구간의 참조로 삼는다. 앞에서 실제로 시청자에게 보인 무늬를 다음 구간의 시작점에 전할 수 있다. 동시에 압축 표현을 화면으로 푸는 장치도 시간 상태를 유지한다. 하나는 앞 장면이 어떻게 생겼는지 전달하고 다른 하나는 연속해서 복원하는 과정의 기억을 맡는다. 두 역할을 구별하면 경계에서 생긴 깜빡임을 추적하기 쉽다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 48,
+          "section_title": "FastVS 2 R-Editing.",
+          "source": "huggingface_markdown",
+          "excerpt": "The editing refiner shares the learned latent upsampler and one-step DiT architecture of FastVS 2 R-Avatar, but uses video-only conditioning. Each step refines one new video latent frame at the target resolution before passing it to the streaming VAE decoder, which retains its temporal state across windows. When a preceding refinement window is available, the VAE encoder re-encodes its last refined RGB frame as the clean HR reference for the current window.",
+          "line_start": 305,
+          "line_end": 308,
+          "confidence": 0.98,
+          "rationale": "바로 전 화면을 다시 압축하는 까닭"
+        }
+      ],
+      "section_order": 48,
+      "section_title": "FastVS 2 R-Editing.",
+      "display_title_ko": "바로 전 화면을 다시 압축하는 까닭"
+    },
+    {
+      "title": "세션을 다시 시작하지 않는 변경",
+      "body_ko": "게임에서는 처음에 코드 작성 역할이 장면과 기본 규칙을 만들고 진행 중에는 여러 역할이 상태와 변경 사항을 관리한다. 플레이어 행동과 대화, 상태 변화를 기록해 다음 수정에 쓸 수 있게 한다. 같은 장소로 돌아왔을 때 앞에서 바뀐 조건이 여전히 적용되려면 새 그림을 그리는 것 외에 규칙의 새 버전도 유지돼야 한다. 따라서 게임의 기억을 검사할 때는 화면뿐 아니라 어떤 동작이 실제로 허용됐는지 봐야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        }
+      ],
+      "section_order": 59,
+      "section_title": "Agent-Based Game Generation.",
+      "display_title_ko": "세션을 다시 시작하지 않는 변경"
+    },
+    {
+      "title": "비겼다는 표를 읽는 법",
+      "body_ko": "화면을 비교한 사람이 차이를 고르지 못한 사례를 양쪽에 절반씩 주면 직접 이긴 비율과 다른 값이 나온다. 원문 예에서 직접 선택은 절반에 못 미쳐도 반대편의 직접 선택보다 많아 무승부를 나누면 절반을 넘는다. 이 값은 누가 상대적으로 앞섰는지 요약하기 좋다. 다만 사용자가 실제로 차이를 느껴 한쪽을 골랐는지 궁금하다면 반드시 무승부의 비중과 원래 승수를 함께 봐야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 100,
+          "section_title": "Tie-Adjusted vs. Direct Preference Breakdown.",
+          "source": "huggingface_markdown",
+          "excerpt": "For example, in the Overall comparison with SolarRenderer, raters preferred Vidu S3-Game in 37 of the 89 rendering cases, recorded 27 ties, and preferred SolarRenderer in 25. These outcomes account for 41.6%, 30.3%, and 28.1% of the cases. Splitting the ties equally gives Vidu S3-Game a tie-adjusted rate of (37+27/2)/89\\approx 0.5674.",
+          "line_start": 725,
+          "line_end": 752,
+          "confidence": 0.98,
+          "rationale": "비겼다는 표를 읽는 법"
+        }
+      ],
+      "section_order": 100,
+      "section_title": "Tie-Adjusted vs. Direct Preference Breakdown.",
+      "display_title_ko": "비겼다는 표를 읽는 법"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "잠재 표현",
+      "explanation_ko": "복잡한 영상을 계산하기 쉬운 특성 배열로 옮긴 값이다. 압축된 상태에서 먼저 움직임을 만들고 나중에 세부를 채울 수 있다.",
+      "provenance": "model_background"
+    },
+    {
+      "term": "전문가 혼합",
+      "explanation_ko": "여러 계산 모듈을 준비하고 입력에 따라 일부를 선택하는 구조다. 저장해야 하는 전체 규모와 한 번에 쓰는 계산량이 다를 수 있다.",
+      "provenance": "model_background"
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "게임 영상에서 꽃이 계속 보이면 상태 기록이 정확할까?",
+      "answer_ko": "화면 생성기가 지난 모양을 이어 그렸을 수도 있다. 꽃을 다른 대상에게 건네는 행동을 실행하고 보유 목록과 화면이 같이 바뀌는지 확인해야 한다."
+    },
+    {
+      "question_ko": "편집의 참고 그림이 원본과 다른 자세라면 무엇을 지켜야 할까?",
+      "answer_ko": "원본이 움직임의 기준이다. 참고 그림에서 옷이나 색은 가져오되 손을 드는 때와 움직이는 방향은 원본에 대응해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "name": "Executable world state",
+      "slug": "executable-world-state",
+      "reason_ko": "게임에서 코드가 정하는 사실과 생성 영상의 외관이 어긋날 수 있는 이유를 이전의 실행 상태 개념과 함께 읽을 수 있다."
+    },
+    {
+      "name": "Engine-conditioned neural rendering",
+      "slug": "engine-conditioned-neural-rendering",
+      "reason_ko": "게임 엔진의 단순한 화면을 기준으로 동작을 고정하고 표현 양식은 다른 자료에서 가져오는 분업을 설명한다."
+    },
+    {
+      "name": "Block-causal video streaming",
+      "slug": "block-causal-video-streaming",
+      "reason_ko": "영상 묶음 안팎에서 사용할 수 있는 시간 정보의 차이를 아바타와 실시간 편집의 공통 기반으로 살펴본다."
+    }
+  ],
+  "unverified": [
+    "게임 도중 변경한 규칙이 이후의 모든 장면에 정확히 적용되는지와 입력부터 표시까지의 지연 분포는 여기 인용한 비교로 판정할 수 없다."
+  ],
+  "document_sha256": "5002cba7eeae73ab68574bfb645e0f0d10fe33fd69ca67cfd4490347087db380",
+  "analysis_sha256": "a2a7b54f2af6f85a7cdb650f20b54dade1952e860059afa100abc674a1a51d22",
+  "paper_card_sha256": "f0f0e8f52584820bd420594847411712b31ce5efebb921c27ddfc36a43954490",
+  "concept_catalog_sha256": "2df0c5cc32b36866138c18b0d556a86c800e53848f15c43aea80a0ad839d5986"
+}

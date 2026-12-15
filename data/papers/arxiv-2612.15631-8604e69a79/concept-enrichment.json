@@ -1,0 +1,209 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.15631",
+  "analysis_sha256": "34656a975bfad4b61062113b87cdac9097c24321296aa408866f038cf30e8c61",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Executable visual programs",
+      "aliases": [
+        "실행형 시각 프로그램"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.",
+        "why_needed_ko": "완성된 그림만으로는 물체 단위의 편집 위치를 찾기 어렵다.",
+        "core_idea_ko": "명명한 요소에 그리기와 변환 명령을 묶는다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "대상을 정하고 모양과 속성을 기록한 뒤 실행해 위치를 대조한다.",
+        "example_ko": "시계의 바늘을 묶어 중심을 기준으로 회전한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "실행 가능해도 사용자가 원하는 단위로 분해됐는지는 별개다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "An SVG group collects the parts of an object. Paths and primitives define its geometry, while fills, strokes, gradients, and opacity determine how it appears when composited with other objects. Figure [3](https://arxiv.org/html/2612.15631#S3.F3 \"Figure 3 ‣ Images.",
+          "line_start": 80,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "The g-bouquet group uses a <linearGradient> that shades the petals from pale to dark purple. In g-cup, the tea path references an amber-to-brown gradient that darkens the liquid. In g-saucer, an ellipse combines a visible rim with a partially transparent fill.",
+          "line_start": 80,
+          "line_end": 87,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        },
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeVideo animates SVG objects by changing a group’s transform or switching which paths are visible. The left column of Figure [4](https://arxiv.org/html/2612.15631#S3.F4 \"Figure 4 ‣ Videos.",
+          "line_start": 88,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        },
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "The right column shows how the hand changes shape. At 0.375 s, a stepped keyframe with steps(1,end) reveals the pose-thought group. Its arm path places the fingertips at the cheek, producing the pose already visible at 0.40 s.",
+          "line_start": 88,
+          "line_end": 95,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        },
+        {
+          "section_order": 19,
+          "section_title": "4 Unified Multimodal Code Generation",
+          "source": "huggingface_markdown",
+          "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+          "line_start": 148,
+          "line_end": 151,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "도형과 변환을 명령으로 남기면 그림의 어느 부분이 어떤 지시를 따르는지 추적할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "CodeAudio",
+      "aliases": [
+        "코드 오디오"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "겹치는 창의 코사인 계수와 이득 등을 코드로 적는 소리 표현이다.",
+        "why_needed_ko": "음향도 그림 옆에서 직접 조절할 수 있는 표현이 필요하다.",
+        "core_idea_ko": "시간 위치와 주파수 위치를 지정하고 양자화한 계수를 저장한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "행별 이득을 계산하고 계수를 복원한 뒤 창의 기여를 겹쳐 더한다.",
+        "example_ko": "한 창에서만 원하는 진동을 강조한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "청각적으로 자연스러운지는 음원과 복원 조건에 따라 달라진다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+          "line_start": 110,
+          "line_end": 123,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+          "line_start": 110,
+          "line_end": 123,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeAudio represents speech, sound effects, and music with a custom <audio> element. In the main component, each <cosine> row carries an absolute frame address (at) on the hop grid.",
+          "line_start": 132,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "The waveform is divided into 64 ms windows spaced 32 ms apart. In the highlighted window, the colors connect three cosine components to their bin indices and signed quantized coefficients.",
+          "line_start": 132,
+          "line_end": 139,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+          "line_start": 140,
+          "line_end": 147,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+          "line_start": 140,
+          "line_end": 147,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+          "line_start": 140,
+          "line_end": 147,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "음향의 주소와 이득을 읽는 방법을 알면 한 행의 수정이 어느 구간에 퍼지는지 이해할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

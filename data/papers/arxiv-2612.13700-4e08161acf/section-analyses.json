@@ -1,0 +1,170 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 12,
+          "section_title": "Reverse-editing supervision.",
+          "summary_ko": "역편집은 실제 옷을 입고 촬영한 영상을 목표로 남기고 입력으로 쓸 영상의 옷을 합성으로 교체한다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Reverse-editing supervision.",
+              "source": "huggingface_markdown",
+              "excerpt": "We construct the video pairs from real footage through reverse editing, preserving real videos as ground-truth targets. For each target video, a VLM selects the best frontal frame, whose garment attributes guide the retrieval of a compatible replacement garment. Our LoRA-adapted MiniMax H3 then replaces the garment in the target video to synthesize the source. Separately, visual-feature matching against the selected frontal frame retrieves a reference image of the original target garment.",
+              "line_start": 98,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "진짜 영상을 정답 쪽에 놓기"
+            }
+          ]
+        },
+        {
+          "section_order": 22,
+          "section_title": "WearAlign: image–video prediction alignment.",
+          "summary_ko": "첫 화면에 해당하는 정지 이미지와 영상 예측을 비교할 때 첫 화면의 조건과 잡음, 잡음 수준을 맞춘다.",
+          "evidence": [
+            {
+              "section_order": 22,
+              "section_title": "WearAlign: image–video prediction alignment.",
+              "source": "huggingface_markdown",
+              "excerpt": "Joint training alone does not explicitly align image and video editing predictions. Building on first-frame alignment[[56](https://arxiv.org/html/2612.13700#bib.bib53)], we introduce _WearAlign_, which combines distribution matching with correlation alignment. For a video sample, we construct its first-frame image counterpart with the first-frame conditions and the same noise and noise level.",
+              "line_start": 151,
+              "line_end": 162,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 잡음으로 출발시키는 이유"
+            }
+          ]
+        },
+        {
+          "section_order": 25,
+          "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+          "summary_ko": "첫 적응 단계에서는 앞뒤를 모두 보는 모델의 주의 구조를 바꾸고 과거에는 정답 영상을 제공한다.",
+          "evidence": [
+            {
+              "section_order": 25,
+              "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+              "source": "huggingface_markdown",
+              "excerpt": "The first stage changes only the attention structure. We initialize from the bidirectional model, restrict attention to Eq.([1](https://arxiv.org/html/2612.13700#S3.E1 \"In Chunk-wise causal generation.",
+              "line_start": 177,
+              "line_end": 184,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "볼 수 있는 시간의 범위부터 줄인다"
+            }
+          ]
+        },
+        {
+          "section_order": 26,
+          "section_title": "Stage 2: Causal DMD.",
+          "summary_ko": "다음 단계의 학생은 두 번의 복원 계산으로 한 묶음을 만들고 자기 출력을 이어서 다음 묶음을 만든다.",
+          "evidence": [
+            {
+              "section_order": 26,
+              "section_title": "Stage 2: Causal DMD.",
+              "source": "huggingface_markdown",
+              "excerpt": "The second stage changes only the number of steps. The student G_{\\theta} denotes two-step sampling with v_{\\theta} and is initialized from v_{\\mathrm{ca}}.",
+              "line_start": 185,
+              "line_end": 192,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자기가 만든 소매를 다음 입력으로 쓰기"
+            }
+          ]
+        },
+        {
+          "section_order": 27,
+          "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+          "summary_ko": "학생이 실제 추론처럼 긴 영상을 이어 그리게 한 뒤 그 안의 짧은 조각들을 앞뒤를 모두 볼 수 있는 교사와 비교한다.",
+          "evidence": [
+            {
+              "section_order": 27,
+              "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+              "source": "huggingface_markdown",
+              "excerpt": "Two limitations remain: the student can at best match v_{\\mathrm{ca}}, which is weaker than the bidirectional teacher, and it has only been trained on clips of training length, whereas a stream runs for minutes and errors accumulate through the rolling context. The student therefore rolls out a minute-long stream exactly as at inference, with the rolling context and positional scheme of Sec.[3.1](https://arxiv.org/html/2612.13700#S3.SS1 \"3.1 Preliminaries: Streaming Video Editing ‣ 3 Method\").",
+              "line_start": 193,
+              "line_end": 196,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 방송 중간에서 오류를 찾는 법"
+            },
+            {
+              "section_order": 27,
+              "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+              "source": "huggingface_markdown",
+              "excerpt": "f v_{\\mathrm{ca}}. This asymmetric distillation[[17](https://arxiv.org/html/2612.13700#bib.bib7)] pulls every slice toward the teacher’s distribution regardless of its position in the stream, so drift is corrected where it arises.",
+              "line_start": 193,
+              "line_end": 196,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 방송 중간에서 오류를 찾는 법"
+            }
+          ]
+        },
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "summary_ko": "동작이 드문 구간에서 임의로 갈림점을 뽑으면 옷이 거의 가만히 있는 장면을 여러 번 비교하게 된다.",
+          "evidence": [
+            {
+              "section_order": 31,
+              "section_title": "Event-guided pivot forking.",
+              "source": "huggingface_markdown",
+              "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+              "line_start": 221,
+              "line_end": 228,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "가장 어려운 순간부터 후보를 나누기"
+            }
+          ]
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "summary_ko": "손이 깃을 잡기 시작한 순간만 보면 아직 옷이 움직이지 않아 여러 후보가 비슷하게 보인다.",
+          "evidence": [
+            {
+              "section_order": 32,
+              "section_title": "Local future credit.",
+              "source": "huggingface_markdown",
+              "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+              "line_start": 229,
+              "line_end": 236,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+            },
+            {
+              "section_order": 32,
+              "section_title": "Local future credit.",
+              "source": "huggingface_markdown",
+              "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+              "line_start": 229,
+              "line_end": 236,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -2417,6 +2417,287 @@
         "Chunk-controlled block-causal audio encoding": "chunk-controlled-block-causal-audio-encoding"
       },
       "html_path": "reports/news/2026-W49.html#news-cba4c4f5d07d45f8"
+    },
+    {
+      "id": "news-134fd6ffe07bb911",
+      "week": "2026-W50",
+      "item": {
+        "event_key": "ai2-specter3-2026-12-08",
+        "title": "SPECTER3로 논문을 찾을 때 질문과 문서를 다르게 읽는 이유",
+        "announcement_url": "https://allenai.org/blog/specter3",
+        "published_date": "2026-12-08",
+        "label": "noteworthy",
+        "selection_reason_ko": "연구 자료실에서 후보를 찾는 문제와 후보 순서를 정하는 문제를 다른 지표로 시험할 수 있다. 외부 소개와 코드 공개를 확인했으나 독립 재현이나 폭넓은 반응은 확인하지 못했다.",
+        "attention_source_ids": [
+          "mention",
+          "repo"
+        ],
+        "sources": [
+          {
+            "id": "ai2",
+            "title": "Ai2의 SPECTER3 공개 발표",
+            "url": "https://allenai.org/blog/specter3",
+            "kind": "official",
+            "retrieved_at": "2026-12-15T02:30:00Z",
+            "snapshot_path": "data/news/2026-W50/ai2.txt",
+            "sha256": "c31b00c88db9f7c6dc3bfec1e174e22a8758e341aefb2c2358d3d7a5b5bbab01"
+          },
+          {
+            "id": "card",
+            "title": "SPECTER3-base 모델 카드와 입력 지침",
+            "url": "https://huggingface.co/allenai/specter3-base",
+            "kind": "official",
+            "retrieved_at": "2026-12-15T02:30:24Z",
+            "snapshot_path": "data/news/2026-W50/card.txt",
+            "sha256": "b4801ef052875f303244876c78b062a4c1f7c9a4fab5ae0311471ed46d3d9ed2"
+          },
+          {
+            "id": "repo",
+            "title": "Ai2 학습·평가 코드와 공개 반응",
+            "url": "https://github.com/allenai/specter3",
+            "kind": "official",
+            "retrieved_at": "2026-12-15T02:30:24Z",
+            "snapshot_path": "data/news/2026-W50/repo.txt",
+            "sha256": "f123c5204fb6568b4b476abac64a95518a23e40659864a028150df13ff23be29"
+          },
+          {
+            "id": "mention",
+            "title": "OnPrem World의 12월 8일 과학 검색 모델 소개",
+            "url": "https://onpremworld.com/en/news",
+            "kind": "community",
+            "retrieved_at": "2026-12-15T02:30:00Z",
+            "snapshot_path": "data/news/2026-W50/mention.txt",
+            "sha256": "b8f649c3a4af94289d0af94c009b991b9e34c2fac7bb6631643a8c0dfeb707c3"
+          }
+        ],
+        "sections": [
+          {
+            "key": "announcement",
+            "title": "무엇이 나왔나",
+            "blocks": [
+              {
+                "title": "논문과 특허를 위한 네 모델",
+                "body_ko": "Ai2는 12월 8일 논문과 특허를 검색하는 임베딩 모델 SPECTER3 네 종류와 평가 모음 SPECTER-Bench를 공개했다. 임베딩은 글의 특성을 숫자 배열로 나타낸 것이다. 모델 가중치와 학습·평가 코드를 공개했고, 이번 자료에서 SPECTER3 전용 호스팅 API의 제공 조건은 확인하지 못했다.",
+                "provenance": "official_claim",
+                "evidence": [
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "December 8, 2026"
+                  },
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "four embedding models"
+                  },
+                  {
+                    "source_id": "repo",
+                    "excerpt": "Training and evaluation code for SPECTER3"
+                  },
+                  {
+                    "source_id": "repo",
+                    "excerpt": "The 28 development and 54 test sets"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "background",
+            "title": "연구 검색의 어려움",
+            "blocks": [
+              {
+                "title": "인용하지 않은 논문도 답이 된다",
+                "body_ko": "서로 인용한 논문을 따라가면 연구의 계보를 추적하기 좋다. 하지만 지금 필요한 것이 특정 측정법의 실패 조건이라면 다른 분야에서 같은 문제를 겪은 단락이 더 적절할 수 있다. 문서끼리 닮은 정도와 질문에 답하는 정도를 구별해야 하는 이유다.",
+                "provenance": "background",
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "key": "mechanism",
+            "title": "어떻게 찾나",
+            "blocks": [
+              {
+                "title": "질문과 문서의 역할을 나눈다",
+                "body_ko": "논문을 미리 벡터로 만들어 두고, 질문으로 논문을 찾을 때는 질문 앞에 검색 목적을 설명하는 지시를 넣는다. 논문끼리 닮은 정도를 비교할 때는 양쪽 모두 지시를 생략한다. 같은 문서 표현을 여러 검색에 재사용할 수 있어 새 질문마다 자료 전체를 다시 읽지 않아도 된다.",
+                "provenance": "official_claim",
+                "evidence": [
+                  {
+                    "source_id": "card",
+                    "excerpt": "the query is prefixed with a short natural-language task instruction"
+                  },
+                  {
+                    "source_id": "card",
+                    "excerpt": "one stored embedding per paper"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "comparison",
+            "title": "이전 버전과 차이",
+            "blocks": [
+              {
+                "title": "작업 전환과 입력 길이",
+                "body_ko": "이전 버전은 작업에 맞춘 보조 모듈을 바꿔 썼다. 새 버전은 요청에 작업을 적어 구분한다. 단일 벡터 계열은 최대 약 3만 2천 토큰을 읽지만 단어 조각별 표현을 비교하는 late 모델의 한도는 8,192토큰이다. 긴 입력이라는 설명을 모든 변형에 똑같이 적용하면 안 된다.",
+                "provenance": "official_claim",
+                "evidence": [
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "SPECTER2 uses adapters"
+                  },
+                  {
+                    "source_id": "card",
+                    "excerpt": "up to 32K tokens"
+                  },
+                  {
+                    "source_id": "card",
+                    "excerpt": "SPECTER3-late: up to 8,192 tokens"
+                  },
+                  {
+                    "source_id": "card",
+                    "excerpt": "the query is prefixed with a short natural-language task instruction"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "evaluation",
+            "title": "어느 단계가 좋아졌나",
+            "blocks": [
+              {
+                "title": "짧은 후보 목록과 전체 문서 검색",
+                "body_ko": "Ai2가 보고한 base의 짧은 후보 목록 순위 점수는 54개 시험 집합 평균 nDCG@10 0.828이다. 관련 문서를 위쪽에 둘수록 높다. 전체 후보를 검색한 48개 집합에서는 관련 문서 중 상위 백 건에 들어온 비중인 Recall@100이 평균 82.4%였다. 채점 대상과 단위가 다르기 때문에 두 숫자를 직접 비교할 수 없다.",
+                "provenance": "official_claim",
+                "evidence": [
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "SPECTER3-base averaged 0.828 nDCG@10"
+                  },
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "82.4% Recall@100"
+                  },
+                  {
+                    "source_id": "repo",
+                    "excerpt": "The 28 development and 54 test sets"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "applications",
+            "title": "어디에 쓸 수 있나",
+            "blocks": [
+              {
+                "title": "주간 논문에서 후속 근거 찾기",
+                "body_ko": "예를 들어 “실시간 옷 편집에서 손과 옷의 반응을 따로 채점한 사례”를 묻는다면 먼저 후보 논문을 모으고 각 논문의 평가 단락을 찾아본다. 이어서 실제 채점 기준을 원문에서 읽는다. 검색 순위는 검토 순서를 정하는 데 쓰고 최종 근거는 해당 단락에 연결한다.",
+                "provenance": "example",
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "key": "limitations",
+            "title": "무엇이 남았나",
+            "blocks": [
+              {
+                "title": "검색 품질과 저장 공간의 교환",
+                "body_ko": "Ai2는 학습에서 제외한 과제에서 큰 모델도 질문과 문서를 함께 읽어 후보를 다시 정렬하는 교사 모델에 뒤처졌다고 설명한다. 벡터를 짧게 만들면 저장 공간을 아낄 수 있으나 검색 품질을 잃을 수 있다. 실제 자료의 길이와 질문 유형별로 누락을 다시 확인해야 한다.",
+                "provenance": "official_claim",
+                "evidence": [
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "still trails the reranker"
+                  },
+                  {
+                    "source_id": "ai2",
+                    "excerpt": "Shorter embeddings"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "interpretation",
+            "title": "자료실에서 읽는 법",
+            "blocks": [
+              {
+                "title": "검색과 근거 확인을 분리하기",
+                "body_ko": "외부 매체가 공개 소식을 다뤘고 코드 저장소에는 조사 당시 별표 여섯 개가 보였다. 이 반응만으로 보급 정도나 성능을 판단하기는 어렵다. 한국어 질문으로 영어 논문을 찾는다면 알려진 근거가 후보에 들어왔는지부터 확인하고 그다음에 읽는 순서가 나아졌는지 보겠다.",
+                "provenance": "interpretation",
+                "evidence": [
+                  {
+                    "source_id": "mention",
+                    "excerpt": "Ai2 SPECTER3: open embedding models from 270M to 4B for scientific paper and patent search"
+                  },
+                  {
+                    "source_id": "mention",
+                    "excerpt": "Ai2 also released SPECTER-Bench"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "concepts": [
+          {
+            "canonical_name": "Asymmetric retrieval instructions",
+            "aliases": [
+              "비대칭 검색 지시"
+            ],
+            "tags": [
+              "과학 문헌 검색",
+              "임베딩"
+            ],
+            "content": {
+              "overview_ko": "짧은 질문으로 긴 문서를 찾을 때 질문 쪽에만 검색 목적을 명시하는 방식이다.",
+              "why_needed_ko": "같은 자료에서 비슷한 논문을 추천하는 일과 특정 주장에 답하는 근거를 찾는 일은 관련성의 기준이 다르다.",
+              "core_idea_ko": "문서 표현은 공통으로 저장하고 질문을 해석하는 단계에 수행할 작업을 알려 준다.",
+              "steps_ko": [
+                "검색할 문서를 지시 없이 벡터로 저장한다.",
+                "질문의 역할과 찾을 대상의 종류를 짧게 적는다.",
+                "질문 벡터와 기존 문서를 비교하고 상위 후보를 원문에서 확인한다."
+              ],
+              "formula_or_procedure_ko": "질문에만 작업 지시를 붙여 부호화한다. 대칭적인 논문 간 비교에서는 양쪽에 같은 문서 표현을 쓴다.",
+              "example_ko": "가상 착용이라는 제목의 유사 논문을 찾는 일과 손의 반응을 채점한 문단을 찾는 일을 구분한다.",
+              "advantages_ko": [
+                "여러 요청이 하나의 문서 색인을 재사용한다."
+              ],
+              "limitations_ko": [
+                "목적을 잘못 적으면 검색 결과가 의도와 달라질 수 있다."
+              ],
+              "changed_components_ko": [],
+              "unchanged_components_ko": [],
+              "uncertainty_ko": "한국어 질문과 영어 문헌을 함께 쓸 때의 성능은 해당 자료에서 별도 평가가 필요하다."
+            },
+            "explanation": {
+              "title": "SPECTER3의 검색 지시",
+              "body_ko": "논문 한 편을 다른 논문과 비교할 때는 두 문서를 같은 방식으로 표현한다. 질문에 답할 자료를 구할 때는 질문 쪽에 원하는 작업을 적는다. 문서는 한 번 저장해 두고 어떤 관계를 찾을지에 따라 질문 표현을 바꾸는 구조다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "card",
+                  "excerpt": "the query is prefixed with a short natural-language task instruction"
+                },
+                {
+                  "source_id": "card",
+                  "excerpt": "one stored embedding per paper"
+                }
+              ]
+            }
+          }
+        ],
+        "related_paper_ids": [
+          "arxiv:2612.13700"
+        ]
+      },
+      "concept_slugs": {
+        "Asymmetric retrieval instructions": "asymmetric-retrieval-instructions"
+      },
+      "html_path": "wiki/news/2026-W50.html#news-134fd6ffe07bb911"
     }
   ]
 }

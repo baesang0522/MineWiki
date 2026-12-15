@@ -1,0 +1,187 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.10354",
+  "analysis_sha256": "3995f34f37d1dd1a7a0eee1185c7e481b3bc106ff651a89b879b57126d575baf",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Capability knock-out testing",
+      "aliases": [
+        "기능 비활성화 검사"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "선택한 기능을 끈 사본으로 검사 집합의 민감도를 확인하는 절차다.",
+        "why_needed_ko": "정상 입력에서 통과하는 검사도 실제 기능을 관찰하지 않을 수 있다.",
+        "core_idea_ko": "정상 원본과 결함 사본에서 같은 공개 호출을 비교한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "원본에서 안정적인지 본 뒤 기능을 끄고 실패 여부를 본다.",
+        "example_ko": "정렬을 생략한 사본에 역순 목록을 주고 결과를 확인한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "기능 전체의 누락을 잡아도 미세한 경계 오류가 남을 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "First, nanolize adapts existing checks onto public behavior and records the _baseline_. It retains checks that already target public interfaces, adapts tests that touch internal helpers or excluded features onto public entry points, and marks assertions on purely descriptive comments or docstrings as unverified. Repeated runs on the original repository record a stable baseline and filter out flaky checks.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "To verify that the suite detects broken features, nanolize temporarily disables (_knocks out_) each selected capability leaf in an isolated copy of the original repository via automated fault instrumentation across interpreted and compiled languages, then reruns the related checks. When a knock-out goes undetected, the _test designer_ adds public-interface tests whose expected outputs are captured on the original repository; each addition is accepted only after passing repeated stability runs and catching the knock-out.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "idden. Each repair screens failed and related checks before rerunning the full suite, up to a bounded repair limit. At termination, nanolize selects the strongest saved version and assigns one of three statuses: _Succeeded_ when every frozen check passes without unverified items; _Completed with gaps_ when all executed checks pass but verification gaps remain (such as skipped flaky original tests or unresolved speed checks); and _Delivered with failures_ when behavior check failures remain.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "의도적으로 기능을 꺼서 기존 시험이 결함을 실제로 알아채는지 확인한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Frozen behavioral specification",
+      "aliases": [
+        "고정 행동 명세"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "구현 변경 전 관찰 가능한 입출력 기준을 정하고 유지한다.",
+        "why_needed_ko": "새 구현에 맞춰 기대값을 바꾸면 동등성을 판단하기 어렵다.",
+        "core_idea_ko": "공개 호출의 결과와 판정 조건을 미리 보존한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "입력과 기대값을 잠그고 새 구현을 실행해 차이를 검사한다.",
+        "example_ko": "인수를 생략한 호출도 기본값이 유지되는지 확인한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "원래 기록하지 않은 동작은 보장할 수 없다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+          "source": "huggingface_markdown",
+          "excerpt": "Without this boundary, shortcuts are easier than genuine simplification: test designers could tailor tests to bugs in the new code, authors could hard-code visible test cases, and the controller could weaken editable checks to pass.",
+          "line_start": 60,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "통과한 파일과 전달하는 파일의 일치"
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+          "source": "huggingface_markdown",
+          "excerpt": "the test designer reads the original code, existing tests and capability specifications, never the new code.",
+          "line_start": 60,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "통과한 파일과 전달하는 파일의 일치"
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+          "source": "huggingface_markdown",
+          "excerpt": "Every verification pass is bound to the tested files’ exact content hashes, so any subsequent edit, even to shrink code size, invalidates the pass and requires a full retest before delivery.",
+          "line_start": 60,
+          "line_end": 75,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "통과한 파일과 전달하는 파일의 일치"
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "First, nanolize adapts existing checks onto public behavior and records the _baseline_. It retains checks that already target public interfaces, adapts tests that touch internal helpers or excluded features onto public entry points, and marks assertions on purely descriptive comments or docstrings as unverified. Repeated runs on the original repository record a stable baseline and filter out flaky checks.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "To verify that the suite detects broken features, nanolize temporarily disables (_knocks out_) each selected capability leaf in an isolated copy of the original repository via automated fault instrumentation across interpreted and compiled languages, then reruns the related checks. When a knock-out goes undetected, the _test designer_ adds public-interface tests whose expected outputs are captured on the original repository; each addition is accepted only after passing repeated stability runs and catching the knock-out.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "source": "huggingface_markdown",
+          "excerpt": "idden. Each repair screens failed and related checks before rerunning the full suite, up to a bounded repair limit. At termination, nanolize selects the strongest saved version and assigns one of three statuses: _Succeeded_ when every frozen check passes without unverified items; _Completed with gaps_ when all executed checks pass but verification gaps remain (such as skipped flaky original tests or unresolved speed checks); and _Delivered with failures_ when behavior check failures remain.",
+          "line_start": 76,
+          "line_end": 91,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+        },
+        {
+          "section_order": 7,
+          "section_title": "2.5 Specification-Driven Rewriting",
+          "source": "huggingface_markdown",
+          "excerpt": "On the writing side of the firewall, the author implements the nano repository from the behavioral specification in an empty workspace, reorganizing modules and functions freely around the selected capabilities ([Fig.4](https://arxiv.org/html/2612.10354#S2.F4 \"In 2.3 Anti-Hacking Firewall and Safeguards ‣ 2 Method ‣ nanolize Code with Agents\")b).",
+          "line_start": 92,
+          "line_end": 99,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "바깥에 약속한 것과 안에서 바꿔도 되는 것"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "원본에서 결정한 검사를 구현 수정과 분리해 어떤 동작을 보존했는지 추적한다.",
+      "prerequisites": [
+        "Capability knock-out testing"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}
