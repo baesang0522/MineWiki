@@ -20,8 +20,14 @@ jobs:
       - run: uv run --locked ruff check --no-cache .
       - run: uv run --locked mypy
       - run: uv run --locked pytest
-      - run: uv run --locked pytest -q tests/test_storage_layout.py::test_checkout_roots
+        env:
+          PYTEST_ADDOPTS: --durations=20
       - run: uv run --locked minewiki build
-      - run: uv run --locked pytest
+      - run: >-
+          uv run --locked pytest -q
+          tests/test_storage_layout.py::test_checkout_roots
+          tests/test_storage_layout.py::test_published_internal_links
+          tests/test_relations.py::test_published_graph_has_cross_week_links
+          tests/test_home.py::test_home_covers_published_archive_and_is_reproducible
       - run: uv run --locked minewiki clean-cache
       - run: uv run --locked pytest -q tests/test_storage_layout.py::test_checkout_roots

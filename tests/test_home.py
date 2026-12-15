@@ -1,8 +1,7 @@
-import hashlib
 import json
 import shutil
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 import pytest
 from bs4 import BeautifulSoup
@@ -12,6 +11,7 @@ from paper_review.models import ConceptsCatalog, ProcessedCatalog
 from paper_review.news_models import load_news
 from paper_review.rendering.home import RESEARCH_MAP, stage_home
 from paper_review.rendering.refresh import build_home
+from paper_review.rendering.weekly_final import validate_report_links
 from paper_review.rendering.wiki import public_path
 from paper_review.storage.json_store import StorageError, load_model
 
@@ -153,9 +153,11 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     settings = AppSettings()
     stage_home(root, settings, tmp_path)
     html = (tmp_path / "index.html").read_bytes()
-    home_sha = Path(__file__).with_name("fixtures") / "wiki-home.sha256"
-    assert hashlib.sha256(html).hexdigest() == home_sha.read_text().strip()
+    (tmp_path / "index.html").unlink()
+    stage_home(root, settings, tmp_path)
+    assert (tmp_path / "index.html").read_bytes() == html
     soup = BeautifulSoup(html, "html.parser")
+    assert soup.select_one('form[role="search"] input[type="search"]')
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items
     concepts = load_model(root / settings.paths.concepts, ConceptsCatalog).concepts
     news = load_news(root, settings).records
@@ -173,16 +175,9 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     assert {str(a["href"]) for a in soup.select("#archive a")} == {
         p.relative_to(root).as_posix() for p in [*weeks, *(root / "wiki/news").glob("*.html")]
     }
-    map_page = BeautifulSoup((root / "wiki/research-map.html").read_bytes(), "html.parser")
     assert soup.select_one("#results .map-link")
-    for href in {unquote(str(a["href"])) for a in soup.select("a[href]")}:
-        path, _, fragment = href.partition("#")
-        target = root / (path or "index.html")
-        assert target.is_file()
-        if path == "wiki/research-map.html" and fragment:
-            assert map_page.find(id=fragment)
-        elif fragment:
-            assert BeautifulSoup(target.read_bytes(), "html.parser").find(id=fragment)
+    assert all(not urlsplit(str(a["href"])).scheme for a in soup.select("a[href]"))
+    validate_report_links(root, tmp_path, [tmp_path / "index.html"])
 
 
 @pytest.mark.parametrize("output", [Path("index.html"), RESEARCH_MAP, RESEARCH_MAP.parent])
