@@ -1,6 +1,51 @@
 {
   "concepts": [
     {
+      "slug": "asymmetric-retrieval-instructions",
+      "name": "Asymmetric retrieval instructions",
+      "aliases": [
+        "비대칭 검색 지시"
+      ],
+      "sources": [
+        "data/weeks/2026-W50/news.json"
+      ],
+      "paper_links": [],
+      "html_path": "wiki/concepts/asymmetric-retrieval-instructions.html",
+      "tags": [
+        "과학 문헌 검색",
+        "임베딩"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_news",
+      "verification_status": "suggested",
+      "confidence": 0.0,
+      "created_at": null,
+      "updated_at": null,
+      "content": {
+        "overview_ko": "짧은 질문으로 긴 문서를 찾을 때 질문 쪽에만 검색 목적을 명시하는 방식이다.",
+        "why_needed_ko": "같은 자료에서 비슷한 논문을 추천하는 일과 특정 주장에 답하는 근거를 찾는 일은 관련성의 기준이 다르다.",
+        "core_idea_ko": "문서 표현은 공통으로 저장하고 질문을 해석하는 단계에 수행할 작업을 알려 준다.",
+        "steps_ko": [
+          "검색할 문서를 지시 없이 벡터로 저장한다.",
+          "질문의 역할과 찾을 대상의 종류를 짧게 적는다.",
+          "질문 벡터와 기존 문서를 비교하고 상위 후보를 원문에서 확인한다."
+        ],
+        "formula_or_procedure_ko": "질문에만 작업 지시를 붙여 부호화한다. 대칭적인 논문 간 비교에서는 양쪽에 같은 문서 표현을 쓴다.",
+        "example_ko": "가상 착용이라는 제목의 유사 논문을 찾는 일과 손의 반응을 채점한 문단을 찾는 일을 구분한다.",
+        "advantages_ko": [
+          "여러 요청이 하나의 문서 색인을 재사용한다."
+        ],
+        "limitations_ko": [
+          "목적을 잘못 적으면 검색 결과가 의도와 달라질 수 있다."
+        ],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "한국어 질문과 영어 문헌을 함께 쓸 때의 성능은 해당 자료에서 별도 평가가 필요하다."
+      }
+    },
+    {
       "slug": "audiovisual-guided-adaptive-attention-blocks",
       "name": "Audiovisual-guided adaptive attention blocks",
       "aliases": [
@@ -51,6 +96,44 @@
           "음성 분기와 교차 어텐션"
         ],
         "uncertainty_ko": "다른 백본과 해상도의 속도·품질은 별도 실험이 필요하다."
+      }
+    },
+    {
+      "slug": "audited-observation-action-pairs",
+      "name": "Audited observation-action pairs",
+      "aliases": [
+        "출처 검사를 거친 관찰과 행동 쌍"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.18985-2cbb7f5675/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.18985"
+      ],
+      "html_path": "wiki/concepts/audited-observation-action-pairs.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "projected-end-effector-conditioning"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "생성 영상과 명령 및 원본 기록을 묶어 대응을 검사한 자료다.",
+        "why_needed_ko": "그럴듯한 영상만으로 명령을 복구하기 어렵다.",
+        "core_idea_ko": "기록의 유효성과 작업 결과의 판정을 구분한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "원본 식별자와 명령을 묶고 재생과 시각 대응을 검사한다.",
+        "example_ko": "집기를 시도한 기록에는 성공 판정을 따로 남겨 둔다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "영상과 실제 접촉의 일치까지 확인하는 절차는 아니다."
       }
     },
     {
@@ -112,6 +195,44 @@
           "cache hit의 GPU 실행"
         ],
         "uncertainty_ko": "FreeToken의 측정 모델과 q⋆ 정책에 한정한 설명이며 일반 스케줄링 표준으로 확정하지 않는다."
+      }
+    },
+    {
+      "slug": "block-causal-video-streaming",
+      "name": "Block-causal video streaming",
+      "aliases": [
+        "블록 인과 영상 스트리밍"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json",
+        "data/papers/arxiv-2612.13700-4e08161acf/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.05429",
+        "arxiv:2612.13700"
+      ],
+      "html_path": "wiki/concepts/block-causal-video-streaming.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
+        "why_needed_ko": "입력이 끝나기 전에 출력을 계속 내야 한다.",
+        "core_idea_ko": "완성한 과거의 문맥을 다음 묶음에 전달한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 입력을 받아 이전 문맥과 함께 처리하고 결과를 다음 시점에 넘긴다.",
+        "example_ko": "한 동작을 여러 구간에 걸쳐 그린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "묶음이 커지면 대기 시간이 늘 수 있다."
       }
     },
     {
@@ -329,6 +450,42 @@
       }
     },
     {
+      "slug": "capability-knock-out-testing",
+      "name": "Capability knock-out testing",
+      "aliases": [
+        "기능 비활성화 검사"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.10354-dbbc2803e4/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.10354"
+      ],
+      "html_path": "wiki/concepts/capability-knock-out-testing.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "선택한 기능을 끈 사본으로 검사 집합의 민감도를 확인하는 절차다.",
+        "why_needed_ko": "정상 입력에서 통과하는 검사도 실제 기능을 관찰하지 않을 수 있다.",
+        "core_idea_ko": "정상 원본과 결함 사본에서 같은 공개 호출을 비교한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "원본에서 안정적인지 본 뒤 기능을 끄고 실패 여부를 본다.",
+        "example_ko": "정렬을 생략한 사본에 역순 목록을 주고 결과를 확인한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "기능 전체의 누락을 잡아도 미세한 경계 오류가 남을 수 있다."
+      }
+    },
+    {
       "slug": "card-set-geometry-and-rig-generation",
       "name": "Card-set geometry and rig generation",
       "aliases": [
@@ -541,6 +698,42 @@
           "작업의 최종 납품 조건"
         ],
         "uncertainty_ko": "논문은 결합된 시스템을 평가하며 이 기법만의 독립적인 성능 기여를 분리하지 않는다."
+      }
+    },
+    {
+      "slug": "codeaudio",
+      "name": "CodeAudio",
+      "aliases": [
+        "코드 오디오"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.15631-8604e69a79/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.15631"
+      ],
+      "html_path": "wiki/concepts/codeaudio.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "겹치는 창의 코사인 계수와 이득 등을 코드로 적는 소리 표현이다.",
+        "why_needed_ko": "음향도 그림 옆에서 직접 조절할 수 있는 표현이 필요하다.",
+        "core_idea_ko": "시간 위치와 주파수 위치를 지정하고 양자화한 계수를 저장한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "행별 이득을 계산하고 계수를 복원한 뒤 창의 기여를 겹쳐 더한다.",
+        "example_ko": "한 창에서만 원하는 진동을 강조한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "청각적으로 자연스러운지는 음원과 복원 조건에 따라 달라진다."
       }
     },
     {
@@ -1196,6 +1389,82 @@
       }
     },
     {
+      "slug": "engine-conditioned-neural-rendering",
+      "name": "Engine-conditioned neural rendering",
+      "aliases": [
+        "엔진 조건부 신경 렌더링"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.05429"
+      ],
+      "html_path": "wiki/concepts/engine-conditioned-neural-rendering.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "executable-world-state"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "실행 엔진이 만든 장면을 조건으로 시각적 세부를 합성하는 방식이다.",
+        "why_needed_ko": "장면의 움직임을 지키면서도 외관을 바꾸고 싶을 때 쓴다.",
+        "core_idea_ko": "구조와 화풍에 서로 다른 입력을 준다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "엔진을 실행하고 화면을 시간순으로 대응시킨 뒤 참고 양식을 입힌다.",
+        "example_ko": "같은 카메라 이동을 유지하며 거리를 수채화처럼 표현한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "가려진 상태가 화면만으로 전달되지는 않는다."
+      }
+    },
+    {
+      "slug": "event-guided-local-future-credit",
+      "name": "Event-guided local future credit",
+      "aliases": [
+        "사건 중심 국소 보상 할당"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.13700-4e08161acf/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.13700"
+      ],
+      "html_path": "wiki/concepts/event-guided-local-future-credit.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "block-causal-video-streaming"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "사건 주변에서 같은 이력을 공유하는 후보를 나누고 뒤에 드러나는 결과를 앞의 선택에 반영한다.",
+        "why_needed_ko": "짧은 접촉의 결과가 다음 구간에서야 보일 수 있다.",
+        "core_idea_ko": "판단 구간은 넓히고 수정할 지점은 좁힌다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "사건을 골라 후보를 나누고 다음 묶음과 함께 평가해 첫 묶음만 갱신한다.",
+        "example_ko": "손을 움직인 뒤 끈이 팽팽해졌는지 살핀다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "더 늦게 나타나는 효과는 짧은 관찰에서 빠질 수 있다."
+      }
+    },
+    {
       "slug": "evidence-grounded-autonomous-research",
       "name": "Evidence-grounded autonomous research",
       "aliases": [
@@ -1364,16 +1633,56 @@
       }
     },
     {
+      "slug": "executable-visual-programs",
+      "name": "Executable visual programs",
+      "aliases": [
+        "실행형 시각 프로그램"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.15631-8604e69a79/paper-analysis.json",
+        "data/papers/arxiv-2612.17346-d99cf6e521/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.15631",
+        "arxiv:2612.17346"
+      ],
+      "html_path": "wiki/concepts/executable-visual-programs.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.",
+        "why_needed_ko": "완성된 그림만으로는 물체 단위의 편집 위치를 찾기 어렵다.",
+        "core_idea_ko": "명명한 요소에 그리기와 변환 명령을 묶는다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "대상을 정하고 모양과 속성을 기록한 뒤 실행해 위치를 대조한다.",
+        "example_ko": "시계의 바늘을 묶어 중심을 기준으로 회전한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "실행 가능해도 사용자가 원하는 단위로 분해됐는지는 별개다."
+      }
+    },
+    {
       "slug": "executable-world-state",
       "name": "Executable world state",
       "aliases": [
         "실행 가능한 세계 상태"
       ],
       "sources": [
-        "analysis/arxiv-2609.10540-69e8e8e8ce/paper-analysis.json"
+        "analysis/arxiv-2609.10540-69e8e8e8ce/paper-analysis.json",
+        "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json"
       ],
       "paper_links": [
-        "arxiv:2609.10540"
+        "arxiv:2609.10540",
+        "arxiv:2612.05429"
       ],
       "html_path": "knowledge/concepts/executable-world-state.html",
       "tags": [
@@ -1386,9 +1695,9 @@
       "related_concepts": [],
       "creation_method": "codex_artifact",
       "verification_status": "verified",
-      "confidence": 0.93,
+      "confidence": 0.94,
       "created_at": "2026-09-14T04:15:46.284215Z",
-      "updated_at": "2026-09-14T04:15:46.284215Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
       "content": {
         "overview_ko": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
         "why_needed_ko": "관찰 영상 밖의 사실도 미래 행동과 결과에 영향을 준다.",
@@ -1575,6 +1884,44 @@
           "모델 가중치를 고정한 채 하네스를 수정해."
         ],
         "uncertainty_ko": "실제 작업의 상관과 평가 편향이 이론 가정에 미치는 영향은 운영 환경에서 확인해야 해."
+      }
+    },
+    {
+      "slug": "frozen-behavioral-specification",
+      "name": "Frozen behavioral specification",
+      "aliases": [
+        "고정 행동 명세"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.03411-f80ac8aa5f/paper-analysis.json",
+        "data/papers/arxiv-2612.10354-dbbc2803e4/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.03411",
+        "arxiv:2612.10354"
+      ],
+      "html_path": "wiki/concepts/frozen-behavioral-specification.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "구현 변경 전 관찰 가능한 입출력 기준을 정하고 유지한다.",
+        "why_needed_ko": "새 구현에 맞춰 기대값을 바꾸면 동등성을 판단하기 어렵다.",
+        "core_idea_ko": "공개 호출의 결과와 판정 조건을 미리 보존한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "입력과 기대값을 잠그고 새 구현을 실행해 차이를 검사한다.",
+        "example_ko": "인수를 생략한 호출도 기본값이 유지되는지 확인한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "원래 기록하지 않은 동작은 보장할 수 없다."
       }
     },
     {
@@ -2925,6 +3272,80 @@
       }
     },
     {
+      "slug": "physics-typed-part-programs",
+      "name": "Physics-typed part programs",
+      "aliases": [
+        "물리 유형별 부품 프로그램"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.03411-f80ac8aa5f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.03411"
+      ],
+      "html_path": "wiki/concepts/physics-typed-part-programs.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "부품마다 계산할 물리 유형과 결합을 지정한 실행 명세다.",
+        "why_needed_ko": "복합 물체는 부분마다 다른 양상으로 휘거나 늘어난다.",
+        "core_idea_ko": "재료 수치와 변형을 표현하는 차원을 나눈다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "부품을 나눈 뒤 유형을 고르고 결합 규칙으로 연결한다.",
+        "example_ko": "케이블 몸체는 막대, 단자는 강체로 적는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "유형이 맞아도 접촉이나 계산 조건은 별도 검사가 필요하다."
+      }
+    },
+    {
+      "slug": "pixel-difference-masked-rendering",
+      "name": "Pixel-difference masked rendering",
+      "aliases": [
+        "픽셀 차이 기반 영역 렌더링"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.17346-d99cf6e521/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.17346"
+      ],
+      "html_path": "wiki/concepts/pixel-difference-masked-rendering.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "executable-visual-programs"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "원본과 초안의 색 차이에서 다시 그릴 영역을 정한다.",
+        "why_needed_ko": "작은 변경에도 화면 전체를 재생성하면 주변 정보가 변할 수 있다.",
+        "core_idea_ko": "복원할 영역과 결과를 섞을 경계를 다른 해상도에서 관리한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "차이를 골라 넓히고 압축 격자에서 복원한 뒤 부드러운 경계로 합성한다.",
+        "example_ko": "표지판에서 교체한 글자 주변만 질감을 맞춘다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "초안에서 누락된 변경은 차이로 찾기 어렵다."
+      }
+    },
+    {
       "slug": "policy-aware-confidence-calibration",
       "name": "Policy-aware confidence calibration",
       "aliases": [
@@ -3139,6 +3560,42 @@
           "마지막 음원 품질을 청취로 확인할 필요"
         ],
         "uncertainty_ko": "악보의 문법적 완전성과 모든 장르에서의 편집 안정성을 보장하지 않는다."
+      }
+    },
+    {
+      "slug": "projected-end-effector-conditioning",
+      "name": "Projected end-effector conditioning",
+      "aliases": [
+        "말단 장치 투영 조건화"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.18985-2cbb7f5675/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.18985"
+      ],
+      "html_path": "wiki/concepts/projected-end-effector-conditioning.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "로봇 도구의 목표를 영상 좌표에 투영해 생성 위치를 알려 준다.",
+        "why_needed_ko": "문장만으로는 두 손의 접촉 시각을 전달하기 어렵다.",
+        "core_idea_ko": "보정한 카메라 좌표에서 팔별 위치와 깊이를 나눠 넣는다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "시각을 맞춰 목표를 투영하고 시작 상태에 대한 변화를 전달한다.",
+        "example_ko": "한쪽 집게는 닫고 다른 쪽은 펴는 순간을 다른 채널에 적는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "보정과 가림의 영향을 받는다."
       }
     },
     {
@@ -3844,6 +4301,44 @@
           "이미지와 트라이맵 입력 조건"
         ],
         "uncertainty_ko": "재료 특성에 대한 사전학습 한계와 시드 민감성까지 해결하지는 않는다."
+      }
+    },
+    {
+      "slug": "simulation-failure-rule-reuse",
+      "name": "Simulation failure rule reuse",
+      "aliases": [
+        "시뮬레이션 실패 규칙 재사용"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.03411-f80ac8aa5f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.03411"
+      ],
+      "html_path": "wiki/concepts/simulation-failure-rule-reuse.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "physics-typed-part-programs"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "content": {
+        "overview_ko": "물체별 실패에서 공통 원인을 찾아 생성 도구에 반영한다.",
+        "why_needed_ko": "매번 같은 문제를 다시 수리하는 비용을 줄인다.",
+        "core_idea_ko": "수정의 단위를 개별 결과에서 생성 규칙으로 옮긴다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "궤적을 확인해 원인을 찾고 공통 규칙을 수정한 뒤 기존 사례를 재검사한다.",
+        "example_ko": "가는 줄이 흔들릴 때 굵기에 맞춘 계산 구간을 선택한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "검사에서 빠진 물체에서 새 문제가 생길 수 있다."
       }
     },
     {

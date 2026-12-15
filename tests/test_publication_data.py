@@ -481,13 +481,17 @@ def test_publication_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     for publication in (clean / "data/weeks").glob("*/publication.json"):
         assert_week_hashes(clean, publication.parent)
     assert Path("wiki/graph.json").read_bytes() == (source / "wiki/graph.json").read_bytes()
-    expected = {
-        p.relative_to(source)
-        for directory in ("wiki",)
-        for p in (source / directory).rglob("*")
-        if p.suffix in {".css", ".html"} and "dry-run" not in p.parts
-    }
-    assert all((clean / path).is_file() for path in expected)
+    # Intermediate reports are local outputs that the offline build cannot reproduce.
+    local_reports = [
+        source / "wiki/weeks" / name for name in ("dry-run", "preview", "extraction", "analysis")
+    ]
+    for path in (source / "wiki").rglob("*"):
+        if path.suffix not in {".css", ".html"}:
+            continue
+        if any(path.is_relative_to(directory) for directory in local_reports):
+            continue
+        relative = path.relative_to(source)
+        assert (clean / relative).is_file(), relative
     for detail in (source / "wiki/weeks").glob("????-W??/papers/*.html"):
         assert (clean / detail.relative_to(source)).read_bytes() == detail.read_bytes()
     home = Path("index.html").read_bytes()

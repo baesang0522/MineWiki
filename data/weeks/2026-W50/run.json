@@ -1,0 +1,165 @@
+{
+  "reference_week": "2026-W50",
+  "status": "succeeded",
+  "extraction_sha256": "2d9561d477206a015e4344669b9050b1f631fe8acd6e2cde30794a18017d1a55",
+  "stages": [
+    {
+      "name": "collection",
+      "status": "succeeded",
+      "input_sha256": null,
+      "output_sha256": "2d9561d477206a015e4344669b9050b1f631fe8acd6e2cde30794a18017d1a55",
+      "cache_path": ".local/jobs/preview/2026-W50.json",
+      "error": null
+    },
+    {
+      "name": "selection",
+      "status": "succeeded",
+      "input_sha256": null,
+      "output_sha256": "1b59033a8fa58f3d85e61482ce36e94ef5df2cb8b3066ef4980eac6dcf2df5d1",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "extraction",
+      "status": "succeeded",
+      "input_sha256": "1b59033a8fa58f3d85e61482ce36e94ef5df2cb8b3066ef4980eac6dcf2df5d1",
+      "output_sha256": "2d9561d477206a015e4344669b9050b1f631fe8acd6e2cde30794a18017d1a55",
+      "cache_path": ".local/jobs/extraction/2026-W50.json",
+      "error": null
+    },
+    {
+      "name": "analysis_artifacts",
+      "status": "succeeded",
+      "input_sha256": "2d9561d477206a015e4344669b9050b1f631fe8acd6e2cde30794a18017d1a55",
+      "output_sha256": "b7557fb094b96708dfa4f85d5ce1db998292968db4ad31839c2651e63f52b30c",
+      "cache_path": ".local/jobs/analysis",
+      "error": null
+    },
+    {
+      "name": "analysis_validation",
+      "status": "succeeded",
+      "input_sha256": "b7557fb094b96708dfa4f85d5ce1db998292968db4ad31839c2651e63f52b30c",
+      "output_sha256": "51bccaa2487b04ffde8d21f3cb3338943c589419a18a94119b635a5aeebb7062",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "paper_cards",
+      "status": "succeeded",
+      "input_sha256": "b7557fb094b96708dfa4f85d5ce1db998292968db4ad31839c2651e63f52b30c",
+      "output_sha256": "62f64ee68a7fb34bd5f496d6e9278e487e732385da40375682527fcae56aa437",
+      "cache_path": "data/papers",
+      "error": null
+    },
+    {
+      "name": "concepts",
+      "status": "succeeded",
+      "input_sha256": "62f64ee68a7fb34bd5f496d6e9278e487e732385da40375682527fcae56aa437",
+      "output_sha256": "2ed37904a95c9e3e34c8122f7b385d0ec7d6aed8ab7f1e16f1ee638fd52fafe2",
+      "cache_path": "data/concepts.json",
+      "error": null
+    },
+    {
+      "name": "relation_shortlist",
+      "status": "succeeded",
+      "input_sha256": "62f64ee68a7fb34bd5f496d6e9278e487e732385da40375682527fcae56aa437",
+      "output_sha256": "37561887cec339e0b712fa81c28210f9952d307442cdb7612485b157be2f2f93",
+      "cache_path": null,
+      "error": null
+    },
+    {
+      "name": "relation_artifact",
+      "status": "succeeded",
+      "input_sha256": "37561887cec339e0b712fa81c28210f9952d307442cdb7612485b157be2f2f93",
+      "output_sha256": "5ef400988e56f380b27171a8dac2aaedb47109f13d5a480f8a444ec780904343",
+      "cache_path": "data/weeks/2026-W50/research-relations.json",
+      "error": null
+    },
+    {
+      "name": "weekly_synthesis",
+      "status": "succeeded",
+      "input_sha256": "d2d88916db31e3985e93e763172d9dc420abceeecc02e51aaebd613fc494f139",
+      "output_sha256": "f589821efea79587fcddec05ac8c2ff4db53f815fde6f682e74bdc138a9208ad",
+      "cache_path": "data/weeks/2026-W50/weekly-synthesis.json",
+      "error": null
+    },
+    {
+      "name": "rendering",
+      "status": "succeeded",
+      "input_sha256": "f589821efea79587fcddec05ac8c2ff4db53f815fde6f682e74bdc138a9208ad",
+      "output_sha256": "102f39b9f3f4747f17295db743b0ceb42b56bc5da65de2353bfd983c6438b4f8",
+      "cache_path": "wiki/weeks/2026-W50",
+      "error": null
+    },
+    {
+      "name": "catalog_commit",
+      "status": "succeeded",
+      "input_sha256": "102f39b9f3f4747f17295db743b0ceb42b56bc5da65de2353bfd983c6438b4f8",
+      "output_sha256": "4444259a7c8e5b6795c63e3fd6e22a5e5febcf80d4f9eba280d9280be00e5d77",
+      "cache_path": "data/processed_items.json",
+      "error": null
+    },
+    {
+      "name": "browser_open",
+      "status": "skipped",
+      "input_sha256": null,
+      "output_sha256": null,
+      "cache_path": null,
+      "error": null
+    }
+  ],
+  "selected_ids": [
+    "arxiv:2612.15631",
+    "arxiv:2612.05429",
+    "arxiv:2612.10354",
+    "arxiv:2612.13700",
+    "arxiv:2612.03411",
+    "arxiv:2612.18985",
+    "arxiv:2612.17346"
+  ],
+  "report_path": "wiki/weeks/2026-W50/index.html",
+  "processed_count": 7,
+  "api_token_usage": 0,
+  "relation_keys": [
+    [
+      "arxiv:2612.03411",
+      "arxiv:2609.20519",
+      "cites"
+    ],
+    [
+      "arxiv:2612.03411",
+      "arxiv:2612.10354",
+      "shared_foundation"
+    ],
+    [
+      "arxiv:2612.05429",
+      "arxiv:2609.10540",
+      "shared_foundation"
+    ],
+    [
+      "arxiv:2612.05429",
+      "arxiv:2610.39633",
+      "cites"
+    ],
+    [
+      "arxiv:2612.05429",
+      "arxiv:2612.13700",
+      "same_problem"
+    ],
+    [
+      "arxiv:2612.10354",
+      "arxiv:2609.20519",
+      "cites"
+    ],
+    [
+      "arxiv:2612.15631",
+      "arxiv:2609.33757",
+      "cites"
+    ],
+    [
+      "arxiv:2612.15631",
+      "arxiv:2612.17346",
+      "shared_foundation"
+    ]
+  ]
+}

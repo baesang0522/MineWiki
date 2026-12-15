@@ -78,22 +78,24 @@ button { cursor: pointer; background: #e8ece3; }
   <div class="overview">
     <section class="feature">
       <h2>최신 주간 리뷰</h2>
-      <strong lang="en">2026-W49</strong>
-      <a id="latest" href="wiki/weeks/2026-W49/index.html">주간 리뷰 읽기 <span aria-hidden="true">↗</span></a>
+      <strong lang="en">2026-W50</strong>
+      <a id="latest" href="wiki/weeks/2026-W50/index.html">주간 리뷰 읽기 <span aria-hidden="true">↗</span></a>
     </section>
     <section class="recent">
       <h2>최근 추가 자료</h2>
       <ul>
-        <li><small>개념</small><a href="wiki/concepts/spatiotemporal-example-conditioning-for-video-in-context-learning.html">Spatiotemporal example conditioning for video in-context learning</a></li>
-        <li><small>개념</small><a href="wiki/concepts/camera-routed-low-rank-geometric-adaptation.html">Camera-routed low-rank geometric adaptation</a></li>
-        <li><small>개념</small><a href="wiki/concepts/verified-progress-curriculum-for-robot-use-policies.html">Verified-progress curriculum for robot-use policies</a></li>
+        <li><small>개념</small><a href="wiki/concepts/audited-observation-action-pairs.html">Audited observation-action pairs</a></li>
+        <li><small>개념</small><a href="wiki/concepts/block-causal-video-streaming.html">Block-causal video streaming</a></li>
+        <li><small>개념</small><a href="wiki/concepts/capability-knock-out-testing.html">Capability knock-out testing</a></li>
       </ul>
     </section>
   </div>
   <section id="archive">
     <details>
-      <summary id="archive-list">전체 주차 <small>12주</small></summary>
+      <summary id="archive-list">전체 주차 <small>13주</small></summary>
       <ul class="weeks">
+        <li><b>2026-W50</b>
+<a href="wiki/weeks/2026-W50/index.html" aria-label="2026-W50 주간 리뷰">주간 리뷰</a><a href="wiki/news/2026-W50.html" aria-label="2026-W50 기술 뉴스">기술 뉴스</a>        </li>
         <li><b>2026-W49</b>
 <a href="wiki/weeks/2026-W49/index.html" aria-label="2026-W49 주간 리뷰">주간 리뷰</a><a href="wiki/news/2026-W49.html" aria-label="2026-W49 기술 뉴스">기술 뉴스</a>        </li>
         <li><b>2026-W48</b>
@@ -125,13 +127,49 @@ button { cursor: pointer; background: #e8ece3; }
     <h2>통합 검색</h2>
     <form role="search" id="search" hidden>
       <label>검색어<input type="search" id="query" placeholder="제목, 개념, 키워드 검색"></label>
-      <label>주차<select id="week"><option value="">전체 주차</option><option>2026-W50</option><option>2026-W49</option><option>2026-W48</option><option>2026-W47</option><option>2026-W46</option><option>2026-W45</option><option>2026-W44</option><option>2026-W43</option><option>2026-W42</option><option>2026-W41</option><option>2026-W40</option><option>2026-W39</option><option>2026-W38</option><option>2026-W37</option><option>2026-W36</option><option>2026-W35</option><option>2026-W34</option></select></label>
+      <label>주차<select id="week"><option value="">전체 주차</option><option>2026-W51</option><option>2026-W50</option><option>2026-W49</option><option>2026-W48</option><option>2026-W47</option><option>2026-W46</option><option>2026-W45</option><option>2026-W44</option><option>2026-W43</option><option>2026-W42</option><option>2026-W41</option><option>2026-W40</option><option>2026-W39</option><option>2026-W38</option><option>2026-W37</option><option>2026-W36</option><option>2026-W35</option><option>2026-W34</option></select></label>
       <label>자료 유형<select id="kind"><option value="">전체 유형</option><option>논문</option><option>개념</option><option>뉴스</option></select></label>
-      <label>출처<select id="source"><option value="">전체 출처</option><option>api.github.com</option><option>bfl.ai</option><option>blog.cloudflare.com</option><option>comfyui-wiki.com</option><option>github.com</option><option>google_deepmind</option><option>google_research</option><option>hcompany.ai</option><option>huggingface</option><option>huggingface.co</option><option>ifm.ai</option><option>kyutai.org</option><option>news.ycombinator.com</option><option>raw.githubusercontent.com</option><option>sensetime.com</option><option>thinkingmachines.ai</option><option>typesafe.ai</option><option>www.kakaocorp.com</option><option>www.reddit.com</option><option>www.sensetime.com</option></select></label>
+      <label>출처<select id="source"><option value="">전체 출처</option><option>allenai.org</option><option>api.github.com</option><option>bfl.ai</option><option>blog.cloudflare.com</option><option>comfyui-wiki.com</option><option>github.com</option><option>google_deepmind</option><option>google_research</option><option>hcompany.ai</option><option>huggingface</option><option>huggingface.co</option><option>ifm.ai</option><option>kyutai.org</option><option>news.ycombinator.com</option><option>onpremworld.com</option><option>raw.githubusercontent.com</option><option>sensetime.com</option><option>thinkingmachines.ai</option><option>typesafe.ai</option><option>www.kakaocorp.com</option><option>www.reddit.com</option><option>www.sensetime.com</option></select></label>
       <button type="reset">초기화</button>
     </form>
-    <p id="count" role="status">자료 182건</p>
+    <p id="count" role="status">자료 203건</p>
     <ul id="results">
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="audited-observation-action-pairs 출처 검사를 거친 관찰과 행동 쌍 생성 영상과 명령 및 원본 기록을 묶어 대응을 검사한 자료다.">
+        <small>개념</small><a href="wiki/concepts/audited-observation-action-pairs.html">Audited observation-action pairs</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aaudited-observation-action-pairs" aria-label="Audited observation-action pairs 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="block-causal-video-streaming 블록 인과 영상 스트리밍 영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.">
+        <small>개념</small><a href="wiki/concepts/block-causal-video-streaming.html">Block-causal video streaming</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Ablock-causal-video-streaming" aria-label="Block-causal video streaming 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="capability-knock-out-testing 기능 비활성화 검사 선택한 기능을 끈 사본으로 검사 집합의 민감도를 확인하는 절차다.">
+        <small>개념</small><a href="wiki/concepts/capability-knock-out-testing.html">Capability knock-out testing</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Acapability-knock-out-testing" aria-label="Capability knock-out testing 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="codeaudio 코드 오디오 겹치는 창의 코사인 계수와 이득 등을 코드로 적는 소리 표현이다.">
+        <small>개념</small><a href="wiki/concepts/codeaudio.html">CodeAudio</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Acodeaudio" aria-label="CodeAudio 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="engine-conditioned-neural-rendering 엔진 조건부 신경 렌더링 실행 엔진이 만든 장면을 조건으로 시각적 세부를 합성하는 방식이다.">
+        <small>개념</small><a href="wiki/concepts/engine-conditioned-neural-rendering.html">Engine-conditioned neural rendering</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aengine-conditioned-neural-rendering" aria-label="Engine-conditioned neural rendering 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="event-guided-local-future-credit 사건 중심 국소 보상 할당 사건 주변에서 같은 이력을 공유하는 후보를 나누고 뒤에 드러나는 결과를 앞의 선택에 반영한다.">
+        <small>개념</small><a href="wiki/concepts/event-guided-local-future-credit.html">Event-guided local future credit</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aevent-guided-local-future-credit" aria-label="Event-guided local future credit 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="executable-visual-programs 실행형 시각 프로그램 시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.">
+        <small>개념</small><a href="wiki/concepts/executable-visual-programs.html">Executable visual programs</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aexecutable-visual-programs" aria-label="Executable visual programs 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="frozen-behavioral-specification 고정 행동 명세 구현 변경 전 관찰 가능한 입출력 기준을 정하고 유지한다.">
+        <small>개념</small><a href="wiki/concepts/frozen-behavioral-specification.html">Frozen behavioral specification</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Afrozen-behavioral-specification" aria-label="Frozen behavioral specification 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="physics-typed-part-programs 물리 유형별 부품 프로그램 부품마다 계산할 물리 유형과 결합을 지정한 실행 명세다.">
+        <small>개념</small><a href="wiki/concepts/physics-typed-part-programs.html">Physics-typed part programs</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aphysics-typed-part-programs" aria-label="Physics-typed part programs 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="pixel-difference-masked-rendering 픽셀 차이 기반 영역 렌더링 원본과 초안의 색 차이에서 다시 그릴 영역을 정한다.">
+        <small>개념</small><a href="wiki/concepts/pixel-difference-masked-rendering.html">Pixel-difference masked rendering</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Apixel-difference-masked-rendering" aria-label="Pixel-difference masked rendering 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="projected-end-effector-conditioning 말단 장치 투영 조건화 로봇 도구의 목표를 영상 좌표에 투영해 생성 위치를 알려 준다.">
+        <small>개념</small><a href="wiki/concepts/projected-end-effector-conditioning.html">Projected end-effector conditioning</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aprojected-end-effector-conditioning" aria-label="Projected end-effector conditioning 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="simulation-failure-rule-reuse 시뮬레이션 실패 규칙 재사용 물체별 실패에서 공통 원인을 찾아 생성 도구에 반영한다.">
+        <small>개념</small><a href="wiki/concepts/simulation-failure-rule-reuse.html">Simulation failure rule reuse</a><time>2026-W51</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Asimulation-failure-rule-reuse" aria-label="Simulation failure rule reuse 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W49", "google_deepmind"], ["2026-W50", ""]]' data-terms="spatiotemporal-example-conditioning-for-video-in-context-learning 비디오 문맥 학습의 시공간 예시 조건화 evaluation in-context-learning video 모델 가중치를 바꾸지 않고 이미지·비디오 예시를 문맥에 배치해 원하는 시각 변환을 전달하는 방식이다.">
         <small>개념</small><a href="wiki/concepts/spatiotemporal-example-conditioning-for-video-in-context-learning.html">Spatiotemporal example conditioning for video in-context learning</a><time>2026-W50</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Aspatiotemporal-example-conditioning-for-video-in-context-learning" aria-label="Spatiotemporal example conditioning for video in-context learning 연구 맵에서 보기">연구 맵 ↗</a>      </li>
@@ -153,6 +191,33 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="개념" data-origins='[["2026-W49", "huggingface"], ["2026-W50", ""]]' data-terms="metered-task-adaptive-harness-control 계측 기반 과제 적응형 하네스 제어 agents harness memory 해결 절차의 통제권을 모델에 두되 실행 경계는 호스트가 유지하는 에이전트 설계다.">
         <small>개념</small><a href="wiki/concepts/metered-task-adaptive-harness-control.html">Metered task-adaptive harness control</a><time>2026-W50</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Ametered-task-adaptive-harness-control" aria-label="Metered task-adaptive harness control 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.18985 2612.18985  화면 속 집게가 닫힌 것처럼 보이더라도 제어기에 들어간 목표와 실제 실행 결과를 영상에서 정확히 복원하기는 어렵다. 한쪽 손이 물체 뒤에 가리거나 물건이 미끄러지면 같은 명령에 다른 결과가 나올 수 있다. 이 연구는 원래 명령을 보존한 채 다른 관찰을 공급하고, 그 관찰이 성공의 증거로 잘못 쓰이지 않도록 구분한다. 양팔의 끝에서 도구가 놓여야 할 위치와 방향, 벌어진 폭을 촬영 시각에 맞추고 카메라 보정값으로 목표를 화면 위에 옮긴다. 어느 부분에 동작이 일어날지 알려 주고 그 조건으로 생성한 관찰에 원래의 명령을 연결한다. 검사한 자료에는 출처와 시간 대응을 남기되 생성된 집게가 그 동작을 성공했다는 꼬리표는 붙이지 않는다. audited-observation-action-pairs projected-end-effector-conditioning">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/06-arxiv-2612.18985-2cbb7f5675.html">Action-Conditioned Video World Model as a Generalist Robotic Data Platform</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.18985" aria-label="Action-Conditioned Video World Model as a Generalist Robotic Data Platform 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W50", "allenai.org"], ["2026-W50", "github.com"], ["2026-W50", "huggingface.co"], ["2026-W50", "onpremworld.com"]]' data-terms="asymmetric-retrieval-instructions 비대칭 검색 지시 과학 문헌 검색 임베딩 짧은 질문으로 긴 문서를 찾을 때 질문 쪽에만 검색 목적을 명시하는 방식이다.">
+        <small>개념</small><a href="wiki/concepts/asymmetric-retrieval-instructions.html">Asymmetric retrieval instructions</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aasymmetric-retrieval-instructions" aria-label="Asymmetric retrieval instructions 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.17346 2612.17346  문장으로 물체의 종류를 지시하는 것과 어느 좌표에 몇 개를 놓을지 끝까지 지키게 만드는 일은 다르다. 그림의 압축 표현에서는 위치와 질감, 모양을 결정하는 정보가 얽힐 수 있다. 저자들은 화면에 이미 드러난 배치를 보고 부족한 부분을 프로그램으로 직접 바꿀 수 있는 시점을 생성 절차에 넣는다. 프로그램을 실행하기 전후의 색 차이에서 수정 범위를 찾는다. 압축 공간에서는 어느 칸을 새로 그릴지 결정하는 이진 지도를 쓰고 화면으로 복원한 뒤에는 경계를 부드럽게 섞는 지도를 쓴다. 바깥은 원래 화면에서 그대로 가져오므로 매번 압축하고 풀면서 관련 없는 글자나 배경이 조금씩 달라지는 경로를 줄인다. executable-visual-programs pixel-difference-masked-rendering">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/07-arxiv-2612.17346-d99cf6e521.html">Code as Pixels: Language Model Programs for Better Image Diffusion</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.17346" aria-label="Code as Pixels: Language Model Programs for Better Image Diffusion 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.10354 2612.10354  같은 계산을 여러 호환 경로에서 조금씩 다르게 구현했다면 빈 줄을 지워도 어느 경로가 실제로 호출되는지 계속 따라가야 한다. 에이전트는 그 과정에서 관련 파일을 읽고 중간 결과를 문맥에 넣는다. 여기서 줄이려는 비용은 소스의 표면적인 길이와 함께 사용자가 고른 기능을 이해하려고 거쳐야 하는 구조에서 생긴다. 작성자는 빈 작업 공간에서 동작 명세에 맞춰 구현하고 시험 설계자는 원래 구현에서 기대값을 얻는다. 실행과 합격 판정은 정해진 코드가 맡는다. 양쪽이 공유하는 것은 사용자가 유지하기로 정한 기능이며 작성자가 만든 결과에 맞춰 통과 조건을 느슨하게 바꿀 수 없도록 역할별 도구와 접근 범위를 나눈다. capability-knock-out-testing frozen-behavioral-specification">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/03-arxiv-2612.10354-dbbc2803e4.html">Nanolize Code with Agents</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.10354" aria-label="Nanolize Code with Agents 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.15631 2612.15631  자막에서 한 단어를 바꾸거나 찻잔의 손잡이만 움직이려면 요청이 가리키는 부분을 생성 결과에서 다시 찾아야 한다. 압축된 내부 표현을 언어와 연결해도 그 안의 어느 값이 손잡이를 담당하는지 바로 보이지 않는다. 저자들이 풀려는 문제는 사람이 지목하는 속성과 실제 결과를 만드는 연산 사이에 추적할 수 있는 대응을 두는 것이다. 공통점은 명령이 어떤 출력에 영향을 주는지 실행 규칙으로 정해진다는 것이다. 글자에는 문자열을, 선에는 제어점을, 소리에는 구간과 주파수별 가중치를 적는다. 이들이 같은 수학적 단위로 변환되는 것은 아니다. 생성기는 조건에 맞는 문서를 쓰고 각 요소의 실제 해석은 그 종류에 맞는 실행 규칙이 맡는다. codeaudio executable-visual-programs">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/01-arxiv-2612.15631-8604e69a79.html">Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.15631" aria-label="Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="뉴스" data-origins='[["2026-W50", "allenai.org"], ["2026-W50", "github.com"], ["2026-W50", "huggingface.co"], ["2026-W50", "onpremworld.com"]]' data-terms="news-134fd6ffe07bb911 연구 자료실에서 후보를 찾는 문제와 후보 순서를 정하는 문제를 다른 지표로 시험할 수 있다. 외부 소개와 코드 공개를 확인했으나 독립 재현이나 폭넓은 반응은 확인하지 못했다. Asymmetric retrieval instructions">
+        <small>뉴스</small><a href="wiki/news/2026-W50.html#news-134fd6ffe07bb911">SPECTER3로 논문을 찾을 때 질문과 문서를 다르게 읽는 이유</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-news%3Anews-134fd6ffe07bb911" aria-label="SPECTER3로 논문을 찾을 때 질문과 문서를 다르게 읽는 이유 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.03411 2612.03411  케이블은 길이를 따라 굽고 비틀리며 수건은 넓은 면을 따라 늘어나고 접힌다. 쿠션은 내부 부피까지 눌린다. 단단한 정도를 한 숫자로 조절해도 어떤 방향의 변형을 표현할 수 있는지까지 바뀌지는 않는다. 서로 다른 방식으로 움직이는 부품이 만나는 곳에서 힘이 전달되도록 연결을 정의하는 일도 남는다. 계산 설정으로 해결할 수 있으면 물성과 형상에서 설정을 계산하는 규칙을 고친다. 모양이나 지지 위치를 바꿔야 한다면 정적 검사에서 생성자에게 이유를 돌려준다. 누르는 위치가 잘못됐거나 측정 방식에 문제가 있을 때는 시험 프로그램을 고친다. 이렇게 생성 절차 전체를 감싸는 도구와 규칙을 논문에서는 하네스라고 부른다. frozen-behavioral-specification physics-typed-part-programs simulation-failure-rule-reuse">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/05-arxiv-2612.03411-f80ac8aa5f.html">USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.03411" aria-label="USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.05429 2612.05429  진행 중인 방송에서 새 지시는 이미 만들어진 상황에 더해진다. 인물이 물건을 들고 있다면 어느 손을 쓸 수 있는지부터 알아야 한다. 편집 도중 배경을 바꾸더라도 원래의 동작 시각을 지켜야 하며 게임에서는 앞서 바꾼 규칙이 남아야 한다. 이전 화면을 기억하는 것만으로 이 조건들을 모두 표현하기는 어렵다. 화면을 생성하기 전에 무엇이 장면의 사실을 정하는지 작업마다 구분한다. 실시간 편집에서는 원본의 같은 시점이 자세를 정한다. 게임에서는 코드와 엔진이 다음 장면을 결정하고 참고 이미지는 표현 양식을 정한다. 이 구분을 두면 화면의 질감을 바꾸면서도 동작의 근거를 따로 유지할 수 있다. block-causal-video-streaming engine-conditioned-neural-rendering executable-world-state">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/02-arxiv-2612.05429-8fb5cd42cc.html">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.05429" aria-label="Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W50", "huggingface"]]' data-terms="arxiv:2612.13700 2612.13700  끈이 없는 조끼를 입은 사람이 가슴 앞에서 무언가 당기는 시늉을 한다. 새로 입힐 옷에 끈이 있으면 손끝과 깃 사이에 팽팽해지는 끈을 그려야 한다. 원본에는 이 연결을 알려 주는 픽셀이 없다. 반대로 새 옷에 없는 부품까지 만들어 내면 사람의 의도처럼 보이는 동작을 충실히 따르더라도 옷의 구조를 틀리게 된다. 같은 과거에서 출발해 상호작용이 시작되는 묶음부터 여러 후보를 만든다. 손이 움직인 즉시 천이 따라오지 않을 수 있어 다음 묶음까지 보고 반응을 평가한다. 그 판단을 갈라지기 시작한 묶음의 학습에 반영한다. 미래의 결과를 학습 신호로 쓰면서 실시간 생성은 현재까지 들어온 정보만으로 진행한다. block-causal-video-streaming event-guided-local-future-credit">
+        <small>논문</small><a href="wiki/weeks/2026-W50/papers/04-arxiv-2612.13700-4e08161acf.html">WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On</a><time>2026-W50</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.13700" aria-label="WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W48", "huggingface"], ["2026-W49", ""]]' data-terms="budget-matched-non-revisit-moe-control 예산을 맞춘 비재방문 MoE 대조군 experimental-design language-model moe 저장 가중치, 계산량과 캐시를 비슷하게 맞춘 뒤 독립 층과 공유 반복 층을 비교한다.">
         <small>개념</small><a href="wiki/concepts/budget-matched-non-revisit-moe-control.html">Budget-matched non-revisit MoE control</a><time>2026-W49</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Abudget-matched-non-revisit-moe-control" aria-label="Budget-matched non-revisit MoE control 연구 맵에서 보기">연구 맵 ↗</a>      </li>
@@ -573,7 +638,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="개념" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""]]' data-terms="claim-scoped-asymmetric-verification 주장 단위 비대칭 검증 agents verification 전체 과제를 다시 풀기보다 중요한 주장 하나와 그 근거를 독립 문맥에서 공격적으로 확인하는 검증 방식이다.">
         <small>개념</small><a href="wiki/concepts/claim-scoped-asymmetric-verification.html">Claim-scoped asymmetric verification</a><time>2026-W39</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Aclaim-scoped-asymmetric-verification" aria-label="Claim-scoped asymmetric verification 연구 맵에서 보기">연구 맵 ↗</a>      </li>
-      <li data-kind="개념" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""]]' data-terms="executable-world-state 실행 가능한 세계 상태 simulation state world-models 지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.">
+      <li data-kind="개념" data-origins='[["2026-W37", "huggingface"], ["2026-W50", "huggingface"], ["2026-W38", ""]]' data-terms="executable-world-state 실행 가능한 세계 상태 simulation state world-models 지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.">
         <small>개념</small><a href="wiki/concepts/executable-world-state.html">Executable world state</a><time>2026-W38</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Aexecutable-world-state" aria-label="Executable world state 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""]]' data-terms="state-augmented-box-control-compilation 상태 확장 상자 제어 컴파일 geometry rendering world-models 방향성 입체 상자와 개체 속성을 카메라에 맞는 식별·의미·운동 맵으로 변환하는 절차다.">

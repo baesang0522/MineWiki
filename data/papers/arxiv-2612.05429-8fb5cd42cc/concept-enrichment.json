@@ -1,0 +1,192 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.05429",
+  "analysis_sha256": "a2a7b54f2af6f85a7cdb650f20b54dade1952e860059afa100abc674a1a51d22",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Executable world state",
+      "aliases": [],
+      "tags": [],
+      "content": {
+        "overview_ko": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
+        "why_needed_ko": "관찰 영상 밖의 사실도 미래 행동과 결과에 영향을 준다.",
+        "core_idea_ko": "상태의 기준을 엔진에 두고 영상 생성은 해당 상태를 표현하게 한다.",
+        "steps_ko": [
+          "개체와 규칙 초기화",
+          "행동 유효성 확인",
+          "효과와 사건 적용",
+          "상태 보존"
+        ],
+        "formula_or_procedure_ko": "현재 상태와 행동을 실행 규칙에 적용해 다음 상태를 계산한다.",
+        "example_ko": "인물이 화면 밖으로 나가도 체력과 진영이 유지돼 다시 등장할 때 같은 규칙이 적용되는 설명용 예시다.",
+        "advantages_ko": [
+          "규칙을 직접 편집하고 검사할 수 있다.",
+          "비시각적 사실을 보존한다."
+        ],
+        "limitations_ko": [
+          "초기 프로그램의 정확성이 필요하다.",
+          "렌더러의 시각적 충실도는 별도 문제다."
+        ],
+        "changed_components_ko": [
+          "세계 사실과 전이의 권위 있는 저장 위치"
+        ],
+        "unchanged_components_ko": [
+          "관찰 영상의 세부 외형을 생성하는 역할"
+        ],
+        "uncertainty_ko": "전투 장면의 거친 상태 지표를 평가했으며 모든 규칙과 개체별 정밀 대응을 검증한 것은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "게임에서 코드가 정하는 사실과 생성 영상의 외관이 어긋날 수 있는 이유를 이전의 실행 상태 개념과 함께 읽을 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Engine-conditioned neural rendering",
+      "aliases": [
+        "엔진 조건부 신경 렌더링"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "실행 엔진이 만든 장면을 조건으로 시각적 세부를 합성하는 방식이다.",
+        "why_needed_ko": "장면의 움직임을 지키면서도 외관을 바꾸고 싶을 때 쓴다.",
+        "core_idea_ko": "구조와 화풍에 서로 다른 입력을 준다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "엔진을 실행하고 화면을 시간순으로 대응시킨 뒤 참고 양식을 입힌다.",
+        "example_ko": "같은 카메라 이동을 유지하며 거리를 수채화처럼 표현한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "가려진 상태가 화면만으로 전달되지는 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 61,
+          "section_title": "Streaming Game Rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "Our renderer uses the same diffusion Transformer architecture as Vidu S3-Editing. The low-fidelity gameplay video provides the scene layout, character motion, and camera trajectory. A separate reference image provides the visual style and can depict a different scene. The model processes the gameplay, reference, and noisy target tokens together.",
+          "line_start": 373,
+          "line_end": 382,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Streaming Game Rendering."
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "Conventional games define story branches, character rosters, and gameplay rules before play begins. In Vidu S3-Game, a coding agent initializes the playable scene and core rules from the game description, and a dedicated multi-agent system maintains the persistent world state and evolves the game during play. As the session runs, the runtime records player actions, dialogue history, and world-state transitions. At key event milestones or upon player-initiated interactions, three specialized agents collaborate to author upcoming plot stages and characters from recent player behavior, enact non-player characters, and refine the executable game code.",
+          "line_start": 357,
+          "line_end": 366,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        },
+        {
+          "section_order": 59,
+          "section_title": "Agent-Based Game Generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "riggers, and resolve state or logic inconsistencies. The runtime applies code patches in place without resetting the session and retains the revised logic and persistent world state across scenes, carrying each change forward to shape later events and available actions.",
+          "line_start": 357,
+          "line_end": 366,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "세션을 다시 시작하지 않는 변경"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "게임 엔진의 단순한 화면을 기준으로 동작을 고정하고 표현 양식은 다른 자료에서 가져오는 분업을 설명한다.",
+      "prerequisites": [
+        "Executable world state"
+      ],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Block-causal video streaming",
+      "aliases": [
+        "블록 인과 영상 스트리밍"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
+        "why_needed_ko": "입력이 끝나기 전에 출력을 계속 내야 한다.",
+        "core_idea_ko": "완성한 과거의 문맥을 다음 묶음에 전달한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 입력을 받아 이전 문맥과 함께 처리하고 결과를 다음 시점에 넘긴다.",
+        "example_ko": "한 동작을 여러 구간에 걸쳐 그린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "묶음이 커지면 대기 시간이 늘 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 47,
+          "section_title": "Causal Streaming Training.",
+          "source": "huggingface_markdown",
+          "excerpt": "We initialize the streaming editor from the bidirectional model and apply block-causal temporal attention to the target stream.",
+          "line_start": 297,
+          "line_end": 304,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 영상 생성 시스템 보고서 · Causal Streaming Training."
+        },
+        {
+          "section_order": 19,
+          "section_title": "Causal Training via Hybrid Forcing and Self-Replay Forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "we replace bidirectional temporal attention with block-causal temporal attention. In _Hybrid Forcing_, we sample between Teacher Forcing (TF), which conditions on clean ground-truth history, and Diffusion Forcing (DF) [[36](https://arxiv.org/html/2612.05429#bib.bib18)], which adds noise to the ground-truth history at sampled noise levels.\n\nIn _Self-Replay Forcing_ (SRF; Figure [5](https://arxiv.org/html/2612.05429#S2.F5 \"Figure 5 ‣ Bidirectional Training.",
+          "line_start": 143,
+          "line_end": 156,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "과거를 보여 주는 방법"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "영상 묶음 안팎에서 사용할 수 있는 시간 정보의 차이를 아바타와 실시간 편집의 공통 기반으로 살펴본다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

@@ -1,0 +1,206 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 5,
+          "section_title": "3.1 Head-camera video adaptation",
+          "summary_ko": "원자료의 로봇 상태를 영상 시각에 먼저 맞추고 그다음 겹치지 않는 구간으로 자른다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.1 Head-camera video adaptation",
+              "source": "huggingface_markdown",
+              "excerpt": "Here c anchors the embodiment, workspace, and target objects, while a_{1:T} specifies bimanual hand pose and gripper timing over the rollout.\n\nVideo and action alignment.",
+              "line_start": 52,
+              "line_end": 69,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "영상의 시각을 기준으로 기록 맞추기"
+            },
+            {
+              "section_order": 5,
+              "section_title": "3.1 Head-camera video adaptation",
+              "source": "huggingface_markdown",
+              "excerpt": "We align robot states to native video timestamps before slicing nonoverlapping windows. Each clip retains head-camera RGB, per-arm 3D position, 6D rotation, aperture in [0,1] (closed to open), and joint angles where available.",
+              "line_start": 52,
+              "line_end": 69,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "영상의 시각을 기준으로 기록 맞추기"
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Decoupled EEF conditioning and scene text",
+          "summary_ko": "각 팔의 도구 끝을 카메라로 본 위치에 투영하고 그 주변에 확률 종 모양으로 퍼지는 표시를 둔다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.2 Decoupled EEF conditioning and scene text",
+              "source": "huggingface_markdown",
+              "excerpt": "On the trajectory branch, we express each valid arm’s pose relative to frame 0 in its source coordinate frame:\n\n\\Delta p_{t}=p_{t}-p_{0},\\qquad\\Delta R_{t}=R_{0}^{\\top}R_{t},(3)\n\nand normalize pose changes within each em",
+              "line_start": 70,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "양팔을 한 화면 안에 표시하기"
+            },
+            {
+              "section_order": 6,
+              "section_title": "3.2 Decoupled EEF conditioning and scene text",
+              "source": "huggingface_markdown",
+              "excerpt": "When neither arm has valid position and rotation, the action branch contributes zero and generation falls back to image and text. To localize the hands, we project valid tool tips with verified calibration and retain only projections inside the image with depth z>0.05 m. Each arm contributes three channels on the latent patch grid: a Gaussian heatmap (\\sigma{=}1.5 cells), normalized depth weighted by that heatmap, and aperture weighted by the same heatmap.\n\nSpatial residual conditioning. Frame-level modulation broadcasts an action across all image patches and cannot specify where it occurs.",
+              "line_start": 70,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "양팔을 한 화면 안에 표시하기"
+            },
+            {
+              "section_order": 6,
+              "section_title": "3.2 Decoupled EEF conditioning and scene text",
+              "source": "huggingface_markdown",
+              "excerpt": "PE-v3 captions describe the robot, workspace, and target objects from the initial frame alone. They omit arm motion and gripper timing so that the EEF trajectory specifies motion. We exclude candidates without a matching caption.",
+              "line_start": 70,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "양팔을 한 화면 안에 표시하기"
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.3 Efficient batch generation",
+          "summary_ko": "생성 비용을 줄이기 위해 화면 특징을 전부 서로 비교하는 계산을 줄이고 교사의 긴 복원 절차를 짧은 학생 절차로 옮긴다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3.3 Efficient batch generation",
+              "source": "huggingface_markdown",
+              "excerpt": "We reduce rollout cost in three places. Video sparse attention (VSA) reduces attention work in the student; few-step distillation compresses the teacher ODE into a short student sampler with guidance-fit targets; and an optional approximate decoder reduces export cost while the full video VAE still encodes the first frame. We keep the teacher’s spatial EEF residual path during distillation and re-check action response with matched interventions before promoting a student for batch generation. Parallel generation increases batch throughput rather than single-window speed.",
+              "line_start": 92,
+              "line_end": 95,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "대량 생성과 한 번의 응답 속도"
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.4 Audited H-packs and training consumers",
+          "summary_ko": "첫 검사는 영상을 읽을 수 있고 출처가 완전한지 살핀다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "3.4 Audited H-packs and training consumers",
+              "source": "huggingface_markdown",
+              "excerpt": "The actions specify intended motion, not what the generated gripper actually executed.\n\nAudit and supervision. We distinguish real teleoperation (R), simulator demonstrations or independently verified executions (S), and generated video with source actions (H). The audit checks completeness and provenance (G0) and valid trajectories and video–action alignment (G1). We exclude failed checks, including undecodable videos. Verified execution, success, or preference evidence (G2) is separate. H-packs always leave task success unknown.",
+              "line_start": 96,
+              "line_end": 109,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "검사에 합격한 자료가 뜻하는 것"
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.3 Adaptation fidelity",
+          "summary_ko": "원래 영상 모델과 적응을 거친 모델을 같은 로봇 사례에 적용한 비교에는 머리 시점 학습과 손끝 위치 조건이 함께 들어간다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "4.3 Adaptation fidelity",
+              "source": "huggingface_markdown",
+              "excerpt": "Echo-RoboWorld reconstructs future observations more faithfully than the untuned FL2VA backbone on 12 matched AgiBot examples. PSNR rises by 1.36 dB and SSIM by 0.1088, while LPIPS falls by 0.0647 ([Figure 6](https://arxiv.org/html/2612.18985#S4.F6 \"In 4.3 Adaptation fidelity ‣ 4 Experiments ‣ Action-Conditioned Video World Model as aGeneralist Robotic Data Platform\")).",
+              "line_start": 136,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 장면을 놓고 비교한 결과의 경계"
+            },
+            {
+              "section_order": 13,
+              "section_title": "4.3 Adaptation fidelity",
+              "source": "huggingface_markdown",
+              "excerpt": "The episodes overlap Echo-RoboWorld’s training data ([Section A.3](https://arxiv.org/html/2612.18985#A1.SS3 \"A.3 Matched head-camera fidelit",
+              "line_start": 136,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 장면을 놓고 비교한 결과의 경계"
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "4.4 Fixed-budget Mixture-H continuation",
+          "summary_ko": "자료가 적은 조건도 같은 횟수만큼 학습하므로 한 구간을 더 자주 다시 보게 된다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "4.4 Fixed-budget Mixture-H continuation",
+              "source": "huggingface_markdown",
+              "excerpt": "More distinct Mixture-H windows lower held-out action loss at fixed updates. Holding the update budget fixed isolates observation diversity from optimization length: smaller pools revisit the same windows across more epochs rather than receiving fewer gradient steps. Starting from OpenWAM \\alpha (seed 42), we continue training on nested subsets with N\\in\\{10\\text{k},30\\text{k},100\\text{k},300\\text{k},982\\text{k}\\} distinct audited windows and allot C{=}32{,}768 updates to each.",
+              "line_start": 142,
+              "line_end": 165,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "업데이트 수를 같게 두면 보이는 것"
+            },
+            {
+              "section_order": 14,
+              "section_title": "4.4 Fixed-budget Mixture-H continuation",
+              "source": "huggingface_markdown",
+              "excerpt": "At the budget endpoint, parent-isolated held-out action flow-matching loss L_{\\mathrm{action,valid}} falls monotonically from 0.02561 to 0.00781.",
+              "line_start": 142,
+              "line_end": 165,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "업데이트 수를 같게 두면 보이는 것"
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "4.5 RoboTwin head substitution SFT",
+          "summary_ko": "머리 화면만 바꾸고 손목의 두 화면과 목표 명령, 값의 크기를 맞추는 기준은 시뮬레이터에서 가져온 채 고정한다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "4.5 RoboTwin head substitution SFT",
+              "source": "huggingface_markdown",
+              "excerpt": "At quotas of 0\\%, 20\\%, 40\\%, 60\\%, and 80\\%, we replace only head RGB with paired audited H, retaining the S wrist views, parent EEF targets, and S-only normalization.\n\nRelative to the 0\\% simulator-only arm, a modest 20\\% H quota raises clean Elo by +52, whereas 40\\%, 60\\%, and 80\\% push clean Elo below baseline (to -26, -101, and -128). Randomized Elo rises through 60\\% H (+223) and then eases slightly at 80\\% (+195), so further substitution past mid dose continues to hurt clean execution without additional randomized gain. On clean evaluation, Elo gains concentrate in a few tasks such as dual-bottle and dual-shoe pick-and-place, while several others show no gain past 20\\% H.",
+              "line_start": 166,
+              "line_end": 175,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "시점을 하나만 교체하는 비교"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

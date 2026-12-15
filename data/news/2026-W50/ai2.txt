@@ -1,0 +1,7 @@
+December 8, 2026
+four embedding models
+SPECTER3-base averaged 0.828 nDCG@10
+82.4% Recall@100
+SPECTER2 uses adapters
+still trails the reranker
+Shorter embeddings

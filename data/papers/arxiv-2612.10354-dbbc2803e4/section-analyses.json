@@ -1,0 +1,242 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 3,
+          "section_title": "2.1 Problem Setup, Target Selection, and Oversight",
+          "summary_ko": "검토 화면에서는 핵심 기능이나 전체 기능을 출발점으로 삼고 선택 기능을 조절할 수 있지만 기반 기능과 필수 의존성은 잠긴다.",
+          "evidence": [
+            {
+              "section_order": 3,
+              "section_title": "2.1 Problem Setup, Target Selection, and Oversight",
+              "source": "huggingface_markdown",
+              "excerpt": "On the review page, the user starts from the agent-recommended preset (_Core features_) or _All features_, toggles optional capabilities while foundations and required dependencies stay locked, optionally consults a read-only assistant, and clicks _Submit & start_.",
+              "line_start": 30,
+              "line_end": 41,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "유지 범위를 먼저 잠근다"
+            }
+          ]
+        },
+        {
+          "section_order": 4,
+          "section_title": "2.2 Roles, Tools, and the Flexible Pipeline",
+          "summary_ko": "제어 역할은 다음 작업을 고르지만 소스 내용을 직접 읽거나 검사 결과의 합격 여부를 판단하지 않는다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "2.2 Roles, Tools, and the Flexible Pipeline",
+              "source": "huggingface_markdown",
+              "excerpt": "Four core roles run the workflow ([Fig.1](https://arxiv.org/html/2612.10354#S1.F1 \"In 1 Introduction ‣ nanolize Code with Agents\"), top left). The _controller_ is the top-level scheduling agent that decides what runs next without reading source code or judging check outcomes. It coordinates three roles: the _author_, an agent that writes and repairs the new code; the _test designer_, an agent that adds public-interface tests where coverage is missing; and the _verifier_, deterministic code that executes checks, tracks code size and packages delivery.",
+              "line_start": 42,
+              "line_end": 59,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "누가 다음 작업을 고르고 누가 합격을 정하나"
+            },
+            {
+              "section_order": 4,
+              "section_title": "2.2 Roles, Tools, and the Flexible Pipeline",
+              "source": "huggingface_markdown",
+              "excerpt": "each enforcing its own prerequisites so required steps cannot be skipped. Routine stages advance automatically in a default order, while the controller chooses the next tool at decision points.",
+              "line_start": 42,
+              "line_end": 59,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "누가 다음 작업을 고르고 누가 합격을 정하나"
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+          "summary_ko": "매번 검증할 때 실제로 검사한 파일의 내용에 대응하는 해시를 기록하고 이후 변경이 생기면 통과 기록을 무효화한다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+              "source": "huggingface_markdown",
+              "excerpt": "Without this boundary, shortcuts are easier than genuine simplification: test designers could tailor tests to bugs in the new code, authors could hard-code visible test cases, and the controller could weaken editable checks to pass.",
+              "line_start": 60,
+              "line_end": 75,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "통과한 파일과 전달하는 파일의 일치"
+            },
+            {
+              "section_order": 5,
+              "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+              "source": "huggingface_markdown",
+              "excerpt": "the test designer reads the original code, existing tests and capability specifications, never the new code.",
+              "line_start": 60,
+              "line_end": 75,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "통과한 파일과 전달하는 파일의 일치"
+            },
+            {
+              "section_order": 5,
+              "section_title": "2.3 Anti-Hacking Firewall and Safeguards",
+              "source": "huggingface_markdown",
+              "excerpt": "Every verification pass is bound to the tested files’ exact content hashes, so any subsequent edit, even to shrink code size, invalidates the pass and requires a full retest before delivery.",
+              "line_start": 60,
+              "line_end": 75,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "통과한 파일과 전달하는 파일의 일치"
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "2.4 Freezing Behavior Checks and Verification",
+          "summary_ko": "원본을 격리해 복사한 뒤 선택한 말단 기능을 일시적으로 끄고 관련 검사가 실제로 실패하는지 살핀다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "2.4 Freezing Behavior Checks and Verification",
+              "source": "huggingface_markdown",
+              "excerpt": "First, nanolize adapts existing checks onto public behavior and records the _baseline_. It retains checks that already target public interfaces, adapts tests that touch internal helpers or excluded features onto public entry points, and marks assertions on purely descriptive comments or docstrings as unverified. Repeated runs on the original repository record a stable baseline and filter out flaky checks.",
+              "line_start": 76,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+            },
+            {
+              "section_order": 6,
+              "section_title": "2.4 Freezing Behavior Checks and Verification",
+              "source": "huggingface_markdown",
+              "excerpt": "To verify that the suite detects broken features, nanolize temporarily disables (_knocks out_) each selected capability leaf in an isolated copy of the original repository via automated fault instrumentation across interpreted and compiled languages, then reruns the related checks. When a knock-out goes undetected, the _test designer_ adds public-interface tests whose expected outputs are captured on the original repository; each addition is accepted only after passing repeated stability runs and catching the knock-out.",
+              "line_start": 76,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+            },
+            {
+              "section_order": 6,
+              "section_title": "2.4 Freezing Behavior Checks and Verification",
+              "source": "huggingface_markdown",
+              "excerpt": "idden. Each repair screens failed and related checks before rerunning the full suite, up to a bounded repair limit. At termination, nanolize selects the strongest saved version and assigns one of three statuses: _Succeeded_ when every frozen check passes without unverified items; _Completed with gaps_ when all executed checks pass but verification gaps remain (such as skipped flaky original tests or unresolved speed checks); and _Delivered with failures_ when behavior check failures remain.",
+              "line_start": 76,
+              "line_end": 91,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "고장 난 경우에도 통과하는 검사를 찾기"
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "2.5 Specification-Driven Rewriting",
+          "summary_ko": "명세는 공개 함수의 인수와 자료형, 설정 기본값, 명령행 선택지와 관찰할 수 있는 동작을 정한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "2.5 Specification-Driven Rewriting",
+              "source": "huggingface_markdown",
+              "excerpt": "On the writing side of the firewall, the author implements the nano repository from the behavioral specification in an empty workspace, reorganizing modules and functions freely around the selected capabilities ([Fig.4](https://arxiv.org/html/2612.10354#S2.F4 \"In 2.3 Anti-Hacking Firewall and Safeguards ‣ 2 Method ‣ nanolize Code with Agents\")b).",
+              "line_start": 92,
+              "line_end": 99,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "바깥에 약속한 것과 안에서 바꿔도 되는 것"
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.2 Downstream Task-Cost Evaluation",
+          "summary_ko": "후속 작업은 원본과 새 저장소의 깨끗한 사본에서 같은 모델과 실행 설정으로 반복하며 통과한 실행의 사용량을 기하평균으로 비교한다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "3.2 Downstream Task-Cost Evaluation",
+              "source": "huggingface_markdown",
+              "excerpt": "An isolated _examiner_ defines tasks from the reference repository across four categories: _understand_ (predict outputs for unseen inputs with source evidence), _diagnose_ (reproduce a fault and identify its cause), _modify_ (implement a targeted change without regressions) and _execute_ (run the project end to end in a clean environment).",
+              "line_start": 128,
+              "line_end": 135,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "통과한 실행을 기준으로 본 사용량"
+            },
+            {
+              "section_order": 11,
+              "section_title": "3.2 Downstream Task-Cost Evaluation",
+              "source": "huggingface_markdown",
+              "excerpt": "Each task is solved repeatedly in clean snapshots of both repositories under identical model and runner settings, with Git history and acceptance checks hidden; modified tests are restored before grading via deterministic test scripts (_modify_, _execute_) and a rubric-based _judge_ agent (_understand_, _diagnose_). Across passed runs, token usage and runtime are aggregated via geometric means and compared as nano / original ratios with 95% Welch t confidence intervals on log-transformed counts. On Detectron2, coding agents working on the rewritten repository spent 36.5% fewer tokens to understand the code and 35.1% fewer to run it end to end than on the original repository.",
+              "line_start": 128,
+              "line_end": 135,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "통과한 실행을 기준으로 본 사용량"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.3 Main Rewriting Results",
+          "summary_ko": "전체 저장소 비교에서 새 방법은 수리 반복 안에서 고정 검사를 쓰지만 비교 대상은 결과를 전달한 뒤에 고정 검사로 평가된다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "3.3 Main Rewriting Results",
+              "source": "huggingface_markdown",
+              "excerpt": "nanolize shrinks every repository by 36.0% to 59.2% (45.3% on average) while passing all 715 frozen behavior checks, averaging $126.86 and 1h 15min per repository. By contrast, single-agent Goal mode achieves a smaller mean reduction (38.5%), fails behavior checks on four of the nine repositories (703/722 overall), and requires nearly twice the cost ($233.52) and over four times the wall-clock time (5h 28min). nanolize uses its frozen checks inside the repair loop, whereas Goal mode is evaluated on its frozen check suite after delivery.",
+              "line_start": 136,
+              "line_end": 143,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "비교 상대가 받은 피드백의 차이"
+            },
+            {
+              "section_order": 12,
+              "section_title": "3.3 Main Rewriting Results",
+              "source": "huggingface_markdown",
+              "excerpt": "single-agent Goal mode achieves a smaller mean reduction (38.5%), fails behavior checks on four of the nine repositories (703/722 overall), and requires nearly twice the cost ($233.52) and over four times the wall-clock time (5h 28min). nanolize uses its frozen checks inside the repair loop, whereas Goal mode is evaluated on its frozen check suite after delivery.\n\nTable 2: nanolize across 14 additional open-source repositories in seven languages.",
+              "line_start": 136,
+              "line_end": 143,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "비교 상대가 받은 피드백의 차이"
+            },
+            {
+              "section_order": 12,
+              "section_title": "3.3 Main Rewriting Results",
+              "source": "huggingface_markdown",
+              "excerpt": "Across all 14 repositories, source tokens fall by 58.8% on average with all 603 frozen behavior checks passing, at a mean cost of $168.78 and 3h 12min per repository.",
+              "line_start": 136,
+              "line_end": 143,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "비교 상대가 받은 피드백의 차이"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

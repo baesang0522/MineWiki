@@ -1,0 +1,1011 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2612.15631",
+  "paper_type": "model_algorithm",
+  "intended_audience": "벡터 그래픽을 접해 봤고 파형을 코드로 다루는 원리가 궁금한 독자",
+  "assumed_prerequisites": [
+    "양자화",
+    "창 함수",
+    "이득"
+  ],
+  "quick_read": {
+    "title": "화면과 소리의 공통점은 무엇인가",
+    "body_ko": "언어에는 단어와 구절마다 뜻이 붙어 있지만 영상의 점과 음파의 표본은 그 자체로 무엇을 뜻하는지 알기 어렵다. 저자들은 결과를 만드는 명령과 조절할 값을 드러내는 실행 코드를 공통 표현으로 택했다. 문자는 조판하거나 획을 그리고 그림은 경로와 색의 변화로 구성한다. 움직임은 시간별로 지정하며 말과 음악은 겹치는 구간마다 진동의 세기를 적어 복원한다. 이렇게 시각과 청각을 한 문서에 담고 아홉 가지 입력과 출력 조합을 코드 생성 문제로 다룬다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines.",
+        "line_start": 8,
+        "line_end": 11,
+        "confidence": 0.98,
+        "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation.",
+        "line_start": 8,
+        "line_end": 11,
+        "confidence": 0.98,
+        "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+      },
+      {
+        "section_order": 19,
+        "section_title": "4 Unified Multimodal Code Generation",
+        "source": "huggingface_markdown",
+        "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+        "line_start": 148,
+        "line_end": 151,
+        "confidence": 0.98,
+        "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "프로그램과 실행 결과를 따로 읽는 법",
+      "body_ko": "종이에 같은 도형을 그리라는 지시를 두 사람에게 준다고 하자. 한 사람은 점을 하나씩 찍고 다른 사람은 중심과 반지름을 정해 원을 그린다. 완성된 그림을 멀리서 보면 둘의 차이는 거의 없다. 이제 중심을 그대로 둔 채 크기를 바꿔 달라고 하면 이야기가 달라진다. 원을 정의한 사람은 반지름 하나만 고치면 된다. 점을 찍은 사람은 어느 점들이 원에 속하는지부터 찾아야 한다. 프로그램이 유용한 첫 번째 이유가 여기 있다. 결과를 만드는 동안 사용한 선택을 남겨 두면 다음 요청에서 그 선택을 다시 쓸 수 있다. 다만 프로그램을 썼다는 사실만으로 이런 이점이 생기지는 않는다. 프로그램 안에 모든 점의 좌표가 개별 상수로 적혀 있다면 수정 비용은 여전히 크다. 결과에 의미 있는 단위와 코드에서 바꿀 수 있는 단위가 얼마나 잘 맞는지 먼저 살펴보자.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "같은 코드가 같은 결과를 내는 조건",
+      "body_ko": "실행 환경도 입력의 일부다. 프로그램이 읽는 글꼴이나 자료 파일이 달라지면 명령을 한 글자도 고치지 않아도 출력이 바뀔 수 있다. 난수를 사용하는 연산은 시작 상태가 달라질 때마다 다른 결과를 낼 수 있다. 재현을 확인할 때는 먼저 실행기 버전과 자원 목록을 고정하고 같은 입력을 반복해서 넣어 본다. 그때부터 결과가 흔들리면 코드 수정에 따른 변화와 실행 자체의 변동을 분리해야 한다. 모든 바이트가 같은지 보는 검사와 사람이 중요하게 여기는 속성이 유지되는지 보는 검사는 쓰임도 다르다. 예를 들어 내부에서 대상을 처리하는 순서가 바뀌어도 사용자가 받은 값과 다음 호출의 동작이 같을 수 있다. 반대로 첫 화면이 같아도 다음 조작에서 전혀 다른 상태로 넘어갈 수 있다. 관찰을 언제 끝낼지까지 정해야 동등하다는 말의 범위가 분명해진다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "진동의 번호와 소리의 높이",
+      "body_ko": "현악기에서 낮은 음과 높은 음을 동시에 연주한 짧은 구간을 떠올려 보자. 마이크가 기록하는 것은 두 소리가 더해진 하나의 파형이다. 이 구간을 느린 진동과 빠른 진동의 합으로 나타내면 어느 쪽을 얼마나 보탰는지 따로 적을 수 있다. 주파수 칸의 번호는 어떤 진동을 골랐는지, 계수는 그 진동이 파형에 얼마나 기여하는지 알려 준다. 계수의 부호가 바뀌면 솟던 곳에서 내려가므로 다른 성분과 더할 때 결과가 달라진다. 한 악기의 소리도 여러 진동을 포함한다. 따라서 특정 칸을 지운 결과가 악기 하나를 지운 결과와 같으리라고 기대하기는 어렵다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "어디를 고쳐야 하는가",
+      "body_ko": "자막에서 한 단어를 바꾸거나 찻잔의 손잡이만 움직이려면 요청이 가리키는 부분을 생성 결과에서 다시 찾아야 한다. 압축된 내부 표현을 언어와 연결해도 그 안의 어느 값이 손잡이를 담당하는지 바로 보이지 않는다. 저자들이 풀려는 문제는 사람이 지목하는 속성과 실제 결과를 만드는 연산 사이에 추적할 수 있는 대응을 두는 것이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines.",
+          "line_start": 8,
+          "line_end": 11,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation.",
+          "line_start": 8,
+          "line_end": 11,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+        },
+        {
+          "section_order": 19,
+          "section_title": "4 Unified Multimodal Code Generation",
+          "source": "huggingface_markdown",
+          "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+          "line_start": 148,
+          "line_end": 151,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "압축한 신호에 의미를 붙이는 순서",
+      "body_ko": "일반적인 접근에서는 그림과 음향을 각자 압축한 뒤 언어와 통하는 표현을 학습한다. 이때 비슷한 소리와 문장을 찾는 능력이 생겨도 특정 순간의 진동을 얼마만큼 바꿀지는 따로 알아내야 한다. 여기서는 곡선과 파형을 만드는 기본 연산을 먼저 정해 두고 그 연산의 인수를 생성 대상으로 삼는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines.",
+          "line_start": 8,
+          "line_end": 11,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation.",
+          "line_start": 8,
+          "line_end": 11,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · Abstract"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "같은 문법 안에 서로 다른 연산을 둔다",
+      "body_ko": "공통점은 명령이 어떤 출력에 영향을 주는지 실행 규칙으로 정해진다는 것이다. 글자에는 문자열을, 선에는 제어점을, 소리에는 구간과 주파수별 가중치를 적는다. 이들이 같은 수학적 단위로 변환되는 것은 아니다. 생성기는 조건에 맞는 문서를 쓰고 각 요소의 실제 해석은 그 종류에 맞는 실행 규칙이 맡는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "4 Unified Multimodal Code Generation",
+          "source": "huggingface_markdown",
+          "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+          "line_start": 148,
+          "line_end": 151,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "수정할 표현 고르기",
+      "body_ko": "먼저 요청에서 문자의 내용과 윤곽, 물체의 모양을 구분한다. 철자를 나중에 고치려면 글자를 문자열로 보존하는 편이 유리하다. 반대로 붓끝의 모양을 지정하려면 경계를 곡선으로 남긴다. 그림의 여러 부분을 한꺼번에 움직여야 한다면 공통 묶음에 넣어 다음 단계가 같은 대상을 찾도록 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Typography rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "For multilingual text, a <text> element stores a Unicode string together with its position, font family, size, spacing, and fill. The renderer uses the selected font to shape and place the glyphs.",
+          "line_start": 98,
+          "line_end": 103,
+          "confidence": 0.98,
+          "rationale": "문자 내용과 보이는 글자 사이"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "To specify the shape of the ink directly, we can also represent the glyph as filled SVG paths.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "In each excerpt, M sets the starting point, Q traces a quadratic Bézier segment, and Z closes the contour. Moving a control point changes the curvature of the corresponding ink boundary.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "An SVG group collects the parts of an object. Paths and primitives define its geometry, while fills, strokes, gradients, and opacity determine how it appears when composited with other objects. Figure [3](https://arxiv.org/html/2612.15631#S3.F3 \"Figure 3 ‣ Images.",
+          "line_start": 80,
+          "line_end": 87,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "The g-bouquet group uses a <linearGradient> that shades the petals from pale to dark purple. In g-cup, the tea path references an amber-to-brown gradient that darkens the liquid. In g-saucer, an ellipse combines a visible rim with a partially transparent fill.",
+          "line_start": 80,
+          "line_end": 87,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "시간을 주소로 붙이기",
+      "body_ko": "시각 요소에는 언제 회전하거나 다른 윤곽을 보일지 적는다. 음향 요소에는 일정한 간격으로 놓인 창 가운데 어느 창에서 진동을 낼지 적는다. 서로 다른 시간 단위를 쓰므로 같은 행 번호를 맞추는 것으로는 부족하다. 실제 재생 시각으로 옮겨서 비교해야 한 동작과 대사가 어떤 순서로 배치됐는지 알 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeVideo animates SVG objects by changing a group’s transform or switching which paths are visible. The left column of Figure [4](https://arxiv.org/html/2612.15631#S3.F4 \"Figure 4 ‣ Videos.",
+          "line_start": 88,
+          "line_end": 95,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        },
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "The right column shows how the hand changes shape. At 0.375 s, a stepped keyframe with steps(1,end) reveals the pose-thought group. Its arm path places the fingertips at the cheek, producing the pose already visible at 0.40 s.",
+          "line_start": 88,
+          "line_end": 95,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeAudio represents speech, sound effects, and music with a custom <audio> element. In the main component, each <cosine> row carries an absolute frame address (at) on the hop grid.",
+          "line_start": 132,
+          "line_end": 139,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "The waveform is divided into 64 ms windows spaced 32 ms apart. In the highlighted window, the colors connect three cosine components to their bin indices and signed quantized coefficients.",
+          "line_start": 132,
+          "line_end": 139,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "복원하고 대응 확인하기",
+      "body_ko": "실행기는 저장한 계수와 이득을 사용해 겹치는 구간의 신호를 더한다. 시각 쪽에서는 같은 재생 시점에 적용되는 변환과 표시 여부를 읽어 장면을 그린다. 이제 화면이 어긋날 때는 동작 시각부터, 소리가 지나치게 커질 때는 이득과 계수부터 살펴볼 수 있다. 결과를 만든 명령으로 돌아갈 수 있다는 점이 이 절차의 장점이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "s0",
+      "label_ko": "수정할 표현 고르기",
+      "description_ko": "먼저 요청에서 문자의 내용과 윤곽, 물체의 모양을 구분한다."
+    },
+    {
+      "node_id": "s1",
+      "label_ko": "시간을 주소로 붙이기",
+      "description_ko": "시각 요소에는 언제 회전하거나 다른 윤곽을 보일지 적는다."
+    },
+    {
+      "node_id": "s2",
+      "label_ko": "복원하고 대응 확인하기",
+      "description_ko": "실행기는 저장한 계수와 이득을 사용해 겹치는 구간의 신호를 더한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "s0",
+      "target_id": "s1",
+      "label_ko": "대상별 시간 지정"
+    },
+    {
+      "source_id": "s1",
+      "target_id": "s2",
+      "label_ko": "시점별 실행"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "그림과 코드 조각을 함께 읽기",
+      "body_ko": "저자들은 음성의 두 구절 사이에서 조용한 구간이 나타나는지 보여 주고, 소리가 딸린 만화에서는 지시문과 화면 표본, 파형, 해당 명령을 나란히 제시한다. 요청한 사건에 대응하는 흔적을 눈으로 추적하는 평가다. 파형에서 쉼은 확인하기 쉽지만 발음이 자연스러운지 판단하려면 직접 듣는 검사가 더 필요하다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 26,
+          "section_title": "4.7 NaturalLanguage-to-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Qwen-SVG generates CodeAudio from natural-language descriptions of speech, sound effects, and music.",
+          "line_start": 198,
+          "line_end": 203,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 4.7 NaturalLanguage-to-CodeAudio"
+        },
+        {
+          "section_order": 26,
+          "section_title": "4.7 NaturalLanguage-to-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "a quiet interval separates the two phrases, matching the requested pause before the question _Did you understand?_ In the speech frame at 1.024 s, 14:5,-8,-7 assigns quantized coefficients of 5, -8, and -7 to frequency bins 14 through 16.",
+          "line_start": 198,
+          "line_end": 203,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 4.7 NaturalLanguage-to-CodeAudio"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "진폭 제어 예",
+      "reported_value": "429.7 Hz",
+      "condition_ko": "해당 주파수 칸의 계수를 음의 삼에서 음의 육으로 바꾸는 예다. 다른 이득을 그대로 두고 개별 성분을 살핀다.",
+      "meaning_ko": "하나의 진폭이 네 배가 된다는 계산은 전체 음량이 네 배로 들린다는 주장이 아니다. 다른 성분과의 합과 최종 크기 제한이 남아 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        }
+      ]
+    },
+    {
+      "label": "시청각 동시 출력",
+      "reported_value": "Six natural language prompts",
+      "condition_ko": "자연어로 요청한 만화 장면에 대해 화면과 음향을 한 문서에서 생성하는 시연이다.",
+      "meaning_ko": "각 행을 따라가며 입력과 결과의 대응을 확인할 수 있다. 제시한 장면의 수를 전체 시도 중 성공한 비율로 환산할 수는 없다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "다국어 문자의 수정 단위",
+      "prior_approach_ko": "문자열을 보존하면 맞춤법을 고치거나 문장을 다시 배치하기 편하다. 실제 획은 설치한 글꼴에 영향을 받는다.",
+      "proposed_approach_ko": "윤곽을 코드에 기록하면 원하는 획을 직접 조절할 수 있다. 두 방식을 함께 지원하므로 이후에 고칠 대상에 맞춰 고를 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Typography rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "For multilingual text, a <text> element stores a Unicode string together with its position, font family, size, spacing, and fill. The renderer uses the selected font to shape and place the glyphs.",
+          "line_start": 98,
+          "line_end": 103,
+          "confidence": 0.98,
+          "rationale": "문자 내용과 보이는 글자 사이"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "To specify the shape of the ink directly, we can also represent the glyph as filled SVG paths.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "In each excerpt, M sets the starting point, Q traces a quadratic Bézier segment, and Z closes the contour. Moving a control point changes the curvature of the corresponding ink boundary.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자가 제시하는 전망",
+    "body_ko": "저자들은 언어와 시각, 음향을 명시적 코드로 표현하면 여러 입력 조합을 하나의 코드 생성 문제로 기술할 수 있다고 결론짓는다. 앞으로 이해와 생성까지 함께 다루는 기반으로 발전할 가능성을 제시한다. 현재 시연은 그중 생성 결과와 명령의 대응을 보여 준다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 29,
+        "section_title": "5 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Qwen-SVG addresses the representational gap across vision, language, and audio by expressing all three entirely in code. Each code element has explicit semantics. A text element specifies the wording of a subtitle, a path traces an object’s contour, and a cosine coefficient sets the weight of a frequency component within an audio frame. With this shared representation, we formulate diverse multimodal tasks, including NaturalLanguage-to-CodeImage and NaturalLanguage-PixelImage-to-CodeVideo-CodeAudio, as instances of a single code generation problem. We believe this pure-code representation could form the basis of a new paradigm for unified multimodal understanding and generation.",
+        "line_start": 220,
+        "line_end": 223,
+        "confidence": 0.98,
+        "rationale": "멀티모달 표현 설계와 정성적 시연 · 5 Conclusion"
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "어떤 수준의 설명을 얻었나",
+    "body_ko": "진동 성분을 키우는 명령의 의미는 정확히 알 수 있어도 특정 단어의 억양을 부드럽게 만드는 데 필요한 모든 성분을 바로 알아내기는 어렵다. 조절값에서 출력으로 가는 방향의 설명은 강하다. 반대로 사람이 원하는 효과에서 적절한 조절값을 찾는 문제에는 여전히 학습이나 탐색이 필요하다는 것이 내 해석이다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 15,
+        "section_title": "From CodeImage to CodeAudio.",
+        "source": "huggingface_markdown",
+        "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+        "line_start": 110,
+        "line_end": 123,
+        "confidence": 0.98,
+        "rationale": "그림의 곡선을 소리로 옮긴 비유"
+      },
+      {
+        "section_order": 15,
+        "section_title": "From CodeImage to CodeAudio.",
+        "source": "huggingface_markdown",
+        "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+        "line_start": 110,
+        "line_end": 123,
+        "confidence": 0.98,
+        "rationale": "그림의 곡선을 소리로 옮긴 비유"
+      },
+      {
+        "section_order": 18,
+        "section_title": "Gain control and playback.",
+        "source": "huggingface_markdown",
+        "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+        "line_start": 140,
+        "line_end": 147,
+        "confidence": 0.98,
+        "rationale": "계수의 크기와 실제 소리의 크기"
+      },
+      {
+        "section_order": 18,
+        "section_title": "Gain control and playback.",
+        "source": "huggingface_markdown",
+        "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+        "line_start": 140,
+        "line_end": 147,
+        "confidence": 0.98,
+        "rationale": "계수의 크기와 실제 소리의 크기"
+      },
+      {
+        "section_order": 18,
+        "section_title": "Gain control and playback.",
+        "source": "huggingface_markdown",
+        "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+        "line_start": 140,
+        "line_end": 147,
+        "confidence": 0.98,
+        "rationale": "계수의 크기와 실제 소리의 크기"
+      },
+      {
+        "section_order": 19,
+        "section_title": "4 Unified Multimodal Code Generation",
+        "source": "huggingface_markdown",
+        "excerpt": "Qwen-SVG represents language, vision, and audio as executable code, eliminating the representational gap. Meanwhile, the code is interpretable because its elements have explicit rendering semantics. A text element specifies a subtitle’s wording, a path traces an object’s contour, keyframes control its motion, and a cosine coefficient weights a frequency component within an audio frame. This shared representation lets us formulate different multimodal generation tasks as unified conditional code generation.",
+        "line_start": 148,
+        "line_end": 151,
+        "confidence": 0.98,
+        "rationale": "멀티모달 표현 설계와 정성적 시연 · 4 Unified Multimodal Code Generation"
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "시연이 뒷받침하는 범위",
+      "body_ko": "같은 문서에 담긴 화면과 파형의 사례는 제시되지만 모든 대사에서 입 모양과 발화가 맞는 비율까지 알려 주지는 않는다. 동작이 길어질 때 코드 길이가 어떻게 증가하는지, 재생 환경이 바뀌어도 같은 글꼴을 쓸 수 있는지도 사용 전에 별도로 확인할 조건이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 29,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Qwen-SVG addresses the representational gap across vision, language, and audio by expressing all three entirely in code. Each code element has explicit semantics. A text element specifies the wording of a subtitle, a path traces an object’s contour, and a cosine coefficient sets the weight of a frequency component within an audio frame. With this shared representation, we formulate diverse multimodal tasks, including NaturalLanguage-to-CodeImage and NaturalLanguage-PixelImage-to-CodeVideo-CodeAudio, as instances of a single code generation problem. We believe this pure-code representation could form the basis of a new paradigm for unified multimodal understanding and generation.",
+          "line_start": 220,
+          "line_end": 223,
+          "confidence": 0.98,
+          "rationale": "멀티모달 표현 설계와 정성적 시연 · 5 Conclusion"
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "그림 안에서 물체를 찾는 주소",
+      "body_ko": "그림에서는 물체를 이루는 경로와 도형을 하나의 묶음에 담고 외양을 정하는 속성을 붙인다. 라일락과 차가 있는 예에서 꽃잎은 밝은 곳에서 짙은 곳으로 이어지는 색 변화로 표현된다. 꽃 묶음의 위치를 옮기면 그 안의 꽃잎도 함께 이동한다. 반면 색의 시작점만 바꾸면 윤곽을 다시 작성할 필요가 없다. 이런 분리는 요청이 꽃 전체를 가리킬 때와 꽃잎의 색을 가리킬 때 각각 다른 수정 지점을 제공한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "An SVG group collects the parts of an object. Paths and primitives define its geometry, while fills, strokes, gradients, and opacity determine how it appears when composited with other objects. Figure [3](https://arxiv.org/html/2612.15631#S3.F3 \"Figure 3 ‣ Images.",
+          "line_start": 80,
+          "line_end": 87,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Images.",
+          "source": "huggingface_markdown",
+          "excerpt": "The g-bouquet group uses a <linearGradient> that shades the petals from pale to dark purple. In g-cup, the tea path references an amber-to-brown gradient that darkens the liquid. In g-saucer, an ellipse combines a visible rim with a partially transparent fill.",
+          "line_start": 80,
+          "line_end": 87,
+          "confidence": 0.98,
+          "rationale": "그림 안에서 물체를 찾는 주소"
+        }
+      ],
+      "section_order": 9,
+      "section_title": "Images.",
+      "display_title_ko": "그림 안에서 물체를 찾는 주소"
+    },
+    {
+      "title": "회전과 자세 교체가 맡는 역할",
+      "body_ko": "고개를 기울이는 동작에는 머리 묶음을 정해진 축 둘레로 돌리는 변환이 쓰이고 팔에는 다른 윤곽을 보이게 하는 시점이 지정된다. 이미 그려진 모양의 방향만 바뀐다면 회전으로 충분하다. 그러나 손끝이 뺨에 닿는 자세에서는 팔꿈치와 손가락의 상대 위치까지 달라진다. 이때는 준비된 다른 그림으로 전환한다. 연속적인 각도 변화와 불연속적인 모양 선택을 같은 시간축 위에서 조합한 셈이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeVideo animates SVG objects by changing a group’s transform or switching which paths are visible. The left column of Figure [4](https://arxiv.org/html/2612.15631#S3.F4 \"Figure 4 ‣ Videos.",
+          "line_start": 88,
+          "line_end": 95,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        },
+        {
+          "section_order": 10,
+          "section_title": "Videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "The right column shows how the hand changes shape. At 0.375 s, a stepped keyframe with steps(1,end) reveals the pose-thought group. Its arm path places the fingertips at the cheek, producing the pose already visible at 0.40 s.",
+          "line_start": 88,
+          "line_end": 95,
+          "confidence": 0.98,
+          "rationale": "회전과 자세 교체가 맡는 역할"
+        }
+      ],
+      "section_order": 10,
+      "section_title": "Videos.",
+      "display_title_ko": "회전과 자세 교체가 맡는 역할"
+    },
+    {
+      "title": "문자 내용과 보이는 글자 사이",
+      "body_ko": "조판 방식은 글자를 유니코드 문자열로 남기고 위치와 글꼴, 크기, 간격, 색을 속성으로 지정한다. 이때 글자의 실제 외곽을 결정하는 주체는 선택한 글꼴을 읽는 실행기다. 문장을 다른 언어로 바꿀 때 원래 자리를 유지할 수 있어도 새 문장의 폭이 같다는 보장은 없다. 같은 문자열을 다른 기기에서 재생할 때도 필요한 글꼴을 따로 준비해야 하는 이유를 이 분업에서 이해할 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Typography rendering.",
+          "source": "huggingface_markdown",
+          "excerpt": "For multilingual text, a <text> element stores a Unicode string together with its position, font family, size, spacing, and fill. The renderer uses the selected font to shape and place the glyphs.",
+          "line_start": 98,
+          "line_end": 103,
+          "confidence": 0.98,
+          "rationale": "문자 내용과 보이는 글자 사이"
+        }
+      ],
+      "section_order": 12,
+      "section_title": "Typography rendering.",
+      "display_title_ko": "문자 내용과 보이는 글자 사이"
+    },
+    {
+      "title": "획의 모양을 직접 전달하는 선택",
+      "body_ko": "붓글씨에서는 잉크가 덮을 경계선을 따라 닫힌 경로를 그려 획 자체를 전달할 수 있다. 시작점을 정하고 곡선을 이은 뒤 마지막에 윤곽을 닫으면 내부를 색으로 채울 수 있다. 제어점을 옮기는 동작은 해당 곡선의 휘어짐을 바꾼다. 이렇게 하면 글꼴이 같아도 달라질 수 있는 붓의 개성을 남길 수 있다. 다만 획 하나를 옮기는 작업과 문장의 단어를 교체하는 작업은 서로 다른 표현에서 더 간단하다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "To specify the shape of the ink directly, we can also represent the glyph as filled SVG paths.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Calligraphic drawing.",
+          "source": "huggingface_markdown",
+          "excerpt": "In each excerpt, M sets the starting point, Q traces a quadratic Bézier segment, and Z closes the contour. Moving a control point changes the curvature of the corresponding ink boundary.",
+          "line_start": 104,
+          "line_end": 107,
+          "confidence": 0.98,
+          "rationale": "획의 모양을 직접 전달하는 선택"
+        }
+      ],
+      "section_order": 13,
+      "section_title": "Calligraphic drawing.",
+      "display_title_ko": "획의 모양을 직접 전달하는 선택"
+    },
+    {
+      "title": "그림의 곡선을 소리로 옮긴 비유",
+      "body_ko": "저자들은 곡선을 만드는 제어점과 소리의 한 성분에 곱하는 계수를 대응시킨다. 그림에서는 제어점을 위로 밀면 그 점이 영향을 주는 곡선 부분이 들리고 소리에서는 계수의 크기를 키우면 해당 시간 근처에서 특정 진동이 강해진다. 공통점은 수정의 영향 범위를 연산을 통해 계산할 수 있다는 데 있다. 두 경우 모두 사람이 인식하는 물체 전체나 음절 전체가 매개변수 하나와 일대일로 맞는다는 뜻은 아니다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Inspired by the way CodeImage fits spatial contours with Bézier segments, we designed CodeAudio to approximate overlapping frames of a waveform with weighted sums of windowed cosines.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        },
+        {
+          "section_order": 15,
+          "section_title": "From CodeImage to CodeAudio.",
+          "source": "huggingface_markdown",
+          "excerpt": "Raising one control point lifts the middle of the curve, while increasing the magnitude of one cosine coefficient amplifies the corresponding oscillation within a single audio frame.\n\nFigure 6: Editing a quadratic Bézier segment and a windowed cosine.",
+          "line_start": 110,
+          "line_end": 123,
+          "confidence": 0.98,
+          "rationale": "그림의 곡선을 소리로 옮긴 비유"
+        }
+      ],
+      "section_order": 15,
+      "section_title": "From CodeImage to CodeAudio.",
+      "display_title_ko": "그림의 곡선을 소리로 옮긴 비유"
+    },
+    {
+      "title": "긴 파형 속의 짧은 주소",
+      "body_ko": "소리는 일부가 서로 겹치는 창으로 나뉘고 각 행에는 창의 위치와 주파수 칸의 시작 번호가 기록된다. 이어지는 수들은 인접한 칸에 들어갈 부호 있는 계수다. 따라서 같은 정수라도 어느 행의 몇 번째 자리에 있는지에 따라 재생할 때 영향을 주는 구간과 진동이 달라진다. 창이 겹친다는 사실도 중요하다. 한 행을 고친 효과는 이웃한 행이 만드는 소리와 더해져 최종 표본에 나타난다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "CodeAudio represents speech, sound effects, and music with a custom <audio> element. In the main component, each <cosine> row carries an absolute frame address (at) on the hop grid.",
+          "line_start": 132,
+          "line_end": 139,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        },
+        {
+          "section_order": 17,
+          "section_title": "Encoding the coefficients.",
+          "source": "huggingface_markdown",
+          "excerpt": "The waveform is divided into 64 ms windows spaced 32 ms apart. In the highlighted window, the colors connect three cosine components to their bin indices and signed quantized coefficients.",
+          "line_start": 132,
+          "line_end": 139,
+          "confidence": 0.98,
+          "rationale": "긴 파형 속의 짧은 주소"
+        }
+      ],
+      "section_order": 17,
+      "section_title": "Encoding the coefficients.",
+      "display_title_ko": "긴 파형 속의 짧은 주소"
+    },
+    {
+      "title": "계수의 크기와 실제 소리의 크기",
+      "body_ko": "주요 성분의 행은 묶음 단위의 기본 이득에 각 행의 보정량을 더해 재생 크기를 정한다. 여기에 정수를 실수 가중치로 되돌리는 비선형 규칙이 적용된다. 한 주파수의 계수 절댓값을 두 배로 만든 사례에서 해당 진폭이 네 배가 되는 까닭이다. 마지막에는 출력이 한계를 넘으면 전체 파형을 줄이는 선택도 있다. 국소 명령을 바꿨는데 다른 구간의 절대 크기까지 달라질 수 있는 조건이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "Main component rows are grouped in spans of 16 frames. Each row adds its gainOffsetDb to the group base gainDb to obtain the gain g_{m} in decibels.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "changing 27:-3 to 27:-6 quadruples the amplitude of the 429.7 Hz component by Eq.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "Gain control and playback.",
+          "source": "huggingface_markdown",
+          "excerpt": "For playback, a fixed JavaScript decoder overlap-adds the windowed contributions of both components, discards the leading hop, and returns the declared number of samples. If peak limiting is enabled and the waveform exceeds the threshold, the decoder scales the entire output down.",
+          "line_start": 140,
+          "line_end": 147,
+          "confidence": 0.98,
+          "rationale": "계수의 크기와 실제 소리의 크기"
+        }
+      ],
+      "section_order": 18,
+      "section_title": "Gain control and playback.",
+      "display_title_ko": "계수의 크기와 실제 소리의 크기"
+    },
+    {
+      "title": "소리와 움직임이 문서를 공유할 때",
+      "body_ko": "찻잔 장면의 요청에는 한 모금을 마시는 동작과 레몬 맛을 묻는 목소리가 함께 들어 있다. 한쪽에는 손과 잔의 움직임을 정하는 코드가, 다른 쪽에는 소리를 복원할 값이 놓인다. 독자는 화면에서 잔이 입에 다가오는 시각과 파형에서 말이 시작하는 시각을 나란히 비교할 수 있다. 사건의 순서를 검사할 실마리가 생기지만 내용이 정말 질문에 맞는지는 말의 뜻도 따로 들어 봐야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "From a text prompt alone, Qwen-SVG generates CodeVideo for the animation and CodeAudio for its soundtrack in a single code document.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "The six cartoon scenes in Figure [15](https://arxiv.org/html/2612.15631#S4.F15 \"Figure 15 ‣ 4.8 NaturalLanguage-to-CodeVideo-CodeAudio ‣ 4 Unified Multimodal Code Generation ‣ Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation\") range from a train-station coffee kiosk to a snowy beach. In the teacup scene, the prompt calls for a sip and a spoken question about the taste of lemon.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+          "source": "huggingface_markdown",
+          "excerpt": "Six natural language prompts generate audiovisual scenes. Each row contains visual and acoustic code excerpts, four frames rendered from CodeVideo, and the waveform synthesized from CodeAudio.",
+          "line_start": 204,
+          "line_end": 211,
+          "confidence": 0.98,
+          "rationale": "소리와 움직임이 문서를 공유할 때"
+        }
+      ],
+      "section_order": 27,
+      "section_title": "4.8 NaturalLanguage-to-CodeVideo-CodeAudio",
+      "display_title_ko": "소리와 움직임이 문서를 공유할 때"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "양자화",
+      "explanation_ko": "연속적으로 바뀔 수 있는 값을 제한된 대표값 가운데 하나로 기록하는 절차다. 작은 차이까지 전부 보존하지 않는 대신 기록할 값의 종류를 줄인다.",
+      "provenance": "model_background"
+    },
+    {
+      "term": "창 함수",
+      "explanation_ko": "긴 신호의 일부를 꺼낼 때 가운데와 가장자리에 서로 다른 가중치를 주는 함수다. 이웃 구간과 어떻게 합쳐질지를 함께 정한다.",
+      "provenance": "model_background"
+    },
+    {
+      "term": "이득",
+      "explanation_ko": "신호의 크기에 곱하는 배율이다. 데시벨로 적은 이득을 더하는 것은 원래 크기의 배율을 곱하는 연산에 대응한다.",
+      "provenance": "model_background"
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "글자 모양은 그대로 두고 문장만 검색 가능하게 하려면 무엇을 남겨야 할까?",
+      "answer_ko": "경로만 저장하면 어느 글자를 그렸는지 다시 인식해야 한다. 모양을 나타내는 윤곽과 함께 원래 문자열이나 글자 식별 정보를 보존하면 내용 검색과 모양 수정을 분리할 수 있다."
+    },
+    {
+      "question_ko": "특정 순간의 소리만 고쳤는데 왜 주변을 다시 들어야 할까?",
+      "answer_ko": "그 순간에 여러 창이 기여하며 수정한 창도 앞뒤로 폭을 가진다. 신호를 합친 뒤 전체 크기 제한까지 걸리면 수정한 구간 바깥에서도 차이가 날 수 있어 앞뒤를 포함해 확인해야 한다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "name": "Executable visual programs",
+      "slug": "executable-visual-programs",
+      "reason_ko": "도형과 변환을 명령으로 남기면 그림의 어느 부분이 어떤 지시를 따르는지 추적할 수 있다."
+    },
+    {
+      "name": "CodeAudio",
+      "slug": "codeaudio",
+      "reason_ko": "음향의 주소와 이득을 읽는 방법을 알면 한 행의 수정이 어느 구간에 퍼지는지 이해할 수 있다."
+    }
+  ],
+  "unverified": [
+    "동일한 길이와 생성 예산에서 다른 방식과 비교한 음질, 문자의 정확도, 장시간 동기화 성공률은 이 시연으로 확인할 수 없다."
+  ],
+  "document_sha256": "fe7405b080600fa999b99cb2a240fd02e035ebb9185dbc24491004240e34b14e",
+  "analysis_sha256": "34656a975bfad4b61062113b87cdac9097c24321296aa408866f038cf30e8c61",
+  "paper_card_sha256": "fb1b11530fbbe43d992a652b9ab2f10d6ebfaade5496ed5ae5cb9a66764bcccb",
+  "concept_catalog_sha256": "2df0c5cc32b36866138c18b0d556a86c800e53848f15c43aea80a0ad839d5986"
+}

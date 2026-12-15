@@ -1,0 +1,122 @@
+{
+  "schema_version": "weekly-synthesis-v1",
+  "reference_week": "2026-W50",
+  "input_sha256": "d2d88916db31e3985e93e763172d9dc420abceeecc02e51aaebd613fc494f139",
+  "papers": [
+    {
+      "stable_id": "arxiv:2612.15631",
+      "summary_ko": "Qwen-SVG는 그림의 경로와 움직임, 글자의 획, 소리의 주파수 성분을 한 문서에 적는다. 한 성분의 진폭을 바꾸는 시연을 보면 명령으로 확실히 조절할 수 있는 범위가 보인다.",
+      "topic": "코드로 정하는 그림과 소리"
+    },
+    {
+      "stable_id": "arxiv:2612.05429",
+      "summary_ko": "Vidu S3는 아바타의 소품, 편집 중인 원본의 동작, 게임의 실행 상태를 서로 다른 경로로 유지한다. 게임 영상에 대한 선호도는 규칙 변경이 오래 유지되는지까지 검사하지 않는다.",
+      "topic": "실시간 영상에서 이어지는 상태"
+    },
+    {
+      "stable_id": "arxiv:2612.10354",
+      "summary_ko": "Nanolize는 원본의 공개 동작을 검사로 고정하고 새 구현을 작성한다. 전체 기능을 유지한 저장소에서 평균 45.3% 줄어든 것은 코드와 설정의 토큰 수다. 이후 작업의 사용량은 별도로 측정했다.",
+      "topic": "바꿔도 되는 구현과 지켜야 할 동작"
+    },
+    {
+      "stable_id": "arxiv:2612.13700",
+      "summary_ko": "WearAct는 화면에만 있는 옷을 만지는 동작을 다룬다. 손이 움직인 순간과 천이 뒤따르는 순간을 함께 보고, 목표 옷에 없는 부품이 나타나는 오류도 평가한다.",
+      "topic": "실시간 영상에서 이어지는 상태"
+    },
+    {
+      "stable_id": "arxiv:2612.03411",
+      "summary_ko": "USDCraft v2는 부품마다 변형 방식을 정하고 물체가 무너진 원인을 공통 생성 규칙에 반영한다. 변형 부품이 있는 물체의 안정성 98.1%와 행동 시도 성공률 90.0%는 분모가 다르다.",
+      "topic": "로봇을 위한 물체와 관찰 자료"
+    },
+    {
+      "stable_id": "arxiv:2612.18985",
+      "summary_ko": "Echo-RoboWorld는 양팔의 목표 궤적에 새 관찰 영상을 붙인다. 출처와 명령을 대조한 뒤에도 성공 여부는 미확인으로 남기며, 평가 환경에 따라 유리한 합성 영상 비율이 달랐다.",
+      "topic": "로봇을 위한 물체와 관찰 자료"
+    },
+    {
+      "stable_id": "arxiv:2612.17346",
+      "summary_ko": "Code as Pixels는 프로그램으로 글자와 배치를 먼저 고친 뒤 변경 영역의 빛과 질감을 다시 그린다. 원본을 보존하는 과정은 작은 수정이 여러 번 쌓일 때 특히 중요해진다.",
+      "topic": "코드로 정하는 그림과 소리"
+    }
+  ],
+  "topic_groups": {
+    "코드로 정하는 그림과 소리": [
+      "arxiv:2612.15631",
+      "arxiv:2612.17346"
+    ],
+    "실시간 영상에서 이어지는 상태": [
+      "arxiv:2612.05429",
+      "arxiv:2612.13700"
+    ],
+    "바꿔도 되는 구현과 지켜야 할 동작": [
+      "arxiv:2612.10354"
+    ],
+    "로봇을 위한 물체와 관찰 자료": [
+      "arxiv:2612.03411",
+      "arxiv:2612.18985"
+    ]
+  },
+  "common_threads_ko": [
+    "손이 재킷의 끈을 당겼다. 영상에서 확인할 것은 손의 위치와 끈의 반응이다. 로봇 학습이라면 여기에 어떤 명령을 보냈고 실제로 목표를 이뤘는지까지 더해야 한다. 이번 주에는 결과를 만들 때 지정한 조건과 실행 뒤 확인한 사실을 나란히 읽는다.",
+    "코드는 논문마다 다른 자리에 놓인다. Qwen-SVG에서는 화면과 소리를 재생하는 문서이고, Code as Pixels에서는 초안을 그리는 도구다. Vidu S3의 게임에서는 다음 행동을 결정하는 규칙이 된다. 수정이 실패했을 때 어느 단계로 돌아가야 할지도 이 차이에서 드러난다."
+  ],
+  "independent_threads_ko": [
+    "Nanolize는 소프트웨어의 공개 동작을 유지하는 비용을 측정한다. 영상 생성 논문의 화질과 처리량으로는 저장소를 새로 쓰는 데 든 비용을 회수할 수 있는지 판단할 수 없다.",
+    "USDCraft v2는 물체에 힘을 가해 반응을 시험하며 Echo-RoboWorld는 기록된 명령에 맞춘 관찰 영상을 공급한다. 두 작업은 로봇 학습에 필요한 서로 다른 자료를 보여 주며 서로의 실제 장비 성능을 검증하지 않는다."
+  ],
+  "reading_order": [
+    {
+      "stable_id": "arxiv:2612.15631",
+      "reason_ko": "가장 작은 단위인 곡선의 제어점과 소리의 계수에서 출발해 코드 한 줄과 출력의 관계를 살핀다."
+    },
+    {
+      "stable_id": "arxiv:2612.17346",
+      "reason_ko": "재생할 문서로 쓰이던 코드가 이번에는 생성 모델에 넘길 중간 그림을 만드는 역할로 바뀐다."
+    },
+    {
+      "stable_id": "arxiv:2612.05429",
+      "reason_ko": "정지 화면에서 실시간 영상으로 넘어가 편집 지시가 들어올 때 어떤 상태를 이어받는지 비교한다."
+    },
+    {
+      "stable_id": "arxiv:2612.13700",
+      "reason_ko": "범용 편집에서 옷의 상호작용으로 범위를 좁혀, 같은 손짓에 서로 다른 반응이 필요한 경우를 살펴본다."
+    },
+    {
+      "stable_id": "arxiv:2612.10354",
+      "reason_ko": "시험이 고장 난 동작을 알아보는지부터 확인하는 절차를 익혀 다음 물리 실험의 성공 기준을 읽는다."
+    },
+    {
+      "stable_id": "arxiv:2612.03411",
+      "reason_ko": "기대 반응을 고정한 채 물체와 검사 절차를 고치는 과정을 보고 실제 로봇 전이까지 근거를 따라간다."
+    },
+    {
+      "stable_id": "arxiv:2612.18985",
+      "reason_ko": "마지막으로 명령과 관찰의 대응만 확인한 자료가 정책 학습에 어디까지 유용한지 살핀다."
+    }
+  ],
+  "concept_updates": [
+    "Executable visual programs",
+    "CodeAudio",
+    "Pixel-difference masked rendering",
+    "Executable world state",
+    "Engine-conditioned neural rendering",
+    "Block-causal video streaming",
+    "Event-guided local future credit",
+    "Capability knock-out testing",
+    "Frozen behavioral specification",
+    "Physics-typed part programs",
+    "Simulation failure rule reuse",
+    "Projected end-effector conditioning",
+    "Audited observation-action pairs",
+    "Asymmetric retrieval instructions"
+  ],
+  "relation_summary_ko": [
+    "원문에서 Qwen-SVG의 YuE2 인용, Vidu S3의 Intrinsic Distribution Matching 인용, Nanolize와 USDCraft v2의 SoL-Pi 인용을 확인했다. USDCraft v2는 프로그램 수정과 검사를 한 호출에 묶은 방식의 출처를 명시한다.",
+    "함께 읽을 네 쌍을 제안한다. Qwen-SVG와 Code as Pixels는 시각 프로그램, Vidu S3와 WearAct는 실시간 편집, Vidu S3와 Programmable World Model은 실행 상태, USDCraft v2와 Nanolize는 고정된 동작 기준을 공유한다.",
+    "실행 상태에서 엔진 기반 렌더링으로, 영상 묶음의 시간 제약에서 사건별 보상으로 이어지는 등 여섯 개의 선수 개념 연결은 학습 순서를 위한 제안이다."
+  ],
+  "unverified": [
+    "정량 결과는 각 원문이 보고한 실험 조건에 한정된다. 모델 학습, 실시간 영상 생성, 로봇 실행을 독립적으로 재현하지 않았다.",
+    "SPECTER3의 순위와 검색 성능은 Ai2의 평가다. 국내 연구 자료실에서 한국어 질문으로 영어 논문을 찾는 조건은 따로 검증해야 한다."
+  ]
+}

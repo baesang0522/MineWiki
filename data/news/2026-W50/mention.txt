@@ -1,0 +1,2 @@
+Ai2 SPECTER3: open embedding models from 270M to 4B for scientific paper and patent search
+Ai2 also released SPECTER-Bench

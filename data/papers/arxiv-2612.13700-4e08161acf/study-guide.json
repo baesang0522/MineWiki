@@ -1,0 +1,817 @@
+{
+  "schema_version": "study-guide-v2",
+  "prompt_version": "phase5.2-canonical-study-v1",
+  "stable_id": "arxiv:2612.13700",
+  "paper_type": "model_algorithm",
+  "intended_audience": "실시간 영상 편집에서 동작과 옷의 반응을 따로 검증하려는 독자",
+  "assumed_prerequisites": [
+    "증류",
+    "보상 할당"
+  ],
+  "quick_read": {
+    "title": "빈손으로 가상의 모자를 들어 올리려면",
+    "body_ko": "실제 영상에는 손을 올리는 모습만 있고 손끝에 걸릴 모자는 화면에 새로 그려야 한다. 저자들은 목표 옷에 그 부품이 있을 때 반응을 만들고 없을 때 동작을 억제하는 짝을 구성했다. 정지 이미지에서 익힌 옷의 세부를 영상에 전달하고 긴 흐름을 따라 적은 횟수로 장면을 복원하도록 학습한다. 마지막에는 손과 옷이 만나는 짧은 순간을 골라 어느 결과가 나은지 비교한다. 이렇게 일반 착용 품질을 지키면서 화면 속에만 존재하는 옷을 조작하는 과제를 다룬다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "1 Introduction",
+        "source": "huggingface_markdown",
+        "excerpt": "Video virtual try-on transfers a garment from a reference image onto a person in a video while preserving the person’s identity and motion.",
+        "line_start": 23,
+        "line_end": 51,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · 1 Introduction"
+      },
+      {
+        "section_order": 0,
+        "section_title": "1 Introduction",
+        "source": "huggingface_markdown",
+        "excerpt": "On a screen, the garment exists only in the generated video: a user in a hoodless top who reaches for the hood of a virtual jacket touches nothing, and the source video records the motion but no contact. The model must infer the intended action from this motion, decide whether the target garment supports it, and keep the resulting state coherent through later movement and occlusion.\n\nExisting work meets these requirements only in part.",
+        "line_start": 23,
+        "line_end": 51,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · 1 Introduction"
+      },
+      {
+        "section_order": 67,
+        "section_title": "6 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We presented WearAct, a streaming video try-on model that lets a user act on a garment that exists only in the generated video. Constructed execution and rejection pairs teach the model when a garment should respond, WearAlign transfers image try-on supervision to video, staged distillation yields a two-step causal generator that stays stable over minute-long streams, and event-guided streaming RL optimizes interaction directly. WearAct matches or exceeds strong offline models and commercial streaming editors in try-on quality while adding real-time user–garment interaction.",
+        "line_start": 431,
+        "line_end": 434,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · 6 Conclusion"
+      }
+    ]
+  },
+  "prerequisite_explanations": [
+    {
+      "title": "정지 화면으로 찾기 힘든 오류",
+      "body_ko": "한 사람이 탁자 앞에서 손을 들어 컵을 가렸다가 내려놓는 장면을 상상해 보자. 손이 올라가기 전의 컵은 파랗고 손이 내려온 뒤에는 초록색이다. 두 장면을 따로 보여 주면 둘 다 자연스러울 수 있다. 보는 사람이 이상함을 느끼는 이유는 가려진 동안에도 같은 컵이 그 자리에 있었으리라고 기대하기 때문이다. 시간에 따른 일관성을 보려면 가리기 전과 다시 드러난 뒤를 한 쌍으로 묶어야 한다. 중간에 가려진 모든 순간에 컵이 보여야 한다고 요구하면 손이 오히려 투명해지는 오류를 보상하게 된다. 관찰할 수 없는 구간과 상태가 사라진 구간을 구별하는 일이 먼저다. 영상을 읽을 때는 물체 하나를 골라 언제 처음 보였고 어디서 가려졌으며 언제 어떤 모습으로 돌아왔는지 짧은 표로 적어 보자.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "사건을 기준으로 시간을 재기",
+      "body_ko": "매초 일정한 간격으로 화면을 뽑는 방법은 장면 전체를 빠르게 훑기에 좋다. 다만 가장 어려운 순간은 동작의 시작이나 접촉처럼 짧게 지나갈 수 있다. 표본을 뽑는 시점을 조금만 옮겨도 그 순간을 전부 놓칠 수 있다. 이럴 때는 동작 직전의 기준 상태, 변화가 처음 보이는 순간, 변화가 끝난 뒤의 상태를 따로 기록한다. 같은 길이의 영상이라도 사건이 많은 경우와 배경만 오래 이어지는 경우를 구분할 수 있다. 또 반응의 방향이 맞는지와 반응이 제때 나왔는지도 따로 읽을 수 있다. 손이 물체에 닿기 전에 물체가 움직였는데 마지막 위치만 맞았다면 끝 장면 검사에서는 통과한다. 움직임을 일으킨 원인을 보여 주려는 용도라면 순서가 뒤집힌 그 짧은 구간이 핵심 실패다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "보이지 않는 부분과 존재하지 않는 부분",
+      "body_ko": "어깨에 후드가 달린 외투를 뒤에서 찍으면 모자가 잘 보이지만 정면에서는 머리 뒤에 가려질 수 있다. 이때 보이는 한 장만 보고 모자가 없다고 판단하면 사용자가 나중에 모자를 들어 올리는 동작을 표현하기 어렵다. 반대로 참고 사진에서 목둘레가 접힌 부분을 후드라고 잘못 읽으면 원래 없는 부품이 새로 생긴다. 착용 결과를 비교할 때는 먼저 참고 옷에서 부품의 존재를 확인하고, 다음으로 현재 자세에서 보일 만한 부분인지 판단한다. 마지막으로 동작을 거친 뒤 그 부품이 어디에 있어야 할지 추적해 보자. 이 세 질문은 각각 옷의 구조와 관찰 시점, 동작의 결과에 관한 질문이다. 한 시점의 화면만 비교해서는 구별하기 어려운 실패를 나눠 볼 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "한 동작을 서로 다른 옷에 대입하기",
+      "body_ko": "양손을 가슴 중앙에 모은 뒤 바깥으로 벌리는 짧은 동작을 생각해 보자. 이미 열려 있는 재킷이라면 양쪽 자락이 손에 끌려갈 수 있다. 단추가 모두 잠겨 있다면 같은 거리만큼 벌어지기 전에 천이 당겨질 것이다. 앞이 한 장으로 이어진 티셔츠라면 가운데가 갈라질 이유가 없다. 세 장면 모두에서 손이 지나가는 길은 비슷하다. 이 동작을 제대로 평가하려면 손가락이 닿는 부위가 있는지와 동작을 시작할 때 옷이 어떤 상태였는지를 알아야 한다. 의상에 어울리는 반응을 검사할 때 한 가지 동작을 여러 옷에 대입해 보는 이유다. 이 예에서 옷이 벌어지지 않아야 하는 상황을 빼면 어떤 옷이든 무조건 벌리는 모델이 높은 점수를 얻을 수 있다.",
+      "provenance": "model_background",
+      "evidence": []
+    },
+    {
+      "title": "동작이 끝난 뒤 남아야 할 변화",
+      "body_ko": "소매를 걷어 올린 사람이 손을 내릴 때마다 새 옷이 처음 모습으로 돌아간다고 하자. 손이 닿은 짧은 순간만 보면 자연스럽더라도 연속 동작에서는 이상해 보인다. 변화한 상태가 얼마나 이어져야 하는지는 부품에 따라 다르다. 잡아 늘인 고무줄은 놓으면 돌아오지만 잠금장치를 열었다면 손을 뗐다는 이유만으로 닫히지 않는다. 따라서 접촉 직후의 움직임과 손을 뗀 뒤의 상태를 모두 살펴야 한다. 물체별로 어떤 복귀가 자연스러운지 평가 전에 기록하면 움직임이 큰 장면을 무조건 좋게 판단하지 않게 된다.",
+      "provenance": "model_background",
+      "evidence": []
+    }
+  ],
+  "context_and_motivation": [
+    {
+      "title": "원본 동작을 그대로 옮겨도 생기는 오류",
+      "body_ko": "끈이 없는 조끼를 입은 사람이 가슴 앞에서 무언가 당기는 시늉을 한다. 새로 입힐 옷에 끈이 있으면 손끝과 깃 사이에 팽팽해지는 끈을 그려야 한다. 원본에는 이 연결을 알려 주는 픽셀이 없다. 반대로 새 옷에 없는 부품까지 만들어 내면 사람의 의도처럼 보이는 동작을 충실히 따르더라도 옷의 구조를 틀리게 된다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "Video virtual try-on transfers a garment from a reference image onto a person in a video while preserving the person’s identity and motion.",
+          "line_start": 23,
+          "line_end": 51,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · 1 Introduction"
+        },
+        {
+          "section_order": 0,
+          "section_title": "1 Introduction",
+          "source": "huggingface_markdown",
+          "excerpt": "On a screen, the garment exists only in the generated video: a user in a hoodless top who reaches for the hood of a virtual jacket touches nothing, and the source video records the motion but no contact. The model must infer the intended action from this motion, decide whether the target garment supports it, and keep the resulting state coherent through later movement and occlusion.\n\nExisting work meets these requirements only in part.",
+          "line_start": 23,
+          "line_end": 51,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · 1 Introduction"
+        },
+        {
+          "section_order": 58,
+          "section_title": "Comparison on interaction.",
+          "source": "huggingface_markdown",
+          "excerpt": "the target hoodie has a drawstring that the source vest lacks, and the user mimes pulling it. WearAct renders the string pulled taut from the collar to the fingertips.",
+          "line_start": 381,
+          "line_end": 384,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Comparison on interaction."
+        }
+      ]
+    }
+  ],
+  "prior_approach_or_context": [
+    {
+      "title": "이미지 품질과 장시간 안정성 사이",
+      "body_ko": "한 장의 사진에서 무늬를 잘 옮기는 모델도 동영상에서 같은 결과를 내도록 자동으로 정렬되지는 않는다. 또 짧은 정답 구간을 본 모델이 긴 방송에서는 자신이 만든 오류를 물려받는다. 저자들은 첫 화면의 예측을 서로 맞추는 학습과 긴 흐름에서 잘라 낸 구간을 교사와 비교하는 학습으로 두 문제에 따로 접근한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "WearAlign: image–video prediction alignment.",
+          "source": "huggingface_markdown",
+          "excerpt": "Joint training alone does not explicitly align image and video editing predictions. Building on first-frame alignment[[56](https://arxiv.org/html/2612.13700#bib.bib53)], we introduce _WearAlign_, which combines distribution matching with correlation alignment. For a video sample, we construct its first-frame image counterpart with the first-frame conditions and the same noise and noise level.",
+          "line_start": 151,
+          "line_end": 162,
+          "confidence": 0.98,
+          "rationale": "같은 잡음으로 출발시키는 이유"
+        },
+        {
+          "section_order": 27,
+          "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+          "source": "huggingface_markdown",
+          "excerpt": "Two limitations remain: the student can at best match v_{\\mathrm{ca}}, which is weaker than the bidirectional teacher, and it has only been trained on clips of training length, whereas a stream runs for minutes and errors accumulate through the rolling context. The student therefore rolls out a minute-long stream exactly as at inference, with the rolling context and positional scheme of Sec.[3.1](https://arxiv.org/html/2612.13700#S3.SS1 \"3.1 Preliminaries: Streaming Video Editing ‣ 3 Method\").",
+          "line_start": 193,
+          "line_end": 196,
+          "confidence": 0.98,
+          "rationale": "긴 방송 중간에서 오류를 찾는 법"
+        },
+        {
+          "section_order": 27,
+          "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+          "source": "huggingface_markdown",
+          "excerpt": "f v_{\\mathrm{ca}}. This asymmetric distillation[[17](https://arxiv.org/html/2612.13700#bib.bib7)] pulls every slice toward the teacher’s distribution regardless of its position in the stream, so drift is corrected where it arises.",
+          "line_start": 193,
+          "line_end": 196,
+          "confidence": 0.98,
+          "rationale": "긴 방송 중간에서 오류를 찾는 법"
+        }
+      ]
+    }
+  ],
+  "core_idea": [
+    {
+      "title": "차이가 시작된 곳에 보상을 돌려준다",
+      "body_ko": "같은 과거에서 출발해 상호작용이 시작되는 묶음부터 여러 후보를 만든다. 손이 움직인 즉시 천이 따라오지 않을 수 있어 다음 묶음까지 보고 반응을 평가한다. 그 판단을 갈라지기 시작한 묶음의 학습에 반영한다. 미래의 결과를 학습 신호로 쓰면서 실시간 생성은 현재까지 들어온 정보만으로 진행한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "source": "huggingface_markdown",
+          "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+          "line_start": 221,
+          "line_end": 228,
+          "confidence": 0.98,
+          "rationale": "가장 어려운 순간부터 후보를 나누기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 67,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We presented WearAct, a streaming video try-on model that lets a user act on a garment that exists only in the generated video. Constructed execution and rejection pairs teach the model when a garment should respond, WearAlign transfers image try-on supervision to video, staged distillation yields a two-step causal generator that stays stable over minute-long streams, and event-guided streaming RL optimizes interaction directly. WearAct matches or exceeds strong offline models and commercial streaming editors in try-on quality while adding real-time user–garment interaction.",
+          "line_start": 431,
+          "line_end": 434,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · 6 Conclusion"
+        }
+      ]
+    }
+  ],
+  "method_or_argument_walkthrough": [
+    {
+      "title": "반응 조건 세우기",
+      "body_ko": "실제 착용 영상을 남겨 목표 장면의 기준을 확보한다. 목표 옷에서 어떤 부분과 손이 만날 수 있는지 따진다. 손짓이 같은 경우에도 해당 부품이 없으면 반응을 만들어 내지 않는 쪽이 올바를 수 있으므로 행동과 옷의 조건을 함께 살핀다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Reverse-editing supervision.",
+          "source": "huggingface_markdown",
+          "excerpt": "We construct the video pairs from real footage through reverse editing, preserving real videos as ground-truth targets. For each target video, a VLM selects the best frontal frame, whose garment attributes guide the retrieval of a compatible replacement garment. Our LoRA-adapted MiniMax H3 then replaces the garment in the target video to synthesize the source. Separately, visual-feature matching against the selected frontal frame retrieves a reference image of the original target garment.",
+          "line_start": 98,
+          "line_end": 101,
+          "confidence": 0.98,
+          "rationale": "진짜 영상을 정답 쪽에 놓기"
+        },
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "For each annotated event, the evaluator separately scores _action appropriateness_ and _garment response_, each from 0 to 5. Action appropriateness measures whether the person’s motion achieves the interaction’s semantic intent. Garment response measures whether the correct garment part reaches the intended state through physically plausible contact, deformation, and release; physical interaction naturalness is thus incorporated into garment response rather than scored as a separate dimension.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        },
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "e prohibited structure or response is suppressed and the visible physical relations remain plausible; empty grasping or non-contact motion may therefore be valid. Action appropriateness is assessed separately, and garment response is not capped by the action score.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "title": "현재까지의 묶음 복원하기",
+      "body_ko": "압축된 영상을 짧게 나눠 순서대로 생성한다. 처음에는 정답 이력을 사용해 미래를 보지 않는 조건에 적응한다. 이어서 실제처럼 이전 출력을 다시 받아 적은 복원 단계로 결과를 만드는 연습을 하며 방송 중 접할 문맥에 가까워지게 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Chunk-wise causal generation.",
+          "source": "huggingface_markdown",
+          "excerpt": "For streaming, we partition the latent sequence into chunks of two latent frames and generate them in order. Let z_{j} be the j-th chunk of the edited video, z_{j}^{\\sigma} its noisy version, and s_{j} the corresponding source chunk.",
+          "line_start": 80,
+          "line_end": 87,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Chunk-wise causal generation."
+        },
+        {
+          "section_order": 25,
+          "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first stage changes only the attention structure. We initialize from the bidirectional model, restrict attention to Eq.([1](https://arxiv.org/html/2612.13700#S3.E1 \"In Chunk-wise causal generation.",
+          "line_start": 177,
+          "line_end": 184,
+          "confidence": 0.98,
+          "rationale": "볼 수 있는 시간의 범위부터 줄인다"
+        },
+        {
+          "section_order": 26,
+          "section_title": "Stage 2: Causal DMD.",
+          "source": "huggingface_markdown",
+          "excerpt": "The second stage changes only the number of steps. The student G_{\\theta} denotes two-step sampling with v_{\\theta} and is initialized from v_{\\mathrm{ca}}.",
+          "line_start": 185,
+          "line_end": 192,
+          "confidence": 0.98,
+          "rationale": "자기가 만든 소매를 다음 입력으로 쓰기"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "title": "접촉 뒤의 변화 비교하기",
+      "body_ko": "여러 후보가 같은 이력에서 갈라지도록 설정한다. 다음 묶음까지 재생하며 옷의 부품이 손을 따라오는지 본다. 더 나은 결과를 구분한 신호를 앞선 선택에 연결해 짧은 상호작용이 영상 전체의 긴 정지 구간에 묻히지 않게 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "source": "huggingface_markdown",
+          "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+          "line_start": 221,
+          "line_end": 228,
+          "confidence": 0.98,
+          "rationale": "가장 어려운 순간부터 후보를 나누기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        }
+      ],
+      "order": 3
+    }
+  ],
+  "flow_nodes": [
+    {
+      "node_id": "s0",
+      "label_ko": "반응 조건 세우기",
+      "description_ko": "실제 착용 영상을 남겨 목표 장면의 기준을 확보한다."
+    },
+    {
+      "node_id": "s1",
+      "label_ko": "현재까지의 묶음 복원하기",
+      "description_ko": "압축된 영상을 짧게 나눠 순서대로 생성한다."
+    },
+    {
+      "node_id": "s2",
+      "label_ko": "접촉 뒤의 변화 비교하기",
+      "description_ko": "여러 후보가 같은 이력에서 갈라지도록 설정한다."
+    }
+  ],
+  "flow_edges": [
+    {
+      "source_id": "s0",
+      "target_id": "s1",
+      "label_ko": "입력과 의상 조건"
+    },
+    {
+      "source_id": "s1",
+      "target_id": "s2",
+      "label_ko": "사건 구간별 비교"
+    }
+  ],
+  "evaluation_or_evidence_walkthrough": [
+    {
+      "title": "동작과 반응을 별도로 채점하기",
+      "body_ko": "자체 평가에서는 일반 착용과 긴 영상, 상호작용을 구분하고 사건마다 동작의 적절성과 옷의 반응을 따로 채점한다. 손이 정확한 위치로 이동해도 끈이 늘어지면 두 점수가 갈라진다. 저자들은 자동 채점 외에 같은 입력에서 나온 결과를 출처를 가리고 비교하는 사람 평가도 수행했다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "For each annotated event, the evaluator separately scores _action appropriateness_ and _garment response_, each from 0 to 5. Action appropriateness measures whether the person’s motion achieves the interaction’s semantic intent. Garment response measures whether the correct garment part reaches the intended state through physically plausible contact, deformation, and release; physical interaction naturalness is thus incorporated into garment response rather than scored as a separate dimension.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        },
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "e prohibited structure or response is suppressed and the visible physical relations remain plausible; empty grasping or non-contact motion may therefore be valid. Action appropriateness is assessed separately, and garment response is not capped by the action score.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        },
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "On _General Try-On_, WearAct reaches a Total of 28.46 at 720 p and 28.39 at 480 p, above MiniMax H3 (28.27), the strongest offline model, and well above every streaming system (the best is Decart Lucy VTON3.6 with 26.84). It also preserves unedited regions best (9.29 and 9.18, against 8.68 for the strongest baseline).",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        },
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "WearAct has the highest Total (4.29 at 720 p and 4.17 at 480 p, against 4.00). The difference comes mainly from garment response, where it scores 3.57 and 3.09 while the baselines range from 1.61 to 2.85: all systems largely keep the user’s motion, but few make the garment react to it. Of the two resolutions, 720 p is stronger on garment response and otherwise close to 480 p. Overall, WearAct scores 91.12 and 90.02, against 84.84 for the best baseline. The interactive capability is thus not obtained at the expense of ordinary try-on quality.",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        },
+        {
+          "section_order": 54,
+          "section_title": "Human evaluation.",
+          "source": "huggingface_markdown",
+          "excerpt": "To complement the automated scores, we conduct a blinded Good/Same/Bad (GSB) study on WearAct-Bench with 21 annotators, comparing WearAct with JoyAI-Video-Edit, XMax-X2.1, Decart Lucy VTON3.6, and Vidu S2-Editing on the same cases. For each case and each baseline, the outputs of WearAct and of the baseline form a pair, and every pair is assessed independently by three distinct annotators.",
+          "line_start": 363,
+          "line_end": 366,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Human evaluation."
+        }
+      ]
+    }
+  ],
+  "result_interpretations": [
+    {
+      "label": "일반 착용 총점",
+      "reported_value": "28.46",
+      "condition_ko": "높은 해상도 설정에서 비교한 오프라인 모델의 총점은 28.27이다.",
+      "meaning_ko": "옷을 조작하는 능력을 추가하면서 일반 착용에서도 높은 점수를 유지했다. 작은 평균 차이가 모든 의상의 개선을 뜻하지는 않는다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "On _General Try-On_, WearAct reaches a Total of 28.46 at 720 p and 28.39 at 480 p, above MiniMax H3 (28.27), the strongest offline model, and well above every streaming system (the best is Decart Lucy VTON3.6 with 26.84). It also preserves unedited regions best (9.29 and 9.18, against 8.68 for the strongest baseline).",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        },
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "WearAct has the highest Total (4.29 at 720 p and 4.17 at 480 p, against 4.00). The difference comes mainly from garment response, where it scores 3.57 and 3.09 while the baselines range from 1.61 to 2.85: all systems largely keep the user’s motion, but few make the garment react to it. Of the two resolutions, 720 p is stronger on garment response and otherwise close to 480 p. Overall, WearAct scores 91.12 and 90.02, against 84.84 for the best baseline. The interactive capability is thus not obtained at the expense of ordinary try-on quality.",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        }
+      ]
+    },
+    {
+      "label": "옷의 반응",
+      "reported_value": "3.57",
+      "condition_ko": "높은 해상도 설정에서 비교군의 최고 반응 점수는 2.85다. 동작 자체와 별개로 옷의 변화를 본다.",
+      "meaning_ko": "입력의 손동작을 잘 복사하는 모델끼리도 차이가 날 수 있는 항목이다. 전체 상호작용 총점과 구별해야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "On _General Try-On_, WearAct reaches a Total of 28.46 at 720 p and 28.39 at 480 p, above MiniMax H3 (28.27), the strongest offline model, and well above every streaming system (the best is Decart Lucy VTON3.6 with 26.84). It also preserves unedited regions best (9.29 and 9.18, against 8.68 for the strongest baseline).",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        },
+        {
+          "section_order": 52,
+          "section_title": "WearAct-Bench.",
+          "source": "huggingface_markdown",
+          "excerpt": "WearAct has the highest Total (4.29 at 720 p and 4.17 at 480 p, against 4.00). The difference comes mainly from garment response, where it scores 3.57 and 3.09 while the baselines range from 1.61 to 2.85: all systems largely keep the user’s motion, but few make the garment react to it. Of the two resolutions, 720 p is stronger on garment response and otherwise close to 480 p. Overall, WearAct scores 91.12 and 90.02, against 84.84 for the best baseline. The interactive capability is thus not obtained at the expense of ordinary try-on quality.",
+          "line_start": 353,
+          "line_end": 356,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+        },
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "For each annotated event, the evaluator separately scores _action appropriateness_ and _garment response_, each from 0 to 5. Action appropriateness measures whether the person’s motion achieves the interaction’s semantic intent. Garment response measures whether the correct garment part reaches the intended state through physically plausible contact, deformation, and release; physical interaction naturalness is thus incorporated into garment response rather than scored as a separate dimension.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        },
+        {
+          "section_order": 41,
+          "section_title": "Event-level criteria.",
+          "source": "huggingface_markdown",
+          "excerpt": "e prohibited structure or response is suppressed and the visible physical relations remain plausible; empty grasping or non-contact motion may therefore be valid. Action appropriateness is assessed separately, and garment response is not capped by the action score.",
+          "line_start": 292,
+          "line_end": 295,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+        }
+      ]
+    }
+  ],
+  "comparison_with_prior_work": [
+    {
+      "axis": "어느 시점의 선택을 고칠까",
+      "prior_approach_ko": "영상 전체에 한 점수를 주면 한참 전에 생긴 옷의 변화와 방금의 손짓이 뒤섞인다.",
+      "proposed_approach_ko": "이력을 공유한 국소 후보를 만들고 바로 다음에 나타난 증거까지 활용해 갈림점의 선택을 평가한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "source": "huggingface_markdown",
+          "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+          "line_start": 221,
+          "line_end": 228,
+          "confidence": 0.98,
+          "rationale": "가장 어려운 순간부터 후보를 나누기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        }
+      ]
+    }
+  ],
+  "author_conclusion": {
+    "title": "저자의 결론",
+    "body_ko": "저자들은 실행과 억제를 함께 가르친 자료, 이미지 예측 정렬, 단계적 증류와 사건 중심 학습을 결합해 긴 흐름에서도 적은 복원 단계로 옷을 조작할 수 있다고 설명한다. 일반 착용 품질에서도 비교한 오프라인 모델과 실시간 편집기에 견줄 만하거나 앞섰다고 보고한다.",
+    "provenance": "paper_supported",
+    "evidence": [
+      {
+        "section_order": 67,
+        "section_title": "6 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We presented WearAct, a streaming video try-on model that lets a user act on a garment that exists only in the generated video. Constructed execution and rejection pairs teach the model when a garment should respond, WearAlign transfers image try-on supervision to video, staged distillation yields a two-step causal generator that stays stable over minute-long streams, and event-guided streaming RL optimizes interaction directly. WearAct matches or exceeds strong offline models and commercial streaming editors in try-on quality while adding real-time user–garment interaction.",
+        "line_start": 431,
+        "line_end": 434,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · 6 Conclusion"
+      }
+    ]
+  },
+  "codex_interpretation": {
+    "title": "어떤 차이가 실용적인가",
+    "body_ko": "일반 화질이 비슷해도 가상의 끈을 당겼을 때 손끝에 붙는지에 따라 사용자가 다음에 할 동작이 달라진다. 이 관점에서는 종합점수보다 옷의 반응 항목이 더 직접적인 단서다. 다만 화면에서 보기에 타당한 반응을 배웠다는 사실만으로 실제 섬유의 재질이나 몸에 맞는 정도를 알아낼 수는 없다.",
+    "provenance": "synthesis",
+    "evidence": [
+      {
+        "section_order": 41,
+        "section_title": "Event-level criteria.",
+        "source": "huggingface_markdown",
+        "excerpt": "For each annotated event, the evaluator separately scores _action appropriateness_ and _garment response_, each from 0 to 5. Action appropriateness measures whether the person’s motion achieves the interaction’s semantic intent. Garment response measures whether the correct garment part reaches the intended state through physically plausible contact, deformation, and release; physical interaction naturalness is thus incorporated into garment response rather than scored as a separate dimension.",
+        "line_start": 292,
+        "line_end": 295,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+      },
+      {
+        "section_order": 41,
+        "section_title": "Event-level criteria.",
+        "source": "huggingface_markdown",
+        "excerpt": "e prohibited structure or response is suppressed and the visible physical relations remain plausible; empty grasping or non-contact motion may therefore be valid. Action appropriateness is assessed separately, and garment response is not capped by the action score.",
+        "line_start": 292,
+        "line_end": 295,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · Event-level criteria."
+      },
+      {
+        "section_order": 52,
+        "section_title": "WearAct-Bench.",
+        "source": "huggingface_markdown",
+        "excerpt": "On _General Try-On_, WearAct reaches a Total of 28.46 at 720 p and 28.39 at 480 p, above MiniMax H3 (28.27), the strongest offline model, and well above every streaming system (the best is Decart Lucy VTON3.6 with 26.84). It also preserves unedited regions best (9.29 and 9.18, against 8.68 for the strongest baseline).",
+        "line_start": 353,
+        "line_end": 356,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+      },
+      {
+        "section_order": 52,
+        "section_title": "WearAct-Bench.",
+        "source": "huggingface_markdown",
+        "excerpt": "WearAct has the highest Total (4.29 at 720 p and 4.17 at 480 p, against 4.00). The difference comes mainly from garment response, where it scores 3.57 and 3.09 while the baselines range from 1.61 to 2.85: all systems largely keep the user’s motion, but few make the garment react to it. Of the two resolutions, 720 p is stronger on garment response and otherwise close to 480 p. Overall, WearAct scores 91.12 and 90.02, against 84.84 for the best baseline. The interactive capability is thus not obtained at the expense of ordinary try-on quality.",
+        "line_start": 353,
+        "line_end": 356,
+        "confidence": 0.98,
+        "rationale": "실시간 가상 착용 모델과 사건별 평가 · WearAct-Bench."
+      }
+    ]
+  },
+  "limitations_and_scope": [
+    {
+      "title": "측정한 속도의 경계",
+      "body_ko": "처리량은 첫 화면이 나온 뒤의 복원 화면 수를 기준으로 한다. 입력 압축과 잡음 제거, 화면 복원과 캐시 관리는 들어가지만 모델을 불러오는 시간과 컴파일, 네트워크 전송과 영상 파일 부호화는 빠진다. 사용자가 처음 연결한 시점부터 화면을 볼 때까지의 대기 시간은 따로 재야 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 55,
+          "section_title": "Streaming efficiency.",
+          "source": "huggingface_markdown",
+          "excerpt": "We profile WearAct end to end at batch size one, with a fixed inference configuration and three repeated runs after warm-up. Throughput counts decoded frames per second after the first output frame and includes source encoding, denoising, output decoding, and cache maintenance. Real-time use requires throughput above the playback rate and a lag that does not grow with stream length. The per-stream context is reset before each timed run. Model loading, compilation, network transport, and video-file encoding are excluded. The FPS of WearAct is calculated as the mean throughput FPS on WearAct-Bench samples, for three repeated runs after warm-up.",
+          "line_start": 367,
+          "line_end": 370,
+          "confidence": 0.98,
+          "rationale": "실시간 가상 착용 모델과 사건별 평가 · Streaming efficiency."
+        }
+      ]
+    }
+  ],
+  "major_section_explanations": [
+    {
+      "title": "진짜 영상을 정답 쪽에 놓기",
+      "body_ko": "역편집은 실제 옷을 입고 촬영한 영상을 목표로 남기고 입력으로 쓸 영상의 옷을 합성으로 교체한다. 정면이 잘 보이는 화면에서 옷의 특징을 읽어 교체할 옷을 고른 뒤 원래 옷의 참고 자료를 함께 제공한다. 그러면 학습할 때 되찾아야 할 주름과 움직임은 실제 촬영에 들어 있다. 합성 오류가 입력에 남을 가능성은 있어 시각 언어 모델의 선별과 사람의 검토도 거친다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Reverse-editing supervision.",
+          "source": "huggingface_markdown",
+          "excerpt": "We construct the video pairs from real footage through reverse editing, preserving real videos as ground-truth targets. For each target video, a VLM selects the best frontal frame, whose garment attributes guide the retrieval of a compatible replacement garment. Our LoRA-adapted MiniMax H3 then replaces the garment in the target video to synthesize the source. Separately, visual-feature matching against the selected frontal frame retrieves a reference image of the original target garment.",
+          "line_start": 98,
+          "line_end": 101,
+          "confidence": 0.98,
+          "rationale": "진짜 영상을 정답 쪽에 놓기"
+        }
+      ],
+      "section_order": 12,
+      "section_title": "Reverse-editing supervision.",
+      "display_title_ko": "진짜 영상을 정답 쪽에 놓기"
+    },
+    {
+      "title": "같은 잡음으로 출발시키는 이유",
+      "body_ko": "첫 화면에 해당하는 정지 이미지와 영상 예측을 비교할 때 첫 화면의 조건과 잡음, 잡음 수준을 맞춘다. 서로 다른 잡음에서 출발했다면 출력의 차이가 시간 정보를 다르게 쓴 탓인지 출발점부터 달랐기 때문인지 알기 어렵다. 조건을 맞춘 뒤 분포와 상관관계를 함께 정렬하는 방식은 정지 이미지에서 잘 표현하던 옷의 세부를 영상에서도 살리려는 시도다. 뒷부분의 모든 움직임까지 같게 강제하는 절차는 아니다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "WearAlign: image–video prediction alignment.",
+          "source": "huggingface_markdown",
+          "excerpt": "Joint training alone does not explicitly align image and video editing predictions. Building on first-frame alignment[[56](https://arxiv.org/html/2612.13700#bib.bib53)], we introduce _WearAlign_, which combines distribution matching with correlation alignment. For a video sample, we construct its first-frame image counterpart with the first-frame conditions and the same noise and noise level.",
+          "line_start": 151,
+          "line_end": 162,
+          "confidence": 0.98,
+          "rationale": "같은 잡음으로 출발시키는 이유"
+        }
+      ],
+      "section_order": 22,
+      "section_title": "WearAlign: image–video prediction alignment.",
+      "display_title_ko": "같은 잡음으로 출발시키는 이유"
+    },
+    {
+      "title": "볼 수 있는 시간의 범위부터 줄인다",
+      "body_ko": "첫 적응 단계에서는 앞뒤를 모두 보는 모델의 주의 구조를 바꾸고 과거에는 정답 영상을 제공한다. 한꺼번에 추론 횟수까지 줄이면 성능이 떨어졌을 때 미래를 보지 못한 영향과 계산을 덜 한 영향을 구별하기 어렵다. 우선 과거 정보만 쓰는 조건에서 여러 번에 걸쳐 복원하는 모델을 얻는다. 이 모델은 다음 단계가 더 적은 계산으로 모방해야 할 중간 기준점 역할을 한다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 25,
+          "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+          "source": "huggingface_markdown",
+          "excerpt": "The first stage changes only the attention structure. We initialize from the bidirectional model, restrict attention to Eq.([1](https://arxiv.org/html/2612.13700#S3.E1 \"In Chunk-wise causal generation.",
+          "line_start": 177,
+          "line_end": 184,
+          "confidence": 0.98,
+          "rationale": "볼 수 있는 시간의 범위부터 줄인다"
+        }
+      ],
+      "section_order": 25,
+      "section_title": "Stage 1: Causal adaptation with teacher forcing.",
+      "display_title_ko": "볼 수 있는 시간의 범위부터 줄인다"
+    },
+    {
+      "title": "자기가 만든 소매를 다음 입력으로 쓰기",
+      "body_ko": "다음 단계의 학생은 두 번의 복원 계산으로 한 묶음을 만들고 자기 출력을 이어서 다음 묶음을 만든다. 이때 고정된 인과적 교사가 만드는 결과의 분포에 가까워지도록 학습한다. 정답 앞부분이 있을 때만 잘 그리는 문제를 줄이려는 것이다. 예컨대 약간 길어진 소매가 다음 묶음의 출발점이 되는 상황을 경험한다. 그러나 이 교사도 미래를 보지 못하므로 모방의 기준 자체에 한계가 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 26,
+          "section_title": "Stage 2: Causal DMD.",
+          "source": "huggingface_markdown",
+          "excerpt": "The second stage changes only the number of steps. The student G_{\\theta} denotes two-step sampling with v_{\\theta} and is initialized from v_{\\mathrm{ca}}.",
+          "line_start": 185,
+          "line_end": 192,
+          "confidence": 0.98,
+          "rationale": "자기가 만든 소매를 다음 입력으로 쓰기"
+        }
+      ],
+      "section_order": 26,
+      "section_title": "Stage 2: Causal DMD.",
+      "display_title_ko": "자기가 만든 소매를 다음 입력으로 쓰기"
+    },
+    {
+      "title": "긴 방송 중간에서 오류를 찾는 법",
+      "body_ko": "학생이 실제 추론처럼 긴 영상을 이어 그리게 한 뒤 그 안의 짧은 조각들을 앞뒤를 모두 볼 수 있는 교사와 비교한다. 방송을 매번 깨끗한 첫 화면에서 시작해 짧게만 시험하면 오랜 시간이 지난 뒤 쌓인 오류를 놓친다. 중간부터 꺼낸 조각에는 그때까지 이어진 기억의 영향이 이미 반영돼 있다. 교사가 학습 중에 더 많은 맥락을 읽더라도 시청자에게 보여 줄 학생의 입력 조건은 그대로 유지된다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+          "source": "huggingface_markdown",
+          "excerpt": "Two limitations remain: the student can at best match v_{\\mathrm{ca}}, which is weaker than the bidirectional teacher, and it has only been trained on clips of training length, whereas a stream runs for minutes and errors accumulate through the rolling context. The student therefore rolls out a minute-long stream exactly as at inference, with the rolling context and positional scheme of Sec.[3.1](https://arxiv.org/html/2612.13700#S3.SS1 \"3.1 Preliminaries: Streaming Video Editing ‣ 3 Method\").",
+          "line_start": 193,
+          "line_end": 196,
+          "confidence": 0.98,
+          "rationale": "긴 방송 중간에서 오류를 찾는 법"
+        },
+        {
+          "section_order": 27,
+          "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+          "source": "huggingface_markdown",
+          "excerpt": "f v_{\\mathrm{ca}}. This asymmetric distillation[[17](https://arxiv.org/html/2612.13700#bib.bib7)] pulls every slice toward the teacher’s distribution regardless of its position in the stream, so drift is corrected where it arises.",
+          "line_start": 193,
+          "line_end": 196,
+          "confidence": 0.98,
+          "rationale": "긴 방송 중간에서 오류를 찾는 법"
+        }
+      ],
+      "section_order": 27,
+      "section_title": "Stage 3: Asymmetric bidirectional DMD on long rollouts.",
+      "display_title_ko": "긴 방송 중간에서 오류를 찾는 법"
+    },
+    {
+      "title": "가장 어려운 순간부터 후보를 나누기",
+      "body_ko": "동작이 드문 구간에서 임의로 갈림점을 뽑으면 옷이 거의 가만히 있는 장면을 여러 번 비교하게 된다. 저자들은 기준이 되는 흐름을 먼저 만든 뒤 첫 묶음을 포함하고 나머지는 사건이 일어나는 지점을 찾는 방식으로 후보를 나눈다. 공통의 과거를 유지하므로 앞에서 이미 옷의 모양이 달라져 생기는 차이를 줄일 수 있다. 다만 사건을 찾는 판단이 놓친 동작은 이런 학습 기회도 적게 얻을 수 있다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Event-guided pivot forking.",
+          "source": "huggingface_markdown",
+          "excerpt": "we compare several candidates that share a context and differ from one chunk onward. A reference model \\theta_{\\mathrm{old}} rolls out a trajectory, and a VLM adaptively selects N_{c}=4 chunks on it as pivot points. Uniformly sampled points would mostly land where nothing happens, so one pivot is always placed at the first chunk, and the remaining positions are ranked by the overlap between confirmed interaction events and the two-chunk scoring window, with priority given to overlap with the first chunk of the window, which is the one being updated.",
+          "line_start": 221,
+          "line_end": 228,
+          "confidence": 0.98,
+          "rationale": "가장 어려운 순간부터 후보를 나누기"
+        }
+      ],
+      "section_order": 31,
+      "section_title": "Event-guided pivot forking.",
+      "display_title_ko": "가장 어려운 순간부터 후보를 나누기"
+    },
+    {
+      "title": "뒤의 증거와 앞의 선택을 분리하기",
+      "body_ko": "손이 깃을 잡기 시작한 순간만 보면 아직 옷이 움직이지 않아 여러 후보가 비슷하게 보인다. 다음 묶음에서 끈이 손에 붙어 늘어나는지까지 확인하면 차이가 생긴다. 앞선 장면은 애초에 잡을 위치에 손이 있었는지를 판단하는 문맥으로 쓴다. 두 묶음을 함께 평가해 얻은 차이는 처음 갈라진 묶음에만 적용한다. 평가가 들여다보는 시간 범위와 실제로 수정하는 선택의 범위가 다르다는 점이 핵심이다.",
+      "provenance": "synthesis",
+      "evidence": [
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "A garment response often becomes visible only after the chunk that initiates it, so scoring the forked chunk alone would miss it. The evaluator therefore scores the two-chunk window Z_{i,j}=[\\,z_{i,j},\\,z_{i,j+1}\\,] jointly, with the preceding frames provided as context for judging whether the prerequisites of an interaction are met, and returns a reward R_{i,j}.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "Local future credit.",
+          "source": "huggingface_markdown",
+          "excerpt": "a small constant, and \\Pi_{1} extracts the forked chunk for training. The direction is estimated on the full window but applied to the first chunk only, which lets the evidence in the future chunk contribute to the reward credit of the forked chunk.",
+          "line_start": 229,
+          "line_end": 236,
+          "confidence": 0.98,
+          "rationale": "뒤의 증거와 앞의 선택을 분리하기"
+        }
+      ],
+      "section_order": 32,
+      "section_title": "Local future credit.",
+      "display_title_ko": "뒤의 증거와 앞의 선택을 분리하기"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "증류",
+      "explanation_ko": "더 많은 계산이나 문맥을 사용할 수 있는 모델을 기준으로 작은 계산 절차가 비슷한 출력을 내도록 학습시키는 방식이다.",
+      "provenance": "model_background"
+    },
+    {
+      "term": "보상 할당",
+      "explanation_ko": "결과를 보고 얻은 평가를 앞선 여러 선택 가운데 어느 선택의 학습에 사용할지 정하는 일이다.",
+      "provenance": "model_background"
+    }
+  ],
+  "self_check_questions": [
+    {
+      "question_ko": "목표 옷에 주머니가 없다면 손을 그대로 옮기는 게 맞을까?",
+      "answer_ko": "손을 옮기는 동작은 유지하더라도 없는 주머니가 새로 생기거나 그 속으로 손이 사라지면 안 된다. 몸의 동작과 옷이 반응할 근거를 분리해야 한다."
+    },
+    {
+      "question_ko": "미래 묶음을 채점에 쓰면 실시간 제약을 어길까?",
+      "answer_ko": "학습할 때 이미 생성한 뒤쪽 영상을 평가에 쓰는 일과 실행 중 아직 도착하지 않은 영상을 입력으로 요구하는 일은 다르다. 실제 생성기의 참조 범위를 보면 된다."
+    }
+  ],
+  "further_reading_concepts": [
+    {
+      "name": "Block-causal video streaming",
+      "slug": "block-causal-video-streaming",
+      "reason_ko": "과거는 캐시에 남기고 새 묶음을 차례로 생성하는 제약을 이해해야 미래 정보를 언제 쓸 수 있는지 구분할 수 있다."
+    },
+    {
+      "name": "Event-guided local future credit",
+      "slug": "event-guided-local-future-credit",
+      "reason_ko": "옷이 늦게 반응할 때 뒤의 관찰을 앞선 생성 선택에 연결하는 이유를 설명한다."
+    }
+  ],
+  "unverified": [
+    "실제 옷의 크기가 몸에 맞는지, 천의 장력이나 착용감이 재현되는지, 네트워크를 포함한 서비스 지연이 얼마인지는 판단할 수 없다."
+  ],
+  "document_sha256": "2c2daa63dfa83f7d81f974d48b6194d0d536a126333b16632986e2ca1cd382ec",
+  "analysis_sha256": "3b9b7d184d33a0ee3d9db6dea0750b5834ee63c39ae719ffc2ab56eb8cc57ef6",
+  "paper_card_sha256": "febf2cbe7b63ac6ff126c71a3846569b018a04b4205149ea2929b1e357aaed13",
+  "concept_catalog_sha256": "2df0c5cc32b36866138c18b0d556a86c800e53848f15c43aea80a0ad839d5986"
+}

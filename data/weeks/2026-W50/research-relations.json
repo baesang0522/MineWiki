@@ -1,0 +1,174 @@
+{
+  "schema_version": "research-relations-v1",
+  "reference_week": "2026-W50",
+  "shortlist_sha256": "37561887cec339e0b712fa81c28210f9952d307442cdb7612485b157be2f2f93",
+  "relations": [
+    {
+      "source_id": "arxiv:2612.15631",
+      "target_id": "arxiv:2609.33757",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "Qwen-SVG는 음악의 기호 표현과 음향을 잇는 YuE2를 인용한다. 악보에서 음향으로 이어지는 접근과 코사인 계수를 적는 접근을 비교해 읽을 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 31,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "YuE2: unifying symbolic and audio music generation at frontier quality. arXiv preprint arXiv:2609.33757.",
+          "line_start": 230,
+          "line_end": 303,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "직접 인용 문헌과 연구 식별자 대조"
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.05429",
+      "target_id": "arxiv:2610.39633",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "Vidu S3는 적은 단계로 생성하는 선행 연구를 설명하며 내부 특징 통계를 활용한 분포 정합 연구를 인용한다. 해당 손실을 그대로 채택했다고 해석하지 않는다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 103,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "Intrinsic distribution matching. arXiv preprint arXiv:2610.39633.",
+          "line_start": 769,
+          "line_end": 869,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "직접 인용 문헌과 연구 식별자 대조"
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.10354",
+      "target_id": "arxiv:2609.20519",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "Nanolize는 에이전트의 작업 비용을 줄이는 관련 연구로 SoL-Pi를 인용한다. 실행 절차를 줄이는 방법과 에이전트가 읽을 저장소를 줄이는 방법을 나눠 볼 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 20,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "SoL-Pi: recursively scaling auto-research loops for efficient agent harness. arXiv preprint arXiv:2609.20519.",
+          "line_start": 195,
+          "line_end": 248,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "직접 인용 문헌과 연구 식별자 대조"
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.03411",
+      "target_id": "arxiv:2609.20519",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "USDCraft v2는 프로그램을 수정한 호출 안에서 검증도 실행해 에이전트의 왕복을 줄이는 방식을 SoL-Pi에서 가져왔다고 명시한다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 19,
+          "section_title": "4.2 Implementation details",
+          "source": "arxiv_html",
+          "excerpt": "To reduce agent turns, we adopt the action fusion of SoL-Pi [ 37 ] , in which an edit of the program runs validation in the same tool call.",
+          "line_start": 873,
+          "line_end": 883,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "수정과 검증을 같은 호출에 묶는 설계의 출처"
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.03411",
+      "target_id": "arxiv:2612.10354",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "USDCraft v2는 물체의 기대 반응을, Nanolize는 공개 호출의 기대 출력을 미리 정한다. 두 시스템 모두 개선 과정에서 성공 기준이 따라 바뀌지 않도록 하지만 시험 코드를 수정할 수 있는 범위는 다르다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.05429",
+      "target_id": "arxiv:2612.13700",
+      "relation_type": "same_problem",
+      "generation_method": "codex_inferred",
+      "evidence": "Vidu S3-Editing과 WearAct는 입력 동작을 지키면서 실시간으로 외관을 바꾼다. 전자는 범용 편집, 후자는 손과 의상 사이에 필요한 반응과 억제를 따로 평가한다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.15631",
+      "target_id": "arxiv:2612.17346",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "Qwen-SVG와 Code as Pixels는 위치와 형상을 프로그램으로 조절한다. 앞에서는 코드 자체가 재생할 문서이고 뒤에서는 국소 합성을 이끄는 중간 그림을 만든다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.05429",
+      "target_id": "arxiv:2609.10540",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "Vidu S3-Game과 Programmable World Model은 실행 규칙이 관리하는 상태와 영상으로 보여 줄 외관을 분리한다. 이 공통점만으로 직접 계승 관계를 단정하지 않는다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    }
+  ],
+  "no_relation_pairs": [
+    "arxiv:2612.03411 ↔ arxiv:2609.10522 — 로봇 조작과 성공률이라는 공통 항목만으로 물체 생성과 로봇 제어 절차 사이에 직접적인 연구 관계를 두지 않았다."
+  ]
+}
