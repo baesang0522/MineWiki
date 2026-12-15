@@ -156,6 +156,7 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     (tmp_path / "index.html").unlink()
     stage_home(root, settings, tmp_path)
     assert (tmp_path / "index.html").read_bytes() == html
+    assert (root / "index.html").read_bytes() == html
     soup = BeautifulSoup(html, "html.parser")
     assert soup.select_one('form[role="search"] input[type="search"]')
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items

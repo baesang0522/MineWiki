@@ -14,6 +14,7 @@ from paper_review.cli import main
 from paper_review.config import AppSettings
 from paper_review.models import (
     ConceptsCatalog,
+    PaperCard,
     PaperDocument,
     PublishedWeek,
     StudyGuide,
@@ -91,6 +92,9 @@ def test_migration_round_trip(legacy: Path, monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.chdir(legacy)
     first = tree_hashes(Path("data"))
     assert {p.parent.name for p in first if p.name == "publication.json"} == {"2026-W35"}
+    for name in ("concepts.json", "relations.json", "processed_items.json", "news.json"):
+        assert (Path("data") / name).read_bytes() == (Path("catalog") / name).read_bytes(), name
+    assert tree_hashes(Path("data/snapshots")) == tree_hashes(Path("catalog/snapshots"))
     for paper in (W35 / "cache/documents").iterdir():
         folder = Path("papers") / paper.name
         assert tree_hashes(Path("data") / folder) == tree_hashes(DATA / folder)
@@ -105,6 +109,18 @@ def test_migration_round_trip(legacy: Path, monkeypatch: pytest.MonkeyPatch) -> 
     assert tree_hashes(Path("data")) == first
     assert main(["build"]) == 0
     validate_report_links(legacy, legacy, list((legacy / "wiki").rglob("*.html")))
+
+
+def test_migration_records_unavailable_documents(tmp_path: Path) -> None:
+    """Keep the exact missing paper ID across initial migration and replay."""
+    root = legacy_workspace(tmp_path)
+    missing = "arxiv:2608.09888"
+    document = root / "cache/documents" / stable_path_slug(missing)
+    document.rename(root / "withheld-document")
+    for _ in range(2):
+        migrate_data(root, AppSettings())
+        manifest = json.loads((root / "data/manifest.json").read_bytes())
+        assert manifest["unavailable_documents"] == [missing]
 
 
 @pytest.mark.parametrize("damage", ["invalid", "valid_but_changed"])
@@ -490,6 +506,11 @@ def test_publication_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     for path in (clean / "data/papers").glob("*/study-guide.json"):
         paper = path.parent
         guide = load_model(path, StudyGuide)
+        card = paper / "card.json"
+        identifier = load_model(card, PaperCard).stable_id
+        assert guide.stable_id == identifier, paper.name
+        assert guide.paper_card_sha256 == file_sha256(card), identifier
+        assert guide.analysis_sha256 == file_sha256(paper / "paper-analysis.json"), identifier
         snapshot = clean / "data/snapshots" / f"{guide.concept_catalog_sha256}.json"
         if snapshot.exists() or guide.concept_catalog_sha256 != current_catalog_sha:
             assert file_sha256(snapshot) == guide.concept_catalog_sha256
@@ -501,7 +522,7 @@ def test_publication_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
                 guide,
                 document_path=document,
                 analysis_path=paper / "paper-analysis.json",
-                paper_card_path=paper / "card.json",
+                paper_card_path=card,
                 concept_catalog_path=concepts,
                 document=load_model(document, PaperDocument),
                 concept_slugs=slugs,
