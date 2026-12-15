@@ -460,11 +460,10 @@ def test_successful_open_uses_injected_opener(tmp_path: Path) -> None:
 def test_resume_preserves_relations_between_other_weeks(tmp_path: Path) -> None:
     root = _workspace(tmp_path)
     papers = root / "data/papers"
-    card = json.loads(next(papers.glob("*/card.json")).read_text())
     for identifier in ("arxiv:2501.00001", "arxiv:2501.00002"):
         (papers / f"previous-{identifier[-5:]}").mkdir()
         (papers / f"previous-{identifier[-5:]}/card.json").write_text(
-            json.dumps({**card, "stable_id": identifier})
+            json.dumps({"stable_id": identifier, "title": identifier})
         )
     path = root / "data/relations.json"
     catalog = json.loads(path.read_text())
@@ -820,26 +819,19 @@ def _write_json(path, payload):
 def _publication_files(root):
     return {
         path.relative_to(root): path.read_bytes()
-        for folder in ("data", "wiki", "wiki/weeks", "data")
+        for folder in ("data", "wiki")
         for path in (root / folder).rglob("*")
         if path.is_file()
     }
 
 
 def _review_news(root, *, empty=False):
-    from test_news import workspace
+    from test_news import news_input
 
     if empty:
         artifact = NewsArtifact(reference_week=_REVIEW_WEEK, search_summary_ko="빈 결과")
     else:
-        fixture_root = root.parent / "news-fixture"
-        payload = workspace(fixture_root)
-        shutil.copytree(
-            fixture_root / ".local/jobs/analysis/news",
-            root / ".local/jobs/analysis/news",
-            dirs_exist_ok=True,
-        )
-        artifact = NewsArtifact.model_validate(payload)
+        artifact = NewsArtifact.model_validate(news_input(root))
         artifact.reference_week = _REVIEW_WEEK
         artifact.items[0].published_date = date(2026, 8, 25)
     _write_json(

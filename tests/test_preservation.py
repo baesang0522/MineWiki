@@ -591,7 +591,6 @@ def _advance_pending_past_guide(root: Path, stage: str) -> None:
 
 @pytest.mark.parametrize("bundled", [False, True], ids=["individual", "bundle"])
 @pytest.mark.parametrize("existing_backup", [False, True], ids=["new", "existing"])
-@pytest.mark.parametrize("damage", ["section_order", "excerpt"])
 @pytest.mark.parametrize("stage", ["study_guide", "research_relations", "weekly_synthesis", "news"])
 def test_pending_rechecks_card_evidence_used_on_resume(
     tmp_path: Path,
@@ -599,7 +598,6 @@ def test_pending_rechecks_card_evidence_used_on_resume(
     capsys: pytest.CaptureFixture[str],
     bundled: bool,
     existing_backup: bool,
-    damage: str,
     stage: str,
 ) -> None:
     _workspace(tmp_path)
@@ -616,42 +614,44 @@ def test_pending_rechecks_card_evidence_used_on_resume(
         source = tmp_path / entry["target"]
     else:
         source = tmp_path / card_path
-    value = json.loads(source.read_bytes())
-    card = value["card"] if bundled else value
-    if damage == "section_order":
-        card["problem"]["evidence"][0]["section_order"] = 999999
-        diagnostic = "존재하지 않는 section_order=999999"
-    else:
-        card["limitations"][-1]["evidence"][0]["excerpt"] = "absent from the fixture document"
-        diagnostic = "excerpt를 찾을 수 없음"
-    source.write_text(json.dumps(value), encoding="utf-8")
+    original = source.read_bytes()
+    for damage in ("section_order", "excerpt"):
+        value = json.loads(original)
+        card = value["card"] if bundled else value
+        if damage == "section_order":
+            card["problem"]["evidence"][0]["section_order"] = 999999
+            diagnostic = "존재하지 않는 section_order=999999"
+        else:
+            card["limitations"][-1]["evidence"][0]["excerpt"] = "absent from the fixture document"
+            diagnostic = "excerpt를 찾을 수 없음"
+        source.write_text(json.dumps(value), encoding="utf-8")
 
-    if existing_backup:
-        # An older backup can have matching file hashes for an already-invalid card.
-        entry.update(bytes=source.stat().st_size, sha256=file_sha256(source))
-        _write(tmp_path, CHECKPOINT, json.dumps(plan))
-        for mode in ("verify", "restore"):
-            assert migrate([mode]) == 2
-            assert diagnostic in capsys.readouterr().err
-        assert not (tmp_path / ".local/recovery").exists()
-    else:
-        with pytest.raises(WikiPipelineError, match=diagnostic):
-            run_weekly(
-                tmp_path,
-                AppSettings(paths=LegacyPaths()),
-                WEEK,
-                1,
-                4,
-                resume=True,
-                no_open=True,
-                require_news=stage == "news",
-            )
-        for mode in ("audit", "migrate"):
-            assert migrate([mode]) == 1
-            assert any(
-                diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"]
-            )
-        assert not (tmp_path / CHECKPOINT).exists()
+        if existing_backup:
+            # An older backup can have matching file hashes for an already-invalid card.
+            entry.update(bytes=source.stat().st_size, sha256=file_sha256(source))
+            _write(tmp_path, CHECKPOINT, json.dumps(plan))
+            for mode in ("verify", "restore"):
+                assert migrate([mode]) == 2
+                assert diagnostic in capsys.readouterr().err
+            assert not (tmp_path / ".local/recovery").exists()
+        else:
+            with pytest.raises(WikiPipelineError, match=diagnostic):
+                run_weekly(
+                    tmp_path,
+                    AppSettings(paths=LegacyPaths()),
+                    WEEK,
+                    1,
+                    4,
+                    resume=True,
+                    no_open=True,
+                    require_news=stage == "news",
+                )
+            for mode in ("audit", "migrate"):
+                assert migrate([mode]) == 1
+                assert any(
+                    diagnostic in issue for issue in json.loads(capsys.readouterr().out)["issues"]
+                )
+            assert not (tmp_path / CHECKPOINT).exists()
 
 
 def test_pending_guide_rechecks_card_of_paper_with_completed_guide(

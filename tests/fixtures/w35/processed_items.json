@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "title": "BDH-CQ: In-Context Learning with Recurrent Latent Reasoning",
+      "source_url": "https://arxiv.org/abs/2608.09888",
+      "doi": null,
+      "arxiv_id": "2608.09888",
+      "processed_week": "2026-W35",
+      "report_path": "reports/2026-W35/papers/01-arxiv-2608.09888-f0c77a8a0f.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-10",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution",
+      "source_url": "https://arxiv.org/abs/2608.16157",
+      "doi": null,
+      "arxiv_id": "2608.16157",
+      "processed_week": "2026-W35",
+      "report_path": "reports/2026-W35/papers/02-arxiv-2608.16157-30bf922dbb.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-17",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Prime Agent: A Self-Improving RLM Harness",
+      "source_url": "https://arxiv.org/abs/2608.23552",
+      "doi": null,
+      "arxiv_id": "2608.23552",
+      "processed_week": "2026-W35",
+      "report_path": "reports/2026-W35/papers/03-arxiv-2608.23552-fa5ef496ac.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-08-24",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Toward a Theory of Value in AI Alignment",
+      "source_url": "https://research.google/pubs/toward-a-theory-of-value-in-ai-alignment",
+      "doi": null,
+      "arxiv_id": "2608.10327",
+      "processed_week": "2026-W35",
+      "report_path": "reports/2026-W35/papers/04-arxiv-2608.10327-18ecc58e08.html",
+      "discovered_from": [
+        "google_research"
+      ],
+      "published_date": "2026-08-10",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Visual General Intelligence: A White Paper",
+      "source_url": "https://deepmind.google/research/publications/270149",
+      "doi": null,
+      "arxiv_id": "2608.25924",
+      "processed_week": "2026-W35",
+      "report_path": "reports/2026-W35/papers/05-arxiv-2608.25924-be83a15774.html",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-08-26",
+      "date_source": "official"
+    }
+  ]
+}

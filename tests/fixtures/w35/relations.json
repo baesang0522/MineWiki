@@ -1,0 +1,31 @@
+{
+  "relations": [
+    {
+      "source_id": "arxiv:2608.16157",
+      "target_id": "mixture-of-experts-serving",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "FreeToken은 새 MoE 모델을 제안하는 대신, 기존 MoE 추론의 expert 저장·이동·캐싱을 다루는 edge serving system이다.",
+      "confidence": 0.96,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 2,
+          "section_title": "2 Challenges in Edge MoE Serving",
+          "source": "arxiv_html",
+          "excerpt": "A typical MoE layer stores E E experts but routes each token through only",
+          "line_start": 342,
+          "line_end": 348,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "본문이 MoE의 희소 활성화와 전체 expert 저장 구조를 직접 설명한다."
+        }
+      ],
+      "created_at": "2026-08-17T00:00:00Z",
+      "updated_at": "2026-08-17T00:00:00Z"
+    }
+  ]
+}

@@ -1,19 +1,42 @@
 import hashlib
 import json
 import shutil
+from collections import defaultdict
 from pathlib import Path
 
 import pytest
 from archive_workspace import pin_edit
 
-from paper_review.config import AppSettings
-from paper_review.models import ConceptsCatalog, StudyGuide
+from paper_review.config import AppSettings, PathSettings
+from paper_review.models import ConceptsCatalog, PaperCard, StudyGuide
 from paper_review.news_models import NewsArtifact, load_news
-from paper_review.news_pipeline import run_news
+from paper_review.news_pipeline import run_news, validate_news
 from paper_review.rendering.refresh import refresh_html
 from paper_review.storage.archive import verify_data
 from paper_review.storage.json_store import load_model
 from paper_review.wiki_pipeline import WikiPipelineError
+
+
+def test_published_news_matches_archived_sources() -> None:
+    """Validate the archived bulletins, their catalog entries and their cited source bytes."""
+    root = Path.cwd()
+    settings = AppSettings(paths=PathSettings(analysis_artifacts=Path("data")))
+    paper_ids = {load_model(root / p, PaperCard).stable_id for p in verify_data(root).card_paths()}
+    by_week = defaultdict(list)
+    for record in load_news(root, settings).records:
+        by_week[record.week].append(record.item)
+    for path in (root / "data/weeks").glob("*/news.json"):
+        bulletin = load_model(path, NewsArtifact)
+        assert bulletin.reference_week == path.parent.name
+        assert all(item in bulletin.items for item in by_week.pop(bulletin.reference_week, []))
+        for item in bulletin.items:
+            for citation in item.sources:
+                if citation.snapshot_path.startswith("analysis/news/"):
+                    citation.snapshot_path = "data/" + citation.snapshot_path.removeprefix(
+                        "analysis/"
+                    )
+        validate_news(root, settings, bulletin, paper_ids=paper_ids)
+    assert not by_week, f"Missing archived news weeks: {sorted(by_week)}"
 
 
 def workspace(root: Path) -> dict[str, object]:
@@ -24,8 +47,13 @@ def workspace(root: Path) -> dict[str, object]:
     (root / "data/concepts.json").write_text('{"concepts": []}')
     (root / "data/relations.json").write_text('{"relations": []}')
     (root / "data/processed_items.json").write_text('{"items": []}')
+    return news_input(root)
+
+
+def news_input(root: Path) -> dict[str, object]:
+    """Prepare a synthetic announcement and its cited source inside an existing workspace."""
     snapshot = root / ".local/jobs/analysis/news/sources/example.txt"
-    snapshot.parent.mkdir(parents=True)
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
     snapshot.write_text("This system returns typed decisions with confidence scores.")
     block = {
         "title": "출력 형식과 판단의 정확성",
