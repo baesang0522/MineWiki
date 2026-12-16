@@ -8,6 +8,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from paper_review.config import AppSettings
 from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
 from paper_review.knowledge.graph import build_graph
+from paper_review.knowledge.topics import TopicCatalog
 from paper_review.models import ConceptRecord, PaperCard, ProcessedCatalog, ResearchRelation
 from paper_review.news_models import NewsRecord
 from paper_review.storage.json_store import load_model, resolve_in_workspace
@@ -79,6 +80,7 @@ class WikiRenderer:
         warnings: list[str],
         *,
         news: list[NewsRecord] | None = None,
+        topics: TopicCatalog | None = None,
     ) -> list[Path]:
         """Render index, detail pages, map, and a stable local stylesheet."""
         concepts = [c.model_copy(update={"html_path": public_path(c.html_path)}) for c in concepts]
@@ -110,9 +112,18 @@ class WikiRenderer:
             + self.environment.get_template("wiki_style.css").render(),
             encoding="utf-8",
         )
+        topic_names: dict[str, dict[str, str]] = {}
+        if topics:
+            topics.validate_links(concepts)
+            for link in topics.links:
+                topic_names.setdefault(link.concept, {})[link.topic] = topics.topics[link.topic].ko
         (directory / "index.html").write_text(
             self.environment.get_template("wiki_index.html").render(
-                concepts=concepts, relations=relations, warnings=warnings, news=news or []
+                concepts=concepts,
+                relations=relations,
+                warnings=warnings,
+                news=news or [],
+                topic_names=topic_names,
             ),
             encoding="utf-8",
         )
@@ -125,6 +136,7 @@ class WikiRenderer:
             path.write_text(
                 template.render(
                     concept=concept,
+                    topics=topic_names.get(concept.slug, {}),
                     relations=[
                         r
                         for r in relations
@@ -135,7 +147,7 @@ class WikiRenderer:
                 ),
                 encoding="utf-8",
             )
-        paths.extend(self.render_graph(directory, concepts, relations, cards, news or []))
+        paths.extend(self.render_graph(directory, concepts, relations, cards, news or [], topics))
         return paths
 
     def render_graph(
@@ -145,9 +157,10 @@ class WikiRenderer:
         relations: list[ResearchRelation],
         cards: list[PaperCard],
         news: list[NewsRecord],
+        topics: TopicCatalog | None = None,
     ) -> list[Path]:
         """Write graph data and its local reading view from the same staged catalog."""
-        graph = build_graph(concepts, relations, cards, news)
+        graph = build_graph(concepts, relations, cards, news, topics)
         directory.mkdir(parents=True, exist_ok=True)
         data = directory / "graph.json"
         data.write_text(graph.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8")
@@ -156,6 +169,7 @@ class WikiRenderer:
             {f"concept:{c.slug}": c.content.overview_ko for c in concepts if c.content}
         )
         summaries.update({f"news:{n.id}": n.item.selection_reason_ko for n in news})
+        summaries.update({k: n.topic.definition for k, n in graph.nodes.items() if n.topic})
         research_map = directory / "research-map.html"
         research_map.write_text(
             self.environment.get_template("research_map.html").render(

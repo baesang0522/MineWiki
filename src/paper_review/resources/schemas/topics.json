@@ -1,0 +1,201 @@
+{
+  "$defs": {
+    "Decision": {
+      "additionalProperties": false,
+      "properties": {
+        "concept": {
+          "minLength": 1,
+          "title": "Concept",
+          "type": "string"
+        },
+        "tag": {
+          "minLength": 1,
+          "title": "Tag",
+          "type": "string"
+        },
+        "topic": {
+          "minLength": 1,
+          "pattern": "^\\w[\\w -]*$",
+          "title": "Topic",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Reason",
+          "type": "string"
+        },
+        "excerpt": {
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "register_alias": {
+          "default": false,
+          "title": "Register Alias",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "concept",
+        "tag",
+        "topic",
+        "reason",
+        "excerpt"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "Definition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "[A-Za-z]",
+          "title": "Name",
+          "type": "string"
+        },
+        "ko": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Ko",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "definition": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Definition",
+          "type": "string"
+        },
+        "simple": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Simple",
+          "type": "string"
+        },
+        "importance": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Importance",
+          "type": "string"
+        },
+        "example": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Example",
+          "type": "string"
+        },
+        "ambiguous": {
+          "default": false,
+          "title": "Ambiguous",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "ko",
+        "aliases",
+        "definition",
+        "simple",
+        "importance",
+        "example"
+      ],
+      "title": "Definition",
+      "type": "object"
+    },
+    "TopicRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "pattern": "^\\w[\\w -]*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "pattern": "^\\w[\\w -]*$",
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "related_to",
+            "narrower_than"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "[가-힣]",
+          "title": "Reason",
+          "type": "string"
+        },
+        "concept": {
+          "minLength": 1,
+          "title": "Concept",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "kind",
+        "reason",
+        "concept"
+      ],
+      "title": "TopicRelation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "input_sha256": {
+      "minLength": 1,
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "new_topics": {
+      "patternProperties": {
+        "^\\w[\\w -]*$": {
+          "$ref": "#/$defs/Definition"
+        }
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "New Topics",
+      "type": "object"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/Decision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/TopicRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "input_sha256",
+    "new_topics",
+    "decisions"
+  ],
+  "title": "TopicResponse",
+  "type": "object"
+}

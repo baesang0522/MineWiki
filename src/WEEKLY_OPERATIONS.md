@@ -86,6 +86,14 @@
 
 - 논문 분석, 개념, 근거가 있는 카드 필드는 `src/paper_review/resources/schemas/weekly_paper.json`에 맞춰 한 응답에 작성한다. 상세 가이드는 기존 `study-guide-v2`를 사용한다. pending의 `inputs`에는 검증에 필요한 해시가 들어 있다.
 - 기존 분리 artifact가 있으면 같은 경로의 누락분만 채운다. 기존 개념 slug·별칭과 관계 후보의 일치 필드가 pending에 포함된다.
+- 논문과 뉴스의 개념을 합친 뒤 `data/topics.json`에서 태그의 영문명·한국어명·승인된 별칭을 찾는다.
+  같은 개념에서 검토한 연결을 우선하고 단일 의미가 확정된 표기만 자동으로 연결한다.
+  공유 주제는 탐색용이며 직접 인용이나 검증된 논문 관계가 아니다.
+- 신규·다의어 태그는 `topics` pending의 `inputs.questions`에 필요한 문맥과 후보만 담긴다.
+  `src/paper_review/resources/prompts/concept_enrichment.txt`와 `schemas/topics.json`을 참고해
+  `input_sha256`을 그대로 돌려주고 요청 경로에 응답한 뒤 같은 `minewiki update`를 재실행한다.
+  설명과 연결은 함께 검증해 발행한다. 정의의 최초 등록 및 수정 주차는 `history`에 순서대로 기록한다.
+  자동 갱신은 기존 정의를 덮어쓰지 않는다. 구버전의 태그·분석·가이드 파일은 수정하지 않는다.
 - Python이 카드, 호환 JSON과 주간 HTML을 생성하고 `data/`를 갱신한다. 기존 지식만 재생성할 때는 `uv run --locked minewiki build`를 사용한다.
 - 코드 변경은 README의 개발 검증을 거친다. 화면 변경은 390px 모바일과 데스크톱에서도 확인한다. 일반 수집은 원문·스키마·참조와 발행 데이터 검증을 수행한다.
 - 저장 공간 정리는 별도의 유지보수 작업이다. 주간 업데이트는 원문과 캐시를 보존한다.

@@ -2,6 +2,12 @@
   const $ = id => document.getElementById(id);
   const normalize = value => value.normalize("NFKC").toLowerCase();
   const nodes = new Map();
+  const redirects = new Map();
+  for (const link of document.querySelectorAll("[data-redirect]")) {
+    redirects.set(link.id.slice(5), link.dataset.redirect);
+    link.remove();
+  }
+  const resolve = id => redirects.get(id) || id;
   for (const row of $("records").children) {
     const id = row.id.slice(5);
     const name = row.querySelector(".record-name");
@@ -40,18 +46,20 @@
     for (const topic of topics) {
       node.topics.add(topic.id);
       topic.topics.add(topic.id);
+      node.text += " " + topic.text;
     }
     for (const item of linked.filter(n => n.week)) {
       node.weeks.add(item.week);
       for (const topic of topics) {
         item.topics.add(topic.id);
+        item.text += " " + topic.text;
         topic.weeks.add(item.week);
       }
     }
   }
 
   const fields = ["query", "kind", "week", "topic"];
-  const initial = {overview: true, id: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
+  const initial = {overview: true, id: "", from: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
   let state;
   const canvas = $("map-canvas");
   const types = new Map([...$("kind").options].map(o => [o.value, o.text]));
@@ -74,6 +82,10 @@
     if (id !== state.id || overview !== state.overview) {
       save();
       if (id && !results().some(n => n.id === id)) state.query = $("query").value = "";
+      if (id && !matchesFilters(nodes.get(id))) {
+        for (const field of ["kind", "topic", "week"]) state[field] = $(field).value = "";
+      }
+      if (id !== state.id) state.from = state.id;
       state.id = id;
       state.overview = overview;
       resetView();
@@ -231,6 +243,7 @@
     $("edges").replaceChildren();
     $("vertices").replaceChildren();
     $("evidence").replaceChildren();
+    $("lesson").replaceChildren();
     $("expand").hidden = true;
     transform();
     if (state.overview) return drawOverview(matches);
@@ -241,8 +254,26 @@
     $("relation-count").textContent = "";
     if (!node) return;
     if (node.href) $("read").setAttribute("href", node.href);
+    const lesson = node.row.querySelector("template");
+    if (lesson) $("lesson").append(lesson.content.cloneNode(true));
 
-    const nearby = [...node.neighbors.keys()].map(id => nodes.get(id)).filter(matchesFilters);
+    const linked = [...node.neighbors.keys()].map(id => nodes.get(id));
+    const topics = linked.filter(n => n.kind === "topic");
+    if (topics.length) {
+      const links = document.createElement("div");
+      links.className = "topic-links";
+      links.append(lesson ? "관련 주제" : "주제");
+      for (const topic of topics) {
+        const button = document.createElement("button");
+        button.textContent = topic.label;
+        button.onclick = () => select(topic.id);
+        links.append(button);
+      }
+      if (lesson) $("lesson").querySelector("h3").before(links);
+      else $("lesson").append(links);
+    }
+    const nearby = linked.filter(matchesFilters);
+    nearby.sort((a, b) => Number(b.id === state.from) - Number(a.id === state.from));
     const visible = nearby.slice(0, state.neighbors);
     const width = canvas.clientWidth, height = canvas.clientHeight;
     const center = {x: width / 2, y: height / 2};
@@ -276,11 +307,15 @@
       vertex(neighbor, x, y);
       for (const edge of edges) {
         const detail = edge.cloneNode(true);
+        if (lesson && index === 0) {
+          detail.open = true;
+          $("lesson").querySelector("h3").before(detail);
+        }
         const link = document.createElement("button");
         link.textContent = neighbor.label + " 탐색";
         link.onclick = () => neighbor.button.click();
         detail.append(link);
-        $("evidence").append(detail);
+        if (!detail.open) $("evidence").append(detail);
       }
     });
     $("relation-count").textContent = `연결 자료 ${visible.length} / ${nearby.length}건`;
@@ -304,8 +339,9 @@
     state = {...initial, ...saved?.map};
     let fragment = "";
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid deep link. */ }
-    if (fragment.startsWith("node-") && nodes.has(fragment.slice(5))) {
-      state.id = fragment.slice(5);
+    state.topic = resolve(state.topic);
+    if (fragment.startsWith("node-") && nodes.has(resolve(fragment.slice(5)))) {
+      state.id = resolve(fragment.slice(5));
       state.overview = false;
     }
     for (const field of fields) {

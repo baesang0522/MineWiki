@@ -48,12 +48,13 @@
       </div>
       <section id="panel" aria-labelledby="selected-title">
         <small id="meta"></small><h2 id="selected-title" tabindex="-1"></h2>
-        <p id="description"></p><a id="read" hidden>해설 전체 읽기 ↗</a>
+        <p id="description"></p><div id="lesson"></div><a id="read" hidden>해설 전체 읽기 ↗</a>
         <h3 id="relation-count"></h3><div id="evidence"></div>
       </section>
     </section>
     <section id="directory">
       <h2>자료 목록</h2><p id="count" role="status">전체 {{ graph.nodes|length }}건</p>
+      {% for old, current in graph.redirects|default({})|items %}<a id="node-{{ old }}" data-redirect="{{ current }}" href="#node-{{ current|urlencode }}">{{ graph.nodes[current].label }}</a>{% endfor %}
       <ul id="records">
       {% for id, node in graph.nodes.items() %}
         {% set kind = id.split(':', 1)[0] %}{% set href = node.path|detail_href %}
@@ -61,6 +62,30 @@
             data-aliases="{{ node.aliases|join(' ') }}" data-summary="{{ summaries.get(id, '') }}">
           <small>{{ kinds[kind] }}{% if node.week %} · {{ node.week }}{% endif %}</small>
           {% if href %}<a class="record-name" href="{{ href }}">{{ node.label }}</a>{% else %}<span class="record-name">{{ node.label }}</span>{% endif %}
+          {% if node.topic %}
+          {% set t = node.topic %}
+          <template>
+            <p lang="en">{{ t.name }}</p>
+            <dl>
+              <dt>쉽게 말하면</dt><dd>{{ t.simple }}</dd>
+              <dt>왜 중요한가</dt><dd>{{ t.importance }}</dd>
+              <dt>활용 예시</dt><dd>{{ t.example }}</dd>
+            </dl>
+            <small>{{ '일반 배경지식' if t.status == 'background' else '검토한 설명' }} · 참고 개념
+              <a href="{{ graph.nodes['concept:' ~ t.source].path|detail_href }}">{{ graph.nodes['concept:' ~ t.source].label }}</a>
+            </small>
+            <h3>주제를 통해 연결된 자료</h3>
+            {% for group in ['concept','paper','news'] %}
+              <div class="materials" data-type="{{ group }}">
+                {% for ref in node.materials if ref.split(':',1)[0] == group %}
+                  {% if loop.first %}<strong>{{ kinds[group] }} {{ loop.length }}건</strong>{% endif %}
+                  {% set item = graph.nodes[ref] %}{% set url = item.path|detail_href %}
+                  <div>{% if item.week %}<small>{{ item.week }}</small> {% endif %}{% if url %}<a href="{{ url }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</div>
+                {% else %}<strong>{{ kinds[group] }} 0건</strong>{% endfor %}
+              </div>
+            {% endfor %}
+          </template>
+          {% endif %}
         </li>
       {% endfor %}
       </ul><button id="more" hidden>목록 더 보기</button>
@@ -70,9 +95,9 @@
     {% for edge in graph.edges %}
     <details class="relation" data-source="{{ edge.source }}" data-target="{{ edge.target }}" data-status="{{ edge.verification_status.value }}">
       <summary>{{ graph.nodes[edge.source].label }} → {{ graph.nodes[edge.target].label }}
-        <small>{{ edge.relation_type }} · {{ '검증됨' if edge.verification_status.value == 'verified' else '제안됨' }}</small></summary>
+        <small>{{ {'tagged_with':'개념 해설에 따른 해석','related_to':'관련 주제','narrower_than':'세부 → 상위'}.get(edge.relation_type, edge.relation_type) }} · {{ '검증됨' if edge.verification_status.value == 'verified' else '제안됨' }}</small></summary>
       <p>{{ edge.reason }}</p>
-      <ul>{% for source in edge.sources %}<li>{{ graph.nodes[source.record].label }} · {{ source.field }} · {{ source.value }}
+      <ul>{% for source in edge.sources %}<li>{{ graph.nodes[source.record].label }} · {{ {'content.overview_ko':'개요','content.core_idea_ko':'핵심 아이디어','content.example_ko':'예시','content.formula_or_procedure_ko':'수식·절차','tags':'기존 태그'}.get(source.field, source.field) }} · {{ source.value }}
         {% if source.reference %}{% set ref = source.reference|display_evidence %}<blockquote>{{ ref.excerpt }}<footer>{{ ref.section_title }} · {{ ref.location }}</footer></blockquote>{% endif %}
         {% if source.url and source.url.startswith(('https://','http://')) %}<a href="{{ source.url }}">원문 출처</a>{% endif %}
         {% if source.snapshot %}<code>{{ source.snapshot }}</code>{% endif %}

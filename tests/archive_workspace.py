@@ -61,6 +61,7 @@ def weekly_workspace(root: Path) -> Path:
     """Prepare the unpublished W35 job without importing later cards or publications."""
     paths = PathSettings()
     _w35_inputs(root, paths)
+    copy(W35 / "topics.json", root / "data/topics.json")
     (root / paths.processed_items).write_text('{"items": []}\n')
     extraction = json.loads((W35 / "runs/extraction/2026-W35.json").read_bytes())
     for item in extraction["successful"]:

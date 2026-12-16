@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 from paper_review.config import AppSettings
 from paper_review.knowledge.catalog import concept_index, concept_key, concept_slug
+from paper_review.knowledge.topics import TagContext, TagContexts, stage_topics
 from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard
 from paper_review.news_models import NewsArtifact, NewsCatalog, NewsItem, NewsRecord, load_news
 from paper_review.rendering.home import stage_home
@@ -142,6 +143,7 @@ def stage_news(
     concepts: ConceptsCatalog,
     cards: list[PaperCard],
     *,
+    tag_contexts: TagContexts,
     publishing_weekly: bool = False,
 ) -> NewsCatalog:
     """Validate news against the proposed paper catalog and stage the reviewed bulletin."""
@@ -193,6 +195,12 @@ def stage_news(
             skipped.append(f"{item.title}: {old.week}에 이미 처리됨")
             continue
         slugs = _merge_concepts(item, concepts.concepts, f"data/weeks/{week}/news.json")
+        for proposal in item.concepts:
+            for tag in proposal.tags:
+                tag_contexts.setdefault(
+                    (slugs[proposal.canonical_name], tag),
+                    TagContext(f"news:{identifier}", proposal.content.overview_ko),
+                )
         record = NewsRecord(
             id=identifier,
             week=week,
@@ -275,8 +283,19 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
         cards = display_cards(root, settings, list(catalogs.cards.values()))
         with tempfile.TemporaryDirectory(dir=root, prefix=".news-stage-") as temp:
             stage = Path(temp)
-            catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
+            catalog = stage_news(
+                root,
+                settings,
+                week,
+                stage,
+                catalogs.concepts,
+                cards,
+                tag_contexts=catalogs.tag_contexts,
+            )
             stage_concepts(root, settings, stage, catalogs.concepts)
+            topics, _ = stage_topics(
+                root, stage, catalogs.concepts.concepts, week, None, catalogs.tag_contexts
+            )
             WikiRenderer(template_directory(root, settings.paths.templates)).render(
                 stage / "wiki",
                 catalogs.concepts.concepts,
@@ -284,6 +303,7 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
                 cards,
                 [],
                 news=catalog.records,
+                topics=topics,
             )
             validate_news_concept_links(stage, settings, week, catalog.records)
             stage_home(root, settings, stage)

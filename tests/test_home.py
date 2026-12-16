@@ -159,6 +159,12 @@ def test_home_covers_published_archive_and_is_reproducible(tmp_path: Path) -> No
     assert (root / "index.html").read_bytes() == html
     soup = BeautifulSoup(html, "html.parser")
     assert soup.select_one('form[role="search"] input[type="search"]')
+    for row in soup.select('#results [data-kind="주제"]'):
+        origins = json.loads(row["data-origins"])
+        assert any(week == row.time.text for week, _ in origins)
+        if row.a.text == "효용 (Utility)":
+            assert ["2026-W35", "google_research"] in origins
+            assert ["2026-W51", "google_research"] not in origins
     papers = load_model(root / settings.paths.processed_items, ProcessedCatalog).items
     concepts = load_model(root / settings.paths.concepts, ConceptsCatalog).concepts
     news = load_news(root, settings).records

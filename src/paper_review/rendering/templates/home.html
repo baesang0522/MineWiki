@@ -30,7 +30,7 @@
     <section class="recent">
       <h2>최근 추가 자료</h2>
       <ul>
-      {% for e in entries[:3] %}
+      {% for e in (entries|rejectattr('kind', 'equalto', '주제')|list)[:3] %}
         <li><small>{{ e.kind }}</small><a href="{{ e.href }}">{{ e.title }}</a></li>
       {% else %}<li>아직 발행된 자료가 없습니다.</li>{% endfor %}
       </ul>
@@ -54,7 +54,7 @@
     <form role="search" id="search" hidden>
       <label>검색어<input type="search" id="query" placeholder="제목, 개념, 키워드 검색"></label>
       <label>주차<select id="week"><option value="">전체 주차</option>{% for w in weeks %}<option>{{ w }}</option>{% endfor %}</select></label>
-      <label>자료 유형<select id="kind"><option value="">전체 유형</option><option>논문</option><option>개념</option><option>뉴스</option></select></label>
+      <label>자료 유형<select id="kind"><option value="">전체 유형</option><option>논문</option><option>개념</option><option>뉴스</option><option>주제</option></select></label>
       <label>출처<select id="source"><option value="">전체 출처</option>{% for s in sources %}<option>{{ s }}</option>{% endfor %}</select></label>
       <button type="reset">초기화</button>
     </form>

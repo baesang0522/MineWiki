@@ -10,6 +10,7 @@ from pydantic import Field
 
 from paper_review.identifiers import normalize_arxiv_id, normalize_doi
 from paper_review.knowledge.catalog import concept_index, resolve_endpoint_id
+from paper_review.knowledge.topics import Topic, TopicCatalog
 from paper_review.llm.evidence import normalize_evidence_text
 from paper_review.models import (
     ConceptRecord,
@@ -28,6 +29,8 @@ class GraphNode(StrictModel):
     week: str | None = None
     level: Literal["topic", "common_concept", "technique"] | None = None
     aliases: list[str] = Field(default_factory=list)
+    topic: Topic | None = None
+    materials: list[str] | None = None
 
 
 class GraphSource(StrictModel):
@@ -52,6 +55,7 @@ class ResearchGraph(StrictModel):
     nodes: dict[str, GraphNode]
     edges: list[GraphEdge]
     warnings: list[str]
+    redirects: dict[str, str] = Field(default_factory=dict)
 
 
 def _paper_edges(
@@ -178,6 +182,7 @@ def build_graph(
     relations: list[ResearchRelation],
     cards: list[PaperCard],
     news: list[NewsRecord],
+    topics: TopicCatalog | None = None,
 ) -> ResearchGraph:
     """Index stable IDs, project supported links, and report unresolved evidence or endpoints."""
     nodes: dict[str, GraphNode] = {}
@@ -203,7 +208,7 @@ def build_graph(
             aliases=sorted(concept.aliases),
             level="common_concept",
         )
-        for tag in sorted(set(concept.tags)):
+        for tag in sorted(set(concept.tags)) if topics is None else []:
             target = f"topic:{tag}"
             nodes[target] = GraphNode(label=tag, level="topic")
             edges.append(
@@ -213,6 +218,63 @@ def build_graph(
                     relation_type="tagged_with",
                     reason=f"개념의 주제 태그 · {tag}",
                     sources=[GraphSource(record=source, field="tags", value=tag)],
+                )
+            )
+    redirects = {}
+    if topics:
+        topics.validate_links(concepts)
+        for key, topic in topics.topics.items():
+            nodes[f"topic:{key}"] = GraphNode(
+                label=topic.ko, level="topic", aliases=topic.names(key), topic=topic
+            )
+        for old, review in topics.reviews.items():
+            if old != review.target:
+                redirects[f"topic:{old}"] = f"topic:{review.target}"
+        grouped: dict[tuple[str, str], GraphEdge] = {}
+        citations: dict[tuple[str, str, str | None], GraphSource] = {}
+        records = set(nodes) | {f"news:{item.id}" for item in news}
+        for link in topics.links:
+            source, target = f"concept:{link.concept}", f"topic:{link.topic}"
+            origin = link.record or source
+            if origin not in records or not link.excerpt:
+                raise ValueError(f"주제 근거 출처 오류: {origin}")
+            citation = GraphSource(record=origin, field=f"content.{link.field}", value=link.excerpt)
+            citations[link.concept, link.topic, link.tag] = citation
+            if (source, target) not in grouped:
+                grouped[source, target] = GraphEdge(
+                    source=source,
+                    target=target,
+                    relation_type="tagged_with",
+                    reason=link.reason,
+                    sources=[citation],
+                )
+            edge = grouped[source, target]
+            if citation not in edge.sources:
+                edge.sources.append(citation)
+            if link.tag:
+                edge.sources.append(GraphSource(record=source, field="tags", value=link.tag))
+                if link.tag not in nodes[target].aliases:
+                    nodes[target].aliases.append(link.tag)
+        edges.extend(grouped.values())
+        for relation in topics.relations:
+            evidence: list[GraphSource] = []
+            for i, key in enumerate((relation.source, relation.target)):
+                if relation.tags is None:
+                    citation = grouped[f"concept:{relation.concept}", f"topic:{key}"].sources[0]
+                else:
+                    cited = citations.get((relation.concept, key, relation.tags[i]))
+                    if not cited:
+                        raise ValueError(f"주제 관계 근거 누락: {key}")
+                    citation = cited
+                if citation not in evidence:
+                    evidence.append(citation)
+            edges.append(
+                GraphEdge(
+                    source=f"topic:{relation.source}",
+                    target=f"topic:{relation.target}",
+                    relation_type=relation.kind,
+                    reason=relation.reason,
+                    sources=evidence,
                 )
             )
     aliases = concept_index(concepts)
@@ -331,4 +393,19 @@ def build_graph(
     for target in introduced - broader:
         nodes[target].level = "technique"
     valid.sort(key=lambda e: (e.source, e.target, e.relation_type, e.reason))
-    return ResearchGraph(nodes=dict(sorted(nodes.items())), edges=valid, warnings=sorted(warnings))
+    if topics:
+        materials: dict[str, set[str]] = defaultdict(set)
+        for edge in valid:
+            if edge.source.startswith(("paper:", "news:")) and edge.target.startswith("concept:"):
+                materials[edge.target].add(edge.source)
+        for edge in grouped.values():
+            materials[edge.target].add(edge.source)
+            materials[edge.target].update(materials[edge.source])
+        for key in topics.topics:
+            nodes[f"topic:{key}"].materials = sorted(materials[f"topic:{key}"])
+    return ResearchGraph(
+        nodes=dict(sorted(nodes.items())),
+        edges=valid,
+        warnings=sorted(warnings),
+        redirects=redirects,
+    )
