@@ -1,5 +1,6 @@
 """Run with uv run --with pytest-playwright pytest tests/browser/research_map.py."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -52,3 +53,39 @@ def test_reload_restores_directory_scroll(page: Page, map_url: str) -> None:
     page.reload()
     expect(page.locator("#records li:visible")).to_have_count(48)
     expect(records).to_have_js_property("scrollTop", 400)
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_overview_and_node_navigation(page: Page, width: int) -> None:
+    wiki = Path(__file__).resolve().parents[2] / "wiki"
+    graph = json.loads((wiki / "graph.json").read_bytes())
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto((wiki / "research-map.html").as_uri())
+    dots = page.locator("#vertices .dot")
+    expect(dots).to_have_count(len(graph["nodes"]))
+    expect(page.locator("#edges line")).to_have_count(len(graph["edges"]))
+    assert dots.evaluate_all("""dots => {
+        const box = document.querySelector('#map-canvas').getBoundingClientRect();
+        return dots.every(dot => {
+            const r = dot.getBoundingClientRect();
+            return r.left >= box.left && r.right <= box.right &&
+                   r.top >= box.top && r.bottom <= box.bottom;
+        });
+    }""")
+    first = dots.first
+    label = first.locator("span").text_content()
+    first.click()
+    expect(page.locator("#selected-title")).to_have_text(label)
+    expect(page.locator("#nearby")).to_have_attribute("aria-pressed", "true")
+    detail = page.url
+    page.go_back()
+    expect(dots).to_have_count(len(graph["nodes"]))
+    page.goto(detail)
+    expect(page.locator("#selected-title")).to_have_text(label)
+    page.locator("#overview").click()
+    expect(dots).to_have_count(len(graph["nodes"]))
+    page.locator("#kind").select_option("news")
+    expect(dots).to_have_count(sum(key.startswith("news:") for key in graph["nodes"]))
+    page.locator("#query").fill("no-such-research-node")
+    expect(dots).to_have_count(0)
+    expect(page.locator("#empty")).to_be_visible()

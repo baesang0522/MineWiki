@@ -62,13 +62,15 @@ button { cursor: pointer; background: #e8ece3; }
   #results a { grid-column: 1 / -1; grid-row: 2; }
   #results .map-link { grid-row: 3; }
   nav { gap: .65rem; }
-}body { max-width: 82rem; }
-.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 23%); align-items: start; gap: 1.5rem; margin: 1.5rem 0; }
+}body { max-width: 96rem; }
+header { padding: .55rem 0; }
+h1 { font-size: 2rem; margin: .7rem 0; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 23%); align-items: start; gap: 1.5rem; margin: 1rem 0; }
 #directory, #explorer { min-width: 0; }
 #directory { padding: 1rem; border: 1px solid var(--rule); border-radius: .65rem; background: #fffefa; }
 #directory h2, .map-heading h2 { margin: 0; }
 #count { margin: .2rem 0 .8rem; }
-#records { max-height: 45rem; overflow: auto; }
+#records { max-height: clamp(22rem, 100vh - 25rem, 44rem); overflow: auto; }
 #records li { border-top: 1px solid var(--rule); padding: .5rem 0; }
 #records small, .relation small { display: block; }
 #records button { padding: .2rem 0; text-align: left; background: none; border: 0; }
@@ -76,7 +78,10 @@ button { cursor: pointer; background: #e8ece3; }
 #records li:target { outline: 2px solid var(--accent); outline-offset: -2px; }
 #more { margin-top: .75rem; }
 .map-heading, .map-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.tools { display: flex; gap: .25rem; }
+.tools, .views { display: flex; gap: .25rem; }
+.views button { width: auto; font-weight: 650; padding-inline: .9rem; }
+.views [aria-pressed=true] { background: #214c3e; color: white; border-color: #214c3e; }
+.views :disabled { opacity: .5; cursor: default; }
 .tools button, #expand { width: auto; min-width: 44px; }
 #map-canvas { position: relative; height: 24rem; overflow: hidden; touch-action: none; cursor: grab; margin: .6rem 0; border: 1px solid #b8c8bd; border-radius: .7rem; background: radial-gradient(circle, #ccdbcf 1px, transparent 1.2px) 0 0 / 16px 16px, #edf2e9; }
 #map-canvas:active { cursor: grabbing; }
@@ -85,16 +90,43 @@ button { cursor: pointer; background: #e8ece3; }
 #edges line { stroke: #40795e; stroke-width: 2; }
 #edges .suggested { stroke: #90682e; stroke-dasharray: 5 4; }
 .vertex { position: absolute; transform: translate(-50%, -50%); width: 26%; max-width: 13rem; height: 60px; padding: .3rem .5rem; line-height: 1.2; background: #fffdf7; border: 1px solid var(--node-color); border-top-width: 4px; }
-.vertex[data-kind=concept] { --node-color: #88633a; }
-.vertex[data-kind=paper] { --node-color: #326b88; }
-.vertex[data-kind=news] { --node-color: #895b86; }
-.vertex[data-kind=topic] { --node-color: #487a4e; }
+[data-kind=concept] { --node-color: #b86b21; }
+[data-kind=paper] { --node-color: #326b9b; }
+[data-kind=news] { --node-color: #994e91; }
+[data-kind=topic] { --node-color: #28785c; }
 .vertex[aria-current=true] { background: #214c3e; color: white; }
 .vertex small { display: block; color: inherit; font-size: .7rem; }
 .vertex span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .85rem; font-weight: 650; }
 .legend { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; }
 .legend i { width: 1.5rem; border-top: 2px solid #40795e; }
 .legend .dashed { border-top: 2px dashed #90682e; }
+#map-canvas.overview { height: clamp(25rem, 100vh - 22rem, 50rem); background: #f6f8f1; }
+#empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.overview #edges line { vector-effect: non-scaling-stroke; stroke-width: 1.2; opacity: .55; }
+.overview #edges .suggested { stroke-dasharray: 3 3; opacity: .45; }
+.overview #edges .highlight { stroke-width: 2.5; opacity: 1; }
+.dot {
+  position: absolute; transform: translate(-50%, -50%) scale(var(--inverse));
+  width: var(--diameter); height: var(--diameter); min-height: 0; padding: 0;
+  border-radius: 50%; border: 1px solid white; background: var(--node-color);
+}
+.dot span {
+  display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  max-width: 116px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+  background: #f6f8f1ed; border-radius: .25rem; padding: 0 .25rem;
+  font-size: .75rem; font-weight: 650; pointer-events: none;
+}
+.dot.labelled { z-index: 1; }
+.dot.labelled span { display: block; }
+.dot:is(:hover, :focus-visible) { z-index: 2; box-shadow: 0 0 0 3px var(--node-color); }
+.dot:is(:hover, :focus-visible) span {
+  display: block; width: max-content; max-width: min(15rem, 55vw); white-space: normal;
+  background: var(--ink); color: white; font-size: .85rem; padding: .35rem .6rem; margin-top: .4rem;
+}
+#overview-key, .kinds, .kinds span { display: flex; align-items: center; gap: .5rem; }
+#overview-key { flex-wrap: wrap; justify-content: space-between; font-size: .85rem; margin-bottom: .4rem; }
+.kinds { gap: 1rem; }
+.kinds span::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: var(--node-color); }
 #panel { border-top: 2px solid var(--ink); margin-top: 1.2rem; padding-top: 1rem; }
 #selected-title { margin: .2rem 0; }
 #read { display: inline-block; padding: .65rem 1rem; background: #214c3e; color: white; border-radius: .35rem; }
@@ -104,9 +136,14 @@ blockquote { border-left: 3px solid var(--rule); margin: .6rem 0; padding-left: 
 footer { padding-block: 1rem; color: var(--muted); }
 blockquote footer { padding: .25rem 0; }
 @media (max-width: 48rem) {
+  h1 { font-size: 1.55rem; margin: .5rem 0; }
+  #filters { gap: .5rem; }
   .workspace { grid-template-columns: 1fr; }
   #records { max-height: 20rem; }
   #map-canvas { height: 22rem; }
+  .map-heading { flex-wrap: wrap; }
+  .views button { font-size: .9rem; padding-inline: .5rem; }
+  #map-canvas.overview { height: clamp(24rem, 56vh, 36rem); }
 }</style>
 </head>
 <body>
@@ -128,13 +165,22 @@ blockquote footer { padding: .25rem 0; }
   </form>
   <div class="workspace">
     <section id="explorer" hidden aria-label="연결 그래프">
-      <div class="map-heading"><h2>주변 관계</h2>
+      <div class="map-heading">
+        <div class="views" role="group" aria-label="그래프 보기">
+          <button id="overview" aria-pressed="true">전체 그래프</button>
+          <button id="nearby" aria-pressed="false">주변 관계</button>
+        </div>
         <div class="tools" aria-label="그래프 배율">
           <button id="zoom-out" aria-label="축소">−</button><button id="recenter" title="배율과 위치 복원">100%</button><button id="zoom-in" aria-label="확대">+</button>
         </div>
       </div>
       <div id="map-canvas" tabindex="0" aria-label="그래프. 방향키로 이동하고 노드를 선택해 주변 관계를 탐색하세요.">
         <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="vertices"></div></div>
+        <span id="empty" hidden>일치하는 자료가 없습니다.</span>
+      </div>
+      <div id="overview-key" hidden>
+        <div class="kinds"><span data-kind="paper">논문</span><span data-kind="concept">개념</span><span data-kind="news">뉴스</span><span data-kind="topic">주제</span></div>
+        <span id="totals" role="status"></span>
       </div>
       <div class="map-footer"><span class="legend"><i></i>검증됨 <i class="dashed"></i>제안됨</span>
         <button id="expand">주변 더 보기</button>
@@ -4667,7 +4713,8 @@ blockquote footer { padding: .25rem 0; }
     // Static links target the list. Enhanced deep links open the graph at the top.
     row.removeAttribute("id");
   }
-  for (const edge of $("relations").querySelectorAll(".relation")) {
+  const relations = [...$("relations").querySelectorAll(".relation")];
+  for (const edge of relations) {
     const {source, target} = edge.dataset;
     for (const [from, to] of [[source, target], [target, source]]) {
       const neighbors = nodes.get(from).neighbors;
@@ -4695,12 +4742,12 @@ blockquote footer { padding: .25rem 0; }
   }
 
   const fields = ["query", "kind", "week", "topic"];
-  const initial = {id: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
+  const initial = {overview: true, id: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
   let state;
   const canvas = $("map-canvas");
   const types = new Map([...$("kind").options].map(o => [o.value, o.text]));
   function save(push = false) {
-    const hash = state.id ? "#node-" + encodeURIComponent(state.id) : "#directory";
+    const hash = state.overview ? "#graph" : state.id ? "#node-" + encodeURIComponent(state.id) : "#directory";
     history[push ? "pushState" : "replaceState"]({map: {...state}, listTop: $("records").scrollTop}, "", hash);
   }
   function matchesFilters(n) {
@@ -4714,33 +4761,175 @@ blockquote footer { padding: .25rem 0; }
   function resetView() {
     Object.assign(state, {neighbors: initial.neighbors, x: 0, y: 0, zoom: 1});
   }
-  function select(id) {
-    if (id !== state.id) {
+  function select(id, overview = false) {
+    if (id !== state.id || overview !== state.overview) {
       save();
-      if (!results().some(n => n.id === id)) state.query = $("query").value = "";
+      if (id && !results().some(n => n.id === id)) state.query = $("query").value = "";
       state.id = id;
+      state.overview = overview;
       resetView();
       save(true);
     }
     render();
-    $("selected-title").focus({preventScroll: true});
+    (overview ? canvas : $("selected-title")).focus({preventScroll: true});
   }
   function transform() {
     $("world").style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
+    $("world").style.setProperty("--inverse", 1 / state.zoom);
     $("recenter").textContent = Math.round(state.zoom * 100) + "%";
   }
-  function draw() {
+  function connect(a, b, status) {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", a.x);
+    line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x);
+    line.setAttribute("y2", b.y);
+    line.setAttribute("class", status);
+    $("edges").append(line);
+    return line;
+  }
+
+  // Stable starting positions keep disconnected groups on the map without adding links.
+  function layout(matches) {
+    const points = matches.map((node, i) => ({
+      node, x: Math.sqrt(i) * Math.cos(i * 2.4), y: Math.sqrt(i) * Math.sin(i * 2.4),
+      lines: [], dx: 0, dy: 0
+    }));
+    const byId = new Map(points.map(p => [p.node.id, p]));
+    const links = [];
+    for (const {dataset} of relations) {
+      const a = byId.get(dataset.source), b = byId.get(dataset.target);
+      if (a && b) links.push({a, b, status: dataset.status});
+    }
+    // Repel close pairs, pull linked nodes together and gradually settle the layout.
+    const steps = 240;
+    for (let step = 0; step < steps; step++) {
+      for (const p of points) {
+        p.dx = -p.x * .012;
+        p.dy = -p.y * .012;
+      }
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        for (let j = 0; j < i; j++) {
+          const b = points[j], x = a.x - b.x, y = a.y - b.y;
+          const distance = .01 + x * x + y * y;
+          if (distance > 18) continue;
+          const force = 3 / distance - 3 / 18;
+          a.dx += x * force;
+          a.dy += y * force;
+          b.dx -= x * force;
+          b.dy -= y * force;
+        }
+      }
+      for (const {a, b} of links) {
+        const x = (a.x - b.x) * .4, y = (a.y - b.y) * .4;
+        a.dx -= x;
+        a.dy -= y;
+        b.dx += x;
+        b.dy += y;
+      }
+      for (const p of points) {
+        const move = Math.min(.22, (1 - step / steps) * 2 / (Math.hypot(p.dx, p.dy) || 1));
+        p.x += p.dx * move;
+        p.y += p.dy * move;
+      }
+    }
+    for (const axis of ["x", "y"]) {
+      const values = points.map(p => p[axis]);
+      const low = Math.min(...values), high = Math.max(...values);
+      for (const p of points) p[axis] = high === low ? .5 : (p[axis] - low) / (high - low);
+    }
+    return {points, links};
+  }
+
+  let network;
+  function drawOverview(matches) {
+    if (!network || network.points.length !== matches.length ||
+        network.points.some((p, i) => p.node !== matches[i])) network = layout(matches);
+    const {points, links} = network;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    $("totals").textContent = `자료 ${points.length}개 · 연결 ${links.length}개`;
+    for (const p of points) {
+      p.position = {x: 24 + p.x * (width - 48), y: 24 + p.y * (height - 48)};
+      p.lines = [];
+    }
+    // Keep the centers separately selectable even on narrow screens.
+    const gap = width < 500 ? 13 : 18;
+    for (let pass = 0; pass < 10; pass++) {
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i].position;
+        for (let j = 0; j < i; j++) {
+          const b = points[j].position, x = a.x - b.x, y = a.y - b.y;
+          if (x * x + y * y >= gap * gap) continue;
+          const shift = (gap / (Math.hypot(x, y) || 1) - 1) / 2;
+          a.x += x * shift;
+          a.y += y * shift;
+          b.x -= x * shift;
+          b.y -= y * shift;
+        }
+      }
+    }
+    for (const {a, b, status} of links) {
+      const line = connect(a.position, b.position, status);
+      a.lines.push(line);
+      b.lines.push(line);
+    }
+    const labels = [];
+    for (const p of [...points].sort((a, b) => b.lines.length - a.lines.length)) {
+      const {node, position: {x, y}} = p;
+      const dot = document.createElement("button");
+      dot.className = "dot";
+      dot.dataset.kind = node.kind;
+      dot.dataset.node = node.id;
+      dot.setAttribute("aria-label", types.get(node.kind) + " · " + node.label);
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      const diameter = width < 500 ? Math.min(14, 5 + p.lines.length) : Math.min(20, 8 + p.lines.length);
+      dot.style.setProperty("--diameter", diameter + "px");
+      const label = document.createElement("span");
+      label.textContent = node.label;
+      dot.append(label);
+      if (((node.kind === "topic" && p.lines.length >= 4) || points.length <= 16) &&
+          labels.every(pos => Math.abs(pos.x - x) > 120 || Math.abs(pos.y - y) > 32)) {
+        dot.classList.add("labelled");
+        labels.push({x, y});
+      }
+      function highlight(active) {
+        for (const line of p.lines) line.classList.toggle("highlight", active);
+        label.style.translate = "";
+        if (!active) return;
+        const bounds = canvas.getBoundingClientRect();
+        const box = label.getBoundingClientRect();
+        const dx = Math.max(0, bounds.left + 4 - box.left) - Math.max(0, box.right - bounds.right + 4);
+        const dy = box.bottom > bounds.bottom ? -box.height - dot.offsetHeight - 12 : 0;
+        label.style.translate = `${dx}px ${dy}px`;
+      }
+      dot.onpointerenter = dot.onfocus = () => highlight(true);
+      dot.onpointerleave = dot.onblur = () => highlight(false);
+      dot.onclick = () => select(node.id);
+      $("vertices").append(dot);
+    }
+  }
+  function draw(matches = results()) {
     const node = nodes.get(state.id);
+    canvas.classList.toggle("overview", state.overview);
+    $("overview").setAttribute("aria-pressed", String(state.overview));
+    $("nearby").setAttribute("aria-pressed", String(!state.overview));
+    $("nearby").disabled = !node;
+    $("overview-key").hidden = !state.overview;
+    $("panel").hidden = state.overview;
+    $("empty").hidden = !!matches.length;
     $("edges").replaceChildren();
     $("vertices").replaceChildren();
     $("evidence").replaceChildren();
     $("expand").hidden = true;
+    transform();
+    if (state.overview) return drawOverview(matches);
     $("read").hidden = !node?.href;
     $("meta").textContent = node?.row.querySelector("small").textContent || "";
     $("selected-title").textContent = node?.label || "일치하는 자료가 없습니다.";
     $("description").textContent = node?.summary || "";
     $("relation-count").textContent = "";
-    transform();
     if (!node) return;
     if (node.href) $("read").setAttribute("href", node.href);
 
@@ -4773,13 +4962,7 @@ blockquote footer { padding: .25rem 0; }
       const edges = node.neighbors.get(neighbor.id);
       const statuses = [...new Set(edges.map(edge => edge.dataset.status))];
       statuses.forEach((status, i) => {
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", center.x);
-        line.setAttribute("y1", center.y + i * 7);
-        line.setAttribute("x2", x);
-        line.setAttribute("y2", y + i * 7);
-        line.setAttribute("class", status);
-        $("edges").append(line);
+        connect({x: center.x, y: center.y + i * 7}, {x, y: y + i * 7}, status);
       });
       vertex(neighbor, x, y);
       for (const edge of edges) {
@@ -4801,18 +4984,21 @@ blockquote footer { padding: .25rem 0; }
     if (selected && !page.includes(selected) && matches.includes(selected)) page[page.length - 1] = selected;
     for (const n of page) {
       n.row.hidden = false;
-      n.button.setAttribute("aria-current", String(n.id === state.id));
+      n.button.setAttribute("aria-current", String(!state.overview && n.id === state.id));
     }
     $("count").textContent = `검색 결과 ${matches.length}건`;
     $("more").hidden = matches.length <= state.limit;
-    draw();
+    draw(matches);
   }
   function restore() {
     const saved = history.state;
     state = {...initial, ...saved?.map};
     let fragment = "";
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid deep link. */ }
-    if (fragment.startsWith("node-") && nodes.has(fragment.slice(5))) state.id = fragment.slice(5);
+    if (fragment.startsWith("node-") && nodes.has(fragment.slice(5))) {
+      state.id = fragment.slice(5);
+      state.overview = false;
+    }
     for (const field of fields) {
       $(field).value = state[field];
       state[field] = $(field).value;
@@ -4836,22 +5022,30 @@ blockquote footer { padding: .25rem 0; }
     save();
   }
   $("filters").addEventListener("submit", event => event.preventDefault());
+  $("overview").onclick = () => select(state.id, true);
+  $("nearby").onclick = () => select(state.id);
   $("filters").addEventListener("input", filter);
   $("filters").addEventListener("reset", () => setTimeout(filter, 0));
   $("more").onclick = () => { state.limit += initial.limit; render(); save(); };
   $("expand").onclick = () => { state.neighbors += initial.neighbors; draw(); save(); };
 
-  function zoom(factor) {
-    const next = Math.max(.4, Math.min(3, state.zoom * factor));
+  function zoom(factor, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
+    const next = Math.max(.4, Math.min(state.overview ? 8 : 3, state.zoom * factor));
     const ratio = next / state.zoom;
-    state.x = canvas.clientWidth / 2 * (1 - ratio) + state.x * ratio;
-    state.y = canvas.clientHeight / 2 * (1 - ratio) + state.y * ratio;
+    state.x = x * (1 - ratio) + state.x * ratio;
+    state.y = y * (1 - ratio) + state.y * ratio;
     state.zoom = next;
     transform();
     save();
   }
   $("zoom-in").onclick = () => zoom(1.25);
   $("zoom-out").onclick = () => zoom(.8);
+  canvas.addEventListener("wheel", event => {
+    if (!state.overview || event.ctrlKey) return;
+    event.preventDefault();
+    const bounds = canvas.getBoundingClientRect();
+    zoom(Math.exp(-event.deltaY * .002), event.clientX - bounds.left, event.clientY - bounds.top);
+  }, {passive: false});
   $("recenter").onclick = () => { Object.assign(state, {zoom: 1, x: 0, y: 0}); transform(); save(); };
   canvas.addEventListener("keydown", event => {
     const offset = {ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40]}[event.key];
@@ -4888,7 +5082,7 @@ blockquote footer { padding: .25rem 0; }
   window.addEventListener("popstate", restore);
   $("filters").hidden = $("explorer").hidden = false;
   restore();
-  new ResizeObserver(draw).observe(canvas);
+  new ResizeObserver(() => draw()).observe(canvas);
 })();</script>
 </body>
 </html>
