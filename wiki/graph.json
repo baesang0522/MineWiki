@@ -17208,6 +17208,11 @@
           "record": "concept:preferentist-value-alignment",
           "field": "content.overview_ko",
           "value": "human value를 선택·행동에서 드러난 preference data로 바꾸고 그 만족을 최적화하는 alignment 관점이다."
+        },
+        {
+          "record": "concept:preferentist-value-alignment",
+          "field": "content.example_ko",
+          "value": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다."
         }
       ],
       "verification_status": "suggested"
@@ -17218,6 +17223,11 @@
       "relation_type": "narrower_than",
       "reason": "논리식과 증명 절차로 조건을 검사하는 검증 방식이다.",
       "sources": [
+        {
+          "record": "concept:visibility-enclosure-to-certified-boolean-refutation",
+          "field": "content.core_idea_ko",
+          "value": "빠짐없는 경우 분류와 건전한 필요조건을 연결하면 각 경우의 불만족이 원래 반례를 배제한다."
+        },
         {
           "record": "concept:visibility-enclosure-to-certified-boolean-refutation",
           "field": "content.overview_ko",
@@ -17234,8 +17244,8 @@
       "sources": [
         {
           "record": "concept:preferentist-value-alignment",
-          "field": "content.overview_ko",
-          "value": "human value를 선택·행동에서 드러난 preference data로 바꾸고 그 만족을 최적화하는 alignment 관점이다."
+          "field": "content.example_ko",
+          "value": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다."
         }
       ],
       "verification_status": "suggested"
@@ -17248,8 +17258,13 @@
       "sources": [
         {
           "record": "concept:preferentist-value-alignment",
-          "field": "content.overview_ko",
-          "value": "human value를 선택·행동에서 드러난 preference data로 바꾸고 그 만족을 최적화하는 alignment 관점이다."
+          "field": "content.example_ko",
+          "value": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다."
+        },
+        {
+          "record": "concept:preferentist-value-alignment",
+          "field": "content.formula_or_procedure_ko",
+          "value": "revealed preference → measurable data → utility or preference optimization의 조작화다."
         }
       ],
       "verification_status": "suggested"

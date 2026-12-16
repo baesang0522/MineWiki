@@ -129,5 +129,13 @@ def test_topic_lesson_and_legacy_links(page: Page, width: int) -> None:
     for term in ("효용", "Utility", "효용값"):
         page.locator("#query").fill(term)
         expect(page.locator("#results li:visible").first).to_contain_text("효용")
+    page.locator("#query").fill("효용")
+    utility = page.locator('#results li:visible a[href$="topic%3Autility"]')
+    page.locator("#week").select_option("2026-W51")
+    expect(utility).to_be_visible()
+    page.locator("#source").select_option("google_research")
+    expect(utility).to_have_count(0)
+    page.locator("#week").select_option("2026-W35")
+    expect(utility).to_be_visible()
     page.locator("#results li:visible a").first.click()
     expect(page.locator("#selected-title")).to_have_text("효용")

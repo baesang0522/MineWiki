@@ -781,14 +781,26 @@ def _run_weekly(
         records = load_news(root, settings).records
         if news_path.exists():
             records = stage_news(
-                root, settings, week, staged, concepts, display, publishing_weekly=True
+                root,
+                settings,
+                week,
+                staged,
+                concepts,
+                display,
+                tag_contexts=catalogs.tag_contexts,
+                publishing_weekly=True,
             ).records
             stage_concepts(root, settings, staged, concepts)
         guides = _study_guides(
             root, settings, extraction, concepts, catalogs.cards, staged, analysis_paths
         )
         topics, topic_task = stage_topics(
-            root, staged, concepts.concepts, week, relation_relative.with_name("topics.json")
+            root,
+            staged,
+            concepts.concepts,
+            week,
+            relation_relative.with_name("topics.json"),
+            catalogs.tag_contexts,
         )
         if topic_task:
             _pending(

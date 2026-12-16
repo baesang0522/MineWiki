@@ -231,47 +231,50 @@ def build_graph(
             if old != review.target:
                 redirects[f"topic:{old}"] = f"topic:{review.target}"
         grouped: dict[tuple[str, str], GraphEdge] = {}
+        citations: dict[tuple[str, str, str | None], GraphSource] = {}
+        records = set(nodes) | {f"news:{item.id}" for item in news}
         for link in topics.links:
             source, target = f"concept:{link.concept}", f"topic:{link.topic}"
-            content = concept_by_slug[link.concept].content
-            assert content is not None
+            origin = link.record or source
+            if origin not in records or not link.excerpt:
+                raise ValueError(f"주제 근거 출처 오류: {origin}")
+            citation = GraphSource(record=origin, field=f"content.{link.field}", value=link.excerpt)
+            citations[link.concept, link.topic, link.tag] = citation
             if (source, target) not in grouped:
                 grouped[source, target] = GraphEdge(
                     source=source,
                     target=target,
                     relation_type="tagged_with",
                     reason=link.reason,
-                    sources=[
-                        GraphSource(
-                            record=source,
-                            field=f"content.{link.field}",
-                            value=getattr(content, link.field),
-                        )
-                    ],
+                    sources=[citation],
                 )
+            edge = grouped[source, target]
+            if citation not in edge.sources:
+                edge.sources.append(citation)
             if link.tag:
-                grouped[source, target].sources.append(
-                    GraphSource(record=source, field="tags", value=link.tag)
-                )
+                edge.sources.append(GraphSource(record=source, field="tags", value=link.tag))
                 if link.tag not in nodes[target].aliases:
                     nodes[target].aliases.append(link.tag)
         edges.extend(grouped.values())
         for relation in topics.relations:
-            content = concept_by_slug[relation.concept].content
-            assert content is not None
+            evidence: list[GraphSource] = []
+            for i, key in enumerate((relation.source, relation.target)):
+                if relation.tags is None:
+                    citation = grouped[f"concept:{relation.concept}", f"topic:{key}"].sources[0]
+                else:
+                    cited = citations.get((relation.concept, key, relation.tags[i]))
+                    if not cited:
+                        raise ValueError(f"주제 관계 근거 누락: {key}")
+                    citation = cited
+                if citation not in evidence:
+                    evidence.append(citation)
             edges.append(
                 GraphEdge(
                     source=f"topic:{relation.source}",
                     target=f"topic:{relation.target}",
                     relation_type=relation.kind,
                     reason=relation.reason,
-                    sources=[
-                        GraphSource(
-                            record=f"concept:{relation.concept}",
-                            field="content.overview_ko",
-                            value=content.overview_ko,
-                        )
-                    ],
+                    sources=evidence,
                 )
             )
     aliases = concept_index(concepts)

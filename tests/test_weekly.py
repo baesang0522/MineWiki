@@ -1140,14 +1140,46 @@ def test_topic_update_links_paper_and_news_across_weeks(tmp_path, monkeypatch):
     assert previous in Path("wiki/research-map.html").read_text()
 
 
-def test_topic_pending_checks_evidence_and_resumes_once(tmp_path, monkeypatch):
+def test_topic_keeps_reviewed_evidence_after_paper_edit(tmp_path, monkeypatch):
     root = _workspace(tmp_path)
     _review_news(root, empty=True)
     monkeypatch.chdir(root)
     paper = Path(".local/jobs/analysis/arxiv-2608.10327-18ecc58e08/concept-enrichment.json")
     artifact = json.loads(paper.read_bytes())
-    artifact["concepts"][0]["tags"].append("preference optimization")
+    content = artifact["concepts"][0]["content"]
+    original = content["formula_or_procedure_ko"]
+    content["formula_or_procedure_ko"] = "두 응답의 순서를 바꿔 위치 편향을 측정한다."
     _write_json(paper, artifact)
+    for args in (_UPDATE, _UPDATE, ["build"]):
+        assert main(args) == 0
+        graph = json.loads(Path("wiki/graph.json").read_bytes())
+        edge = next(e for e in graph["edges"] if e["target"] == "topic:utility")
+        assert edge["sources"][0]["value"] == original
+
+
+@pytest.mark.parametrize("news_tag", [False, True])
+def test_topic_pending_checks_evidence_and_resumes_once(tmp_path, monkeypatch, news_tag):
+    root = _workspace(tmp_path)
+    _review_news(root, empty=not news_tag)
+    monkeypatch.chdir(root)
+    if news_tag:
+        path = Path(f".local/jobs/analysis/weeks/{_REVIEW_WEEK}/news.json")
+        artifact = json.loads(path.read_bytes())
+        proposal = artifact["items"][0]["concepts"][0]
+        proposal["canonical_name"] = "Preferentist value alignment"
+        proposal["content"]["overview_ko"] = "뉴스에서 선택한 답을 선호 최적화에 사용한다."
+        concepts = Path("data/concepts.json")
+        data = json.loads(concepts.read_bytes())
+        human = next(c for c in data["concepts"] if c["name"] == proposal["canonical_name"])
+        human["creation_method"] = "human"
+        human["content"]["overview_ko"] = "사람이 작성한 설명"
+        _write_json(concepts, data)
+    else:
+        path = Path(".local/jobs/analysis/arxiv-2608.10327-18ecc58e08/concept-enrichment.json")
+        artifact = json.loads(path.read_bytes())
+        proposal = artifact["concepts"][0]
+    proposal.setdefault("tags", []).append("preference optimization")
+    _write_json(path, artifact)
     before = _publication_files(root)
     assert main(_UPDATE) == 2
     manifest = json.loads(Path(f".local/jobs/pending/{_REVIEW_WEEK}.json").read_bytes())
@@ -1156,6 +1188,7 @@ def test_topic_pending_checks_evidence_and_resumes_once(tmp_path, monkeypatch):
     (question,) = json.loads(task["inputs"]["questions"])
     assert question["tag"] == "preference optimization"
     assert "preferences" in question["linked"]
+    assert question["overview"] == proposal["content"]["overview_ko"]
     response = Path(task["artifact_path"])
     decision = {
         "concept": question["concept"],
@@ -1193,6 +1226,32 @@ def test_topic_pending_checks_evidence_and_resumes_once(tmp_path, monkeypatch):
     _write_json(response, answer)
     assert main(_UPDATE) == 1 and _publication_files(root) == before
     relation["target"] = "preferences"
+    answer["relations"].append(
+        {
+            "concept": "continual-harness",
+            "source": "agent",
+            "target": "memory",
+            "kind": "narrower_than",
+            "reason": "검토 요청과 무관한 관계",
+        }
+    )
+    _write_json(response, answer)
+    assert main(_UPDATE) == 1 and _publication_files(root) == before
+    answer["relations"].pop()
+    aliases = answer["new_topics"][decision["topic"]]["aliases"]
+    for alias in ("agents", "  AGentS  "):
+        aliases.append(alias)
+        _write_json(response, answer)
+        assert main(_UPDATE) == 1 and _publication_files(root) == before
+        aliases.clear()
+    if news_tag:
+        decision["excerpt"] = "선택한 답을 선호 최적화에 사용한다."
+        _write_json(response, answer)
+        proposal["content"]["overview_ko"] += " 다른 문맥이다."
+        _write_json(path, artifact)
+        assert main(_UPDATE) == 1 and _publication_files(root) == before
+        proposal["content"]["overview_ko"] = question["overview"]
+        _write_json(path, artifact)
     _write_json(response, answer)
     assert main(["update", "--no-open"]) == 0
     saved = [
@@ -1202,8 +1261,20 @@ def test_topic_pending_checks_evidence_and_resumes_once(tmp_path, monkeypatch):
     published = [p.read_bytes() for p in saved]
     assert all("선호 최적화" in data.decode() for data in published)
     assert decision["reason"] in saved[1].read_text()
+    graph = json.loads(saved[1].read_bytes())
+    for reason in (decision["reason"], relation["reason"]):
+        edge = next(e for e in graph["edges"] if e["reason"] == reason)
+        assert any(
+            s["record"] == question["record"] and s["value"] == decision["excerpt"]
+            for s in edge["sources"]
+        )
+    if news_tag:
+        assert question["record"].startswith("news:")
+        assert "사람이 작성한 설명" in concepts.read_text()
     assert main(_UPDATE) == 0
     assert [p.read_bytes() for p in saved] == published
+    assert main(["build"]) == 0
+    assert saved[1].read_bytes() == published[1]
 
 
 def test_news_concept_is_in_first_update_and_offline_cover(tmp_path, monkeypatch):

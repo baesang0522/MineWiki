@@ -13,6 +13,9 @@ def test_catalog_covers_all_original_tags_and_concepts() -> None:
     catalog.validate_links(concepts)
     graph = json.loads(Path("wiki/graph.json").read_bytes())
     edges = {(e["source"], e["target"]): e for e in graph["edges"]}
+    llm = edges["topic:llm", "topic:language-model"]
+    assert llm["sources"][0]["field"] == "content.example_ko"
+    assert "LLM" in llm["sources"][0]["value"]
     for old, review in catalog.reviews.items():
         target = f"topic:{review.target}"
         assert graph["redirects"].get(f"topic:{old}", f"topic:{old}") == target

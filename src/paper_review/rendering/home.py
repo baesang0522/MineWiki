@@ -33,6 +33,11 @@ class Entry:
     node_id: str
     created_at: datetime | None = None
 
+    def __post_init__(self) -> None:
+        """Make the displayed week searchable without inventing a material source."""
+        if self.added_week and all(week != self.added_week for week, _ in self.origins):
+            self.origins.append((self.added_week, ""))
+
 
 def stage_home(
     root: Path,
@@ -168,8 +173,6 @@ def stage_home(
                 if created_at
                 else min((week for week, _ in origins), default="")
             )
-            if added_week and all(week != added_week for week, _ in origins):
-                origins.append((added_week, ""))
             entries.append(
                 Entry(
                     "개념",
@@ -210,17 +213,17 @@ def stage_home(
                 if p in paper_origins
             )
         for key, topic in catalog.topics.items():
-            terms = " ".join(dict.fromkeys([*topic.names(key), *sorted(tags[key])]))
+            topic_terms = " ".join(dict.fromkeys([*topic.names(key), *sorted(tags[key])]))
             origins = sorted({pair for item in linked_entries[key] for pair in item.origins})
             for linked_entry in {e.href: e for e in linked_entries[key]}.values():
-                linked_entry.keywords += " " + terms
+                linked_entry.keywords += " " + topic_terms
             entries.append(
                 Entry(
                     "주제",
                     f"{topic.ko} ({topic.name})",
                     link(f"{RESEARCH_MAP}#node-topic:{key}"),
                     origins,
-                    terms + " " + topic.definition,
+                    topic_terms + " " + topic.definition,
                     topic.history[0],
                     "",
                 )

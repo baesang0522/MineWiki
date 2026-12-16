@@ -5,7 +5,7 @@ import json
 import os
 import tempfile
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,7 +20,7 @@ from paper_review.knowledge.catalog import (
     resolve_endpoint_id,
     shortlist_paper_relations,
 )
-from paper_review.knowledge.topics import stage_topics
+from paper_review.knowledge.topics import TagContext, TagContexts, stage_topics
 from paper_review.llm.evidence import (
     EvidenceValidationError,
     section_summary_errors,
@@ -225,6 +225,7 @@ class WikiCatalogs:
     concepts: ConceptsCatalog
     relations: RelationsCatalog
     cards: dict[str, PaperCard]
+    tag_contexts: TagContexts = field(default_factory=dict)
 
     @classmethod
     def load(cls, root: Path, settings: AppSettings) -> "WikiCatalogs":
@@ -400,6 +401,10 @@ def prepare_paper(
             created.append(slug)
         index = concept_index(concepts)
         proposal_slugs[proposal.canonical_name] = slug
+        for tag in proposal.tags:
+            catalogs.tag_contexts.setdefault(
+                (slug, tag), TagContext(f"paper:{stable_id}", proposal.content.overview_ko)
+            )
 
     for proposal in artifact.concepts:
         linked_slug = proposal_slugs.get(proposal.canonical_name)
@@ -681,7 +686,9 @@ def _run_wiki(
             stage_concepts(root, settings, staged, catalogs.concepts)
             atomic_write_model(staged / settings.paths.relations, catalogs.relations)
             atomic_write_model(staged / settings.paths.card(safe_id), catalogs.cards[stable_id])
-            topics, _ = stage_topics(root, staged, catalogs.concepts.concepts, week, None)
+            topics, _ = stage_topics(
+                root, staged, catalogs.concepts.concepts, week, None, catalogs.tag_contexts
+            )
             WikiRenderer(template_directory(root, settings.paths.templates)).render(
                 staged / "wiki",
                 catalogs.concepts.concepts,
