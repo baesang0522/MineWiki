@@ -20,6 +20,7 @@ from paper_review.knowledge.catalog import (
     resolve_endpoint_id,
     shortlist_paper_relations,
 )
+from paper_review.knowledge.topics import stage_topics
 from paper_review.llm.evidence import (
     EvidenceValidationError,
     section_summary_errors,
@@ -680,6 +681,7 @@ def _run_wiki(
             stage_concepts(root, settings, staged, catalogs.concepts)
             atomic_write_model(staged / settings.paths.relations, catalogs.relations)
             atomic_write_model(staged / settings.paths.card(safe_id), catalogs.cards[stable_id])
+            topics, _ = stage_topics(root, staged, catalogs.concepts.concepts, week, None)
             WikiRenderer(template_directory(root, settings.paths.templates)).render(
                 staged / "wiki",
                 catalogs.concepts.concepts,
@@ -687,6 +689,7 @@ def _run_wiki(
                 display_cards(root, settings, cards),
                 record.warnings,
                 news=load_news(root, settings).records,
+                topics=topics,
             )
             stage_home(root, settings, staged)
             discard_unreferenced_staged_snapshots(root, settings, staged)

@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 from paper_review.config import AppSettings
 from paper_review.identifiers import normalize_arxiv_id, preferred_identifier
+from paper_review.knowledge.topics import TOPICS, TopicCatalog
 from paper_review.models import ConceptsCatalog, PaperCard, ProcessedCatalog
 from paper_review.news_models import NewsCatalog
 from paper_review.rendering.wiki import WikiRenderer, public_path
@@ -152,7 +153,8 @@ def stage_home(
             for slug in record.concept_slugs.values():
                 concept_origins[slug].append(entry)
 
-    for concept in load_model(published(paths.concepts), ConceptsCatalog).concepts:
+    concepts = load_model(published(paths.concepts), ConceptsCatalog).concepts
+    for concept in concepts:
         if href := link(concept.html_path):
             linked = concept_origins[concept.slug] + [
                 paper_origins[key] for key in concept.paper_links if key in paper_origins
@@ -185,6 +187,42 @@ def stage_home(
                     added_week,
                     f"concept:{concept.slug}",
                     created_at,
+                )
+            )
+
+    topics_path = published(TOPICS)
+    if topics_path.exists() and published(RESEARCH_MAP).is_file():
+        catalog = load_model(topics_path, TopicCatalog)
+        catalog.validate_links(concepts)
+        by_slug = {c.slug: c for c in concepts}
+        linked_entries: dict[str, list[Entry]] = defaultdict(list)
+        tags: dict[str, set[str]] = defaultdict(set)
+        for entry in entries:
+            if entry.kind == "개념":
+                concept_origins[entry.node_id.removeprefix("concept:")].append(entry)
+        for relation in catalog.links:
+            if relation.tag:
+                tags[relation.topic].add(relation.tag)
+            linked_entries[relation.topic].extend(concept_origins[relation.concept])
+            linked_entries[relation.topic].extend(
+                paper_origins[p]
+                for p in by_slug[relation.concept].paper_links
+                if p in paper_origins
+            )
+        for key, topic in catalog.topics.items():
+            terms = " ".join(dict.fromkeys([*topic.names(key), *sorted(tags[key])]))
+            origins = sorted({pair for item in linked_entries[key] for pair in item.origins})
+            for linked_entry in {e.href: e for e in linked_entries[key]}.values():
+                linked_entry.keywords += " " + terms
+            entries.append(
+                Entry(
+                    "주제",
+                    f"{topic.ko} ({topic.name})",
+                    link(f"{RESEARCH_MAP}#node-topic:{key}"),
+                    origins,
+                    terms + " " + topic.definition,
+                    topic.history[0],
+                    "",
                 )
             )
 

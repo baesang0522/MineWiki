@@ -65,6 +65,14 @@ h1 { font-size: 2rem; margin: .7rem 0; }
 .kinds span::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: var(--node-color); }
 #panel { border-top: 2px solid var(--ink); margin-top: 1.2rem; padding-top: 1rem; }
 #selected-title { margin: .2rem 0; }
+#panel { overflow-wrap: anywhere; }
+#lesson dl { padding: 1rem; background: #edf2e9; border-radius: .6rem; }
+#lesson dt { color: var(--accent); font-weight: 700; }
+#lesson dd { margin: .2rem 0 .8rem; }
+.topic-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; }
+.topic-links button { width: auto; color: var(--accent); }
+#lesson .relation, .materials { margin-top: .8rem; }
+.materials div { padding: .35rem 0; border-bottom: 1px solid var(--rule); }
 #read { display: inline-block; padding: .65rem 1rem; background: #214c3e; color: white; border-radius: .35rem; }
 .relation { border-top: 1px solid var(--rule); padding: .4rem 0; }
 .relation ul { list-style: disc; padding-left: 1.3rem; }

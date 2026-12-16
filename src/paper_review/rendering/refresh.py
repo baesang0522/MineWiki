@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from paper_review.config import AppSettings
+from paper_review.knowledge.topics import load_topics
 from paper_review.models import (
     ConceptsCatalog,
     PaperAnalysisContent,
@@ -92,6 +93,7 @@ def refresh_html(root: Path, settings: AppSettings) -> int:
             linked_cards,
             [],
             news=news.records,
+            topics=load_topics(root),
         )
         for week in sorted(news_weeks):
             artifact = load_model(

@@ -63,6 +63,7 @@ def _proposal(name: str, aliases: list[str]) -> EnrichedConcept:
 def _workspace(tmp_path: Path, *, empty_catalogs: bool = True) -> Path:
     weekly_workspace(tmp_path)
     if empty_catalogs:
+        (tmp_path / "data/topics.json").unlink()
         (tmp_path / "data/concepts.json").write_text(
             ConceptsCatalog().model_dump_json(indent=2) + "\n"
         )

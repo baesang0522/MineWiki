@@ -89,3 +89,45 @@ def test_overview_and_node_navigation(page: Page, width: int) -> None:
     page.locator("#query").fill("no-such-research-node")
     expect(dots).to_have_count(0)
     expect(page.locator("#empty")).to_be_visible()
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_topic_lesson_and_legacy_links(page: Page, width: int) -> None:
+    root = Path(__file__).resolve().parents[2]
+    url = (root / "wiki/research-map.html").as_uri()
+    page.set_viewport_size({"width": width, "height": 820})
+    page.goto(url + "#node-concept:preferentist-value-alignment")
+    for name, meaning in [("효용", "수치"), ("선호", "선택지"), ("가치 정렬", "인간 가치")]:
+        page.locator(".topic-links").get_by_role("button", name=name, exact=True).click()
+        expect(page.locator("#selected-title")).to_have_text(name)
+        expect(page.locator("#panel")).to_contain_text(meaning)
+        expect(page.locator("#lesson .relation[open]")).to_contain_text("Preferentist")
+        expect(page.locator("#lesson")).to_contain_text("활용 예시")
+        expect(page.locator('#lesson [data-type="paper"]')).to_contain_text("2026-W35")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.go_back()
+        expect(page.locator("#selected-title")).to_contain_text("Preferentist")
+    page.goto(url + "#node-topic%3Aagents")
+    expect(page.locator("#selected-title")).to_have_text("에이전트")
+    for kind in ("paper", "concept", "news"):
+        page.locator(f'#lesson [data-type="{kind}"] a').first.click()
+        expect(page.locator("h1").first).to_be_visible()
+        page.go_back()
+    page.locator("#zoom-in").click()
+    expect(page.locator("#recenter")).to_have_text("125%")
+    page.locator("#zoom-out").click()
+    expect(page.locator("#recenter")).to_have_text("100%")
+    page.locator("#overview").click()
+    page.locator("#topic").select_option("topic:agent")
+    expect(page.locator('#vertices [data-kind="news"]').first).to_be_visible()
+    page.locator("#kind").select_option("topic")
+    for term in ("agents", "에이전트", "AI agent"):
+        page.locator("#query").fill(term)
+        expect(page.locator("#vertices .dot")).to_have_count(1)
+    page.goto((root / "index.html").as_uri())
+    page.locator("#kind").select_option("주제")
+    for term in ("효용", "Utility", "효용값"):
+        page.locator("#query").fill(term)
+        expect(page.locator("#results li:visible").first).to_contain_text("효용")
+    page.locator("#results li:visible a").first.click()
+    expect(page.locator("#selected-title")).to_have_text("효용")

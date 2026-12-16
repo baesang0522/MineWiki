@@ -1,0 +1,739 @@
+{
+  "topics": {
+    "cpu-gpu": {
+      "name": "CPU–GPU Computing",
+      "ko": "CPU·GPU 협력 연산",
+      "aliases": [
+        "이기종 연산"
+      ],
+      "definition": "서로 다른 처리 장치에 계산을 나눠 맡기는 방식이다.",
+      "simple": "데이터를 옮길지 그 자리에서 계산할지 선택한다.",
+      "importance": "장치 간 전송이 전체 실행 시간을 좌우할 수 있다.",
+      "example": "자주 쓰지 않는 전문가 가중치는 CPU에서 처리한다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "decode": {
+      "name": "Autoregressive Decoding",
+      "ko": "자기회귀 디코딩",
+      "aliases": [
+        "decoding",
+        "디코드"
+      ],
+      "definition": "앞서 처리한 문맥을 바탕으로 다음 토큰을 차례로 생성하는 단계다.",
+      "simple": "한 토큰을 쓸 때마다 다음 토큰을 계산한다.",
+      "importance": "토큰 하나의 지연이 긴 답변 전체에 누적된다.",
+      "example": "생성 단계에서 필요한 전문가를 장치별로 배치한다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "scheduling": {
+      "name": "Scheduling",
+      "ko": "실행 일정 결정",
+      "aliases": [
+        "스케줄링"
+      ],
+      "definition": "제약에 맞춰 작업의 실행 순서와 자원을 배정하는 과정이다.",
+      "simple": "어느 장치가 언제 무엇을 할지 정한다.",
+      "importance": "한 장치가 다른 장치를 기다리는 시간을 줄인다.",
+      "example": "두 장치가 비슷한 시각에 끝나게 작업을 나눈다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "agent": {
+      "name": "Agent",
+      "ko": "에이전트",
+      "aliases": [
+        "agents",
+        "AI agent",
+        "인공지능 에이전트"
+      ],
+      "definition": "목표를 위해 환경을 관찰하고 다음 행동을 선택하는 시스템이다.",
+      "simple": "결과를 확인하며 필요하면 도구를 다시 호출한다.",
+      "importance": "한 번의 답변으로 끝나지 않는 작업에서 권한과 실패를 관리해야 한다.",
+      "example": "문헌 검색 결과를 읽고 근거가 부족하면 검색어를 바꾼다.",
+      "ambiguous": false,
+      "source": "persistent-agent-harness",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "memory": {
+      "name": "Model Memory",
+      "ko": "모델 기억",
+      "aliases": [
+        "기억",
+        "모델 메모리"
+      ],
+      "definition": "과거 관측이나 내부 상태를 보존해 이후 계산에 활용하는 기능이다.",
+      "simple": "이전에 본 장면이나 행동을 다시 참고한다.",
+      "importance": "입력에 모든 이력을 담기 어려울 때 필요하다.",
+      "example": "긴 영상에서 사건이 발생한 시각을 기록해 질문에 답한다.",
+      "ambiguous": true,
+      "source": "continual-harness",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "self-improvement": {
+      "name": "Self Improvement",
+      "ko": "자기 개선",
+      "aliases": [],
+      "definition": "실행 경험을 활용해 이후의 행동 방식이나 모델을 개선하는 과정이다.",
+      "simple": "이번 실패에서 배운 교훈을 다음 작업에 남긴다.",
+      "importance": "잘못된 변경도 누적될 수 있어 검증이 필요하다.",
+      "example": "성공한 실행 절차를 다음 작업의 지침에 추가한다.",
+      "ambiguous": false,
+      "source": "continual-harness",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "adaptation": {
+      "name": "Adaptation",
+      "ko": "모델 적응",
+      "aliases": [
+        "도메인 적응"
+      ],
+      "definition": "새 환경에 맞게 모델의 동작을 조정하는 과정이다.",
+      "simple": "익숙하지 않은 장면에서 얻은 정보를 다음 판단에 쓴다.",
+      "importance": "훈련 때와 다른 입력에서도 성능을 유지해야 한다.",
+      "example": "새 조명에서 물체를 알아보도록 시각 모델을 조정한다.",
+      "ambiguous": false,
+      "source": "continual-visual-learning",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "computer-vision": {
+      "name": "Computer Vision",
+      "ko": "컴퓨터 비전",
+      "aliases": [
+        "vision",
+        "기계 시각"
+      ],
+      "definition": "영상에서 물체와 구조·움직임을 해석하는 연구 분야다.",
+      "simple": "픽셀에서 장면의 의미를 찾아낸다.",
+      "importance": "기계가 주변 환경을 이해하는 기반이다.",
+      "example": "로봇 카메라 영상에서 물체의 경계를 구분한다.",
+      "ambiguous": false,
+      "source": "visual-general-intelligence",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "continual-learning": {
+      "name": "Continual Learning",
+      "ko": "지속 학습",
+      "aliases": [
+        "연속 학습"
+      ],
+      "definition": "순차적으로 들어오는 경험으로 지식을 계속 갱신하는 학습 방식이다.",
+      "simple": "이미 배운 내용을 유지하며 새 자료를 익힌다.",
+      "importance": "새 환경에 적응하면서 이전 성능을 잃을 수 있다.",
+      "example": "계절마다 바뀌는 풍경을 차례로 학습한다.",
+      "ambiguous": false,
+      "source": "continual-visual-learning",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "arc": {
+      "name": "Abstraction and Reasoning Corpus",
+      "ko": "추상화·추론 과제",
+      "aliases": [
+        "ARC",
+        "Abstraction and Reasoning Corpus"
+      ],
+      "definition": "입출력 격자 예시에서 변환 규칙을 찾아 새 격자에 적용하는 과제군이다.",
+      "simple": "몇 가지 그림을 보고 색과 모양이 바뀌는 규칙을 찾는다.",
+      "importance": "처음 보는 규칙을 조합하는 능력을 시험한다.",
+      "example": "시연에서 배운 도형 이동을 다른 크기의 격자에 적용한다.",
+      "ambiguous": true,
+      "source": "demonstration-conditioned-operator-schema",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "in-context-learning": {
+      "name": "In Context Learning",
+      "ko": "문맥 내 학습",
+      "aliases": [
+        "ICL",
+        "인컨텍스트 학습"
+      ],
+      "definition": "가중치를 갱신하지 않고 입력에 주어진 예시에서 과제 규칙을 파악하는 방식이다.",
+      "simple": "문제 앞에 풀이 예를 보여 준다.",
+      "importance": "학습을 다시 하지 않고 새 규칙에 대응할 수 있다.",
+      "example": "색을 바꾸는 예시를 보여 주고 새 그림에 적용한다.",
+      "ambiguous": false,
+      "source": "recurrent-latent-reasoning",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "operator": {
+      "name": "Operator",
+      "ko": "변환 연산자",
+      "aliases": [
+        "연산자"
+      ],
+      "definition": "입력을 일정한 규칙으로 다른 상태로 바꾸는 연산 단위다.",
+      "simple": "이동과 회전 같은 동작을 하나씩 정의한다.",
+      "importance": "간단한 연산을 조합해 복잡한 규칙을 표현한다.",
+      "example": "격자 도형을 반사한 뒤 옮긴다.",
+      "ambiguous": false,
+      "source": "demonstration-conditioned-operator-schema",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "inference": {
+      "name": "Inference",
+      "ko": "모델 추론",
+      "aliases": [
+        "추론 실행"
+      ],
+      "definition": "학습된 모델에 입력을 넣어 결과를 계산하는 과정이다.",
+      "simple": "배운 매개변수로 다음 출력을 구한다.",
+      "importance": "실행 시간과 메모리가 서비스 규모를 제한한다.",
+      "example": "언어 모델로 질문에 대한 답을 생성한다.",
+      "ambiguous": false,
+      "source": "mixture-of-experts-serving",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "mixture-of-experts": {
+      "name": "Mixture of Experts",
+      "ko": "전문가 혼합",
+      "aliases": [
+        "MoE",
+        "moe",
+        "전문가 혼합 모델"
+      ],
+      "definition": "여러 하위 모델의 출력을 입력별로 선택하거나 조합하는 구조다.",
+      "simple": "문제마다 알맞은 전문가에게 계산을 맡긴다.",
+      "importance": "일부만 실행하면 계산을 줄일 수 있지만 가중치 이동 비용도 생긴다.",
+      "example": "토큰별로 선택된 전문가를 미리 불러온다.",
+      "ambiguous": false,
+      "source": "mixture-of-experts-serving",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "serving": {
+      "name": "Serving",
+      "ko": "모델 서빙",
+      "aliases": [
+        "추론 서비스"
+      ],
+      "definition": "학습된 모델을 배치해 요청을 받아 결과를 제공하는 운영 과정이다.",
+      "simple": "여러 요청에 필요한 계산과 자원을 관리한다.",
+      "importance": "처리량과 응답 시간에 영향을 준다.",
+      "example": "자주 선택되는 전문가 가중치를 빠른 장치에 둔다.",
+      "ambiguous": false,
+      "source": "mixture-of-experts-serving",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "long-horizon": {
+      "name": "Long-Horizon Tasks",
+      "ko": "장기 과제",
+      "aliases": [
+        "장기 실행"
+      ],
+      "definition": "여러 단계에 걸쳐 이전 행동의 영향이 이어지는 과제다.",
+      "simple": "처음 세운 계획을 오랜 작업 중에도 유지해야 한다.",
+      "importance": "작은 오류와 정보 손실이 누적된다.",
+      "example": "중단된 조사 작업을 재시작해 결론까지 작성한다.",
+      "ambiguous": false,
+      "source": "persistent-agent-harness",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "runtime": {
+      "name": "Runtime",
+      "ko": "실행 환경",
+      "aliases": [
+        "런타임"
+      ],
+      "definition": "프로그램 실행 중 자원과 상태·생명주기를 관리하는 기반이다.",
+      "simple": "작업을 시작하고 멈추며 필요한 상태를 유지한다.",
+      "importance": "중단 후 복구 가능성을 결정한다.",
+      "example": "연결이 끊어진 에이전트 작업을 이어서 실행한다.",
+      "ambiguous": false,
+      "source": "persistent-agent-harness",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "alignment": {
+      "name": "Value Alignment",
+      "ko": "가치 정렬",
+      "aliases": [
+        "AI alignment",
+        "value alignment",
+        "인공지능 정렬",
+        "Alignment"
+      ],
+      "definition": "AI의 행동과 목표를 사람이 중요하게 여기는 가치에 맞추는 문제다.",
+      "simple": "어떤 답을 좋다고 볼지 정하고 학습 결과가 그 기준에 맞는지 살핀다.",
+      "importance": "관찰한 선택이 모든 사람의 가치를 대표하지는 않는다.",
+      "example": "두 답 중 선호된 답을 학습한 뒤 다른 문화권에서도 적절한지 검토한다.",
+      "ambiguous": false,
+      "source": "situated-theory-of-value",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "preferences": {
+      "name": "Preferences",
+      "ko": "선호",
+      "aliases": [
+        "preference",
+        "선호도"
+      ],
+      "definition": "둘 이상의 선택지 중 어느 쪽을 더 바람직하게 여기는지를 나타내는 관계다.",
+      "simple": "점수를 매기기 어려워도 두 답 중 더 나은 쪽을 고를 수 있다.",
+      "importance": "누가 어떤 상황에서 골랐는지에 따라 학습 신호의 의미가 달라진다.",
+      "example": "같은 질문에 대한 두 AI 응답을 비교해 선호 학습 자료를 만든다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "utility": {
+      "name": "Utility",
+      "ko": "효용",
+      "aliases": [
+        "효용값",
+        "utility score"
+      ],
+      "definition": "결과가 얼마나 바람직한지를 수치로 나타낸 값이다.",
+      "simple": "두 결과 중 더 선호하는 쪽에 더 큰 값을 줄 수 있다. 값의 차이가 곧 만족감의 차이를 뜻하지는 않는다.",
+      "importance": "선호를 수치로 옮기면 최적화할 목표가 생기지만 그 수치에 담기지 않은 가치는 놓칠 수 있다.",
+      "example": "두 AI 응답 중 사람이 고른 답에 더 높은 점수를 주도록 보상 모델을 학습한다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "reasoning": {
+      "name": "Reasoning",
+      "ko": "논리적 추론",
+      "aliases": [
+        "사고 추론"
+      ],
+      "definition": "주어진 사실과 규칙을 조합해 결론을 도출하는 과정이다.",
+      "simple": "여러 단서를 중간 판단으로 이어 간다.",
+      "importance": "답을 바로 읽어낼 수 없는 문제를 푸는 데 필요하다.",
+      "example": "도형 변환 예시에서 공통 규칙을 찾는다.",
+      "ambiguous": false,
+      "source": "recurrent-latent-reasoning",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "recurrent-model": {
+      "name": "Recurrent Model",
+      "ko": "순환 모델",
+      "aliases": [],
+      "definition": "상태 갱신 규칙을 반복 적용해 정보를 처리하는 모델이다.",
+      "simple": "같은 계산 단위가 상태를 계속 고쳐 쓴다.",
+      "importance": "반복 횟수에 따라 계산에 쓰는 깊이를 조절할 수 있다.",
+      "example": "내부 작업 공간을 여러 번 갱신한 뒤 답을 낸다.",
+      "ambiguous": false,
+      "source": "recurrent-latent-reasoning",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "agent-workload": {
+      "name": "Agent Workload",
+      "ko": "에이전트 작업 부하",
+      "aliases": [],
+      "definition": "에이전트 실행이 만드는 계산·저장·통신 요구량이다.",
+      "simple": "도구 결과가 길어지면 다시 읽을 내용도 늘어난다.",
+      "importance": "단일 질의와 다른 비용 패턴을 예측하는 데 쓰인다.",
+      "example": "문맥 편집 후 재계산하는 토큰 수를 잰다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "prefill": {
+      "name": "Prefill",
+      "ko": "입력 문맥 처리",
+      "aliases": [
+        "프리필"
+      ],
+      "definition": "생성을 시작하기 전 입력 토큰을 처리해 모델의 상태를 만드는 단계다.",
+      "simple": "첫 답을 쓰기 전에 질문과 앞 대화를 읽어 둔다.",
+      "importance": "긴 입력에서는 첫 토큰까지의 시간을 좌우한다.",
+      "example": "편집되지 않은 앞부분의 상태를 불러와 계산량을 줄인다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "state-cache": {
+      "name": "State Cache",
+      "ko": "상태 캐시",
+      "aliases": [],
+      "definition": "계산 중 얻은 중간 상태를 재사용하도록 보관하는 구조다.",
+      "simple": "처음부터 다시 읽지 않고 저장 지점부터 시작한다.",
+      "importance": "겹치는 입력을 반복 처리하는 비용을 줄인다.",
+      "example": "공통 문맥 끝의 순환 상태를 복원한다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "anthropology": {
+      "name": "Anthropology",
+      "ko": "인류학",
+      "aliases": [],
+      "definition": "인간의 삶과 문화가 사회적 맥락에서 형성되는 과정을 연구하는 분야다.",
+      "simple": "같은 선택도 공동체에 따라 다르게 해석될 수 있다.",
+      "importance": "가치를 단일 점수로 비교할 때 빠지는 맥락을 드러낸다.",
+      "example": "현지 관습을 조사해 설문 응답의 의미를 해석한다.",
+      "ambiguous": false,
+      "source": "situated-theory-of-value",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "values": {
+      "name": "Human Values",
+      "ko": "인간 가치",
+      "aliases": [
+        "가치",
+        "human values"
+      ],
+      "definition": "사람이나 공동체가 중요하고 바람직하다고 여기는 기준이다.",
+      "simple": "어떤 선택을 한 이유와 지키려는 원칙을 살핀다.",
+      "importance": "같은 행동도 서로 다른 가치를 반영할 수 있다.",
+      "example": "공정성과 편의가 충돌하는 사례를 비교한다.",
+      "ambiguous": false,
+      "source": "situated-theory-of-value",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "general-intelligence": {
+      "name": "General Intelligence",
+      "ko": "일반 지능",
+      "aliases": [
+        "범용 지능"
+      ],
+      "definition": "다양한 환경과 과제에 걸쳐 지식을 습득하고 활용하는 능력이다.",
+      "simple": "익힌 원리를 처음 보는 문제에도 쓴다.",
+      "importance": "특정 시험 성적만으로는 범용성을 알기 어렵다.",
+      "example": "시각 경험을 예측과 탐색 과제에 함께 활용하는지 본다.",
+      "ambiguous": false,
+      "source": "visual-general-intelligence",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    },
+    "world-model": {
+      "name": "World Model",
+      "ko": "세계 모델",
+      "aliases": [
+        "world models",
+        "world-models",
+        "월드 모델"
+      ],
+      "definition": "환경의 상태와 변화 규칙을 표현해 관측이나 행동 결과를 예측하는 모델이다.",
+      "simple": "실제로 움직이기 전에 다음 장면을 예상한다.",
+      "importance": "여러 행동의 결과를 미리 비교할 수 있다.",
+      "example": "문을 열면 어떤 장면이 나타날지 예측한다.",
+      "ambiguous": false,
+      "source": "visual-general-intelligence",
+      "status": "background",
+      "history": [
+        "2026-W35"
+      ]
+    }
+  },
+  "reviews": {},
+  "links": [
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "cpu-gpu",
+      "topic": "cpu-gpu",
+      "reason": "전문가 계산을 두 장치에 나눠 맡긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "decode",
+      "topic": "decode",
+      "reason": "토큰 생성 중 캐시에 없는 전문가를 처리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "scheduling",
+      "topic": "scheduling",
+      "reason": "서로 다른 장치가 동시에 끝나도록 분량을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "실행 이력으로 다음 작업의 지침과 역할을 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "이전 궤적에서 얻은 단서를 다음 실행에 보존한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "self-improvement",
+      "topic": "self-improvement",
+      "reason": "성공과 실패의 증거로 하네스를 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "adaptation",
+      "topic": "adaptation",
+      "reason": "새로 관찰한 시각 환경에 따라 모델을 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "computer-vision",
+      "topic": "computer-vision",
+      "reason": "장면에서 정보를 읽는 능력을 장기간 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "continual-learning",
+      "topic": "continual-learning",
+      "reason": "순차적인 시각 경험을 학습에 누적한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "arc",
+      "topic": "arc",
+      "reason": "격자 변환 시연에서 일관된 풀이 규칙을 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "in-context-learning",
+      "topic": "in-context-learning",
+      "reason": "현재 과제의 예시에서 행동 규칙을 구성한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "operator",
+      "topic": "operator",
+      "reason": "교집합 등 재사용 가능한 시각 연산을 조합한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "토큰을 처리하는 동안 선택된 가중치만 실행한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "mixture-of-experts",
+      "topic": "mixture-of-experts",
+      "reason": "입력별로 소수의 전문가를 골라 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "serving",
+      "topic": "serving",
+      "reason": "요청을 처리하며 전문가의 배치와 이동을 관리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "작업 주체가 재시작 뒤에도 실행을 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "long-horizon",
+      "topic": "long-horizon",
+      "reason": "긴 과제에서 문맥 압축 후에도 필요한 정보를 유지한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "runtime",
+      "topic": "runtime",
+      "reason": "중단과 복구를 관리하는 기반이 상태를 보존한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "alignment",
+      "topic": "alignment",
+      "reason": "사람이 선호하는 결과를 늘리는 일을 AI가 인간 가치에 맞춰지는 과정으로 해석한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "preferences",
+      "topic": "preferences",
+      "reason": "행동이나 두 응답 사이의 선택에서 드러난 선호를 수집해 순위 또는 보상 신호로 쓴다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "utility",
+      "topic": "utility",
+      "reason": "이 관점은 선호의 만족을 효용으로 표현해 최적화한다. 그 수치가 인간 가치 전체를 대표한다는 가정은 별도로 검토해야 한다.",
+      "field": "formula_or_procedure_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "in-context-learning",
+      "topic": "in-context-learning",
+      "reason": "예시로 주어진 규칙을 내부 작업 공간에서 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "reasoning",
+      "topic": "reasoning",
+      "reason": "중간 판단을 반복 갱신해 결론을 구한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "recurrent-model",
+      "topic": "recurrent-model",
+      "reason": "숨은 상태에 같은 갱신 규칙을 반복 적용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "agent-workload",
+      "topic": "agent-workload",
+      "reason": "도구 호출로 자주 편집되는 입력의 재처리 비용을 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "prefill",
+      "topic": "prefill",
+      "reason": "생성 전의 입력 계산을 보존된 경계부터 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "state-cache",
+      "topic": "state-cache",
+      "reason": "문맥의 의미 경계에서 저장한 순환 상태를 복원한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "alignment",
+      "topic": "alignment",
+      "reason": "사회적 맥락에 따라 달라지는 가치에 AI를 어떻게 맞출지 묻는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "anthropology",
+      "topic": "anthropology",
+      "reason": "사회와 문화 속에서 가치가 형성되는 과정에 주목한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "values",
+      "topic": "values",
+      "reason": "가치의 의미와 우선순위가 개인의 상황에 따라 달라진다고 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "computer-vision",
+      "topic": "computer-vision",
+      "reason": "시각 관측에서 세계 구조를 파악한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "general-intelligence",
+      "topic": "general-intelligence",
+      "reason": "관찰로 배운 원리를 탐색과 행동에도 적용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "환경 구조를 유지하며 새 상황을 예측한다.",
+      "field": "overview_ko"
+    }
+  ],
+  "relations": []
+}

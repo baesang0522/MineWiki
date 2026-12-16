@@ -14,6 +14,7 @@ from paper_review.config import AppSettings
 from paper_review.extraction_pipeline import run_extraction
 from paper_review.identifiers import preferred_identifier
 from paper_review.knowledge.catalog import shortlist_paper_relations
+from paper_review.knowledge.topics import stage_topics
 from paper_review.llm.evidence import validate_evidence_references
 from paper_review.models import (
     ConceptsCatalog,
@@ -786,6 +787,19 @@ def _run_weekly(
         guides = _study_guides(
             root, settings, extraction, concepts, catalogs.cards, staged, analysis_paths
         )
+        topics, topic_task = stage_topics(
+            root, staged, concepts.concepts, week, relation_relative.with_name("topics.json")
+        )
+        if topic_task:
+            _pending(
+                root,
+                settings,
+                extraction,
+                [topic_task],
+                extraction_sha,
+                concepts=ConceptsCatalog(),
+                issued_relation_inputs=issued_relation_inputs,
+            )
         templates = template_directory(root, settings.paths.templates)
         rendered = WeeklyFinalRenderer(templates).render(
             staged / report_relative,
@@ -805,6 +819,7 @@ def _run_weekly(
             display,
             warnings,
             news=records,
+            topics=topics,
         )
         if news_path.exists():
             validate_news_concept_links(staged, settings, week, records)

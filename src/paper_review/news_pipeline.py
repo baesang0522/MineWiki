@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 from paper_review.config import AppSettings
 from paper_review.knowledge.catalog import concept_index, concept_key, concept_slug
+from paper_review.knowledge.topics import stage_topics
 from paper_review.models import ConceptRecord, ConceptsCatalog, PaperCard
 from paper_review.news_models import NewsArtifact, NewsCatalog, NewsItem, NewsRecord, load_news
 from paper_review.rendering.home import stage_home
@@ -277,6 +278,7 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
             stage = Path(temp)
             catalog = stage_news(root, settings, week, stage, catalogs.concepts, cards)
             stage_concepts(root, settings, stage, catalogs.concepts)
+            topics, _ = stage_topics(root, stage, catalogs.concepts.concepts, week, None)
             WikiRenderer(template_directory(root, settings.paths.templates)).render(
                 stage / "wiki",
                 catalogs.concepts.concepts,
@@ -284,6 +286,7 @@ def run_news(root: Path, settings: AppSettings, week: str) -> Path:
                 cards,
                 [],
                 news=catalog.records,
+                topics=topics,
             )
             validate_news_concept_links(stage, settings, week, catalog.records)
             stage_home(root, settings, stage)

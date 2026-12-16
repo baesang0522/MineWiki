@@ -54,8 +54,9 @@ def verify_data(root: Path) -> PublicationManifest:
             raise StorageError(f"보존 파일 SHA-256 불일치: {name}")
     for name in ("concepts.json", "relations.json", "processed_items.json"):
         manifest.require(Path(name))
-    if _path(data, Path("news.json")).exists():
-        manifest.require(Path("news.json"))
+    for name in ("news.json", "topics.json"):
+        if _path(data, Path(name)).exists():
+            manifest.require(Path(name))
     return manifest
 
 

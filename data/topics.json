@@ -1,0 +1,4782 @@
+{
+  "topics": {
+    "3d": {
+      "name": "Three-dimensional space",
+      "ko": "삼차원 공간",
+      "aliases": [
+        "3차원"
+      ],
+      "definition": "위치와 모양을 세 축으로 나타내는 공간이다.",
+      "simple": "평면에 앞뒤 거리를 더한다.",
+      "importance": "가려진 부분과 움직임을 다룰 수 있다.",
+      "example": "관절을 움직여도 입체 카드가 맞물리는지 본다.",
+      "ambiguous": false,
+      "source": "card-set-geometry-and-rig-generation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "3d-reconstruction": {
+      "name": "3D Reconstruction",
+      "ko": "삼차원 복원",
+      "aliases": [
+        "3D reconstruction"
+      ],
+      "definition": "여러 관측에서 물체나 장면의 입체 구조를 추정하는 일이다.",
+      "simple": "다른 위치에서 찍힌 같은 점을 맞춰 본다.",
+      "importance": "평면 영상만으로는 거리를 알기 어렵다.",
+      "example": "카메라 종류가 다른 사진으로 실내 구조를 복원한다.",
+      "ambiguous": false,
+      "source": "camera-routed-low-rank-geometric-adaptation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "adaptation": {
+      "name": "Adaptation",
+      "ko": "모델 적응",
+      "aliases": [
+        "도메인 적응"
+      ],
+      "definition": "새 환경에 맞게 모델의 동작을 조정하는 과정이다.",
+      "simple": "익숙하지 않은 장면에서 얻은 정보를 다음 판단에 쓴다.",
+      "importance": "훈련 때와 다른 입력에서도 성능을 유지해야 한다.",
+      "example": "새 조명에서 물체를 알아보도록 시각 모델을 조정한다.",
+      "ambiguous": false,
+      "source": "continual-visual-learning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "agent": {
+      "name": "Agent",
+      "ko": "에이전트",
+      "aliases": [
+        "agents",
+        "AI agent",
+        "인공지능 에이전트"
+      ],
+      "definition": "목표를 위해 환경을 관찰하고 다음 행동을 선택하는 시스템이다.",
+      "simple": "결과를 확인하며 필요하면 도구를 다시 호출한다.",
+      "importance": "한 번의 답변으로 끝나지 않는 작업에서 권한과 실패를 관리해야 한다.",
+      "example": "문헌 검색 결과를 읽고 근거가 부족하면 검색어를 바꾼다.",
+      "ambiguous": false,
+      "source": "ceiling-guided-exact-verification-optimization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "agent-workload": {
+      "name": "Agent Workload",
+      "ko": "에이전트 작업 부하",
+      "aliases": [],
+      "definition": "에이전트 실행이 만드는 계산·저장·통신 요구량이다.",
+      "simple": "도구 결과가 길어지면 다시 읽을 내용도 늘어난다.",
+      "importance": "단일 질의와 다른 비용 패턴을 예측하는 데 쓰인다.",
+      "example": "문맥 편집 후 재계산하는 토큰 수를 잰다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "alignment": {
+      "name": "Value Alignment",
+      "ko": "가치 정렬",
+      "aliases": [
+        "AI alignment",
+        "value alignment",
+        "인공지능 정렬",
+        "Alignment"
+      ],
+      "definition": "AI의 행동과 목표를 사람이 중요하게 여기는 가치에 맞추는 문제다.",
+      "simple": "어떤 답을 좋다고 볼지 정하고 학습 결과가 그 기준에 맞는지 살핀다.",
+      "importance": "관찰한 선택이 모든 사람의 가치를 대표하지는 않는다.",
+      "example": "두 답 중 선호된 답을 학습한 뒤 다른 문화권에서도 적절한지 검토한다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "anthropology": {
+      "name": "Anthropology",
+      "ko": "인류학",
+      "aliases": [],
+      "definition": "인간의 삶과 문화가 사회적 맥락에서 형성되는 과정을 연구하는 분야다.",
+      "simple": "같은 선택도 공동체에 따라 다르게 해석될 수 있다.",
+      "importance": "가치를 단일 점수로 비교할 때 빠지는 맥락을 드러낸다.",
+      "example": "현지 관습을 조사해 설문 응답의 의미를 해석한다.",
+      "ambiguous": false,
+      "source": "situated-theory-of-value",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "arc": {
+      "name": "Abstraction and Reasoning Corpus",
+      "ko": "추상화·추론 과제",
+      "aliases": [
+        "ARC",
+        "Abstraction and Reasoning Corpus"
+      ],
+      "definition": "입출력 격자 예시에서 변환 규칙을 찾아 새 격자에 적용하는 과제군이다.",
+      "simple": "몇 가지 그림을 보고 색과 모양이 바뀌는 규칙을 찾는다.",
+      "importance": "처음 보는 규칙을 조합하는 능력을 시험한다.",
+      "example": "시연에서 배운 도형 이동을 다른 크기의 격자에 적용한다.",
+      "ambiguous": true,
+      "source": "demonstration-conditioned-operator-schema",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "attention": {
+      "name": "Attention",
+      "ko": "어텐션",
+      "aliases": [
+        "주의 기제"
+      ],
+      "definition": "입력 요소 간 관련도에 따라 정보를 가중 결합하는 연산이다.",
+      "simple": "각 위치에서 필요한 다른 위치의 정보를 골라 읽는다.",
+      "importance": "읽을 범위가 계산량과 전달되는 문맥을 좌우한다.",
+      "example": "음성 구간 안에서 서로 관련된 프레임의 특징을 합친다.",
+      "ambiguous": false,
+      "source": "chunk-controlled-block-causal-audio-encoding",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "audio": {
+      "name": "Audio",
+      "ko": "오디오",
+      "aliases": [
+        "음향",
+        "소리"
+      ],
+      "definition": "시간에 따라 변하는 소리 신호와 그 표현을 다루는 분야다.",
+      "simple": "파형을 짧은 구간으로 나눠 주파수나 특징으로 표현한다.",
+      "importance": "말과 음악의 시간 구조를 보존해야 한다.",
+      "example": "음성 특징을 추출해 입 모양과 맞춘다.",
+      "ambiguous": false,
+      "source": "audiovisual-guided-adaptive-attention-blocks",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "authorization": {
+      "name": "Authorization",
+      "ko": "행위 인가",
+      "aliases": [
+        "권한 부여"
+      ],
+      "definition": "주체가 특정 자원에 어떤 행동을 할 수 있는지 결정하는 절차다.",
+      "simple": "요청마다 허용 범위를 대조한다.",
+      "importance": "작업 위임이 무제한 실행으로 이어지는 것을 막는다.",
+      "example": "외부 알림이 와도 승인된 범위 안에서만 작업을 시작한다.",
+      "ambiguous": false,
+      "source": "mandate-scoped-event-driven-work",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "automation": {
+      "name": "Automation",
+      "ko": "자동화",
+      "aliases": [],
+      "definition": "반복 절차를 규칙이나 프로그램으로 실행하는 방식이다.",
+      "simple": "사람이 매번 값을 옮기지 않아도 다음 단계가 진행된다.",
+      "importance": "잘못된 입력도 빠르게 전파되므로 검사 지점이 중요하다.",
+      "example": "구조화된 분류 결과에 따라 문의를 분배한다.",
+      "ambiguous": false,
+      "source": "output-schema-constraints",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "auxiliary-learning": {
+      "name": "Auxiliary Learning",
+      "ko": "보조 학습",
+      "aliases": [],
+      "definition": "주 과제에 도움이 되도록 추가 목표를 함께 학습하는 방식이다.",
+      "simple": "본 문제를 풀 때 필요한 단서를 연습 문제로 가르친다.",
+      "importance": "주 손실에 드러나지 않는 특징을 학습시킬 수 있다.",
+      "example": "다음 프레임 생성과 함께 먼 미래의 변화도 예측한다.",
+      "ambiguous": false,
+      "source": "gap-conditioned-future-chunk-supervision",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "caching": {
+      "name": "Caching",
+      "ko": "캐싱",
+      "aliases": [
+        "캐시"
+      ],
+      "definition": "다시 사용할 계산 결과를 저장해 반복 계산을 줄이는 기법이다.",
+      "simple": "공통 부분은 한 번 계산해 두고 필요할 때 꺼낸다.",
+      "importance": "응답 시간을 줄이되 오래된 결과가 섞이지 않게 해야 한다.",
+      "example": "같은 지문에 대한 여러 질문에서 지문 계산을 공유한다.",
+      "ambiguous": false,
+      "source": "question-isolated-shared-state-scoring",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "calibration": {
+      "name": "Calibration",
+      "ko": "출력 보정",
+      "aliases": [
+        "보정"
+      ],
+      "definition": "예측값과 관측 기준 사이의 체계적인 차이를 조정하는 과정이다.",
+      "simple": "확률이나 투명도가 실제 기준보다 얼마나 치우쳤는지 본다.",
+      "importance": "분류가 맞아도 수치가 과장되면 후속 판단이 달라진다.",
+      "example": "선택된 답 중 신뢰도 80%인 답의 실제 정답률을 확인한다.",
+      "ambiguous": false,
+      "source": "policy-aware-confidence-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "camera": {
+      "name": "Camera",
+      "ko": "카메라 기하",
+      "aliases": [
+        "카메라"
+      ],
+      "definition": "공간의 점이 영상에 투영되는 방식을 다루는 분야다.",
+      "simple": "렌즈와 관측 위치에 따라 같은 물체가 다르게 보인다.",
+      "importance": "다른 시점의 관측을 일관되게 해석하기 위해 필요하다.",
+      "example": "광각 영상과 일반 영상에 서로 다른 투영 모델을 적용한다.",
+      "ambiguous": false,
+      "source": "camera-routed-low-rank-geometric-adaptation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "cinematography": {
+      "name": "Cinematography",
+      "ko": "촬영 기법",
+      "aliases": [],
+      "definition": "구도와 시점·움직임 등으로 장면의 시각적 인상을 설계하는 기법이다.",
+      "simple": "카메라를 어디에 어떻게 놓을지 정한다.",
+      "importance": "같은 사건의 서사적 의미도 달라질 수 있다.",
+      "example": "낮은 시점이 인물의 위압감에 미치는 효과를 분석한다.",
+      "ambiguous": false,
+      "source": "technique-perception-narrative-graph",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "clustering": {
+      "name": "Clustering",
+      "ko": "군집화",
+      "aliases": [
+        "클러스터링"
+      ],
+      "definition": "유사한 자료를 묶어 구조를 찾는 방법이다.",
+      "simple": "비슷한 점끼리 모아 각 무리의 중심을 찾는다.",
+      "importance": "정답 표지가 없는 자료를 요약할 수 있다.",
+      "example": "새 표본이 들어올 때마다 군집 중심을 갱신한다.",
+      "ambiguous": false,
+      "source": "budget-conditioned-ema-clustering",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "computer-use": {
+      "name": "Computer Use",
+      "ko": "컴퓨터 조작",
+      "aliases": [],
+      "definition": "에이전트가 화면이나 컴퓨터 인터페이스를 통해 과제를 수행하는 영역이다.",
+      "simple": "화면을 읽고 클릭하거나 입력한다.",
+      "importance": "중간 행동과 실제 저장 결과가 다를 수 있다.",
+      "example": "문서 편집 후 파일을 다시 열어 결과를 확인한다.",
+      "ambiguous": false,
+      "source": "versioned-cross-platform-final-state-evaluation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "computer-vision": {
+      "name": "Computer Vision",
+      "ko": "컴퓨터 비전",
+      "aliases": [
+        "vision",
+        "기계 시각"
+      ],
+      "definition": "영상에서 물체와 구조·움직임을 해석하는 연구 분야다.",
+      "simple": "픽셀에서 장면의 의미를 찾아낸다.",
+      "importance": "기계가 주변 환경을 이해하는 기반이다.",
+      "example": "로봇 카메라 영상에서 물체의 경계를 구분한다.",
+      "ambiguous": false,
+      "source": "boundary-preserving-multi-view-depth-consistency",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "conditioning": {
+      "name": "Conditioning",
+      "ko": "조건화",
+      "aliases": [],
+      "definition": "추가 정보를 이용해 모델의 출력 분포를 조절하는 방법이다.",
+      "simple": "지시나 예시를 주어 가능한 결과의 범위를 좁힌다.",
+      "importance": "생성 결과를 입력 요구에 맞추기 위해 필요하다.",
+      "example": "음향 특징을 입력해 영상의 입 모양을 조절한다.",
+      "ambiguous": false,
+      "source": "projected-end-effector-conditioning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "context": {
+      "name": "Context",
+      "ko": "문맥",
+      "aliases": [
+        "컨텍스트"
+      ],
+      "definition": "현재 예측이나 판단에 참조할 수 있는 주변 정보다.",
+      "simple": "이전 대화와 도구 결과가 다음 답에 영향을 준다.",
+      "importance": "참조할 정보량에 한계가 있어 무엇을 유지할지 결정해야 한다.",
+      "example": "긴 검색 결과 중 필요한 문단만 입력에 남긴다.",
+      "ambiguous": false,
+      "source": "model-editable-live-context",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "continual-learning": {
+      "name": "Continual Learning",
+      "ko": "지속 학습",
+      "aliases": [
+        "연속 학습"
+      ],
+      "definition": "순차적으로 들어오는 경험으로 지식을 계속 갱신하는 학습 방식이다.",
+      "simple": "이미 배운 내용을 유지하며 새 자료를 익힌다.",
+      "importance": "새 환경에 적응하면서 이전 성능을 잃을 수 있다.",
+      "example": "계절마다 바뀌는 풍경을 차례로 학습한다.",
+      "ambiguous": false,
+      "source": "continual-visual-learning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "control": {
+      "name": "Control",
+      "ko": "제어",
+      "aliases": [],
+      "definition": "시스템의 상태를 목표에 맞게 바꾸기 위해 입력을 정하는 일이다.",
+      "simple": "현재 위치와 목표의 차이에 맞춰 움직임을 조절한다.",
+      "importance": "추상적인 명령을 실제 동작으로 옮기는 데 필요하다.",
+      "example": "물체를 잡으라는 지시를 관절별 움직임으로 변환한다.",
+      "ambiguous": false,
+      "source": "physically-grounded-semantic-action-interface",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "cpu-gpu": {
+      "name": "CPU–GPU Computing",
+      "ko": "CPU·GPU 협력 연산",
+      "aliases": [
+        "이기종 연산"
+      ],
+      "definition": "서로 다른 처리 장치에 계산을 나눠 맡기는 방식이다.",
+      "simple": "데이터를 옮길지 그 자리에서 계산할지 선택한다.",
+      "importance": "장치 간 전송이 전체 실행 시간을 좌우할 수 있다.",
+      "example": "자주 쓰지 않는 전문가 가중치는 CPU에서 처리한다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "credit-assignment": {
+      "name": "Credit Assignment",
+      "ko": "기여도 할당",
+      "aliases": [
+        "공로 할당"
+      ],
+      "definition": "나중에 관측한 결과를 앞선 행동이나 단계에 귀속하는 문제다.",
+      "simple": "성공에 어떤 선택이 기여했는지 따져 본다.",
+      "importance": "무관한 행동을 보상하면 잘못된 전략을 학습한다.",
+      "example": "발견에 쓰인 실험 단계만 골라 학습 신호를 준다.",
+      "ambiguous": false,
+      "source": "event-guided-local-future-credit",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "curriculum": {
+      "name": "Curriculum",
+      "ko": "학습 과정 설계",
+      "aliases": [
+        "커리큘럼 학습",
+        "curriculum learning"
+      ],
+      "definition": "학습 예제나 과제의 순서와 난도를 정하는 방법이다.",
+      "simple": "기초 동작부터 연습한 뒤 복잡한 과제로 넘어간다.",
+      "importance": "어려운 과제에서 학습 신호가 희박해지는 문제를 줄인다.",
+      "example": "집기를 익힌 로봇에 조립 과제를 준다.",
+      "ambiguous": false,
+      "source": "verified-progress-curriculum-for-robot-use-policies",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "data": {
+      "name": "Data",
+      "ko": "데이터",
+      "aliases": [
+        "자료"
+      ],
+      "definition": "관찰이나 실험을 통해 얻은 학습·평가용 기록이다.",
+      "simple": "어떤 예시를 얼마나 넣을지 정한다.",
+      "importance": "자료 분포가 모델이 익힐 수 있는 범위를 정한다.",
+      "example": "문서 유형별 오류를 보고 학습 표본을 배분한다.",
+      "ambiguous": false,
+      "source": "residual-audited-target-token-allocation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "decision": {
+      "name": "Decision",
+      "ko": "의사 결정",
+      "aliases": [
+        "decision making"
+      ],
+      "definition": "주어진 정보와 기준에 따라 행동이나 후보를 선택하는 과정이다.",
+      "simple": "선택지의 예상 결과를 비교한다.",
+      "importance": "선택 규칙은 최종 결과의 분포를 바꾼다.",
+      "example": "신뢰도가 낮은 답만 추가 검토로 넘긴다.",
+      "ambiguous": false,
+      "source": "policy-aware-confidence-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "decision-model": {
+      "name": "Decision Model",
+      "ko": "의사 결정 모델",
+      "aliases": [],
+      "definition": "입력 상태에서 선택지를 평가하거나 행동을 고르는 모델이다.",
+      "simple": "여러 후보의 점수를 계산해 비교한다.",
+      "importance": "후보 간 정보가 섞이면 비교가 왜곡될 수 있다.",
+      "example": "공통 지문에 대한 후보 판단을 독립적으로 채점한다.",
+      "ambiguous": false,
+      "source": "question-isolated-shared-state-scoring",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "decode": {
+      "name": "Autoregressive Decoding",
+      "ko": "자기회귀 디코딩",
+      "aliases": [
+        "decoding",
+        "디코드"
+      ],
+      "definition": "앞서 처리한 문맥을 바탕으로 다음 토큰을 차례로 생성하는 단계다.",
+      "simple": "한 토큰을 쓸 때마다 다음 토큰을 계산한다.",
+      "importance": "토큰 하나의 지연이 긴 답변 전체에 누적된다.",
+      "example": "생성 단계에서 필요한 전문가를 장치별로 배치한다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "depth": {
+      "name": "Depth",
+      "ko": "깊이 추정",
+      "aliases": [
+        "depth estimation"
+      ],
+      "definition": "장면의 각 점까지 거리를 영상이나 센서로 추정하는 문제다.",
+      "simple": "물체가 얼마나 앞뒤에 떨어져 있는지 알아낸다.",
+      "importance": "거리가 잘못되면 장면의 입체 구조가 왜곡된다.",
+      "example": "서로 다른 시점에서 같은 벽의 깊이를 비교한다.",
+      "ambiguous": false,
+      "source": "boundary-preserving-multi-view-depth-consistency",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "diffusion": {
+      "name": "Diffusion",
+      "ko": "확산 모델",
+      "aliases": [
+        "diffusion model"
+      ],
+      "definition": "노이즈를 더하는 과정에 대응하는 복원 과정을 학습하는 생성 모델이다.",
+      "simple": "흐트러진 신호에서 조금씩 구조를 되찾는다.",
+      "importance": "불확실한 영역의 다양한 복원 후보를 다룰 수 있다.",
+      "example": "머리카락 주변의 투명도 지도를 복원한다.",
+      "ambiguous": false,
+      "source": "separated-alpha-level-and-boundary-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "distillation": {
+      "name": "Distillation",
+      "ko": "지식 증류",
+      "aliases": [
+        "knowledge distillation",
+        "증류"
+      ],
+      "definition": "교사 모델의 출력이나 중간 표현을 학생 모델에 전달하는 학습법이다.",
+      "simple": "작은 모델이 큰 모델의 응답 방식을 따라 배운다.",
+      "importance": "계산 비용을 줄이면서 필요한 능력을 유지하려 한다.",
+      "example": "음성 모델의 일부 모듈을 작은 모델로 대체한다.",
+      "ambiguous": false,
+      "source": "fixed-parameter-rollout-gradient-accumulation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "efficiency": {
+      "name": "Efficiency",
+      "ko": "연산 효율",
+      "aliases": [
+        "효율성"
+      ],
+      "definition": "주어진 자원으로 달성하는 처리량이나 성능의 정도다.",
+      "simple": "같은 결과에 필요한 시간과 비용을 비교한다.",
+      "importance": "자원 제약에 따라 실제 사용 가능성이 달라진다.",
+      "example": "도구 출력의 재전송을 줄여 토큰 비용을 낮춘다.",
+      "ambiguous": false,
+      "source": "experience-gated-cost-control",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "embeddings": {
+      "name": "Embeddings",
+      "ko": "임베딩",
+      "aliases": [
+        "embedding",
+        "벡터 임베딩"
+      ],
+      "definition": "대상을 수치 벡터로 표현해 관계를 계산할 수 있게 하는 방법이다.",
+      "simple": "내용이 비슷한 자료가 가까워지도록 좌표를 배운다.",
+      "importance": "다른 형식의 자료도 공통 공간에서 비교할 수 있다.",
+      "example": "질문 벡터와 초록 벡터를 비교해 논문을 찾는다.",
+      "ambiguous": false,
+      "source": "asymmetric-retrieval-instructions",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "embodied": {
+      "name": "Embodied Intelligence",
+      "ko": "체화 지능",
+      "aliases": [
+        "embodied intelligence"
+      ],
+      "definition": "몸이나 행동 수단을 통해 환경과 상호작용하며 배우는 지능이다.",
+      "simple": "움직인 결과를 다시 관찰한다.",
+      "importance": "행동에 따라 다음에 볼 수 있는 정보가 바뀐다.",
+      "example": "게임 속 이동 조작을 다른 세계에서도 사용한다.",
+      "ambiguous": false,
+      "source": "interface-to-world-transfer-phases",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "evaluation": {
+      "name": "Evaluation",
+      "ko": "평가",
+      "aliases": [
+        "성능 평가"
+      ],
+      "definition": "정해진 기준과 자료로 시스템의 수행 능력을 측정하는 과정이다.",
+      "simple": "어떤 상황에서 무엇을 잘했는지 나눠 본다.",
+      "importance": "한 점수에 가려진 실패를 발견할 수 있다.",
+      "example": "최종 답과 풀이 과정을 따로 채점한다.",
+      "ambiguous": false,
+      "source": "capability-knock-out-testing",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "event-processing": {
+      "name": "Event Processing",
+      "ko": "이벤트 처리",
+      "aliases": [
+        "사건 처리"
+      ],
+      "definition": "발생한 사건을 감지하고 규칙에 따라 후속 작업을 정하는 절차다.",
+      "simple": "알림이 들어오면 종류와 조건을 확인한다.",
+      "importance": "중복되거나 허용되지 않은 작업을 제어해야 한다.",
+      "example": "새 문서 도착 알림을 검토 대기열에 넣는다.",
+      "ambiguous": false,
+      "source": "mandate-scoped-event-driven-work",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "experimental-design": {
+      "name": "Experimental Design",
+      "ko": "실험 설계",
+      "aliases": [],
+      "definition": "검증할 가설에 맞춰 비교군과 통제 조건을 정하는 과정이다.",
+      "simple": "한 요인의 효과를 보기 위해 나머지 조건을 맞춘다.",
+      "importance": "자원 차이를 방법의 효과로 착각할 수 있다.",
+      "example": "두 모델의 계산 예산을 맞춰 반복 구조의 효과를 본다.",
+      "ambiguous": false,
+      "source": "budget-matched-non-revisit-moe-control",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "flow-matching": {
+      "name": "Flow Matching",
+      "ko": "흐름 매칭",
+      "aliases": [
+        "플로 매칭"
+      ],
+      "definition": "분포 사이의 이동 경로를 따라 벡터장을 학습하는 생성 방법이다.",
+      "simple": "시작 표본을 목표 표본 쪽으로 옮기는 방향을 배운다.",
+      "importance": "복잡한 출력 분포를 연속적인 변화로 표현할 수 있다.",
+      "example": "잡음에서 음성 특징으로 이어지는 경로를 학습한다.",
+      "ambiguous": false,
+      "source": "joint-flow-portfolio-policies",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "formal-verification": {
+      "name": "Formal Verification",
+      "ko": "형식 검증",
+      "aliases": [],
+      "definition": "명시적 규칙과 논리적 추론으로 성질의 성립 여부를 확인하는 절차다.",
+      "simple": "반례가 가능한지 수학적으로 따진다.",
+      "importance": "표본 시험만으로 확인하기 어려운 경우를 다룬다.",
+      "example": "가능한 반례 조건이 모두 모순인지 검사한다.",
+      "ambiguous": false,
+      "source": "visibility-enclosure-to-certified-boolean-refutation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "games": {
+      "name": "Games",
+      "ko": "게임 환경",
+      "aliases": [
+        "게임"
+      ],
+      "definition": "규칙에 따라 상태가 바뀌고 행동 결과를 관찰할 수 있는 상호작용 환경이다.",
+      "simple": "같은 규칙 안에서 여러 전략을 시험한다.",
+      "importance": "긴 행동 이력을 반복해서 평가할 수 있다.",
+      "example": "게임 중 중요한 판단을 기억해 다음 턴에 활용한다.",
+      "ambiguous": false,
+      "source": "reasoning-event-promotion-with-recurrent-state-rewind",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "general-intelligence": {
+      "name": "General Intelligence",
+      "ko": "일반 지능",
+      "aliases": [
+        "범용 지능"
+      ],
+      "definition": "다양한 환경과 과제에 걸쳐 지식을 습득하고 활용하는 능력이다.",
+      "simple": "익힌 원리를 처음 보는 문제에도 쓴다.",
+      "importance": "특정 시험 성적만으로는 범용성을 알기 어렵다.",
+      "example": "시각 경험을 예측과 탐색 과제에 함께 활용하는지 본다.",
+      "ambiguous": false,
+      "source": "visual-general-intelligence",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "generalization": {
+      "name": "Generalization",
+      "ko": "일반화",
+      "aliases": [],
+      "definition": "학습에 쓰지 않은 사례에서도 배운 규칙을 적용하는 능력이다.",
+      "simple": "외운 예시를 벗어나도 잘하는지 본다.",
+      "importance": "새로운 환경에서의 성능을 판단하는 기준이다.",
+      "example": "개발에 쓰지 않은 문제에서 실행 정책을 점검한다.",
+      "ambiguous": false,
+      "source": "interface-to-world-transfer-phases",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "generation": {
+      "name": "Generation",
+      "ko": "생성 모델링",
+      "aliases": [
+        "생성",
+        "generative modeling"
+      ],
+      "definition": "자료 분포를 학습해 새로운 표본을 만드는 방법이다.",
+      "simple": "조건에 맞는 글·소리·형상을 만들어 낸다.",
+      "importance": "입력 하나에 여러 결과가 가능한 문제를 다룬다.",
+      "example": "설명에 맞는 곡의 악보를 생성한다.",
+      "ambiguous": false,
+      "source": "card-set-geometry-and-rig-generation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "geometry": {
+      "name": "Geometry",
+      "ko": "기하학",
+      "aliases": [],
+      "definition": "공간에서 형상과 위치·거리의 관계를 연구하는 분야다.",
+      "simple": "점을 옮기거나 회전할 때 유지되는 관계를 본다.",
+      "importance": "서로 다른 관측을 같은 공간에 맞추는 기반이다.",
+      "example": "카메라 좌표를 물체 좌표로 바꾼다.",
+      "ambiguous": false,
+      "source": "boundary-preserving-multi-view-depth-consistency",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "graphs": {
+      "name": "Graphs",
+      "ko": "그래프",
+      "aliases": [
+        "graph"
+      ],
+      "definition": "대상과 대상 사이의 관계를 정점과 간선으로 나타낸 구조다.",
+      "simple": "점과 선으로 연결 순서를 표현한다.",
+      "importance": "복잡한 의존 관계를 따라갈 수 있다.",
+      "example": "문서의 문단을 읽는 순서대로 연결한다.",
+      "ambiguous": false,
+      "source": "local-successor-and-global-precedence-document-ordering",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "grounding": {
+      "name": "Grounding",
+      "ko": "대상 연결",
+      "aliases": [
+        "그라운딩"
+      ],
+      "definition": "언어나 기호가 가리키는 대상을 실제 관측에 대응시키는 과정이다.",
+      "simple": "단어와 화면 속 위치를 짝짓는다.",
+      "importance": "추상적 지시를 실제 대상에 적용할 수 있다.",
+      "example": "왼쪽 의자라는 표현을 그 의자의 픽셀에 연결한다.",
+      "ambiguous": false,
+      "source": "dual-channel-navigation-pointing",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "harness": {
+      "name": "Harness",
+      "ko": "실행 하네스",
+      "aliases": [
+        "하네스",
+        "agent harness"
+      ],
+      "definition": "모델 호출과 도구·상태·검사를 관리하는 실행 구조다.",
+      "simple": "모델이 작업하는 동안 주변에서 절차를 조율한다.",
+      "importance": "같은 모델도 실행 규칙에 따라 다른 결과를 낸다.",
+      "example": "도구 호출 전 권한을 확인하고 완료 후 답을 검사한다.",
+      "ambiguous": false,
+      "source": "contrastive-harness-improvement",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "image": {
+      "name": "Image",
+      "ko": "이미지",
+      "aliases": [
+        "정지 영상"
+      ],
+      "definition": "공간에 배치된 픽셀로 시각 정보를 표현한 자료다.",
+      "simple": "작은 색 점을 모아 한 장면을 만든다.",
+      "importance": "픽셀의 위치와 색이 형태를 결정한다.",
+      "example": "포스터의 글자와 그림을 배치한다.",
+      "ambiguous": false,
+      "source": "intent-to-layout-specification",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "image-generation": {
+      "name": "Image Generation",
+      "ko": "이미지 생성",
+      "aliases": [
+        "영상 합성"
+      ],
+      "definition": "조건이나 학습 분포에 따라 새 이미지를 합성하는 기술이다.",
+      "simple": "문장을 주면 해당 장면을 그린다.",
+      "importance": "결과가 복잡한 요구를 충족하는지 살펴야 한다.",
+      "example": "설명대로 제품 그림을 만든다.",
+      "ambiguous": false,
+      "source": "prompt-conditioned-native-image-self-correction",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "in-context-learning": {
+      "name": "In Context Learning",
+      "ko": "문맥 내 학습",
+      "aliases": [
+        "ICL",
+        "인컨텍스트 학습"
+      ],
+      "definition": "가중치를 갱신하지 않고 입력에 주어진 예시에서 과제 규칙을 파악하는 방식이다.",
+      "simple": "문제 앞에 풀이 예를 보여 준다.",
+      "importance": "학습을 다시 하지 않고 새 규칙에 대응할 수 있다.",
+      "example": "색을 바꾸는 예시를 보여 주고 새 그림에 적용한다.",
+      "ambiguous": false,
+      "source": "demonstration-conditioned-operator-schema",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "inference": {
+      "name": "Inference",
+      "ko": "모델 추론",
+      "aliases": [
+        "추론 실행"
+      ],
+      "definition": "학습된 모델에 입력을 넣어 결과를 계산하는 과정이다.",
+      "simple": "배운 매개변수로 다음 출력을 구한다.",
+      "importance": "실행 시간과 메모리가 서비스 규모를 제한한다.",
+      "example": "언어 모델로 질문에 대한 답을 생성한다.",
+      "ambiguous": false,
+      "source": "ceiling-guided-exact-verification-optimization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "language-model": {
+      "name": "Language Model",
+      "ko": "언어 모델",
+      "aliases": [
+        "LM",
+        "language models",
+        "언어모델"
+      ],
+      "definition": "언어 단위의 연속에 확률을 부여하는 모델이다.",
+      "simple": "앞 문맥에서 어떤 말이 이어질지 예측할 수 있다.",
+      "importance": "텍스트 생성과 이해의 기반이 된다.",
+      "example": "문장 뒤에 올 단어의 확률을 비교한다.",
+      "ambiguous": false,
+      "source": "budget-matched-non-revisit-moe-control",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "latency": {
+      "name": "Latency",
+      "ko": "지연 시간",
+      "aliases": [
+        "지연"
+      ],
+      "definition": "입력이나 요청에서 결과가 도착하기까지 걸리는 시간이다.",
+      "simple": "지시한 뒤 얼마나 기다리는지 잰다.",
+      "importance": "기다리는 동안 환경이 변할 수 있다.",
+      "example": "로봇이 장애물을 보고 방향을 바꾸기까지 걸린 시간을 잰다.",
+      "ambiguous": false,
+      "source": "world-clock-embodied-evaluation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "latent-reasoning": {
+      "name": "Latent Reasoning",
+      "ko": "잠재 공간 추론",
+      "aliases": [
+        "잠재 추론"
+      ],
+      "definition": "중간 판단을 숨은 표현으로 유지하며 갱신하는 추론 방식이다.",
+      "simple": "풀이를 단어로 다 쓰기 전에 내부 상태에서 계산한다.",
+      "importance": "중간 상태를 보존하는 방식이 후속 추론에 영향을 준다.",
+      "example": "계산을 중단한 뒤 잠재 벡터에서 이어 간다.",
+      "ambiguous": false,
+      "source": "hybrid-context-working-memory-continuation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "layout": {
+      "name": "Layout",
+      "ko": "레이아웃",
+      "aliases": [
+        "지면 배치"
+      ],
+      "definition": "문서나 이미지에서 요소가 배치된 위치와 관계다.",
+      "simple": "무엇을 어디에 놓는지 정한다.",
+      "importance": "읽는 순서와 시각적 전달력이 달라진다.",
+      "example": "두 단 문서에서 제목과 본문의 순서를 정한다.",
+      "ambiguous": false,
+      "source": "intent-to-layout-specification",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "linear-attention": {
+      "name": "Linear Attention",
+      "ko": "선형 어텐션",
+      "aliases": [],
+      "definition": "시퀀스 길이에 대해 선형으로 계산하도록 설계한 어텐션 계열이다.",
+      "simple": "과거 정보를 누적해 새 입력에서 다시 읽는다.",
+      "importance": "긴 입력을 다룰 때 계산량을 줄일 수 있다.",
+      "example": "기억을 갱신할 때 남길 특징을 조절한다.",
+      "ambiguous": false,
+      "source": "sensitivity-allocated-memory-gating",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "long-horizon": {
+      "name": "Long-Horizon Tasks",
+      "ko": "장기 과제",
+      "aliases": [
+        "장기 실행"
+      ],
+      "definition": "여러 단계에 걸쳐 이전 행동의 영향이 이어지는 과제다.",
+      "simple": "처음 세운 계획을 오랜 작업 중에도 유지해야 한다.",
+      "importance": "작은 오류와 정보 손실이 누적된다.",
+      "example": "중단된 조사 작업을 재시작해 결론까지 작성한다.",
+      "ambiguous": false,
+      "source": "persistent-agent-harness",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "lora": {
+      "name": "Low-Rank Adaptation",
+      "ko": "저랭크 적응",
+      "aliases": [
+        "LoRA",
+        "Low-Rank Adaptation"
+      ],
+      "definition": "가중치 변화량을 작은 두 행렬의 곱으로 나타내 학습하는 기법이다.",
+      "simple": "원래 모델에 작은 보정 모듈을 붙인다.",
+      "importance": "과제마다 학습·보관할 매개변수를 줄인다.",
+      "example": "카메라 투영 유형별 보정 모듈을 선택한다.",
+      "ambiguous": false,
+      "source": "camera-routed-low-rank-geometric-adaptation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "matting": {
+      "name": "Matting",
+      "ko": "이미지 매팅",
+      "aliases": [
+        "알파 매팅",
+        "alpha matting"
+      ],
+      "definition": "각 픽셀에 전경이 차지하는 비율을 추정하는 기술이다.",
+      "simple": "머리카락 가장자리처럼 배경이 비치는 정도를 구한다.",
+      "importance": "자연스러운 합성에 반투명 경계가 필요하다.",
+      "example": "인물 사진에서 배경을 바꾼다.",
+      "ambiguous": false,
+      "source": "separated-alpha-level-and-boundary-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "memory": {
+      "name": "Model Memory",
+      "ko": "모델 기억",
+      "aliases": [
+        "기억",
+        "모델 메모리"
+      ],
+      "definition": "과거 관측이나 내부 상태를 보존해 이후 계산에 활용하는 기능이다.",
+      "simple": "이전에 본 장면이나 행동을 다시 참고한다.",
+      "importance": "입력에 모든 이력을 담기 어려울 때 필요하다.",
+      "example": "긴 영상에서 사건이 발생한 시각을 기록해 질문에 답한다.",
+      "ambiguous": true,
+      "source": "continual-harness",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "mixture-of-experts": {
+      "name": "Mixture of Experts",
+      "ko": "전문가 혼합",
+      "aliases": [
+        "MoE",
+        "moe",
+        "전문가 혼합 모델"
+      ],
+      "definition": "여러 하위 모델의 출력을 입력별로 선택하거나 조합하는 구조다.",
+      "simple": "문제마다 알맞은 전문가에게 계산을 맡긴다.",
+      "importance": "일부만 실행하면 계산을 줄일 수 있지만 가중치 이동 비용도 생긴다.",
+      "example": "토큰별로 선택된 전문가를 미리 불러온다.",
+      "ambiguous": false,
+      "source": "budget-matched-non-revisit-moe-control",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "multimodal": {
+      "name": "Multimodal",
+      "ko": "멀티모달 학습",
+      "aliases": [
+        "다중 양식 학습"
+      ],
+      "definition": "서로 다른 종류의 신호를 함께 다루는 학습 방식이다.",
+      "simple": "글·그림·소리가 같은 대상을 뜻하는지 배운다.",
+      "importance": "한 종류의 입력에 빠진 단서를 다른 입력에서 얻을 수 있다.",
+      "example": "텍스트로 관련 영상을 검색한다.",
+      "ambiguous": false,
+      "source": "curriculum-aligned-multimodal-embedding-space",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "music": {
+      "name": "Music",
+      "ko": "음악 정보 처리",
+      "aliases": [
+        "음악"
+      ],
+      "definition": "악보와 소리의 구조를 계산으로 분석하거나 생성하는 분야다.",
+      "simple": "선율과 리듬을 기계가 다룰 자료로 바꾼다.",
+      "importance": "곡 전체의 구조와 개별 음을 함께 다뤄야 한다.",
+      "example": "악보를 수정한 뒤 연주 음향을 다시 합성한다.",
+      "ambiguous": false,
+      "source": "progressive-musical-commitment",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "navigation": {
+      "name": "Navigation",
+      "ko": "경로 탐색",
+      "aliases": [
+        "내비게이션"
+      ],
+      "definition": "환경에서 목표 지점까지 이동할 경로와 행동을 정하는 문제다.",
+      "simple": "갈 곳과 지나갈 수 있는 곳을 구별한다.",
+      "importance": "장애물을 피해 목표에 도달해야 한다.",
+      "example": "로봇이 복도에서 문으로 이동할 지점을 찾는다.",
+      "ambiguous": false,
+      "source": "dual-channel-navigation-pointing",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "image-editing": {
+      "name": "Image Editing",
+      "ko": "이미지 편집",
+      "aliases": [
+        "이미지 수정"
+      ],
+      "definition": "기존 이미지의 일부나 속성을 의도에 맞게 바꾸는 작업이다.",
+      "simple": "첫 그림을 바탕으로 틀린 부분을 고친다.",
+      "importance": "요청하지 않은 영역의 변화도 관리해야 한다.",
+      "example": "생성한 포스터에서 글자만 고친다.",
+      "ambiguous": false,
+      "source": "prompt-conditioned-native-image-self-correction",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "ocr": {
+      "name": "Optical Character Recognition",
+      "ko": "광학 문자 인식",
+      "aliases": [
+        "OCR",
+        "Optical Character Recognition"
+      ],
+      "definition": "이미지 속 문자를 기계가 읽을 수 있는 텍스트로 변환하는 기술이다.",
+      "simple": "사진으로 찍은 글자를 문자열로 옮긴다.",
+      "importance": "문서 검색과 분석에 읽기 순서까지 영향을 준다.",
+      "example": "스캔한 신문의 단별 본문을 복원한다.",
+      "ambiguous": false,
+      "source": "local-successor-and-global-precedence-document-ordering",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "operator": {
+      "name": "Operator",
+      "ko": "변환 연산자",
+      "aliases": [
+        "연산자"
+      ],
+      "definition": "입력을 일정한 규칙으로 다른 상태로 바꾸는 연산 단위다.",
+      "simple": "이동과 회전 같은 동작을 하나씩 정의한다.",
+      "importance": "간단한 연산을 조합해 복잡한 규칙을 표현한다.",
+      "example": "격자 도형을 반사한 뒤 옮긴다.",
+      "ambiguous": false,
+      "source": "demonstration-conditioned-operator-schema",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "optimization": {
+      "name": "Optimization",
+      "ko": "최적화",
+      "aliases": [],
+      "definition": "제약 아래 목적함수를 더 좋게 만드는 해를 찾는 과정이다.",
+      "simple": "여러 후보를 비교하며 기준에 맞게 조정한다.",
+      "importance": "한정된 예산에서 성능과 비용의 균형을 잡는다.",
+      "example": "주어진 반복 횟수 안에서 군집 오차를 줄인다.",
+      "ambiguous": false,
+      "source": "budget-conditioned-ema-clustering",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "orchestration": {
+      "name": "Orchestration",
+      "ko": "작업 조율",
+      "aliases": [
+        "오케스트레이션"
+      ],
+      "definition": "여러 실행 단위의 순서·자원·결과 전달을 관리하는 방식이다.",
+      "simple": "다음에 누가 어떤 정보를 받아 일할지 정한다.",
+      "importance": "단계 간 책임과 실패 지점을 구분할 수 있다.",
+      "example": "검색 결과를 검토 담당 에이전트에 넘긴다.",
+      "ambiguous": false,
+      "source": "contract-aware-harness-composition",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "parallel": {
+      "name": "Parallel Processing",
+      "ko": "병렬 처리",
+      "aliases": [
+        "parallel processing"
+      ],
+      "definition": "여러 계산을 겹쳐 수행하는 실행 방식이다.",
+      "simple": "서로 기다릴 필요가 없는 작업을 동시에 한다.",
+      "importance": "순차 단계가 길수록 응답이 늦어진다.",
+      "example": "같은 계층의 여러 문자 코드를 동시에 생성한다.",
+      "ambiguous": false,
+      "source": "multiscale-residual-text-generation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "parsing": {
+      "name": "Parsing",
+      "ko": "구문 분석",
+      "aliases": [
+        "파싱"
+      ],
+      "definition": "입력 자료를 규칙에 따라 구조화된 요소로 나누는 과정이다.",
+      "simple": "문서에서 표와 제목 같은 구성 요소를 찾는다.",
+      "importance": "구조 해석 오류가 후속 정보 추출에 전파된다.",
+      "example": "표의 행과 열을 나누어 저장한다.",
+      "ambiguous": false,
+      "source": "residual-audited-target-token-allocation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "permissions": {
+      "name": "Permissions",
+      "ko": "접근 권한",
+      "aliases": [
+        "permission",
+        "권한"
+      ],
+      "definition": "주체가 자원에 대해 허용받은 동작의 범위다.",
+      "simple": "읽을 수 있어도 수정은 제한될 수 있다.",
+      "importance": "장치마다 허용된 행동이 다르다.",
+      "example": "기기별로 파일 쓰기 가능 범위를 지정한다.",
+      "ambiguous": false,
+      "source": "device-local-scoped-authorization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "planning": {
+      "name": "Planning",
+      "ko": "계획 수립",
+      "aliases": [
+        "계획"
+      ],
+      "definition": "목표를 이루기 위한 중간 단계와 순서를 정하는 과정이다.",
+      "simple": "완성 결과에서 거꾸로 필요한 일을 나눈다.",
+      "importance": "복잡한 요구를 실행 전에 점검할 수 있다.",
+      "example": "이미지를 만들기 전에 구성 요소의 위치를 정한다.",
+      "ambiguous": false,
+      "source": "intent-to-layout-specification",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "ko": "자산 포트폴리오",
+      "aliases": [
+        "포트폴리오"
+      ],
+      "definition": "여러 자산의 보유 비중으로 나타낸 구성이다.",
+      "simple": "전체를 각 자산에 어떻게 나눴는지 벡터로 쓴다.",
+      "importance": "각 비중이 전체 제약을 함께 만족해야 한다.",
+      "example": "모의 환경에서 여러 배분 후보의 결과를 비교한다.",
+      "ambiguous": false,
+      "source": "joint-flow-portfolio-policies",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "pose": {
+      "name": "Pose",
+      "ko": "자세 추정",
+      "aliases": [
+        "pose estimation"
+      ],
+      "definition": "기준 좌표에서 대상의 위치와 방향을 구하는 문제다.",
+      "simple": "물체가 어디에 어떻게 기울어져 있는지 찾는다.",
+      "importance": "로봇이 물체를 잡을 방향을 정하는 데 필요하다.",
+      "example": "깊이 영상으로 공구의 자세를 추정한다.",
+      "ambiguous": false,
+      "source": "metric-grounded-visual-feature-lifting",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "prediction": {
+      "name": "Prediction",
+      "ko": "예측",
+      "aliases": [],
+      "definition": "관측된 정보로 미지의 값이나 미래 상태를 추정하는 과정이다.",
+      "simple": "지금까지 본 단서로 다음 변화를 짐작한다.",
+      "importance": "행동 전에 결과를 비교할 수 있다.",
+      "example": "영상에서 물체의 다음 위치를 구한다.",
+      "ambiguous": false,
+      "source": "orthogonal-predictive-factorization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "preferences": {
+      "name": "Preferences",
+      "ko": "선호",
+      "aliases": [
+        "preference",
+        "선호도"
+      ],
+      "definition": "둘 이상의 선택지 중 어느 쪽을 더 바람직하게 여기는지를 나타내는 관계다.",
+      "simple": "점수를 매기기 어려워도 두 답 중 더 나은 쪽을 고를 수 있다.",
+      "importance": "누가 어떤 상황에서 골랐는지에 따라 학습 신호의 의미가 달라진다.",
+      "example": "같은 질문에 대한 두 AI 응답을 비교해 선호 학습 자료를 만든다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "prefill": {
+      "name": "Prefill",
+      "ko": "입력 문맥 처리",
+      "aliases": [
+        "프리필"
+      ],
+      "definition": "생성을 시작하기 전 입력 토큰을 처리해 모델의 상태를 만드는 단계다.",
+      "simple": "첫 답을 쓰기 전에 질문과 앞 대화를 읽어 둔다.",
+      "importance": "긴 입력에서는 첫 토큰까지의 시간을 좌우한다.",
+      "example": "편집되지 않은 앞부분의 상태를 불러와 계산량을 줄인다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "previsualization": {
+      "name": "Previsualization",
+      "ko": "사전 시각화",
+      "aliases": [
+        "프리비즈"
+      ],
+      "definition": "본 제작 전에 장면과 연출 계획을 영상으로 미리 표현하는 과정이다.",
+      "simple": "촬영 전에 장면 초안을 만들어 본다.",
+      "importance": "의도와 실제 구성의 차이를 일찍 찾는다.",
+      "example": "같은 대본의 카메라 움직임 후보를 비교한다.",
+      "ambiguous": false,
+      "source": "stage-scoped-creative-control-evaluation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "quantization": {
+      "name": "Quantization",
+      "ko": "양자화",
+      "aliases": [],
+      "definition": "연속적이거나 정밀한 값을 제한된 수의 단계로 표현하는 방법이다.",
+      "simple": "많은 숫자를 가까운 대표값으로 바꾼다.",
+      "importance": "저장 비용과 복원 오차 사이에 균형이 필요하다.",
+      "example": "모델 가중치를 적은 비트로 저장한다.",
+      "ambiguous": false,
+      "source": "layer-local-online-quantization-transforms",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "real-time": {
+      "name": "Real-Time Processing",
+      "ko": "실시간 처리",
+      "aliases": [
+        "실시간",
+        "realtime"
+      ],
+      "definition": "환경이 요구하는 시간 안에 입력을 처리하고 반응하는 방식이다.",
+      "simple": "다음 사건이 오기 전에 필요한 결정을 내린다.",
+      "importance": "결과가 정확해도 늦으면 쓸 수 없다.",
+      "example": "게임이 진행되는 동안 다음 행동을 선택한다.",
+      "ambiguous": false,
+      "source": "reasoning-event-promotion-with-recurrent-state-rewind",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "reasoning": {
+      "name": "Reasoning",
+      "ko": "논리적 추론",
+      "aliases": [
+        "사고 추론"
+      ],
+      "definition": "주어진 사실과 규칙을 조합해 결론을 도출하는 과정이다.",
+      "simple": "여러 단서를 중간 판단으로 이어 간다.",
+      "importance": "답을 바로 읽어낼 수 없는 문제를 푸는 데 필요하다.",
+      "example": "도형 변환 예시에서 공통 규칙을 찾는다.",
+      "ambiguous": false,
+      "source": "recurrent-latent-reasoning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "recurrence": {
+      "name": "Recurrence",
+      "ko": "순환 계산",
+      "aliases": [
+        "재귀적 상태 갱신"
+      ],
+      "definition": "앞 단계의 상태를 다음 단계의 입력으로 되먹이는 계산 방식이다.",
+      "simple": "지난 계산의 요약을 들고 다음 항목을 본다.",
+      "importance": "순서 정보를 유한한 상태에 담을 수 있다.",
+      "example": "직전 단어까지의 상태로 새 단어를 처리한다.",
+      "ambiguous": false,
+      "source": "strict-prefix-loop-memory-with-separated-readout",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "recurrent-model": {
+      "name": "Recurrent Model",
+      "ko": "순환 모델",
+      "aliases": [],
+      "definition": "상태 갱신 규칙을 반복 적용해 정보를 처리하는 모델이다.",
+      "simple": "같은 계산 단위가 상태를 계속 고쳐 쓴다.",
+      "importance": "반복 횟수에 따라 계산에 쓰는 깊이를 조절할 수 있다.",
+      "example": "내부 작업 공간을 여러 번 갱신한 뒤 답을 낸다.",
+      "ambiguous": false,
+      "source": "recurrent-latent-reasoning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "registration": {
+      "name": "Registration",
+      "ko": "영상 정합",
+      "aliases": [
+        "정합"
+      ],
+      "definition": "서로 다른 관측에서 대응하는 위치가 겹치도록 좌표를 맞추는 과정이다.",
+      "simple": "한 영상을 옮기거나 변형해 다른 영상과 포갠다.",
+      "importance": "같은 물체의 변화를 위치 차이와 구별할 수 있다.",
+      "example": "다른 시점의 사진에서 대응점의 오차를 줄인다.",
+      "ambiguous": false,
+      "source": "symmetric-correlation-elastic-registration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "reinforcement-learning": {
+      "name": "Reinforcement Learning",
+      "ko": "강화학습",
+      "aliases": [
+        "RL",
+        "강화 학습"
+      ],
+      "definition": "환경과 상호작용하며 누적 보상을 높이는 행동 정책을 배우는 방법이다.",
+      "simple": "행동 뒤에 받는 피드백으로 다음 선택을 바꾼다.",
+      "importance": "당장 얻는 점수와 장기 결과가 다를 수 있다.",
+      "example": "로봇이 물체를 옮기면 보상을 주어 조작을 학습시킨다.",
+      "ambiguous": false,
+      "source": "joint-flow-portfolio-policies",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "rendering": {
+      "name": "Rendering",
+      "ko": "렌더링",
+      "aliases": [],
+      "definition": "장면의 기하와 외관·시점 등을 이용해 이미지를 만드는 과정이다.",
+      "simple": "장면을 카메라에서 보이는 그림으로 바꾼다.",
+      "importance": "내부 상태를 사람이 볼 결과로 연결한다.",
+      "example": "삼차원 상자에서 화면의 움직임 지도를 만든다.",
+      "ambiguous": false,
+      "source": "engine-conditioned-neural-rendering",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "replay": {
+      "name": "Replay",
+      "ko": "경험 재사용",
+      "aliases": [
+        "리플레이"
+      ],
+      "definition": "이전에 기록한 실행 이력을 다시 학습이나 평가에 사용하는 방식이다.",
+      "simple": "비싼 실험의 기록을 꺼내 다른 선택을 시험한다.",
+      "importance": "반복 실행 비용을 줄일 수 있다.",
+      "example": "저장한 탐색 트리에서 새 정책을 평가한다.",
+      "ambiguous": false,
+      "source": "discovery-tree-replay-policy-optimization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "representation": {
+      "name": "Representation",
+      "ko": "표현 학습",
+      "aliases": [
+        "representation learning"
+      ],
+      "definition": "원자료를 과제에 유용한 특징으로 바꾸는 방법을 배우는 과정이다.",
+      "simple": "복잡한 관측을 중요한 성질이 드러나는 좌표로 옮긴다.",
+      "importance": "같은 자료도 표현에 따라 학습 난도가 다르다.",
+      "example": "촉각 센서 값을 공통 특징 공간으로 바꾼다.",
+      "ambiguous": false,
+      "source": "geometry-normalized-tactile-latent-prediction",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "research": {
+      "name": "Research",
+      "ko": "연구 방법론",
+      "aliases": [
+        "연구"
+      ],
+      "definition": "질문을 세우고 근거를 수집해 가설을 평가하는 절차를 다루는 분야다.",
+      "simple": "무엇을 어떤 증거로 판단할지 설계한다.",
+      "importance": "재현 가능한 결론을 내리기 위해 필요하다.",
+      "example": "실험 기록과 결론을 연결해 검토한다.",
+      "ambiguous": false,
+      "source": "evidence-grounded-autonomous-research",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "rgb-d": {
+      "name": "RGB-D",
+      "ko": "색상·깊이 영상",
+      "aliases": [
+        "RGBD",
+        "RGB-D"
+      ],
+      "definition": "색상과 거리 정보를 함께 제공하는 영상이다.",
+      "simple": "픽셀마다 색에 더해 얼마나 먼지도 기록한다.",
+      "importance": "외관과 입체 위치를 함께 파악할 수 있다.",
+      "example": "색상 특징을 깊이 센서의 점에 대응시킨다.",
+      "ambiguous": false,
+      "source": "metric-grounded-visual-feature-lifting",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "robotics": {
+      "name": "Robotics",
+      "ko": "로봇공학",
+      "aliases": [
+        "로보틱스"
+      ],
+      "definition": "환경을 인식하고 물리적으로 행동하는 기계를 설계·제어하는 분야다.",
+      "simple": "센서의 관측을 모터 움직임으로 바꾼다.",
+      "importance": "판단 오류가 실제 움직임으로 이어진다.",
+      "example": "팔 로봇이 카메라로 물체를 찾아 집는다.",
+      "ambiguous": false,
+      "source": "dual-channel-navigation-pointing",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "routing": {
+      "name": "Routing",
+      "ko": "경로 배정",
+      "aliases": [
+        "라우팅"
+      ],
+      "definition": "입력별로 처리할 모델이나 계산 경로를 고르는 기법이다.",
+      "simple": "요청에 맞는 담당 모듈을 정한다.",
+      "importance": "선택에 따라 비용과 최종 출력의 신뢰도가 달라진다.",
+      "example": "어려운 질문을 더 큰 모델에 보낸다.",
+      "ambiguous": false,
+      "source": "policy-aware-confidence-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "runtime": {
+      "name": "Runtime",
+      "ko": "실행 환경",
+      "aliases": [
+        "런타임"
+      ],
+      "definition": "프로그램 실행 중 자원과 상태·생명주기를 관리하는 기반이다.",
+      "simple": "작업을 시작하고 멈추며 필요한 상태를 유지한다.",
+      "importance": "중단 후 복구 가능성을 결정한다.",
+      "example": "연결이 끊어진 에이전트 작업을 이어서 실행한다.",
+      "ambiguous": false,
+      "source": "persistent-agent-harness",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "sat": {
+      "name": "Boolean Satisfiability",
+      "ko": "불 논리 충족 가능성",
+      "aliases": [
+        "Boolean satisfiability",
+        "SAT"
+      ],
+      "definition": "논리식을 참으로 만드는 변수 배정이 존재하는지 묻는 문제다.",
+      "simple": "참과 거짓의 조합 중 조건을 모두 만족하는 것이 있는지 찾는다.",
+      "importance": "반례의 존재 여부를 논리식으로 검사할 수 있다.",
+      "example": "기하 조건을 나타낸 식이 충족 불가능한지 검사한다.",
+      "ambiguous": true,
+      "source": "visibility-enclosure-to-certified-boolean-refutation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "scaling": {
+      "name": "Scaling",
+      "ko": "규모 확장",
+      "aliases": [
+        "스케일링"
+      ],
+      "definition": "자료나 모델·계산량을 늘릴 때 성능이 변하는 양상을 다루는 연구다.",
+      "simple": "연습량을 늘리면 언제까지 실력이 오르는지 본다.",
+      "importance": "추가 자원을 어디에 쓸지 판단하는 단서가 된다.",
+      "example": "경험한 게임 수에 따른 전이 성능을 비교한다.",
+      "ambiguous": false,
+      "source": "interface-to-world-transfer-phases",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "scheduling": {
+      "name": "Scheduling",
+      "ko": "실행 일정 결정",
+      "aliases": [
+        "스케줄링"
+      ],
+      "definition": "제약에 맞춰 작업의 실행 순서와 자원을 배정하는 과정이다.",
+      "simple": "어느 장치가 언제 무엇을 할지 정한다.",
+      "importance": "한 장치가 다른 장치를 기다리는 시간을 줄인다.",
+      "example": "두 장치가 비슷한 시각에 끝나게 작업을 나눈다.",
+      "ambiguous": false,
+      "source": "bandwidth-adaptive-execution",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "scientific-agent": {
+      "name": "Scientific Agent",
+      "ko": "과학 연구 에이전트",
+      "aliases": [
+        "과학 에이전트"
+      ],
+      "definition": "가설 수립이나 실험·평가에 참여하는 에이전트다.",
+      "simple": "관찰 결과를 바탕으로 다음 실험을 고른다.",
+      "importance": "발견의 근거와 실행 이력을 추적해야 한다.",
+      "example": "실험 결과에 따라 가설을 수정한다.",
+      "ambiguous": false,
+      "source": "provenance-bounded-hypothesis-credit",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "search": {
+      "name": "Search",
+      "ko": "탐색",
+      "aliases": [],
+      "definition": "후보 공간을 조사해 목표에 맞는 해를 찾는 과정이다.",
+      "simple": "다음에 어떤 후보를 볼지 결정한다.",
+      "importance": "모든 경우를 시험하기에는 비용이 크다.",
+      "example": "트리에서 유망한 가지를 먼저 방문한다.",
+      "ambiguous": false,
+      "source": "discovery-tree-replay-policy-optimization",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "segmentation": {
+      "name": "Segmentation",
+      "ko": "영상 분할",
+      "aliases": [
+        "분할"
+      ],
+      "definition": "이미지를 의미나 개체에 따라 픽셀 영역으로 나누는 작업이다.",
+      "simple": "각 픽셀이 어디에 속하는지 표시한다.",
+      "importance": "대상의 정확한 경계를 얻을 수 있다.",
+      "example": "사진 속 사람마다 별도의 마스크를 만든다.",
+      "ambiguous": false,
+      "source": "instance-token-pixel-grounding",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "self-correction": {
+      "name": "Self Correction",
+      "ko": "자기 수정",
+      "aliases": [],
+      "definition": "모델이 이전 출력을 검토하고 오류를 고치는 과정이다.",
+      "simple": "처음 낸 답을 요청과 비교해 다시 만든다.",
+      "importance": "초기 결과에서 빠진 조건을 반영할 수 있다.",
+      "example": "생성 이미지의 잘못된 색을 수정한다.",
+      "ambiguous": false,
+      "source": "prompt-conditioned-native-image-self-correction",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "self-improvement": {
+      "name": "Self Improvement",
+      "ko": "자기 개선",
+      "aliases": [],
+      "definition": "실행 경험을 활용해 이후의 행동 방식이나 모델을 개선하는 과정이다.",
+      "simple": "이번 실패에서 배운 교훈을 다음 작업에 남긴다.",
+      "importance": "잘못된 변경도 누적될 수 있어 검증이 필요하다.",
+      "example": "성공한 실행 절차를 다음 작업의 지침에 추가한다.",
+      "ambiguous": false,
+      "source": "compatibility-gated-policy-model-retention",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "serving": {
+      "name": "Serving",
+      "ko": "모델 서빙",
+      "aliases": [
+        "추론 서비스"
+      ],
+      "definition": "학습된 모델을 배치해 요청을 받아 결과를 제공하는 운영 과정이다.",
+      "simple": "여러 요청에 필요한 계산과 자원을 관리한다.",
+      "importance": "처리량과 응답 시간에 영향을 준다.",
+      "example": "자주 선택되는 전문가 가중치를 빠른 장치에 둔다.",
+      "ambiguous": false,
+      "source": "mixture-of-experts-serving",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "simulation": {
+      "name": "Simulation",
+      "ko": "시뮬레이션",
+      "aliases": [
+        "모의실험"
+      ],
+      "definition": "대상의 동작 규칙을 모델로 구현해 상태 변화를 재현하는 방법이다.",
+      "simple": "가상의 환경에서 행동 결과를 시험한다.",
+      "importance": "실제 실행 전에 여러 경우를 비교할 수 있다.",
+      "example": "로봇이 상자를 밀면 어디까지 움직일지 계산한다.",
+      "ambiguous": false,
+      "source": "executable-world-state",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "sparse-attention": {
+      "name": "Sparse Attention",
+      "ko": "희소 어텐션",
+      "aliases": [],
+      "definition": "전체 위치 쌍 중 일부에만 어텐션을 계산하는 방식이다.",
+      "simple": "필요한 구역만 골라 서로 참조한다.",
+      "importance": "긴 영상처럼 요소가 많은 입력의 비용을 줄인다.",
+      "example": "움직임에 따라 서로 다른 블록 안에서 특징을 결합한다.",
+      "ambiguous": false,
+      "source": "audiovisual-guided-adaptive-attention-blocks",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "speculative-decoding": {
+      "name": "Speculative Decoding",
+      "ko": "추측 디코딩",
+      "aliases": [
+        "추측적 디코딩"
+      ],
+      "definition": "여러 토큰의 초안을 만들고 목표 모델이 이를 확인하는 생성 방식이다.",
+      "simple": "빠른 모델이 미리 쓰고 다른 모델이 검사한다.",
+      "importance": "순차적인 모델 실행 횟수를 줄일 수 있다.",
+      "example": "다음 네 토큰을 제안해 수락 가능한 앞부분을 찾는다.",
+      "ambiguous": false,
+      "source": "target-conditioned-local-drafting",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "stability": {
+      "name": "Stability",
+      "ko": "안정성",
+      "aliases": [],
+      "definition": "반복 갱신이나 작은 입력 변화에도 상태가 과도하게 흔들리지 않는 성질이다.",
+      "simple": "이전 오차가 계속 커지는지 살핀다.",
+      "importance": "긴 실행에서 정보가 무너지는 것을 막는 기준이다.",
+      "example": "기억 갱신의 크기를 제한해 발산을 줄인다.",
+      "ambiguous": false,
+      "source": "stability-matched-self-referential-memory",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "state": {
+      "name": "State",
+      "ko": "상태",
+      "aliases": [],
+      "definition": "특정 시점의 시스템을 기술하는 정보다.",
+      "simple": "지금 어디에 무엇이 있는지 기록한다.",
+      "importance": "다음 행동의 결과를 계산하는 출발점이다.",
+      "example": "시뮬레이터에 물체 위치와 속도를 저장한다.",
+      "ambiguous": false,
+      "source": "executable-world-state",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "state-cache": {
+      "name": "State Cache",
+      "ko": "상태 캐시",
+      "aliases": [],
+      "definition": "계산 중 얻은 중간 상태를 재사용하도록 보관하는 구조다.",
+      "simple": "처음부터 다시 읽지 않고 저장 지점부터 시작한다.",
+      "importance": "겹치는 입력을 반복 처리하는 비용을 줄인다.",
+      "example": "공통 문맥 끝의 순환 상태를 복원한다.",
+      "ambiguous": false,
+      "source": "semantic-aware-state-caching",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "storage": {
+      "name": "Storage",
+      "ko": "저장 장치",
+      "aliases": [
+        "스토리지"
+      ],
+      "definition": "자료를 보관하고 요청에 따라 읽어 오는 하드웨어다.",
+      "simple": "필요한 가중치를 보관했다가 계산 장치로 보낸다.",
+      "importance": "읽기 속도가 계산 속도보다 느리면 대기 시간이 생긴다.",
+      "example": "다음에 쓸 전문가를 저장 장치에서 미리 읽는다.",
+      "ambiguous": false,
+      "source": "prediction-as-routing-prefetch",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "streaming": {
+      "name": "Streaming",
+      "ko": "스트리밍",
+      "aliases": [],
+      "definition": "입력이 도착하는 순서대로 일부씩 처리하는 방식이다.",
+      "simple": "전체가 끝날 때까지 기다리지 않는다.",
+      "importance": "지연을 낮추려면 미래 정보에 대한 의존을 조절해야 한다.",
+      "example": "발화가 끝나기 전에 앞부분의 음성을 인식한다.",
+      "ambiguous": false,
+      "source": "block-causal-video-streaming",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "structured-output": {
+      "name": "Structured Output",
+      "ko": "구조화 출력",
+      "aliases": [
+        "구조화된 출력"
+      ],
+      "definition": "정해진 필드와 자료형에 맞춘 모델 출력이다.",
+      "simple": "응답을 프로그램이 읽을 수 있는 양식에 담는다.",
+      "importance": "후속 처리의 형식 오류를 줄인다.",
+      "example": "분류명과 신뢰도를 JSON으로 반환한다.",
+      "ambiguous": false,
+      "source": "output-schema-constraints",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "synthetic-data": {
+      "name": "Synthetic Data",
+      "ko": "합성 데이터",
+      "aliases": [
+        "합성 자료"
+      ],
+      "definition": "실제 관측을 직접 수집하는 대신 생성 절차로 만든 자료다.",
+      "simple": "모델이나 규칙으로 연습 문제를 만든다.",
+      "importance": "자료를 늘리면서도 정답 품질을 관리해야 한다.",
+      "example": "검사기를 통과한 생성 과제를 학습에 쓴다.",
+      "ambiguous": false,
+      "source": "verifier-gated-task-synthesis",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "text-generation": {
+      "name": "Text Generation",
+      "ko": "텍스트 생성",
+      "aliases": [
+        "문장 생성"
+      ],
+      "definition": "주어진 문맥이나 조건에서 새로운 문자열을 만드는 작업이다.",
+      "simple": "앞 문장에 이어질 말을 작성한다.",
+      "importance": "생성 순서가 속도와 일관성에 영향을 준다.",
+      "example": "문서 내용을 짧은 요약문으로 만든다.",
+      "ambiguous": false,
+      "source": "multiscale-residual-text-generation",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "touch": {
+      "name": "Touch",
+      "ko": "촉각",
+      "aliases": [
+        "tactile sensing"
+      ],
+      "definition": "접촉에 따른 압력이나 변형을 감지하는 감각이다.",
+      "simple": "손끝에 무엇이 닿는지 측정한다.",
+      "importance": "눈으로 보이지 않는 접촉 상태를 알 수 있다.",
+      "example": "로봇 손끝의 센서로 물체의 미끄러짐을 감지한다.",
+      "ambiguous": false,
+      "source": "geometry-normalized-tactile-latent-prediction",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "tracking": {
+      "name": "Tracking",
+      "ko": "추적",
+      "aliases": [],
+      "definition": "시간에 따라 같은 대상의 위치나 상태를 이어서 추정하는 작업이다.",
+      "simple": "영상 속 한 점이 어디로 이동했는지 따라간다.",
+      "importance": "움직임의 연속성을 복원하는 데 필요하다.",
+      "example": "가려진 구간을 포함한 물체 궤적을 복원한다.",
+      "ambiguous": false,
+      "source": "provider-independent-geometric-trajectory-repair",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "training": {
+      "name": "Training",
+      "ko": "모델 훈련",
+      "aliases": [
+        "훈련"
+      ],
+      "definition": "자료에서 얻은 신호에 따라 모델의 매개변수를 조정하는 과정이다.",
+      "simple": "오류를 계산한 뒤 다음 예측이 나아지도록 값을 바꾼다.",
+      "importance": "어떤 자료와 손실을 쓰는지가 능력을 좌우한다.",
+      "example": "틀린 문서 요소에 더 큰 학습 비중을 둔다.",
+      "ambiguous": false,
+      "source": "exact-replay-history-learning",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "uncertainty": {
+      "name": "Uncertainty",
+      "ko": "불확실성",
+      "aliases": [],
+      "definition": "예측이나 판단에 남은 불확정성의 정도다.",
+      "simple": "얼마나 확신할 수 있는지 따져 본다.",
+      "importance": "추가 검토가 필요한 결과를 가려내는 데 쓰인다.",
+      "example": "확신이 낮은 분류를 검토 대상으로 남긴다.",
+      "ambiguous": false,
+      "source": "confidence-calibration",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "utility": {
+      "name": "Utility",
+      "ko": "효용",
+      "aliases": [
+        "효용값",
+        "utility score"
+      ],
+      "definition": "결과가 얼마나 바람직한지를 수치로 나타낸 값이다.",
+      "simple": "두 결과 중 더 선호하는 쪽에 더 큰 값을 줄 수 있다. 값의 차이가 곧 만족감의 차이를 뜻하지는 않는다.",
+      "importance": "선호를 수치로 옮기면 최적화할 목표가 생기지만 그 수치에 담기지 않은 가치는 놓칠 수 있다.",
+      "example": "두 AI 응답 중 사람이 고른 답에 더 높은 점수를 주도록 보상 모델을 학습한다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "validation": {
+      "name": "Validation",
+      "ko": "타당성 검토",
+      "aliases": [
+        "유효성 확인"
+      ],
+      "definition": "후보가 의도한 목적과 사용 조건에 맞는지 평가하는 절차다.",
+      "simple": "새 사례에서도 기대한 성능이 나오는지 살핀다.",
+      "importance": "개발 자료에만 맞는 변경을 걸러낸다.",
+      "example": "별도 과제에서 새 실행 정책의 채택 여부를 정한다.",
+      "ambiguous": false,
+      "source": "compatibility-gated-policy-model-retention",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "values": {
+      "name": "Human Values",
+      "ko": "인간 가치",
+      "aliases": [
+        "가치",
+        "human values"
+      ],
+      "definition": "사람이나 공동체가 중요하고 바람직하다고 여기는 기준이다.",
+      "simple": "어떤 선택을 한 이유와 지키려는 원칙을 살핀다.",
+      "importance": "같은 행동도 서로 다른 가치를 반영할 수 있다.",
+      "example": "공정성과 편의가 충돌하는 사례를 비교한다.",
+      "ambiguous": false,
+      "source": "situated-theory-of-value",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "verification": {
+      "name": "Verification",
+      "ko": "검증",
+      "aliases": [
+        "근거 검증"
+      ],
+      "definition": "주장이나 결과가 명시된 조건과 근거에 부합하는지 검사하는 과정이다.",
+      "simple": "답을 뒷받침할 증거나 실행 결과를 대조한다.",
+      "importance": "그럴듯한 오류를 걸러내는 데 필요하다.",
+      "example": "실험 결론을 원래 관측 기록과 맞춰 본다.",
+      "ambiguous": false,
+      "source": "audited-observation-action-pairs",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "video": {
+      "name": "Video",
+      "ko": "동영상",
+      "aliases": [
+        "비디오"
+      ],
+      "definition": "시간 순으로 이어지는 영상 프레임의 신호다.",
+      "simple": "여러 장면의 변화가 움직임을 만든다.",
+      "importance": "시간에 따른 일관성을 처리해야 한다.",
+      "example": "이전 프레임에서 이어지는 장면을 생성한다.",
+      "ambiguous": false,
+      "source": "audiovisual-guided-adaptive-attention-blocks",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "visual-search": {
+      "name": "Visual Search",
+      "ko": "시각 탐색",
+      "aliases": [
+        "시각 검색"
+      ],
+      "definition": "시각 단서에 맞는 대상이나 관련 정보를 찾는 과정이다.",
+      "simple": "이미지에서 필요한 특징을 골라 검색한다.",
+      "importance": "보이는 단서와 외부 정보를 연결하는 데 필요하다.",
+      "example": "랜드마크 사진을 보고 해당 장소의 기록을 찾는다.",
+      "ambiguous": false,
+      "source": "visual-evidence-state-coverage",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "world-model": {
+      "name": "World Model",
+      "ko": "세계 모델",
+      "aliases": [
+        "world models",
+        "world-models",
+        "월드 모델"
+      ],
+      "definition": "환경의 상태와 변화 규칙을 표현해 관측이나 행동 결과를 예측하는 모델이다.",
+      "simple": "실제로 움직이기 전에 다음 장면을 예상한다.",
+      "importance": "여러 행동의 결과를 미리 비교할 수 있다.",
+      "example": "문을 열면 어떤 장면이 나타날지 예측한다.",
+      "ambiguous": false,
+      "source": "compatibility-gated-policy-model-retention",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "world-state": {
+      "name": "World State",
+      "ko": "세계 상태",
+      "aliases": [
+        "환경 상태"
+      ],
+      "definition": "특정 시점에 환경을 구성하는 개체와 속성의 집합이다.",
+      "simple": "화면에 보이지 않는 물체도 어디에 있는지 기록한다.",
+      "importance": "이후 장면에서 개체의 일관성을 지킬 수 있다.",
+      "example": "서랍 안에 넣은 물체의 위치를 유지한다.",
+      "ambiguous": false,
+      "source": "validation-gated-scene-event-memory",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "과학 문헌 검색": {
+      "name": "Scientific Literature Retrieval",
+      "ko": "과학 문헌 검색",
+      "aliases": [
+        "학술 검색"
+      ],
+      "definition": "연구 질문에 필요한 논문과 학술 자료를 찾는 작업이다.",
+      "simple": "짧은 질문과 긴 문서의 관련성을 비교한다.",
+      "importance": "표현이 달라도 질문에 답하는 연구를 찾아야 한다.",
+      "example": "질문에 검색 목적을 붙여 초록을 비교한다.",
+      "ambiguous": false,
+      "source": "asymmetric-retrieval-instructions",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "llm": {
+      "name": "Large Language Model",
+      "ko": "대규모 언어 모델",
+      "aliases": [
+        "LLM",
+        "LLMs",
+        "Large Language Models",
+        "거대 언어 모델"
+      ],
+      "definition": "대규모 자료와 많은 매개변수를 활용해 학습한 언어 모델이다.",
+      "simple": "문맥을 읽고 다양한 언어 과제를 처리한다.",
+      "importance": "생성한 응답을 어떤 기준으로 평가할지 정해야 한다.",
+      "example": "질문 하나에 대한 두 답을 생성해 사람의 선호를 묻는다.",
+      "ambiguous": false,
+      "source": "preferentist-value-alignment",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    }
+  },
+  "reviews": {
+    "3d": {
+      "target": "3d",
+      "action": "keep"
+    },
+    "3d-reconstruction": {
+      "target": "3d-reconstruction",
+      "action": "keep"
+    },
+    "MoE": {
+      "target": "mixture-of-experts",
+      "action": "merge"
+    },
+    "adaptation": {
+      "target": "adaptation",
+      "action": "keep"
+    },
+    "agent": {
+      "target": "agent",
+      "action": "keep"
+    },
+    "agent-workload": {
+      "target": "agent-workload",
+      "action": "keep"
+    },
+    "agents": {
+      "target": "agent",
+      "action": "merge"
+    },
+    "alignment": {
+      "target": "alignment",
+      "action": "keep"
+    },
+    "anthropology": {
+      "target": "anthropology",
+      "action": "keep"
+    },
+    "arc": {
+      "target": "arc",
+      "action": "keep"
+    },
+    "attention": {
+      "target": "attention",
+      "action": "keep"
+    },
+    "audio": {
+      "target": "audio",
+      "action": "keep"
+    },
+    "authorization": {
+      "target": "authorization",
+      "action": "keep"
+    },
+    "automation": {
+      "target": "automation",
+      "action": "keep"
+    },
+    "auxiliary-learning": {
+      "target": "auxiliary-learning",
+      "action": "keep"
+    },
+    "caching": {
+      "target": "caching",
+      "action": "keep"
+    },
+    "calibration": {
+      "target": "calibration",
+      "action": "keep"
+    },
+    "camera": {
+      "target": "camera",
+      "action": "keep"
+    },
+    "cinematography": {
+      "target": "cinematography",
+      "action": "keep"
+    },
+    "clustering": {
+      "target": "clustering",
+      "action": "keep"
+    },
+    "computer-use": {
+      "target": "computer-use",
+      "action": "keep"
+    },
+    "computer-vision": {
+      "target": "computer-vision",
+      "action": "keep"
+    },
+    "conditioning": {
+      "target": "conditioning",
+      "action": "keep"
+    },
+    "context": {
+      "target": "context",
+      "action": "keep"
+    },
+    "continual-learning": {
+      "target": "continual-learning",
+      "action": "keep"
+    },
+    "control": {
+      "target": "control",
+      "action": "keep"
+    },
+    "cpu-gpu": {
+      "target": "cpu-gpu",
+      "action": "keep"
+    },
+    "credit-assignment": {
+      "target": "credit-assignment",
+      "action": "keep"
+    },
+    "curriculum": {
+      "target": "curriculum",
+      "action": "keep"
+    },
+    "data": {
+      "target": "data",
+      "action": "keep"
+    },
+    "decision": {
+      "target": "decision",
+      "action": "keep"
+    },
+    "decision-model": {
+      "target": "decision-model",
+      "action": "keep"
+    },
+    "decode": {
+      "target": "decode",
+      "action": "keep"
+    },
+    "depth": {
+      "target": "depth",
+      "action": "keep"
+    },
+    "diffusion": {
+      "target": "diffusion",
+      "action": "keep"
+    },
+    "distillation": {
+      "target": "distillation",
+      "action": "keep"
+    },
+    "efficiency": {
+      "target": "efficiency",
+      "action": "keep"
+    },
+    "embeddings": {
+      "target": "embeddings",
+      "action": "keep"
+    },
+    "embodied": {
+      "target": "embodied",
+      "action": "keep"
+    },
+    "evaluation": {
+      "target": "evaluation",
+      "action": "keep"
+    },
+    "event-processing": {
+      "target": "event-processing",
+      "action": "keep"
+    },
+    "experimental-design": {
+      "target": "experimental-design",
+      "action": "keep"
+    },
+    "flow-matching": {
+      "target": "flow-matching",
+      "action": "keep"
+    },
+    "formal-verification": {
+      "target": "formal-verification",
+      "action": "keep"
+    },
+    "games": {
+      "target": "games",
+      "action": "keep"
+    },
+    "general-intelligence": {
+      "target": "general-intelligence",
+      "action": "keep"
+    },
+    "generalization": {
+      "target": "generalization",
+      "action": "keep"
+    },
+    "generation": {
+      "target": "generation",
+      "action": "keep"
+    },
+    "geometry": {
+      "target": "geometry",
+      "action": "keep"
+    },
+    "graphs": {
+      "target": "graphs",
+      "action": "keep"
+    },
+    "grounding": {
+      "target": "grounding",
+      "action": "keep"
+    },
+    "harness": {
+      "target": "harness",
+      "action": "keep"
+    },
+    "image": {
+      "target": "image",
+      "action": "keep"
+    },
+    "image-generation": {
+      "target": "image-generation",
+      "action": "keep"
+    },
+    "in-context-learning": {
+      "target": "in-context-learning",
+      "action": "keep"
+    },
+    "inference": {
+      "target": "inference",
+      "action": "keep"
+    },
+    "language-model": {
+      "target": "language-model",
+      "action": "keep"
+    },
+    "latency": {
+      "target": "latency",
+      "action": "keep"
+    },
+    "latent-reasoning": {
+      "target": "latent-reasoning",
+      "action": "keep"
+    },
+    "layout": {
+      "target": "layout",
+      "action": "keep"
+    },
+    "linear-attention": {
+      "target": "linear-attention",
+      "action": "keep"
+    },
+    "long-horizon": {
+      "target": "long-horizon",
+      "action": "keep"
+    },
+    "lora": {
+      "target": "lora",
+      "action": "keep"
+    },
+    "matting": {
+      "target": "matting",
+      "action": "keep"
+    },
+    "memory": {
+      "target": "memory",
+      "action": "keep"
+    },
+    "mixture-of-experts": {
+      "target": "mixture-of-experts",
+      "action": "keep"
+    },
+    "moe": {
+      "target": "mixture-of-experts",
+      "action": "merge"
+    },
+    "multimodal": {
+      "target": "multimodal",
+      "action": "keep"
+    },
+    "music": {
+      "target": "music",
+      "action": "keep"
+    },
+    "navigation": {
+      "target": "navigation",
+      "action": "keep"
+    },
+    "news": {
+      "target": "image-editing",
+      "action": "reclassify"
+    },
+    "ocr": {
+      "target": "ocr",
+      "action": "keep"
+    },
+    "operator": {
+      "target": "operator",
+      "action": "keep"
+    },
+    "optimization": {
+      "target": "optimization",
+      "action": "keep"
+    },
+    "orchestration": {
+      "target": "orchestration",
+      "action": "keep"
+    },
+    "parallel": {
+      "target": "parallel",
+      "action": "keep"
+    },
+    "parsing": {
+      "target": "parsing",
+      "action": "keep"
+    },
+    "permissions": {
+      "target": "permissions",
+      "action": "keep"
+    },
+    "planning": {
+      "target": "planning",
+      "action": "keep"
+    },
+    "portfolio": {
+      "target": "portfolio",
+      "action": "keep"
+    },
+    "pose": {
+      "target": "pose",
+      "action": "keep"
+    },
+    "prediction": {
+      "target": "prediction",
+      "action": "keep"
+    },
+    "preferences": {
+      "target": "preferences",
+      "action": "keep"
+    },
+    "prefill": {
+      "target": "prefill",
+      "action": "keep"
+    },
+    "previsualization": {
+      "target": "previsualization",
+      "action": "keep"
+    },
+    "quantization": {
+      "target": "quantization",
+      "action": "keep"
+    },
+    "real-time": {
+      "target": "real-time",
+      "action": "keep"
+    },
+    "reasoning": {
+      "target": "reasoning",
+      "action": "keep"
+    },
+    "recurrence": {
+      "target": "recurrence",
+      "action": "keep"
+    },
+    "recurrent-model": {
+      "target": "recurrent-model",
+      "action": "keep"
+    },
+    "registration": {
+      "target": "registration",
+      "action": "keep"
+    },
+    "reinforcement-learning": {
+      "target": "reinforcement-learning",
+      "action": "keep"
+    },
+    "rendering": {
+      "target": "rendering",
+      "action": "keep"
+    },
+    "replay": {
+      "target": "replay",
+      "action": "keep"
+    },
+    "representation": {
+      "target": "representation",
+      "action": "keep"
+    },
+    "research": {
+      "target": "research",
+      "action": "keep"
+    },
+    "rgb-d": {
+      "target": "rgb-d",
+      "action": "keep"
+    },
+    "robotics": {
+      "target": "robotics",
+      "action": "keep"
+    },
+    "routing": {
+      "target": "routing",
+      "action": "keep"
+    },
+    "runtime": {
+      "target": "runtime",
+      "action": "keep"
+    },
+    "sat": {
+      "target": "sat",
+      "action": "keep"
+    },
+    "scaling": {
+      "target": "scaling",
+      "action": "keep"
+    },
+    "scheduling": {
+      "target": "scheduling",
+      "action": "keep"
+    },
+    "scientific-agent": {
+      "target": "scientific-agent",
+      "action": "keep"
+    },
+    "search": {
+      "target": "search",
+      "action": "keep"
+    },
+    "segmentation": {
+      "target": "segmentation",
+      "action": "keep"
+    },
+    "self-correction": {
+      "target": "self-correction",
+      "action": "keep"
+    },
+    "self-improvement": {
+      "target": "self-improvement",
+      "action": "keep"
+    },
+    "serving": {
+      "target": "serving",
+      "action": "keep"
+    },
+    "simulation": {
+      "target": "simulation",
+      "action": "keep"
+    },
+    "sparse-attention": {
+      "target": "sparse-attention",
+      "action": "keep"
+    },
+    "speculative-decoding": {
+      "target": "speculative-decoding",
+      "action": "keep"
+    },
+    "stability": {
+      "target": "stability",
+      "action": "keep"
+    },
+    "state": {
+      "target": "state",
+      "action": "keep"
+    },
+    "state-cache": {
+      "target": "state-cache",
+      "action": "keep"
+    },
+    "storage": {
+      "target": "storage",
+      "action": "keep"
+    },
+    "streaming": {
+      "target": "streaming",
+      "action": "keep"
+    },
+    "structured-output": {
+      "target": "structured-output",
+      "action": "keep"
+    },
+    "synthetic-data": {
+      "target": "synthetic-data",
+      "action": "keep"
+    },
+    "text-generation": {
+      "target": "text-generation",
+      "action": "keep"
+    },
+    "touch": {
+      "target": "touch",
+      "action": "keep"
+    },
+    "tracking": {
+      "target": "tracking",
+      "action": "keep"
+    },
+    "training": {
+      "target": "training",
+      "action": "keep"
+    },
+    "uncertainty": {
+      "target": "uncertainty",
+      "action": "keep"
+    },
+    "utility": {
+      "target": "utility",
+      "action": "keep"
+    },
+    "validation": {
+      "target": "validation",
+      "action": "keep"
+    },
+    "values": {
+      "target": "values",
+      "action": "keep"
+    },
+    "verification": {
+      "target": "verification",
+      "action": "keep"
+    },
+    "video": {
+      "target": "video",
+      "action": "keep"
+    },
+    "vision": {
+      "target": "computer-vision",
+      "action": "merge"
+    },
+    "visual-search": {
+      "target": "visual-search",
+      "action": "keep"
+    },
+    "world-model": {
+      "target": "world-model",
+      "action": "keep"
+    },
+    "world-models": {
+      "target": "world-model",
+      "action": "merge"
+    },
+    "world-state": {
+      "target": "world-state",
+      "action": "keep"
+    },
+    "과학 문헌 검색": {
+      "target": "과학 문헌 검색",
+      "action": "keep"
+    },
+    "임베딩": {
+      "target": "embeddings",
+      "action": "merge"
+    }
+  },
+  "links": [
+    {
+      "concept": "asymmetric-retrieval-instructions",
+      "tag": "과학 문헌 검색",
+      "topic": "과학 문헌 검색",
+      "reason": "질문에 검색 목적을 덧붙여 관련 문헌을 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "asymmetric-retrieval-instructions",
+      "tag": "임베딩",
+      "topic": "embeddings",
+      "reason": "질문과 문서를 서로 다른 지시 조건에서 벡터로 옮긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "audiovisual-guided-adaptive-attention-blocks",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "소리와 화면의 결합을 블록 설계에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "audiovisual-guided-adaptive-attention-blocks",
+      "tag": "sparse-attention",
+      "topic": "sparse-attention",
+      "reason": "영상 내 필요한 영역만 서로 참조하도록 블록을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "audiovisual-guided-adaptive-attention-blocks",
+      "tag": "video",
+      "topic": "video",
+      "reason": "프레임 특징의 방향별 변화가 블록의 모양을 결정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "audited-observation-action-pairs",
+      "tag": null,
+      "topic": "verification",
+      "reason": "생성 영상이 명령 및 원본 기록과 맞는지 대조한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "cpu-gpu",
+      "topic": "cpu-gpu",
+      "reason": "전문가 계산을 두 장치에 나눠 맡긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "decode",
+      "topic": "decode",
+      "reason": "토큰 생성 중 캐시에 없는 전문가를 처리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "bandwidth-adaptive-execution",
+      "tag": "scheduling",
+      "topic": "scheduling",
+      "reason": "서로 다른 장치가 동시에 끝나도록 분량을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "block-causal-video-streaming",
+      "tag": null,
+      "topic": "streaming",
+      "reason": "미래 묶음을 보지 않고 영상을 순서대로 처리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "boundary-preserving-multi-view-depth-consistency",
+      "tag": "depth",
+      "topic": "depth",
+      "reason": "여러 시점의 거리 추정치를 서로 맞춘다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "boundary-preserving-multi-view-depth-consistency",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "같은 표면을 보는 시점 사이의 공간 제약을 이용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "boundary-preserving-multi-view-depth-consistency",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "영상의 물체 경계를 유지하며 장면 구조를 알아낸다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "budget-conditioned-ema-clustering",
+      "tag": "clustering",
+      "topic": "clustering",
+      "reason": "표본 묶음의 중심을 이동 평균으로 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "budget-conditioned-ema-clustering",
+      "tag": "optimization",
+      "topic": "optimization",
+      "reason": "예산에 맞게 배치 크기와 갱신 속도를 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "budget-matched-non-revisit-moe-control",
+      "tag": "experimental-design",
+      "topic": "experimental-design",
+      "reason": "비용을 맞춘 대조군으로 가중치 공유 효과를 분리한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "budget-matched-non-revisit-moe-control",
+      "tag": "language-model",
+      "topic": "language-model",
+      "reason": "언어 모델의 층 반복이 손실에 미치는 영향을 비교한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "budget-matched-non-revisit-moe-control",
+      "tag": "moe",
+      "topic": "mixture-of-experts",
+      "reason": "전문가 수를 조정해 독립 층과 반복 층의 예산을 맞춘다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "camera-routed-low-rank-geometric-adaptation",
+      "tag": "3d-reconstruction",
+      "topic": "3d-reconstruction",
+      "reason": "다양한 시점의 영상에서 입체 구조를 구할 때 투영 차이를 보정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "camera-routed-low-rank-geometric-adaptation",
+      "tag": "camera",
+      "topic": "camera",
+      "reason": "투영 유형에 따라 적용할 보정 경로가 달라진다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "camera-routed-low-rank-geometric-adaptation",
+      "tag": "lora",
+      "topic": "lora",
+      "reason": "기존 가중치에 작은 저랭크 보정만 선택해 더한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "capability-knock-out-testing",
+      "tag": null,
+      "topic": "evaluation",
+      "reason": "기능을 껐을 때 점수가 달라지는지로 검사의 민감도를 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "card-set-geometry-and-rig-generation",
+      "tag": "3d",
+      "topic": "3d",
+      "reason": "카드의 입체 형태에 맞춰 관절을 배치한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "card-set-geometry-and-rig-generation",
+      "tag": "generation",
+      "topic": "generation",
+      "reason": "카드와 관절 구조를 차례로 만들어 낸다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "ceiling-guided-exact-verification-optimization",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "실행 주체가 측정한 병목에 따라 다음 개선 후보를 고른다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "ceiling-guided-exact-verification-optimization",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "토큰 생성 엔진의 실행 비용을 줄일 여지를 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "ceiling-guided-exact-verification-optimization",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "출력 조건과 실제 개선을 확인한 변경만 수락한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "chunk-controlled-block-causal-audio-encoding",
+      "tag": "attention",
+      "topic": "attention",
+      "reason": "시간 묶음 안에서 서로 참조할 수 있는 범위를 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "chunk-controlled-block-causal-audio-encoding",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "음성 프레임에서 특징을 추출한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "chunk-controlled-block-causal-audio-encoding",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "묶음 단위로 소리가 도착하는 동안 변환한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "claim-scoped-asymmetric-verification",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "별도 실행 주체에 주장 한 건을 맡겨 독립적으로 판단하게 한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "claim-scoped-asymmetric-verification",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "핵심 주장을 근거와 대조해 오류를 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "codeaudio",
+      "tag": null,
+      "topic": "audio",
+      "reason": "겹치는 시간 구간의 주파수 계수로 소리를 표현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "compatibility-gated-policy-model-retention",
+      "tag": "self-improvement",
+      "topic": "self-improvement",
+      "reason": "정책과 예측기를 갱신하며 다음 버전을 고른다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "compatibility-gated-policy-model-retention",
+      "tag": "validation",
+      "topic": "validation",
+      "reason": "개별 성적 외에 둘을 함께 쓸 때의 적합성을 시험한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "compatibility-gated-policy-model-retention",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "환경을 예측하는 모델이 새 정책에 맞는지 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "confidence-calibration",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "예측 확률을 실제 정답 빈도와 비교해 품질을 잰다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "confidence-calibration",
+      "tag": "uncertainty",
+      "topic": "uncertainty",
+      "reason": "높은 확신이 정당한지 관측 빈도로 판단한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "실행 이력으로 다음 작업의 지침과 역할을 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "이전 궤적에서 얻은 단서를 다음 실행에 보존한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-harness",
+      "tag": "self-improvement",
+      "topic": "self-improvement",
+      "reason": "성공과 실패의 증거로 하네스를 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "adaptation",
+      "topic": "adaptation",
+      "reason": "새로 관찰한 시각 환경에 따라 모델을 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "computer-vision",
+      "topic": "computer-vision",
+      "reason": "장면에서 정보를 읽는 능력을 장기간 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "continual-visual-learning",
+      "tag": "continual-learning",
+      "topic": "continual-learning",
+      "reason": "순차적인 시각 경험을 학습에 누적한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contract-aware-harness-composition",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "모델과 실행 정책을 한 단위로 묶어 역할을 맡긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contract-aware-harness-composition",
+      "tag": "orchestration",
+      "topic": "orchestration",
+      "reason": "여러 실행 단위의 자원과 인계 조건을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contract-aware-harness-composition",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "각 호출 결과가 계약을 충족하는지 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contrastive-harness-improvement",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "작업을 수행한 주체의 행동 차이를 분석한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contrastive-harness-improvement",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "기준 실행과 후보 실행을 같은 과제에서 비교한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "contrastive-harness-improvement",
+      "tag": "harness",
+      "topic": "harness",
+      "reason": "실행 절차의 변경을 선별해 조합한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "curriculum-aligned-multimodal-embedding-space",
+      "tag": "embeddings",
+      "topic": "embeddings",
+      "reason": "서로 비슷한 자료가 가깝도록 벡터 공간을 조정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "curriculum-aligned-multimodal-embedding-space",
+      "tag": "multimodal",
+      "topic": "multimodal",
+      "reason": "언어 준비 단계와 여러 양식의 증류를 이어 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "decision-time-evidence-dependency-evaluation",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "판단을 내린 주체가 그 시점에 이용할 수 있던 자료만 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "decision-time-evidence-dependency-evaluation",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "사실에서 결론까지 의존 관계가 타당한지 채점한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "arc",
+      "topic": "arc",
+      "reason": "격자 변환 시연에서 일관된 풀이 규칙을 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "in-context-learning",
+      "topic": "in-context-learning",
+      "reason": "현재 과제의 예시에서 행동 규칙을 구성한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "demonstration-conditioned-operator-schema",
+      "tag": "operator",
+      "topic": "operator",
+      "reason": "교집합 등 재사용 가능한 시각 연산을 조합한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "device-local-scoped-authorization",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "여러 기기에 걸친 자동 실행의 범위를 장치마다 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "device-local-scoped-authorization",
+      "tag": "permissions",
+      "topic": "permissions",
+      "reason": "현지 정책으로 각 기기에서 가능한 동작을 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "discovery-tree-replay-policy-optimization",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "다음에 어떤 후보를 시도할지 행동 정책을 비교한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "discovery-tree-replay-policy-optimization",
+      "tag": "replay",
+      "topic": "replay",
+      "reason": "이미 계산한 생성·평가 결과를 다시 사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "discovery-tree-replay-policy-optimization",
+      "tag": "search",
+      "topic": "search",
+      "reason": "트리의 방문 순서에 따라 후보를 찾는 비용이 달라진다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "dual-channel-navigation-pointing",
+      "tag": "grounding",
+      "topic": "grounding",
+      "reason": "이동 지시를 관측 이미지의 두 종류의 지점에 대응시킨다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "dual-channel-navigation-pointing",
+      "tag": "navigation",
+      "topic": "navigation",
+      "reason": "목표 지점과 통행 가능 지점을 나누어 이동을 유도한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "dual-channel-navigation-pointing",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "로봇이 볼 수 있는 공간을 이동 행동으로 연결한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "engine-conditioned-neural-rendering",
+      "tag": null,
+      "topic": "rendering",
+      "reason": "엔진의 장면 상태에서 화면의 세부를 합성한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "event-guided-local-future-credit",
+      "tag": null,
+      "topic": "credit-assignment",
+      "reason": "뒤에 나타난 결과를 사건 직전의 선택에 돌려준다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-grounded-autonomous-research",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "스스로 실험을 수행하는 주체에 승인 절차를 둔다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-grounded-autonomous-research",
+      "tag": "research",
+      "topic": "research",
+      "reason": "관찰 파일을 연구 결론과 연결해 추적할 수 있게 한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-grounded-autonomous-research",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "독립 판정이 뒷받침한 결론만 받아들인다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-timed-caption-memory",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "사건 기록을 저장해 이후 질문에 다시 쓴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-timed-caption-memory",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "계속 들어오는 관측에서 필요한 사실만 남긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "evidence-timed-caption-memory",
+      "tag": "video",
+      "topic": "video",
+      "reason": "프레임 속 사실을 관측 시점과 연결한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "exact-replay-history-learning",
+      "tag": "training",
+      "topic": "training",
+      "reason": "미래 손실을 과거 이력 인코더까지 전달해 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "exact-replay-history-learning",
+      "tag": "video",
+      "topic": "video",
+      "reason": "생성한 프레임 이력을 같은 방식으로 다시 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "exact-replay-history-learning",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "과거 장면을 다음 환경 예측에 사용하는 방식을 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "executable-visual-programs",
+      "tag": null,
+      "topic": "rendering",
+      "reason": "그리기 명령을 순서대로 실행해 시각 결과를 복원한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "executable-world-state",
+      "tag": "simulation",
+      "topic": "simulation",
+      "reason": "엔진이 규칙을 실행해 개체의 변화를 재현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "executable-world-state",
+      "tag": "state",
+      "topic": "state",
+      "reason": "화면에 보이지 않는 속성까지 계속 보존한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "executable-world-state",
+      "tag": "world-models",
+      "topic": "world-model",
+      "reason": "장면의 변화 규칙을 실행 가능한 형태로 표현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "experience-gated-cost-control",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "과거 작업의 성과를 다음 실행의 자원 결정에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "experience-gated-cost-control",
+      "tag": "efficiency",
+      "topic": "efficiency",
+      "reason": "실제로 확인한 절감 경험만 비용 정책에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "fixed-parameter-rollout-gradient-accumulation",
+      "tag": "distillation",
+      "topic": "distillation",
+      "reason": "교사 신호를 여러 생성 위치에서 모아 한 번 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "fixed-parameter-rollout-gradient-accumulation",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "순서대로 이어지는 생성 구간을 한 궤적으로 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "fixed-parameter-rollout-gradient-accumulation",
+      "tag": "video",
+      "topic": "video",
+      "reason": "연속 장면을 생성할 때 중간 위치도 감독한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "fresh-validation-harness-admission",
+      "tag": "harness",
+      "topic": "harness",
+      "reason": "실행 구조 변경을 고정하고 채택 여부를 판단한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "fresh-validation-harness-admission",
+      "tag": "validation",
+      "topic": "validation",
+      "reason": "후보 탐색에 쓰지 않은 새 과제에서 성능을 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "frozen-behavioral-specification",
+      "tag": null,
+      "topic": "verification",
+      "reason": "구현을 바꾸기 전 정한 입출력 기준으로 변경 결과를 검사한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "gap-conditioned-future-chunk-supervision",
+      "tag": "auxiliary-learning",
+      "topic": "auxiliary-learning",
+      "reason": "먼 시점의 예측을 추가 과제로 사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "gap-conditioned-future-chunk-supervision",
+      "tag": "video",
+      "topic": "video",
+      "reason": "중간 프레임이 없어도 장면의 변화를 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "geometry-normalized-tactile-latent-prediction",
+      "tag": "representation",
+      "topic": "representation",
+      "reason": "서로 다른 센서의 값을 공통 잠재 좌표로 옮긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "geometry-normalized-tactile-latent-prediction",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "로봇 손끝마다 다른 측정 기준을 정규화한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "geometry-normalized-tactile-latent-prediction",
+      "tag": "touch",
+      "topic": "touch",
+      "reason": "가려진 접촉 신호를 주변 측정으로 예측한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "hybrid-context-working-memory-continuation",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "작업 주체가 중단한 계산을 내부 상태에서 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "hybrid-context-working-memory-continuation",
+      "tag": "latent-reasoning",
+      "topic": "latent-reasoning",
+      "reason": "중간 추론 벡터를 텍스트로 복원하지 않고 사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "instance-token-pixel-grounding",
+      "tag": "grounding",
+      "topic": "grounding",
+      "reason": "생성한 위치와 객체 토큰을 영상 특징에 대응시킨다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "instance-token-pixel-grounding",
+      "tag": "segmentation",
+      "topic": "segmentation",
+      "reason": "개체마다 해당하는 픽셀을 분리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "instance-token-pixel-grounding",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "공유 시각 특징에서 개별 대상을 식별한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "intent-to-layout-specification",
+      "tag": "image",
+      "topic": "image",
+      "reason": "그림에 포함할 요소를 먼저 명시한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "intent-to-layout-specification",
+      "tag": "layout",
+      "topic": "layout",
+      "reason": "요소 사이의 위치 관계를 생성 조건으로 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "intent-to-layout-specification",
+      "tag": "planning",
+      "topic": "planning",
+      "reason": "사용자 요구를 그리기 전의 실행 명세로 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "interface-bounded-component-distillation",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "음성 본체와 파형 복원기 사이의 전달 표현을 제한한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "interface-bounded-component-distillation",
+      "tag": "distillation",
+      "topic": "distillation",
+      "reason": "작은 부품이 대응하는 교사 부품의 동작을 배운다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "interface-bounded-component-distillation",
+      "tag": "efficiency",
+      "topic": "efficiency",
+      "reason": "모듈을 줄인 뒤 전체 지연을 다시 측정한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "interface-to-world-transfer-phases",
+      "tag": "embodied",
+      "topic": "embodied",
+      "reason": "환경에서 직접 조작하며 공통 행동을 익힌다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "interface-to-world-transfer-phases",
+      "tag": "generalization",
+      "topic": "generalization",
+      "reason": "한 게임의 조작 경험이 다른 환경으로 옮겨 가는지 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "interface-to-world-transfer-phases",
+      "tag": "scaling",
+      "topic": "scaling",
+      "reason": "경험이 늘면서 공통 조작과 개별 성능이 어떻게 달라지는지 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "intrinsic-feature-moment-regularization",
+      "tag": "distillation",
+      "topic": "distillation",
+      "reason": "평균 가중치 사본의 특징 통계를 학습 신호로 전달한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "intrinsic-feature-moment-regularization",
+      "tag": "generation",
+      "topic": "generation",
+      "reason": "생성 자료의 특징 분포를 참조 자료와 맞춘다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "joint-flow-portfolio-policies",
+      "tag": "flow-matching",
+      "topic": "flow-matching",
+      "reason": "조건부 흐름을 따라 전체 비중 벡터를 생성한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "joint-flow-portfolio-policies",
+      "tag": "portfolio",
+      "topic": "portfolio",
+      "reason": "여러 자산의 목표 비중을 한꺼번에 선택한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "joint-flow-portfolio-policies",
+      "tag": "reinforcement-learning",
+      "topic": "reinforcement-learning",
+      "reason": "계좌 단위의 보상으로 배분 정책을 평가한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "layer-local-online-quantization-transforms",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "실행 단계의 선형층마다 변환을 독립적으로 적용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "layer-local-online-quantization-transforms",
+      "tag": "quantization",
+      "topic": "quantization",
+      "reason": "정밀도를 낮추기 전 각 층 안에서 입력과 가중치를 변환한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "local-successor-and-global-precedence-document-ordering",
+      "tag": "graphs",
+      "topic": "graphs",
+      "reason": "문서 요소 사이의 선후 관계를 간선으로 표현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "local-successor-and-global-precedence-document-ordering",
+      "tag": "layout",
+      "topic": "layout",
+      "reason": "멀리 배치된 요소의 읽기 순서를 구분한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "local-successor-and-global-precedence-document-ordering",
+      "tag": "ocr",
+      "topic": "ocr",
+      "reason": "인식한 글자를 문서의 원래 순서로 복원한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mandate-scoped-event-driven-work",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "외부 요청을 받아 실행할 작업의 범위를 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mandate-scoped-event-driven-work",
+      "tag": "authorization",
+      "topic": "authorization",
+      "reason": "수락된 작업에 허용된 동작을 명시한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mandate-scoped-event-driven-work",
+      "tag": "event-processing",
+      "topic": "event-processing",
+      "reason": "외부 사건의 관찰과 실제 작업 수락을 분리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "memory-linked-real-time-policy-optimization",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "행동 주체가 환경의 시간 진행에 맞춰 정책을 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "memory-linked-real-time-policy-optimization",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "이전 구간의 상호작용 요약을 다음 구간으로 넘긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "memory-linked-real-time-policy-optimization",
+      "tag": "reinforcement-learning",
+      "topic": "reinforcement-learning",
+      "reason": "연속 상호작용의 결과로 행동 정책을 최적화한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "metered-task-adaptive-harness-control",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "모델이 스스로 명령과 대기 시간을 정한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "metered-task-adaptive-harness-control",
+      "tag": "harness",
+      "topic": "harness",
+      "reason": "호스트가 실행 경계를 유지하며 비용을 알려 준다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "metered-task-adaptive-harness-control",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "작업 문맥에서 보존할 결과를 모델이 직접 정한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "metric-grounded-visual-feature-lifting",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "영상의 특징을 실제 거리의 공간 좌표와 대응시킨다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "metric-grounded-visual-feature-lifting",
+      "tag": "pose",
+      "topic": "pose",
+      "reason": "위치와 방향 추정에 외관과 거리 단서를 함께 쓴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "metric-grounded-visual-feature-lifting",
+      "tag": "rgb-d",
+      "topic": "rgb-d",
+      "reason": "색상 영상의 특징을 깊이 측정 지점에 연결한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "토큰을 처리하는 동안 선택된 가중치만 실행한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "mixture-of-experts",
+      "topic": "mixture-of-experts",
+      "reason": "입력별로 소수의 전문가를 골라 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "mixture-of-experts-serving",
+      "tag": "serving",
+      "topic": "serving",
+      "reason": "요청을 처리하며 전문가의 배치와 이동을 관리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "modality-routed-audiovisual-alignment",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "생성된 음성의 품질을 별도 신호로 평가한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "modality-routed-audiovisual-alignment",
+      "tag": "reinforcement-learning",
+      "topic": "reinforcement-learning",
+      "reason": "개별 보상과 동기화 보상을 나눠 모델을 갱신한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "modality-routed-audiovisual-alignment",
+      "tag": "video",
+      "topic": "video",
+      "reason": "화면 품질과 소리의 시간 일치를 함께 최적화한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "model-editable-live-context",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "작업을 수행하는 모델이 다음 호출의 입력을 관리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "model-editable-live-context",
+      "tag": "context",
+      "topic": "context",
+      "reason": "입력에 기록을 추가하는 대신 기존 내용을 편집한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "model-editable-live-context",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "앞선 실행에서 기억할 내용을 골라 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "multiscale-residual-text-generation",
+      "tag": "parallel",
+      "topic": "parallel",
+      "reason": "같은 계층의 여러 위치를 동시에 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "multiscale-residual-text-generation",
+      "tag": "quantization",
+      "topic": "quantization",
+      "reason": "텍스트 표현의 잔차를 단계별 코드로 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "multiscale-residual-text-generation",
+      "tag": "text-generation",
+      "topic": "text-generation",
+      "reason": "누적 복원 결과에서 다음 문자열 코드를 생성한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "orthogonal-predictive-factorization",
+      "tag": "prediction",
+      "topic": "prediction",
+      "reason": "미래 예측 목표를 중복이 적은 성분으로 나눈다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "orthogonal-predictive-factorization",
+      "tag": "representation",
+      "topic": "representation",
+      "reason": "잠재 특징들이 서로 다른 정보를 담도록 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "orthogonal-predictive-factorization",
+      "tag": "world-models",
+      "topic": "world-model",
+      "reason": "환경 변화 예측에 쓰는 내부 좌표를 분리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "outcome-and-process-joint-evaluation",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "과제를 실행한 주체의 행동 경로까지 관찰한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "outcome-and-process-joint-evaluation",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "최종 성공과 과정의 적절성을 별도 채점한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "outcome-and-process-joint-evaluation",
+      "tag": "reinforcement-learning",
+      "topic": "reinforcement-learning",
+      "reason": "결과만 보상할 때 잘못된 행동도 강화될 수 있어 과정을 살핀다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "outcome-linked-agent-experience",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "행동을 수행한 주체와 외부 결과를 함께 기록한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "outcome-linked-agent-experience",
+      "tag": "training",
+      "topic": "training",
+      "reason": "결과가 확인된 이력을 후속 학습에 활용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "outcome-linked-agent-experience",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "작업 성공을 외부 신호로 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "output-schema-constraints",
+      "tag": "automation",
+      "topic": "automation",
+      "reason": "프로그램이 응답을 바로 처리할 수 있게 필드를 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "output-schema-constraints",
+      "tag": "structured-output",
+      "topic": "structured-output",
+      "reason": "필수 값과 자료형을 미리 지정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "작업 주체가 재시작 뒤에도 실행을 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "long-horizon",
+      "topic": "long-horizon",
+      "reason": "긴 과제에서 문맥 압축 후에도 필요한 정보를 유지한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "persistent-agent-harness",
+      "tag": "runtime",
+      "topic": "runtime",
+      "reason": "중단과 복구를 관리하는 기반이 상태를 보존한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "physically-grounded-semantic-action-interface",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "모델이 실행할 수 있는 작은 행동을 선택한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "physically-grounded-semantic-action-interface",
+      "tag": "control",
+      "topic": "control",
+      "reason": "추상 행동을 실제 장치의 명령으로 변환한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "physically-grounded-semantic-action-interface",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "기종별 해석기가 같은 행동을 서로 다른 움직임으로 구현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "physics-typed-part-programs",
+      "tag": null,
+      "topic": "simulation",
+      "reason": "부품별 물리 유형과 결합 규칙을 실행해 움직임을 재현한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "pixel-difference-masked-rendering",
+      "tag": null,
+      "topic": "rendering",
+      "reason": "색 차이가 큰 영역만 다시 그린다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "policy-aware-confidence-calibration",
+      "tag": "calibration",
+      "topic": "calibration",
+      "reason": "후보를 선택한 뒤의 신뢰도를 관측 결과와 맞춘다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "policy-aware-confidence-calibration",
+      "tag": "decision",
+      "topic": "decision",
+      "reason": "어떤 답을 채택했는지가 보정 대상의 분포를 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "policy-aware-confidence-calibration",
+      "tag": "routing",
+      "topic": "routing",
+      "reason": "요청을 보낸 경로에 따라 최종 확률을 조정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "prediction-as-routing-prefetch",
+      "tag": "MoE",
+      "topic": "mixture-of-experts",
+      "reason": "다음에 실행할 전문가 집합을 예측으로 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "prediction-as-routing-prefetch",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "추론 도중 필요한 가중치를 미리 읽어 둔다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "prediction-as-routing-prefetch",
+      "tag": "storage",
+      "topic": "storage",
+      "reason": "전문가를 읽어 오는 지연을 줄이기 위해 예측 결과를 사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "alignment",
+      "topic": "alignment",
+      "reason": "사람이 선호하는 결과를 늘리는 일을 AI가 인간 가치에 맞춰지는 과정으로 해석한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "preferences",
+      "topic": "preferences",
+      "reason": "행동이나 두 응답 사이의 선택에서 드러난 선호를 수집해 순위 또는 보상 신호로 쓴다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": "utility",
+      "topic": "utility",
+      "reason": "이 관점은 선호의 만족을 효용으로 표현해 최적화한다. 그 수치가 인간 가치 전체를 대표한다는 가정은 별도로 검토해야 한다.",
+      "field": "formula_or_procedure_ko"
+    },
+    {
+      "concept": "progressive-musical-commitment",
+      "tag": "generation",
+      "topic": "generation",
+      "reason": "곡의 의도에서 악보와 소리를 순서대로 만들어 낸다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "progressive-musical-commitment",
+      "tag": "music",
+      "topic": "music",
+      "reason": "작곡 중 사람이 선율과 악보에 개입할 수 있게 한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "projected-end-effector-conditioning",
+      "tag": null,
+      "topic": "conditioning",
+      "reason": "목표 도구의 위치를 영상 좌표로 옮겨 생성 위치를 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "prompt-conditioned-native-image-self-correction",
+      "tag": "image-generation",
+      "topic": "image-generation",
+      "reason": "첫 이미지 출력을 다음 생성의 입력으로 쓴다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "prompt-conditioned-native-image-self-correction",
+      "tag": "news",
+      "topic": "image-editing",
+      "reason": "기술 발표를 소개하는 맥락에서 실제 다룬 작업은 기존 그림의 수정이다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "prompt-conditioned-native-image-self-correction",
+      "tag": "self-correction",
+      "topic": "self-correction",
+      "reason": "모델이 원래 지시와 결과를 다시 비교해 고친다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "provenance-bounded-hypothesis-credit",
+      "tag": "credit-assignment",
+      "topic": "credit-assignment",
+      "reason": "실제 가설에 기여한 단계와 응답 토큰에만 점수를 준다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "provenance-bounded-hypothesis-credit",
+      "tag": "scientific-agent",
+      "topic": "scientific-agent",
+      "reason": "과학적 가설을 탐색한 이력을 학습에 활용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "provider-independent-geometric-trajectory-repair",
+      "tag": "3d",
+      "topic": "3d",
+      "reason": "영상 추적 결과를 공간 좌표의 궤적으로 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "provider-independent-geometric-trajectory-repair",
+      "tag": "tracking",
+      "topic": "tracking",
+      "reason": "시간에 따라 이어진 위치의 결측과 이상을 고친다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "question-isolated-shared-state-scoring",
+      "tag": "caching",
+      "topic": "caching",
+      "reason": "공통 상태를 한 번만 계산해 여러 질문에서 쓴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "question-isolated-shared-state-scoring",
+      "tag": "decision-model",
+      "topic": "decision-model",
+      "reason": "후보 판단의 점수가 서로 다른 질문에 영향받지 않도록 분리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "raw-pixel-multimodal-interface",
+      "tag": "generation",
+      "topic": "generation",
+      "reason": "패치와 튜블릿을 생성 모델의 직접 입력으로 사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "raw-pixel-multimodal-interface",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "픽셀의 시공간 배열을 모델이 처리할 특징으로 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
+      "tag": "games",
+      "topic": "games",
+      "reason": "게임에서 반복 이동과 중요한 전략 판단을 구별한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "중요한 추론 장면의 상태를 더 오래 보관한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
+      "tag": "real-time",
+      "topic": "real-time",
+      "reason": "진행 중인 환경에서 이력 처리 시간을 줄인다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "recoverable-observation-projection",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "도구를 호출한 주체가 필요할 때 원래 결과를 다시 조회한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recoverable-observation-projection",
+      "tag": "context",
+      "topic": "context",
+      "reason": "다음 요청에는 긴 출력의 일부만 넣는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recoverable-observation-projection",
+      "tag": "efficiency",
+      "topic": "efficiency",
+      "reason": "반복해서 전송하는 입력량을 줄인다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "in-context-learning",
+      "topic": "in-context-learning",
+      "reason": "예시로 주어진 규칙을 내부 작업 공간에서 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "reasoning",
+      "topic": "reasoning",
+      "reason": "중간 판단을 반복 갱신해 결론을 구한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": "recurrent-model",
+      "topic": "recurrent-model",
+      "reason": "숨은 상태에 같은 갱신 규칙을 반복 적용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "regularized-harness-evolution",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "작업을 푸는 주체의 실행 규칙을 바꾼다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "regularized-harness-evolution",
+      "tag": "generalization",
+      "topic": "generalization",
+      "reason": "개발 과제에서만 유리한 수정을 경계한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "regularized-harness-evolution",
+      "tag": "optimization",
+      "topic": "optimization",
+      "reason": "점수와 비용을 함께 고려해 수정 후보를 고른다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "residual-audited-target-token-allocation",
+      "tag": "data",
+      "topic": "data",
+      "reason": "오류와 자료 지원량에 맞춰 표본의 몫을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "residual-audited-target-token-allocation",
+      "tag": "parsing",
+      "topic": "parsing",
+      "reason": "문서 구조를 해석할 때 남은 오류를 기준으로 삼는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "residual-audited-target-token-allocation",
+      "tag": "training",
+      "topic": "training",
+      "reason": "오차가 남은 출력 토큰에 학습량을 배분한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "agent-workload",
+      "topic": "agent-workload",
+      "reason": "도구 호출로 자주 편집되는 입력의 재처리 비용을 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "prefill",
+      "topic": "prefill",
+      "reason": "생성 전의 입력 계산을 보존된 경계부터 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": "state-cache",
+      "topic": "state-cache",
+      "reason": "문맥의 의미 경계에서 저장한 순환 상태를 복원한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "sensitivity-allocated-memory-gating",
+      "tag": "linear-attention",
+      "topic": "linear-attention",
+      "reason": "누적 상태로 과거 입력을 읽는 경로의 용량을 조절한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "sensitivity-allocated-memory-gating",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "이전 정보를 지우거나 쓰는 경로마다 다른 크기를 배정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "separated-alpha-level-and-boundary-calibration",
+      "tag": "calibration",
+      "topic": "calibration",
+      "reason": "투명도 수준과 경계 오차를 나눠 보정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "separated-alpha-level-and-boundary-calibration",
+      "tag": "diffusion",
+      "topic": "diffusion",
+      "reason": "확산 과정에서 얻은 결과의 국소 오류를 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "separated-alpha-level-and-boundary-calibration",
+      "tag": "matting",
+      "topic": "matting",
+      "reason": "전경과 배경의 혼합 비율을 경계까지 정밀하게 조정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "simulation-failure-rule-reuse",
+      "tag": null,
+      "topic": "simulation",
+      "reason": "모의 환경에서 나타난 실패 원인을 생성 규칙에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "alignment",
+      "topic": "alignment",
+      "reason": "사회적 맥락에 따라 달라지는 가치에 AI를 어떻게 맞출지 묻는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "anthropology",
+      "topic": "anthropology",
+      "reason": "사회와 문화 속에서 가치가 형성되는 과정에 주목한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "situated-theory-of-value",
+      "tag": "values",
+      "topic": "values",
+      "reason": "가치의 의미와 우선순위가 개인의 상황에 따라 달라진다고 본다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "snapshot-consistent-robot-execution",
+      "tag": "harness",
+      "topic": "harness",
+      "reason": "실행 기반이 관측 시점과 요청 상태를 관리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "snapshot-consistent-robot-execution",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "로봇의 상태와 카메라 관측을 같은 시각에 맞춘다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "시공간 예시로 변환 지시가 전달되는지 측정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
+      "tag": "in-context-learning",
+      "topic": "in-context-learning",
+      "reason": "가중치를 바꾸지 않고 입력 예시에서 변환을 익힌다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
+      "tag": "video",
+      "topic": "video",
+      "reason": "시간에 따른 변화를 영상 예시로 보여 준다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stability-matched-self-referential-memory",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "기억이 다음 갱신에 쓸 신호를 스스로 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stability-matched-self-referential-memory",
+      "tag": "stability",
+      "topic": "stability",
+      "reason": "이전 상태와 새 신호의 크기를 제한해 발산을 막는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stability-matched-self-referential-memory",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "시각 정보의 내부 갱신이 불안정해지는 문제를 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stage-scoped-creative-control-evaluation",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "단계별로 실제 입력에 맞는 성과를 따로 측정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stage-scoped-creative-control-evaluation",
+      "tag": "previsualization",
+      "topic": "previsualization",
+      "reason": "영상 제작 전 참조 초안이 목표와 맞는지 판단한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "stage-scoped-creative-control-evaluation",
+      "tag": "video",
+      "topic": "video",
+      "reason": "영상의 움직임이 의도와 일치하는지 평가한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "state-augmented-box-control-compilation",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "입체 상자를 시점에 맞는 화면 좌표로 투영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "state-augmented-box-control-compilation",
+      "tag": "rendering",
+      "topic": "rendering",
+      "reason": "상태를 모델이 그릴 수 있는 화면 지도로 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "state-augmented-box-control-compilation",
+      "tag": "world-models",
+      "topic": "world-model",
+      "reason": "개체 속성과 움직임을 장면 생성 조건으로 변환한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "strict-prefix-loop-memory-with-separated-readout",
+      "tag": "attention",
+      "topic": "attention",
+      "reason": "과거 위치의 기억만 읽도록 정보 접근을 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "strict-prefix-loop-memory-with-separated-readout",
+      "tag": "language-model",
+      "topic": "language-model",
+      "reason": "현재 토큰에서 다음 예측을 만드는 계산을 분리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "strict-prefix-loop-memory-with-separated-readout",
+      "tag": "recurrence",
+      "topic": "recurrence",
+      "reason": "위치 간에 기억이 전달되는 순서를 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "symmetric-correlation-elastic-registration",
+      "tag": "registration",
+      "topic": "registration",
+      "reason": "양방향 대응점으로 두 영상의 좌표를 일치시킨다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "symmetric-correlation-elastic-registration",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "시각 특징을 비교해 같은 영역을 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "target-conditioned-local-drafting",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "목표 모델이 이미 계산한 문맥을 재사용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "target-conditioned-local-drafting",
+      "tag": "speculative-decoding",
+      "topic": "speculative-decoding",
+      "reason": "앞으로 확인할 짧은 토큰 초안만 미리 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "task-routed-audio-distillation",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "음성 생성 과제마다 알맞은 감독을 선택한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "task-routed-audio-distillation",
+      "tag": "distillation",
+      "topic": "distillation",
+      "reason": "교사의 출력 분포와 정답 학습을 구별해 전달한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "task-routed-audio-distillation",
+      "tag": "flow-matching",
+      "topic": "flow-matching",
+      "reason": "음성의 생성 흐름을 배울 때 과제별 목표를 다르게 준다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "technique-perception-narrative-graph",
+      "tag": "cinematography",
+      "topic": "cinematography",
+      "reason": "촬영 선택이 관객의 지각에 미치는 영향을 표현한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "technique-perception-narrative-graph",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "기법에서 효과까지 단계별 추론을 따로 묻는다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "technique-perception-narrative-graph",
+      "tag": "vision",
+      "topic": "computer-vision",
+      "reason": "화면에서 관찰되는 특징을 서사 해석에 연결한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "temporally-scoped-action-conditioning",
+      "tag": "attention",
+      "topic": "attention",
+      "reason": "시간 창 밖의 행동 지시를 참조하지 못하도록 가린다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "temporally-scoped-action-conditioning",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "행동이 환경의 이후 장면에 미칠 범위를 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "time-grounded-simulative-reasoning",
+      "tag": "simulation",
+      "topic": "simulation",
+      "reason": "행동한 뒤 보일 장면을 생성해 가능한 결과를 검토한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "time-grounded-simulative-reasoning",
+      "tag": "video",
+      "topic": "video",
+      "reason": "시간 순서대로 관측 프레임을 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "time-grounded-simulative-reasoning",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "상태 변화에서 다음 관측을 예측한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "two-timescale-causal-audiovisual-conditioning",
+      "tag": "audio",
+      "topic": "audio",
+      "reason": "음향 프레임마다 필요한 특징을 전달한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "two-timescale-causal-audiovisual-conditioning",
+      "tag": "conditioning",
+      "topic": "conditioning",
+      "reason": "긴 상태와 짧은 신호를 서로 다른 생성 조건으로 쓴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "two-timescale-causal-audiovisual-conditioning",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "순서대로 도착한 구간의 요약만 장기 상태에 남긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "validation-gated-scene-event-memory",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "과거의 사건과 정적인 정보를 분리해 보관한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "validation-gated-scene-event-memory",
+      "tag": "video",
+      "topic": "video",
+      "reason": "영상에서 일어난 사건을 시간별로 관리한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "validation-gated-scene-event-memory",
+      "tag": "world-state",
+      "topic": "world-state",
+      "reason": "확인된 관찰만 장면 속 개체의 상태에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verified-progress-curriculum-for-robot-use-policies",
+      "tag": "curriculum",
+      "topic": "curriculum",
+      "reason": "작은 진전부터 전체 과제까지 난도를 높인다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verified-progress-curriculum-for-robot-use-policies",
+      "tag": "reinforcement-learning",
+      "topic": "reinforcement-learning",
+      "reason": "부분 성공과 완료에 다른 학습 신호를 준다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verified-progress-curriculum-for-robot-use-policies",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "조작 정책이 실제 목표를 달성했는지 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verifier-gated-task-synthesis",
+      "tag": "agents",
+      "topic": "agent",
+      "reason": "자동으로 과제를 수행할 주체의 연습 문제를 만든다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verifier-gated-task-synthesis",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "검사기가 오답을 제대로 거부하는지 시험한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "verifier-gated-task-synthesis",
+      "tag": "synthetic-data",
+      "topic": "synthetic-data",
+      "reason": "생성한 과제를 학습에 쓰기 전 선별한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "versioned-cross-platform-final-state-evaluation",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "작업 주체가 최종적으로 남긴 결과를 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "versioned-cross-platform-final-state-evaluation",
+      "tag": "computer-use",
+      "topic": "computer-use",
+      "reason": "여러 운영체제에서 화면과 파일을 조작하는 과제를 다룬다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "versioned-cross-platform-final-state-evaluation",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "같은 기준으로 플랫폼별 작업 성과를 비교한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visibility-enclosure-to-certified-boolean-refutation",
+      "tag": "formal-verification",
+      "topic": "formal-verification",
+      "reason": "논리적 인증으로 반례 가능성을 배제한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "visibility-enclosure-to-certified-boolean-refutation",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "도형의 가시성과 둘러싸임을 필요조건으로 바꾼다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "visibility-enclosure-to-certified-boolean-refutation",
+      "tag": "sat",
+      "topic": "sat",
+      "reason": "명제식의 충족 불가능성을 확인한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "visual-evidence-state-coverage",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "필수 단서를 얼마나 회복했는지 측정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-evidence-state-coverage",
+      "tag": "visual-search",
+      "topic": "visual-search",
+      "reason": "그림에서 외부 사실로 이어지는 단서를 찾는다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "computer-vision",
+      "topic": "computer-vision",
+      "reason": "시각 관측에서 세계 구조를 파악한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "general-intelligence",
+      "topic": "general-intelligence",
+      "reason": "관찰로 배운 원리를 탐색과 행동에도 적용한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-general-intelligence",
+      "tag": "world-model",
+      "topic": "world-model",
+      "reason": "환경 구조를 유지하며 새 상황을 예측한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-point-navigation-interface",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "화면을 본 모델이 다음 이동 지점을 결정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-point-navigation-interface",
+      "tag": "navigation",
+      "topic": "navigation",
+      "reason": "지정한 지점까지의 실제 경로는 실행기가 계산한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visual-point-navigation-interface",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "영상 지시를 기계의 이동 동작으로 옮긴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "world-clock-embodied-evaluation",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "결과와 전체 행동 경로를 함께 평가한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "world-clock-embodied-evaluation",
+      "tag": "latency",
+      "topic": "latency",
+      "reason": "판단하는 동안 흐른 시간을 성과에 반영한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "world-clock-embodied-evaluation",
+      "tag": "robotics",
+      "topic": "robotics",
+      "reason": "움직이는 환경에서 로봇의 행동 결과를 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": null,
+      "topic": "llm",
+      "reason": "언어 모델이 생성한 두 응답을 비교해 학습 자료를 만든다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": null,
+      "topic": "language-model",
+      "reason": "선호한 응답을 기준으로 언어 모델의 출력을 조정한다.",
+      "field": "example_ko"
+    },
+    {
+      "concept": "preferentist-value-alignment",
+      "tag": null,
+      "topic": "values",
+      "reason": "관찰된 선호가 인간의 가치를 충분히 나타낸다는 가정을 검토한다.",
+      "field": "core_idea_ko"
+    },
+    {
+      "concept": "block-causal-video-streaming",
+      "tag": null,
+      "topic": "video",
+      "reason": "연속 영상을 묶음 단위로 나누어 미래 장면의 참조를 제한한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "confidence-calibration",
+      "tag": null,
+      "topic": "calibration",
+      "reason": "실제 정답 빈도에 맞는 확률인지 확인한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "hybrid-context-working-memory-continuation",
+      "tag": null,
+      "topic": "memory",
+      "reason": "입력 이력과 잠재 벡터를 함께 유지해 작업을 이어 간다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "prediction-as-routing-prefetch",
+      "tag": null,
+      "topic": "routing",
+      "reason": "예측한 전문가 집합을 그대로 실행 경로로 쓴다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "provenance-bounded-hypothesis-credit",
+      "tag": null,
+      "topic": "agent",
+      "reason": "가설을 평가한 연구 이력을 바탕으로 수행 주체의 행동을 학습한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "recurrent-latent-reasoning",
+      "tag": null,
+      "topic": "latent-reasoning",
+      "reason": "텍스트로 쓰지 않은 중간 판단을 숨은 작업 공간에서 갱신한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "semantic-aware-state-caching",
+      "tag": null,
+      "topic": "caching",
+      "reason": "보존된 계산 상태에서 다시 시작해 앞부분의 중복 계산을 피한다.",
+      "field": "overview_ko"
+    },
+    {
+      "concept": "visibility-enclosure-to-certified-boolean-refutation",
+      "tag": null,
+      "topic": "verification",
+      "reason": "반례를 배제할 수 있는지 논리적으로 검사한다.",
+      "field": "overview_ko"
+    }
+  ],
+  "relations": [
+    {
+      "source": "preferences",
+      "target": "utility",
+      "kind": "related_to",
+      "reason": "선호 순서를 수치로 표현해 최적화하는 접근이다.",
+      "concept": "preferentist-value-alignment"
+    },
+    {
+      "source": "alignment",
+      "target": "preferences",
+      "kind": "related_to",
+      "reason": "사람의 선택을 가치 정렬의 학습 신호로 활용한다.",
+      "concept": "preferentist-value-alignment"
+    },
+    {
+      "source": "llm",
+      "target": "language-model",
+      "kind": "narrower_than",
+      "reason": "대규모 언어 모델은 큰 자료와 매개변수 규모로 학습한 언어 모델이다.",
+      "concept": "preferentist-value-alignment"
+    },
+    {
+      "source": "scientific-agent",
+      "target": "agent",
+      "kind": "narrower_than",
+      "reason": "가설과 실험을 다루는 연구 과제에 특화된 에이전트다.",
+      "concept": "provenance-bounded-hypothesis-credit"
+    },
+    {
+      "source": "state-cache",
+      "target": "caching",
+      "kind": "narrower_than",
+      "reason": "재사용 대상으로 중간 계산 상태를 보관한다.",
+      "concept": "semantic-aware-state-caching"
+    },
+    {
+      "source": "routing",
+      "target": "mixture-of-experts",
+      "kind": "related_to",
+      "reason": "전문가 혼합 모델에서 라우팅은 실행할 전문가를 정한다.",
+      "concept": "prediction-as-routing-prefetch"
+    },
+    {
+      "source": "formal-verification",
+      "target": "verification",
+      "kind": "narrower_than",
+      "reason": "논리식과 증명 절차로 조건을 검사하는 검증 방식이다.",
+      "concept": "visibility-enclosure-to-certified-boolean-refutation"
+    }
+  ]
+}
