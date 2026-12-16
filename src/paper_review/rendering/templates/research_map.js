@@ -22,7 +22,8 @@
     // Static links target the list. Enhanced deep links open the graph at the top.
     row.removeAttribute("id");
   }
-  for (const edge of $("relations").querySelectorAll(".relation")) {
+  const relations = [...$("relations").querySelectorAll(".relation")];
+  for (const edge of relations) {
     const {source, target} = edge.dataset;
     for (const [from, to] of [[source, target], [target, source]]) {
       const neighbors = nodes.get(from).neighbors;
@@ -50,12 +51,12 @@
   }
 
   const fields = ["query", "kind", "week", "topic"];
-  const initial = {id: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
+  const initial = {overview: true, id: "", query: "", kind: "", week: "", topic: "", limit: 24, neighbors: 4, zoom: 1, x: 0, y: 0};
   let state;
   const canvas = $("map-canvas");
   const types = new Map([...$("kind").options].map(o => [o.value, o.text]));
   function save(push = false) {
-    const hash = state.id ? "#node-" + encodeURIComponent(state.id) : "#directory";
+    const hash = state.overview ? "#graph" : state.id ? "#node-" + encodeURIComponent(state.id) : "#directory";
     history[push ? "pushState" : "replaceState"]({map: {...state}, listTop: $("records").scrollTop}, "", hash);
   }
   function matchesFilters(n) {
@@ -69,33 +70,175 @@
   function resetView() {
     Object.assign(state, {neighbors: initial.neighbors, x: 0, y: 0, zoom: 1});
   }
-  function select(id) {
-    if (id !== state.id) {
+  function select(id, overview = false) {
+    if (id !== state.id || overview !== state.overview) {
       save();
-      if (!results().some(n => n.id === id)) state.query = $("query").value = "";
+      if (id && !results().some(n => n.id === id)) state.query = $("query").value = "";
       state.id = id;
+      state.overview = overview;
       resetView();
       save(true);
     }
     render();
-    $("selected-title").focus({preventScroll: true});
+    (overview ? canvas : $("selected-title")).focus({preventScroll: true});
   }
   function transform() {
     $("world").style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
+    $("world").style.setProperty("--inverse", 1 / state.zoom);
     $("recenter").textContent = Math.round(state.zoom * 100) + "%";
   }
-  function draw() {
+  function connect(a, b, status) {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", a.x);
+    line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x);
+    line.setAttribute("y2", b.y);
+    line.setAttribute("class", status);
+    $("edges").append(line);
+    return line;
+  }
+
+  // Stable starting positions keep disconnected groups on the map without adding links.
+  function layout(matches) {
+    const points = matches.map((node, i) => ({
+      node, x: Math.sqrt(i) * Math.cos(i * 2.4), y: Math.sqrt(i) * Math.sin(i * 2.4),
+      lines: [], dx: 0, dy: 0
+    }));
+    const byId = new Map(points.map(p => [p.node.id, p]));
+    const links = [];
+    for (const {dataset} of relations) {
+      const a = byId.get(dataset.source), b = byId.get(dataset.target);
+      if (a && b) links.push({a, b, status: dataset.status});
+    }
+    // Repel close pairs, pull linked nodes together and gradually settle the layout.
+    const steps = 240;
+    for (let step = 0; step < steps; step++) {
+      for (const p of points) {
+        p.dx = -p.x * .012;
+        p.dy = -p.y * .012;
+      }
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        for (let j = 0; j < i; j++) {
+          const b = points[j], x = a.x - b.x, y = a.y - b.y;
+          const distance = .01 + x * x + y * y;
+          if (distance > 18) continue;
+          const force = 3 / distance - 3 / 18;
+          a.dx += x * force;
+          a.dy += y * force;
+          b.dx -= x * force;
+          b.dy -= y * force;
+        }
+      }
+      for (const {a, b} of links) {
+        const x = (a.x - b.x) * .4, y = (a.y - b.y) * .4;
+        a.dx -= x;
+        a.dy -= y;
+        b.dx += x;
+        b.dy += y;
+      }
+      for (const p of points) {
+        const move = Math.min(.22, (1 - step / steps) * 2 / (Math.hypot(p.dx, p.dy) || 1));
+        p.x += p.dx * move;
+        p.y += p.dy * move;
+      }
+    }
+    for (const axis of ["x", "y"]) {
+      const values = points.map(p => p[axis]);
+      const low = Math.min(...values), high = Math.max(...values);
+      for (const p of points) p[axis] = high === low ? .5 : (p[axis] - low) / (high - low);
+    }
+    return {points, links};
+  }
+
+  let network;
+  function drawOverview(matches) {
+    if (!network || network.points.length !== matches.length ||
+        network.points.some((p, i) => p.node !== matches[i])) network = layout(matches);
+    const {points, links} = network;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    $("totals").textContent = `자료 ${points.length}개 · 연결 ${links.length}개`;
+    for (const p of points) {
+      p.position = {x: 24 + p.x * (width - 48), y: 24 + p.y * (height - 48)};
+      p.lines = [];
+    }
+    // Keep the centers separately selectable even on narrow screens.
+    const gap = width < 500 ? 13 : 18;
+    for (let pass = 0; pass < 10; pass++) {
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i].position;
+        for (let j = 0; j < i; j++) {
+          const b = points[j].position, x = a.x - b.x, y = a.y - b.y;
+          if (x * x + y * y >= gap * gap) continue;
+          const shift = (gap / (Math.hypot(x, y) || 1) - 1) / 2;
+          a.x += x * shift;
+          a.y += y * shift;
+          b.x -= x * shift;
+          b.y -= y * shift;
+        }
+      }
+    }
+    for (const {a, b, status} of links) {
+      const line = connect(a.position, b.position, status);
+      a.lines.push(line);
+      b.lines.push(line);
+    }
+    const labels = [];
+    for (const p of [...points].sort((a, b) => b.lines.length - a.lines.length)) {
+      const {node, position: {x, y}} = p;
+      const dot = document.createElement("button");
+      dot.className = "dot";
+      dot.dataset.kind = node.kind;
+      dot.dataset.node = node.id;
+      dot.setAttribute("aria-label", types.get(node.kind) + " · " + node.label);
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      const diameter = width < 500 ? Math.min(14, 5 + p.lines.length) : Math.min(20, 8 + p.lines.length);
+      dot.style.setProperty("--diameter", diameter + "px");
+      const label = document.createElement("span");
+      label.textContent = node.label;
+      dot.append(label);
+      if (((node.kind === "topic" && p.lines.length >= 4) || points.length <= 16) &&
+          labels.every(pos => Math.abs(pos.x - x) > 120 || Math.abs(pos.y - y) > 32)) {
+        dot.classList.add("labelled");
+        labels.push({x, y});
+      }
+      function highlight(active) {
+        for (const line of p.lines) line.classList.toggle("highlight", active);
+        label.style.translate = "";
+        if (!active) return;
+        const bounds = canvas.getBoundingClientRect();
+        const box = label.getBoundingClientRect();
+        const dx = Math.max(0, bounds.left + 4 - box.left) - Math.max(0, box.right - bounds.right + 4);
+        const dy = box.bottom > bounds.bottom ? -box.height - dot.offsetHeight - 12 : 0;
+        label.style.translate = `${dx}px ${dy}px`;
+      }
+      dot.onpointerenter = dot.onfocus = () => highlight(true);
+      dot.onpointerleave = dot.onblur = () => highlight(false);
+      dot.onclick = () => select(node.id);
+      $("vertices").append(dot);
+    }
+  }
+  function draw(matches = results()) {
     const node = nodes.get(state.id);
+    canvas.classList.toggle("overview", state.overview);
+    $("overview").setAttribute("aria-pressed", String(state.overview));
+    $("nearby").setAttribute("aria-pressed", String(!state.overview));
+    $("nearby").disabled = !node;
+    $("overview-key").hidden = !state.overview;
+    $("panel").hidden = state.overview;
+    $("empty").hidden = !!matches.length;
     $("edges").replaceChildren();
     $("vertices").replaceChildren();
     $("evidence").replaceChildren();
     $("expand").hidden = true;
+    transform();
+    if (state.overview) return drawOverview(matches);
     $("read").hidden = !node?.href;
     $("meta").textContent = node?.row.querySelector("small").textContent || "";
     $("selected-title").textContent = node?.label || "일치하는 자료가 없습니다.";
     $("description").textContent = node?.summary || "";
     $("relation-count").textContent = "";
-    transform();
     if (!node) return;
     if (node.href) $("read").setAttribute("href", node.href);
 
@@ -128,13 +271,7 @@
       const edges = node.neighbors.get(neighbor.id);
       const statuses = [...new Set(edges.map(edge => edge.dataset.status))];
       statuses.forEach((status, i) => {
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", center.x);
-        line.setAttribute("y1", center.y + i * 7);
-        line.setAttribute("x2", x);
-        line.setAttribute("y2", y + i * 7);
-        line.setAttribute("class", status);
-        $("edges").append(line);
+        connect({x: center.x, y: center.y + i * 7}, {x, y: y + i * 7}, status);
       });
       vertex(neighbor, x, y);
       for (const edge of edges) {
@@ -156,18 +293,21 @@
     if (selected && !page.includes(selected) && matches.includes(selected)) page[page.length - 1] = selected;
     for (const n of page) {
       n.row.hidden = false;
-      n.button.setAttribute("aria-current", String(n.id === state.id));
+      n.button.setAttribute("aria-current", String(!state.overview && n.id === state.id));
     }
     $("count").textContent = `검색 결과 ${matches.length}건`;
     $("more").hidden = matches.length <= state.limit;
-    draw();
+    draw(matches);
   }
   function restore() {
     const saved = history.state;
     state = {...initial, ...saved?.map};
     let fragment = "";
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid deep link. */ }
-    if (fragment.startsWith("node-") && nodes.has(fragment.slice(5))) state.id = fragment.slice(5);
+    if (fragment.startsWith("node-") && nodes.has(fragment.slice(5))) {
+      state.id = fragment.slice(5);
+      state.overview = false;
+    }
     for (const field of fields) {
       $(field).value = state[field];
       state[field] = $(field).value;
@@ -191,22 +331,30 @@
     save();
   }
   $("filters").addEventListener("submit", event => event.preventDefault());
+  $("overview").onclick = () => select(state.id, true);
+  $("nearby").onclick = () => select(state.id);
   $("filters").addEventListener("input", filter);
   $("filters").addEventListener("reset", () => setTimeout(filter, 0));
   $("more").onclick = () => { state.limit += initial.limit; render(); save(); };
   $("expand").onclick = () => { state.neighbors += initial.neighbors; draw(); save(); };
 
-  function zoom(factor) {
-    const next = Math.max(.4, Math.min(3, state.zoom * factor));
+  function zoom(factor, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
+    const next = Math.max(.4, Math.min(state.overview ? 8 : 3, state.zoom * factor));
     const ratio = next / state.zoom;
-    state.x = canvas.clientWidth / 2 * (1 - ratio) + state.x * ratio;
-    state.y = canvas.clientHeight / 2 * (1 - ratio) + state.y * ratio;
+    state.x = x * (1 - ratio) + state.x * ratio;
+    state.y = y * (1 - ratio) + state.y * ratio;
     state.zoom = next;
     transform();
     save();
   }
   $("zoom-in").onclick = () => zoom(1.25);
   $("zoom-out").onclick = () => zoom(.8);
+  canvas.addEventListener("wheel", event => {
+    if (!state.overview || event.ctrlKey) return;
+    event.preventDefault();
+    const bounds = canvas.getBoundingClientRect();
+    zoom(Math.exp(-event.deltaY * .002), event.clientX - bounds.left, event.clientY - bounds.top);
+  }, {passive: false});
   $("recenter").onclick = () => { Object.assign(state, {zoom: 1, x: 0, y: 0}); transform(); save(); };
   canvas.addEventListener("keydown", event => {
     const offset = {ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40]}[event.key];
@@ -243,5 +391,5 @@
   window.addEventListener("popstate", restore);
   $("filters").hidden = $("explorer").hidden = false;
   restore();
-  new ResizeObserver(draw).observe(canvas);
+  new ResizeObserver(() => draw()).observe(canvas);
 })();

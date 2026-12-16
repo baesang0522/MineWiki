@@ -26,13 +26,22 @@
   </form>
   <div class="workspace">
     <section id="explorer" hidden aria-label="연결 그래프">
-      <div class="map-heading"><h2>주변 관계</h2>
+      <div class="map-heading">
+        <div class="views" role="group" aria-label="그래프 보기">
+          <button id="overview" aria-pressed="true">전체 그래프</button>
+          <button id="nearby" aria-pressed="false">주변 관계</button>
+        </div>
         <div class="tools" aria-label="그래프 배율">
           <button id="zoom-out" aria-label="축소">−</button><button id="recenter" title="배율과 위치 복원">100%</button><button id="zoom-in" aria-label="확대">+</button>
         </div>
       </div>
       <div id="map-canvas" tabindex="0" aria-label="그래프. 방향키로 이동하고 노드를 선택해 주변 관계를 탐색하세요.">
         <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="vertices"></div></div>
+        <span id="empty" hidden>일치하는 자료가 없습니다.</span>
+      </div>
+      <div id="overview-key" hidden>
+        <div class="kinds">{% for key, name in kinds.items() %}<span data-kind="{{ key }}">{{ name }}</span>{% endfor %}</div>
+        <span id="totals" role="status"></span>
       </div>
       <div class="map-footer"><span class="legend"><i></i>검증됨 <i class="dashed"></i>제안됨</span>
         <button id="expand">주변 더 보기</button>
