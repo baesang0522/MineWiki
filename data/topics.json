@@ -2204,6 +2204,36 @@
       "history": [
         "2026-W51"
       ]
+    },
+    "audio-codec": {
+      "name": "Audio codec",
+      "ko": "오디오 코덱",
+      "aliases": [],
+      "definition": "소리 신호를 저장하거나 전송하기 위한 표현으로 바꾸고 다시 파형으로 복원하는 기술이다.",
+      "simple": "소리를 작은 묶음으로 줄여 담고 재생할 때 다시 풀어 준다.",
+      "importance": "복원기의 크기와 처리 속도는 기기에 모델을 설치하고 첫 소리를 듣기까지의 비용에 영향을 준다.",
+      "example": "압축된 음성 특징을 순서대로 받아 짧은 파형을 이어서 재생한다.",
+      "ambiguous": false,
+      "source": "streaming-latent-speech-decoding",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
+    },
+    "speech-synthesis": {
+      "name": "Speech synthesis",
+      "ko": "음성 합성",
+      "aliases": [],
+      "definition": "문자나 발음 정보 등으로부터 사람이 말하는 소리를 생성하는 기술이다.",
+      "simple": "화면에 적힌 문장을 기기가 소리 내어 읽게 한다.",
+      "importance": "글을 직접 보기 어려운 상황에도 정보를 전달할 수 있다. 발음의 정확성과 재생 지연이 함께 중요하다.",
+      "example": "영어 학습 앱에서 선택한 문장을 음성으로 만들어 들려준다.",
+      "ambiguous": false,
+      "source": "streaming-latent-speech-decoding",
+      "status": "background",
+      "history": [
+        "2026-W51"
+      ]
     }
   },
   "reviews": {
@@ -2754,6 +2784,8 @@
   },
   "links": [
     {
+      "record": null,
+      "excerpt": "짧은 질문으로 긴 문서를 찾을 때 질문 쪽에만 검색 목적을 명시하는 방식이다.",
       "concept": "asymmetric-retrieval-instructions",
       "tag": "과학 문헌 검색",
       "topic": "과학 문헌 검색",
@@ -2761,6 +2793,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "짧은 질문으로 긴 문서를 찾을 때 질문 쪽에만 검색 목적을 명시하는 방식이다.",
       "concept": "asymmetric-retrieval-instructions",
       "tag": "임베딩",
       "topic": "embeddings",
@@ -2768,6 +2802,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 특징의 방향별 변화와 음성 결합 구조에 따라 지역별 어텐션 블록 모양을 정한다.",
       "concept": "audiovisual-guided-adaptive-attention-blocks",
       "tag": "audio",
       "topic": "audio",
@@ -2775,6 +2811,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 특징의 방향별 변화와 음성 결합 구조에 따라 지역별 어텐션 블록 모양을 정한다.",
       "concept": "audiovisual-guided-adaptive-attention-blocks",
       "tag": "sparse-attention",
       "topic": "sparse-attention",
@@ -2782,6 +2820,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 특징의 방향별 변화와 음성 결합 구조에 따라 지역별 어텐션 블록 모양을 정한다.",
       "concept": "audiovisual-guided-adaptive-attention-blocks",
       "tag": "video",
       "topic": "video",
@@ -2789,6 +2829,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 영상과 명령 및 원본 기록을 묶어 대응을 검사한 자료다.",
       "concept": "audited-observation-action-pairs",
       "tag": null,
       "topic": "verification",
@@ -2796,6 +2838,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "expert cache miss를 PCIe 전송 후 GPU 실행과 CPU 직접 실행으로 나누고, 두 경로가 비슷한 시점에 끝나도록 분할량을 정하는 FreeToken decode 정책이다.",
       "concept": "bandwidth-adaptive-execution",
       "tag": "cpu-gpu",
       "topic": "cpu-gpu",
@@ -2803,6 +2847,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "expert cache miss를 PCIe 전송 후 GPU 실행과 CPU 직접 실행으로 나누고, 두 경로가 비슷한 시점에 끝나도록 분할량을 정하는 FreeToken decode 정책이다.",
       "concept": "bandwidth-adaptive-execution",
       "tag": "decode",
       "topic": "decode",
@@ -2810,6 +2856,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "expert cache miss를 PCIe 전송 후 GPU 실행과 CPU 직접 실행으로 나누고, 두 경로가 비슷한 시점에 끝나도록 분할량을 정하는 FreeToken decode 정책이다.",
       "concept": "bandwidth-adaptive-execution",
       "tag": "scheduling",
       "topic": "scheduling",
@@ -2817,6 +2865,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
       "concept": "block-causal-video-streaming",
       "tag": null,
       "topic": "streaming",
@@ -2824,6 +2874,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "깊이 불연속을 흐리지 않으면서 여러 시점에서 같은 표면의 깊이가 맞도록 학습하는 방식이다.",
       "concept": "boundary-preserving-multi-view-depth-consistency",
       "tag": "depth",
       "topic": "depth",
@@ -2831,6 +2883,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "깊이 불연속을 흐리지 않으면서 여러 시점에서 같은 표면의 깊이가 맞도록 학습하는 방식이다.",
       "concept": "boundary-preserving-multi-view-depth-consistency",
       "tag": "geometry",
       "topic": "geometry",
@@ -2838,6 +2892,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "깊이 불연속을 흐리지 않으면서 여러 시점에서 같은 표면의 깊이가 맞도록 학습하는 방식이다.",
       "concept": "boundary-preserving-multi-view-depth-consistency",
       "tag": "vision",
       "topic": "computer-vision",
@@ -2845,6 +2901,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "자료 수·군집 수·에포크 예산에 맞춰 지수 이동 평균의 갱신 속도와 배치를 정하는 군집화 방식이다.",
       "concept": "budget-conditioned-ema-clustering",
       "tag": "clustering",
       "topic": "clustering",
@@ -2852,6 +2910,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "자료 수·군집 수·에포크 예산에 맞춰 지수 이동 평균의 갱신 속도와 배치를 정하는 군집화 방식이다.",
       "concept": "budget-conditioned-ema-clustering",
       "tag": "optimization",
       "topic": "optimization",
@@ -2859,6 +2919,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "희소 모델의 전문가 수와 깊이 간 교환을 이용해 반복하지 않는 대조군을 만든다.",
       "concept": "budget-matched-non-revisit-moe-control",
       "tag": "experimental-design",
       "topic": "experimental-design",
@@ -2866,6 +2928,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "희소 모델의 전문가 수와 깊이 간 교환을 이용해 반복하지 않는 대조군을 만든다.",
       "concept": "budget-matched-non-revisit-moe-control",
       "tag": "language-model",
       "topic": "language-model",
@@ -2873,6 +2937,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "희소 모델의 전문가 수와 깊이 간 교환을 이용해 반복하지 않는 대조군을 만든다.",
       "concept": "budget-matched-non-revisit-moe-control",
       "tag": "moe",
       "topic": "mixture-of-experts",
@@ -2880,6 +2946,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "입력 영상의 투영 유형에 맞는 작은 가중치 보정만 선택하는 기하 적응 방식이다.",
       "concept": "camera-routed-low-rank-geometric-adaptation",
       "tag": "3d-reconstruction",
       "topic": "3d-reconstruction",
@@ -2887,6 +2955,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "입력 영상의 투영 유형에 맞는 작은 가중치 보정만 선택하는 기하 적응 방식이다.",
       "concept": "camera-routed-low-rank-geometric-adaptation",
       "tag": "camera",
       "topic": "camera",
@@ -2894,6 +2964,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "입력 영상의 투영 유형에 맞는 작은 가중치 보정만 선택하는 기하 적응 방식이다.",
       "concept": "camera-routed-low-rank-geometric-adaptation",
       "tag": "lora",
       "topic": "lora",
@@ -2901,6 +2973,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "선택한 기능을 끈 사본으로 검사 집합의 민감도를 확인하는 절차다.",
       "concept": "capability-knock-out-testing",
       "tag": null,
       "topic": "evaluation",
@@ -2908,6 +2982,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "편집 가능한 카드 집합을 생성하고 그 기하에 맞는 관절 체인을 이어 생성한다.",
       "concept": "card-set-geometry-and-rig-generation",
       "tag": "3d",
       "topic": "3d",
@@ -2915,6 +2991,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "편집 가능한 카드 집합을 생성하고 그 기하에 맞는 관절 체인을 이어 생성한다.",
       "concept": "card-set-geometry-and-rig-generation",
       "tag": "generation",
       "topic": "generation",
@@ -2922,6 +3000,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 병목의 개선 여유를 추정하여 탐색 방향을 정하고 출력 계약을 통과한 실측 개선만 반영하는 자동 최적화 방식이다.",
       "concept": "ceiling-guided-exact-verification-optimization",
       "tag": "agents",
       "topic": "agent",
@@ -2929,6 +3009,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 병목의 개선 여유를 추정하여 탐색 방향을 정하고 출력 계약을 통과한 실측 개선만 반영하는 자동 최적화 방식이다.",
       "concept": "ceiling-guided-exact-verification-optimization",
       "tag": "inference",
       "topic": "inference",
@@ -2936,6 +3018,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 병목의 개선 여유를 추정하여 탐색 방향을 정하고 출력 계약을 통과한 실측 개선만 반영하는 자동 최적화 방식이다.",
       "concept": "ceiling-guided-exact-verification-optimization",
       "tag": "verification",
       "topic": "verification",
@@ -2943,6 +3027,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성을 묶음으로 나누고 묶음 안의 문맥 범위를 조절하여 특징을 추출하는 방식이다.",
       "concept": "chunk-controlled-block-causal-audio-encoding",
       "tag": "attention",
       "topic": "attention",
@@ -2950,6 +3036,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성을 묶음으로 나누고 묶음 안의 문맥 범위를 조절하여 특징을 추출하는 방식이다.",
       "concept": "chunk-controlled-block-causal-audio-encoding",
       "tag": "audio",
       "topic": "audio",
@@ -2957,6 +3045,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성을 묶음으로 나누고 묶음 안의 문맥 범위를 조절하여 특징을 추출하는 방식이다.",
       "concept": "chunk-controlled-block-causal-audio-encoding",
       "tag": "streaming",
       "topic": "streaming",
@@ -2964,6 +3054,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "전체 과제를 다시 풀기보다 중요한 주장 하나와 그 근거를 독립 문맥에서 공격적으로 확인하는 검증 방식이다.",
       "concept": "claim-scoped-asymmetric-verification",
       "tag": "agents",
       "topic": "agent",
@@ -2971,6 +3063,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "전체 과제를 다시 풀기보다 중요한 주장 하나와 그 근거를 독립 문맥에서 공격적으로 확인하는 검증 방식이다.",
       "concept": "claim-scoped-asymmetric-verification",
       "tag": "verification",
       "topic": "verification",
@@ -2978,6 +3072,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "겹치는 창의 코사인 계수와 이득 등을 코드로 적는 소리 표현이다.",
       "concept": "codeaudio",
       "tag": null,
       "topic": "audio",
@@ -2985,6 +3081,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "새 정책과 새 예측기를 각각 평가한 뒤 함께 사용할 때의 적합성을 확인해 버전 쌍을 보존한다.",
       "concept": "compatibility-gated-policy-model-retention",
       "tag": "self-improvement",
       "topic": "self-improvement",
@@ -2992,6 +3090,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "새 정책과 새 예측기를 각각 평가한 뒤 함께 사용할 때의 적합성을 확인해 버전 쌍을 보존한다.",
       "concept": "compatibility-gated-policy-model-retention",
       "tag": "validation",
       "topic": "validation",
@@ -2999,6 +3099,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "새 정책과 새 예측기를 각각 평가한 뒤 함께 사용할 때의 적합성을 확인해 버전 쌍을 보존한다.",
       "concept": "compatibility-gated-policy-model-retention",
       "tag": "world-model",
       "topic": "world-model",
@@ -3006,6 +3108,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "확률 보정은 모델이 제시한 확률과 실제 정답 빈도가 얼마나 맞는지 살피는 개념입니다. 높은 확률을 자주 말하는 것 자체가 좋은 보정은 아닙니다.",
       "concept": "confidence-calibration",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -3013,6 +3117,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "확률 보정은 모델이 제시한 확률과 실제 정답 빈도가 얼마나 맞는지 살피는 개념입니다. 높은 확률을 자주 말하는 것 자체가 좋은 보정은 아닙니다.",
       "concept": "confidence-calibration",
       "tag": "uncertainty",
       "topic": "uncertainty",
@@ -3020,6 +3126,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "trajectory 증거를 prompt note, memory, skill과 subagent specification의 versioned state로 바꾸는 harness 기능이다.",
       "concept": "continual-harness",
       "tag": "agents",
       "topic": "agent",
@@ -3027,6 +3135,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "trajectory 증거를 prompt note, memory, skill과 subagent specification의 versioned state로 바꾸는 harness 기능이다.",
       "concept": "continual-harness",
       "tag": "memory",
       "topic": "memory",
@@ -3034,6 +3144,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "trajectory 증거를 prompt note, memory, skill과 subagent specification의 versioned state로 바꾸는 harness 기능이다.",
       "concept": "continual-harness",
       "tag": "self-improvement",
       "topic": "self-improvement",
@@ -3041,6 +3153,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "한 번 학습해 고정되는 대신 자신의 visual lifetime에서 새 경험을 계속 반영하는 학습 방식이다.",
       "concept": "continual-visual-learning",
       "tag": "adaptation",
       "topic": "adaptation",
@@ -3048,6 +3162,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "한 번 학습해 고정되는 대신 자신의 visual lifetime에서 새 경험을 계속 반영하는 학습 방식이다.",
       "concept": "continual-visual-learning",
       "tag": "computer-vision",
       "topic": "computer-vision",
@@ -3055,6 +3171,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "한 번 학습해 고정되는 대신 자신의 visual lifetime에서 새 경험을 계속 반영하는 학습 방식이다.",
       "concept": "continual-visual-learning",
       "tag": "continual-learning",
       "topic": "continual-learning",
@@ -3062,6 +3180,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델과 실행 정책의 쌍을 호출 단위로 보고 각 단위의 입력, 결과, 자원 및 인계 조건을 명시하는 협업 방식이다.",
       "concept": "contract-aware-harness-composition",
       "tag": "agents",
       "topic": "agent",
@@ -3069,6 +3189,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델과 실행 정책의 쌍을 호출 단위로 보고 각 단위의 입력, 결과, 자원 및 인계 조건을 명시하는 협업 방식이다.",
       "concept": "contract-aware-harness-composition",
       "tag": "orchestration",
       "topic": "orchestration",
@@ -3076,6 +3198,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델과 실행 정책의 쌍을 호출 단위로 보고 각 단위의 입력, 결과, 자원 및 인계 조건을 명시하는 협업 방식이다.",
       "concept": "contract-aware-harness-composition",
       "tag": "verification",
       "topic": "verification",
@@ -3083,6 +3207,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기준 실행과 후보 실행의 행동 차이를 보고 하네스 변경을 선택적으로 조합하는 방법이다.",
       "concept": "contrastive-harness-improvement",
       "tag": "agent",
       "topic": "agent",
@@ -3090,6 +3216,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기준 실행과 후보 실행의 행동 차이를 보고 하네스 변경을 선택적으로 조합하는 방법이다.",
       "concept": "contrastive-harness-improvement",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -3097,6 +3225,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기준 실행과 후보 실행의 행동 차이를 보고 하네스 변경을 선택적으로 조합하는 방법이다.",
       "concept": "contrastive-harness-improvement",
       "tag": "harness",
       "topic": "harness",
@@ -3104,6 +3234,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트 준비와 멀티모달 증류 후 학생에 맞는 대조 공간을 만드는 학습 접근이다.",
       "concept": "curriculum-aligned-multimodal-embedding-space",
       "tag": "embeddings",
       "topic": "embeddings",
@@ -3111,6 +3243,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트 준비와 멀티모달 증류 후 학생에 맞는 대조 공간을 만드는 학습 접근이다.",
       "concept": "curriculum-aligned-multimodal-embedding-space",
       "tag": "multimodal",
       "topic": "multimodal",
@@ -3118,6 +3252,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "당시 존재한 자료로 사실·가정·계산·판단이 타당하게 연결되는지 평가한다.",
       "concept": "decision-time-evidence-dependency-evaluation",
       "tag": "agents",
       "topic": "agent",
@@ -3125,6 +3261,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "당시 존재한 자료로 사실·가정·계산·판단이 타당하게 연결되는지 평가한다.",
       "concept": "decision-time-evidence-dependency-evaluation",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -3132,6 +3270,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 task의 시연이 재사용 가능한 visual operation을 결합해 만든 행동 schema다.",
       "concept": "demonstration-conditioned-operator-schema",
       "tag": "arc",
       "topic": "arc",
@@ -3139,6 +3279,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 task의 시연이 재사용 가능한 visual operation을 결합해 만든 행동 schema다.",
       "concept": "demonstration-conditioned-operator-schema",
       "tag": "in-context-learning",
       "topic": "in-context-learning",
@@ -3146,6 +3288,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 task의 시연이 재사용 가능한 visual operation을 결합해 만든 행동 schema다.",
       "concept": "demonstration-conditioned-operator-schema",
       "tag": "operator",
       "topic": "operator",
@@ -3153,6 +3297,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "여러 기기가 협력해도 각 기기의 실행 권한은 해당 기기의 정책과 승인에 묶는다.",
       "concept": "device-local-scoped-authorization",
       "tag": "agent",
       "topic": "agent",
@@ -3160,6 +3306,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "여러 기기가 협력해도 각 기기의 실행 권한은 해당 기기의 정책과 승인에 묶는다.",
       "concept": "device-local-scoped-authorization",
       "tag": "permissions",
       "topic": "permissions",
@@ -3167,6 +3315,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
       "concept": "discovery-tree-replay-policy-optimization",
       "tag": "agents",
       "topic": "agent",
@@ -3174,6 +3324,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
       "concept": "discovery-tree-replay-policy-optimization",
       "tag": "replay",
       "topic": "replay",
@@ -3181,6 +3333,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "비싼 생성·평가 결과를 트리에 저장하고 다른 탐색 정책이 그 기록을 방문하는 방식을 저렴하게 비교한다.",
       "concept": "discovery-tree-replay-policy-optimization",
       "tag": "search",
       "topic": "search",
@@ -3188,6 +3342,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 평면의 이동 가능 지점과 목표 지점을 서로 다른 채널의 토큰으로 표현한다.",
       "concept": "dual-channel-navigation-pointing",
       "tag": "grounding",
       "topic": "grounding",
@@ -3195,6 +3351,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 평면의 이동 가능 지점과 목표 지점을 서로 다른 채널의 토큰으로 표현한다.",
       "concept": "dual-channel-navigation-pointing",
       "tag": "navigation",
       "topic": "navigation",
@@ -3202,6 +3360,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 평면의 이동 가능 지점과 목표 지점을 서로 다른 채널의 토큰으로 표현한다.",
       "concept": "dual-channel-navigation-pointing",
       "tag": "robotics",
       "topic": "robotics",
@@ -3209,6 +3369,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "실행 엔진이 만든 장면을 조건으로 시각적 세부를 합성하는 방식이다.",
       "concept": "engine-conditioned-neural-rendering",
       "tag": null,
       "topic": "rendering",
@@ -3216,6 +3378,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "사건 주변에서 같은 이력을 공유하는 후보를 나누고 뒤에 드러나는 결과를 앞의 선택에 반영한다.",
       "concept": "event-guided-local-future-credit",
       "tag": null,
       "topic": "credit-assignment",
@@ -3223,6 +3387,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "자율 연구의 실행 결과를 관찰·지속 파일·독립 판정에 연결해 결론을 승인하는 절차다.",
       "concept": "evidence-grounded-autonomous-research",
       "tag": "agents",
       "topic": "agent",
@@ -3230,6 +3396,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "자율 연구의 실행 결과를 관찰·지속 파일·독립 판정에 연결해 결론을 승인하는 절차다.",
       "concept": "evidence-grounded-autonomous-research",
       "tag": "research",
       "topic": "research",
@@ -3237,6 +3405,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "자율 연구의 실행 결과를 관찰·지속 파일·독립 판정에 연결해 결론을 승인하는 절차다.",
       "concept": "evidence-grounded-autonomous-research",
       "tag": "verification",
       "topic": "verification",
@@ -3244,6 +3414,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "과거 영상의 전체 토큰 대신 시간 근거를 가진 사실 기록을 남겨 이후 질문에 사용하는 방식이다.",
       "concept": "evidence-timed-caption-memory",
       "tag": "memory",
       "topic": "memory",
@@ -3251,6 +3423,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "과거 영상의 전체 토큰 대신 시간 근거를 가진 사실 기록을 남겨 이후 질문에 사용하는 방식이다.",
       "concept": "evidence-timed-caption-memory",
       "tag": "streaming",
       "topic": "streaming",
@@ -3258,6 +3432,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "과거 영상의 전체 토큰 대신 시간 근거를 가진 사실 기록을 남겨 이후 질문에 사용하는 방식이다.",
       "concept": "evidence-timed-caption-memory",
       "tag": "video",
       "topic": "video",
@@ -3265,6 +3441,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 이력을 저장한 뒤 같은 연산 구조로 다시 계산해 미래 손실이 이력 인코딩 매개변수에 전달되도록 한다.",
       "concept": "exact-replay-history-learning",
       "tag": "training",
       "topic": "training",
@@ -3272,6 +3450,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 이력을 저장한 뒤 같은 연산 구조로 다시 계산해 미래 손실이 이력 인코딩 매개변수에 전달되도록 한다.",
       "concept": "exact-replay-history-learning",
       "tag": "video",
       "topic": "video",
@@ -3279,6 +3459,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 이력을 저장한 뒤 같은 연산 구조로 다시 계산해 미래 손실이 이력 인코딩 매개변수에 전달되도록 한다.",
       "concept": "exact-replay-history-learning",
       "tag": "world-model",
       "topic": "world-model",
@@ -3286,6 +3468,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.",
       "concept": "executable-visual-programs",
       "tag": null,
       "topic": "rendering",
@@ -3293,6 +3477,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
       "concept": "executable-world-state",
       "tag": "simulation",
       "topic": "simulation",
@@ -3300,6 +3486,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
       "concept": "executable-world-state",
       "tag": "state",
       "topic": "state",
@@ -3307,6 +3495,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
       "concept": "executable-world-state",
       "tag": "world-models",
       "topic": "world-model",
@@ -3314,6 +3504,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "완료한 작업에서 확인된 운영 경험만 비용 제어 정책으로 채택하는 접근이다.",
       "concept": "experience-gated-cost-control",
       "tag": "agents",
       "topic": "agent",
@@ -3321,6 +3513,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "완료한 작업에서 확인된 운영 경험만 비용 제어 정책으로 채택하는 접근이다.",
       "concept": "experience-gated-cost-control",
       "tag": "efficiency",
       "topic": "efficiency",
@@ -3328,6 +3522,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "연속 생성 과정의 여러 위치에서 감독 신호를 얻되 전체 궤적을 같은 가중치로 만든 후 한 번 갱신하는 학습 방식이다.",
       "concept": "fixed-parameter-rollout-gradient-accumulation",
       "tag": "distillation",
       "topic": "distillation",
@@ -3335,6 +3531,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "연속 생성 과정의 여러 위치에서 감독 신호를 얻되 전체 궤적을 같은 가중치로 만든 후 한 번 갱신하는 학습 방식이다.",
       "concept": "fixed-parameter-rollout-gradient-accumulation",
       "tag": "streaming",
       "topic": "streaming",
@@ -3342,6 +3540,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "연속 생성 과정의 여러 위치에서 감독 신호를 얻되 전체 궤적을 같은 가중치로 만든 후 한 번 갱신하는 학습 방식이다.",
       "concept": "fixed-parameter-rollout-gradient-accumulation",
       "tag": "video",
       "topic": "video",
@@ -3349,6 +3549,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "탐색으로 만든 후보를 고정한 다음 독립된 새 과제로 기존 하네스와 비교해 채택하는 절차야.",
       "concept": "fresh-validation-harness-admission",
       "tag": "harness",
       "topic": "harness",
@@ -3356,6 +3558,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "탐색으로 만든 후보를 고정한 다음 독립된 새 과제로 기존 하네스와 비교해 채택하는 절차야.",
       "concept": "fresh-validation-harness-admission",
       "tag": "validation",
       "topic": "validation",
@@ -3363,6 +3567,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "구현 변경 전 관찰 가능한 입출력 기준을 정하고 유지한다.",
       "concept": "frozen-behavioral-specification",
       "tag": null,
       "topic": "verification",
@@ -3370,6 +3576,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 영상 없이 먼 미래를 예측하도록 해 현재 표현에 변화 정보를 담게 하는 학습 방식이야.",
       "concept": "gap-conditioned-future-chunk-supervision",
       "tag": "auxiliary-learning",
       "topic": "auxiliary-learning",
@@ -3377,6 +3585,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 영상 없이 먼 미래를 예측하도록 해 현재 표현에 변화 정보를 담게 하는 학습 방식이야.",
       "concept": "gap-conditioned-future-chunk-supervision",
       "tag": "video",
       "topic": "video",
@@ -3384,6 +3594,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "센서 값을 공통 손끝 좌표와 응답 범위에 맞춘 뒤 가려진 접촉의 잠재 표현을 예측하는 학습 방식이다.",
       "concept": "geometry-normalized-tactile-latent-prediction",
       "tag": "representation",
       "topic": "representation",
@@ -3391,6 +3603,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "센서 값을 공통 손끝 좌표와 응답 범위에 맞춘 뒤 가려진 접촉의 잠재 표현을 예측하는 학습 방식이다.",
       "concept": "geometry-normalized-tactile-latent-prediction",
       "tag": "robotics",
       "topic": "robotics",
@@ -3398,6 +3612,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "센서 값을 공통 손끝 좌표와 응답 범위에 맞춘 뒤 가려진 접촉의 잠재 표현을 예측하는 학습 방식이다.",
       "concept": "geometry-normalized-tactile-latent-prediction",
       "tag": "touch",
       "topic": "touch",
@@ -3405,6 +3621,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트와 잠재 벡터가 섞인 이력을 토큰으로 재구성하지 않고 계산 상태로 이어간다.",
       "concept": "hybrid-context-working-memory-continuation",
       "tag": "agents",
       "topic": "agent",
@@ -3412,6 +3630,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트와 잠재 벡터가 섞인 이력을 토큰으로 재구성하지 않고 계산 상태로 이어간다.",
       "concept": "hybrid-context-working-memory-continuation",
       "tag": "latent-reasoning",
       "topic": "latent-reasoning",
@@ -3419,6 +3639,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "언어 모델이 생성한 박스와 객체 토큰을 공유 시각 특징에 연결해 인스턴스별 픽셀 출력을 만든다.",
       "concept": "instance-token-pixel-grounding",
       "tag": "grounding",
       "topic": "grounding",
@@ -3426,6 +3648,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "언어 모델이 생성한 박스와 객체 토큰을 공유 시각 특징에 연결해 인스턴스별 픽셀 출력을 만든다.",
       "concept": "instance-token-pixel-grounding",
       "tag": "segmentation",
       "topic": "segmentation",
@@ -3433,6 +3657,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "언어 모델이 생성한 박스와 객체 토큰을 공유 시각 특징에 연결해 인스턴스별 픽셀 출력을 만든다.",
       "concept": "instance-token-pixel-grounding",
       "tag": "vision",
       "topic": "computer-vision",
@@ -3440,6 +3666,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "짧은 사용자 의도를 문자·요소·위치 관계가 명시된 생성 조건으로 바꾸는 계획 단계다.",
       "concept": "intent-to-layout-specification",
       "tag": "image",
       "topic": "image",
@@ -3447,6 +3675,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "짧은 사용자 의도를 문자·요소·위치 관계가 명시된 생성 조건으로 바꾸는 계획 단계다.",
       "concept": "intent-to-layout-specification",
       "tag": "layout",
       "topic": "layout",
@@ -3454,6 +3684,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "짧은 사용자 의도를 문자·요소·위치 관계가 명시된 생성 조건으로 바꾸는 계획 단계다.",
       "concept": "intent-to-layout-specification",
       "tag": "planning",
       "topic": "planning",
@@ -3461,6 +3693,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예로 음성 생성 본체와 파형 복원기를 각각 줄여 볼 수 있다. 본체 크기가 절반이 돼도 복원기 시간이 대부분이면 전체 응답은 절반으로 줄지 않는다. 이 예시는 실측 배수가 아니다.",
       "concept": "interface-bounded-component-distillation",
       "tag": "audio",
       "topic": "audio",
@@ -3468,6 +3702,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예로 음성 생성 본체와 파형 복원기를 각각 줄여 볼 수 있다. 본체 크기가 절반이 돼도 복원기 시간이 대부분이면 전체 응답은 절반으로 줄지 않는다. 이 예시는 실측 배수가 아니다.",
       "concept": "interface-bounded-component-distillation",
       "tag": "distillation",
       "topic": "distillation",
@@ -3475,6 +3711,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예로 음성 생성 본체와 파형 복원기를 각각 줄여 볼 수 있다. 본체 크기가 절반이 돼도 복원기 시간이 대부분이면 전체 응답은 절반으로 줄지 않는다. 이 예시는 실측 배수가 아니다.",
       "concept": "interface-bounded-component-distillation",
       "tag": "efficiency",
       "topic": "efficiency",
@@ -3482,6 +3720,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "게임 계속 학습의 초기 공통 조작 적응과 이후 세계별 성능 개선을 구분하는 경험적 관점이다.",
       "concept": "interface-to-world-transfer-phases",
       "tag": "embodied",
       "topic": "embodied",
@@ -3489,6 +3729,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "게임 계속 학습의 초기 공통 조작 적응과 이후 세계별 성능 개선을 구분하는 경험적 관점이다.",
       "concept": "interface-to-world-transfer-phases",
       "tag": "generalization",
       "topic": "generalization",
@@ -3496,6 +3738,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "게임 계속 학습의 초기 공통 조작 적응과 이후 세계별 성능 개선을 구분하는 경험적 관점이다.",
       "concept": "interface-to-world-transfer-phases",
       "tag": "scaling",
       "topic": "scaling",
@@ -3503,6 +3747,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성기의 평균 가중치 사본에서 얻은 특징 평균과 표준편차를 참조 자료에 맞추는 훈련 제약이다.",
       "concept": "intrinsic-feature-moment-regularization",
       "tag": "distillation",
       "topic": "distillation",
@@ -3510,6 +3756,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성기의 평균 가중치 사본에서 얻은 특징 평균과 표준편차를 참조 자료에 맞추는 훈련 제약이다.",
       "concept": "intrinsic-feature-moment-regularization",
       "tag": "generation",
       "topic": "generation",
@@ -3517,6 +3765,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "종목을 따로 고른 뒤 합치는 대신 전체 배분 후보를 함께 생성하고 계좌 단위 보상으로 비교한다.",
       "concept": "joint-flow-portfolio-policies",
       "tag": "flow-matching",
       "topic": "flow-matching",
@@ -3524,6 +3774,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "종목을 따로 고른 뒤 합치는 대신 전체 배분 후보를 함께 생성하고 계좌 단위 보상으로 비교한다.",
       "concept": "joint-flow-portfolio-policies",
       "tag": "portfolio",
       "topic": "portfolio",
@@ -3531,6 +3783,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "종목을 따로 고른 뒤 합치는 대신 전체 배분 후보를 함께 생성하고 계좌 단위 보상으로 비교한다.",
       "concept": "joint-flow-portfolio-policies",
       "tag": "reinforcement-learning",
       "topic": "reinforcement-learning",
@@ -3538,6 +3792,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "각 선형층의 입력 변환과 가중치 변환을 그 층 내부에서 완결하는 양자화 설계다.",
       "concept": "layer-local-online-quantization-transforms",
       "tag": "inference",
       "topic": "inference",
@@ -3545,6 +3801,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "각 선형층의 입력 변환과 가중치 변환을 그 층 내부에서 완결하는 양자화 설계다.",
       "concept": "layer-local-online-quantization-transforms",
       "tag": "quantization",
       "topic": "quantization",
@@ -3552,6 +3810,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "문서 요소의 바로 다음 연결과 멀리 떨어진 요소의 선후 관계를 나누어 모델링한다.",
       "concept": "local-successor-and-global-precedence-document-ordering",
       "tag": "graphs",
       "topic": "graphs",
@@ -3559,6 +3819,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "문서 요소의 바로 다음 연결과 멀리 떨어진 요소의 선후 관계를 나누어 모델링한다.",
       "concept": "local-successor-and-global-precedence-document-ordering",
       "tag": "layout",
       "topic": "layout",
@@ -3566,6 +3828,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "문서 요소의 바로 다음 연결과 멀리 떨어진 요소의 선후 관계를 나누어 모델링한다.",
       "concept": "local-successor-and-global-precedence-document-ordering",
       "tag": "ocr",
       "topic": "ocr",
@@ -3573,6 +3837,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "외부 사건의 관측과 새 작업의 수락을 분리하고 수락된 작업에 허용 범위를 기록하는 운영 설계 관점이다. 뉴스 해설을 위해 붙인 학습용 이름이며 보편적인 표준 명칭이라고 주장하지 않는다.",
       "concept": "mandate-scoped-event-driven-work",
       "tag": "agents",
       "topic": "agent",
@@ -3580,6 +3846,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "외부 사건의 관측과 새 작업의 수락을 분리하고 수락된 작업에 허용 범위를 기록하는 운영 설계 관점이다. 뉴스 해설을 위해 붙인 학습용 이름이며 보편적인 표준 명칭이라고 주장하지 않는다.",
       "concept": "mandate-scoped-event-driven-work",
       "tag": "authorization",
       "topic": "authorization",
@@ -3587,6 +3855,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "외부 사건의 관측과 새 작업의 수락을 분리하고 수락된 작업에 허용 범위를 기록하는 운영 설계 관점이다. 뉴스 해설을 위해 붙인 학습용 이름이며 보편적인 표준 명칭이라고 주장하지 않는다.",
       "concept": "mandate-scoped-event-driven-work",
       "tag": "event-processing",
       "topic": "event-processing",
@@ -3594,6 +3864,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "오래된 상호작용을 요약해 유한 구간을 이어가며 실제 환경이 진행하는 속도에서 정책을 학습하는 방식이다.",
       "concept": "memory-linked-real-time-policy-optimization",
       "tag": "agents",
       "topic": "agent",
@@ -3601,6 +3873,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "오래된 상호작용을 요약해 유한 구간을 이어가며 실제 환경이 진행하는 속도에서 정책을 학습하는 방식이다.",
       "concept": "memory-linked-real-time-policy-optimization",
       "tag": "memory",
       "topic": "memory",
@@ -3608,6 +3882,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "오래된 상호작용을 요약해 유한 구간을 이어가며 실제 환경이 진행하는 속도에서 정책을 학습하는 방식이다.",
       "concept": "memory-linked-real-time-policy-optimization",
       "tag": "reinforcement-learning",
       "topic": "reinforcement-learning",
@@ -3615,6 +3891,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 오래 걸리는 계산을 충분히 기다린 후 결과 요약만 작업 문맥에 남긴다.",
       "concept": "metered-task-adaptive-harness-control",
       "tag": "agents",
       "topic": "agent",
@@ -3622,6 +3900,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 오래 걸리는 계산을 충분히 기다린 후 결과 요약만 작업 문맥에 남긴다.",
       "concept": "metered-task-adaptive-harness-control",
       "tag": "harness",
       "topic": "harness",
@@ -3629,6 +3909,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 오래 걸리는 계산을 충분히 기다린 후 결과 요약만 작업 문맥에 남긴다.",
       "concept": "metered-task-adaptive-harness-control",
       "tag": "memory",
       "topic": "memory",
@@ -3636,6 +3918,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 기반 특징을 투영으로 실제 깊이 점에 연결해 외형과 국소 기하를 함께 인코딩한다.",
       "concept": "metric-grounded-visual-feature-lifting",
       "tag": "geometry",
       "topic": "geometry",
@@ -3643,6 +3927,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 기반 특징을 투영으로 실제 깊이 점에 연결해 외형과 국소 기하를 함께 인코딩한다.",
       "concept": "metric-grounded-visual-feature-lifting",
       "tag": "pose",
       "topic": "pose",
@@ -3650,6 +3936,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 기반 특징을 투영으로 실제 깊이 점에 연결해 외형과 국소 기하를 함께 인코딩한다.",
       "concept": "metric-grounded-visual-feature-lifting",
       "tag": "rgb-d",
       "topic": "rgb-d",
@@ -3657,6 +3945,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "토큰마다 선택된 소수 expert만 계산하면서, 전체 expert 가중치의 배치·이동·캐싱을 관리하는 추론 서빙 방식이다.",
       "concept": "mixture-of-experts-serving",
       "tag": "inference",
       "topic": "inference",
@@ -3664,6 +3954,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "토큰마다 선택된 소수 expert만 계산하면서, 전체 expert 가중치의 배치·이동·캐싱을 관리하는 추론 서빙 방식이다.",
       "concept": "mixture-of-experts-serving",
       "tag": "mixture-of-experts",
       "topic": "mixture-of-experts",
@@ -3671,6 +3963,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "토큰마다 선택된 소수 expert만 계산하면서, 전체 expert 가중치의 배치·이동·캐싱을 관리하는 추론 서빙 방식이다.",
       "concept": "mixture-of-experts-serving",
       "tag": "serving",
       "topic": "serving",
@@ -3678,6 +3972,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "각 모달리티 고유 보상과 공동 동기화 보상을 구분하고 교차 주의의 기울기 경로를 보정한다.",
       "concept": "modality-routed-audiovisual-alignment",
       "tag": "audio",
       "topic": "audio",
@@ -3685,6 +3981,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "각 모달리티 고유 보상과 공동 동기화 보상을 구분하고 교차 주의의 기울기 경로를 보정한다.",
       "concept": "modality-routed-audiovisual-alignment",
       "tag": "reinforcement-learning",
       "topic": "reinforcement-learning",
@@ -3692,6 +3990,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "각 모달리티 고유 보상과 공동 동기화 보상을 구분하고 교차 주의의 기울기 경로를 보정한다.",
       "concept": "modality-routed-audiovisual-alignment",
       "tag": "video",
       "topic": "video",
@@ -3699,6 +3999,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 입력 문맥을 계속 덧붙이는 로그로만 취급하지 않고 모델이 직접 갱신할 수 있는 작업 상태로 노출하는 방식이다.",
       "concept": "model-editable-live-context",
       "tag": "agents",
       "topic": "agent",
@@ -3706,6 +4008,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 입력 문맥을 계속 덧붙이는 로그로만 취급하지 않고 모델이 직접 갱신할 수 있는 작업 상태로 노출하는 방식이다.",
       "concept": "model-editable-live-context",
       "tag": "context",
       "topic": "context",
@@ -3713,6 +4017,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 입력 문맥을 계속 덧붙이는 로그로만 취급하지 않고 모델이 직접 갱신할 수 있는 작업 상태로 노출하는 방식이다.",
       "concept": "model-editable-live-context",
       "tag": "memory",
       "topic": "memory",
@@ -3720,6 +4026,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트를 잔차 코드 계층으로 표현하고 이전 층 누적 복원에서 다음 층을 병렬 생성하는 방식이다.",
       "concept": "multiscale-residual-text-generation",
       "tag": "parallel",
       "topic": "parallel",
@@ -3727,6 +4035,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트를 잔차 코드 계층으로 표현하고 이전 층 누적 복원에서 다음 층을 병렬 생성하는 방식이다.",
       "concept": "multiscale-residual-text-generation",
       "tag": "quantization",
       "topic": "quantization",
@@ -3734,6 +4044,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트를 잔차 코드 계층으로 표현하고 이전 층 누적 복원에서 다음 층을 병렬 생성하는 방식이다.",
       "concept": "multiscale-residual-text-generation",
       "tag": "text-generation",
       "topic": "text-generation",
@@ -3741,6 +4053,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "하나의 잠재 예측 목표를 서로 중복이 적은 인자 좌표로 분해하여 학습하는 방식이다.",
       "concept": "orthogonal-predictive-factorization",
       "tag": "prediction",
       "topic": "prediction",
@@ -3748,6 +4062,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "하나의 잠재 예측 목표를 서로 중복이 적은 인자 좌표로 분해하여 학습하는 방식이다.",
       "concept": "orthogonal-predictive-factorization",
       "tag": "representation",
       "topic": "representation",
@@ -3755,6 +4071,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "하나의 잠재 예측 목표를 서로 중복이 적은 인자 좌표로 분해하여 학습하는 방식이다.",
       "concept": "orthogonal-predictive-factorization",
       "tag": "world-models",
       "topic": "world-model",
@@ -3762,6 +4080,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시: 테스트 파일을 지워서 검사 통과를 얻은 수정은 결과 신호만 보면 좋아 보이지만 과정 검사에서는 실패로 드러날 수 있어.",
       "concept": "outcome-and-process-joint-evaluation",
       "tag": "agent",
       "topic": "agent",
@@ -3769,6 +4089,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시: 테스트 파일을 지워서 검사 통과를 얻은 수정은 결과 신호만 보면 좋아 보이지만 과정 검사에서는 실패로 드러날 수 있어.",
       "concept": "outcome-and-process-joint-evaluation",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -3776,6 +4098,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시: 테스트 파일을 지워서 검사 통과를 얻은 수정은 결과 신호만 보면 좋아 보이지만 과정 검사에서는 실패로 드러날 수 있어.",
       "concept": "outcome-and-process-joint-evaluation",
       "tag": "reinforcement-learning",
       "topic": "reinforcement-learning",
@@ -3783,6 +4107,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 무엇을 했는지뿐 아니라 그 결과가 어떤 외부 신호로 확인됐는지 함께 저장한다.",
       "concept": "outcome-linked-agent-experience",
       "tag": "agent",
       "topic": "agent",
@@ -3790,6 +4116,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 무엇을 했는지뿐 아니라 그 결과가 어떤 외부 신호로 확인됐는지 함께 저장한다.",
       "concept": "outcome-linked-agent-experience",
       "tag": "training",
       "topic": "training",
@@ -3797,6 +4125,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 무엇을 했는지뿐 아니라 그 결과가 어떤 외부 신호로 확인됐는지 함께 저장한다.",
       "concept": "outcome-linked-agent-experience",
       "tag": "verification",
       "topic": "verification",
@@ -3804,6 +4134,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "출력 스키마는 결과가 따라야 할 자료형, 필드, 허용 값의 약속입니다. 예를 들어 category 필드는 결제·배송·기타 중 하나라는 규칙을 정합니다.",
       "concept": "output-schema-constraints",
       "tag": "automation",
       "topic": "automation",
@@ -3811,6 +4143,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "출력 스키마는 결과가 따라야 할 자료형, 필드, 허용 값의 약속입니다. 예를 들어 category 필드는 결제·배송·기타 중 하나라는 규칙을 정합니다.",
       "concept": "output-schema-constraints",
       "tag": "structured-output",
       "topic": "structured-output",
@@ -3818,6 +4152,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "compaction·detach·restart 뒤에도 실행과 정보 state를 유지하는 agent runtime 구조다.",
       "concept": "persistent-agent-harness",
       "tag": "agents",
       "topic": "agent",
@@ -3825,6 +4161,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "compaction·detach·restart 뒤에도 실행과 정보 state를 유지하는 agent runtime 구조다.",
       "concept": "persistent-agent-harness",
       "tag": "long-horizon",
       "topic": "long-horizon",
@@ -3832,6 +4170,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "compaction·detach·restart 뒤에도 실행과 정보 state를 유지하는 agent runtime 구조다.",
       "concept": "persistent-agent-harness",
       "tag": "runtime",
       "topic": "runtime",
@@ -3839,6 +4179,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 해석 가능한 작은 행동을 선택하고 로봇별 해석기가 이를 물리 제어로 실현하는 인터페이스다.",
       "concept": "physically-grounded-semantic-action-interface",
       "tag": "agents",
       "topic": "agent",
@@ -3846,6 +4188,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 해석 가능한 작은 행동을 선택하고 로봇별 해석기가 이를 물리 제어로 실현하는 인터페이스다.",
       "concept": "physically-grounded-semantic-action-interface",
       "tag": "control",
       "topic": "control",
@@ -3853,6 +4197,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 해석 가능한 작은 행동을 선택하고 로봇별 해석기가 이를 물리 제어로 실현하는 인터페이스다.",
       "concept": "physically-grounded-semantic-action-interface",
       "tag": "robotics",
       "topic": "robotics",
@@ -3860,6 +4206,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "부품마다 계산할 물리 유형과 결합을 지정한 실행 명세다.",
       "concept": "physics-typed-part-programs",
       "tag": null,
       "topic": "simulation",
@@ -3867,6 +4215,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "원본과 초안의 색 차이에서 다시 그릴 영역을 정한다.",
       "concept": "pixel-difference-masked-rendering",
       "tag": null,
       "topic": "rendering",
@@ -3874,6 +4224,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "후보 선택과 라우팅을 적용한 최종 출력 분포에서 신뢰도를 보정하는 방식이다.",
       "concept": "policy-aware-confidence-calibration",
       "tag": "calibration",
       "topic": "calibration",
@@ -3881,6 +4233,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "후보 선택과 라우팅을 적용한 최종 출력 분포에서 신뢰도를 보정하는 방식이다.",
       "concept": "policy-aware-confidence-calibration",
       "tag": "decision",
       "topic": "decision",
@@ -3888,6 +4242,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "후보 선택과 라우팅을 적용한 최종 출력 분포에서 신뢰도를 보정하는 방식이다.",
       "concept": "policy-aware-confidence-calibration",
       "tag": "routing",
       "topic": "routing",
@@ -3895,6 +4251,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "다음 실행에 필요한 전문가를 예측하되 최종 라우터가 다른 집합을 고르는 대신 예측 집합 자체를 실행에 사용한다.",
       "concept": "prediction-as-routing-prefetch",
       "tag": "MoE",
       "topic": "mixture-of-experts",
@@ -3902,6 +4260,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "다음 실행에 필요한 전문가를 예측하되 최종 라우터가 다른 집합을 고르는 대신 예측 집합 자체를 실행에 사용한다.",
       "concept": "prediction-as-routing-prefetch",
       "tag": "inference",
       "topic": "inference",
@@ -3909,6 +4269,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "다음 실행에 필요한 전문가를 예측하되 최종 라우터가 다른 집합을 고르는 대신 예측 집합 자체를 실행에 사용한다.",
       "concept": "prediction-as-routing-prefetch",
       "tag": "storage",
       "topic": "storage",
@@ -3916,6 +4278,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "human value를 선택·행동에서 드러난 preference data로 바꾸고 그 만족을 최적화하는 alignment 관점이다.",
       "concept": "preferentist-value-alignment",
       "tag": "alignment",
       "topic": "alignment",
@@ -3923,6 +4287,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다.",
       "concept": "preferentist-value-alignment",
       "tag": "preferences",
       "topic": "preferences",
@@ -3930,6 +4296,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "revealed preference → measurable data → utility or preference optimization의 조작화다.",
       "concept": "preferentist-value-alignment",
       "tag": "utility",
       "topic": "utility",
@@ -3937,6 +4305,8 @@
       "field": "formula_or_procedure_ko"
     },
     {
+      "record": null,
+      "excerpt": "곡의 의도, 악보, 의미 표현, 음향을 차례로 연결해 사람이 개입할 수 있는 작곡 상태를 유지한다.",
       "concept": "progressive-musical-commitment",
       "tag": "generation",
       "topic": "generation",
@@ -3944,6 +4314,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "곡의 의도, 악보, 의미 표현, 음향을 차례로 연결해 사람이 개입할 수 있는 작곡 상태를 유지한다.",
       "concept": "progressive-musical-commitment",
       "tag": "music",
       "topic": "music",
@@ -3951,6 +4323,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "로봇 도구의 목표를 영상 좌표에 투영해 생성 위치를 알려 준다.",
       "concept": "projected-end-effector-conditioning",
       "tag": null,
       "topic": "conditioning",
@@ -3958,6 +4332,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성된 이미지를 버리지 않고 다음 수정의 조건으로 사용한다. 모델 자체의 검토와 외부 검수는 서로 다른 역할이다.",
       "concept": "prompt-conditioned-native-image-self-correction",
       "tag": "image-generation",
       "topic": "image-generation",
@@ -3965,6 +4341,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성된 이미지를 버리지 않고 다음 수정의 조건으로 사용한다. 모델 자체의 검토와 외부 검수는 서로 다른 역할이다.",
       "concept": "prompt-conditioned-native-image-self-correction",
       "tag": "news",
       "topic": "image-editing",
@@ -3972,6 +4350,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성된 이미지를 버리지 않고 다음 수정의 조건으로 사용한다. 모델 자체의 검토와 외부 검수는 서로 다른 역할이다.",
       "concept": "prompt-conditioned-native-image-self-correction",
       "tag": "self-correction",
       "topic": "self-correction",
@@ -3979,6 +4359,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "가설의 평가를 실제로 기여한 연구 이력에만 배분하고 해당 응답 토큰을 선택해 학습하는 방식이다.",
       "concept": "provenance-bounded-hypothesis-credit",
       "tag": "credit-assignment",
       "topic": "credit-assignment",
@@ -3986,6 +4368,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "가설의 평가를 실제로 기여한 연구 이력에만 배분하고 해당 응답 토큰을 선택해 학습하는 방식이다.",
       "concept": "provenance-bounded-hypothesis-credit",
       "tag": "scientific-agent",
       "topic": "scientific-agent",
@@ -3993,6 +4377,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "추적·기하 제공 모델의 출력을 공간 궤적으로 바꾼 뒤 오염과 결측을 별도 모듈로 고친다.",
       "concept": "provider-independent-geometric-trajectory-repair",
       "tag": "3d",
       "topic": "3d",
@@ -4000,6 +4386,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "추적·기하 제공 모델의 출력을 공간 궤적으로 바꾼 뒤 오염과 결측을 별도 모듈로 고친다.",
       "concept": "provider-independent-geometric-trajectory-repair",
       "tag": "tracking",
       "topic": "tracking",
@@ -4007,6 +4395,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "공통 상태를 한 번 계산해 재사용하되 각 질문이 다른 질문을 보지 못하게 분리하는 점수화 방식이야.",
       "concept": "question-isolated-shared-state-scoring",
       "tag": "caching",
       "topic": "caching",
@@ -4014,6 +4404,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "공통 상태를 한 번 계산해 재사용하되 각 질문이 다른 질문을 보지 못하게 분리하는 점수화 방식이야.",
       "concept": "question-isolated-shared-state-scoring",
       "tag": "decision-model",
       "topic": "decision-model",
@@ -4021,6 +4413,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "이미지는 공간 패치, 영상은 시간과 공간을 묶은 튜블릿으로 나눠 선형 투영으로 백본에 넣는다.",
       "concept": "raw-pixel-multimodal-interface",
       "tag": "generation",
       "topic": "generation",
@@ -4028,6 +4422,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "이미지는 공간 패치, 영상은 시간과 공간을 묶은 튜블릿으로 나눠 선형 투영으로 백본에 넣는다.",
       "concept": "raw-pixel-multimodal-interface",
       "tag": "vision",
       "topic": "computer-vision",
@@ -4035,6 +4431,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 길을 선택한 장면은 남기고 그 길을 따라 걷는 반복 화면은 제거한다.",
       "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
       "tag": "games",
       "topic": "games",
@@ -4042,6 +4440,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 길을 선택한 장면은 남기고 그 길을 따라 걷는 반복 화면은 제거한다.",
       "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
       "tag": "memory",
       "topic": "memory",
@@ -4049,6 +4449,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "학습용 예시로 길을 선택한 장면은 남기고 그 길을 따라 걷는 반복 화면은 제거한다.",
       "concept": "reasoning-event-promotion-with-recurrent-state-rewind",
       "tag": "real-time",
       "topic": "real-time",
@@ -4056,6 +4458,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "도구의 큰 출력은 정확히 보존하되 반복 요청의 문맥에는 작은 투영만 전달하는 방식이다.",
       "concept": "recoverable-observation-projection",
       "tag": "agents",
       "topic": "agent",
@@ -4063,6 +4467,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "도구의 큰 출력은 정확히 보존하되 반복 요청의 문맥에는 작은 투영만 전달하는 방식이다.",
       "concept": "recoverable-observation-projection",
       "tag": "context",
       "topic": "context",
@@ -4070,6 +4476,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "도구의 큰 출력은 정확히 보존하되 반복 요청의 문맥에는 작은 투영만 전달하는 방식이다.",
       "concept": "recoverable-observation-projection",
       "tag": "efficiency",
       "topic": "efficiency",
@@ -4077,6 +4485,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 사고를 언어 token으로 출력하지 않고 연속 hidden workspace를 반복 갱신하는 추론 방식이다.",
       "concept": "recurrent-latent-reasoning",
       "tag": "in-context-learning",
       "topic": "in-context-learning",
@@ -4084,6 +4494,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 사고를 언어 token으로 출력하지 않고 연속 hidden workspace를 반복 갱신하는 추론 방식이다.",
       "concept": "recurrent-latent-reasoning",
       "tag": "reasoning",
       "topic": "reasoning",
@@ -4091,6 +4503,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 사고를 언어 token으로 출력하지 않고 연속 hidden workspace를 반복 갱신하는 추론 방식이다.",
       "concept": "recurrent-latent-reasoning",
       "tag": "recurrent-model",
       "topic": "recurrent-model",
@@ -4098,6 +4512,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "개발 과제 점수만 최대화하지 않고 수정 범위의 크기, 누출, 잡음과 비용을 함께 관리하는 실행 정책 개선 방식이다.",
       "concept": "regularized-harness-evolution",
       "tag": "agents",
       "topic": "agent",
@@ -4105,6 +4521,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "개발 과제 점수만 최대화하지 않고 수정 범위의 크기, 누출, 잡음과 비용을 함께 관리하는 실행 정책 개선 방식이다.",
       "concept": "regularized-harness-evolution",
       "tag": "generalization",
       "topic": "generalization",
@@ -4112,6 +4530,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "개발 과제 점수만 최대화하지 않고 수정 범위의 크기, 누출, 잡음과 비용을 함께 관리하는 실행 정책 개선 방식이다.",
       "concept": "regularized-harness-evolution",
       "tag": "optimization",
       "topic": "optimization",
@@ -4119,6 +4539,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 남은 오류와 실제 자료 지원을 확인한 뒤 학습 출력 토큰의 몫을 조정하는 데이터 배분 방식이다.",
       "concept": "residual-audited-target-token-allocation",
       "tag": "data",
       "topic": "data",
@@ -4126,6 +4548,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 남은 오류와 실제 자료 지원을 확인한 뒤 학습 출력 토큰의 몫을 조정하는 데이터 배분 방식이다.",
       "concept": "residual-audited-target-token-allocation",
       "tag": "parsing",
       "topic": "parsing",
@@ -4133,6 +4557,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델의 남은 오류와 실제 자료 지원을 확인한 뒤 학습 출력 토큰의 몫을 조정하는 데이터 배분 방식이다.",
       "concept": "residual-audited-target-token-allocation",
       "tag": "training",
       "topic": "training",
@@ -4140,6 +4566,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트 프롬프트가 편집될 때도 남아 있는 가장 깊은 의미 경계의 recurrent-state checkpoint를 복원하는 FreeToken의 상태 재사용 기법이다.",
       "concept": "semantic-aware-state-caching",
       "tag": "agent-workload",
       "topic": "agent-workload",
@@ -4147,6 +4575,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트 프롬프트가 편집될 때도 남아 있는 가장 깊은 의미 경계의 recurrent-state checkpoint를 복원하는 FreeToken의 상태 재사용 기법이다.",
       "concept": "semantic-aware-state-caching",
       "tag": "prefill",
       "topic": "prefill",
@@ -4154,6 +4584,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트 프롬프트가 편집될 때도 남아 있는 가장 깊은 의미 경계의 recurrent-state checkpoint를 복원하는 FreeToken의 상태 재사용 기법이다.",
       "concept": "semantic-aware-state-caching",
       "tag": "state-cache",
       "topic": "state-cache",
@@ -4161,6 +4593,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기억의 삭제와 쓰기 등 각 경로의 민감도에 맞춰 게이트 표현 용량을 다르게 배정하는 설계야.",
       "concept": "sensitivity-allocated-memory-gating",
       "tag": "linear-attention",
       "topic": "linear-attention",
@@ -4168,6 +4602,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기억의 삭제와 쓰기 등 각 경로의 민감도에 맞춰 게이트 표현 용량을 다르게 배정하는 설계야.",
       "concept": "sensitivity-allocated-memory-gating",
       "tag": "memory",
       "topic": "memory",
@@ -4175,6 +4611,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "매팅 결과의 넓은 영역 편차와 국소 경계 오류를 서로 다른 보정 구조로 다루는 접근이다.",
       "concept": "separated-alpha-level-and-boundary-calibration",
       "tag": "calibration",
       "topic": "calibration",
@@ -4182,6 +4620,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "매팅 결과의 넓은 영역 편차와 국소 경계 오류를 서로 다른 보정 구조로 다루는 접근이다.",
       "concept": "separated-alpha-level-and-boundary-calibration",
       "tag": "diffusion",
       "topic": "diffusion",
@@ -4189,6 +4629,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "매팅 결과의 넓은 영역 편차와 국소 경계 오류를 서로 다른 보정 구조로 다루는 접근이다.",
       "concept": "separated-alpha-level-and-boundary-calibration",
       "tag": "matting",
       "topic": "matting",
@@ -4196,6 +4638,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "물체별 실패에서 공통 원인을 찾아 생성 도구에 반영한다.",
       "concept": "simulation-failure-rule-reuse",
       "tag": null,
       "topic": "simulation",
@@ -4203,6 +4647,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "value의 의미, 실현 방식과 우선순위가 개인이 놓인 사회문화적 상황에 따라 구성된다고 보는 관점이다.",
       "concept": "situated-theory-of-value",
       "tag": "alignment",
       "topic": "alignment",
@@ -4210,6 +4656,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "value의 의미, 실현 방식과 우선순위가 개인이 놓인 사회문화적 상황에 따라 구성된다고 보는 관점이다.",
       "concept": "situated-theory-of-value",
       "tag": "anthropology",
       "topic": "anthropology",
@@ -4217,6 +4665,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "value의 의미, 실현 방식과 우선순위가 개인이 놓인 사회문화적 상황에 따라 구성된다고 보는 관점이다.",
       "concept": "situated-theory-of-value",
       "tag": "values",
       "topic": "values",
@@ -4224,6 +4674,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상·보정값·로봇 상태를 같은 시점에 묶고 실행 요청의 상태를 명확히 관리하는 설계야.",
       "concept": "snapshot-consistent-robot-execution",
       "tag": "harness",
       "topic": "harness",
@@ -4231,6 +4683,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상·보정값·로봇 상태를 같은 시점에 묶고 실행 요청의 상태를 명확히 관리하는 설계야.",
       "concept": "snapshot-consistent-robot-execution",
       "tag": "robotics",
       "topic": "robotics",
@@ -4238,6 +4692,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델 가중치를 바꾸지 않고 이미지·비디오 예시를 문맥에 배치해 원하는 시각 변환을 전달하는 방식이다.",
       "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4245,6 +4701,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델 가중치를 바꾸지 않고 이미지·비디오 예시를 문맥에 배치해 원하는 시각 변환을 전달하는 방식이다.",
       "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
       "tag": "in-context-learning",
       "topic": "in-context-learning",
@@ -4252,6 +4710,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델 가중치를 바꾸지 않고 이미지·비디오 예시를 문맥에 배치해 원하는 시각 변환을 전달하는 방식이다.",
       "concept": "spatiotemporal-example-conditioning-for-video-in-context-learning",
       "tag": "video",
       "topic": "video",
@@ -4259,6 +4719,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기억이 자신의 다음 갱신에 쓰일 표현과 보폭을 만들 때 생기는 피드백을 제어하는 내부 학습 구조다.",
       "concept": "stability-matched-self-referential-memory",
       "tag": "memory",
       "topic": "memory",
@@ -4266,6 +4728,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기억이 자신의 다음 갱신에 쓰일 표현과 보폭을 만들 때 생기는 피드백을 제어하는 내부 학습 구조다.",
       "concept": "stability-matched-self-referential-memory",
       "tag": "stability",
       "topic": "stability",
@@ -4273,6 +4737,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기억이 자신의 다음 갱신에 쓰일 표현과 보폭을 만들 때 생기는 피드백을 제어하는 내부 학습 구조다.",
       "concept": "stability-matched-self-referential-memory",
       "tag": "vision",
       "topic": "computer-vision",
@@ -4280,6 +4746,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 파이프라인의 각 단계가 실제 받은 입력을 기준으로 평가 대상을 구분한다.",
       "concept": "stage-scoped-creative-control-evaluation",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4287,6 +4755,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 파이프라인의 각 단계가 실제 받은 입력을 기준으로 평가 대상을 구분한다.",
       "concept": "stage-scoped-creative-control-evaluation",
       "tag": "previsualization",
       "topic": "previsualization",
@@ -4294,6 +4764,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "생성 파이프라인의 각 단계가 실제 받은 입력을 기준으로 평가 대상을 구분한다.",
       "concept": "stage-scoped-creative-control-evaluation",
       "tag": "video",
       "topic": "video",
@@ -4301,6 +4773,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "방향성 입체 상자와 개체 속성을 카메라에 맞는 식별·의미·운동 맵으로 변환하는 절차다.",
       "concept": "state-augmented-box-control-compilation",
       "tag": "geometry",
       "topic": "geometry",
@@ -4308,6 +4782,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "방향성 입체 상자와 개체 속성을 카메라에 맞는 식별·의미·운동 맵으로 변환하는 절차다.",
       "concept": "state-augmented-box-control-compilation",
       "tag": "rendering",
       "topic": "rendering",
@@ -4315,6 +4791,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "방향성 입체 상자와 개체 속성을 카메라에 맞는 식별·의미·운동 맵으로 변환하는 절차다.",
       "concept": "state-augmented-box-control-compilation",
       "tag": "world-models",
       "topic": "world-model",
@@ -4322,6 +4800,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 토큰은 임베딩에서 시작하고 이전 토큰의 반복 기억을 읽으며 예측 전용 계산은 기억 생성과 분리한다.",
       "concept": "strict-prefix-loop-memory-with-separated-readout",
       "tag": "attention",
       "topic": "attention",
@@ -4329,6 +4809,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 토큰은 임베딩에서 시작하고 이전 토큰의 반복 기억을 읽으며 예측 전용 계산은 기억 생성과 분리한다.",
       "concept": "strict-prefix-loop-memory-with-separated-readout",
       "tag": "language-model",
       "topic": "language-model",
@@ -4336,6 +4818,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "현재 토큰은 임베딩에서 시작하고 이전 토큰의 반복 기억을 읽으며 예측 전용 계산은 기억 생성과 분리한다.",
       "concept": "strict-prefix-loop-memory-with-separated-readout",
       "tag": "recurrence",
       "topic": "recurrence",
@@ -4343,6 +4827,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "두 영상의 특징 대응을 양방향 좌표계로 계산하고 제어점의 이동을 통해 매끄러운 변형장을 예측하는 정합 방식이다.",
       "concept": "symmetric-correlation-elastic-registration",
       "tag": "registration",
       "topic": "registration",
@@ -4350,6 +4836,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "두 영상의 특징 대응을 양방향 좌표계로 계산하고 제어점의 이동을 통해 매끄러운 변형장을 예측하는 정합 방식이다.",
       "concept": "symmetric-correlation-elastic-registration",
       "tag": "vision",
       "topic": "computer-vision",
@@ -4357,6 +4845,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "목표 모델의 문맥 표현을 재사용해 초안 모델은 짧은 미래 구간만 예측하는 방식이다.",
       "concept": "target-conditioned-local-drafting",
       "tag": "inference",
       "topic": "inference",
@@ -4364,6 +4854,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "목표 모델의 문맥 표현을 재사용해 초안 모델은 짧은 미래 구간만 예측하는 방식이다.",
       "concept": "target-conditioned-local-drafting",
       "tag": "speculative-decoding",
       "topic": "speculative-decoding",
@@ -4371,6 +4863,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성 생성 모델을 증류할 때 과제 성격에 따라 출력 분포 증류와 정답 감독을 나누는 절차다.",
       "concept": "task-routed-audio-distillation",
       "tag": "audio",
       "topic": "audio",
@@ -4378,6 +4872,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성 생성 모델을 증류할 때 과제 성격에 따라 출력 분포 증류와 정답 감독을 나누는 절차다.",
       "concept": "task-routed-audio-distillation",
       "tag": "distillation",
       "topic": "distillation",
@@ -4385,6 +4881,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "음성 생성 모델을 증류할 때 과제 성격에 따라 출력 분포 증류와 정답 감독을 나누는 절차다.",
       "concept": "task-routed-audio-distillation",
       "tag": "flow-matching",
       "topic": "flow-matching",
@@ -4392,6 +4890,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기법에서 지각 효과를 거쳐 서사 기능으로 가는 경로를 만들어 각 단계와 연결 추론을 따로 묻는다.",
       "concept": "technique-perception-narrative-graph",
       "tag": "cinematography",
       "topic": "cinematography",
@@ -4399,6 +4899,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "기법에서 지각 효과를 거쳐 서사 기능으로 가는 경로를 만들어 각 단계와 연결 추론을 따로 묻는다.",
       "concept": "technique-perception-narrative-graph",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4406,6 +4908,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "기법에서 지각 효과를 거쳐 서사 기능으로 가는 경로를 만들어 각 단계와 연결 추론을 따로 묻는다.",
       "concept": "technique-perception-narrative-graph",
       "tag": "vision",
       "topic": "computer-vision",
@@ -4413,6 +4917,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 행동 지시의 접근 범위를 시간 창과 구간으로 제한하는 조건화 방식이야.",
       "concept": "temporally-scoped-action-conditioning",
       "tag": "attention",
       "topic": "attention",
@@ -4420,6 +4926,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상 행동 지시의 접근 범위를 시간 창과 구간으로 제한하는 조건화 방식이야.",
       "concept": "temporally-scoped-action-conditioning",
       "tag": "world-model",
       "topic": "world-model",
@@ -4427,6 +4935,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "행동의 시간 순서와 상태를 중간 표현으로 기술하고 그 결과 관측을 생성해 후보 행동을 검토하는 방법이다.",
       "concept": "time-grounded-simulative-reasoning",
       "tag": "simulation",
       "topic": "simulation",
@@ -4434,6 +4944,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "행동의 시간 순서와 상태를 중간 표현으로 기술하고 그 결과 관측을 생성해 후보 행동을 검토하는 방법이다.",
       "concept": "time-grounded-simulative-reasoning",
       "tag": "video",
       "topic": "video",
@@ -4441,6 +4953,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "행동의 시간 순서와 상태를 중간 표현으로 기술하고 그 결과 관측을 생성해 후보 행동을 검토하는 방법이다.",
       "concept": "time-grounded-simulative-reasoning",
       "tag": "world-model",
       "topic": "world-model",
@@ -4448,6 +4962,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "장기 상태에는 조각 요약을, 현재 음향 생성에는 프레임별 특징을 전달하는 조건 구조다.",
       "concept": "two-timescale-causal-audiovisual-conditioning",
       "tag": "audio",
       "topic": "audio",
@@ -4455,6 +4971,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "장기 상태에는 조각 요약을, 현재 음향 생성에는 프레임별 특징을 전달하는 조건 구조다.",
       "concept": "two-timescale-causal-audiovisual-conditioning",
       "tag": "conditioning",
       "topic": "conditioning",
@@ -4462,6 +4980,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "장기 상태에는 조각 요약을, 현재 음향 생성에는 프레임별 특징을 전달하는 조건 구조다.",
       "concept": "two-timescale-causal-audiovisual-conditioning",
       "tag": "streaming",
       "topic": "streaming",
@@ -4469,6 +4989,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "정적 장면과 시간별 사건을 별도 기억으로 보관하고 검증된 관찰만 상태에 반영한다.",
       "concept": "validation-gated-scene-event-memory",
       "tag": "memory",
       "topic": "memory",
@@ -4476,6 +4998,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "정적 장면과 시간별 사건을 별도 기억으로 보관하고 검증된 관찰만 상태에 반영한다.",
       "concept": "validation-gated-scene-event-memory",
       "tag": "video",
       "topic": "video",
@@ -4483,6 +5007,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "정적 장면과 시간별 사건을 별도 기억으로 보관하고 검증된 관찰만 상태에 반영한다.",
       "concept": "validation-gated-scene-event-memory",
       "tag": "world-state",
       "topic": "world-state",
@@ -4490,6 +5016,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "로봇 조작의 부분 진전과 완료 조건을 분리해 학습 난도를 높이는 방법이다.",
       "concept": "verified-progress-curriculum-for-robot-use-policies",
       "tag": "curriculum",
       "topic": "curriculum",
@@ -4497,6 +5025,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "로봇 조작의 부분 진전과 완료 조건을 분리해 학습 난도를 높이는 방법이다.",
       "concept": "verified-progress-curriculum-for-robot-use-policies",
       "tag": "reinforcement-learning",
       "topic": "reinforcement-learning",
@@ -4504,6 +5034,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "로봇 조작의 부분 진전과 완료 조건을 분리해 학습 난도를 높이는 방법이다.",
       "concept": "verified-progress-curriculum-for-robot-use-policies",
       "tag": "robotics",
       "topic": "robotics",
@@ -4511,6 +5043,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "합성 과제를 학습에 쓰기 전에 그 과제의 검사기가 정답과 오답을 제대로 구분하는지 확인하는 절차다.",
       "concept": "verifier-gated-task-synthesis",
       "tag": "agents",
       "topic": "agent",
@@ -4518,6 +5052,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "합성 과제를 학습에 쓰기 전에 그 과제의 검사기가 정답과 오답을 제대로 구분하는지 확인하는 절차다.",
       "concept": "verifier-gated-task-synthesis",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4525,6 +5061,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "합성 과제를 학습에 쓰기 전에 그 과제의 검사기가 정답과 오답을 제대로 구분하는지 확인하는 절차다.",
       "concept": "verifier-gated-task-synthesis",
       "tag": "synthetic-data",
       "topic": "synthetic-data",
@@ -4532,6 +5070,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "여러 운영체제에서 같은 평가 계약을 적용하고 실제로 저장된 결과를 검사하는 평가 방식이다.",
       "concept": "versioned-cross-platform-final-state-evaluation",
       "tag": "agent",
       "topic": "agent",
@@ -4539,6 +5079,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "여러 운영체제에서 같은 평가 계약을 적용하고 실제로 저장된 결과를 검사하는 평가 방식이다.",
       "concept": "versioned-cross-platform-final-state-evaluation",
       "tag": "computer-use",
       "topic": "computer-use",
@@ -4546,6 +5088,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "여러 운영체제에서 같은 평가 계약을 적용하고 실제로 저장된 결과를 검사하는 평가 방식이다.",
       "concept": "versioned-cross-platform-final-state-evaluation",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4553,6 +5097,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "빠짐없는 경우 분류와 건전한 필요조건을 연결하면 각 경우의 불만족이 원래 반례를 배제한다.",
       "concept": "visibility-enclosure-to-certified-boolean-refutation",
       "tag": "formal-verification",
       "topic": "formal-verification",
@@ -4560,6 +5106,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "빠짐없는 경우 분류와 건전한 필요조건을 연결하면 각 경우의 불만족이 원래 반례를 배제한다.",
       "concept": "visibility-enclosure-to-certified-boolean-refutation",
       "tag": "geometry",
       "topic": "geometry",
@@ -4567,6 +5115,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "빠짐없는 경우 분류와 건전한 필요조건을 연결하면 각 경우의 불만족이 원래 반례를 배제한다.",
       "concept": "visibility-enclosure-to-certified-boolean-refutation",
       "tag": "sat",
       "topic": "sat",
@@ -4574,6 +5124,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "이미지와 외부 사실을 연결한 핵심 상태를 빠짐없이 회복했는지 평가하는 관점이야.",
       "concept": "visual-evidence-state-coverage",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4581,6 +5133,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "이미지와 외부 사실을 연결한 핵심 상태를 빠짐없이 회복했는지 평가하는 관점이야.",
       "concept": "visual-evidence-state-coverage",
       "tag": "visual-search",
       "topic": "visual-search",
@@ -4588,6 +5142,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "visual experience에서 world structure를 학습·유지하고 새로운 관찰에 적응해 prediction, discovery와 action으로 일반화하는 연구 agenda다.",
       "concept": "visual-general-intelligence",
       "tag": "computer-vision",
       "topic": "computer-vision",
@@ -4595,6 +5151,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "visual experience에서 world structure를 학습·유지하고 새로운 관찰에 적응해 prediction, discovery와 action으로 일반화하는 연구 agenda다.",
       "concept": "visual-general-intelligence",
       "tag": "general-intelligence",
       "topic": "general-intelligence",
@@ -4602,6 +5160,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "visual experience에서 world structure를 학습·유지하고 새로운 관찰에 적응해 prediction, discovery와 action으로 일반화하는 연구 agenda다.",
       "concept": "visual-general-intelligence",
       "tag": "world-model",
       "topic": "world-model",
@@ -4609,6 +5169,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 관찰 이미지에서 이동할 지점을 고르면 실행기가 실제 이동 경로와 제어를 처리한다.",
       "concept": "visual-point-navigation-interface",
       "tag": "agent",
       "topic": "agent",
@@ -4616,6 +5178,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 관찰 이미지에서 이동할 지점을 고르면 실행기가 실제 이동 경로와 제어를 처리한다.",
       "concept": "visual-point-navigation-interface",
       "tag": "navigation",
       "topic": "navigation",
@@ -4623,6 +5187,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "모델이 관찰 이미지에서 이동할 지점을 고르면 실행기가 실제 이동 경로와 제어를 처리한다.",
       "concept": "visual-point-navigation-interface",
       "tag": "robotics",
       "topic": "robotics",
@@ -4630,6 +5196,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 생각하는 동안에도 세계 시간이 흐르는 조건에서 결과와 전체 행동 경로를 평가한다.",
       "concept": "world-clock-embodied-evaluation",
       "tag": "evaluation",
       "topic": "evaluation",
@@ -4637,6 +5205,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 생각하는 동안에도 세계 시간이 흐르는 조건에서 결과와 전체 행동 경로를 평가한다.",
       "concept": "world-clock-embodied-evaluation",
       "tag": "latency",
       "topic": "latency",
@@ -4644,6 +5214,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트가 생각하는 동안에도 세계 시간이 흐르는 조건에서 결과와 전체 행동 경로를 평가한다.",
       "concept": "world-clock-embodied-evaluation",
       "tag": "robotics",
       "topic": "robotics",
@@ -4651,6 +5223,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다.",
       "concept": "preferentist-value-alignment",
       "tag": null,
       "topic": "llm",
@@ -4658,6 +5232,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "두 LLM 응답 중 선호되는 답을 골라 reward model 또는 DPO를 학습한다.",
       "concept": "preferentist-value-alignment",
       "tag": null,
       "topic": "language-model",
@@ -4665,6 +5241,8 @@
       "field": "example_ko"
     },
     {
+      "record": null,
+      "excerpt": "preference가 value를 충분히 대표하고, rationality는 preference satisfaction의 극대화이며, preference data 최적화가 AI safety를 만든다고 가정한다.",
       "concept": "preferentist-value-alignment",
       "tag": null,
       "topic": "values",
@@ -4672,6 +5250,8 @@
       "field": "core_idea_ko"
     },
     {
+      "record": null,
+      "excerpt": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
       "concept": "block-causal-video-streaming",
       "tag": null,
       "topic": "video",
@@ -4679,6 +5259,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "확률 보정은 모델이 제시한 확률과 실제 정답 빈도가 얼마나 맞는지 살피는 개념입니다. 높은 확률을 자주 말하는 것 자체가 좋은 보정은 아닙니다.",
       "concept": "confidence-calibration",
       "tag": null,
       "topic": "calibration",
@@ -4686,6 +5268,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "텍스트와 잠재 벡터가 섞인 이력을 토큰으로 재구성하지 않고 계산 상태로 이어간다.",
       "concept": "hybrid-context-working-memory-continuation",
       "tag": null,
       "topic": "memory",
@@ -4693,6 +5277,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "다음 실행에 필요한 전문가를 예측하되 최종 라우터가 다른 집합을 고르는 대신 예측 집합 자체를 실행에 사용한다.",
       "concept": "prediction-as-routing-prefetch",
       "tag": null,
       "topic": "routing",
@@ -4700,6 +5286,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "가설의 평가를 실제로 기여한 연구 이력에만 배분하고 해당 응답 토큰을 선택해 학습하는 방식이다.",
       "concept": "provenance-bounded-hypothesis-credit",
       "tag": null,
       "topic": "agent",
@@ -4707,6 +5295,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "중간 사고를 언어 token으로 출력하지 않고 연속 hidden workspace를 반복 갱신하는 추론 방식이다.",
       "concept": "recurrent-latent-reasoning",
       "tag": null,
       "topic": "latent-reasoning",
@@ -4714,6 +5304,8 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "에이전트 프롬프트가 편집될 때도 남아 있는 가장 깊은 의미 경계의 recurrent-state checkpoint를 복원하는 FreeToken의 상태 재사용 기법이다.",
       "concept": "semantic-aware-state-caching",
       "tag": null,
       "topic": "caching",
@@ -4721,10 +5313,30 @@
       "field": "overview_ko"
     },
     {
+      "record": null,
+      "excerpt": "기하 반례가 존재하면 반드시 만족해야 할 명제식을 만들고 그 식의 불만족을 인증한다.",
       "concept": "visibility-enclosure-to-certified-boolean-refutation",
       "tag": null,
       "topic": "verification",
       "reason": "반례를 배제할 수 있는지 논리적으로 검사한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "news:news-b8d15c129b8995d5",
+      "excerpt": "소리의 압축 표현을 시간 순서대로 받아 짧은 파형 조각으로 복원하는 과정이다.",
+      "concept": "streaming-latent-speech-decoding",
+      "tag": "오디오 코덱",
+      "topic": "audio-codec",
+      "reason": "압축된 소리 특징을 재생할 파형으로 바꾸는 과정이 코덱의 복호화 단계에 해당한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "news:news-b8d15c129b8995d5",
+      "excerpt": "짧은 파형 조각으로 복원하는 과정이다.",
+      "concept": "streaming-latent-speech-decoding",
+      "tag": "음성 합성",
+      "topic": "speech-synthesis",
+      "reason": "Phonon이 텍스트로부터 생성한 음성 특징을 순차적으로 파형으로 바꾸는 합성의 마지막 단계다.",
       "field": "overview_ko"
     }
   ],
@@ -4734,49 +5346,67 @@
       "target": "utility",
       "kind": "related_to",
       "reason": "선호 순서를 수치로 표현해 최적화하는 접근이다.",
-      "concept": "preferentist-value-alignment"
+      "concept": "preferentist-value-alignment",
+      "tags": null
     },
     {
       "source": "alignment",
       "target": "preferences",
       "kind": "related_to",
       "reason": "사람의 선택을 가치 정렬의 학습 신호로 활용한다.",
-      "concept": "preferentist-value-alignment"
+      "concept": "preferentist-value-alignment",
+      "tags": null
     },
     {
       "source": "llm",
       "target": "language-model",
       "kind": "narrower_than",
       "reason": "대규모 언어 모델은 큰 자료와 매개변수 규모로 학습한 언어 모델이다.",
-      "concept": "preferentist-value-alignment"
+      "concept": "preferentist-value-alignment",
+      "tags": null
     },
     {
       "source": "scientific-agent",
       "target": "agent",
       "kind": "narrower_than",
       "reason": "가설과 실험을 다루는 연구 과제에 특화된 에이전트다.",
-      "concept": "provenance-bounded-hypothesis-credit"
+      "concept": "provenance-bounded-hypothesis-credit",
+      "tags": null
     },
     {
       "source": "state-cache",
       "target": "caching",
       "kind": "narrower_than",
       "reason": "재사용 대상으로 중간 계산 상태를 보관한다.",
-      "concept": "semantic-aware-state-caching"
+      "concept": "semantic-aware-state-caching",
+      "tags": null
     },
     {
       "source": "routing",
       "target": "mixture-of-experts",
       "kind": "related_to",
       "reason": "전문가 혼합 모델에서 라우팅은 실행할 전문가를 정한다.",
-      "concept": "prediction-as-routing-prefetch"
+      "concept": "prediction-as-routing-prefetch",
+      "tags": null
     },
     {
       "source": "formal-verification",
       "target": "verification",
       "kind": "narrower_than",
       "reason": "논리식과 증명 절차로 조건을 검사하는 검증 방식이다.",
-      "concept": "visibility-enclosure-to-certified-boolean-refutation"
+      "concept": "visibility-enclosure-to-certified-boolean-refutation",
+      "tags": null
+    },
+    {
+      "source": "audio-codec",
+      "target": "speech-synthesis",
+      "kind": "related_to",
+      "reason": "잠재 표현을 이용한 음성 합성에서 코덱의 복원기가 예측된 소리 특징을 들을 수 있는 파형으로 변환한다.",
+      "concept": "streaming-latent-speech-decoding",
+      "tags": [
+        "오디오 코덱",
+        "음성 합성"
+      ]
     }
   ]
 }

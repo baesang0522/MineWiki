@@ -1,0 +1,176 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.26709",
+  "analysis_sha256": "b1f140f39071b32204359e183d4d2c149e89ea38ec9be75cfe5ea217f58eae4d",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Executable world state",
+      "aliases": [],
+      "tags": [],
+      "content": {
+        "overview_ko": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
+        "why_needed_ko": "관찰 영상 밖의 사실도 미래 행동과 결과에 영향을 준다.",
+        "core_idea_ko": "상태의 기준을 엔진에 두고 영상 생성은 해당 상태를 표현하게 한다.",
+        "steps_ko": [
+          "개체와 규칙 초기화",
+          "행동 유효성 확인",
+          "효과와 사건 적용",
+          "상태 보존"
+        ],
+        "formula_or_procedure_ko": "현재 상태와 행동을 실행 규칙에 적용해 다음 상태를 계산한다.",
+        "example_ko": "인물이 화면 밖으로 나가도 체력과 진영이 유지돼 다시 등장할 때 같은 규칙이 적용되는 설명용 예시다.",
+        "advantages_ko": [
+          "규칙을 직접 편집하고 검사할 수 있다.",
+          "비시각적 사실을 보존한다."
+        ],
+        "limitations_ko": [
+          "초기 프로그램의 정확성이 필요하다.",
+          "렌더러의 시각적 충실도는 별도 문제다."
+        ],
+        "changed_components_ko": [
+          "세계 사실과 전이의 권위 있는 저장 위치"
+        ],
+        "unchanged_components_ko": [
+          "관찰 영상의 세부 외형을 생성하는 역할"
+        ],
+        "uncertainty_ko": "전투 장면의 거친 상태 지표를 평가했으며 모든 규칙과 개체별 정밀 대응을 검증한 것은 아니다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Constructing the world.",
+          "source": "huggingface_markdown",
+          "excerpt": "The world w is represented as a Three.js scene program incorporating collision geometry, joints for movable parts, and camera bounds. Time-varying quantities modulated by a task, such as camera pose or the opening angle of a cabinet door, are termed _controls_. To construct w, the Scene Builder estimates spatial layout, object placement, and scale from I_{w}. It then compares rendered previews against I_{w} and inspects auxiliary viewpoints to refine geometry hidden in the reference view.",
+          "line_start": 66,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "처음 사진에서 장면 만들기"
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.4 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "During execution, the world program maintains states of objects and movable parts regardless of camera visibility, recording them in S_{c} to render proxy video P_{c} along the specified camera trajectory (see [Section A.4](https://arxiv.org/html/2612.26709#A1.SS4 \"A.4 State Representation and Execution ‣ Appendix A Proxy Construction Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\") for state representation and execution details). With the selected adapter fixed, the renderer synthesizes the corresponding video conditioned on P_{c} and subject reference images J_{c}.",
+          "line_start": 120,
+          "line_end": 123,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · 3.4 Inference"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "카메라 밖에서도 상태가 남아야 물체를 다시 만났을 때 무엇을 그려야 하는지 검사할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Review-guided per-world renderer adaptation",
+      "aliases": [
+        "검토 기반 세계별 영상 생성기 적응"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "세계마다 검사를 통과한 대리 영상과 합성 영상의 쌍으로 생성기를 조정한다.",
+        "why_needed_ko": "조건만 제공해도 생성기가 세부 동작을 어길 수 있다.",
+        "core_idea_ko": "현재 실패는 수리하고 반복 실패는 다음 과제로 구성한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "후보 검토와 재생 자료 혼합 뒤 추가 가중치를 조정하고 다시 검사한다.",
+        "example_ko": "서랍을 여는 장면이 어긋나면 다른 각도의 열기 과제를 만든다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "심사자가 놓친 결함도 학습에 들어갈 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 15,
+          "section_title": "Updating the dedicated renderer.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathcal{N}_{w}^{(r)} denote the new training pairs (P_{c},J_{c},V_{c}) accepted by video production in round r. To retain supervision from prior rounds, we sample a replay set \\mathcal{H}_{w}^{(r)} from the preceding training set \\mathcal{D}_{w}^{(r-1)}, stratified by task category with one replayed pair per two new pairs.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "새 훈련 쌍과 복습 자료의 비율"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "영상 한 편의 결함을 고치는 과정과 후속 과제의 생성기를 바꾸는 과정을 이어 준다.",
+      "prerequisites": [
+        "Executable world state"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

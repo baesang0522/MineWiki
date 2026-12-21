@@ -1,0 +1,149 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.27220",
+  "analysis_sha256": "2af16f414e776fb0588692b2d75eec64356d532b223f8318c84ba625b55fe577",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Joint latent stem attention",
+      "aliases": [
+        "잠재 악기 트랙 공동 주의"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "악기별 중간 표현이 서로의 단서를 읽도록 한다.",
+        "why_needed_ko": "같은 음을 여러 악기가 연주하면 개별 판단이 충돌할 수 있다.",
+        "core_idea_ko": "복원 전에 다른 악기 후보를 참고한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "혼합 표현을 분기하고 공동 주의 연산 뒤 파형을 복원한다.",
+        "example_ko": "기타 소리를 추정하며 관악기 후보를 함께 본다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "동시에 같은 음을 연주하면 분리가 여전히 어렵다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "압축된 혼합음에서 여러 후보가 정보를 교환하는 지점을 찾으면 독립 추정과의 차이가 보인다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Presence-conditioned remix consistency",
+      "aliases": [
+        "등장 악기 조건부 재혼합 일관성"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "실제 있는 악기 출력만 합쳐 원곡과 비교한다.",
+        "why_needed_ko": "없는 악기에 오차를 떠넘기는 일을 줄여야 한다.",
+        "core_idea_ko": "등장 정보를 복원 오차의 계산 범위에 반영한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "등장한 출력을 더하고 나머지에서 나온 에너지를 따로 잰다.",
+        "example_ko": "플루트 없는 곡에서는 플루트 출력을 합산에서 제외한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "합계가 정확해도 개별 소리가 옳다는 보장은 없다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Due to the sparsity and skewness of our stem distribution, and considering our main train objective, the less frequent stems are more prone to _residual dump (bleeding)_ or _silence prediction_. We add three regularization terms.\n\nFirst, we include a _remix consistency_ term to discourage zero prediction. Assuming that a rare stem, e.g. sitar, converged to predicting silence; then, including a consistency term for the remix over present stems gives these rare slots another presence in the loss while excluding them when they are absent, penalizing zero prediction.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Second, to decrease leakage of residual error into less frequent stems (bleeding), we add another regularization over the absent terms.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "As an absent slot has no reference, only energy it should not emit, we regularize it with a leakage ratio in the mel domain,\n\n\\mathcal{L}_{\\mathrm{absent}}\\;=\\;\\frac{\\alpha_{\\text{",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "Energy-ratio metrics such as cSDR are undefined when the reference is silent, which is the common case once most targets are absent from most excerpts.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "PES drops by 5.3 dB and false activations from 22.6\\% to 14.5\\%, at an unchanged miss rate.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "등장 여부를 기준으로 원곡 보존과 잘못된 소리의 억제를 나누는 원리다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

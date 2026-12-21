@@ -1,0 +1,213 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "Predicting visible and unseen rays.",
+          "summary_ko": "학생에게 드러난 위치도 교사의 답을 곧바로 복사할 수 없는 경우가 두 가지 있다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Predicting visible and unseen rays.",
+              "source": "huggingface_markdown",
+              "excerpt": "When a target ray lies outside \\Omega_{C}, its representation must be inferred from surrounding context. When a target ray lies inside \\Omega_{C}, its local RGB signal is observed by the student, yet predicting the teacher’s representation remains nontrivial for two reasons. First, the teacher observes all of \\mathbb{S}^{2}, so its token at u\\in\\Omega_{C} incorporates global context unavailable to the masked student. Second, when R_{T}\\neq R_{S}, the local surface around u undergoes nonlinear 2D warping between the student’s rotated ERP grid and the teacher’s canonical grid.",
+              "line_start": 97,
+              "line_end": 100,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보이는 영역에 남는 예측 문제"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.1. Panoramic Predictive Architecture",
+          "summary_ko": "학생 인코더가 계산하는 위치와 예측기가 답해야 할 위치는 서로 다르다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "4.1. Panoramic Predictive Architecture",
+              "source": "huggingface_markdown",
+              "excerpt": "Given an omnidirectional observation I:\\mathbb{S}^{2}\\to\\mathbb{R}^{3}, we partition the student’s ERP patch grid into visible context tokens C and masked tokens M. The student encoder f_{\\theta} processes only C, and a transformer predictor g_{\\phi} takes these context embeddings along with positional tokens for all supervised locations i\\in C\\cup M to output predictions p_{i}. In parallel, the teacher encoder f_{\\xi} processes the unmasked panorama; its outputs are detached and \\xi is updated as an exponential moving average of \\theta.",
+              "line_start": 111,
+              "line_end": 114,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "예측기와 인코더의 역할"
+            },
+            {
+              "section_order": 12,
+              "section_title": "4.1. Panoramic Predictive Architecture",
+              "source": "huggingface_markdown",
+              "excerpt": "In our controlled DINOv3 comparisons, continuous and probabilistic instances share the exact initialization, masking pattern, optimizer, and predictor g_{\\phi}, differing only in the prototype projection head and matching loss.",
+              "line_start": 111,
+              "line_end": 114,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "예측기와 인코더의 역할"
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+          "summary_ko": "대응점을 구하려면 학생 카메라에서 본 방향을 두 카메라가 공유하는 기준 방향으로 먼저 옮긴다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+              "source": "huggingface_markdown",
+              "excerpt": "Student ray u_{i}\\in\\mathbb{S}^{2} corresponds to the identical physical ray\n\n(1)u_{i}^{T}=R_{T}^{-1}R_{S}u_{i}\n\nin the teacher frame.",
+              "line_start": 115,
+              "line_end": 136,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "광선의 주소 바꾸기"
+            },
+            {
+              "section_order": 13,
+              "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+              "source": "huggingface_markdown",
+              "excerpt": "The teacher remains in a canonical upright frame while the student is rotated.",
+              "line_start": 115,
+              "line_end": 136,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "광선의 주소 바꾸기"
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "4.3. Asymmetric-Resolution Targets and ERP Chart Jacobian",
+          "summary_ko": "구면 위에서 회전은 작은 영역의 실제 입체각을 보존하지만 평면에 표시되는 면적은 위치에 따라 변한다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "4.3. Asymmetric-Resolution Targets and ERP Chart Jacobian",
+              "source": "huggingface_markdown",
+              "excerpt": "Because R_{T}^{-1}R_{S}\\in\\mathrm{SO}(3) preserves spherical solid angle d\\Omega=\\cos\\phi\\,d\\phi\\,d\\lambda, a student site at latitude \\phi_{S} mapped to teacher latitude \\phi_{T} induces a 2\\times 2 raster Jacobian D\\Phi_{R}(u_{i}) with area determinant |\\det D\\Phi_{R}(u_{i})|=\\cos\\phi_{S}/\\cos\\phi_{T}.",
+              "line_start": 137,
+              "line_end": 144,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "면적은 어디서 변하나"
+            }
+          ]
+        },
+        {
+          "section_order": 17,
+          "section_title": "Probabilistic latent prediction (360°-JEPA-P)",
+          "summary_ko": "확률 방식에서는 교사와 학생이 같은 대표 패턴 목록에 각각 얼마나 가까운지를 분포로 나타낸다.",
+          "evidence": [
+            {
+              "section_order": 17,
+              "section_title": "Probabilistic latent prediction (360°-JEPA-P)",
+              "source": "huggingface_markdown",
+              "excerpt": "Predictor outputs and aligned teacher features are mapped by online prototype heads (using DINO/iBOT centering and temperature sharpening ([Caron et al., 2021](https://arxiv.org/html/2612.22573#bib.bib11); [Zhou et al., 2021](https://arxiv.org/html/2612.22573#bib.bib61)), without semantic class labels) into distributions q_{i}^{S},q_{i}^{T}\\in\\Delta^{K-1} over K=8{,}192 learned prototypes:\n\n(7)\\ell_{i}^{\\mathrm{P}}=-\\sum_{k=1}^{K}\\operatorname{sg}(q_{ik}^{T})\\log q_{ik}^{S}.\n\nIn our controlled DINOv3 factorial, all conditions omit any global [CLS] token loss and supervise identical masked and visible patch sets.",
+              "line_start": 159,
+              "line_end": 166,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "정답 이름 없이 만드는 확률"
+            }
+          ]
+        },
+        {
+          "section_order": 29,
+          "section_title": "Separating target transport from rotation augmentation.",
+          "summary_ko": "공통 회전 조건에서도 학생은 기울어진 사진을 충분히 볼 수 있으므로 회전 노출 자체의 효과를 견제할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 29,
+              "section_title": "Separating target transport from rotation augmentation.",
+              "source": "huggingface_markdown",
+              "excerpt": "Across V-JEPA 2.1-L seeds 42, 43, and 44, rotating both student and teacher together (R_{T}=R_{S}=R) yields 44.55 upright and 33.04 rotated mIoU, whereas transporting targets from an upright teacher (R_{T}=I,R_{S}=R) reaches 48.18 and 46.69—giving paired rotated gains of +12.50, +13.86, and +14.59 points (+13.65\\pm 1.07 mean \\pm",
+              "line_start": 227,
+              "line_end": 230,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같이 돌리는 대조군"
+            }
+          ]
+        },
+        {
+          "section_order": 30,
+          "section_title": "Visible-ray transport accounts for most tilt robustness.",
+          "summary_ko": "보이는 조각에만 다른 자세의 목표를 주고 가린 조각의 목표는 그대로 둬도 두 기울기 축에서 분할 점수가 크게 올랐다.",
+          "evidence": [
+            {
+              "section_order": 30,
+              "section_title": "Visible-ray transport accounts for most tilt robustness.",
+              "source": "huggingface_markdown",
+              "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+              "line_start": 231,
+              "line_end": 240,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+            },
+            {
+              "section_order": 30,
+              "section_title": "Visible-ray transport accounts for most tilt robustness.",
+              "source": "huggingface_markdown",
+              "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+              "line_start": 231,
+              "line_end": 240,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+            }
+          ]
+        },
+        {
+          "section_order": 47,
+          "section_title": "7. Limitations and Future Work",
+          "summary_ko": "중력 방향에는 실내 공간의 깊이를 짐작하는 단서가 들어 있다.",
+          "evidence": [
+            {
+              "section_order": 47,
+              "section_title": "7. Limitations and Future Work",
+              "source": "huggingface_markdown",
+              "excerpt": "Our formulation exploits the exact, occlusion-free ray bijection induced by 3D camera rotations about a fixed optical center; extending ray-aligned latent prediction to 360^{\\circ} video with camera translation, depth-dependent parallax, and dynamic scene motion is a natural next step. Because 360°-JEPA aligns stride-16 token representations through a lightweight predictor rather than enforcing algebraic group equivariance or pixel-level reconstruction, sub-patch high-frequency restoration still benefits from pixel skip connections or multi-scale decoders.",
+              "line_start": 437,
+              "line_end": 440,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "회전 대칭을 넓힐 때의 비용"
+            },
+            {
+              "section_order": 47,
+              "section_title": "7. Limitations and Future Work",
+              "source": "huggingface_markdown",
+              "excerpt": "Finally, multi-pass continuation on indoor-heavy corpora requires conservative update schedules to prevent outdoor domain drift, and full \\mathrm{SO}(3) invariance trades a modest gravity-aligned depth prior—motivating broader indoor–outdoor omnidirectional corpora and orientation-conditioned readouts.",
+              "line_start": 437,
+              "line_end": 440,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "회전 대칭을 넓힐 때의 비용"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

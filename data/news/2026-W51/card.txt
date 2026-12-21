@@ -1,0 +1,4 @@
+11.5 MB  | English, 9 built-in voices
+80 ms frame at a time
+Mimi codec's decoder turns them into audio
+cc-by-nc-4.0

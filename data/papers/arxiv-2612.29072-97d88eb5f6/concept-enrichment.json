@@ -1,0 +1,237 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.29072",
+  "analysis_sha256": "f8f7c5ac1df5eba46a3c38da43b0579ea48e19f3a53f19c64b5932f41edb5a6f",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Demonstration-state atomic task training",
+      "aliases": [
+        "시범 상태 기반 단위 과제 학습"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "시범 중간 상태에서 독립적으로 검증할 짧은 과제를 시작한다.",
+        "why_needed_ko": "처음 단계에서 실패하면 뒷부분을 연습하기 어렵다.",
+        "core_idea_ko": "성공에 이르는 길에서 다양한 시작 상태를 고른다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "상태를 복원하고 짧은 지시를 내린 뒤 목표 달성만 채점한다.",
+        "example_ko": "이미 컵을 든 상태에서 내려놓기를 연습한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "시뮬레이터가 시작 상태를 복원할 수 있어야 한다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Atomic-Task Training",
+          "source": "arxiv_html",
+          "excerpt": "Full-task rollouts rarely succeed, and progress on individual subtasks receives no reward.\nWe therefore first train the policy on these subtasks, which we call atomic tasks . Demonstrations provide start states, not actions. The base policy rarely completes the first subtask, so it cannot reliably reach the states where later ones begin.\nSuccessful demonstrations provide valid states throughout the task.\nWe use them only to construct atomic tasks and never train the policy to reproduce their actions, so it learns entirely through RL.",
+          "line_start": 443,
+          "line_end": 483,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시범을 시작 상태로 바꾸기"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1 Atomic-Task Training",
+          "source": "arxiv_html",
+          "excerpt": "Grasping ends when the gripper closes on the object, and placing ends when it opens and releases the object.\nOther subtasks, such as opening a drawer, end when their goal condition is met.\nEach subtask receives its own instruction, so “put the soup in the basket” becomes “pick up the soup” and “place it in the basket”.\nIntermediate states along the trajectory then become start states, as Figure 2 shows.\nGrasping starts at the beginning of the subtask or halfway through the reach, and placing starts when the object has just been grasped, has been lifted, or is halfway through the carry.\nThe simulator restores each state as the start of an independent rollout, so the policy can practice later subtasks without first completing the earlier ones.\nEach rollout sees only the current state and the subtask instruction, lasts at most 10 turns, and is rewarded only for completing this subtask.",
+          "line_start": 443,
+          "line_end": 483,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시범을 시작 상태로 바꾸기"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.1 Atomic-Task Training",
+          "source": "arxiv_html",
+          "excerpt": "Atomic tasks improve rollout efficiency. At the first training step, 40% of the rollouts are useful, compared with 12% when the same base model trains on full tasks.",
+          "line_start": 443,
+          "line_end": 483,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시범을 시작 상태로 바꾸기"
+        },
+        {
+          "section_order": 32,
+          "section_title": "C.2 Judging an Atomic Task",
+          "source": "arxiv_html",
+          "excerpt": "an Atomic Task An atomic task has a binary outcome, which the simulator decides without any learned model. Table 9 gives the rules.\nGrasping and placing have a single attempt, since the gripper action ends the rollout. Table 9 : When a rollout of an atomic task ends and when it succeeds.",
+          "line_start": 2428,
+          "line_end": 2523,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "집게를 닫았다는 사실과 성공 판정"
+        },
+        {
+          "section_order": 32,
+          "section_title": "C.2 Judging an Atomic Task",
+          "source": "arxiv_html",
+          "excerpt": "Grasping the gripper closes for the first time the hand is raised by 5 cm and the named object rises with it by at least 2 cm Placing, not the last subtask the gripper opens the goal condition holds after the scene has settled, and the object stays behind when the hand is raised by 5 cm Placing, the l",
+          "line_start": 2428,
+          "line_end": 2523,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "집게를 닫았다는 사실과 성공 판정"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "시범에서 가져오는 정보가 행동 정답인지 연습의 출발점인지 구별하는 핵심이다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Thinking Allowance Reward",
+      "aliases": [
+        "차례별 추론 허용량 보상"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "차례별 기준을 넘긴 추론량만 성공 보상의 할인에 사용한다.",
+        "why_needed_ko": "추론을 일괄 제한하면 필요한 계획도 사라진다.",
+        "core_idea_ko": "각 차례의 초과분만 누적한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "누적 초과량을 할인 척도로 나눈 값에 1을 더하고 그 역수를 성공 보상으로 준다.",
+        "example_ko": "첫 계획에는 더 큰 여유를 둔다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "훈련 초기에 유용한 길이가 다른 과제에서도 적절할지는 불확실하다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "3.2 Thinking Allowance Reward",
+          "source": "arxiv_html",
+          "excerpt": "Atomic tasks make more rollouts useful, but the reward still ignores the length of the reasoning, so each rollout keeps growing.\nThe Thinking Allowance Reward (TAR) gives each turn an allowance, within which the policy can think freely, and penalizes only the excess. Each turn has a thinking allowance.",
+          "line_start": 484,
+          "line_end": 736,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "허용량을 남겨 두는 이유"
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.2 Thinking Allowance Reward",
+          "source": "arxiv_html",
+          "excerpt": "As Figure 4 shows, it is the median thinking length per turn in the base model’s successful rollouts.\nThis gives a 1 = 3.5 a_{1}=3.5 k tokens for the first turn, which plans the task, and a = 1 a=1 k tokens for each later turn.\nBoth values stay fixed during training. Only excess thinking is penalized.",
+          "line_start": 484,
+          "line_end": 736,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "허용량을 남겨 두는 이유"
+        },
+        {
+          "section_order": 8,
+          "section_title": "3.2 Thinking Allowance Reward",
+          "source": "arxiv_html",
+          "excerpt": "We discount the reward of a successful rollout by its total excess E E across all turns, which gives the reward r r , E = ∑ t = 1 T max ⁡ ( 0 , ℓ t − a t ) , r = 1 1 + E / s , E=\\sum_{t=1}^{T}\\max(0,\\,\\ell_{t}-a_{t}),\\qquad r=\\frac{1}{1+E/s}, (2) where s s sets the strength of the discount.\nIn the example of Figure 4 , an excess of 6.7k tokens lowers the reward from 1 to 0.54.\nA failed rollout still receives 0, so every success earns more than any failure.\nExtra turns cost nothing as long as each stays within its allowance.\nThe reward stays simple and verifiable, as it depends only on task success and token counts.",
+          "line_start": 484,
+          "line_end": 736,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "허용량을 남겨 두는 이유"
+        },
+        {
+          "section_order": 33,
+          "section_title": "C.3 Thinking Allowance Reward",
+          "source": "arxiv_html",
+          "excerpt": "The thinking length of a turn is the number of tokens before its first end-of-thinking tag, or all of its tokens if the tag is missing.\nThe allowances are medians over the successful rollouts of the first training step, rounded from 3,537 tokens over 554 first turns and 1,070 tokens over 1,433 later turns. Truncation. A truncated rollout receives 0.",
+          "line_start": 2524,
+          "line_end": 2542,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "로봇 사용 정책의 강화학습과 추론 비용 평가 · C.3 Thinking Allowance Reward"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "성공한 행동을 비교할 때 필요한 계획을 보존하고 불필요하게 길어진 부분만 구분한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Action-aware Context Dropping",
+      "aliases": [
+        "행동 인식 문맥 축소"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "끝난 동작의 상세 관찰 일부를 실행 중에 제거한다.",
+        "why_needed_ko": "이전의 모든 화면이 쌓이면 매번 읽을 내용이 많아진다.",
+        "core_idea_ko": "집게 동작을 경계로 삼아 현재 과제의 단서를 보존한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "첫 차례와 최근 경계 이후를 유지하고 나머지는 행동과 상태를 남긴다.",
+        "example_ko": "컵을 쥔 뒤 접근하던 때의 연속 사진을 덜어 낸다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "집게 신호가 과제 전환과 항상 일치하지는 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 Action-aware Context Dropping",
+          "source": "arxiv_html",
+          "excerpt": "Even with shorter reasoning, the memory cost at inference still grows with every turn.\nThe history keeps the thinking and camera frames of all earlier turns, so the context and its KV cache grow linearly with the number of turns.\nOn LIBERO, this history takes up more than 90% of PEAR’s context. Action-aware Context Dropping (ACD) removes the part that the policy no longer needs.\nIt is used only at inference, and training always keeps the full history.",
+          "line_start": 737,
+          "line_end": 775,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고정 창과 동작 경계의 차이"
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 Action-aware Context Dropping",
+          "source": "arxiv_html",
+          "excerpt": "Keeping a fixed number of recent turns is inefficient.\nA one-turn window reduces success by 3.2 points, while a four-turn window recomputes 13.7k tokens per turn, because it keeps invalidating the prefix cache.\nWe instead use gripper actions as boundaries between subtasks ( James and Davison, 2022 ; Shridhar et al., 2023 ) .\nAs shown in Figure 6 , ACD keeps the first turn, which holds the initial plan, and all turns since the last gripper action.\nThis includes the gripper turn itself, so the policy can check whether the action succeeded, and removing it reduces success from 73.0% to 71.2%.",
+          "line_start": 737,
+          "line_end": 775,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고정 창과 동작 경계의 차이"
+        },
+        {
+          "section_order": 34,
+          "section_title": "C.4 Action-aware Context Dropping",
+          "source": "arxiv_html",
+          "excerpt": "A turn counts as a gripper action when it changes the gripper width by at least 1 cm.\nACD keeps the first turn, the turn of the last gripper action, and all turns after it.\nFrom every other earlier turn, it removes the thinking and the camera frames and keeps the action and the robot state.\nThe system prompt and the task instruction always stay, and the limit of 256k tokens per episode still counts the full history.",
+          "line_start": 2543,
+          "line_end": 2554,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정리 뒤에 남는 기록"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "첫 계획과 진행 중인 행동에 필요한 관측을 남기면서 과거 입력 비용을 줄이는 방법이다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

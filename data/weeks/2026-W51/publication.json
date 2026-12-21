@@ -1,0 +1,119 @@
+{
+  "reference_week": "2026-W51",
+  "window_start": "2026-11-23",
+  "window_end": "2026-12-20",
+  "window_weeks": [
+    "2026-W48",
+    "2026-W49",
+    "2026-W50",
+    "2026-W51"
+  ],
+  "papers": [
+    {
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "source_url": "https://arxiv.org/abs/2612.22573",
+      "doi": null,
+      "arxiv_id": "2612.22573",
+      "stable_id": "arxiv:2612.22573",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-14",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+      "source_url": "https://arxiv.org/abs/2612.27220",
+      "doi": null,
+      "arxiv_id": "2612.27220",
+      "stable_id": "arxiv:2612.27220",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+      "source_url": "https://arxiv.org/abs/2612.24780",
+      "doi": null,
+      "arxiv_id": "2612.24780",
+      "stable_id": "arxiv:2612.24780",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-15",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+      "source_url": "https://arxiv.org/abs/2612.26709",
+      "doi": null,
+      "arxiv_id": "2612.26709",
+      "stable_id": "arxiv:2612.26709",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-16",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Reconsolidatable Streaming 3D Reconstruction",
+      "source_url": "https://arxiv.org/abs/2611.36099",
+      "doi": null,
+      "arxiv_id": "2611.36099",
+      "stable_id": "arxiv:2611.36099",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-26",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "source_url": "https://deepmind.google/research/publications/275202",
+      "doi": null,
+      "arxiv_id": "2612.08376",
+      "stable_id": "arxiv:2612.08376",
+      "source": "google_deepmind",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-12-04",
+      "date_source": "official",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    },
+    {
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "source_url": "https://arxiv.org/abs/2612.29072",
+      "doi": null,
+      "arxiv_id": "2612.29072",
+      "stable_id": "arxiv:2612.29072",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-17",
+      "date_source": "arxiv_submitted",
+      "warnings": [
+        "수식·표 구조는 텍스트와 대체 텍스트 중심으로 보존됩니다."
+      ]
+    }
+  ]
+}

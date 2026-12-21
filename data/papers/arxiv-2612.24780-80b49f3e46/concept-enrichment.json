@@ -1,0 +1,137 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.24780",
+  "analysis_sha256": "05a136379d1b638680da80feb2285a5066b6a7b005417bb6335ec09d8fde06c2",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Executable visual programs",
+      "aliases": [],
+      "tags": [],
+      "content": {
+        "overview_ko": "시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.",
+        "why_needed_ko": "완성된 그림만으로는 물체 단위의 편집 위치를 찾기 어렵다.",
+        "core_idea_ko": "명명한 요소에 그리기와 변환 명령을 묶는다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "대상을 정하고 모양과 속성을 기록한 뒤 실행해 위치를 대조한다.",
+        "example_ko": "시계의 바늘을 묶어 중심을 기준으로 회전한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "실행 가능해도 사용자가 원하는 단위로 분해됐는지는 별개다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Inverse Rendering",
+          "source": "arxiv_html",
+          "excerpt": "We formulate image-to-SVG projection as inverse rendering : conditioned solely on the encoded input image, the model autoregressively synthesizes an executable SVG program specifying shapes, appearance attributes, text, and layer composition. To complete the inverse-rendering loop, we extract the generated <svg>...</svg> document, parse it as XML, and render it back into pixel space for direct comparison against the input image. Unlike source-string matching alone, this execution-based verification directly exposes visual discrepancies—such as missing text, displaced contours, and incorrect layer overlap—that code-level inspection may miss.",
+          "line_start": 304,
+          "line_end": 310,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "문법과 보이는 결과를 나누기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "명령을 실행해 그림으로 되돌릴 수 있어야 문자열의 차이와 시각적 차이를 분리해 검사할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Render-guided SVG feedback",
+      "aliases": [
+        "렌더링 기반 벡터 그림 피드백"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "생성 문서를 그린 뒤 원본과 비교한 신호로 생성기를 개선한다.",
+        "why_needed_ko": "문자열만으로 그림의 완성도를 평가하기 어렵다.",
+        "core_idea_ko": "실행 결과를 다음 학습의 자료와 보상으로 사용한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "프로그램을 그리고 유사도로 선별한 뒤 글자 인식까지 반영한다.",
+        "example_ko": "작은 노선 번호가 빠진 안내판에 문자 보상으로 신호를 준다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "유사한 화면이 곧 같은 편집 구조를 의미하지는 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "3.3 Data Flywheel",
+          "source": "arxiv_html",
+          "excerpt": "We first annotate a seed batch of image–SVG pairs using Internet-sourced data. This initial dataset is used to train the model with cross-entropy, providing the starting point for an iterative data flywheel. In each subsequent round r r , the current model generates candidate SVG programs for reference images.",
+          "line_start": 328,
+          "line_end": 346,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 Data Flywheel",
+          "source": "arxiv_html",
+          "excerpt": "Based on their reconstruction similarity, generated SVGs are divided into positive and negative examples. High-quality reconstructions serve as positive examples for cross-entropy training, while low-quality reconstructions provide negative examples for unlikelihood training.",
+          "line_start": 328,
+          "line_end": 346,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 Data Flywheel",
+          "source": "arxiv_html",
+          "excerpt": "After the initial training on annotated data, we train the model on the filtered data and use the updated model to generate candidates for the next screening round. Repeating generation, rendering, RGB-similarity filtering, and training closes the loop between model development and data construction, with the aim of progressively improving the supervision available for image-to-SVG learning.",
+          "line_start": 328,
+          "line_end": 346,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.5 Unlikelihood Post-Training with Positive and Negative Examples",
+          "source": "arxiv_html",
+          "excerpt": "Starting from the pretrained model, we collect generated SVG outputs and organize them into positive and negative examples. Let 𝒟 + \\mathcal{D}_{+} and 𝒟 − \\mathcal{D}_{-} denote the corresponding sets. Positive examples provide preferred continuations to reinforce, while negative examples identify continuations whose probability should be reduced.",
+          "line_start": 363,
+          "line_end": 392,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "틀린 후보도 버리지 않는 학습"
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.6 Reinforcement Learning for SVG Reconstruction",
+          "source": "arxiv_html",
+          "excerpt": "Starting from the model refined by CE/UL feedback learning, we apply Proximal Policy Optimization (PPO) [ 21 ] to directly optimize the quality of its rendered reconstructions. We view the same autoregressive model P θ P_{\\theta} as a policy π θ \\pi_{\\theta} . For an input image I I , this policy samples an SVG program S S , which is rendered to obtain I ^ = ℛ ⁡ ( S ) \\hat{I}=\\mathcal{R}(S) . The RGB similarity used for sample selection in the flywheel now provides a reward for policy optimization. We complement it with an OCR-based reward to give explicit feedback on reconstructed text, whose small image regions may contribute relatively little to the overall RGB score.",
+          "line_start": 393,
+          "line_end": 430,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "작은 글자를 위한 보상"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "실행한 결과를 학습 예의 선별과 문자 보상에 각각 어떻게 활용하는지 연결해 준다.",
+      "prerequisites": [
+        "Executable visual programs"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

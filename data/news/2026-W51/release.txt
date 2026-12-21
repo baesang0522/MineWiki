@@ -1,0 +1,7 @@
+December 15, 2026
+Upvote 23
+three much smaller English models
+10.3M parameters
+2.7M today
+1.83% vs 2.08% word error rate
+LLM-judged word error rate

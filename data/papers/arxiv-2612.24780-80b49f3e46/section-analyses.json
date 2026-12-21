@@ -1,0 +1,225 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 7,
+          "section_title": "3.1 Inverse Rendering",
+          "summary_ko": "입력 영상의 표현을 받은 모델은 도형과 모양 속성, 문자와 층을 차례로 적는다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3.1 Inverse Rendering",
+              "source": "arxiv_html",
+              "excerpt": "We formulate image-to-SVG projection as inverse rendering : conditioned solely on the encoded input image, the model autoregressively synthesizes an executable SVG program specifying shapes, appearance attributes, text, and layer composition. To complete the inverse-rendering loop, we extract the generated <svg>...</svg> document, parse it as XML, and render it back into pixel space for direct comparison against the input image. Unlike source-string matching alone, this execution-based verification directly exposes visual discrepancies—such as missing text, displaced contours, and incorrect layer overlap—that code-level inspection may miss.",
+              "line_start": 304,
+              "line_end": 310,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "문법과 보이는 결과를 나누기"
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "3.3 Data Flywheel",
+          "summary_ko": "처음에는 인터넷에서 모은 그림과 대응 문서에 표기를 붙여 출발점을 마련한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "3.3 Data Flywheel",
+              "source": "arxiv_html",
+              "excerpt": "We first annotate a seed batch of image–SVG pairs using Internet-sourced data. This initial dataset is used to train the model with cross-entropy, providing the starting point for an iterative data flywheel. In each subsequent round r r , the current model generates candidate SVG programs for reference images.",
+              "line_start": 328,
+              "line_end": 346,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+            },
+            {
+              "section_order": 9,
+              "section_title": "3.3 Data Flywheel",
+              "source": "arxiv_html",
+              "excerpt": "Based on their reconstruction similarity, generated SVGs are divided into positive and negative examples. High-quality reconstructions serve as positive examples for cross-entropy training, while low-quality reconstructions provide negative examples for unlikelihood training.",
+              "line_start": 328,
+              "line_end": 346,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+            },
+            {
+              "section_order": 9,
+              "section_title": "3.3 Data Flywheel",
+              "source": "arxiv_html",
+              "excerpt": "After the initial training on annotated data, we train the model on the filtered data and use the updated model to generate candidates for the next screening round. Repeating generation, rendering, RGB-similarity filtering, and training closes the loop between model development and data construction, with the aim of progressively improving the supervision available for image-to-SVG learning.",
+              "line_start": 328,
+              "line_end": 346,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "모델이 바뀌면 학습 후보도 바뀐다"
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.4 Autoregressive Pretraining",
+          "summary_ko": "정답 앞부분을 주는 교사 강요 방식에서는 문서 중간의 토큰을 예측할 때 그 앞의 잘못된 출력 때문에 연쇄적으로 오답이 되는 일을 막을 수 있다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "3.4 Autoregressive Pretraining",
+              "source": "arxiv_html",
+              "excerpt": "Teacher forcing supplies the preceding target tokens when predicting each next token. The released model implements shifted next-token cross-entropy when target labels are supplied.",
+              "line_start": 347,
+              "line_end": 362,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "다음 토큰 학습의 조건"
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.5 Unlikelihood Post-Training with Positive and Negative Examples",
+          "summary_ko": "긍정 예의 뒤를 이어 쓰는 확률을 높이는 한편 부정 예에 나타난 원치 않는 생성을 덜 선택하도록 벌점을 준다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "3.5 Unlikelihood Post-Training with Positive and Negative Examples",
+              "source": "arxiv_html",
+              "excerpt": "Starting from the pretrained model, we collect generated SVG outputs and organize them into positive and negative examples. Let 𝒟 + \\mathcal{D}_{+} and 𝒟 − \\mathcal{D}_{-} denote the corresponding sets. Positive examples provide preferred continuations to reinforce, while negative examples identify continuations whose probability should be reduced.",
+              "line_start": 363,
+              "line_end": 392,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "틀린 후보도 버리지 않는 학습"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.6 Reinforcement Learning for SVG Reconstruction",
+          "summary_ko": "색상 비교는 넓은 영역이 얼마나 원본과 맞는지에 민감하다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "3.6 Reinforcement Learning for SVG Reconstruction",
+              "source": "arxiv_html",
+              "excerpt": "Starting from the model refined by CE/UL feedback learning, we apply Proximal Policy Optimization (PPO) [ 21 ] to directly optimize the quality of its rendered reconstructions. We view the same autoregressive model P θ P_{\\theta} as a policy π θ \\pi_{\\theta} . For an input image I I , this policy samples an SVG program S S , which is rendered to obtain I ^ = ℛ ⁡ ( S ) \\hat{I}=\\mathcal{R}(S) . The RGB similarity used for sample selection in the flywheel now provides a reward for policy optimization. We complement it with an OCR-based reward to give explicit feedback on reconstructed text, whose small image regions may contribute relatively little to the overall RGB score.",
+              "line_start": 393,
+              "line_end": 430,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "작은 글자를 위한 보상"
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "4.2 Roundtable Rubric Construction",
+          "summary_ko": "여러 심사 후보가 원본 그림을 독립적으로 보고 평가할 차원의 중요도와 예 또는 아니오로 대답할 수 있는 질문을 만든다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "4.2 Roundtable Rubric Construction",
+              "source": "arxiv_html",
+              "excerpt": "The evaluation roundtable consists of five general multimodal models, namely GPT-6.2 Astra [ 16 ] , Gemini 4 Carbon [ 11 ] , Claude Opus 5.5 [ 2 ] , Qwen4 Max [ 1 ] , and DeepSeek V4.1 Flash [ 6 ] . Membership is determined by reliable completion of question generation and judging tasks. All five models also participate as SVG generation baselines. Each roundtable model independently examines the reference image and produces a proposal containing dimension weights and yes/no questions.",
+              "line_start": 454,
+              "line_end": 478,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "질문으로 바꾸는 시각 단서"
+            }
+          ]
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.3 Roundtable Evaluation and Scoring",
+          "summary_ko": "심사에 참여하는 모델이 직접 만든 결과는 나머지 네 모델이 평가하고 외부 모델의 결과는 다섯 모델이 본다.",
+          "evidence": [
+            {
+              "section_order": 16,
+              "section_title": "4.3 Roundtable Evaluation and Scoring",
+              "source": "arxiv_html",
+              "excerpt": "Each valid output is blindly evaluated by non-generator roundtable models, yielding four judges for roundtable members and five for external models. Under a conservative factual protocol, judges mark each question true only when the output clearly satisfies the specified visual target. Question pass rates are aggregated into a rubric visual score P m ∈ [ 0,100 ] P_{m}\\in[0,100] using frozen dimension weights and difficulty factors estimated solely from the five roundtable models. To complement rubric checks with direct visual fidelity, we incorporate perceptual similarity via LPIPS [ 31 ] and pixel agreement via PSNR computed from RGB MSE on standardized renders.",
+              "line_start": 479,
+              "line_end": 497,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "심사자의 수와 기준 고정"
+            },
+            {
+              "section_order": 16,
+              "section_title": "4.3 Roundtable Evaluation and Scoring",
+              "source": "arxiv_html",
+              "excerpt": "The combined score for a valid output is s m = 0.50 ​ P m + s m LPIPS + s m PSNR , s_{m}=0.50P_{m}+s^{\\mathrm{LPIPS}}_{m}+s^{\\mathrm{PSNR}}_{m}, (9) while outputs failing validity checks receive s m = 0 s_{m}=0 . The final benchmark score is the mean of s m s_{m} across all 500 images. Because all test images, rubrics, weights, and thresholds are frozen before evaluation, adding new models never alters existing scores.",
+              "line_start": 479,
+              "line_end": 497,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "심사자의 수와 기준 고정"
+            }
+          ]
+        },
+        {
+          "section_order": 17,
+          "section_title": "4.4 Benchmark Results",
+          "summary_ko": "표에 적힌 지각 거리와 신호 대 잡음비 열은 원래 거리나 물리 단위를 그대로 옮긴 값이 아니다.",
+          "evidence": [
+            {
+              "section_order": 17,
+              "section_title": "4.4 Benchmark Results",
+              "source": "arxiv_html",
+              "excerpt": "Table 1 reports the results of Unlimited SVG and seven general multimodal baselines on Unlimited SVG Bench. The LPIPS and PSNR columns denote the mean score contributions of s LPIPS s^{\\mathrm{LPIPS}} (out of 25) and s PSNR s^{\\mathrm{PSNR}} (out of 25), respectively. Table 1: Results of Unlimited SVG and seven general multimodal baselines on Unlimited SVG Bench. Higher values indicate better performance.",
+              "line_start": 498,
+              "line_end": 679,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "결과 표의 단위 확인"
+            },
+            {
+              "section_order": 17,
+              "section_title": "4.4 Benchmark Results",
+              "source": "arxiv_html",
+              "excerpt": "Unlimited SVG Ours 68.6 [67.5, 69.7] 70.9 18.2 14.9 60.8 74.3 87.0 66.4 67.5 Claude Opus 5.5 R 46.6 [45.0, 48.2] 45.0 13.2 10.9 30.8 42.4 72.7 29.5 47.6 Qwen4 Max R 45.8 [44.2, 47.4]",
+              "line_start": 498,
+              "line_end": 679,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "결과 표의 단위 확인"
+            },
+            {
+              "section_order": 17,
+              "section_title": "4.4 Benchmark Results",
+              "source": "arxiv_html",
+              "excerpt": "Unlimited SVG is evaluated by all five roundtable members. Visual P P is on a 0 to 100 scale and weighted by 0.50 in the overall score; LPIPS and PSNR report the mean score contributions s LPIPS s^{\\mathrm{LPIPS}} (max 25) and s PSNR s^{\\mathrm{PSNR}} (max 25), respectively.",
+              "line_start": 498,
+              "line_end": 679,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "결과 표의 단위 확인"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,1013 @@
+{
+  "one_sentence_summary": "AuraWorld에서 에이전트는 장면을 코드로 만들고 그 코드에 맞게 영상을 그렸는지 심사한 뒤 통과한 예로 장면 전용 생성기를 거듭 조정한다.",
+  "abstract_ko": "코드 기반 세계 모델은 실행 가능한 프로그램이 만든 거친 영상으로 확산 모델의 출력을 안내한다. 연구진은 세계를 설계한 에이전트가 생성 결과를 관찰하고 잘못된 부분을 고쳐 의도에 더 가깝게 만들어야 한다고 본다. 참조 사진 한 장에서 실행할 수 있는 장면과 검사를 거친 과제를 만들고 세계마다 작은 추가 가중치를 훈련한다. 매 회차 현재 영상 생성기의 후보를 심사하고 잘못된 조건을 고쳐 학습에 쓸 쌍을 모은다. 이전 회차에서 드러난 약점을 다시 겨냥하거나 더 복잡한 동작을 요구하면서 장면에 맞춘다. 저자들은 제어 충실도와 세계의 일관성, 종합 품질에서 기존 방법보다 개선됐다고 설명한다.",
+  "problem_motivation": "프로그램에 싱크대 위치나 찬장 문의 각도를 적어도 영상 생성기가 그 조건을 항상 지키는 것은 어렵다. 사진 한 장에는 처음부터 가려진 표면도 있다. 장면의 구조를 잘못 정한 문제와 정확히 지정한 동작이 영상으로 옮겨지지 않은 문제를 구분해야 어느 단계에서 수정할지 정할 수 있다.",
+  "contributions": [
+    {
+      "text": "검토자는 동작과 외관을 각기 다른 기준에 맞춰 확인하고 실패의 시간과 영역을 남긴다. 이 피드백으로 현재 후보의 입력 조건을 고쳐 다시 시도한다. 통과한 쌍은 이전 과제 일부와 함께 장면별 적응에 쓰고 갱신된 생성기를 다시 검사해 다음 회차에서 집중할 행동을 고른다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Repairing generation conditions.",
+          "source": "huggingface_markdown",
+          "excerpt": "When a candidate fails review, the Proposer translates f_{c,k} into corrective instructions appended to q_{c,k} to form q_{c,k+1}. Guided by the diagnosed defects, the harness also applies targeted repairs (_defect-guided repair_). For visible appearance or structural defects, such as a missing sink, the image generator synthesizes repair images conditioned on the affected proxy view, I_{w}, and J_{c} following the Proposer’s instructions. A separate image reviewer, distinct from the video Reviewer, verifies each repair image, and approved images are added to \\mathcal{I}_{c,k+1}. Subsequent tasks within the same world reuse these approved images whenever states and views match (_repair image reuse_).",
+          "line_start": 94,
+          "line_end": 103,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "결함에 맞춰 입력을 수리하기"
+        },
+        {
+          "section_order": 15,
+          "section_title": "Updating the dedicated renderer.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathcal{N}_{w}^{(r)} denote the new training pairs (P_{c},J_{c},V_{c}) accepted by video production in round r. To retain supervision from prior rounds, we sample a replay set \\mathcal{H}_{w}^{(r)} from the preceding training set \\mathcal{D}_{w}^{(r-1)}, stratified by task category with one replayed pair per two new pairs.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "새 훈련 쌍과 복습 자료의 비율"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 8,
+      "section_title": "Constructing the world.",
+      "summary_ko": "장면을 만드는 에이전트는 사진 속 배치와 물체 크기를 추정하고 충돌을 계산할 모양과 움직일 부품의 관절, 카메라의 이동 범위를 프로그램에 넣는다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Constructing the world.",
+          "source": "huggingface_markdown",
+          "excerpt": "The world w is represented as a Three.js scene program incorporating collision geometry, joints for movable parts, and camera bounds. Time-varying quantities modulated by a task, such as camera pose or the opening angle of a cabinet door, are termed _controls_. To construct w, the Scene Builder estimates spatial layout, object placement, and scale from I_{w}. It then compares rendered previews against I_{w} and inspects auxiliary viewpoints to refine geometry hidden in the reference view.",
+          "line_start": 66,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "처음 사진에서 장면 만들기"
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "Planning executable tasks.",
+      "summary_ko": "과제에는 참가할 물체와 행동뿐 아니라 관찰할 경로와 기대 결과까지 들어간다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Planning executable tasks.",
+          "source": "huggingface_markdown",
+          "excerpt": "Each plan specifies the participating entities, their intended actions, the camera trajectory, and the expected outcome. Plans span five categories comprising exploration, motion, occlusion, interaction, and physical events. The harness programmatically samples routine exploration and navigation plans while verifying their geometry, visibility, and duplication (_procedural planning_). The Planner authors the remaining plans, such as complex interactions and physical events, and intervenes whenever sampling fails.",
+          "line_start": 70,
+          "line_end": 73,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계획을 모두 새로 쓰지 않는 이유"
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "Building proxy videos.",
+      "summary_ko": "이미 만들어 둔 제어 범위 안에서 카메라만 이동하면 계획을 바로 실행 명령으로 바꿀 수 있다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "Building proxy videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "The harness subsequently translates each plan into an executable task c. When a plan relies solely on existing world controls, such as a camera trajectory within the bounds, the harness compiles it directly (_direct compilation_). Otherwise, the Proxy Builder implements the required behavior, such as a ball rolling off a table, and calibrates its placement, timing, and motion until it executes properly and is visible in preview frames.",
+          "line_start": 74,
+          "line_end": 79,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계획을 실제 움직임으로 바꾸기"
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "Generating and reviewing candidates.",
+      "summary_ko": "장면의 구조와 시간에 따른 변화는 대리 영상과 상태 기록에 맞춰 살피고 물체나 인물의 정체성과 외관은 참조 이미지에 맞춰 살핀다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        }
+      ]
+    },
+    {
+      "section_order": 13,
+      "section_title": "Repairing generation conditions.",
+      "summary_ko": "검토에서 떨어진 후보는 문제 설명을 바탕으로 다음 생성 지시에 교정 내용을 덧붙인다.",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "Repairing generation conditions.",
+          "source": "huggingface_markdown",
+          "excerpt": "When a candidate fails review, the Proposer translates f_{c,k} into corrective instructions appended to q_{c,k} to form q_{c,k+1}. Guided by the diagnosed defects, the harness also applies targeted repairs (_defect-guided repair_). For visible appearance or structural defects, such as a missing sink, the image generator synthesizes repair images conditioned on the affected proxy view, I_{w}, and J_{c} following the Proposer’s instructions. A separate image reviewer, distinct from the video Reviewer, verifies each repair image, and approved images are added to \\mathcal{I}_{c,k+1}. Subsequent tasks within the same world reuse these approved images whenever states and views match (_repair image reuse_).",
+          "line_start": 94,
+          "line_end": 103,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "결함에 맞춰 입력을 수리하기"
+        }
+      ]
+    },
+    {
+      "section_order": 15,
+      "section_title": "Updating the dedicated renderer.",
+      "summary_ko": "새로 통과한 사례만 학습하면 당장 어려운 동작에 집중하는 동안 앞서 잘하던 행동에서 멀어질 수 있다.",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Updating the dedicated renderer.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathcal{N}_{w}^{(r)} denote the new training pairs (P_{c},J_{c},V_{c}) accepted by video production in round r. To retain supervision from prior rounds, we sample a replay set \\mathcal{H}_{w}^{(r)} from the preceding training set \\mathcal{D}_{w}^{(r-1)}, stratified by task category with one replayed pair per two new pairs.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "새 훈련 쌍과 복습 자료의 비율"
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "Planning tasks for the next round.",
+      "summary_ko": "현재 생성기로 이미 다룬 행동을 다시 그려 보고 점수가 낮은 행동을 찾는다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        }
+      ]
+    },
+    {
+      "section_order": 22,
+      "section_title": "Benchmark and metrics.",
+      "summary_ko": "카메라가 원래 장소로 제대로 돌아오지 않은 경우에는 돌아온 뒤의 상태를 판단하기 어렵다.",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "We build our benchmark upon three diverse worlds spanning distinct layouts and visual styles: Sunlit Kitchen, Cloud Café, and Open Plan Living Area. For each world, we curate 50 deduplicated and manually verified unseen test cases covering camera motion, interactions, physical events, and revisits, remaining strictly disjoint from all training and validation tasks. On this full test set, we compare the four code-driven world models across four complementary metrics.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "First, _Control Fidelity_ measures agreement with the proxy in camera motion, scene structure, spatial relationships, and actions. Second, _Appearance Fidelity_ evaluates consistency with the world reference in materials, colors, lighting, and style. Third, _Visual Quality_ assesses image quality, temporal stability, and physical plausibility. Finally, _Revisit Consistency_ examines whether appearance, structure, and state match expectations upon an observed return to the target, with missed returns counted as control failures.\n\nTo include HelixWorld and LingBot-World 2.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "To include HelixWorld and LingBot-World 2.0 under a shared control interface without object-level proxies or dynamic zoom, we select a 30-case camera exploration subset featuring pure translation and rotation under a constant field of view ([Table 2](https://arxiv.org/html/2612.26709#",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "참조 사진에서 실행할 세계를 구성하고 참가자와 행동과 카메라 경로를 정한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Constructing the world.",
+          "source": "huggingface_markdown",
+          "excerpt": "The world w is represented as a Three.js scene program incorporating collision geometry, joints for movable parts, and camera bounds. Time-varying quantities modulated by a task, such as camera pose or the opening angle of a cabinet door, are termed _controls_. To construct w, the Scene Builder estimates spatial layout, object placement, and scale from I_{w}. It then compares rendered previews against I_{w} and inspects auxiliary viewpoints to refine geometry hidden in the reference view.",
+          "line_start": 66,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "처음 사진에서 장면 만들기"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Planning executable tasks.",
+          "source": "huggingface_markdown",
+          "excerpt": "Each plan specifies the participating entities, their intended actions, the camera trajectory, and the expected outcome. Plans span five categories comprising exploration, motion, occlusion, interaction, and physical events. The harness programmatically samples routine exploration and navigation plans while verifying their geometry, visibility, and duplication (_procedural planning_). The Planner authors the remaining plans, such as complex interactions and physical events, and intervenes whenever sampling fails.",
+          "line_start": 70,
+          "line_end": 73,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계획을 모두 새로 쓰지 않는 이유"
+        },
+        {
+          "section_order": 10,
+          "section_title": "Building proxy videos.",
+          "source": "huggingface_markdown",
+          "excerpt": "The harness subsequently translates each plan into an executable task c. When a plan relies solely on existing world controls, such as a camera trajectory within the bounds, the harness compiles it directly (_direct compilation_). Otherwise, the Proxy Builder implements the required behavior, such as a ball rolling off a table, and calibrates its placement, timing, and motion until it executes properly and is visible in preview frames.",
+          "line_start": 74,
+          "line_end": 79,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "계획을 실제 움직임으로 바꾸기"
+        }
+      ]
+    },
+    {
+      "text": "상태가 지시대로 움직였는지와 겉모습이 참조에 맞는지를 나눠 검사한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Repairing generation conditions.",
+          "source": "huggingface_markdown",
+          "excerpt": "When a candidate fails review, the Proposer translates f_{c,k} into corrective instructions appended to q_{c,k} to form q_{c,k+1}. Guided by the diagnosed defects, the harness also applies targeted repairs (_defect-guided repair_). For visible appearance or structural defects, such as a missing sink, the image generator synthesizes repair images conditioned on the affected proxy view, I_{w}, and J_{c} following the Proposer’s instructions. A separate image reviewer, distinct from the video Reviewer, verifies each repair image, and approved images are added to \\mathcal{I}_{c,k+1}. Subsequent tasks within the same world reuse these approved images whenever states and views match (_repair image reuse_).",
+          "line_start": 94,
+          "line_end": 103,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "결함에 맞춰 입력을 수리하기"
+        }
+      ]
+    },
+    {
+      "text": "이번에 통과한 영상과 이전 과제 일부를 모아 장면별 추가 가중치를 갱신한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Updating the dedicated renderer.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathcal{N}_{w}^{(r)} denote the new training pairs (P_{c},J_{c},V_{c}) accepted by video production in round r. To retain supervision from prior rounds, we sample a replay set \\mathcal{H}_{w}^{(r)} from the preceding training set \\mathcal{D}_{w}^{(r-1)}, stratified by task category with one replayed pair per two new pairs.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "새 훈련 쌍과 복습 자료의 비율"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 31,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We presented AuraWorld, an agent harness for self-evolving code-driven world models that places the video renderer inside the agents’ feedback loop to align visual synthesis with their intended world design. Starting from a single reference image, collaborative agents construct an executable world with validated proxies, inspect and repair candidate generations, and recursively adapt a dedicated LoRA renderer while steering subsequent tasks planning toward diagnosed weaknesses and harder behaviors.",
+          "line_start": 238,
+          "line_end": 241,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · 5 Conclusion"
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "서로 다른 실내 세계에서 훈련 및 검증과 겹치지 않는 과제를 마련했다. 카메라와 물체가 지시를 따랐는지, 재질과 빛이 참조에 맞는지, 영상이 안정적인지, 돌아왔을 때 상태가 유지되는지 나눠 본다. 별도로 주방에서 같은 시험 과제를 두고 생성기가 학습 회차에 따라 얼마나 달라지는지 확인했다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "We build our benchmark upon three diverse worlds spanning distinct layouts and visual styles: Sunlit Kitchen, Cloud Café, and Open Plan Living Area. For each world, we curate 50 deduplicated and manually verified unseen test cases covering camera motion, interactions, physical events, and revisits, remaining strictly disjoint from all training and validation tasks. On this full test set, we compare the four code-driven world models across four complementary metrics.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "First, _Control Fidelity_ measures agreement with the proxy in camera motion, scene structure, spatial relationships, and actions. Second, _Appearance Fidelity_ evaluates consistency with the world reference in materials, colors, lighting, and style. Third, _Visual Quality_ assesses image quality, temporal stability, and physical plausibility. Finally, _Revisit Consistency_ examines whether appearance, structure, and state match expectations upon an observed return to the target, with missed returns counted as control failures.\n\nTo include HelixWorld and LingBot-World 2.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "To include HelixWorld and LingBot-World 2.0 under a shared control interface without object-level proxies or dynamic zoom, we select a 30-case camera exploration subset featuring pure translation and rotation under a constant field of view ([Table 2](https://arxiv.org/html/2612.26709#",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate renderer adaptation from the pretrained H3 backbone through Round 2 on the 50 Sunlit Kitchen test cases",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "Successive updates steadily raise Control Fidelity from 81.30 to 95.95 alongside Overall Score. Round 1 substantially boosts Appearance Fidelity and Revisit Consistency, with both gains preserved in Round 2.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "종합 점수 우위의 하단은 2.49점이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        }
+      ]
+    },
+    {
+      "text": "제어 충실도 차이의 상단은 6.77점이다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        }
+      ]
+    },
+    {
+      "text": "주방 제어 충실도는 81.30에서 95.95로 올랐다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate renderer adaptation from the pretrained H3 backbone through Round 2 on the 50 Sunlit Kitchen test cases",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "Successive updates steadily raise Control Fidelity from 81.30 to 95.95 alongside Overall Score. Round 1 substantially boosts Appearance Fidelity and Revisit Consistency, with both gains preserved in Round 2.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "세계 구성과 대리 영상 준비에 별도의 시간이 들며 회차별 효과를 세밀하게 살핀 실험은 주방에 한정된다. 일부 상호작용형 모델과의 비교는 공통으로 줄 수 있는 카메라 이동 과제만 사용한다. 이 결과를 모든 종류의 물체 조작이나 새로운 장소에 바로 적용할 수 있다고 해석하기는 어렵다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 20,
+          "section_title": "Implementation details.",
+          "source": "huggingface_markdown",
+          "excerpt": "World construction takes 0.5 to 2 hours depending on complexity, and building 200 proxies takes about 2 hours across 16 parallel workers.",
+          "line_start": 150,
+          "line_end": 153,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Implementation details."
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "We build our benchmark upon three diverse worlds spanning distinct layouts and visual styles: Sunlit Kitchen, Cloud Café, and Open Plan Living Area. For each world, we curate 50 deduplicated and manually verified unseen test cases covering camera motion, interactions, physical events, and revisits, remaining strictly disjoint from all training and validation tasks. On this full test set, we compare the four code-driven world models across four complementary metrics.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "First, _Control Fidelity_ measures agreement with the proxy in camera motion, scene structure, spatial relationships, and actions. Second, _Appearance Fidelity_ evaluates consistency with the world reference in materials, colors, lighting, and style. Third, _Visual Quality_ assesses image quality, temporal stability, and physical plausibility. Finally, _Revisit Consistency_ examines whether appearance, structure, and state match expectations upon an observed return to the target, with missed returns counted as control failures.\n\nTo include HelixWorld and LingBot-World 2.",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 22,
+          "section_title": "Benchmark and metrics.",
+          "source": "huggingface_markdown",
+          "excerpt": "To include HelixWorld and LingBot-World 2.0 under a shared control interface without object-level proxies or dynamic zoom, we select a 30-case camera exploration subset featuring pure translation and rotation under a constant field of view ([Table 2](https://arxiv.org/html/2612.26709#",
+          "line_start": 158,
+          "line_end": 165,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "재방문이 성립하는 조건"
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate renderer adaptation from the pretrained H3 backbone through Round 2 on the 50 Sunlit Kitchen test cases",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "Successive updates steadily raise Control Fidelity from 81.30 to 95.95 alongside Overall Score. Round 1 substantially boosts Appearance Fidelity and Revisit Consistency, with both gains preserved in Round 2.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "저자들은 장면 프로그램 작성과 영상 검사를 반복적인 생성기 학습으로 연결할 때 의도한 제어와 세계의 지속성을 더 잘 반영할 수 있다고 해석한다. 특히 복잡한 상호작용을 표현하는 데 반복 적응의 이점이 있다고 강조한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "5 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We presented AuraWorld, an agent harness for self-evolving code-driven world models that places the video renderer inside the agents’ feedback loop to align visual synthesis with their intended world design. Starting from a single reference image, collaborative agents construct an executable world with validated proxies, inspect and repair candidate generations, and recursively adapt a dedicated LoRA renderer while steering subsequent tasks planning toward diagnosed weaknesses and harder behaviors.",
+          "line_start": 238,
+          "line_end": 241,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · 5 Conclusion"
+        },
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "종합 점수 우위의 하단은 2.49점이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        }
+      ]
+    },
+    {
+      "text": "제어 충실도 차이의 상단은 6.77점이다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Quantitative comparison.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the full test set, AuraWorld achieves the highest Overall Score across all three evaluators, surpassing the strongest baseline by 2.49 to 5.14 points, and leads Control Fidelity by 3.99 to 6.77 points while maintaining strong Appearance Fidelity and Revisit Consistency ([Table 1](https://arxiv.org/html/2612.26709#S4.T1 \"In 4 Experiments ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 170,
+          "line_end": 175,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Quantitative comparison."
+        }
+      ]
+    },
+    {
+      "text": "주방 제어 충실도는 81.30에서 95.95로 올랐다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate renderer adaptation from the pretrained H3 backbone through Round 2 on the 50 Sunlit Kitchen test cases",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        },
+        {
+          "section_order": 27,
+          "section_title": "Recursive renderer learning.",
+          "source": "huggingface_markdown",
+          "excerpt": "Successive updates steadily raise Control Fidelity from 81.30 to 95.95 alongside Overall Score. Round 1 substantially boosts Appearance Fidelity and Revisit Consistency, with both gains preserved in Round 2.",
+          "line_start": 184,
+          "line_end": 187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · Recursive renderer learning."
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "이 접근의 핵심은 같은 행동을 다시 실행할 기준이 남는다는 데 있다. 화면에서 컵이 사라졌을 때 세계 기록에서도 없어졌는지, 카메라에 가렸는지, 생성기가 빼먹었는지를 대조할 수 있다. 다만 기준 프로그램에 처음부터 잘못 들어간 공간 관계는 그 기준에 충실해질수록 오히려 반복될 수 있다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Constructing the world.",
+          "source": "huggingface_markdown",
+          "excerpt": "The world w is represented as a Three.js scene program incorporating collision geometry, joints for movable parts, and camera bounds. Time-varying quantities modulated by a task, such as camera pose or the opening angle of a cabinet door, are termed _controls_. To construct w, the Scene Builder estimates spatial layout, object placement, and scale from I_{w}. It then compares rendered previews against I_{w} and inspects auxiliary viewpoints to refine geometry hidden in the reference view.",
+          "line_start": 66,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "처음 사진에서 장면 만들기"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.4 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "During execution, the world program maintains states of objects and movable parts regardless of camera visibility, recording them in S_{c} to render proxy video P_{c} along the specified camera trajectory (see [Section A.4](https://arxiv.org/html/2612.26709#A1.SS4 \"A.4 State Representation and Execution ‣ Appendix A Proxy Construction Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\") for state representation and execution details). With the selected adapter fixed, the renderer synthesizes the corresponding video conditioned on P_{c} and subject reference images J_{c}.",
+          "line_start": 120,
+          "line_end": 123,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · 3.4 Inference"
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Executable world state",
+      "explanation_ko": "카메라 밖에서도 상태가 남아야 물체를 다시 만났을 때 무엇을 그려야 하는지 검사할 수 있다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Constructing the world.",
+          "source": "huggingface_markdown",
+          "excerpt": "The world w is represented as a Three.js scene program incorporating collision geometry, joints for movable parts, and camera bounds. Time-varying quantities modulated by a task, such as camera pose or the opening angle of a cabinet door, are termed _controls_. To construct w, the Scene Builder estimates spatial layout, object placement, and scale from I_{w}. It then compares rendered previews against I_{w} and inspects auxiliary viewpoints to refine geometry hidden in the reference view.",
+          "line_start": 66,
+          "line_end": 69,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "처음 사진에서 장면 만들기"
+        },
+        {
+          "section_order": 17,
+          "section_title": "3.4 Inference",
+          "source": "huggingface_markdown",
+          "excerpt": "During execution, the world program maintains states of objects and movable parts regardless of camera visibility, recording them in S_{c} to render proxy video P_{c} along the specified camera trajectory (see [Section A.4](https://arxiv.org/html/2612.26709#A1.SS4 \"A.4 State Representation and Execution ‣ Appendix A Proxy Construction Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\") for state representation and execution details). With the selected adapter fixed, the renderer synthesizes the corresponding video conditioned on P_{c} and subject reference images J_{c}.",
+          "line_start": 120,
+          "line_end": 123,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장면별 영상 생성기를 개선하는 에이전트 시스템 · 3.4 Inference"
+        }
+      ]
+    },
+    {
+      "name": "Review-guided per-world renderer adaptation",
+      "explanation_ko": "영상 한 편의 결함을 고치는 과정과 후속 과제의 생성기를 바꾸는 과정을 이어 준다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let G_{\\theta_{0},\\Delta} denote the renderer parameterized by frozen backbone weights \\theta_{0} and adapter weights \\Delta, where \\Delta=0 corresponds to the base model. For task c, subject reference images J_{c} specify the appearance of newly introduced participants, such as people, animals, or objects.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The Reviewer R evaluates scene structure and dynamics against P_{c} and S_{c}, as well as visual appearance and subject identity against I_{w} and J_{c}, assessing each aspect under the criteria specified in its prompt ([Section B.1](https://arxiv.org/html/2612.26709#A2.SS1 \"B.1 Reviewer ‣ Appendix B Video Production Details ‣ AuraWorld: An Agent Harness for Self-Evolving Code to World\")).",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Generating and reviewing candidates.",
+          "source": "huggingface_markdown",
+          "excerpt": "The resulting feedback f_{c,k} comprises an acceptance decision and a list of localized defects, each identifying the failed criterion, the affected frames, and the corresponding spatial region when applicable. Upon a failed review, \\operatorname{Repair} updates the prompt and visual references as detailed below.",
+          "line_start": 84,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "어떤 자료에 대고 검사하는가"
+        },
+        {
+          "section_order": 15,
+          "section_title": "Updating the dedicated renderer.",
+          "source": "huggingface_markdown",
+          "excerpt": "Let \\mathcal{N}_{w}^{(r)} denote the new training pairs (P_{c},J_{c},V_{c}) accepted by video production in round r. To retain supervision from prior rounds, we sample a replay set \\mathcal{H}_{w}^{(r)} from the preceding training set \\mathcal{D}_{w}^{(r-1)}, stratified by task category with one replayed pair per two new pairs.",
+          "line_start": 108,
+          "line_end": 115,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "새 훈련 쌍과 복습 자료의 비율"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "Given \\Delta_{w}^{(r)}, the Planner designs tasks for the next round along two routes. For _failure targeting_, the renderer equipped with \\Delta_{w}^{(r)} regenerates videos for tasks in \\mathcal{D}_{w}^{(r)} from their proxies and subject references, which the same rubric scores to identify low-scoring tasks and their defects. The Planner then proposes variants that retain the behavior the renderer failed to reproduce while varying its execution or viewpoint, such as action arrangement or camera trajectory.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Planning tasks for the next round.",
+          "source": "huggingface_markdown",
+          "excerpt": "For _harder tasks_, the Planner extends behaviors in \\mathcal{D}_{w}^{(r)} with additional action stages or interactions. These regenerated videos serve strictly for diagnosis without entering training or affecting checkpoint selection.",
+          "line_start": 116,
+          "line_end": 119,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "진단용 영상이 다음 과제가 되는 과정"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "새로운 세계를 별도 적응 없이 처리하는 비용과 임의의 외부 환경에서 장시간 물리 상태를 정확히 유지할 수 있는지는 확인되지 않았다."
+  ],
+  "conflicts": []
+}

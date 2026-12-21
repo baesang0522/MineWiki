@@ -1,0 +1,260 @@
+{
+  "schema_version": "news-v1",
+  "generated_by": "codex-session",
+  "reference_week": "2026-W51",
+  "search_summary_ko": "12월 21일에 12월 14~20일 발표를 대상으로 모델, 학습과 추론, 에이전트 도구, 비전, 로봇과 음성을 일반 검색과 GitHub, Hugging Face, Hacker News 등에서 조사했다. 기존 뉴스와 처리 목록 및 이번 선정 논문의 제목과 사건을 대조했다. GPU 에이전트 실행 환경은 공개 시점과 측정 조건이 불명확해 보류했다. 소형 음성 모델은 발표일과 모델 카드, 코드, 커뮤니티 반응을 확인했다. AI Seeker, explainx, SkyPixelTech와 Reddit의 개별 게시물 본문은 열리지 않아 증거에서 제외했다. 공식 채널의 반응을 독립적인 재현으로 집계하지 않았다.",
+  "items": [
+    {
+      "event_key": "gradium-phonon-small-2026-12-15",
+      "title": "Phonon 소형 영어 음성 합성기와 코덱까지 포함한 배포 크기",
+      "announcement_url": "https://huggingface.co/blog/phonon-small",
+      "published_date": "2026-12-15",
+      "label": "noteworthy",
+      "selection_reason_ko": "발표 글 추천 23건과 추론 저장소 누적 별 647개를 확인했다. 후자는 종전 모델의 관심도 포함한다. 음성을 복원하는 부분까지 계산한 설치 용량과 읽기 오류를 함께 검토할 수 있어 선정했다.",
+      "attention_source_ids": [
+        "release",
+        "runtime"
+      ],
+      "sources": [
+        {
+          "id": "release",
+          "title": "Gradium과 Hugging Face의 소형 Phonon 발표",
+          "url": "https://huggingface.co/blog/phonon-small",
+          "kind": "official",
+          "retrieved_at": "2026-12-21T13:07:09+09:00",
+          "snapshot_path": "data/news/2026-W51/release.txt",
+          "sha256": "6f6e369a0da29a9cbe6e4aa94176d0b4169e3be9f5a143e4bb99a477f0a28bca"
+        },
+        {
+          "id": "card",
+          "title": "내장 화자 모델의 구조와 가중치",
+          "url": "https://huggingface.co/gradium/phonon-4.5m-en-9voices",
+          "kind": "official",
+          "retrieved_at": "2026-12-21T13:07:49+09:00",
+          "snapshot_path": "data/news/2026-W51/card.txt",
+          "sha256": "5ced924f441776fc15cb55ea8b5ade92497a0594a5f8c4c907c844b2a2c31207"
+        },
+        {
+          "id": "runtime",
+          "title": "Gradium 추론 코드와 서버 구현",
+          "url": "https://github.com/gradium-ai/xn-ptts",
+          "kind": "official",
+          "retrieved_at": "2026-12-21T13:07:49+09:00",
+          "snapshot_path": "data/news/2026-W51/runtime.txt",
+          "sha256": "5ab9f6cde94fe88f23e40c6e496ccbbb4f1c672cba953cecc03ade141b638653"
+        }
+      ],
+      "sections": [
+        {
+          "key": "announcement",
+          "title": "무엇이 나왔나",
+          "blocks": [
+            {
+              "title": "영어 모델 세 종류",
+              "body_ko": "Gradium은 12월 15일 영어 문장을 음성으로 읽는 Phonon의 소형 가중치 세 종류를 공개했다. 발표 명칭은 4.5M, 6.8M, 13M이다. 공개 추론 코드에는 직접 서버를 운영해 호출할 수 있는 구현도 있다. 별도 상용 호스팅 API의 지원 범위는 확인하지 못했다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "release",
+                  "excerpt": "December 15, 2026"
+                },
+                {
+                  "source_id": "release",
+                  "excerpt": "three much smaller English models"
+                },
+                {
+                  "source_id": "runtime",
+                  "excerpt": "Phonon 4.5m, 6.8m, 13m"
+                },
+                {
+                  "source_id": "runtime",
+                  "excerpt": "ptts-openai-server"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "background",
+          "title": "배경",
+          "blocks": [
+            {
+              "title": "휴대 기기의 두 가지 예산",
+              "body_ko": "저장 공간은 기기에 설치할 파일을 제한하고 작업 메모리는 실제 재생할 때의 자료를 제한한다. 예컨대 가중치를 낮은 정밀도로 내려받더라도 소리를 복원하며 중간 계산을 높은 정밀도로 유지하면 실행 시 필요한 공간은 더 커질 수 있다.",
+              "provenance": "background",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "mechanism",
+          "title": "작동 원리",
+          "blocks": [
+            {
+              "title": "잠재 표현에서 소리로",
+              "body_ko": "가장 작은 모델의 설명에 따르면 글을 읽어 소리의 특징을 압축한 잠재 표현을 80밀리초 단위로 예측한다. 음성 코덱인 Mimi의 디코더가 각 조각을 사람이 들을 수 있는 파형으로 바꾼다. 생성 도중 앞부분부터 재생할 수 있다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "card",
+                  "excerpt": "80 ms frame at a time"
+                },
+                {
+                  "source_id": "card",
+                  "excerpt": "Mimi codec's decoder turns them into audio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comparison",
+          "title": "기존과 차이",
+          "blocks": [
+            {
+              "title": "복원기까지 경량화",
+              "body_ko": "발표팀은 종전 음성 복원기의 매개변수 수가 약 1,030만 개에서 270만 개로 줄었다고 설명한다. 내장 화자가 아홉인 최소 구성은 코덱을 포함해 양자화한 파일이 11.5 MB다. 모델 이름에 적힌 숫자는 주 네트워크의 규모를 가리킨다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "release",
+                  "excerpt": "10.3M parameters"
+                },
+                {
+                  "source_id": "release",
+                  "excerpt": "2.7M today"
+                },
+                {
+                  "source_id": "card",
+                  "excerpt": "11.5 MB  | English, 9 built-in voices"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "evaluation",
+          "title": "공개 평가",
+          "blocks": [
+            {
+              "title": "어려운 문장을 읽을 때",
+              "body_ko": "발표팀이 날짜나 고유명사 등이 포함된 영어 문장을 읽히고 언어 모델로 단어 오류율을 판정했다. 새 13M 모델에서 1.83%, 종전 31M에서 2.08%를 보고했다. 작을수록 오류가 적은 지표이며 최소 모델의 측정치와 구별해야 한다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "release",
+                  "excerpt": "1.83% vs 2.08% word error rate"
+                },
+                {
+                  "source_id": "release",
+                  "excerpt": "LLM-judged word error rate"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "applications",
+          "title": "활용",
+          "blocks": [
+            {
+              "title": "오프라인 학습 카드",
+              "body_ko": "영어 학습 앱을 시험한다면 먼저 내장 화자로 짧은 예문을 읽혀 본다. 네트워크를 끈 채 같은 문장과 새 문장을 번갈아 넣고 처음 소리가 나는 시간과 끝까지 끊김 없이 들리는지를 나눠 기록한다. 날짜와 약어도 별도로 들어 본다.",
+              "provenance": "example",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "key": "limitations",
+          "title": "한계",
+          "blocks": [
+            {
+              "title": "가중치와 실행기의 조건",
+              "body_ko": "최소 모델 카드에는 영어와 비상업 조건이 포함된 CC BY-NC 4.0이 명시돼 있다. 추론 저장소에는 MIT와 Apache 계열 라이선스가 표시된다. 실행 코드와 앱에 넣을 가중치는 서로 다른 파일이므로 각각의 표시를 확인해야 한다.",
+              "provenance": "official_claim",
+              "evidence": [
+                {
+                  "source_id": "card",
+                  "excerpt": "11.5 MB  | English, 9 built-in voices"
+                },
+                {
+                  "source_id": "card",
+                  "excerpt": "cc-by-nc-4.0"
+                },
+                {
+                  "source_id": "runtime",
+                  "excerpt": "Apache-2.0, MIT licenses found"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "interpretation",
+          "title": "해석",
+          "blocks": [
+            {
+              "title": "어떤 크기를 비교할까",
+              "body_ko": "기기에 넣을 때는 합성기와 복원기를 합친 파일 크기부터 비교하는 편이 유용하다. 그다음 실제 대상 기기에서 첫 음성까지의 지연과 장시간 재생의 끊김을 측정한다. 영어 읽기 오류가 줄었다는 자체 결과로 한국어 품질이나 기기별 전력 소모를 예상하기는 어렵다.",
+              "provenance": "interpretation",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "canonical_name": "Streaming latent speech decoding",
+          "aliases": [
+            "잠재 음성 표현의 스트리밍 복호화"
+          ],
+          "tags": [
+            "음성 합성",
+            "오디오 코덱"
+          ],
+          "content": {
+            "overview_ko": "소리의 압축 표현을 시간 순서대로 받아 짧은 파형 조각으로 복원하는 과정이다.",
+            "why_needed_ko": "긴 발화 전체를 기다릴 때 생기는 재생 지연을 줄여야 한다.",
+            "core_idea_ko": "문장 해석과 파형 생성을 나누고 준비된 구간을 차례로 재생한다.",
+            "steps_ko": [
+              "문장 앞부분을 조건으로 음성 특징을 예측한다.",
+              "복원기로 파형 조각을 만든다.",
+              "재생 중 다음 구간을 준비한다."
+            ],
+            "formula_or_procedure_ko": "한 구간의 재생 길이와 다음 구간을 만드는 데 걸린 시간을 비교해 버퍼 부족 가능성을 살핀다.",
+            "example_ko": "긴 문장이 끝나기 전에 첫 단어의 발음을 들려준다.",
+            "advantages_ko": [
+              "앞부분을 빠르게 들려줄 수 있다."
+            ],
+            "limitations_ko": [
+              "복원이 느리면 구간 사이가 끊긴다."
+            ],
+            "changed_components_ko": [],
+            "unchanged_components_ko": [],
+            "uncertainty_ko": "기기별 적정 버퍼 크기는 실제 부하에 따라 달라진다."
+          },
+          "explanation": {
+            "title": "음성 특징의 시간 단위",
+            "body_ko": "소형 Phonon에서는 압축된 소리 특징을 한 구간씩 예측하고 복원기를 거쳐 재생한다. 이때 한 구간이 표현하는 소리 길이와 장치가 첫 구간을 계산하는 데 쓰는 시간은 서로 다른 양이다.",
+            "provenance": "interpretation",
+            "evidence": [
+              {
+                "source_id": "card",
+                "excerpt": "80 ms frame at a time"
+              },
+              {
+                "source_id": "card",
+                "excerpt": "Mimi codec's decoder turns them into audio"
+              }
+            ]
+          }
+        }
+      ],
+      "related_paper_ids": [
+        "arxiv:2612.27220",
+        "arxiv:2612.15631"
+      ]
+    }
+  ]
+}

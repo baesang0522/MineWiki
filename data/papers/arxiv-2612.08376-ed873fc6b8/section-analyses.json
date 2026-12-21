@@ -1,0 +1,189 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 An Ontology of Idea Provenance",
+          "summary_ko": "예시에서 과일 모양 리모컨을 잠깐 언급한 뒤 다른 사람이 나중에 그 장점을 설명하고 교체할 수 있는 외장으로 아이디어가 확장된다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "2.1 An Ontology of Idea Provenance",
+              "source": "arxiv_html",
+              "excerpt": "Figure 2 shows an example: the user interface designer names a “fruit-shaped remote” in passing, the project manager argues for it 121 turns later, a colleague adds to it (“interchangeable fruit-shaped casings”), and the group adopts the idea. Some questions about a given idea can be answered from a single record, such as: “ what is the turn that first introduced it? ” But an idea’s life also lies in how its records relate to one another. Combining the records, we derive five further labels for the more complex relations of credit assignment. Ancestry traces the chain of earlier ideas an idea descends from, and Consensus names who proposed, challenged and settled it. Trajectory puts these events in order.",
+              "line_start": 466,
+              "line_end": 477,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "생각의 계보를 적는 단위"
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "2.1.1 Building the Records of Ideas",
+          "summary_ko": "회의 요약이나 결정 목록에 적힌 제안 외에도 모델이 기록을 훑으며 최종 결정으로 이어지거나 대안으로 제시됐거나 명시적으로 반대를 받은 생각을 찾는다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "2.1.1 Building the Records of Ideas",
+              "source": "arxiv_html",
+              "excerpt": "Filling this ontology means finding, for every idea in the 246 meetings, each turn where someone mentions the idea, builds on it, argues about it or settles it. The annotator needs to recall every relevant turn in a long transcript. The annotator also needs to judge what happens to the idea at each turn. We developed a model-assisted pipeline to propose the records, and to run a series of checks to filter the annotations. The ideas come from two sources.",
+              "line_start": 478,
+              "line_end": 494,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "분석 대상으로 남기는 기준"
+            },
+            {
+              "section_order": 5,
+              "section_title": "2.1.1 Building the Records of Ideas",
+              "source": "arxiv_html",
+              "excerpt": "The other two thirds are found by the pipeline, which reads each transcript and admits an idea under an inclusion criterion (the scope rule ): the idea led, directly or through ideas that built on it, to a decision the group adopted or modified; or it was put forward as an alternative to such an idea; or someone explicitly objected to it. Remarks made in passing that nobody took up are left out (Appendix C ).",
+              "line_start": 478,
+              "line_end": 494,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "분석 대상으로 남기는 기준"
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "The spark is quiet.",
+          "summary_ko": "대부분의 제안은 이름을 붙이는 일과 이유를 설명하는 일이 한 발언에서 일어난다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "The spark is quiet.",
+              "source": "arxiv_html",
+              "excerpt": "Most proposals are named and argued for in the same turn. But for 6%, the argument comes in a later turn, and about half of the time from someone else. The naming turn is where it is the easiest to miss the idea. The naming turn is longer than the advocacy turn, and uses a smaller share of its words to express the idea (16% vs. 19%).",
+              "line_start": 501,
+              "line_end": 507,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "지지 발언이 더 눈에 띄는 까닭"
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "Ideas are dropped late.",
+          "summary_ko": "어떤 안을 채택하면 다음 단계로 넘어가며 결정을 확인하는 말이 나오기 쉽다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "Ideas are dropped late.",
+              "source": "arxiv_html",
+              "excerpt": "Ideas adopted by the group are usually adopted soon after being named. Ideas that are dropped tend to linger. In the AMI meetings outside the design scenario, roughly four out of five adopted ideas are settled within ten turns of being named, and only two out of five dropped ones; the gap is smaller in the design meetings and not significant in ICSI. Most abandonments happen at or after the idea’s last mention.",
+              "line_start": 508,
+              "line_end": 518,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "버려진 안의 끝을 정하는 난점"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "Why pointers.",
+          "summary_ko": "모델이 유려한 설명을 새로 적기보다 원래 대화의 순번이나 발언자 목록을 반환하게 하면 정답과 직접 대조할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Why pointers.",
+              "source": "arxiv_html",
+              "excerpt": "The answer to each annotation question can be a turn, a participant, a list of identifiers or a closed label, pointing at the conversation rather than paraphrasing it. We could have used free-text answers instead, but those would need a model to judge them, and model judges are costly and sensitive to the prompt, and they could share the very bias that we are testing for, the advocacy pull.",
+              "line_start": 536,
+              "line_end": 542,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "원문을 가리키는 정답"
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "The benchmark.",
+          "summary_ko": "여러 회의에 걸쳐 같은 제품을 설계할 때는 오늘의 대안이 다음 회의의 출발점이 된다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "The benchmark.",
+              "source": "arxiv_html",
+              "excerpt": "The sixteen families of annotations, illustrated on Figure 2 , and defined in full in Appendix H , yield 73,974 items, 61,718 of them at natural length (Table 14 ). We split the benchmark so that no idea appears in more than one split. In the AMI design series an idea can run through all the meetings of a series, so each AMI series goes to one split as a whole; ICSI was annotated one meeting at a time, so each ICSI meeting is assigned on its own (Appendix I ).",
+              "line_start": 543,
+              "line_end": 551,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 제안이 양쪽에 들어가지 않게 하기"
+            }
+          ]
+        },
+        {
+          "section_order": 21,
+          "section_title": "Average accuracy falls on every aspect in the fixed five-model length panel.",
+          "summary_ko": "답을 포함한 발언만 있는 짧은 조건부터 전체 대화를 거쳐 무관한 다른 회의까지 넣는 조건으로 넓혔다.",
+          "evidence": [
+            {
+              "section_order": 21,
+              "section_title": "Average accuracy falls on every aspect in the fixed five-model length panel.",
+              "source": "arxiv_html",
+              "excerpt": "Average accuracy falls on every aspect in the fixed five-model length panel. Meeting records are long, so we test how much length alone costs. We evaluated five Gemini models, which answered one fixed panel of test items at fifteen context lengths. The context length grows from including only the answer-bearing turns to the full transcript, and is then padded with unrelated meetings up to 128k tokens. As shown in Figure 5 , mean accuracy falls on every aspect when the short-window rungs are compared with the padded rungs. It falls most on the items whose answer is to abstain, by 17 points, followed by Reference. Reasoning barely drops. Inception and Fate fall by about the same amount, so length does not explain the gap between them.",
+              "line_start": 633,
+              "line_end": 640,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "길이를 늘렸을 때 무너지는 판단"
+            }
+          ]
+        },
+        {
+          "section_order": 26,
+          "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+          "summary_ko": "기여자를 적으라는 지시가 없으면 요약에 발언자 이름이 자주 생략된다.",
+          "evidence": [
+            {
+              "section_order": 26,
+              "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+              "source": "arxiv_html",
+              "excerpt": "Without being explicitly asked, only 22% of LLM-written summary claims name someone, and the human-written summaries provided with the corpora name someone only 7% of the time. When asked who proposed each idea, the models name someone on three claims in four. On ideas named and argued for by the same person, they credit that person 84% of the time.",
+              "line_start": 676,
+              "line_end": 682,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "사람 이름을 요구하는 요약의 함정"
+            },
+            {
+              "section_order": 26,
+              "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+              "source": "arxiv_html",
+              "excerpt": "Across the four models, 58 credit-aware claims concern ideas named by one speaker and advocated by another (13 to 18 claims per model). On these claims, they credit only the advocate more than twice as often as only the originator, 57% against 24% (only-originator credit, excluding joint credit; Figure 6 a). These results suggest that the phenomenon of advocacy pull of Section 3.4 affects the summaries that people read.",
+              "line_start": 676,
+              "line_end": 682,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "사람 이름을 요구하는 요약의 함정"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

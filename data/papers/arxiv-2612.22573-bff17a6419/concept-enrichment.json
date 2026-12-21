@@ -1,0 +1,127 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.22573",
+  "analysis_sha256": "a872f61cfabcc9fa923cba8afce9c1835d0b0ccb071fd91a62d497b516f5e05c",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Spherical ray correspondence",
+      "aliases": [
+        "구면 광선 대응"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "회전 전후 같은 물리 방향을 가리키는 영상 위치를 짝짓는다.",
+        "why_needed_ko": "경위도 격자의 같은 칸이 서로 다른 대상을 가리킬 수 있다.",
+        "core_idea_ko": "두 카메라의 자세를 공통 좌표계에서 연결한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "영상 좌표를 방향으로 바꾸고 상대 회전 뒤 다시 투영한다.",
+        "example_ko": "천장 조명이 옆으로 옮겨 간 주소를 찾는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "카메라가 이동하면 깊이 정보가 필요할 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+          "source": "huggingface_markdown",
+          "excerpt": "Student ray u_{i}\\in\\mathbb{S}^{2} corresponds to the identical physical ray\n\n(1)u_{i}^{T}=R_{T}^{-1}R_{S}u_{i}\n\nin the teacher frame.",
+          "line_start": 115,
+          "line_end": 136,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "광선의 주소 바꾸기"
+        },
+        {
+          "section_order": 13,
+          "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+          "source": "huggingface_markdown",
+          "excerpt": "The teacher remains in a canonical upright frame while the student is rotated.",
+          "line_start": 115,
+          "line_end": 136,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "광선의 주소 바꾸기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "고정된 중심에서 촬영한 두 파노라마의 같은 방향을 찾아야 위치별 비교가 성립한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Visible-ray latent transport",
+      "aliases": [
+        "가시 광선 잠재 표현 정렬"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "관측한 방향에 대해 다른 자세의 교사 특징을 예측한다.",
+        "why_needed_ko": "같은 표면의 특징이 투영에 따라 달라진다.",
+        "core_idea_ko": "위치 대응을 아는 곳에서 표현의 일관성을 학습한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "광선을 짝짓고 대응하는 교사 특징과 학생 예측을 비교한다.",
+        "example_ko": "기울어진 전등을 보고 정립 영상의 조명 특징을 예측한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "교사의 더 넓은 문맥도 오차에 영향을 준다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Predicting visible and unseen rays.",
+          "source": "huggingface_markdown",
+          "excerpt": "When a target ray lies outside \\Omega_{C}, its representation must be inferred from surrounding context. When a target ray lies inside \\Omega_{C}, its local RGB signal is observed by the student, yet predicting the teacher’s representation remains nontrivial for two reasons. First, the teacher observes all of \\mathbb{S}^{2}, so its token at u\\in\\Omega_{C} incorporates global context unavailable to the masked student. Second, when R_{T}\\neq R_{S}, the local surface around u undergoes nonlinear 2D warping between the student’s rotated ERP grid and the teacher’s canonical grid.",
+          "line_start": 97,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보이는 영역에 남는 예측 문제"
+        },
+        {
+          "section_order": 30,
+          "section_title": "Visible-ray transport accounts for most tilt robustness.",
+          "source": "huggingface_markdown",
+          "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+          "line_start": 231,
+          "line_end": 240,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+        },
+        {
+          "section_order": 30,
+          "section_title": "Visible-ray transport accounts for most tilt robustness.",
+          "source": "huggingface_markdown",
+          "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+          "line_start": 231,
+          "line_end": 240,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "이미 보이는 광선의 목표만 다른 자세에서 가져오는 대조 실험을 이해하는 핵심이다.",
+      "prerequisites": [
+        "Spherical ray correspondence"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

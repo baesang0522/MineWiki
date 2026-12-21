@@ -1,0 +1,124 @@
+{
+  "schema_version": "weekly-synthesis-v1",
+  "reference_week": "2026-W51",
+  "input_sha256": "26bc3bc1225548354977f3b18734be4e8fb57c0cb67035f8adf6b07aca3e76e3",
+  "papers": [
+    {
+      "stable_id": "arxiv:2612.22573",
+      "summary_ko": "360°-JEPA는 같은 자리에서 카메라를 돌렸을 때 같은 방향에 해당하는 특징을 맞힌다. 가려진 부분을 채우는 학습과 이미 보이는 물체의 투영 변화를 견디는 학습을 나눠 실험했다.",
+      "topic": "관점을 바꿔도 유지할 공간 정보"
+    },
+    {
+      "stable_id": "arxiv:2612.27220",
+      "summary_ko": "DeFormer는 스테레오 음악을 열두 악기군으로 분리한다. 악기가 연주될 때의 복원 품질과 연주하지 않을 때 트랙에 새는 소리를 따로 재는 이유가 핵심이다.",
+      "topic": "결과에서 다시 찾는 구성 요소"
+    },
+    {
+      "stable_id": "arxiv:2612.24780",
+      "summary_ko": "Unlimited SVG는 입력 그림을 도형과 글자의 명령으로 옮기고 다시 그린 화면을 학습에 쓴다. 넓은 배경에 묻히기 쉬운 작은 글자에는 문자 인식 보상을 더한다.",
+      "topic": "결과에서 다시 찾는 구성 요소"
+    },
+    {
+      "stable_id": "arxiv:2612.26709",
+      "summary_ko": "AuraWorld는 가상 공간에서 물체가 어떻게 움직여야 하는지 먼저 실행한 뒤 그 결과와 생성 영상을 대조한다. 검사를 통과한 사례로 장소별 생성기를 조정하고 실패한 행동을 다음 과제로 만든다.",
+      "topic": "실행과 검토를 통한 학습"
+    },
+    {
+      "stable_id": "arxiv:2611.36099",
+      "summary_ko": "LingBot-Map 2.0은 뒤늦게 들어온 화면으로 과거 시점 간 관계를 다시 계산한다. VBR 경로 오차는 온라인에서 17.01 m, 끝까지 본 뒤 재정렬하면 4.72 m였다. 두 값에 사용할 수 있는 관측 범위가 다르다.",
+      "topic": "관점을 바꿔도 유지할 공간 정보"
+    },
+    {
+      "stable_id": "arxiv:2612.08376",
+      "summary_ko": "CreativeTrace는 어떤 안을 처음 낸 사람과 나중에 강하게 지지한 사람을 구별하는지 검사한다. 시험한 모든 모델에서 아이디어의 결말을 추적하는 일이 첫 언급을 찾는 일보다 어려웠다.",
+      "topic": "대화에서 기여의 근거 찾기"
+    },
+    {
+      "stable_id": "arxiv:2612.29072",
+      "summary_ko": "PEAR-Go는 성공 시범의 중간 상태에서 짧은 조작을 연습한다. 처음 계획할 여유는 남기고 과도한 추론만 할인한다. LIBERO 성공률은 기존 73.4%에서 76.5%로 올랐지만 실시간 제어에는 이르지 못했다.",
+      "topic": "실행과 검토를 통한 학습"
+    }
+  ],
+  "topic_groups": {
+    "관점을 바꿔도 유지할 공간 정보": [
+      "arxiv:2612.22573",
+      "arxiv:2611.36099"
+    ],
+    "결과에서 다시 찾는 구성 요소": [
+      "arxiv:2612.27220",
+      "arxiv:2612.24780"
+    ],
+    "실행과 검토를 통한 학습": [
+      "arxiv:2612.26709",
+      "arxiv:2612.29072"
+    ],
+    "대화에서 기여의 근거 찾기": [
+      "arxiv:2612.08376"
+    ]
+  },
+  "common_threads_ko": [
+    "방을 한 바퀴 돌아 처음 열어 둔 찬장을 다시 본다고 하자. 360°-JEPA는 같은 자리에서 시선을 돌렸을 때 무엇이 같은 방향인지 계산한다. LingBot-Map은 실제로 이동하며 누적한 위치 오차를 뒤늦은 관측으로 고친다. AuraWorld는 그동안 문이 열려 있었다는 기록을 프로그램에 남겨 돌아온 장면을 그린다.",
+    "전체를 그럴듯하게 복원해도 작은 부분에서 틀릴 수 있다. DeFormer에서는 조용해야 할 트랙의 잡음, Unlimited SVG에서는 빠진 글자, CreativeTrace에서는 이름이 바뀐 제안자가 그 예다. 어떤 오류를 따로 세었는지 보면 각 평가가 필요한 이유가 드러난다."
+  ],
+  "independent_threads_ko": [
+    "PEAR-Go의 비용 절감은 로봇 정책 학습과 추론에서 측정했다. AuraWorld가 만든 영상이 실제 로봇 학습의 비용이나 제어 지연을 줄여 준다는 실험으로 연결되지는 않는다.",
+    "CreativeTrace는 대화에 남아 있는 발언과 제안의 관계를 채점한다. 조직에서 누가 얼마만큼 보상받아야 하는지 혹은 제안 자체가 얼마나 창의적인지는 이 시험 점수로 결정할 수 없다."
+  ],
+  "reading_order": [
+    {
+      "stable_id": "arxiv:2612.27220",
+      "reason_ko": "익숙한 음악에서 출발해 전체를 합친 결과가 맞아도 각 악기에는 오류가 남는 이유를 알아본다."
+    },
+    {
+      "stable_id": "arxiv:2612.24780",
+      "reason_ko": "음악의 트랙을 그림의 도형과 문자로 바꿔 생각해 본다. 실행한 결과와 원본을 비교할 때 작은 부분의 오류를 찾는 방법에 주목한다."
+    },
+    {
+      "stable_id": "arxiv:2612.22573",
+      "reason_ko": "그림의 위치가 달라져도 같은 대상을 확인할 수 있는 특수한 경우인 고정 중심 회전으로 넘어간다."
+    },
+    {
+      "stable_id": "arxiv:2611.36099",
+      "reason_ko": "촬영 위치가 이동하면 앞의 대응 가정이 깨진다. 과거 화면을 다시 참고해 경로를 고치는 과정을 따라간다."
+    },
+    {
+      "stable_id": "arxiv:2612.26709",
+      "reason_ko": "관측으로 공간을 복원하는 방향을 뒤집어 실행한 공간에서 영상을 생성한다. 그 과정에서 어떤 오류를 다시 학습에 쓰는지 살펴본다."
+    },
+    {
+      "stable_id": "arxiv:2612.29072",
+      "reason_ko": "영상을 검토하던 기준이 로봇의 짧은 행동을 검증하는 기준으로 바뀐다. 성공한 시도를 늘리는 효과와 생각을 줄이는 효과를 구별해 읽는다."
+    },
+    {
+      "stable_id": "arxiv:2612.08376",
+      "reason_ko": "마지막으로 발언 순서를 따라가며 최종 결론만 남긴 요약에서 사라지는 기여와 근거를 확인한다."
+    }
+  ],
+  "concept_updates": [
+    "Spherical ray correspondence",
+    "Visible-ray latent transport",
+    "Joint latent stem attention",
+    "Presence-conditioned remix consistency",
+    "Executable visual programs",
+    "Render-guided SVG feedback",
+    "Executable world state",
+    "Review-guided per-world renderer adaptation",
+    "Committed and revisable geometric layers",
+    "Geometric Context Reconsolidation",
+    "Turn-level idea provenance",
+    "Advocacy pull",
+    "Demonstration-state atomic task training",
+    "Thinking Allowance Reward",
+    "Action-aware Context Dropping",
+    "Streaming latent speech decoding"
+  ],
+  "relation_summary_ko": [
+    "AuraWorld에서 Programmable World Model과 AgentGarten, RSI-Anything을 인용했다. PEAR-Go에서는 Show-Harness와 Neso의 인용을 확인했다.",
+    "실행형 시각 프로그램을 공유하는 Unlimited SVG와 Qwen-SVG, Code as Pixels를 함께 읽도록 연결했다. 실행 가능한 세계 상태를 활용하는 AuraWorld와 Vidu S3도 비교 대상으로 제안한다.",
+    "구면 광선 대응에서 가시 광선 정렬로, 실행 가능한 그림에서 렌더링 피드백으로 이어지는 등 다섯 개의 선수 개념 관계는 읽기 순서를 위한 제안이다."
+  ],
+  "unverified": [
+    "수치는 원문이 보고한 조건에 한정된다. 모델 훈련과 물리 장치의 동작을 별도로 재현하지 않았다. arXiv 일괄 메타데이터 조회가 시간 초과됐으며 선정한 일곱 편의 본문은 모두 확보했다.",
+    "소형 Phonon의 영어 읽기 평가는 발표팀 자료다. 외부 게시물 일부는 본문을 확인하지 못해 근거에서 제외했고 한국어 품질이나 독립적인 재현 성적은 확인되지 않았다."
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "stable_id": "arxiv:2612.08376",
+  "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+  "problem": "최초 언급은 긴 발언 한가운데 짧게 끼어 있을 수 있다. 누군가 뒤에 이유를 자세히 설명하면 오히려 그 발언에서 제안의 뜻을 알아보기 쉽다. 또 채택되는 안과 달리 논의에서 빠지는 안은 한참 뒤까지 남아 있다가 명시적 결론 없이 사라질 수 있다. 출발점과 결말을 찾는 데 필요한 읽기 방식이 다르다.",
+  "method": "한 아이디어가 발언마다 언급되고 덧붙여지고 반박되고 정리되는 과정을 기록한다. 한 발언에서 답이 나오는 질문과 여러 기록을 합쳐야 답할 수 있는 질문을 나눈다. 제안의 계보나 누가 반대하고 누가 정리했는지 같은 관계를 순번과 참가자와 정해진 표지로 표현해 원문에 다시 연결한다.",
+  "components": [
+    "Turn-level idea provenance",
+    "Advocacy pull"
+  ],
+  "datasets": [
+    "AMI",
+    "ICSI"
+  ],
+  "metrics": [
+    "exact match"
+  ],
+  "conclusions": [
+    "해당 모델의 시작과 결말 정확도 원점수는 각각 79와 47이다.",
+    "해당 표본에서 Gemini 3.7 Flash의 지지 발언 선택률은 28.7%였다.",
+    "요약에서 지지자만 지목한 비율은 57%였다."
+  ],
+  "limitations": [
+    "영어로 진행한 유럽과 미국의 두 회의 자료를 사용했다. 긴 문맥에는 관계없는 회의도 섞였고 주석 생성에는 한 계열의 모델이 사용됐다. 세밀하게 반론을 분류할 때는 사람 사이의 일치도도 낮아진다. 이 자료의 순위가 다른 언어나 실제로 몇 달간 이어진 회의의 순위까지 대표한다고 보기 어렵다."
+  ],
+  "concept_ids": [
+    "advocacy-pull",
+    "turn-level-idea-provenance"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "2305.20050",
+    "2403.05530",
+    "2409.12640",
+    "2502.04599",
+    "2511.13626",
+    "2605.17885"
+  ],
+  "evidence_locations": [
+    "2.1 An Ontology of Idea Provenance (466-477)",
+    "2.1.1 Building the Records of Ideas (478-494)",
+    "5 Conclusion (857-866)",
+    "Abstract (410-427)",
+    "Annotation by one model family. (1734-1740)",
+    "Deliberation on the record. (456-465)",
+    "Every model can locate where an idea began better than it can follow the idea through the conversation to its outcome. (582-589)",
+    "Fine-grained objection categories overlap in design talk. (1741-1747)",
+    "Ideas are dropped late. (508-518)",
+    "Language models are pulled towards the advocate. (651-658)",
+    "Long contexts are built by padding. (1720-1726)",
+    "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator. (676-682)",
+    "The spark is quiet. (501-507)",
+    "Two corpora of English meetings. (1713-1719)",
+    "Why pointers. (536-542)"
+  ],
+  "published_date": "2026-12-04",
+  "doi": null,
+  "arxiv_id": "2612.08376",
+  "tasks": [
+    "idea provenance tracking",
+    "meeting summarization"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "data/papers/arxiv-2612.08376-ed873fc6b8/paper-analysis.json",
+  "html_path": "wiki/weeks/2026-W51/papers/arxiv-2612.08376-ed873fc6b8.html",
+  "source_analysis_sha256": "4804c08e1762ff1d6073e788c0493104ce0054e2cd98ecc8c1d5561cab1af2a4",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "회의 발언의 아이디어 출처 추적 벤치마크",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 32,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "We introduced CreativeTrace , a benchmark for assigning credit in creative deliberation. The central idea is to record the whole life of each idea, from the turn that names it to the turn that settles it, so that every answer about credit can be checked against the conversation transcript.",
+        "line_start": 857,
+        "line_end": 866,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · 5 Conclusion"
+      },
+      {
+        "section_order": 32,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "All twelve evaluated LLMs locate where an idea began more reliably than they can trace it through the end of the conversation. A separate analysis of two models finds frequent confusion of naming with later advocacy. On the fixed context-length panel, average accuracy falls as context grows; the largest drop is on abstention items, followed by Reference among the five aspects. The same errors reach the meeting summaries that models write. These findings highlight credit assignment as a capability that current models have not mastered, and that turn-level records of deliberation can measure. We produced annotation records covering two corpora of meetings in English.",
+        "line_start": 857,
+        "line_end": 866,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · 5 Conclusion"
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Without being explicitly asked, only 22% of LLM-written summary claims name someone, and the human-written summaries provided with the corpora name someone only 7% of the time. When asked who proposed each idea, the models name someone on three claims in four. On ideas named and argued for by the same person, they credit that person 84% of the time.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Across the four models, 58 credit-aware claims concern ideas named by one speaker and advocated by another (13 to 18 claims per model). On these claims, they credit only the advocate more than twice as often as only the originator, 57% against 24% (only-originator credit, excluding joint credit; Figure 6 a). These results suggest that the phenomenon of advocacy pull of Section 3.4 affects the summaries that people read.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      }
+    ],
+    "components": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 An Ontology of Idea Provenance",
+        "source": "arxiv_html",
+        "excerpt": "Figure 2 shows an example: the user interface designer names a “fruit-shaped remote” in passing, the project manager argues for it 121 turns later, a colleague adds to it (“interchangeable fruit-shaped casings”), and the group adopts the idea. Some questions about a given idea can be answered from a single record, such as: “ what is the turn that first introduced it? ” But an idea’s life also lies in how its records relate to one another. Combining the records, we derive five further labels for the more complex relations of credit assignment. Ancestry traces the chain of earlier ideas an idea descends from, and Consensus names who proposed, challenged and settled it. Trajectory puts these events in order.",
+        "line_start": 466,
+        "line_end": 477,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "생각의 계보를 적는 단위"
+      },
+      {
+        "section_order": 12,
+        "section_title": "Why pointers.",
+        "source": "arxiv_html",
+        "excerpt": "The answer to each annotation question can be a turn, a participant, a list of identifiers or a closed label, pointing at the conversation rather than paraphrasing it. We could have used free-text answers instead, but those would need a model to judge them, and model judges are costly and sensitive to the prompt, and they could share the very bias that we are testing for, the advocacy pull.",
+        "line_start": 536,
+        "line_end": 542,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "원문을 가리키는 정답"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 24,
+        "section_title": "Language models are pulled towards the advocate.",
+        "source": "arxiv_html",
+        "excerpt": "Asked for the turn that first named an idea, the two models find it about half the time, far more often than the tracers. Yet about a quarter of their answers still go to the advocacy turn, and these errors follow similarity.",
+        "line_start": 651,
+        "line_end": 658,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Language models are pulled towards the advocate."
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Without being explicitly asked, only 22% of LLM-written summary claims name someone, and the human-written summaries provided with the corpora name someone only 7% of the time. When asked who proposed each idea, the models name someone on three claims in four. On ideas named and argued for by the same person, they credit that person 84% of the time.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Across the four models, 58 credit-aware claims concern ideas named by one speaker and advocated by another (13 to 18 claims per model). On these claims, they credit only the advocate more than twice as often as only the originator, 57% against 24% (only-originator credit, excluding joint credit; Figure 6 a). These results suggest that the phenomenon of advocacy pull of Section 3.4 affects the summaries that people read.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 3,
+        "section_title": "Deliberation on the record.",
+        "source": "arxiv_html",
+        "excerpt": "Records of creative deliberation that can be traced turn by turn are rare. A trace needs a full transcript, participants who stay the same from one session to the next, and a record of what the group decided. The AMI and ICSI meeting corpora ( Carletta et al., 2006 ; Janin et al., 2003 ) are public multi-modal conversation datasets that satisfy all three requirements.",
+        "line_start": 456,
+        "line_end": 465,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Deliberation on the record."
+      },
+      {
+        "section_order": 3,
+        "section_title": "Deliberation on the record.",
+        "source": "arxiv_html",
+        "excerpt": "Records of creative deliberation that can be traced turn by turn are rare. A trace needs a full transcript, participants who stay the same from one session to the next, and a record of what the group decided. The AMI and ICSI meeting corpora ( Carletta et al., 2006 ; Janin et al., 2003 ) are public multi-modal conversation datasets that satisfy all three requirements.",
+        "line_start": 456,
+        "line_end": 465,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Deliberation on the record."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 19,
+        "section_title": "Every model can locate where an idea began better than it can follow the idea through the conversation to its outcome.",
+        "source": "arxiv_html",
+        "excerpt": "Every model can locate where an idea began better than it can follow the idea through the conversation to its outcome. Measured above each aspect’s floor, Fate trails Inception for every model, by 11 to 33 points of headroom (Figure 12 ), and the gap does not narrow at the top: the model with the best core score, Gemini 3.7 Flash, scores 79 on Inception and 47 on Fate in raw accuracy.",
+        "line_start": 582,
+        "line_end": 589,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Every model can locate where an idea began better than it can follow the idea through the conversation to its outcome."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Without being explicitly asked, only 22% of LLM-written summary claims name someone, and the human-written summaries provided with the corpora name someone only 7% of the time. When asked who proposed each idea, the models name someone on three claims in four. On ideas named and argued for by the same person, they credit that person 84% of the time.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      },
+      {
+        "section_order": 26,
+        "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+        "source": "arxiv_html",
+        "excerpt": "Across the four models, 58 credit-aware claims concern ideas named by one speaker and advocated by another (13 to 18 claims per model). On these claims, they credit only the advocate more than twice as often as only the originator, 57% against 24% (only-originator credit, excluding joint credit; Figure 6 a). These results suggest that the phenomenon of advocacy pull of Section 3.4 affects the summaries that people read.",
+        "line_start": 676,
+        "line_end": 682,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "사람 이름을 요구하는 요약의 함정"
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 39,
+        "section_title": "Two corpora of English meetings.",
+        "source": "arxiv_html",
+        "excerpt": "The annotation records cover the AMI and ICSI corpora, so every meeting is in English and held by working groups in Europe and the United States. Other languages and kinds of deliberation may trade ideas differently. The ontology itself does not depend on the setting.",
+        "line_start": 1713,
+        "line_end": 1719,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Two corpora of English meetings."
+      },
+      {
+        "section_order": 40,
+        "section_title": "Long contexts are built by padding.",
+        "source": "arxiv_html",
+        "excerpt": "A single meeting rarely exceeds a few tens of thousands of tokens, so the 128k contexts pad the transcript with unrelated meetings of the same corpus. Padding could be easier or harder to ignore than a group’s own history.",
+        "line_start": 1720,
+        "line_end": 1726,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Long contexts are built by padding."
+      },
+      {
+        "section_order": 42,
+        "section_title": "Annotation by one model family.",
+        "source": "arxiv_html",
+        "excerpt": "The annotation pipeline ran on a Gemini model, and four of the five best-scoring models are Gemini models. These five lie within about two points of each other and their order changes with how Q_mention is scored, so we draw no conclusion from that order. Neither finding depends on it.",
+        "line_start": 1734,
+        "line_end": 1740,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Annotation by one model family."
+      },
+      {
+        "section_order": 43,
+        "section_title": "Fine-grained objection categories overlap in design talk.",
+        "source": "arxiv_html",
+        "excerpt": "While turn pointers, coreference and coarse lifecycle stances reach high human agreement in the verification study (§ 2.1.1 , Appendix F ), strict nine-way agreement on objection categories is lower because speakers in product design meetings routinely blend technical feasibility, user ergonomics and physical form within a single objection, and because the reference annotation records a single primary category where human readers often select multiple coupled facets.",
+        "line_start": 1741,
+        "line_end": 1747,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Fine-grained objection categories overlap in design talk."
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 3,
+        "section_title": "Deliberation on the record.",
+        "source": "arxiv_html",
+        "excerpt": "Records of creative deliberation that can be traced turn by turn are rare. A trace needs a full transcript, participants who stay the same from one session to the next, and a record of what the group decided. The AMI and ICSI meeting corpora ( Carletta et al., 2006 ; Janin et al., 2003 ) are public multi-modal conversation datasets that satisfy all three requirements.",
+        "line_start": 456,
+        "line_end": 465,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Deliberation on the record."
+      },
+      {
+        "section_order": 7,
+        "section_title": "The spark is quiet.",
+        "source": "arxiv_html",
+        "excerpt": "Most proposals are named and argued for in the same turn. But for 6%, the argument comes in a later turn, and about half of the time from someone else. The naming turn is where it is the easiest to miss the idea. The naming turn is longer than the advocacy turn, and uses a smaller share of its words to express the idea (16% vs. 19%).",
+        "line_start": 501,
+        "line_end": 507,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "지지 발언이 더 눈에 띄는 까닭"
+      },
+      {
+        "section_order": 8,
+        "section_title": "Ideas are dropped late.",
+        "source": "arxiv_html",
+        "excerpt": "Ideas adopted by the group are usually adopted soon after being named. Ideas that are dropped tend to linger. In the AMI meetings outside the design scenario, roughly four out of five adopted ideas are settled within ten turns of being named, and only two out of five dropped ones; the gap is smaller in the design meetings and not significant in ICSI. Most abandonments happen at or after the idea’s last mention.",
+        "line_start": 508,
+        "line_end": 518,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "버려진 안의 끝을 정하는 난점"
+      }
+    ],
+    "method": [
+      {
+        "section_order": 4,
+        "section_title": "2.1 An Ontology of Idea Provenance",
+        "source": "arxiv_html",
+        "excerpt": "Figure 2 shows an example: the user interface designer names a “fruit-shaped remote” in passing, the project manager argues for it 121 turns later, a colleague adds to it (“interchangeable fruit-shaped casings”), and the group adopts the idea. Some questions about a given idea can be answered from a single record, such as: “ what is the turn that first introduced it? ” But an idea’s life also lies in how its records relate to one another. Combining the records, we derive five further labels for the more complex relations of credit assignment. Ancestry traces the chain of earlier ideas an idea descends from, and Consensus names who proposed, challenged and settled it. Trajectory puts these events in order.",
+        "line_start": 466,
+        "line_end": 477,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "생각의 계보를 적는 단위"
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.1.1 Building the Records of Ideas",
+        "source": "arxiv_html",
+        "excerpt": "Filling this ontology means finding, for every idea in the 246 meetings, each turn where someone mentions the idea, builds on it, argues about it or settles it. The annotator needs to recall every relevant turn in a long transcript. The annotator also needs to judge what happens to the idea at each turn. We developed a model-assisted pipeline to propose the records, and to run a series of checks to filter the annotations. The ideas come from two sources.",
+        "line_start": 478,
+        "line_end": 494,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "분석 대상으로 남기는 기준"
+      },
+      {
+        "section_order": 5,
+        "section_title": "2.1.1 Building the Records of Ideas",
+        "source": "arxiv_html",
+        "excerpt": "The other two thirds are found by the pipeline, which reads each transcript and admits an idea under an inclusion criterion (the scope rule ): the idea led, directly or through ideas that built on it, to a decision the group adopted or modified; or it was put forward as an alternative to such an idea; or someone explicitly objected to it. Remarks made in passing that nobody took up are left out (Appendix C ).",
+        "line_start": 478,
+        "line_end": 494,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "분석 대상으로 남기는 기준"
+      },
+      {
+        "section_order": 12,
+        "section_title": "Why pointers.",
+        "source": "arxiv_html",
+        "excerpt": "The answer to each annotation question can be a turn, a participant, a list of identifiers or a closed label, pointing at the conversation rather than paraphrasing it. We could have used free-text answers instead, but those would need a model to judge them, and model judges are costly and sensitive to the prompt, and they could share the very bias that we are testing for, the advocacy pull.",
+        "line_start": 536,
+        "line_end": 542,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "원문을 가리키는 정답"
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+        "line_start": 410,
+        "line_end": 427,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+      },
+      {
+        "section_order": 32,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "We introduced CreativeTrace , a benchmark for assigning credit in creative deliberation. The central idea is to record the whole life of each idea, from the turn that names it to the turn that settles it, so that every answer about credit can be checked against the conversation transcript.",
+        "line_start": 857,
+        "line_end": 866,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · 5 Conclusion"
+      },
+      {
+        "section_order": 32,
+        "section_title": "5 Conclusion",
+        "source": "arxiv_html",
+        "excerpt": "All twelve evaluated LLMs locate where an idea began more reliably than they can trace it through the end of the conversation. A separate analysis of two models finds frequent confusion of naming with later advocacy. On the fixed context-length panel, average accuracy falls as context grows; the largest drop is on abstention items, followed by Reference among the five aspects. The same errors reach the meeting summaries that models write. These findings highlight credit assignment as a capability that current models have not mastered, and that turn-level records of deliberation can measure. We produced annotation records covering two corpora of meetings in English.",
+        "line_start": 857,
+        "line_end": 866,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · 5 Conclusion"
+      }
+    ]
+  }
+}
