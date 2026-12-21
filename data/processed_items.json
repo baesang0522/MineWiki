@@ -1104,6 +1104,97 @@
       ],
       "published_date": "2026-12-10",
       "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "source_url": "https://arxiv.org/abs/2612.22573",
+      "doi": null,
+      "arxiv_id": "2612.22573",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/01-arxiv-2612.22573-bff17a6419.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-14",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+      "source_url": "https://arxiv.org/abs/2612.27220",
+      "doi": null,
+      "arxiv_id": "2612.27220",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/02-arxiv-2612.27220-56f3f4798f.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-16",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+      "source_url": "https://arxiv.org/abs/2612.24780",
+      "doi": null,
+      "arxiv_id": "2612.24780",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/03-arxiv-2612.24780-80b49f3e46.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-15",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+      "source_url": "https://arxiv.org/abs/2612.26709",
+      "doi": null,
+      "arxiv_id": "2612.26709",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/04-arxiv-2612.26709-eedf6a16b7.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-16",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "Reconsolidatable Streaming 3D Reconstruction",
+      "source_url": "https://arxiv.org/abs/2611.36099",
+      "doi": null,
+      "arxiv_id": "2611.36099",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/05-arxiv-2611.36099-7132f915c6.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-11-26",
+      "date_source": "arxiv_submitted"
+    },
+    {
+      "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "source_url": "https://deepmind.google/research/publications/275202",
+      "doi": null,
+      "arxiv_id": "2612.08376",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/06-arxiv-2612.08376-ed873fc6b8.html",
+      "discovered_from": [
+        "google_deepmind"
+      ],
+      "published_date": "2026-12-04",
+      "date_source": "official"
+    },
+    {
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "source_url": "https://arxiv.org/abs/2612.29072",
+      "doi": null,
+      "arxiv_id": "2612.29072",
+      "processed_week": "2026-W51",
+      "report_path": "wiki/weeks/2026-W51/papers/07-arxiv-2612.29072-97d88eb5f6.html",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-17",
+      "date_source": "arxiv_submitted"
     }
   ]
 }

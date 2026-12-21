@@ -1,0 +1,127 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2611.36099",
+  "analysis_sha256": "f1a7a902ead78fea1cd33a7d6dab24911abba249347e7bb47f14af40a1aee6a0",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Committed and revisable geometric layers",
+      "aliases": [
+        "보존층과 수정층의 기하 계산 분리"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "순차 처리 결과를 보관할 층과 여러 시점을 다시 연결할 층을 나눈다.",
+        "why_needed_ko": "과거 전부를 다시 처리하면 비용이 커진다.",
+        "core_idea_ko": "앞단의 특징을 남겨 뒷단만 다시 연다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "하위 출력을 저장하고 상위 층의 시간 방향을 바꾼다.",
+        "example_ko": "이전에 본 출입구 특징을 새 관측과 다시 비교한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "하위 특징에서 빠진 정보는 복구하기 어렵다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Geometric Context Reconsolidation",
+          "source": "arxiv_html",
+          "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+          "line_start": 363,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시간 방향을 바꾼다는 의미"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 LingBot-Map 2.0 Framework",
+          "source": "arxiv_html",
+          "excerpt": "Each input image is encoded by a ViT into image tokens, which are augmented with a camera token and register tokens as in Section 3.1 .\nThe tokens are processed by L = 24 L=24 alternating layers of frame attention and GCA, of which the first L c = 12 L_{c}=12 are committed and the remaining 12 12 are revisable ( Section 3.2 ).\nFrame attention operates within each view, whereas GCA operates across views under Eq. 1 , or bidirectionally over the observed keyframes in the revisable layers during reconsolidation.",
+          "line_start": 443,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 화면 안과 화면 사이"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "어디부터 다시 계산하는지 알아야 같은 영상을 처음부터 읽지 않고 보정하는 이유가 보인다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Geometric Context Reconsolidation",
+      "aliases": [
+        "기하 문맥 재고정"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "이전 핵심 시점의 기하 관계를 갱신해 진행 중인 기억을 고친다.",
+        "why_needed_ko": "경로만 고치면 다음 추정이 낡은 기준을 사용할 수 있다.",
+        "core_idea_ko": "과거와 현재를 함께 처리하고 새 관계를 캐시에 쓴다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "대표 화면 집합에 양방향 주의를 적용한 뒤 순차 처리를 재개한다.",
+        "example_ko": "복도 끝에서 현관을 다시 보며 그동안 누적된 위치 오차를 줄인다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "모든 대표 화면 쌍을 비교하는 비용이 크다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Geometric Context Reconsolidation",
+          "source": "arxiv_html",
+          "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+          "line_start": 363,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시간 방향을 바꾼다는 의미"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "이전 위치 추정의 근거를 다시 정리하고 이후 카메라 추정에 반영하는 과정이다.",
+      "prerequisites": [
+        "Committed and revisable geometric layers"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

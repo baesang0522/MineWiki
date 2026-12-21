@@ -1,0 +1,570 @@
+{
+  "stable_id": "arxiv:2612.22573",
+  "title": "360°-JEPA: Latent Prediction Is All You Need",
+  "problem": "같은 전등이라도 구면을 펼친 사진에서 극점 부근에 놓이면 모양이 심하게 변한다. 일반 영상 인코더는 이런 국소 변화를 물체 자체의 차이로 받아들일 수 있다. 어느 방향끼리 비교해야 하는지 정확히 아는 상황을 이용하면 사람이 사물 이름을 붙이지 않고도 투영 때문에 흔들리는 특징을 교정할 기회를 얻는다.",
+  "method": "학생은 기울어진 영상을 부분적으로 보고 교사는 기준 자세의 영상을 온전히 읽는다. 학생의 각 위치에서 출발한 방향이 교사 영상의 어디에 놓이는지 계산하고 그곳의 특징을 예측 목표로 삼는다. 벡터의 각 성분을 맞히거나 대표 특징들에 부여한 확률을 맞히는 두 가지 구현으로 대응 자체의 효과를 비교한다.",
+  "components": [
+    "Spherical ray correspondence",
+    "Visible-ray latent transport"
+  ],
+  "datasets": [
+    "Structured3D",
+    "Matterport3D"
+  ],
+  "metrics": [
+    "mIoU"
+  ],
+  "conclusions": [
+    "공통 회전 조건에서 회전 분할 mIoU는 33.04다.",
+    "교사의 목표를 옮긴 조건에서 회전 분할 mIoU는 46.69다.",
+    "보이는 목표를 옮기자 한 축에서 분할 점수가 7.09점 올랐다."
+  ],
+  "limitations": [
+    "회전 중심이 고정돼야 장면 깊이 없이 대응을 구할 수 있다. 이동으로 생긴 시차나 동적인 장면은 추가 연구 대상이다. 작은 패치보다 더 가는 결을 되살리는 복원과 실내 사진을 여러 번 학습한 뒤의 실외 성능 유지에도 별도의 고려가 필요하다."
+  ],
+  "concept_ids": [
+    "spherical-ray-correspondence",
+    "visible-ray-latent-transport"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "1611.05431",
+    "1702.01105",
+    "1709.06158",
+    "1801.10130",
+    "1908.00222",
+    "2010.11929",
+    "2104.14294",
+    "2111.06377",
+    "2111.07832",
+    "2203.16527",
+    "2301.08243",
+    "2302.10283",
+    "2304.07193",
+    "2401.08541",
+    "2404.08471",
+    "2407.02685",
+    "2411.14402",
+    "2502.14786",
+    "2504.01017",
+    "2504.13181",
+    "2505.03176",
+    "2508.10104",
+    "2511.08544",
+    "2511.10647",
+    "2511.16719",
+    "2511.17354",
+    "2512.10942",
+    "2512.15715",
+    "2512.16913",
+    "2512.16922",
+    "2601.07447",
+    "2601.17237",
+    "2602.01905",
+    "2602.05330",
+    "2603.14482",
+    "2604.07904",
+    "2604.22482",
+    "2605.15195",
+    "2605.26368",
+    "2607.00784",
+    "2609.31755",
+    "2610.30120"
+  ],
+  "evidence_locations": [
+    "4.1. Panoramic Predictive Architecture (111-114)",
+    "4.2. Target Frames and Physical-Ray Correspondence (115-136)",
+    "7. Limitations and Future Work (437-440)",
+    "Abstract. (21-24)",
+    "Adaptation data and optimization. (181-186)",
+    "Continuous latent prediction (360°-JEPA-C) (153-158)",
+    "Predicting visible and unseen rays. (97-100)",
+    "Probabilistic latent prediction (360°-JEPA-P) (159-166)",
+    "Separating target transport from rotation augmentation. (227-230)",
+    "Visible-ray transport accounts for most tilt robustness. (231-240)"
+  ],
+  "published_date": "2026-12-14",
+  "doi": null,
+  "arxiv_id": "2612.22573",
+  "tasks": [
+    "panoramic representation learning"
+  ],
+  "model_families": [
+    "DINOv3"
+  ],
+  "workloads": [],
+  "baselines": [],
+  "analysis_path": "data/papers/arxiv-2612.22573-bff17a6419/paper-analysis.json",
+  "html_path": "wiki/weeks/2026-W51/papers/arxiv-2612.22573-bff17a6419.html",
+  "source_analysis_sha256": "a872f61cfabcc9fa923cba8afce9c1835d0b0ccb071fd91a62d497b516f5e05c",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "파노라마 자기지도 표현 학습",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Can plain pretrained visual encoders master 360^{\\circ} panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360°-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective—predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that _predicting already visible rays across rotated frames_ drives most of the gain by directly suppressing projection-induced feature drift.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      }
+    ],
+    "components": [
+      {
+        "section_order": 13,
+        "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+        "source": "huggingface_markdown",
+        "excerpt": "Student ray u_{i}\\in\\mathbb{S}^{2} corresponds to the identical physical ray\n\n(1)u_{i}^{T}=R_{T}^{-1}R_{S}u_{i}\n\nin the teacher frame.",
+        "line_start": 115,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "광선의 주소 바꾸기"
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+        "source": "huggingface_markdown",
+        "excerpt": "The teacher remains in a canonical upright frame while the student is rotated.",
+        "line_start": 115,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "광선의 주소 바꾸기"
+      },
+      {
+        "section_order": 9,
+        "section_title": "Predicting visible and unseen rays.",
+        "source": "huggingface_markdown",
+        "excerpt": "When a target ray lies outside \\Omega_{C}, its representation must be inferred from surrounding context. When a target ray lies inside \\Omega_{C}, its local RGB signal is observed by the student, yet predicting the teacher’s representation remains nontrivial for two reasons. First, the teacher observes all of \\mathbb{S}^{2}, so its token at u\\in\\Omega_{C} incorporates global context unavailable to the masked student. Second, when R_{T}\\neq R_{S}, the local surface around u undergoes nonlinear 2D warping between the student’s rotated ERP grid and the teacher’s canonical grid.",
+        "line_start": 97,
+        "line_end": 100,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 영역에 남는 예측 문제"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 21,
+        "section_title": "Adaptation data and optimization.",
+        "source": "huggingface_markdown",
+        "excerpt": "Our 85k adaptation manifest comprises 35,437 Holo360D ([Ou et al., 2026](https://arxiv.org/html/2612.22573#bib.bib41)), 24,632 SUN360 ([Xiao et al., 2012](https://arxiv.org/html/2612.22573#bib.bib50)), 18,000 Structured3D ([Zheng et al., 2019](https://arxiv.org/html/2612.22573#bib.bib60)), and 6,931 Matterport3D ([Chang et al., 2017](https://arxiv.org/html/2612.22573#bib.bib13)) panoramas, all verified to have distinct SHA-256 file hashes.",
+        "line_start": 181,
+        "line_end": 186,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Adaptation data and optimization."
+      },
+      {
+        "section_order": 21,
+        "section_title": "Adaptation data and optimization.",
+        "source": "huggingface_markdown",
+        "excerpt": "Our 85k adaptation manifest comprises 35,437 Holo360D ([Ou et al., 2026](https://arxiv.org/html/2612.22573#bib.bib41)), 24,632 SUN360 ([Xiao et al., 2012](https://arxiv.org/html/2612.22573#bib.bib50)), 18,000 Structured3D ([Zheng et al., 2019](https://arxiv.org/html/2612.22573#bib.bib60)), and 6,931 Matterport3D ([Chang et al., 2017](https://arxiv.org/html/2612.22573#bib.bib13)) panoramas, all verified to have distinct SHA-256 file hashes.",
+        "line_start": 181,
+        "line_end": 186,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Adaptation data and optimization."
+      }
+    ],
+    "workloads": [],
+    "baselines": [],
+    "metrics": [
+      {
+        "section_order": 29,
+        "section_title": "Separating target transport from rotation augmentation.",
+        "source": "huggingface_markdown",
+        "excerpt": "Across V-JEPA 2.1-L seeds 42, 43, and 44, rotating both student and teacher together (R_{T}=R_{S}=R) yields 44.55 upright and 33.04 rotated mIoU, whereas transporting targets from an upright teacher (R_{T}=I,R_{S}=R) reaches 48.18 and 46.69—giving paired rotated gains of +12.50, +13.86, and +14.59 points (+13.65\\pm 1.07 mean \\pm",
+        "line_start": 227,
+        "line_end": 230,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "같이 돌리는 대조군"
+      }
+    ],
+    "model_families": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Can plain pretrained visual encoders master 360^{\\circ} panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360°-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective—predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that _predicting already visible rays across rotated frames_ drives most of the gain by directly suppressing projection-induced feature drift.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      }
+    ],
+    "conclusions": [
+      {
+        "section_order": 29,
+        "section_title": "Separating target transport from rotation augmentation.",
+        "source": "huggingface_markdown",
+        "excerpt": "Across V-JEPA 2.1-L seeds 42, 43, and 44, rotating both student and teacher together (R_{T}=R_{S}=R) yields 44.55 upright and 33.04 rotated mIoU, whereas transporting targets from an upright teacher (R_{T}=I,R_{S}=R) reaches 48.18 and 46.69—giving paired rotated gains of +12.50, +13.86, and +14.59 points (+13.65\\pm 1.07 mean \\pm",
+        "line_start": 227,
+        "line_end": 230,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "같이 돌리는 대조군"
+      },
+      {
+        "section_order": 29,
+        "section_title": "Separating target transport from rotation augmentation.",
+        "source": "huggingface_markdown",
+        "excerpt": "Across V-JEPA 2.1-L seeds 42, 43, and 44, rotating both student and teacher together (R_{T}=R_{S}=R) yields 44.55 upright and 33.04 rotated mIoU, whereas transporting targets from an upright teacher (R_{T}=I,R_{S}=R) reaches 48.18 and 46.69—giving paired rotated gains of +12.50, +13.86, and +14.59 points (+13.65\\pm 1.07 mean \\pm",
+        "line_start": 227,
+        "line_end": 230,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "같이 돌리는 대조군"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 47,
+        "section_title": "7. Limitations and Future Work",
+        "source": "huggingface_markdown",
+        "excerpt": "Our formulation exploits the exact, occlusion-free ray bijection induced by 3D camera rotations about a fixed optical center; extending ray-aligned latent prediction to 360^{\\circ} video with camera translation, depth-dependent parallax, and dynamic scene motion is a natural next step. Because 360°-JEPA aligns stride-16 token representations through a lightweight predictor rather than enforcing algebraic group equivariance or pixel-level reconstruction, sub-patch high-frequency restoration still benefits from pixel skip connections or multi-scale decoders.",
+        "line_start": 437,
+        "line_end": 440,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회전 대칭을 넓힐 때의 비용"
+      },
+      {
+        "section_order": 47,
+        "section_title": "7. Limitations and Future Work",
+        "source": "huggingface_markdown",
+        "excerpt": "Finally, multi-pass continuation on indoor-heavy corpora requires conservative update schedules to prevent outdoor domain drift, and full \\mathrm{SO}(3) invariance trades a modest gravity-aligned depth prior—motivating broader indoor–outdoor omnidirectional corpora and orientation-conditioned readouts.",
+        "line_start": 437,
+        "line_end": 440,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "회전 대칭을 넓힐 때의 비용"
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Can plain pretrained visual encoders master 360^{\\circ} panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360°-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective—predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that _predicting already visible rays across rotated frames_ drives most of the gain by directly suppressing projection-induced feature drift.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 9,
+        "section_title": "Predicting visible and unseen rays.",
+        "source": "huggingface_markdown",
+        "excerpt": "When a target ray lies outside \\Omega_{C}, its representation must be inferred from surrounding context. When a target ray lies inside \\Omega_{C}, its local RGB signal is observed by the student, yet predicting the teacher’s representation remains nontrivial for two reasons. First, the teacher observes all of \\mathbb{S}^{2}, so its token at u\\in\\Omega_{C} incorporates global context unavailable to the masked student. Second, when R_{T}\\neq R_{S}, the local surface around u undergoes nonlinear 2D warping between the student’s rotated ERP grid and the teacher’s canonical grid.",
+        "line_start": 97,
+        "line_end": 100,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 영역에 남는 예측 문제"
+      }
+    ],
+    "method": [
+      {
+        "section_order": 12,
+        "section_title": "4.1. Panoramic Predictive Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "Given an omnidirectional observation I:\\mathbb{S}^{2}\\to\\mathbb{R}^{3}, we partition the student’s ERP patch grid into visible context tokens C and masked tokens M. The student encoder f_{\\theta} processes only C, and a transformer predictor g_{\\phi} takes these context embeddings along with positional tokens for all supervised locations i\\in C\\cup M to output predictions p_{i}. In parallel, the teacher encoder f_{\\xi} processes the unmasked panorama; its outputs are detached and \\xi is updated as an exponential moving average of \\theta.",
+        "line_start": 111,
+        "line_end": 114,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "예측기와 인코더의 역할"
+      },
+      {
+        "section_order": 12,
+        "section_title": "4.1. Panoramic Predictive Architecture",
+        "source": "huggingface_markdown",
+        "excerpt": "In our controlled DINOv3 comparisons, continuous and probabilistic instances share the exact initialization, masking pattern, optimizer, and predictor g_{\\phi}, differing only in the prototype projection head and matching loss.",
+        "line_start": 111,
+        "line_end": 114,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "예측기와 인코더의 역할"
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+        "source": "huggingface_markdown",
+        "excerpt": "Student ray u_{i}\\in\\mathbb{S}^{2} corresponds to the identical physical ray\n\n(1)u_{i}^{T}=R_{T}^{-1}R_{S}u_{i}\n\nin the teacher frame.",
+        "line_start": 115,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "광선의 주소 바꾸기"
+      },
+      {
+        "section_order": 13,
+        "section_title": "4.2. Target Frames and Physical-Ray Correspondence",
+        "source": "huggingface_markdown",
+        "excerpt": "The teacher remains in a canonical upright frame while the student is rotated.",
+        "line_start": 115,
+        "line_end": 136,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "광선의 주소 바꾸기"
+      },
+      {
+        "section_order": 16,
+        "section_title": "Continuous latent prediction (360°-JEPA-C)",
+        "source": "huggingface_markdown",
+        "excerpt": "With feature dimension d, the predictor regresses detached normalized teacher vectors directly under an \\ell_{1} loss:\n\n(6)\\ell_{i}^{\\mathrm{C}}=\\frac{1}{d}\\,\\big\\|p_{i}-\\operatorname{sg}(t_{i})\\big\\|_{1}.",
+        "line_start": 153,
+        "line_end": 158,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Continuous latent prediction (360°-JEPA-C)"
+      },
+      {
+        "section_order": 17,
+        "section_title": "Probabilistic latent prediction (360°-JEPA-P)",
+        "source": "huggingface_markdown",
+        "excerpt": "Predictor outputs and aligned teacher features are mapped by online prototype heads (using DINO/iBOT centering and temperature sharpening ([Caron et al., 2021](https://arxiv.org/html/2612.22573#bib.bib11); [Zhou et al., 2021](https://arxiv.org/html/2612.22573#bib.bib61)), without semantic class labels) into distributions q_{i}^{S},q_{i}^{T}\\in\\Delta^{K-1} over K=8{,}192 learned prototypes:\n\n(7)\\ell_{i}^{\\mathrm{P}}=-\\sum_{k=1}^{K}\\operatorname{sg}(q_{ik}^{T})\\log q_{ik}^{S}.\n\nIn our controlled DINOv3 factorial, all conditions omit any global [CLS] token loss and supervise identical masked and visible patch sets.",
+        "line_start": 159,
+        "line_end": 166,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "정답 이름 없이 만드는 확률"
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Can plain pretrained visual encoders master 360^{\\circ} panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360°-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective—predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that _predicting already visible rays across rotated frames_ drives most of the gain by directly suppressing projection-induced feature drift.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract.",
+        "source": "huggingface_markdown",
+        "excerpt": "Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "line_start": 21,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "파노라마 자기지도 표현 학습 · Abstract."
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "To identify which supervised locations drive this gain, we independently switch masked (M) and visible (C) targets between the rotated student frame (Same) and the transported upright teacher frame (Cross).",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Visible-ray transport accounts for most tilt robustness.",
+        "source": "huggingface_markdown",
+        "excerpt": "In a two-factor ViT-B study, transporting visible targets while keeping masked targets in the student frame adds +7.09 and +6.83 mIoU points on the two horizontal tilt axes; once visible targets are transported, also transporting masked targets changes those scores by just -0.05 and -0.10 (and on a separate ViT-L control, masked-only supervision yields 42.97 rotated mIoU and 70.51\\% depth \\delta_{1} versus 46.40 and 76.90\\% for joint all-site supervision).\n\nTable 5.",
+        "line_start": 231,
+        "line_end": 240,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "보이는 곳과 가린 곳을 나눈 검증"
+      }
+    ]
+  }
+}

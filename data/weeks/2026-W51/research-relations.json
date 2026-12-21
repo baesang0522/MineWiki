@@ -1,0 +1,159 @@
+{
+  "schema_version": "research-relations-v1",
+  "reference_week": "2026-W51",
+  "shortlist_sha256": "4ae6447166154f7b0fe4ad0891d1dbc12528332299df163361ea492bb51b2d85",
+  "relations": [
+    {
+      "source_id": "arxiv:2612.24780",
+      "target_id": "arxiv:2612.15631",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "verification_status": "suggested",
+      "confidence": 0.84,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "evidence": "Unlimited SVG와 Qwen-SVG는 도형과 문자를 실행할 수 있는 문서로 나타낸다. 전자는 입력 그림을 다시 그려 복원 오차를 구하고 후자는 문서 표현을 움직임과 소리까지 넓힌다."
+    },
+    {
+      "source_id": "arxiv:2612.24780",
+      "target_id": "arxiv:2612.17346",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "verification_status": "suggested",
+      "confidence": 0.84,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "evidence": "두 연구 모두 코드를 실행한 화면을 활용한다. Unlimited SVG는 원본을 복원하는 문서가 목표이고 Code as Pixels는 확산 모델이 뒤이어 다듬을 초안을 코드로 그린다."
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2609.10540",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "verification_status": "verified",
+      "confidence": 0.99,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_title": "References",
+          "section_order": 32,
+          "source": "huggingface_markdown",
+          "excerpt": "Programmable World Model. _arXiv preprint arXiv:2609.10540",
+          "line_start": 242,
+          "line_end": 296,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "evidence": "AuraWorld는 Programmable World Model을 인용한다. 프로그램에 보관한 물체 상태와 관찰 영상을 구분한 뒤 장면별로 그리는 방법을 학습하는 과정을 함께 읽을 수 있다."
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2610.12374",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "verification_status": "verified",
+      "confidence": 0.99,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_title": "References",
+          "section_order": 32,
+          "source": "huggingface_markdown",
+          "excerpt": "AgentGarten: Code worlds for evolving agents. _arXiv preprint arXiv:2610.12374",
+          "line_start": 242,
+          "line_end": 296,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "evidence": "AuraWorld는 AgentGarten을 참고문헌에 명시한다. 실행 가능한 세계로 에이전트의 경험을 구성하는 접근과 생성한 세계의 외관을 다시 훈련하는 접근의 차이를 비교할 수 있다."
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2610.13912",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "verification_status": "verified",
+      "confidence": 0.99,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_title": "References",
+          "section_order": 32,
+          "source": "huggingface_markdown",
+          "excerpt": "RSI-Anything: Unlocking recursive self-improvement with world models. _arXiv preprint arXiv:2610.13912",
+          "line_start": 242,
+          "line_end": 296,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "evidence": "AuraWorld는 세계 모델을 활용한 재귀적 개선을 다룬 RSI-Anything을 인용한다. 후속 회차에서 개선할 대상을 무엇으로 삼는지 살펴볼 수 있다."
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2612.05429",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "verification_status": "suggested",
+      "confidence": 0.84,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "evidence": "AuraWorld와 Vidu S3의 게임 시스템은 프로그램이 유지하는 세계 상태를 기준으로 관찰 영상을 그린다. 전자는 같은 장면을 반복해서 학습하고 후자는 실시간 상호작용에서 상태를 이어 간다."
+    },
+    {
+      "source_id": "arxiv:2612.29072",
+      "target_id": "arxiv:2609.10522",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "verification_status": "verified",
+      "confidence": 0.99,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_title": "References",
+          "section_order": 19,
+          "source": "arxiv_html",
+          "excerpt": "Show-harness: just a vlm agent can play robots . arXiv preprint arXiv:2609.10522",
+          "line_start": 1019,
+          "line_end": 1779,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "evidence": "PEAR-Go는 Show-Harness를 인용한다. 시각 언어 모델에 로봇 상태와 동작을 연결하는 방식을 먼저 읽으면 생각을 줄인 뒤에도 어떤 행동 이력이 필요한지 이해하기 쉽다."
+    },
+    {
+      "source_id": "arxiv:2612.29072",
+      "target_id": "arxiv:2612.02557",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "verification_status": "verified",
+      "confidence": 0.99,
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_title": "References",
+          "section_order": 19,
+          "source": "arxiv_html",
+          "excerpt": "Neso: unlocking robot-use capability in llms efficiently via reinforcement learning . arXiv preprint arXiv:2612.02557",
+          "line_start": 1019,
+          "line_end": 1779,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "evidence": "PEAR-Go는 Neso를 인용한다. Neso가 물리적 진행도와 검증된 완료를 구분하는 데 비해 PEAR-Go는 시범 중간 상태에서 시작해 짧은 동작의 성공을 직접 판정한다."
+    }
+  ],
+  "no_relation_pairs": []
+}

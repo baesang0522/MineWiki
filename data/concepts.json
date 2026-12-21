@@ -1,6 +1,80 @@
 {
   "concepts": [
     {
+      "slug": "action-aware-context-dropping",
+      "name": "Action-aware Context Dropping",
+      "aliases": [
+        "행동 인식 문맥 축소"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.29072-97d88eb5f6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.29072"
+      ],
+      "html_path": "wiki/concepts/action-aware-context-dropping.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "끝난 동작의 상세 관찰 일부를 실행 중에 제거한다.",
+        "why_needed_ko": "이전의 모든 화면이 쌓이면 매번 읽을 내용이 많아진다.",
+        "core_idea_ko": "집게 동작을 경계로 삼아 현재 과제의 단서를 보존한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "첫 차례와 최근 경계 이후를 유지하고 나머지는 행동과 상태를 남긴다.",
+        "example_ko": "컵을 쥔 뒤 접근하던 때의 연속 사진을 덜어 낸다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "집게 신호가 과제 전환과 항상 일치하지는 않는다."
+      }
+    },
+    {
+      "slug": "advocacy-pull",
+      "name": "Advocacy pull",
+      "aliases": [
+        "후속 지지 발언으로의 귀속 편향"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.08376-ed873fc6b8/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.08376"
+      ],
+      "html_path": "wiki/concepts/advocacy-pull.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "turn-level-idea-provenance"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "뒤에 지지한 발언을 처음 제안한 곳으로 잘못 고르는 경향이다.",
+        "why_needed_ko": "지지자와 제안자가 다르면 공이 잘못 돌아갈 수 있다.",
+        "core_idea_ko": "후속 지지 여부를 다른 오답과 나눠 측정한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "두 역할이 분리된 쌍을 고르고 최초 언급 질문에서 지지 발언을 고른 비율을 잰다.",
+        "example_ko": "부품을 제안한 사람 대신 그 장점을 길게 설명한 사람만 기록한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "두 역할이 한 발언에 있는 경우와 표본이 다르다."
+      }
+    },
+    {
       "slug": "asymmetric-retrieval-instructions",
       "name": "Asymmetric retrieval instructions",
       "aliases": [
@@ -737,6 +811,42 @@
       }
     },
     {
+      "slug": "committed-and-revisable-geometric-layers",
+      "name": "Committed and revisable geometric layers",
+      "aliases": [
+        "보존층과 수정층의 기하 계산 분리"
+      ],
+      "sources": [
+        "data/papers/arxiv-2611.36099-7132f915c6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2611.36099"
+      ],
+      "html_path": "wiki/concepts/committed-and-revisable-geometric-layers.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "순차 처리 결과를 보관할 층과 여러 시점을 다시 연결할 층을 나눈다.",
+        "why_needed_ko": "과거 전부를 다시 처리하면 비용이 커진다.",
+        "core_idea_ko": "앞단의 특징을 남겨 뒷단만 다시 연다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "하위 출력을 저장하고 상위 층의 시간 방향을 바꾼다.",
+        "example_ko": "이전에 본 출입구 특징을 새 관측과 다시 비교한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "하위 특징에서 빠진 정보는 복구하기 어렵다."
+      }
+    },
+    {
       "slug": "compatibility-gated-policy-model-retention",
       "name": "Compatibility-gated policy-model retention",
       "aliases": [
@@ -1225,6 +1335,42 @@
       }
     },
     {
+      "slug": "demonstration-state-atomic-task-training",
+      "name": "Demonstration-state atomic task training",
+      "aliases": [
+        "시범 상태 기반 단위 과제 학습"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.29072-97d88eb5f6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.29072"
+      ],
+      "html_path": "wiki/concepts/demonstration-state-atomic-task-training.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "시범 중간 상태에서 독립적으로 검증할 짧은 과제를 시작한다.",
+        "why_needed_ko": "처음 단계에서 실패하면 뒷부분을 연습하기 어렵다.",
+        "core_idea_ko": "성공에 이르는 길에서 다양한 시작 상태를 고른다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "상태를 복원하고 짧은 지시를 내린 뒤 목표 달성만 채점한다.",
+        "example_ko": "이미 컵을 든 상태에서 내려놓기를 연습한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "시뮬레이터가 시작 상태를 복원할 수 있어야 한다."
+      }
+    },
+    {
       "slug": "device-local-scoped-authorization",
       "name": "Device-local scoped authorization",
       "aliases": [
@@ -1640,11 +1786,13 @@
       ],
       "sources": [
         "data/papers/arxiv-2612.15631-8604e69a79/paper-analysis.json",
-        "data/papers/arxiv-2612.17346-d99cf6e521/paper-analysis.json"
+        "data/papers/arxiv-2612.17346-d99cf6e521/paper-analysis.json",
+        "data/papers/arxiv-2612.24780-80b49f3e46/paper-analysis.json"
       ],
       "paper_links": [
         "arxiv:2612.15631",
-        "arxiv:2612.17346"
+        "arxiv:2612.17346",
+        "arxiv:2612.24780"
       ],
       "html_path": "wiki/concepts/executable-visual-programs.html",
       "tags": [],
@@ -1655,7 +1803,7 @@
       "verification_status": "verified",
       "confidence": 0.94,
       "created_at": "2026-12-15T02:12:51.466985Z",
-      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
       "content": {
         "overview_ko": "시각 결과를 그리는 순서와 매개변수를 실행 가능한 형태로 기록한다.",
         "why_needed_ko": "완성된 그림만으로는 물체 단위의 편집 위치를 찾기 어렵다.",
@@ -1678,11 +1826,13 @@
       ],
       "sources": [
         "analysis/arxiv-2609.10540-69e8e8e8ce/paper-analysis.json",
-        "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json"
+        "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json",
+        "data/papers/arxiv-2612.26709-eedf6a16b7/paper-analysis.json"
       ],
       "paper_links": [
         "arxiv:2609.10540",
-        "arxiv:2612.05429"
+        "arxiv:2612.05429",
+        "arxiv:2612.26709"
       ],
       "html_path": "knowledge/concepts/executable-world-state.html",
       "tags": [
@@ -1697,7 +1847,7 @@
       "verification_status": "verified",
       "confidence": 0.94,
       "created_at": "2026-09-14T04:15:46.284215Z",
-      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
       "content": {
         "overview_ko": "지속 개체와 비시각적 속성 및 실행 규칙을 엔진이 유지하는 세계 기록이다.",
         "why_needed_ko": "관찰 영상 밖의 사실도 미래 행동과 결과에 영향을 준다.",
@@ -1974,6 +2124,44 @@
           "기존 자기회귀 추론 절차."
         ],
         "uncertainty_ko": "더 구조화된 표현이라는 시각화가 완전한 물리 이해를 증명하지 않아."
+      }
+    },
+    {
+      "slug": "geometric-context-reconsolidation",
+      "name": "Geometric Context Reconsolidation",
+      "aliases": [
+        "기하 문맥 재고정"
+      ],
+      "sources": [
+        "data/papers/arxiv-2611.36099-7132f915c6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2611.36099"
+      ],
+      "html_path": "wiki/concepts/geometric-context-reconsolidation.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "committed-and-revisable-geometric-layers"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "이전 핵심 시점의 기하 관계를 갱신해 진행 중인 기억을 고친다.",
+        "why_needed_ko": "경로만 고치면 다음 추정이 낡은 기준을 사용할 수 있다.",
+        "core_idea_ko": "과거와 현재를 함께 처리하고 새 관계를 캐시에 쓴다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "대표 화면 집합에 양방향 주의를 적용한 뒤 순차 처리를 재개한다.",
+        "example_ko": "복도 끝에서 현관을 다시 보며 그동안 누적된 위치 오차를 줄인다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "모든 대표 화면 쌍을 비교하는 비용이 크다."
       }
     },
     {
@@ -2406,6 +2594,42 @@
           "동결된 시장 인코더"
         ],
         "uncertainty_ko": "원문 백테스트의 독립 재현과 실제 자금 규모별 체결 검증은 수행하지 않았다."
+      }
+    },
+    {
+      "slug": "joint-latent-stem-attention",
+      "name": "Joint latent stem attention",
+      "aliases": [
+        "잠재 악기 트랙 공동 주의"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.27220-56f3f4798f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.27220"
+      ],
+      "html_path": "wiki/concepts/joint-latent-stem-attention.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "악기별 중간 표현이 서로의 단서를 읽도록 한다.",
+        "why_needed_ko": "같은 음을 여러 악기가 연주하면 개별 판단이 충돌할 수 있다.",
+        "core_idea_ko": "복원 전에 다른 악기 후보를 참고한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "혼합 표현을 분기하고 공동 주의 연산 뒤 파형을 복원한다.",
+        "example_ko": "기타 소리를 추정하며 관악기 후보를 함께 본다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "동시에 같은 음을 연주하면 분리가 여전히 어렵다."
       }
     },
     {
@@ -3512,6 +3736,42 @@
       }
     },
     {
+      "slug": "presence-conditioned-remix-consistency",
+      "name": "Presence-conditioned remix consistency",
+      "aliases": [
+        "등장 악기 조건부 재혼합 일관성"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.27220-56f3f4798f/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.27220"
+      ],
+      "html_path": "wiki/concepts/presence-conditioned-remix-consistency.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "실제 있는 악기 출력만 합쳐 원곡과 비교한다.",
+        "why_needed_ko": "없는 악기에 오차를 떠넘기는 일을 줄여야 한다.",
+        "core_idea_ko": "등장 정보를 복원 오차의 계산 범위에 반영한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "등장한 출력을 더하고 나머지에서 나온 에너지를 따로 잰다.",
+        "example_ko": "플루트 없는 곡에서는 플루트 출력을 합산에서 제외한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "합계가 정확해도 개별 소리가 옳다는 보장은 없다."
+      }
+    },
+    {
       "slug": "progressive-musical-commitment",
       "name": "Progressive musical commitment",
       "aliases": [
@@ -4085,6 +4345,44 @@
       }
     },
     {
+      "slug": "render-guided-svg-feedback",
+      "name": "Render-guided SVG feedback",
+      "aliases": [
+        "렌더링 기반 벡터 그림 피드백"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.24780-80b49f3e46/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.24780"
+      ],
+      "html_path": "wiki/concepts/render-guided-svg-feedback.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "executable-visual-programs"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "생성 문서를 그린 뒤 원본과 비교한 신호로 생성기를 개선한다.",
+        "why_needed_ko": "문자열만으로 그림의 완성도를 평가하기 어렵다.",
+        "core_idea_ko": "실행 결과를 다음 학습의 자료와 보상으로 사용한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "프로그램을 그리고 유사도로 선별한 뒤 글자 인식까지 반영한다.",
+        "example_ko": "작은 노선 번호가 빠진 안내판에 문자 보상으로 신호를 준다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "유사한 화면이 곧 같은 편집 구조를 의미하지는 않는다."
+      }
+    },
+    {
       "slug": "residual-audited-target-token-allocation",
       "name": "Residual-audited target-token allocation",
       "aliases": [
@@ -4139,6 +4437,44 @@
           "같은 모델 규모 안의 기본 아키텍처와 출력 표현"
         ],
         "uncertainty_ko": "고정 예산은 추가 단계 내부의 예산이며 전후 체크포인트의 총 학습량이 같다는 뜻은 아니다."
+      }
+    },
+    {
+      "slug": "review-guided-per-world-renderer-adaptation",
+      "name": "Review-guided per-world renderer adaptation",
+      "aliases": [
+        "검토 기반 세계별 영상 생성기 적응"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.26709-eedf6a16b7/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.26709"
+      ],
+      "html_path": "wiki/concepts/review-guided-per-world-renderer-adaptation.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "executable-world-state"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "세계마다 검사를 통과한 대리 영상과 합성 영상의 쌍으로 생성기를 조정한다.",
+        "why_needed_ko": "조건만 제공해도 생성기가 세부 동작을 어길 수 있다.",
+        "core_idea_ko": "현재 실패는 수리하고 반복 실패는 다음 과제로 구성한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "후보 검토와 재생 자료 혼합 뒤 추가 가중치를 조정하고 다시 검사한다.",
+        "example_ko": "서랍을 여는 장면이 어긋나면 다른 각도의 열기 과제를 만든다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "심사자가 놓친 결함도 학습에 들어갈 수 있다."
       }
     },
     {
@@ -4508,6 +4844,42 @@
       }
     },
     {
+      "slug": "spherical-ray-correspondence",
+      "name": "Spherical ray correspondence",
+      "aliases": [
+        "구면 광선 대응"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.22573-bff17a6419/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.22573"
+      ],
+      "html_path": "wiki/concepts/spherical-ray-correspondence.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "회전 전후 같은 물리 방향을 가리키는 영상 위치를 짝짓는다.",
+        "why_needed_ko": "경위도 격자의 같은 칸이 서로 다른 대상을 가리킬 수 있다.",
+        "core_idea_ko": "두 카메라의 자세를 공통 좌표계에서 연결한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "영상 좌표를 방향으로 바꾸고 상대 회전 뒤 다시 투영한다.",
+        "example_ko": "천장 조명이 옆으로 옮겨 간 주소를 찾는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "카메라가 이동하면 깊이 정보가 필요할 수 있다."
+      }
+    },
+    {
       "slug": "stability-matched-self-referential-memory",
       "name": "Stability-matched self-referential memory",
       "aliases": [
@@ -4672,6 +5044,51 @@
           "엔진이 관리하는 원래 세계 상태"
         ],
         "uncertainty_ko": "세계 상태를 이해하기 위한 배경 관계는 개념적 의존성 제안이며 외부 독립 검증 관계가 아니다."
+      }
+    },
+    {
+      "slug": "streaming-latent-speech-decoding",
+      "name": "Streaming latent speech decoding",
+      "aliases": [
+        "잠재 음성 표현의 스트리밍 복호화"
+      ],
+      "sources": [
+        "data/weeks/2026-W51/news.json"
+      ],
+      "paper_links": [],
+      "html_path": "wiki/concepts/streaming-latent-speech-decoding.html",
+      "tags": [
+        "오디오 코덱",
+        "음성 합성"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_news",
+      "verification_status": "suggested",
+      "confidence": 0.0,
+      "created_at": null,
+      "updated_at": null,
+      "content": {
+        "overview_ko": "소리의 압축 표현을 시간 순서대로 받아 짧은 파형 조각으로 복원하는 과정이다.",
+        "why_needed_ko": "긴 발화 전체를 기다릴 때 생기는 재생 지연을 줄여야 한다.",
+        "core_idea_ko": "문장 해석과 파형 생성을 나누고 준비된 구간을 차례로 재생한다.",
+        "steps_ko": [
+          "문장 앞부분을 조건으로 음성 특징을 예측한다.",
+          "복원기로 파형 조각을 만든다.",
+          "재생 중 다음 구간을 준비한다."
+        ],
+        "formula_or_procedure_ko": "한 구간의 재생 길이와 다음 구간을 만드는 데 걸린 시간을 비교해 버퍼 부족 가능성을 살핀다.",
+        "example_ko": "긴 문장이 끝나기 전에 첫 단어의 발음을 들려준다.",
+        "advantages_ko": [
+          "앞부분을 빠르게 들려줄 수 있다."
+        ],
+        "limitations_ko": [
+          "복원이 느리면 구간 사이가 끊긴다."
+        ],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "기기별 적정 버퍼 크기는 실제 부하에 따라 달라진다."
       }
     },
     {
@@ -5003,6 +5420,42 @@
       }
     },
     {
+      "slug": "thinking-allowance-reward",
+      "name": "Thinking Allowance Reward",
+      "aliases": [
+        "차례별 추론 허용량 보상"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.29072-97d88eb5f6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.29072"
+      ],
+      "html_path": "wiki/concepts/thinking-allowance-reward.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "차례별 기준을 넘긴 추론량만 성공 보상의 할인에 사용한다.",
+        "why_needed_ko": "추론을 일괄 제한하면 필요한 계획도 사라진다.",
+        "core_idea_ko": "각 차례의 초과분만 누적한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "누적 초과량을 할인 척도로 나눈 값에 1을 더하고 그 역수를 성공 보상으로 준다.",
+        "example_ko": "첫 계획에는 더 큰 여유를 둔다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "훈련 초기에 유용한 길이가 다른 과제에서도 적절할지는 불확실하다."
+      }
+    },
+    {
       "slug": "time-grounded-simulative-reasoning",
       "name": "Time-grounded simulative reasoning",
       "aliases": [
@@ -5051,6 +5504,42 @@
           "실제 결과에 대한 별도 검증 필요성"
         ],
         "uncertainty_ko": "뉴스에서 정리한 설계 개념이며 독립 실험으로 검증한 물리 법칙 모델을 뜻하지 않는다."
+      }
+    },
+    {
+      "slug": "turn-level-idea-provenance",
+      "name": "Turn-level idea provenance",
+      "aliases": [
+        "발언별 아이디어 출처 추적"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.08376-ed873fc6b8/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.08376"
+      ],
+      "html_path": "wiki/concepts/turn-level-idea-provenance.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "같은 생각이 등장하고 변형되고 정리되는 시점을 발언에 연결한다.",
+        "why_needed_ko": "최종 결론만 남기면 다른 사람의 역할이 사라진다.",
+        "core_idea_ko": "제안 식별자와 발언 순서를 분리해 기록한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "최초 언급과 주장과 결정 위치를 찾아 역할별 근거를 남긴다.",
+        "example_ko": "조명을 먼저 언급한 발언과 필요성을 설명한 발언을 구분한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "생각의 경계에는 주석자의 판단이 들어간다."
       }
     },
     {
@@ -5373,6 +5862,44 @@
           "단순 다각형 내부 선분으로 정의한 가시성"
         ],
         "uncertainty_ko": "인증서와 형식화는 원문 보고를 확인했으며 독립 실행하지 않았다."
+      }
+    },
+    {
+      "slug": "visible-ray-latent-transport",
+      "name": "Visible-ray latent transport",
+      "aliases": [
+        "가시 광선 잠재 표현 정렬"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.22573-bff17a6419/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.22573"
+      ],
+      "html_path": "wiki/concepts/visible-ray-latent-transport.html",
+      "tags": [],
+      "content_path": null,
+      "prerequisites": [
+        "spherical-ray-correspondence"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-21T04:08:30.054951Z",
+      "updated_at": "2026-12-21T04:08:30.054951Z",
+      "content": {
+        "overview_ko": "관측한 방향에 대해 다른 자세의 교사 특징을 예측한다.",
+        "why_needed_ko": "같은 표면의 특징이 투영에 따라 달라진다.",
+        "core_idea_ko": "위치 대응을 아는 곳에서 표현의 일관성을 학습한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "광선을 짝짓고 대응하는 교사 특징과 학생 예측을 비교한다.",
+        "example_ko": "기울어진 전등을 보고 정립 영상의 조명 특징을 예측한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "교사의 더 넓은 문맥도 오차에 영향을 준다."
       }
     },
     {

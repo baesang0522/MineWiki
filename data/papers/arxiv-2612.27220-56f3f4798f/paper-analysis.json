@@ -1,0 +1,977 @@
+{
+  "one_sentence_summary": "DeFormer는 섞인 음악에서 악기별 후보가 압축된 상태로 서로를 참고하게 하고 드문 악기의 누락과 누출을 따로 훈련해 열두 묶음으로 소리를 나눈다.",
+  "abstract_ko": "음원 분리의 목표는 스테레오 녹음에서 특정 악기나 악기군을 따로 들을 수 있는 트랙을 얻는 것이다. 흔히 드럼과 베이스와 보컬을 빼고 남은 소리를 하나로 묶지만 이 작업에서는 대상을 열두 악기군으로 넓혔다. 세분할수록 자주 들리지 않는 악기를 찾고 음색이 비슷한 소리를 구별해야 한다. 연구진은 분리 과정에서 소리 후보끼리 정보를 교환할 수 있는 구조를 만들고 학습 예의 빈도가 한쪽에 치우친 문제도 고려했다. 같은 수의 출력을 내도록 다시 학습시킨 비교 모델보다 내부 시험에서 평균 신호 복원 점수가 높았으며 음악 제작 전문가들이 참여한 청취 평가에서도 음질과 다른 소리의 혼입 면에서 좋은 점수를 얻었다.",
+  "problem_motivation": "드럼은 여러 곡에서 쉽게 만날 수 있지만 목관악기나 음높이가 뚜렷한 타악기를 들을 기회는 적다. 가끔만 등장하는 악기에 대해 계속 조용한 답을 내거나 구분에 실패한 소리를 한꺼번에 떠넘기는 오류가 생긴다. 전문가도 하나의 악기명으로 합의하기 어려운 녹음이 있어 학습에 쓸 정답을 정하는 단계부터 신중해야 한다.",
+  "contributions": [
+    {
+      "text": "혼합 스펙트럼을 압축한 뒤 여러 악기 후보로 펼쳐 각 후보가 다른 소리를 참고하게 한다. 복원하는 길에서는 입력에서 보존한 상세 정보도 다시 읽는다. 실제 등장한 악기들의 출력을 합쳐 원음에 맞추고 등장하지 않은 칸이 내는 에너지는 별도로 벌점 처리해 두 종류의 실수를 함께 다룬다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Due to the sparsity and skewness of our stem distribution, and considering our main train objective, the less frequent stems are more prone to _residual dump (bleeding)_ or _silence prediction_. We add three regularization terms.\n\nFirst, we include a _remix consistency_ term to discourage zero prediction. Assuming that a rare stem, e.g. sitar, converged to predicting silence; then, including a consistency term for the remix over present stems gives these rare slots another presence in the loss while excluding them when they are absent, penalizing zero prediction.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Second, to decrease leakage of residual error into less frequent stems (bleeding), we add another regularization over the absent terms.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "As an absent slot has no reference, only energy it should not emit, we regularize it with a leakage ratio in the mel domain,\n\n\\mathcal{L}_{\\mathrm{absent}}\\;=\\;\\frac{\\alpha_{\\text{",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 5,
+      "section_title": "Labels are uncertain and multi-valued.",
+      "summary_ko": "전문 제작자가 서로 상의하지 않고 같은 음원을 분류해도 모든 표기가 일치하지는 않았다.",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "Labels are uncertain and multi-valued.",
+          "source": "huggingface_markdown",
+          "excerpt": "Three professional music producers independently annotated each stem (App.[B](https://arxiv.org/html/2612.27220#A2 \"Appendix B Annotation protocol and interface ‣ DeFormer: Latent-Based Music Source Separation Beyond Four Stems\")). Full 3/3 consensus occurred in only 56.4% of cases, further highlighting the ambiguity between stems. Relaxing consensus to 2/3 retains 94.0% of examples instead of discarding 43.6% of the data. Moreover, stems may contain multiple sources (e.g., sitar and percussion). We therefore retain labels agreed upon by at least two annotators, \\mathcal{Y}=\\cup_{i\\neq j}{A_{i}\\cap A_{j}}, where A_{j} denotes annotator j’s labels, naturally supporting multi-label targets.",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답을 만드는 합의 절차"
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "4.2 Architecture",
+      "summary_ko": "입력의 세부 변화를 매 단계 모두 보존하면서 여러 악기를 동시에 비교하면 다뤄야 할 정보가 많아진다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        }
+      ]
+    },
+    {
+      "section_order": 12,
+      "section_title": "4.3.2 Additional terms",
+      "summary_ko": "등장한 악기의 추정치만 모아 원곡과 비교하면 드물게 나타나는 소리도 등장한 순간에 복원 오차에 참여한다.",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Due to the sparsity and skewness of our stem distribution, and considering our main train objective, the less frequent stems are more prone to _residual dump (bleeding)_ or _silence prediction_. We add three regularization terms.\n\nFirst, we include a _remix consistency_ term to discourage zero prediction. Assuming that a rare stem, e.g. sitar, converged to predicting silence; then, including a consistency term for the remix over present stems gives these rare slots another presence in the loss while excluding them when they are absent, penalizing zero prediction.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Second, to decrease leakage of residual error into less frequent stems (bleeding), we add another regularization over the absent terms.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "As an absent slot has no reference, only energy it should not emit, we regularize it with a leakage ratio in the mel domain,\n\n\\mathcal{L}_{\\mathrm{absent}}\\;=\\;\\frac{\\alpha_{\\text{",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        }
+      ]
+    },
+    {
+      "section_order": 15,
+      "section_title": "5.1 Experimental setup",
+      "summary_ko": "내부 시험은 학습에서 만난 가수의 음색을 다시 알아보는 효과를 줄이도록 나눴다.",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "5.1 Experimental setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate DeFormer on an internal held-out set and a curated subset of MoisesDB mapped to our taxonomy using song metadata.",
+          "line_start": 167,
+          "line_end": 172,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "외부 시험을 읽는 순서"
+        }
+      ]
+    },
+    {
+      "section_order": 16,
+      "section_title": "5.2 Objective measures",
+      "summary_ko": "내부 시험에서는 음높이가 있는 타악기가 전반적인 우세의 예외였고 외부에서는 건반과 관악기 항목에서 예외가 나타났다.",
+      "evidence": [
+        {
+          "section_order": 16,
+          "section_title": "5.2 Objective measures",
+          "source": "huggingface_markdown",
+          "excerpt": "The measured performance demonstrates a notable advantage for DeFormer across all but pitched percussion in our internal held-out set, and all but _keys_ and _wind_ in MoisesDB; scoring 6.59 dB mean cSDR against 5.53 for the closest baseline.",
+          "line_start": 173,
+          "line_end": 180,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "평균 뒤의 예외 찾기"
+        }
+      ]
+    },
+    {
+      "section_order": 18,
+      "section_title": "5.2.2 Silence and leakage",
+      "summary_ko": "정답 에너지가 없는 곳은 정답과 오차의 에너지 비로 유효한 점수를 정의하기 어렵다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "Energy-ratio metrics such as cSDR are undefined when the reference is silent, which is the common case once most targets are absent from most excerpts.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "PES drops by 5.3 dB and false activations from 22.6\\% to 14.5\\%, at an unchanged miss rate.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        }
+      ]
+    },
+    {
+      "section_order": 19,
+      "section_title": "5.3 Subjective study",
+      "summary_ko": "큰 소리의 파형을 잘 복원하면 에너지에 기반한 수치가 좋아질 수 있지만 작은 고역 성분이 빠지면 사람은 거친 소리나 질감의 손실을 느낄 수 있다.",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cSDR measure rewards waveform agreement, impacted notably by the more energetic components of the spectrum, and could also demonstrate median collapse as happened in SFX and PP. Human listeners would be more sensitive to higher frequency absence than the cSDR measurement, which would be perceptually associated with added artifacts, loss of texture and finer timbral details the objective metric could overlook. For this reason, we conduct a subjective evaluation on 50 segment anchors per stem drawn at random from MoisesDB’s subset, with segments added from our held-out set to include _sitar_ as well, 600 in total. DeFormer is rated on the pre-refinement checkpoint to match the other models’ training configuration.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cases we find hardest are shared by every system we inspected: two sources whose spectral ranges overlap, playing the same or nearly the same notes in sync, e.g. electric guitar and trumpet, which the taxonomy separates but the spectrum does not.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        }
+      ]
+    },
+    {
+      "section_order": 21,
+      "section_title": "6 Conclusion",
+      "summary_ko": "시타르는 학습량이 많지 않아도 비교적 잘 분리된 사례로 언급된다.",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduced DeFormer, a music source separation model which separates a given stereo mixture into 12 stem tracks. We analyzed what makes separation beyond the four-stem convention hard: spectrally overlapping targets under sparse, skewed supervision, whose weakest stems collapse to silence or are routed to timbrally similar stems.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Under a fixed training objective these components improve mean cSDR by 1.30 dB at under half the parameters, and expert listeners rate DeFormer highest for audio quality and freedom from source bleeding. We release our checkpoints together with a reproducible 12-stem evaluation on MoisesDB.\n\nSound effects and pitched percussion remain challenging. Distinct sources such as _sitar_ separate well even with limited data, whereas spectrally overlapping sources exhibit output collapse, cross-target leakage, or incomplete source assignment across competing stems. These failure modes suggest that broad categories may benefit from partitioning by timbral profile rather than instrument name.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "스테레오 녹음의 주파수별 변화를 격자로 바꾸고 여러 단계에 걸쳐 성긴 표현으로 압축한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        }
+      ]
+    },
+    {
+      "text": "압축된 정보를 여러 흐름으로 펼치고 공동 주의 연산으로 서로의 특징을 참조한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        }
+      ]
+    },
+    {
+      "text": "악기별 흐름과 앞서 남긴 입력 특징을 합치며 해상도를 높이고 시간 신호로 되돌린다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Due to the sparsity and skewness of our stem distribution, and considering our main train objective, the less frequent stems are more prone to _residual dump (bleeding)_ or _silence prediction_. We add three regularization terms.\n\nFirst, we include a _remix consistency_ term to discourage zero prediction. Assuming that a rare stem, e.g. sitar, converged to predicting silence; then, including a consistency term for the remix over present stems gives these rare slots another presence in the loss while excluding them when they are absent, penalizing zero prediction.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Second, to decrease leakage of residual error into less frequent stems (bleeding), we add another regularization over the absent terms.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "As an absent slot has no reference, only energy it should not emit, we regularize it with a leakage ratio in the mel domain,\n\n\\mathcal{L}_{\\mathrm{absent}}\\;=\\;\\frac{\\alpha_{\\text{",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "훈련과 가수가 겹치지 않게 나눈 내부 자료와 별도로 분류를 맞춘 외부 음악 자료를 사용한다. 파형이 정답에 얼마나 가까운지, 조용해야 할 때 얼마나 에너지가 남는지 따로 재고 사람에게는 원래 트랙과 추정 트랙을 들려줘 음질과 누출을 평가하게 한다. 청취 비교에서는 다른 모델의 훈련 조건에 맞게 추가 조정 전의 상태를 사용했다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "5.1 Experimental setup",
+          "source": "huggingface_markdown",
+          "excerpt": "We evaluate DeFormer on an internal held-out set and a curated subset of MoisesDB mapped to our taxonomy using song metadata.",
+          "line_start": 167,
+          "line_end": 172,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "외부 시험을 읽는 순서"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "Energy-ratio metrics such as cSDR are undefined when the reference is silent, which is the common case once most targets are absent from most excerpts.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "PES drops by 5.3 dB and false activations from 22.6\\% to 14.5\\%, at an unchanged miss rate.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cSDR measure rewards waveform agreement, impacted notably by the more energetic components of the spectrum, and could also demonstrate median collapse as happened in SFX and PP. Human listeners would be more sensitive to higher frequency absence than the cSDR measurement, which would be perceptually associated with added artifacts, loss of texture and finer timbral details the objective metric could overlook. For this reason, we conduct a subjective evaluation on 50 segment anchors per stem drawn at random from MoisesDB’s subset, with segments added from our held-out set to include _sitar_ as well, 600 in total. DeFormer is rated on the pre-refinement checkpoint to match the other models’ training configuration.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cases we find hardest are shared by every system we inspected: two sources whose spectral ranges overlap, playing the same or nearly the same notes in sync, e.g. electric guitar and trumpet, which the taxonomy separates but the spectrum does not.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 20,
+          "section_title": "5.4 Ablation study",
+          "source": "huggingface_markdown",
+          "excerpt": "Blind subjective study. A rater was given a reference stem and an estimated stem, and was asked to score _Audio Quality_ and _Bleeding_ on a scale of 1-5. Calibration point instructions could be found on the right side of the figure.",
+          "line_start": 207,
+          "line_end": 216,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · 5.4 Ablation study"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "내부 평균 cSDR은 6.59 dB다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.\n\n††date: December 16, 2026††correspondence: Or Tal at [ortal1@meta.com](mailto:ortal1@meta.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 16,
+          "section_title": "5.2 Objective measures",
+          "source": "huggingface_markdown",
+          "excerpt": "The measured performance demonstrates a notable advantage for DeFormer across all but pitched percussion in our internal held-out set, and all but _keys_ and _wind_ in MoisesDB; scoring 6.59 dB mean cSDR against 5.53 for the closest baseline.",
+          "line_start": 173,
+          "line_end": 180,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "평균 뒤의 예외 찾기"
+        }
+      ]
+    },
+    {
+      "text": "가장 가까운 비교 방법보다 1.06 dB 높았다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.\n\n††date: December 16, 2026††correspondence: Or Tal at [ortal1@meta.com](mailto:ortal1@meta.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        }
+      ]
+    },
+    {
+      "text": "전원 합의는 56.4%였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "Labels are uncertain and multi-valued.",
+          "source": "huggingface_markdown",
+          "excerpt": "Three professional music producers independently annotated each stem (App.[B](https://arxiv.org/html/2612.27220#A2 \"Appendix B Annotation protocol and interface ‣ DeFormer: Latent-Based Music Source Separation Beyond Four Stems\")). Full 3/3 consensus occurred in only 56.4% of cases, further highlighting the ambiguity between stems. Relaxing consensus to 2/3 retains 94.0% of examples instead of discarding 43.6% of the data. Moreover, stems may contain multiple sources (e.g., sitar and percussion). We therefore retain labels agreed upon by at least two annotators, \\mathcal{Y}=\\cup_{i\\neq j}{A_{i}\\cap A_{j}}, where A_{j} denotes annotator j’s labels, naturally supporting multi-label targets.",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답을 만드는 합의 절차"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "비슷한 음역의 악기가 동시에 거의 같은 음을 연주하면 어느 쪽에 얼마나 보내야 할지 판단하기 어렵다. 효과음과 음높이 있는 타악기는 여전히 까다롭다. 악기의 이름 대신 음색을 기준으로 일부 범주를 다시 나누는 방안은 후속 제안으로 남아 있다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cSDR measure rewards waveform agreement, impacted notably by the more energetic components of the spectrum, and could also demonstrate median collapse as happened in SFX and PP. Human listeners would be more sensitive to higher frequency absence than the cSDR measurement, which would be perceptually associated with added artifacts, loss of texture and finer timbral details the objective metric could overlook. For this reason, we conduct a subjective evaluation on 50 segment anchors per stem drawn at random from MoisesDB’s subset, with segments added from our held-out set to include _sitar_ as well, 600 in total. DeFormer is rated on the pre-refinement checkpoint to match the other models’ training configuration.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cases we find hardest are shared by every system we inspected: two sources whose spectral ranges overlap, playing the same or nearly the same notes in sync, e.g. electric guitar and trumpet, which the taxonomy separates but the spectrum does not.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduced DeFormer, a music source separation model which separates a given stereo mixture into 12 stem tracks. We analyzed what makes separation beyond the four-stem convention hard: spectrally overlapping targets under sparse, skewed supervision, whose weakest stems collapse to silence or are routed to timbrally similar stems.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Under a fixed training objective these components improve mean cSDR by 1.30 dB at under half the parameters, and expert listeners rate DeFormer highest for audio quality and freedom from source bleeding. We release our checkpoints together with a reproducible 12-stem evaluation on MoisesDB.\n\nSound effects and pitched percussion remain challenging. Distinct sources such as _sitar_ separate well even with limited data, whereas spectrally overlapping sources exhibit output collapse, cross-target leakage, or incomplete source assignment across competing stems. These failure modes suggest that broad categories may benefit from partitioning by timbral profile rather than instrument name.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "저자들은 압축 지점에서의 악기 간 상호작용과 복원 중의 혼합음 참조가 분리 품질을 높이며 전문가도 다른 악기가 덜 새고 음질이 좋다고 평가했다고 정리한다. 희소하더라도 음색이 두드러지는 악기에는 유리하지만 서로 비슷한 음색에서는 여전히 배분 오류가 남는다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduced DeFormer, a music source separation model which separates a given stereo mixture into 12 stem tracks. We analyzed what makes separation beyond the four-stem convention hard: spectrally overlapping targets under sparse, skewed supervision, whose weakest stems collapse to silence or are routed to timbrally similar stems.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Under a fixed training objective these components improve mean cSDR by 1.30 dB at under half the parameters, and expert listeners rate DeFormer highest for audio quality and freedom from source bleeding. We release our checkpoints together with a reproducible 12-stem evaluation on MoisesDB.\n\nSound effects and pitched percussion remain challenging. Distinct sources such as _sitar_ separate well even with limited data, whereas spectrally overlapping sources exhibit output collapse, cross-target leakage, or incomplete source assignment across competing stems. These failure modes suggest that broad categories may benefit from partitioning by timbral profile rather than instrument name.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "내부 평균 cSDR은 6.59 dB다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.\n\n††date: December 16, 2026††correspondence: Or Tal at [ortal1@meta.com](mailto:ortal1@meta.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 16,
+          "section_title": "5.2 Objective measures",
+          "source": "huggingface_markdown",
+          "excerpt": "The measured performance demonstrates a notable advantage for DeFormer across all but pitched percussion in our internal held-out set, and all but _keys_ and _wind_ in MoisesDB; scoring 6.59 dB mean cSDR against 5.53 for the closest baseline.",
+          "line_start": 173,
+          "line_end": 180,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "평균 뒤의 예외 찾기"
+        }
+      ]
+    },
+    {
+      "text": "가장 가까운 비교 방법보다 1.06 dB 높았다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.\n\n††date: December 16, 2026††correspondence: Or Tal at [ortal1@meta.com](mailto:ortal1@meta.",
+          "line_start": 10,
+          "line_end": 14,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "음악 신호 분리 모델과 청취 평가 · Abstract"
+        }
+      ]
+    },
+    {
+      "text": "전원 합의는 56.4%였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "Labels are uncertain and multi-valued.",
+          "source": "huggingface_markdown",
+          "excerpt": "Three professional music producers independently annotated each stem (App.[B](https://arxiv.org/html/2612.27220#A2 \"Appendix B Annotation protocol and interface ‣ DeFormer: Latent-Based Music Source Separation Beyond Four Stems\")). Full 3/3 consensus occurred in only 56.4% of cases, further highlighting the ambiguity between stems. Relaxing consensus to 2/3 retains 94.0% of examples instead of discarding 43.6% of the data. Moreover, stems may contain multiple sources (e.g., sitar and percussion). We therefore retain labels agreed upon by at least two annotators, \\mathcal{Y}=\\cup_{i\\neq j}{A_{i}\\cap A_{j}}, where A_{j} denotes annotator j’s labels, naturally supporting multi-label targets.",
+          "line_start": 63,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답을 만드는 합의 절차"
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "실제 편집에서는 특정 트랙을 끄거나 크게 올려 본 뒤에야 드러나는 결함이 있다. 평균 점수가 조금 높아진 것만큼 조용해야 하는 칸이 깨끗해졌는지와 작은 소리의 결을 얼마나 남겼는지가 중요하다. 같은 곡에서 다른 트랙의 음량을 바꾸면서 누출과 손실을 각각 확인하는 후속 시험이 유용해 보인다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "Energy-ratio metrics such as cSDR are undefined when the reference is silent, which is the common case once most targets are absent from most excerpts.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "PES drops by 5.3 dB and false activations from 22.6\\% to 14.5\\%, at an unchanged miss rate.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cSDR measure rewards waveform agreement, impacted notably by the more energetic components of the spectrum, and could also demonstrate median collapse as happened in SFX and PP. Human listeners would be more sensitive to higher frequency absence than the cSDR measurement, which would be perceptually associated with added artifacts, loss of texture and finer timbral details the objective metric could overlook. For this reason, we conduct a subjective evaluation on 50 segment anchors per stem drawn at random from MoisesDB’s subset, with segments added from our held-out set to include _sitar_ as well, 600 in total. DeFormer is rated on the pre-refinement checkpoint to match the other models’ training configuration.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 19,
+          "section_title": "5.3 Subjective study",
+          "source": "huggingface_markdown",
+          "excerpt": "The cases we find hardest are shared by every system we inspected: two sources whose spectral ranges overlap, playing the same or nearly the same notes in sync, e.g. electric guitar and trumpet, which the taxonomy separates but the spectrum does not.",
+          "line_start": 199,
+          "line_end": 206,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "청취 평가에서 듣는 것"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We introduced DeFormer, a music source separation model which separates a given stereo mixture into 12 stem tracks. We analyzed what makes separation beyond the four-stem convention hard: spectrally overlapping targets under sparse, skewed supervision, whose weakest stems collapse to silence or are routed to timbrally similar stems.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        },
+        {
+          "section_order": 21,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Under a fixed training objective these components improve mean cSDR by 1.30 dB at under half the parameters, and expert listeners rate DeFormer highest for audio quality and freedom from source bleeding. We release our checkpoints together with a reproducible 12-stem evaluation on MoisesDB.\n\nSound effects and pitched percussion remain challenging. Distinct sources such as _sitar_ separate well even with limited data, whereas spectrally overlapping sources exhibit output collapse, cross-target leakage, or incomplete source assignment across competing stems. These failure modes suggest that broad categories may benefit from partitioning by timbral profile rather than instrument name.",
+          "line_start": 217,
+          "line_end": 222,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자료의 양과 음색의 구별 가능성"
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "Joint latent stem attention",
+      "explanation_ko": "압축된 혼합음에서 여러 후보가 정보를 교환하는 지점을 찾으면 독립 추정과의 차이가 보인다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "encodes an input mixture spectrogram using sparse down-sampling (SD) blocks, expands it into K latent streams in a _De-Mix_ module, and walks back up, joining each encoder skip to its decoder stream in a _Fusion_ module and passing its output via sparse up-sampling (SU) blocks and an inverse STFT to return the waveforms at the top, see blocks description in App.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.2 Architecture",
+          "source": "huggingface_markdown",
+          "excerpt": "separation happens at the bottleneck latent, where per-stem streams can attend to one another before decoding. Building on SCNet, we keep its SD and SU blocks unchanged and replace its fusion and separation modules with our _Fusion_ and _De-Mix_ modules, both built around joint attention blocks. All slots share one decoder except for a final per-slot affine layer, which gives each slot its own gain for a finer per-stem reconstruction, following SCNet, at 0.17\\% of the model parameters.",
+          "line_start": 91,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "좁은 지점에서 정보를 주고받는 이유"
+        }
+      ]
+    },
+    {
+      "name": "Presence-conditioned remix consistency",
+      "explanation_ko": "등장 여부를 기준으로 원곡 보존과 잘못된 소리의 억제를 나누는 원리다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Due to the sparsity and skewness of our stem distribution, and considering our main train objective, the less frequent stems are more prone to _residual dump (bleeding)_ or _silence prediction_. We add three regularization terms.\n\nFirst, we include a _remix consistency_ term to discourage zero prediction. Assuming that a rare stem, e.g. sitar, converged to predicting silence; then, including a consistency term for the remix over present stems gives these rare slots another presence in the loss while excluding them when they are absent, penalizing zero prediction.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "Second, to decrease leakage of residual error into less frequent stems (bleeding), we add another regularization over the absent terms.",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.3.2 Additional terms",
+          "source": "huggingface_markdown",
+          "excerpt": "As an absent slot has no reference, only energy it should not emit, we regularize it with a leakage ratio in the mel domain,\n\n\\mathcal{L}_{\\mathrm{absent}}\\;=\\;\\frac{\\alpha_{\\text{",
+          "line_start": 121,
+          "line_end": 154,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "있는 악기와 없는 악기의 손실"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "Energy-ratio metrics such as cSDR are undefined when the reference is silent, which is the common case once most targets are absent from most excerpts.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "5.2.2 Silence and leakage",
+          "source": "huggingface_markdown",
+          "excerpt": "PES drops by 5.3 dB and false activations from 22.6\\% to 14.5\\%, at an unchanged miss rate.",
+          "line_start": 195,
+          "line_end": 198,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무음 구간을 따로 재기"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "공개 시험 자료에서의 결과가 다른 녹음 관행이나 새로운 악기 분류에서도 유지되는지, 개인별 청취 취향과 어느 정도 일치하는지는 알 수 없다."
+  ],
+  "conflicts": []
+}

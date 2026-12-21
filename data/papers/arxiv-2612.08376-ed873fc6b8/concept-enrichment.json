@@ -1,0 +1,151 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.08376",
+  "analysis_sha256": "4804c08e1762ff1d6073e788c0493104ce0054e2cd98ecc8c1d5561cab1af2a4",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Turn-level idea provenance",
+      "aliases": [
+        "발언별 아이디어 출처 추적"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "같은 생각이 등장하고 변형되고 정리되는 시점을 발언에 연결한다.",
+        "why_needed_ko": "최종 결론만 남기면 다른 사람의 역할이 사라진다.",
+        "core_idea_ko": "제안 식별자와 발언 순서를 분리해 기록한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "최초 언급과 주장과 결정 위치를 찾아 역할별 근거를 남긴다.",
+        "example_ko": "조명을 먼저 언급한 발언과 필요성을 설명한 발언을 구분한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "생각의 경계에는 주석자의 판단이 들어간다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 4,
+          "section_title": "2.1 An Ontology of Idea Provenance",
+          "source": "arxiv_html",
+          "excerpt": "Figure 2 shows an example: the user interface designer names a “fruit-shaped remote” in passing, the project manager argues for it 121 turns later, a colleague adds to it (“interchangeable fruit-shaped casings”), and the group adopts the idea. Some questions about a given idea can be answered from a single record, such as: “ what is the turn that first introduced it? ” But an idea’s life also lies in how its records relate to one another. Combining the records, we derive five further labels for the more complex relations of credit assignment. Ancestry traces the chain of earlier ideas an idea descends from, and Consensus names who proposed, challenged and settled it. Trajectory puts these events in order.",
+          "line_start": 466,
+          "line_end": 477,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "생각의 계보를 적는 단위"
+        },
+        {
+          "section_order": 12,
+          "section_title": "Why pointers.",
+          "source": "arxiv_html",
+          "excerpt": "The answer to each annotation question can be a turn, a participant, a list of identifiers or a closed label, pointing at the conversation rather than paraphrasing it. We could have used free-text answers instead, but those would need a model to judge them, and model judges are costly and sensitive to the prompt, and they could share the very bias that we are testing for, the advocacy pull.",
+          "line_start": 536,
+          "line_end": 542,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "원문을 가리키는 정답"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "발언 번호와 제안의 이력을 연결해야 누가 언제 어떤 역할을 했는지 다시 확인할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Advocacy pull",
+      "aliases": [
+        "후속 지지 발언으로의 귀속 편향"
+      ],
+      "tags": [],
+      "content": {
+        "overview_ko": "뒤에 지지한 발언을 처음 제안한 곳으로 잘못 고르는 경향이다.",
+        "why_needed_ko": "지지자와 제안자가 다르면 공이 잘못 돌아갈 수 있다.",
+        "core_idea_ko": "후속 지지 여부를 다른 오답과 나눠 측정한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "두 역할이 분리된 쌍을 고르고 최초 언급 질문에서 지지 발언을 고른 비율을 잰다.",
+        "example_ko": "부품을 제안한 사람 대신 그 장점을 길게 설명한 사람만 기록한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "두 역할이 한 발언에 있는 경우와 표본이 다르다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Abstract As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it.\nHowever, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured.\nTracing this process is a problem of credit assignment.\nIn a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated.\nWe present CreativeTrace , to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation.\nIt traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records.\nThe benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants.\nAnswers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge.",
+          "line_start": 410,
+          "line_end": 427,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Across twelve evaluated LLMs, locating an idea’s origin is consistently easier than determining its outcome, a locate-versus-follow gap.\nIn a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull .\nWhen the turns belong to different speakers, such errors can misassign credit.\nAccuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write.",
+          "line_start": 410,
+          "line_end": 427,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Abstract"
+        },
+        {
+          "section_order": 24,
+          "section_title": "Language models are pulled towards the advocate.",
+          "source": "arxiv_html",
+          "excerpt": "Asked for the turn that first named an idea, the two models find it about half the time, far more often than the tracers. Yet about a quarter of their answers still go to the advocacy turn, and these errors follow similarity.",
+          "line_start": 651,
+          "line_end": 658,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "회의 발언의 아이디어 출처 추적 벤치마크 · Language models are pulled towards the advocate."
+        },
+        {
+          "section_order": 26,
+          "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+          "source": "arxiv_html",
+          "excerpt": "Without being explicitly asked, only 22% of LLM-written summary claims name someone, and the human-written summaries provided with the corpora name someone only 7% of the time. When asked who proposed each idea, the models name someone on three claims in four. On ideas named and argued for by the same person, they credit that person 84% of the time.",
+          "line_start": 676,
+          "line_end": 682,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "사람 이름을 요구하는 요약의 함정"
+        },
+        {
+          "section_order": 26,
+          "section_title": "Summaries erase credit, and when asked for it, they give it to the person who argued for the idea more often than to the originator.",
+          "source": "arxiv_html",
+          "excerpt": "Across the four models, 58 credit-aware claims concern ideas named by one speaker and advocated by another (13 to 18 claims per model). On these claims, they credit only the advocate more than twice as often as only the originator, 57% against 24% (only-originator credit, excluding joint credit; Figure 6 a). These results suggest that the phenomenon of advocacy pull of Section 3.4 affects the summaries that people read.",
+          "line_start": 676,
+          "line_end": 682,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "사람 이름을 요구하는 요약의 함정"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "정확한 최초 제안자를 묻는데도 뒤의 설득력 있는 발언을 고르는 오류를 구별한다.",
+      "prerequisites": [
+        "Turn-level idea provenance"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

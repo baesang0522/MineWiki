@@ -1,0 +1,556 @@
+{
+  "problem": {
+    "value": "현재 위치를 빠르게 추정하려면 이전에 확정한 공간 정보를 믿고 사용해야 한다. 그러나 그 정보가 잘못됐다는 사실은 한참 뒤 같은 장소를 다른 방향에서 볼 때 드러나기도 한다. 최근 몇 장만 참고하면 짧은 이동은 부드럽게 이어지지만 초반 장면과 비교할 기준이 사라진다. 속도를 위한 재사용과 오류를 고칠 기회가 충돌한다.",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "3.2 Geometric Context Reconsolidation",
+        "source": "arxiv_html",
+        "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+        "line_start": 363,
+        "line_end": 442,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "시간 방향을 바꾼다는 의미"
+      },
+      {
+        "section_order": 18,
+        "section_title": "6.1.1 Long Trajectory Estimation",
+        "source": "arxiv_html",
+        "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+        "line_start": 1174,
+        "line_end": 1187,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "긴 구간 성적을 두 번 읽기"
+      },
+      {
+        "section_order": 18,
+        "section_title": "6.1.1 Long Trajectory Estimation",
+        "source": "arxiv_html",
+        "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+        "line_start": 1174,
+        "line_end": 1187,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "긴 구간 성적을 두 번 읽기"
+      }
+    ]
+  },
+  "method": {
+    "value": "순서대로 계산한 각 시점의 하위 특징을 보관하고 여러 시점의 관계를 읽는 상위 계산을 선택적으로 다시 수행한다. 평소에는 과거만 보다가 요청이 오면 보관한 대표 화면끼리 앞뒤를 모두 참고하게 한다. 갱신한 관계가 다음 입력에도 쓰이도록 진행 중인 캐시를 새 값으로 대체한다.",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "3.2 Geometric Context Reconsolidation",
+        "source": "arxiv_html",
+        "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+        "line_start": 363,
+        "line_end": 442,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "시간 방향을 바꾼다는 의미"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.3 LingBot-Map 2.0 Framework",
+        "source": "arxiv_html",
+        "excerpt": "Each input image is encoded by a ViT into image tokens, which are augmented with a camera token and register tokens as in Section 3.1 .\nThe tokens are processed by L = 24 L=24 alternating layers of frame attention and GCA, of which the first L c = 12 L_{c}=12 are committed and the remaining 12 12 are revisable ( Section 3.2 ).\nFrame attention operates within each view, whereas GCA operates across views under Eq. 1 , or bidirectionally over the observed keyframes in the revisable layers during reconsolidation.",
+        "line_start": 443,
+        "line_end": 519,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "한 화면 안과 화면 사이"
+      },
+      {
+        "section_order": 23,
+        "section_title": "7 Conclusion and Discussion",
+        "source": "arxiv_html",
+        "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+        "line_start": 1822,
+        "line_end": 1832,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+      },
+      {
+        "section_order": 23,
+        "section_title": "7 Conclusion and Discussion",
+        "source": "arxiv_html",
+        "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+        "line_start": 1822,
+        "line_end": 1832,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+      }
+    ]
+  },
+  "research_type": {
+    "value": "스트리밍 삼차원 복원과 문맥 재정렬",
+    "evidence": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Abstract In this work, we enhance LingBot-Map with a reconsolidation mechanism , yielding LingBot-Map 2.0 .\nUnderlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time.\nInstead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map , while the upper layers can switch between a streaming mode and a reconsolidation mode.\nThe two modes share identical weights and differ only in the use of causal versus bidirectional attention.\nAs a result, reconsolidation can be triggered at any time step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with the refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context.",
+        "line_start": 215,
+        "line_end": 231,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "arxiv_html",
+        "excerpt": "Alongside GCR, we also strengthen the base model of LingBot-Map 2.0 , which outperforms existing streaming reconstruction counterparts across nine settings on seven datasets.\nNotably, our proposed feed-forward reconsolidation alone, without iterative optimization or an external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and offline models on most benchmarks.",
+        "line_start": 215,
+        "line_end": 231,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · Abstract"
+      },
+      {
+        "section_order": 23,
+        "section_title": "7 Conclusion and Discussion",
+        "source": "arxiv_html",
+        "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+        "line_start": 1822,
+        "line_end": 1832,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+      },
+      {
+        "section_order": 23,
+        "section_title": "7 Conclusion and Discussion",
+        "source": "arxiv_html",
+        "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+        "line_start": 1822,
+        "line_end": 1832,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "streaming 3D reconstruction",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Abstract In this work, we enhance LingBot-Map with a reconsolidation mechanism , yielding LingBot-Map 2.0 .\nUnderlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time.\nInstead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map , while the upper layers can switch between a streaming mode and a reconsolidation mode.\nThe two modes share identical weights and differ only in the use of causal versus bidirectional attention.\nAs a result, reconsolidation can be triggered at any time step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with the refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context.",
+          "line_start": 215,
+          "line_end": 231,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "arxiv_html",
+          "excerpt": "Alongside GCR, we also strengthen the base model of LingBot-Map 2.0 , which outperforms existing streaming reconstruction counterparts across nine settings on seven datasets.\nNotably, our proposed feed-forward reconsolidation alone, without iterative optimization or an external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and offline models on most benchmarks.",
+          "line_start": 215,
+          "line_end": 231,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · Abstract"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        }
+      ]
+    },
+    {
+      "value": "camera pose estimation",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Inference Pipeline",
+          "source": "arxiv_html",
+          "excerpt": "After jointly encoding the initialization prefix 𝒜 \\mathcal{A} , we select one keyframe every s s frames ( Section 5.2 ): keyframes are consolidated into 𝒢 \\mathcal{G} with H k H_{k} stored, whereas intermediate frames are predicted without modifying 𝒢 \\mathcal{G} so every frame receives an online camera and depth.\nContext Reconsolidation requires no loop detection and can be triggered at any point, such as after the last frame ( Section 6.1 ) or at 75% of the keyframes ( Section 6.3 ) in our experiments.\nSince it revises keyframes only, intermediate frames retain their online depths while interpolating cameras from the reconsolidated keyframes, which also form the reconsolidated dense map ( Section 5.2 ).",
+          "line_start": 520,
+          "line_end": 530,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "대표 화면과 중간 화면의 차이"
+        }
+      ]
+    },
+    {
+      "value": "depth estimation",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Inference Pipeline",
+          "source": "arxiv_html",
+          "excerpt": "After jointly encoding the initialization prefix 𝒜 \\mathcal{A} , we select one keyframe every s s frames ( Section 5.2 ): keyframes are consolidated into 𝒢 \\mathcal{G} with H k H_{k} stored, whereas intermediate frames are predicted without modifying 𝒢 \\mathcal{G} so every frame receives an online camera and depth.\nContext Reconsolidation requires no loop detection and can be triggered at any point, such as after the last frame ( Section 6.1 ) or at 75% of the keyframes ( Section 6.3 ) in our experiments.\nSince it revises keyframes only, intermediate frames retain their online depths while interpolating cameras from the reconsolidated keyframes, which also form the reconsolidated dense map ( Section 5.2 ).",
+          "line_start": 520,
+          "line_end": 530,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "대표 화면과 중간 화면의 차이"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Committed and revisable geometric layers",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Geometric Context Reconsolidation",
+          "source": "arxiv_html",
+          "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+          "line_start": 363,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시간 방향을 바꾼다는 의미"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 LingBot-Map 2.0 Framework",
+          "source": "arxiv_html",
+          "excerpt": "Each input image is encoded by a ViT into image tokens, which are augmented with a camera token and register tokens as in Section 3.1 .\nThe tokens are processed by L = 24 L=24 alternating layers of frame attention and GCA, of which the first L c = 12 L_{c}=12 are committed and the remaining 12 12 are revisable ( Section 3.2 ).\nFrame attention operates within each view, whereas GCA operates across views under Eq. 1 , or bidirectionally over the observed keyframes in the revisable layers during reconsolidation.",
+          "line_start": 443,
+          "line_end": 519,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 화면 안과 화면 사이"
+        }
+      ]
+    },
+    {
+      "value": "Geometric Context Reconsolidation",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Geometric Context Reconsolidation",
+          "source": "arxiv_html",
+          "excerpt": "Committed layers stay causal; revisable layers switch from causal streaming to bidirectional reconsolidation. Streaming then resumes with the rewritten context. Consolidation thus poses a central challenge for streaming reconstruction: the geometric context must remain fixed to serve as a reference for subsequent views, yet the errors it contains are typically revealed only by those later views.",
+          "line_start": 363,
+          "line_end": 442,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "시간 방향을 바꾼다는 의미"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "KITTI",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    },
+    {
+      "value": "VBR",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    },
+    {
+      "value": "Oxford Spires",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "ATE",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "VBR 온라인 ATE는 17.01 m다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    },
+    {
+      "value": "VBR의 최종 ATE는 4.72 m다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    },
+    {
+      "value": "KITTI 전체 시험의 보정 후 ATE는 9.42 m다.",
+      "evidence": [
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Among causal streaming approaches, local-window pipelines such as HorizonStream and ABot-Recon maintain smooth short-range motion, yet progressively accumulate drift as older views leave the active window without a global reference. By consolidating incoming keyframes into a unified world frame anchored by 𝒜 \\mathcal{A} and compact trajectory-memory tokens, Ours (Online) curbs long-range drift and outperforms all competing streaming methods on every dataset and metric, nearly halving ATE on VBR from 29.21 m to 17.01 m.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        },
+        {
+          "section_order": 18,
+          "section_title": "6.1.1 Long Trajectory Estimation",
+          "source": "arxiv_html",
+          "excerpt": "Building on this causal state, sequence-end Context Reconsolidation reopens the revisable layers bidirectionally across the retained keyframes in a single feed-forward pass, reducing ATE to 4.72 m on VBR, 3.92 m on Oxford Spires, and 9.42 m on KITTI without place retrieval or pose-graph optimization. It consistently outperforms both full-backbone refinement in SLAM-Former and streaming pipelines paired with external loop-closure backends, including CLoSeR, Scal3R w/ LC, and ABot-Recon w/ LC.",
+          "line_start": 1174,
+          "line_end": 1187,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "긴 구간 성적을 두 번 읽기"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "대표 화면을 늘릴수록 저장한 특징은 선형으로 커지고 전체 양방향 주의 비용은 대표 화면 수의 제곱에 따라 자란다. 보정되지 않은 단안 컬러 입력만 사용하므로 전체 크기에는 모호성이 남는다. 빠르게 움직이거나 무늬가 적은 곳에서 관성 센서나 거리 관측을 함께 쓰는 방안은 앞으로의 과제다.",
+      "evidence": [
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "We have presented LingBot-Map 2.0 , a feed-forward foundation model for 3D reconstruction from continuous visual streams. At its core is Geometric Context Reconsolidation (GCR), which resolves accumulated streaming drift by selectively reconsolidating the cached geometric context that produced past estimates rather than post-processing output trajectories externally. Partitioning the backbone into an invariant lower committed context and a selectively reopened upper revisable context allows LingBot-Map 2.0 to reuse causal per-view geometry without re-encoding images or rerunning lower layers, while recomputing cross-view alignment bidirectionally in a single feed-forward pass and writing the updated state back into the active cache.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        },
+        {
+          "section_order": 23,
+          "section_title": "7 Conclusion and Discussion",
+          "source": "arxiv_html",
+          "excerpt": "still grow linearly with the number of consolidated keyframes, and full bidirectional attention during reconsolidation scales quadratically with | 𝒦 τ | |\\mathcal{K}_{\\tau}| . Combining GCR with bounded or hierarchical memory management, such as merging redundant revisits or restricting reconsolidation to topologically relevant sub-contexts, is a promising path toward lifelong operation on unbounded streams. Second, LingBot-Map 2.0 currently operates solely on uncalibrated monocular RGB streams, recovering geometry up to an unknown global scale and relying purely on visual cues under rapid motion or low texture; integrating multi-modal inputs such as IMU or range measurements to anchor metric scale and motion priors, and coupling the reconsolidated spatial context with downstream embodied navigation, are natural directions for future work.",
+          "line_start": 1822,
+          "line_end": 1832,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "스트리밍 삼차원 복원과 문맥 재정렬 · 7 Conclusion and Discussion"
+        }
+      ]
+    }
+  ],
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2611.36099",
+  "analysis_sha256": "f1a7a902ead78fea1cd33a7d6dab24911abba249347e7bb47f14af40a1aee6a0"
+}
