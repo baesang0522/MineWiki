@@ -1,0 +1,677 @@
+{
+  "one_sentence_summary": "유스페이스는 도착한 영상의 내부 표현에서 깊이와 카메라 자세를 복원하면서 질문에 답할 시점과 내용을 함께 결정한다.",
+  "abstract_ko": "흘러오는 영상에 관해 공간적인 질문에 답하려면 장면의 구조를 알아야 하며 깊이와 카메라 자세를 복원하면 그 지식을 직접 확인할 수 있다. 기존 복원기는 질문에 답하기 어렵고 멀티모달 언어 모델은 기하 정보를 일부만 출력하거나 별도 모듈에 의존한다. 저자들은 새 장면을 한 번씩 순서대로 처리하면서 같은 내부 상태에서 매 장면의 조밀한 깊이와 자세를 읽고 대답할 순간도 고르는 모델을 제안한다. 영상 조각이 언어 모델에 들어가기 전에 과거 장면을 참조하도록 시각 인코더에 시간 처리를 추가했다. 기하 자료와 공간 지시 자료를 섞어 학습하자 공간 추론도 나아졌다. 같은 가중치로 기존 실시간 복원기와 견줄 만한 자세 추정 성능을 보이고 공간 질문 평가에서도 높은 점수를 얻었다고 보고한다.",
+  "problem_motivation": "처음 본 책상과 방금 본 의자의 거리를 말하려면 두 물건을 관측할 때 서로 달랐던 카메라 위치를 고려해야 한다. 문장 정답만 학습하면 이 중간 과정이 어디에서 어긋났는지 관찰하기 어렵다. 저자들은 매 장면에서 깊이와 자세를 꺼내 볼 수 있게 만들어 공간 지식 자체를 훈련하고 검사할 통로를 마련한다.",
+  "contributions": [
+    {
+      "text": "저자들은 장면 사이의 대응을 찾아야 하는 일을 시각 인코더 안에서 일찍 시작한다. 주변 조각을 묶어 해상도를 낮추기 전에 과거를 참고하고 언어 모델에서 갱신한 상태를 다시 깊이와 자세 예측에 쓴다. 별도의 복원기를 거치지 않아도 기하 오차를 언어 모델 내부 표현의 학습에 반영할 수 있는 구조다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM’s hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM.",
+          "line_start": 10,
+          "line_end": 15,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1\\% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.\n\n††footnotetext: ∗Equal contribution.   \nWork done during Y.Guan’s and C.Wang’s internships at Xiaomi.",
+          "line_start": 10,
+          "line_end": 15,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Abstract"
+        },
+        {
+          "section_order": 8,
+          "section_title": "Depth and camera heads.",
+          "source": "huggingface_markdown",
+          "excerpt": "A DPT head[[45](https://arxiv.org/html/2612.41456#bib.bib45)] decodes the dense depth \\hat{D}_{t} from the hidden states of the visual tokens \\mathbf{v}_{t} at several intermediate layers and the last layer of the LLM. A camera head in the style of VGGT[[59](https://arxiv.org/html/2612.41456#bib.bib59)] takes the last hidden state of \\mathbf{c}_{t} and predicts the camera pose \\hat{g}_{t}, _i.e_. the camera-to-world translation \\hat{\\tau}_{t}, a unit quaternion for rotation, and the field of view, with a transformer trunk that attends causally over frames.",
+          "line_start": 65,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "화소마다 다른 값과 장면마다 하나인 값"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ]
+    }
+  ],
+  "section_summaries": [
+    {
+      "section_order": 6,
+      "section_title": "3.1 Streaming Formulation",
+      "summary_ko": "유스페이스는 연달아 도착할 영상 두 장을 한 묶음으로 압축하던 입력 방식을 바꾸어 각 장면을 독립된 입력 단위로 만든다.",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.1 Streaming Formulation",
+          "source": "huggingface_markdown",
+          "excerpt": "We build Uspace on Qwen3.5 series[[41](https://arxiv.org/html/2612.41456#bib.bib41)], a native MLLM whose causal LLM interleaves full-attention layers with Gated DeltaNet layers[[77](https://arxiv.org/html/2612.41456#bib.bib77)]. Given a stream of frames I_{1},I_{2},\\dots, let \\mathbf{v}_{t} denote the visual tokens of frame I_{t} produced by the vision encoder and merger. Unlike the native video format, which merges every two consecutive frames into one temporal patch, we encode each frame on its own, so that \\mathbf{v}_{t} is available as soon as I_{t} arrives and holds dense features of I_{t} alone, from which its depth map and camera pose are predicted.",
+          "line_start": 59,
+          "line_end": 62,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 장씩 받는 입력 형식"
+        }
+      ]
+    },
+    {
+      "section_order": 8,
+      "section_title": "Depth and camera heads.",
+      "summary_ko": "깊이를 만드는 출력부는 시각 토큰의 중간층과 마지막 층을 함께 읽고 카메라 출력부는 전용 토큰의 마지막 상태를 사용한다.",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Depth and camera heads.",
+          "source": "huggingface_markdown",
+          "excerpt": "A DPT head[[45](https://arxiv.org/html/2612.41456#bib.bib45)] decodes the dense depth \\hat{D}_{t} from the hidden states of the visual tokens \\mathbf{v}_{t} at several intermediate layers and the last layer of the LLM. A camera head in the style of VGGT[[59](https://arxiv.org/html/2612.41456#bib.bib59)] takes the last hidden state of \\mathbf{c}_{t} and predicts the camera pose \\hat{g}_{t}, _i.e_. the camera-to-world translation \\hat{\\tau}_{t}, a unit quaternion for rotation, and the field of view, with a transformer trunk that attends causally over frames.",
+          "line_start": 65,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "화소마다 다른 값과 장면마다 하나인 값"
+        }
+      ]
+    },
+    {
+      "section_order": 9,
+      "section_title": "Scale normalization.",
+      "summary_ko": "저자들은 첫 장면에서 유효한 깊이들의 평균을 기준으로 전체 영상의 깊이와 카메라 이동량을 표현한다.",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Scale normalization.",
+          "source": "huggingface_markdown",
+          "excerpt": "Absolute scale is ambiguous from a single frame, so all geometry of a stream is expressed relative to the mean valid depth \\sigma_{0} of its first frame. Ground-truth depths and camera translations are divided by \\sigma_{0}, and the predicted depth by the same statistic \\hat{\\sigma}_{0} of its first frame. A small scale head on \\mathbf{c}_{t} additionally regresses \\log\\hat{s}_{t} toward \\log\\sigma_{0} as an auxiliar",
+          "line_start": 69,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "첫 화면에서 정한 길이의 단위"
+        }
+      ]
+    },
+    {
+      "section_order": 10,
+      "section_title": "3.3 StreamLink",
+      "summary_ko": "스트림링크는 첫 장면의 조각과 최근 구간의 조각에 더해 지금까지의 카메라 토큰을 참조한다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ]
+    },
+    {
+      "section_order": 11,
+      "section_title": "3.4 Streaming Dialogue",
+      "summary_ko": "대화에서 모델은 질문이 없을 때와 질문은 있지만 필요한 단서가 아직 없을 때를 서로 다른 상태 토큰으로 표현한다.",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        }
+      ]
+    },
+    {
+      "section_order": 17,
+      "section_title": "Training schedule.",
+      "summary_ko": "저자들은 학습을 한 단계로 진행하면서 매번 기하와 언어 자료가 함께 들어가도록 연산 장치의 배분을 바꾼다.",
+      "evidence": [
+        {
+          "section_order": 17,
+          "section_title": "Training schedule.",
+          "source": "huggingface_markdown",
+          "excerpt": "We train both objectives in a single stage and shift their mixture over time. Within each step, the share of GPUs that process geometry windows decays linearly from 95\\% to 30\\% and the others process language samples, each seen exactly once, so every update combines both objectives. The model therefore first acquires reconstruction and then learns to answer while geometric supervision continues.",
+          "line_start": 134,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "두 과제를 번갈아 잊지 않도록 가르치기"
+        }
+      ]
+    },
+    {
+      "section_order": 31,
+      "section_title": "Joint training helps spatial understanding.",
+      "summary_ko": "같은 언어 자료로 미세 조정하는 실험에서 저자들은 기하를 먼저 익힌 경우와 미세 조정 중에도 기하 감독을 유지한 경우를 구분한다.",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Joint training helps spatial understanding.",
+          "source": "huggingface_markdown",
+          "excerpt": "[Table 5](https://arxiv.org/html/2612.41456#S5.T5 \"In Joint training helps spatial understanding. ‣ 5.1 Geometry for Spatial Understanding ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\") fine-tunes the base MLLM directly (_Base_) or after a first, geometry-only stage (_Geo_) on the same language samples, with or without also supervising geometry (_Joint_). Learning geometry either way improves spatial understanding, _e.g_. OST-Bench rises from 47.9 to 53.7 with _Geo_ and to 60.6 with joint supervision. The gain persists with the full language data, where Uspace outperforms a model fine-tuned on language alone, _e.g_. by 8.1 on VSI-Bench. Strong geometry, however, survives only when _Geo_ is fine-tuned with joint supervision, as language training alone erases it. Uspace therefore combines geometric training with joint supervision by mixing geometry and language steps.",
+          "line_start": 228,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "공간 이해 향상의 원인 좁히기"
+        }
+      ]
+    },
+    {
+      "section_order": 37,
+      "section_title": "Failure cases.",
+      "summary_ko": "저자들은 크게 다른 시점 사이에서 어긋난 자세가 점 지도 복원에 미치는 영향을 정답 카메라를 대입해 살핀다.",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "Failure cases.",
+          "source": "huggingface_markdown",
+          "excerpt": "The main failure is relative pose across very different viewpoints, which limits the ETH3D point maps of [Tab.1](https://arxiv.org/html/2612.41456#S3.T1 \"In 3.5 Training Objective ‣ 3 Method ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\"). With ground-truth cameras, the ETH3D completeness of Uspace improves from 0.847 to 0.192, better than the 0.214 of \\pi^{3}, and replacing only the predicted rotations and camera positions recovers 97\\% of this gain, so relative pose across large viewpoint changes limits these",
+          "line_start": 280,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답 카메라를 넣어 보는 진단"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "text": "새 장면을 작은 조각으로 나누고 카메라용 토큰을 함께 준비한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.1 Streaming Formulation",
+          "source": "huggingface_markdown",
+          "excerpt": "We build Uspace on Qwen3.5 series[[41](https://arxiv.org/html/2612.41456#bib.bib41)], a native MLLM whose causal LLM interleaves full-attention layers with Gated DeltaNet layers[[77](https://arxiv.org/html/2612.41456#bib.bib77)]. Given a stream of frames I_{1},I_{2},\\dots, let \\mathbf{v}_{t} denote the visual tokens of frame I_{t} produced by the vision encoder and merger. Unlike the native video format, which merges every two consecutive frames into one temporal patch, we encode each frame on its own, so that \\mathbf{v}_{t} is available as soon as I_{t} arrives and holds dense features of I_{t} alone, from which its depth map and camera pose are predicted.",
+          "line_start": 59,
+          "line_end": 62,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 장씩 받는 입력 형식"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ]
+    },
+    {
+      "text": "언어 모델의 여러 층에 남은 위치별 상태로 깊이 지도를 만든다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 8,
+          "section_title": "Depth and camera heads.",
+          "source": "huggingface_markdown",
+          "excerpt": "A DPT head[[45](https://arxiv.org/html/2612.41456#bib.bib45)] decodes the dense depth \\hat{D}_{t} from the hidden states of the visual tokens \\mathbf{v}_{t} at several intermediate layers and the last layer of the LLM. A camera head in the style of VGGT[[59](https://arxiv.org/html/2612.41456#bib.bib59)] takes the last hidden state of \\mathbf{c}_{t} and predicts the camera pose \\hat{g}_{t}, _i.e_. the camera-to-world translation \\hat{\\tau}_{t}, a unit quaternion for rotation, and the field of view, with a transformer trunk that attends causally over frames.",
+          "line_start": 65,
+          "line_end": 68,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "화소마다 다른 값과 장면마다 하나인 값"
+        },
+        {
+          "section_order": 9,
+          "section_title": "Scale normalization.",
+          "source": "huggingface_markdown",
+          "excerpt": "Absolute scale is ambiguous from a single frame, so all geometry of a stream is expressed relative to the mean valid depth \\sigma_{0} of its first frame. Ground-truth depths and camera translations are divided by \\sigma_{0}, and the predicted depth by the same statistic \\hat{\\sigma}_{0} of its first frame. A small scale head on \\mathbf{c}_{t} additionally regresses \\log\\hat{s}_{t} toward \\log\\sigma_{0} as an auxiliar",
+          "line_start": 69,
+          "line_end": 72,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "첫 화면에서 정한 길이의 단위"
+        }
+      ]
+    },
+    {
+      "text": "새 질문이 들어왔는지 살피고 지금까지 모인 영상에 답을 뒷받침하는 단서가 있는지 판단한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "text": "실시간 질문에서는 답변 시점과 과제 점수를 따로 비교하고 학습 자료를 조정한 실험으로 기하 감독이 공간 이해에 주는 효과를 살핀다. 복원에서는 정답 카메라 정보로 예측을 교체하는 실험도 진행했다. 관측마다 깊이가 잘못됐는지 여러 관측을 하나로 모을 때 좌표가 어긋났는지를 좁혀 가는 방식이다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Streaming benchmarks.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the streaming benchmarks ([Tab.2](https://arxiv.org/html/2612.41456#S4.T2 \"In 4.2 Online 3D Reconstruction ‣ 4 Experiments ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")), MLLMs built for offline input, including spatial models trained on large corpora, stay below 49 on OST-Bench and 33 on Stream3D-Bench, whereas Uspace reaches 65.9 and 67.5. The strongest competitor, Stream3D-VLM-4B, feeds a frozen 1.2B-parameter StreamVGGT into its LLM, yet Uspace surpasses it by 10.9 on Stream3D-Bench with 0.31 B geometry parameters learned inside the MLLM. Uspace also answers at the right moment far more often, with an answer-timing accuracy (ATA) of 96.1\\%_vs_.68.5\\%, as it waits until the queried evidence arrives ([Fig.4](https://arxiv.org/html/2612.41456#S5.F4 \"In 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")).",
+          "line_start": 186,
+          "line_end": 189,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Streaming benchmarks."
+        },
+        {
+          "section_order": 31,
+          "section_title": "Joint training helps spatial understanding.",
+          "source": "huggingface_markdown",
+          "excerpt": "[Table 5](https://arxiv.org/html/2612.41456#S5.T5 \"In Joint training helps spatial understanding. ‣ 5.1 Geometry for Spatial Understanding ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\") fine-tunes the base MLLM directly (_Base_) or after a first, geometry-only stage (_Geo_) on the same language samples, with or without also supervising geometry (_Joint_). Learning geometry either way improves spatial understanding, _e.g_. OST-Bench rises from 47.9 to 53.7 with _Geo_ and to 60.6 with joint supervision. The gain persists with the full language data, where Uspace outperforms a model fine-tuned on language alone, _e.g_. by 8.1 on VSI-Bench. Strong geometry, however, survives only when _Geo_ is fine-tuned with joint supervision, as language training alone erases it. Uspace therefore combines geometric training with joint supervision by mixing geometry and language steps.",
+          "line_start": 228,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "공간 이해 향상의 원인 좁히기"
+        },
+        {
+          "section_order": 37,
+          "section_title": "Failure cases.",
+          "source": "huggingface_markdown",
+          "excerpt": "The main failure is relative pose across very different viewpoints, which limits the ETH3D point maps of [Tab.1](https://arxiv.org/html/2612.41456#S3.T1 \"In 3.5 Training Objective ‣ 3 Method ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\"). With ground-truth cameras, the ETH3D completeness of Uspace improves from 0.847 to 0.192, better than the 0.214 of \\pi^{3}, and replacing only the predicted rotations and camera positions recovers 97\\% of this gain, so relative pose across large viewpoint changes limits these",
+          "line_start": 280,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답 카메라를 넣어 보는 진단"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "text": "Stream3D-Bench의 응답 시점 정확도는 유스페이스가 96.1퍼센트, Stream3D-VLM-4B가 68.5퍼센트였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Streaming benchmarks.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the streaming benchmarks ([Tab.2](https://arxiv.org/html/2612.41456#S4.T2 \"In 4.2 Online 3D Reconstruction ‣ 4 Experiments ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")), MLLMs built for offline input, including spatial models trained on large corpora, stay below 49 on OST-Bench and 33 on Stream3D-Bench, whereas Uspace reaches 65.9 and 67.5. The strongest competitor, Stream3D-VLM-4B, feeds a frozen 1.2B-parameter StreamVGGT into its LLM, yet Uspace surpasses it by 10.9 on Stream3D-Bench with 0.31 B geometry parameters learned inside the MLLM. Uspace also answers at the right moment far more often, with an answer-timing accuracy (ATA) of 96.1\\%_vs_.68.5\\%, as it waits until the queried evidence arrives ([Fig.4](https://arxiv.org/html/2612.41456#S5.F4 \"In 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")).",
+          "line_start": 186,
+          "line_end": 189,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Streaming benchmarks."
+        }
+      ]
+    },
+    {
+      "text": "OST-Bench에서 기본 조건은 47.9점, 기하 선행 학습 조건은 53.7점, 공동 감독 조건은 60.6점이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Joint training helps spatial understanding.",
+          "source": "huggingface_markdown",
+          "excerpt": "[Table 5](https://arxiv.org/html/2612.41456#S5.T5 \"In Joint training helps spatial understanding. ‣ 5.1 Geometry for Spatial Understanding ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\") fine-tunes the base MLLM directly (_Base_) or after a first, geometry-only stage (_Geo_) on the same language samples, with or without also supervising geometry (_Joint_). Learning geometry either way improves spatial understanding, _e.g_. OST-Bench rises from 47.9 to 53.7 with _Geo_ and to 60.6 with joint supervision. The gain persists with the full language data, where Uspace outperforms a model fine-tuned on language alone, _e.g_. by 8.1 on VSI-Bench. Strong geometry, however, survives only when _Geo_ is fine-tuned with joint supervision, as language training alone erases it. Uspace therefore combines geometric training with joint supervision by mixing geometry and language steps.",
+          "line_start": 228,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "공간 이해 향상의 원인 좁히기"
+        }
+      ]
+    },
+    {
+      "text": "ETH3D에서 정답 카메라를 주면 완전성 오차가 0.847에서 0.192로 줄었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "Failure cases.",
+          "source": "huggingface_markdown",
+          "excerpt": "The main failure is relative pose across very different viewpoints, which limits the ETH3D point maps of [Tab.1](https://arxiv.org/html/2612.41456#S3.T1 \"In 3.5 Training Objective ‣ 3 Method ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\"). With ground-truth cameras, the ETH3D completeness of Uspace improves from 0.847 to 0.192, better than the 0.214 of \\pi^{3}, and replacing only the predicted rotations and camera positions recovers 97\\% of this gain, so relative pose across large viewpoint changes limits these",
+          "line_start": 280,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답 카메라를 넣어 보는 진단"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "최근 영상 조각을 저장하는 구간에 한계를 두어도 언어 모델의 전체 주의 층이 보관하는 과거 기록은 계속 커진다. 시점이 크게 달라질 때 상대 자세가 틀리는 문제도 남는다. 저자들이 제시하는 과거 영상 검색과 제한된 시각 기억은 앞으로 시험할 방향이며 현재 시스템에서 해결을 검증한 결과로 읽기는 어렵다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 39,
+          "section_title": "Limitations.",
+          "source": "huggingface_markdown",
+          "excerpt": "The KV cache of the full-attention layers still grows with the stream, and relative pose across very large viewpoint changes remains the main source of error ([Sec.5.2](https://arxiv.org/html/2612.41456#S5.SS2 \"5.2 Analysis ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")). A bounded visual memory and retrieving earlier frames into StreamLink could address these, and since Uspace keeps the architecture of its LLM u",
+          "line_start": 288,
+          "line_end": 291,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Limitations."
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ]
+    }
+  ],
+  "author_claims": [
+    {
+      "text": "저자들은 같은 가중치로 온라인 복원과 공간 질문에 모두 대응할 수 있으며 기하를 학습하는 일이 공간 추론에도 도움이 된다고 본다. 기하만 먼저 배우고 나중에 언어 훈련만 계속하면 앞서 배운 복원 능력이 약해진다. 두 출력을 계속 유지하려면 뒤쪽 학습에서도 기하 감독을 남기는 것이 중요하다고 설명한다.",
+      "category": "author_claim",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM’s hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM.",
+          "line_start": 10,
+          "line_end": 15,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1\\% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.\n\n††footnotetext: ∗Equal contribution.   \nWork done during Y.Guan’s and C.Wang’s internships at Xiaomi.",
+          "line_start": 10,
+          "line_end": 15,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Abstract"
+        },
+        {
+          "section_order": 31,
+          "section_title": "Joint training helps spatial understanding.",
+          "source": "huggingface_markdown",
+          "excerpt": "[Table 5](https://arxiv.org/html/2612.41456#S5.T5 \"In Joint training helps spatial understanding. ‣ 5.1 Geometry for Spatial Understanding ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\") fine-tunes the base MLLM directly (_Base_) or after a first, geometry-only stage (_Geo_) on the same language samples, with or without also supervising geometry (_Joint_). Learning geometry either way improves spatial understanding, _e.g_. OST-Bench rises from 47.9 to 53.7 with _Geo_ and to 60.6 with joint supervision. The gain persists with the full language data, where Uspace outperforms a model fine-tuned on language alone, _e.g_. by 8.1 on VSI-Bench. Strong geometry, however, survives only when _Geo_ is fine-tuned with joint supervision, as language training alone erases it. Uspace therefore combines geometric training with joint supervision by mixing geometry and language steps.",
+          "line_start": 228,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "공간 이해 향상의 원인 좁히기"
+        }
+      ]
+    }
+  ],
+  "measured_results": [
+    {
+      "text": "Stream3D-Bench의 응답 시점 정확도는 유스페이스가 96.1퍼센트, Stream3D-VLM-4B가 68.5퍼센트였다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 24,
+          "section_title": "Streaming benchmarks.",
+          "source": "huggingface_markdown",
+          "excerpt": "On the streaming benchmarks ([Tab.2](https://arxiv.org/html/2612.41456#S4.T2 \"In 4.2 Online 3D Reconstruction ‣ 4 Experiments ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")), MLLMs built for offline input, including spatial models trained on large corpora, stay below 49 on OST-Bench and 33 on Stream3D-Bench, whereas Uspace reaches 65.9 and 67.5. The strongest competitor, Stream3D-VLM-4B, feeds a frozen 1.2B-parameter StreamVGGT into its LLM, yet Uspace surpasses it by 10.9 on Stream3D-Bench with 0.31 B geometry parameters learned inside the MLLM. Uspace also answers at the right moment far more often, with an answer-timing accuracy (ATA) of 96.1\\%_vs_.68.5\\%, as it waits until the queried evidence arrives ([Fig.4](https://arxiv.org/html/2612.41456#S5.F4 \"In 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\")).",
+          "line_start": 186,
+          "line_end": 189,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 공간 추론과 장면 복원 통합 모델 · Streaming benchmarks."
+        }
+      ]
+    },
+    {
+      "text": "OST-Bench에서 기본 조건은 47.9점, 기하 선행 학습 조건은 53.7점, 공동 감독 조건은 60.6점이었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 31,
+          "section_title": "Joint training helps spatial understanding.",
+          "source": "huggingface_markdown",
+          "excerpt": "[Table 5](https://arxiv.org/html/2612.41456#S5.T5 \"In Joint training helps spatial understanding. ‣ 5.1 Geometry for Spatial Understanding ‣ 5 Discussion ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\") fine-tunes the base MLLM directly (_Base_) or after a first, geometry-only stage (_Geo_) on the same language samples, with or without also supervising geometry (_Joint_). Learning geometry either way improves spatial understanding, _e.g_. OST-Bench rises from 47.9 to 53.7 with _Geo_ and to 60.6 with joint supervision. The gain persists with the full language data, where Uspace outperforms a model fine-tuned on language alone, _e.g_. by 8.1 on VSI-Bench. Strong geometry, however, survives only when _Geo_ is fine-tuned with joint supervision, as language training alone erases it. Uspace therefore combines geometric training with joint supervision by mixing geometry and language steps.",
+          "line_start": 228,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "공간 이해 향상의 원인 좁히기"
+        }
+      ]
+    },
+    {
+      "text": "ETH3D에서 정답 카메라를 주면 완전성 오차가 0.847에서 0.192로 줄었다.",
+      "category": "measured_result",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 37,
+          "section_title": "Failure cases.",
+          "source": "huggingface_markdown",
+          "excerpt": "The main failure is relative pose across very different viewpoints, which limits the ETH3D point maps of [Tab.1](https://arxiv.org/html/2612.41456#S3.T1 \"In 3.5 Training Objective ‣ 3 Method ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\"). With ground-truth cameras, the ETH3D completeness of Uspace improves from 0.847 to 0.192, better than the 0.214 of \\pi^{3}, and replacing only the predicted rotations and camera positions recovers 97\\% of this gain, so relative pose across large viewpoint changes limits these",
+          "line_start": 280,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답 카메라를 넣어 보는 진단"
+        }
+      ]
+    }
+  ],
+  "model_interpretations": [
+    {
+      "text": "방 안을 천천히 둘러보며 물건이 나타나는 순간을 알려 주는 일과 여러 방을 오간 뒤 가구의 상대 위치를 재는 일은 필요한 능력이 다르다. 전자는 기다리는 상태를 얼마나 정확히 해제하는지부터 살피고 후자는 큰 회전 전후의 좌표가 맞는지부터 점검하는 편이 유용하다. 같은 모델을 쓰더라도 실패를 찾을 지표가 달라진다.",
+      "category": "model_interpretation",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        },
+        {
+          "section_order": 37,
+          "section_title": "Failure cases.",
+          "source": "huggingface_markdown",
+          "excerpt": "The main failure is relative pose across very different viewpoints, which limits the ETH3D point maps of [Tab.1](https://arxiv.org/html/2612.41456#S3.T1 \"In 3.5 Training Objective ‣ 3 Method ‣ One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\"). With ground-truth cameras, the ETH3D completeness of Uspace improves from 0.847 to 0.192, better than the 0.214 of \\pi^{3}, and replacing only the predicted rotations and camera positions recovers 97\\% of this gain, so relative pose across large viewpoint changes limits these",
+          "line_start": 280,
+          "line_end": 283,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "정답 카메라를 넣어 보는 진단"
+        }
+      ]
+    }
+  ],
+  "concept_candidates": [
+    {
+      "name": "StreamLink",
+      "explanation_ko": "입력 해상도를 줄이기 전에 어떤 과거 관측을 읽어야 카메라의 움직임을 따라갈 수 있는지 설명한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ]
+    },
+    {
+      "name": "Streaming dialogue state tokens",
+      "explanation_ko": "질문이 남아 있는지와 지금 대답해도 되는지를 나누어 제어하는 과정을 설명한다.",
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "낯선 건물을 장시간 이동한 뒤 출발점으로 돌아왔을 때 누적된 자세 오차를 스스로 바로잡을 수 있는지는 확인되지 않았다."
+  ],
+  "conflicts": []
+}

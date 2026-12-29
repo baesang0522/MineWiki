@@ -1,0 +1,143 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.31967",
+  "analysis_sha256": "93225251d2e8f82eb763f0f9923da463faac45de7bf1266a2c9f1ae2a6e579dc",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Autonomy-Assurance framework",
+      "aliases": [
+        "자율성과 운영 보증 평가 체계"
+      ],
+      "tags": [
+        "agent",
+        "evaluation"
+      ],
+      "content": {
+        "overview_ko": "에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+        "why_needed_ko": "권한을 늘려도 실제 업무에서 안정적이라는 증거는 자동으로 늘지 않는다.",
+        "core_idea_ko": "수행할 수 있는 행위의 범위와 시험 환경의 증거를 별도로 분류한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "수행 책임을 표시하고 반복 시험과 현장 기록의 수준을 정한다.",
+        "example_ko": "자율적으로 일정을 고치는 시제품과 오랫동안 시험한 추천기를 구별한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "관찰하지 않은 환경의 안전까지 보증하지는 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Progress toward Organizational AGI cannot be captured by a single scalar leaderboard score because broadening what an agent collective attempts is independent of verifying how dependably it operates over time [[103](https://arxiv.org/html/2612.31967#bib.bib155), [199](https://arxiv.org/html/2612.31967#bib.bib5)]. Adding agents or expanding tool access can widen task coverage while simultaneously degrading state consistency. We therefore project every system configuration onto an orthogonal two-dimensional coordinate plane (A_{i},R_{j})\\in\\{A_{0},\\dots,A_{4}\\}\\times\\{R_{0},\\dots,R_{4}\\}.",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Along the horizontal organizational autonomy axis, A_{0} denotes advisory assistance where humans execute all state-changing actions, A_{1} denotes single-task execution under predefined stopping predicates, A_{2} denotes multi-agent team coordination across a shared workflow, A_{3} denotes cross-workflow institutional coordination maintaining persistent shared state \\Sigma_{t} and explicit role handoffs, and A_{4} denotes structural self-evolution in which the institution revises \\mathcal{R}_{t}, \\mathcal{G}_{t}, or \\Pi_{t} from operational experience and retains validated improvements for future workloads. Along the vertical operational assurance axis, R_{0} denotes illustrative prototype traces, R_{1} denotes repeatable benchmark evaluation under versioned environments and grading criteria, R_{2} denotes realistic sandbox pilots incorporating permission boundaries and fault injection, R_{3} denotes monitored live deployment with full incident and human-intervention telemetry, and R_{4} denotes longitudinal resilience across domain shifts, software updates, adversarial perturbations, and roster turnov",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "조직이 독자적으로 할 수 있는 일과 그 동작을 얼마나 오래 확인했는지를 분리하는 기준을 제공한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Organizational self-evolution",
+      "aliases": [
+        "조직의 자기 진화"
+      ],
+      "tags": [
+        "self-improvement",
+        "orchestration"
+      ],
+      "content": {
+        "overview_ko": "실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+        "why_needed_ko": "개인 기록만 바뀌면 구성원 교체로 개선이 사라질 수 있다.",
+        "core_idea_ko": "업무를 실행하는 과정과 규칙을 선택하는 과정을 분리한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "역할이나 소통 방식의 변경을 제안하고 별도 과제와 교체 시험을 거쳐 보존한다.",
+        "example_ko": "오류를 발견한 순서를 다음 팀의 확인 절차에 넣는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "추가 검토와 소통 비용이 편익을 넘을 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Self-Evolution Optimization Objective",
+          "source": "huggingface_markdown",
+          "excerpt": "Whereas an autonomous institution at level A_{3} executes interdependent workflows inside a fixed design (\\mathcal{R}_{0},\\mathcal{G}_{0},\\Pi_{0}), a self-evolving institution at level A_{4} adapts its own organizational structure across task cycles. Not every internal update constitutes institutional evolution. Refining one agent’s private prompt or trajectory cache [[155](https://arxiv.org/html/2612.31967#bib.bib151), [184](https://arxiv.org/html/2612.31967#bib.bib152)] remains local unless externalized to peers, and rewiring an interaction graph for a single query [[149](https://arxiv.org/html/2612.31967#bib.bib180)] remains transient unless retained in \\mathcal{O}_{t+1}. Genuine institutional self-evolution modifies shared structural components \\mathcal{S}_{t}=(\\mathcal{R}_{t},\\mathcal{G}_{t},\\Pi_{t}) through a bilevel loop coupling inner-loop task execution with outer-loop structural revision.",
+          "line_start": 149,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 번의 적응이 조직에 남는 조건"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "Bridging offline laboratory benchmarks (R_{1}) and dependable institutional deployment (R_{3}\\text{--}R_{4}) requires progressive operational qualification across four risk-gated stages, beginning from a preregistered institutional specification of target workflows \\mathcal{W}, candidate agent pool, authority tier \\rho, human supervision ceiling m_{h}, and external commit boundaries.\n\nIn the first stage, versioned sandbox qualification evaluates autonomous team formation and multi-trial workflow execution at k\\geq 8 under injected tool outages, stale shared records, adversarial inputs, and permission variants, comparing automatically formed institutions against strong solitary agents and fixed-topology baselines under identical model backbones and compute quotas.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the second stage, accelerated event-driven simulation introduces asynchronous external arrivals, conflicting concurrent updates, cross-session pauses, and scheduled roster replacements \\Delta M>0. Every candidate structural mutation \\Delta\\mathcal{S}_{t} proposed by the institution is versioned and tested on held-out task distributions \\mathcal{P}_{\\mathrm{next}} to detect overfitting or negative cross-workflow transfer. Within these first two stages, counterfactual turnover experiments compare intact teams against replacement newcomers onboarding with zero inherited records, passive text summaries, or runtime-enforced protocols [[43](https://arxiv.org/html/2612.31967#bib.bib190), [30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the third stage, shadow operation connects the institution to live organizational event streams in read-and-propose mode (\\rho=\\rho_{\\mathrm{read}}) while human operators or legacy production software retain execution authority, surfacing real-world data drift, ambiguous requests, and true human review burden without external side effects. In the fourth stage, permission-limited live pilots grant short-lived capability tokens for reversible actions (\\rho=\\rho_{\\mathrm{rev}}) over a 30-to-90-day operating window, while requiring independent human sign-off for irreversible external commitments or governance-touching structural edits.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "개별 대화의 적응이 다음 구성원도 사용할 수 있는 절차로 남으려면 무엇을 검증해야 하는지 설명한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

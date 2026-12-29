@@ -1,0 +1,9 @@
+December 21, 2026
+Upvote 89
+LFM3-1.7B-DFlash2
+LFM3-VL-2B-DFlash2
+178 tokens per second
+4.5x the 40
+4-bit targets
+its own ancestors
+When it's unsure, the tree branches

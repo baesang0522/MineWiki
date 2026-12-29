@@ -5338,6 +5338,258 @@
       "topic": "speech-synthesis",
       "reason": "Phonon이 텍스트로부터 생성한 음성 특징을 순차적으로 파형으로 바꾸는 합성의 마지막 단계다.",
       "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.34357",
+      "excerpt": "뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+      "concept": "angle-scheduled-muon",
+      "tag": "optimization",
+      "topic": "optimization",
+      "reason": "최적화 관점에서 보는 적용 사례 · 뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.34357",
+      "excerpt": "뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+      "concept": "angle-scheduled-muon",
+      "tag": "scheduling",
+      "topic": "scheduling",
+      "reason": "실행 일정 결정 관점에서 보는 적용 사례 · 뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.34357",
+      "excerpt": "갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+      "concept": "angular-step",
+      "tag": "optimization",
+      "topic": "optimization",
+      "reason": "최적화 관점에서 보는 적용 사례 · 갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.34357",
+      "excerpt": "갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+      "concept": "angular-step",
+      "tag": "training",
+      "topic": "training",
+      "reason": "모델 훈련 관점에서 보는 적용 사례 · 갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.31967",
+      "excerpt": "에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+      "concept": "autonomy-assurance-framework",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "에이전트 관점에서 보는 적용 사례 · 에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.31967",
+      "excerpt": "에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+      "concept": "autonomy-assurance-framework",
+      "tag": "evaluation",
+      "topic": "evaluation",
+      "reason": "평가 관점에서 보는 적용 사례 · 에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.29558",
+      "excerpt": "물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+      "concept": "cross-pose-identity-factorization",
+      "tag": "3d",
+      "topic": "3d",
+      "reason": "삼차원 공간 관점에서 보는 적용 사례 · 물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.29558",
+      "excerpt": "물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+      "concept": "cross-pose-identity-factorization",
+      "tag": "pose",
+      "topic": "pose",
+      "reason": "자세 추정 관점에서 보는 적용 사례 · 물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.40502",
+      "excerpt": "압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+      "concept": "direct-code-space-attention",
+      "tag": "attention",
+      "topic": "attention",
+      "reason": "어텐션 관점에서 보는 적용 사례 · 압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.40502",
+      "excerpt": "압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+      "concept": "direct-code-space-attention",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "모델 추론 관점에서 보는 적용 사례 · 압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41443",
+      "excerpt": "생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+      "concept": "feature-coupled-streaming-decoder",
+      "tag": "rendering",
+      "topic": "rendering",
+      "reason": "렌더링 관점에서 보는 적용 사례 · 생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41443",
+      "excerpt": "생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+      "concept": "feature-coupled-streaming-decoder",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "스트리밍 관점에서 보는 적용 사례 · 생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.29558",
+      "excerpt": "표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+      "concept": "geodesic-skinning",
+      "tag": "3d",
+      "topic": "3d",
+      "reason": "삼차원 공간 관점에서 보는 적용 사례 · 표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.29558",
+      "excerpt": "표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+      "concept": "geodesic-skinning",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "기하학 관점에서 보는 적용 사례 · 표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.31967",
+      "excerpt": "실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+      "concept": "organizational-self-evolution",
+      "tag": "orchestration",
+      "topic": "orchestration",
+      "reason": "작업 조율 관점에서 보는 적용 사례 · 실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.31967",
+      "excerpt": "실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+      "concept": "organizational-self-evolution",
+      "tag": "self-improvement",
+      "topic": "self-improvement",
+      "reason": "자기 개선 관점에서 보는 적용 사례 · 실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "news:news-2841d113c2486c0a",
+      "excerpt": "추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다.",
+      "concept": "path-scored-draft-tree-verification",
+      "tag": "inference",
+      "topic": "inference",
+      "reason": "모델 추론 관점에서 보는 적용 사례 · 추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "news:news-2841d113c2486c0a",
+      "excerpt": "추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다.",
+      "concept": "path-scored-draft-tree-verification",
+      "tag": "speculative-decoding",
+      "topic": "speculative-decoding",
+      "reason": "추측 디코딩 관점에서 보는 적용 사례 · 추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.35593",
+      "excerpt": "컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+      "concept": "post-action-deliberation",
+      "tag": "computer-use",
+      "topic": "computer-use",
+      "reason": "컴퓨터 조작 관점에서 보는 적용 사례 · 컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.35593",
+      "excerpt": "컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+      "concept": "post-action-deliberation",
+      "tag": "verification",
+      "topic": "verification",
+      "reason": "검증 관점에서 보는 적용 사례 · 컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.40502",
+      "excerpt": "한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다.",
+      "concept": "shared-cross-layer-kv-cache",
+      "tag": "caching",
+      "topic": "caching",
+      "reason": "캐싱 관점에서 보는 적용 사례 · 한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41456",
+      "excerpt": "영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+      "concept": "streaming-dialogue-state-tokens",
+      "tag": "multimodal",
+      "topic": "multimodal",
+      "reason": "멀티모달 학습 관점에서 보는 적용 사례 · 영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41456",
+      "excerpt": "영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+      "concept": "streaming-dialogue-state-tokens",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "스트리밍 관점에서 보는 적용 사례 · 영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41456",
+      "excerpt": "시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+      "concept": "streamlink",
+      "tag": "geometry",
+      "topic": "geometry",
+      "reason": "기하학 관점에서 보는 적용 사례 · 시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.41456",
+      "excerpt": "시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+      "concept": "streamlink",
+      "tag": "streaming",
+      "topic": "streaming",
+      "reason": "스트리밍 관점에서 보는 적용 사례 · 시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.35593",
+      "excerpt": "에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다.",
+      "concept": "time-indexed-interaction-recall",
+      "tag": "agent",
+      "topic": "agent",
+      "reason": "에이전트 관점에서 보는 적용 사례 · 에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.40502",
+      "excerpt": "한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다.",
+      "concept": "shared-cross-layer-kv-cache",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "과거 토큰의 키와 값을 압축해 이후 주의 계산에 다시 쓰는 구조이므로 기억 주제와 맞는다.",
+      "field": "overview_ko"
+    },
+    {
+      "record": "paper:arxiv:2612.35593",
+      "excerpt": "에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다.",
+      "concept": "time-indexed-interaction-recall",
+      "tag": "memory",
+      "topic": "memory",
+      "reason": "과거 화면과 행동을 보관해 나중에 필요한 구간을 되살리는 기능이므로 기억 주제에 연결한다.",
+      "field": "overview_ko"
     }
   ],
   "relations": [

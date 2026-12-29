@@ -1,0 +1,2 @@
+Tested summarization on a larger thread here with a single RTX 3090
+TG with ngram-mod + DFlash2: 390.

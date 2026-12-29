@@ -1,0 +1,4 @@
+4 cores, 15 GB RAM
+18.7 tokens a second against 21.8 without help
+across 12 prompts
+A smoke test on one machine.

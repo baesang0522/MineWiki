@@ -75,6 +75,86 @@
       }
     },
     {
+      "slug": "angle-scheduled-muon",
+      "name": "Angle-Scheduled Muon",
+      "aliases": [
+        "각도 일정 뮤온"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.34357-b5b544d5d6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.34357"
+      ],
+      "html_path": "wiki/concepts/angle-scheduled-muon.html",
+      "tags": [
+        "optimization",
+        "scheduling"
+      ],
+      "content_path": null,
+      "prerequisites": [
+        "angular-step"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+        "why_needed_ko": "가중치가 자랄 때 계획하지 않은 보폭 감소가 생길 수 있다.",
+        "core_idea_ko": "모든 대상 행렬에 공통 비율을 주고 길이는 각자 정한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "직교화한 방향을 정규화하고 현재 가중치 길이와 목표 비율을 곱해 갱신한다.",
+        "example_ko": "학습 후반에 두 층의 크기가 달라져도 정한 비율은 같이 유지한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "알맞은 목표 곡선은 훈련 조건에 따라 달라질 수 있다."
+      }
+    },
+    {
+      "slug": "angular-step",
+      "name": "Angular step",
+      "aliases": [
+        "각도 보폭"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.34357-b5b544d5d6/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.34357"
+      ],
+      "html_path": "wiki/concepts/angular-step.html",
+      "tags": [
+        "optimization",
+        "training"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+        "why_needed_ko": "절대적인 이동량만으로는 크기가 다른 층을 비교하기 어렵다.",
+        "core_idea_ko": "현재 가중치의 크기를 거리의 단위로 사용한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "감쇠 항을 제외한 변화량과 기존 가중치의 프로베니우스 노름을 구해 전자를 후자로 나눈다.",
+        "example_ko": "길이가 두 배인 가중치에 같은 크기의 변화를 주면 비율이 절반이 된다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "가중치가 영이면 비율을 정의할 수 없으며 실제 회전각과의 일치는 조건부다."
+      }
+    },
+    {
       "slug": "asymmetric-retrieval-instructions",
       "name": "Asymmetric retrieval instructions",
       "aliases": [
@@ -211,6 +291,45 @@
       }
     },
     {
+      "slug": "autonomy-assurance-framework",
+      "name": "Autonomy-Assurance framework",
+      "aliases": [
+        "자율성과 운영 보증 평가 체계"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.31967-59368073a1/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.31967"
+      ],
+      "html_path": "wiki/concepts/autonomy-assurance-framework.html",
+      "tags": [
+        "agent",
+        "evaluation"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다.",
+        "why_needed_ko": "권한을 늘려도 실제 업무에서 안정적이라는 증거는 자동으로 늘지 않는다.",
+        "core_idea_ko": "수행할 수 있는 행위의 범위와 시험 환경의 증거를 별도로 분류한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "수행 책임을 표시하고 반복 시험과 현장 기록의 수준을 정한다.",
+        "example_ko": "자율적으로 일정을 고치는 시제품과 오랫동안 시험한 추천기를 구별한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "관찰하지 않은 환경의 안전까지 보증하지는 않는다."
+      }
+    },
+    {
       "slug": "bandwidth-adaptive-execution",
       "name": "Bandwidth-adaptive execution",
       "aliases": [
@@ -279,11 +398,13 @@
       ],
       "sources": [
         "data/papers/arxiv-2612.05429-8fb5cd42cc/paper-analysis.json",
-        "data/papers/arxiv-2612.13700-4e08161acf/paper-analysis.json"
+        "data/papers/arxiv-2612.13700-4e08161acf/paper-analysis.json",
+        "data/papers/arxiv-2612.41443-48a4231d7e/paper-analysis.json"
       ],
       "paper_links": [
         "arxiv:2612.05429",
-        "arxiv:2612.13700"
+        "arxiv:2612.13700",
+        "arxiv:2612.41443"
       ],
       "html_path": "wiki/concepts/block-causal-video-streaming.html",
       "tags": [],
@@ -294,7 +415,7 @@
       "verification_status": "verified",
       "confidence": 0.94,
       "created_at": "2026-12-15T02:12:51.466985Z",
-      "updated_at": "2026-12-15T02:12:51.466985Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
       "content": {
         "overview_ko": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
         "why_needed_ko": "입력이 끝나기 전에 출력을 계속 내야 한다.",
@@ -1175,6 +1296,45 @@
       }
     },
     {
+      "slug": "cross-pose-identity-factorization",
+      "name": "Cross-pose identity factorization",
+      "aliases": [
+        "자세 간 공통 형태 분리"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.29558-dea286517e/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.29558"
+      ],
+      "html_path": "wiki/concepts/cross-pose-identity-factorization.html",
+      "tags": [
+        "3d",
+        "pose"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+        "why_needed_ko": "매번 형태를 새로 생성하면 시간이 지나면서 세부가 달라질 수 있다.",
+        "core_idea_ko": "한 자세에서 뽑은 공통 정보로 다른 자세의 형태도 복원하게 한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "같은 자산에서 두 자세를 골라 분리와 재결합을 학습한다.",
+        "example_ko": "날개를 접었을 때 얻은 물체 정보에 펼친 자세의 지점을 결합한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "형태 자체가 바뀌는 물체에서는 공통성 가정이 깨질 수 있다."
+      }
+    },
+    {
       "slug": "curriculum-aligned-multimodal-embedding-space",
       "name": "Curriculum-aligned multimodal embedding space",
       "aliases": [
@@ -1419,6 +1579,47 @@
           "각 기기의 자체 실행 정책"
         ],
         "uncertainty_ko": "기기 침해나 잘못된 화면 설명을 완전히 막는 보장으로 해석할 수 없다."
+      }
+    },
+    {
+      "slug": "direct-code-space-attention",
+      "name": "Direct code-space attention",
+      "aliases": [
+        "압축 코드 직접 주의 연산"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.40502-25356bc4d0/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.40502"
+      ],
+      "html_path": "wiki/concepts/direct-code-space-attention.html",
+      "tags": [
+        "attention",
+        "inference"
+      ],
+      "content_path": null,
+      "prerequisites": [
+        "shared-cross-layer-kv-cache"
+      ],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+        "why_needed_ko": "토큰마다 원래 키와 값을 펼치면 복원 비용이 커진다.",
+        "core_idea_ko": "선형 변환의 순서를 바꿔 반복 계산을 줄인다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "질의를 코드 공간으로 보낸 뒤 비중을 구하고 코드의 가중합만 값으로 변환한다.",
+        "example_ko": "긴 문서에서 답을 쓸 때 관련 기록을 모은 결과만 복원한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "선형 복원기의 식을 바꿀 수 있어도 압축 자체의 오차는 남는다."
       }
     },
     {
@@ -1932,6 +2133,45 @@
       }
     },
     {
+      "slug": "feature-coupled-streaming-decoder",
+      "name": "Feature-Coupled Streaming Decoder",
+      "aliases": [
+        "특징 결합형 스트리밍 복원기"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.41443-48a4231d7e/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.41443"
+      ],
+      "html_path": "wiki/concepts/feature-coupled-streaming-decoder.html",
+      "tags": [
+        "rendering",
+        "streaming"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+        "why_needed_ko": "압축된 출력만 읽으면 미세한 질감을 다시 만들어야 하는 부담이 커진다.",
+        "core_idea_ko": "공간 이웃을 섞고 직전 특징을 이동시켜 시간상 연결을 만든다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "특징을 격자로 펼치고 합성곱과 움직임 정렬을 거쳐 확대한다.",
+        "example_ko": "움직이는 창틀이 인접한 화면에서도 매끄럽게 이어지도록 이전 특징을 참고한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "사용하는 생성기의 내부 상태를 읽을 수 있어야 한다."
+      }
+    },
+    {
       "slug": "fixed-parameter-rollout-gradient-accumulation",
       "name": "Fixed-parameter rollout gradient accumulation",
       "aliases": [
@@ -2124,6 +2364,45 @@
           "기존 자기회귀 추론 절차."
         ],
         "uncertainty_ko": "더 구조화된 표현이라는 시각화가 완전한 물리 이해를 증명하지 않아."
+      }
+    },
+    {
+      "slug": "geodesic-skinning",
+      "name": "Geodesic skinning",
+      "aliases": [
+        "측지 거리 기반 스키닝"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.29558-dea286517e/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.29558"
+      ],
+      "html_path": "wiki/concepts/geodesic-skinning.html",
+      "tags": [
+        "3d",
+        "geometry"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+        "why_needed_ko": "공간상 스친 부위가 함께 끌리는 현상을 줄여야 한다.",
+        "core_idea_ko": "표면에서 가까운 지점이 큰 영향을 주도록 한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "가까운 지점을 찾고 거리 가중치의 합을 맞춰 꼭짓점에 변형을 적용한다.",
+        "example_ko": "오른손을 움직일 때 맞닿은 왼손에 영향이 번지는 것을 줄인다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "처음 표면의 연결이 잘못되면 거리도 달라진다."
       }
     },
     {
@@ -3176,6 +3455,45 @@
       }
     },
     {
+      "slug": "organizational-self-evolution",
+      "name": "Organizational self-evolution",
+      "aliases": [
+        "조직의 자기 진화"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.31967-59368073a1/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.31967"
+      ],
+      "html_path": "wiki/concepts/organizational-self-evolution.html",
+      "tags": [
+        "orchestration",
+        "self-improvement"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다.",
+        "why_needed_ko": "개인 기록만 바뀌면 구성원 교체로 개선이 사라질 수 있다.",
+        "core_idea_ko": "업무를 실행하는 과정과 규칙을 선택하는 과정을 분리한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "역할이나 소통 방식의 변경을 제안하고 별도 과제와 교체 시험을 거쳐 보존한다.",
+        "example_ko": "오류를 발견한 순서를 다음 팀의 확인 절차에 넣는다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "추가 검토와 소통 비용이 편익을 넘을 수 있다."
+      }
+    },
+    {
       "slug": "orthogonal-predictive-factorization",
       "name": "Orthogonal predictive factorization",
       "aliases": [
@@ -3381,6 +3699,51 @@
         "changed_components_ko": [],
         "unchanged_components_ko": [],
         "uncertainty_ko": "일반 배경 설명입니다. Jev 내부 구현이나 모든 입력에서의 성능을 독립 확인하지 않았습니다."
+      }
+    },
+    {
+      "slug": "path-scored-draft-tree-verification",
+      "name": "Path-scored draft tree verification",
+      "aliases": [
+        "경로 확률 기반 초안 트리 검증"
+      ],
+      "sources": [
+        "data/weeks/2026-W52/news.json"
+      ],
+      "paper_links": [],
+      "html_path": "wiki/concepts/path-scored-draft-tree-verification.html",
+      "tags": [
+        "inference",
+        "speculative-decoding"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_news",
+      "verification_status": "suggested",
+      "confidence": 0.0,
+      "created_at": null,
+      "updated_at": null,
+      "content": {
+        "overview_ko": "추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다.",
+        "why_needed_ko": "초반의 한 선택이 어긋나면 한 줄 초안은 뒤의 후보까지 잃기 쉽다.",
+        "core_idea_ko": "지금까지 이어 온 경로의 가능성으로 남길 후보를 고른다.",
+        "steps_ko": [
+          "초안 모델로 여러 위치의 후보를 만든다.",
+          "유력한 경로를 남기고 각 위치가 참조할 수 있는 범위를 제한한다.",
+          "목표 모델의 검사를 통과한 앞부분을 확정한다."
+        ],
+        "formula_or_procedure_ko": "같은 앞부분은 공유하고 갈림길 뒤에는 자기 조상만 볼 수 있는 주의 마스크를 둔다.",
+        "example_ko": "다음 동사가 모호하면 두 동사를 남기고 각각에 어울리는 다음 말까지 함께 검사한다.",
+        "advantages_ko": [
+          "검사 한 번에 여러 후보를 검토한다."
+        ],
+        "limitations_ko": [
+          "후보 계산과 메모리 사용 비용이 늘 수 있다."
+        ],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "적정한 후보 수는 기기와 입력에 따라 달라진다."
       }
     },
     {
@@ -3620,6 +3983,45 @@
           "기반 모델의 가중치"
         ],
         "uncertainty_ko": "보정 개선이 모든 데이터에서 동일한 오류율 보장을 의미하지 않는다."
+      }
+    },
+    {
+      "slug": "post-action-deliberation",
+      "name": "Post-action deliberation",
+      "aliases": [
+        "행동 후 숙고"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.35593-4a182fafd7/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.35593"
+      ],
+      "html_path": "wiki/concepts/post-action-deliberation.html",
+      "tags": [
+        "computer-use",
+        "verification"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+        "why_needed_ko": "모든 판단을 앞에서 마치면 화면이 달라질 수 있다.",
+        "core_idea_ko": "가벼운 실행과 사후 확인을 같은 기록으로 연결한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "짧은 행동을 실행하고 새 화면에서 달성 여부를 검토한다.",
+        "example_ko": "입력란을 누른 뒤 커서가 옮겨 갔는지 살핀다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "되돌릴 수 없는 작업에서는 사전 확인이 필요할 수 있다."
       }
     },
     {
@@ -4640,6 +5042,45 @@
       }
     },
     {
+      "slug": "shared-cross-layer-kv-cache",
+      "name": "Shared cross-layer KV cache",
+      "aliases": [
+        "층간 공유 키 값 캐시"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.40502-25356bc4d0/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.40502"
+      ],
+      "html_path": "wiki/concepts/shared-cross-layer-kv-cache.html",
+      "tags": [
+        "caching",
+        "memory"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다.",
+        "why_needed_ko": "긴 문맥을 함께 처리할 때 층마다 쌓이는 기록이 장치 용량을 채운다.",
+        "core_idea_ko": "공통 정보를 공유하면서 필요한 구간을 층별로 나누어 참조한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "각 층의 기록을 공통 코드에 넣고 현재 층에 정해진 부분을 읽는다.",
+        "example_ko": "본문을 여러 층에서 참조해도 토큰마다 코드 한 개를 둔다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "공유 표현이 너무 작으면 특정 층에서 필요한 내용이 손실될 수 있다."
+      }
+    },
+    {
       "slug": "simulation-failure-rule-reuse",
       "name": "Simulation failure rule reuse",
       "aliases": [
@@ -5047,6 +5488,45 @@
       }
     },
     {
+      "slug": "streaming-dialogue-state-tokens",
+      "name": "Streaming dialogue state tokens",
+      "aliases": [
+        "실시간 대화 상태 토큰"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.41456-66266417f4/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.41456"
+      ],
+      "html_path": "wiki/concepts/streaming-dialogue-state-tokens.html",
+      "tags": [
+        "multimodal",
+        "streaming"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+        "why_needed_ko": "응답이 없는 이유를 구분해야 늦게 등장하는 단서를 기다릴 수 있다.",
+        "core_idea_ko": "질문 없음과 증거 대기와 답변 시작에 서로 다른 토큰을 둔다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "새 관측을 추가한 뒤 상태를 해독하고 응답 상태에서만 문장을 생성한다.",
+        "example_ko": "닫힌 문 너머의 색을 물으면 문이 열릴 때까지 기다린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "적절한 응답 시점이 곧 답변 내용의 정확성을 보장하지 않는다."
+      }
+    },
+    {
       "slug": "streaming-latent-speech-decoding",
       "name": "Streaming latent speech decoding",
       "aliases": [
@@ -5089,6 +5569,45 @@
         "changed_components_ko": [],
         "unchanged_components_ko": [],
         "uncertainty_ko": "기기별 적정 버퍼 크기는 실제 부하에 따라 달라진다."
+      }
+    },
+    {
+      "slug": "streamlink",
+      "name": "StreamLink",
+      "aliases": [
+        "압축 전 장면 연결"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.41456-66266417f4/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.41456"
+      ],
+      "html_path": "wiki/concepts/streamlink.html",
+      "tags": [
+        "geometry",
+        "streaming"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+        "why_needed_ko": "조각을 먼저 합치면 작은 표식의 이동이 같은 토큰 안에서 묻힐 수 있다.",
+        "core_idea_ko": "시작점과 최근 장면의 세부 정보에 카메라 경로의 요약을 더한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 조각과 카메라 질의로 과거 기록을 읽고 시각 조각을 합쳐 전달한다.",
+        "example_ko": "복도를 걷는 동안 문 손잡이의 이동을 직전 영상과 대조한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "출발점과 겹치는 영역이 사라진 긴 구간의 정확성은 별도로 평가해야 한다."
       }
     },
     {
@@ -5504,6 +6023,45 @@
           "실제 결과에 대한 별도 검증 필요성"
         ],
         "uncertainty_ko": "뉴스에서 정리한 설계 개념이며 독립 실험으로 검증한 물리 법칙 모델을 뜻하지 않는다."
+      }
+    },
+    {
+      "slug": "time-indexed-interaction-recall",
+      "name": "Time-indexed interaction recall",
+      "aliases": [
+        "시간 구간별 상호작용 회상"
+      ],
+      "sources": [
+        "data/papers/arxiv-2612.35593-4a182fafd7/paper-analysis.json"
+      ],
+      "paper_links": [
+        "arxiv:2612.35593"
+      ],
+      "html_path": "wiki/concepts/time-indexed-interaction-recall.html",
+      "tags": [
+        "agent",
+        "memory"
+      ],
+      "content_path": null,
+      "prerequisites": [],
+      "related_concepts": [],
+      "creation_method": "codex_artifact",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z",
+      "content": {
+        "overview_ko": "에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다.",
+        "why_needed_ko": "오래된 이미지가 현재 목표를 밀어낼 수 있다.",
+        "core_idea_ko": "지금 읽는 범위와 원본 보존 범위를 분리한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "발화와 행동과 화면에 시각을 기록하고 구간으로 조회한다.",
+        "example_ko": "이전에 잠깐 나타났던 경고창을 다시 본다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "대표 화면만 읽을 때 순간적인 변화를 놓칠 수 있다."
       }
     },
     {

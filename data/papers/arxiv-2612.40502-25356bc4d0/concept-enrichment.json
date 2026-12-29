@@ -1,0 +1,133 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.40502",
+  "analysis_sha256": "1026f34335f88ecb211e18c26b569cc8925278ad10208f406c4abbb1f1448c3e",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Shared cross-layer KV cache",
+      "aliases": [
+        "층간 공유 키 값 캐시"
+      ],
+      "tags": [
+        "caching",
+        "memory"
+      ],
+      "content": {
+        "overview_ko": "한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다.",
+        "why_needed_ko": "긴 문맥을 함께 처리할 때 층마다 쌓이는 기록이 장치 용량을 채운다.",
+        "core_idea_ko": "공통 정보를 공유하면서 필요한 구간을 층별로 나누어 참조한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "각 층의 기록을 공통 코드에 넣고 현재 층에 정해진 부분을 읽는다.",
+        "example_ko": "본문을 여러 층에서 참조해도 토큰마다 코드 한 개를 둔다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "공유 표현이 너무 작으면 특정 층에서 필요한 내용이 손실될 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token’s keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers’ keys and values of a token 64–72\\times into a single shared 2 KB int4 code and attend to it _directly_ in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67\\times below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8–99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144\\times) with zero accuracy drop.",
+          "line_start": 8,
+          "line_end": 11,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장문 언어 모델 추론과 캐시 압축 시스템 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9–9.0\\times faster than reconstructing K/V per layer) and unlocks 21–32\\times larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0–5.25\\times higher peak throughput.",
+          "line_start": 8,
+          "line_end": 11,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장문 언어 모델 추론과 캐시 압축 시스템 · Abstract"
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+          "source": "huggingface_markdown",
+          "excerpt": "To decode _faster_ than bf16, each layer must read fewer bytes per token from HBM than bf16 does. With a dense r{=}4{,}096 int4 code (2{,}048 B/token), scanning the code twice per layer (once for scores, once for values) reads 4{,}096 B/token/layer—identical to bf16’s 2H_{\\mathrm{kv}}d\\times 2=4{,}096 B/token/layer on Qwen3, leaving no bandwidth advantage.\n\nInstead, every token still occupies 2 KB (r{=}4{,}096), but each layer \\ell reads and writes only r_{\\mathrm{layer}}=g+b<r coordinates: g shared _global_ coordinates at the front of the vector, plus a local _sector_ of b coordinates that wraps around the remaining r-g coordinates like a ring buffer:\n\nI_{\\ell}=\\{0,\\dots,g{-}",
+          "line_start": 83,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고리로 이어진 부분 읽기"
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+          "source": "huggingface_markdown",
+          "excerpt": "Both g and b are multiples of 64 (32 bytes) so GPU memory loads stay coalesced. The global coordinates carry features needed across the whole network (such as token identity), while adjacent layers share most of their local sector.\n\nWhy wrap the local sector into a ring rather than sliding an open band from g to r-b? An open band leaves boundary layers (\\ell\\approx 0 and \\ell\\approx L{-}1) with low-degree private coordinates while crowding the middle retrieval layers (degree 13\\text{--}14 vs. 1\\text{--}3 at b{=}1{,}280 on a 28-layer model).",
+          "line_start": 83,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고리로 이어진 부분 읽기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "여러 층이 같은 토큰에 대해 보관하던 기록을 한 코드에 모을 때 용량과 읽는 양을 구분할 수 있다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Direct code-space attention",
+      "aliases": [
+        "압축 코드 직접 주의 연산"
+      ],
+      "tags": [
+        "attention",
+        "inference"
+      ],
+      "content": {
+        "overview_ko": "압축된 코드 위에서 검색 점수와 가중합을 구한다.",
+        "why_needed_ko": "토큰마다 원래 키와 값을 펼치면 복원 비용이 커진다.",
+        "core_idea_ko": "선형 변환의 순서를 바꿔 반복 계산을 줄인다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "질의를 코드 공간으로 보낸 뒤 비중을 구하고 코드의 가중합만 값으로 변환한다.",
+        "example_ko": "긴 문서에서 답을 쓸 때 관련 기록을 모은 결과만 복원한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "선형 복원기의 식을 바꿀 수 있어도 압축 자체의 오차는 남는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "2.3 Attending Directly to Codes: Folded Projections and Kernel",
+          "source": "huggingface_markdown",
+          "excerpt": "Because decoding from the 2 KB code is linear, we never unpack keys or values at inference time. The core identity is elementary: if \\hat{k}_{t}\\approx z_{t}D_{K} and \\hat{v}_{t}\\approx z_{t}D_{V}, then\n\nq^{\\top}\\hat{k}_{t}=(q^{\\top}D_{K}^{\\top})\\,z_{t}^{\\top}\\qquad\\text{and}\\qquad\\sum_{t}p_{t}\\hat{v}_{t}=\\Big(\\sum_{t}p_{t}z_{t}\\Big)D_{V}.\n\nWe project the single query q into code space _once_ before scanning z_{t} (Pass 1), average the codes under the softmax weights (Pass 2), and project the single averaged code back to value space at the end.\n\nIn practice, we also fold the whitening inverses L_{\\ell}^{-1} and scales w_{\\ell} offline into per-KV-head decoder matrices so they never appear at runtime:\n\n\\displaystyle W_{K,\\ell,h}\\displaystyle=\\frac{\\log_{2}e}{\\sqrt{d}\\,w_{K,\\ell}}\\",
+          "line_start": 105,
+          "line_end": 126,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 번 옮긴 질의로 과거를 검색하기"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "매번 과거를 전부 복원하지 않고 질의와 최종 요약에 변환 비용을 집중하는 원리를 설명한다.",
+      "prerequisites": [
+        "Shared cross-layer KV cache"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

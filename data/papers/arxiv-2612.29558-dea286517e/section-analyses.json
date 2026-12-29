@@ -1,0 +1,225 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 4,
+          "section_title": "3.1 Preliminaries",
+          "summary_ko": "사전 학습된 삼차원 인코더는 표면에서 뽑은 점들을 받아 서로 멀리 떨어진 점을 차례로 골라 토큰의 출발점으로 삼는다.",
+          "evidence": [
+            {
+              "section_order": 4,
+              "section_title": "3.1 Preliminaries",
+              "source": "huggingface_markdown",
+              "excerpt": "VecSet latents. Following[[58](https://arxiv.org/html/2612.29558#bib.bib11)], a VecSet VAE encodes a 3D asset \\mathcal{X} from N points \\mathbf{X}\\in\\mathbb{R}^{N\\times 3} sampled on its surface, with per-point features that we omit for clarity. Each of its L latent tokens is initialized from one _support point_, selected by farthest-point sampling (FPS) with indices \\mathcal{Q}=\\operatorname{FPS}_{L}(\\mathbf{X}), and gathers information from all N points by a cross-attention block followed by several self-attention blocks. The resulting VAE encoder \\mathcal{E} produces a latent \\mathbf{Z} such that \\mathbf{Z}=\\mathcal{E}(\\mathbf{X},\\mathcal{Q})\\in\\mathbb{R}^{L\\times C}, and the VAE de",
+              "line_start": 59,
+              "line_end": 64,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "표면을 읽어서 얻는 내부 표현"
+            }
+          ]
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "summary_ko": "분리기는 현재 표면의 변형 지점과 내부 표현을 함께 받아 자세가 달라져도 공통으로 쓸 정보를 뽑는다.",
+          "evidence": [
+            {
+              "section_order": 5,
+              "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+              "source": "huggingface_markdown",
+              "excerpt": "We seek a factorization of 3D shapes (represented by their VecSet latents) into a pose-invariant identity and a pose in the form of deformation nodes. To do so, we learn a pair of decoupler and coupler using a self-supervised cross-pose consistency training, which relies on the assumption that two posed shapes sampled from an animation should share the same identity. We next describe the details and[Figure 3](https://arxiv.org/html/2612.29558#S3.F3 \"In 3.2 Factorizing",
+              "line_start": 65,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자세를 서로 바꾸는 학습 신호"
+            },
+            {
+              "section_order": 5,
+              "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+              "source": "huggingface_markdown",
+              "excerpt": "we represent the pose of an asset with a small set of K deformation nodes \\mathbf{A}, each associated to a position and a rotation:\n\n\\mathbf{A}=\\left\\{\\mathbf{a}_{k}=\\begin{bmatrix}\\mathbf{p}_{k}\\\\\n\\mathbf{r}_{k}\\end{bmatrix}\\right\\}_{k=1}^{K}\\in\\mathbb{R}^{K\\times 9},(1)\n\nwhere \\mathbf{p}_{k}\\in\\mathbb{R}^{3} is the node position and \\mathbf{r}_{k}\\in\\mathbb{R}^{6} the 6D representation[[64](https://arxiv.org/html/2612.29558#bib.bib6)] of its rotation \\mathbf{R}_{k}\\in SO(3), which is continuous and thus well suited to regression. We denote by \\mathbf{A}_{t} the nodes at frame t, with rotations relative to the reference pose.",
+              "line_start": 65,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자세를 서로 바꾸는 학습 신호"
+            },
+            {
+              "section_order": 5,
+              "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+              "source": "huggingface_markdown",
+              "excerpt": "The decoupler factorizes the VecSet latent \\mathbf{Z} of an asset into an identity \\mathbf{Id}, given its surface deformation nodes \\mathbf{A} modeling its pose. (Right) The coupler inverts it: from the identity \\mathbf{Id} and the nodes \\mathbf{A}^{\\prime} moved to a new pose (curves), it reconstructs the latent \\mathbf{Z}^{\\prime} of the asset in that pose.\n\nCross-pose consistency training. We learn the decoupler/coupler jointly in a self-supervised fashion by making sure that the identity is consistent across different poses.",
+              "line_start": 65,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자세를 서로 바꾸는 학습 신호"
+            },
+            {
+              "section_order": 5,
+              "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+              "source": "huggingface_markdown",
+              "excerpt": "VAE is frozen and all objectives are defined in latent space, the decoupler/ coupler pair is not tied to a specific VecSet latent. To demonstrate this advantage, we train one pair for TripoSG[[15](https://arxiv.org/html/2612.29558#bib.bib12)] (outputting meshes) and one for TripoSplat[[52](https://arxiv.org/html/2612.29558#bib.bib13)] (outputting 3D Gaussians), with the same architecture and objectives. We respectively write them \\mathcal{D}_{\\textrm{mesh}},\\mathcal{C}_{\\textrm{mesh}} and \\mathcal{D}_{\\textrm{GS}},\\mathcal{C}_{\\textrm{GS}} and drop the subscript when the formulation is generic. Both pairs share the same deformation nodes, and their identities only differ in their number of tokens L, so a single motion generator can handle both.",
+              "line_start": 65,
+              "line_end": 101,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자세를 서로 바꾸는 학습 신호"
+            }
+          ]
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.3 Generating Pose Sequences",
+          "summary_ko": "동작 생성기는 각 장면의 변형 지점을 토큰으로 다루며 여러 시점의 지점 사이에서 정보를 주고받는다.",
+          "evidence": [
+            {
+              "section_order": 6,
+              "section_title": "3.3 Generating Pose Sequences",
+              "source": "huggingface_markdown",
+              "excerpt": "With the identity fixed, generating an animation reduces to generating a sequence of poses in the form of deformation nodes \\mathbf{A}_{1:T}\\in\\mathbb{R}^{T\\times K\\times 9}. Specifically, the generator \\mathcal{G} receives the identity code as a fixed condition and predicts the associated sequence of nodes:\n\n\\widehat{\\mathbf{A}}_{1:T}=\\mathcal{G}\\big(\\mathbf{A}_{1:T}^{(\\tau)},\\tau\\,\\big|\\,\\mathbf{A}_{1},\\mathbf{A}^{*},\\mathbf{Id}^{*},\\mathbf{c}_{1:T}\\big).(6)\n\nEach node at each frame is one token, and self-attention is inflated over all TK tokens of the sequence, as in ActionMesh[[32](https://arxiv.org/html/2612.29558#bib.bib19)].",
+              "line_start": 102,
+              "line_end": 119,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 영상을 이어 붙이는 규칙"
+            },
+            {
+              "section_order": 6,
+              "section_title": "3.3 Generating Pose Sequences",
+              "source": "huggingface_markdown",
+              "excerpt": "windows share the reference nodes and the identity, computed once; only the known first frame changes: \\mathbf{A}^{w}_{1}=\\mathbf{A}^{*} for w{=}1 and \\mathbf{A}^{w}_{1}=\\widehat{\\mathbf{A}}^{w-1}_{T} otherwise, where \\widehat{\\mathbf{A}}^{w}_{1:T} are the nodes predicted for window w. During training, the first frame of a clip is not always the reference, so that the generator also handles known first frames in another pose. Since the identity is never regenerated, errors cannot build up on it across windows; only the node sequence is extended over time.",
+              "line_start": 102,
+              "line_end": 119,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "긴 영상을 이어 붙이는 규칙"
+            }
+          ]
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.4 Pose Sequence to Animated Asset",
+          "summary_ko": "다각형 표면은 기준 모형의 꼭짓점을 직접 옮기고 가우시안 표현에서는 매 장면마다 내부 표현을 복원해 해독한다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "3.4 Pose Sequence to Animated Asset",
+              "source": "huggingface_markdown",
+              "excerpt": "The predicted sequence can be turned into an animated asset in two ways: coupling each pose with the fixed identity and decoding it with the VAE, or deforming the reference asset directly with the predicted nodes. For meshes, we deform the reference mesh, since decoding every frame would produce a different topology at each frame, which breaks textures and most downstream uses. The output is thus a direct animation of the reference mesh. For 3D Gaussians, we decode every frame, as described at the end of this section.\n\nGeodesic skinning. Let \\mathcal{M}^{*}=(\\mathbf{V},\\mathbf{F}) be the reference mesh.",
+              "line_start": 120,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 동작에서 갈라지는 출력 형식"
+            },
+            {
+              "section_order": 7,
+              "section_title": "3.4 Pose Sequence to Animated Asset",
+              "source": "huggingface_markdown",
+              "excerpt": "Each vertex v is influenced by its S geodesically nearest nodes \\mathcal{N}_{S}(v), with Gaussian weights of the geodesic distance d_{\\textrm{geo}}(v,k) on the mesh,\n\nw_{vk}\\propto\\exp\\!\\left(-\\frac{d_{\\textrm{geo}}(v,k)^{2}}{2\\,\\sigma_{v}^{2}}\\right),\\quad k\\in\\mathcal{N}_{S}(v),(7)\n\nnormalized to sum to one, and w_{vk}=0 otherwise, where the bandwidth \\sigma_{v} adapts to the local node density. Geodesic distances prevent parts that are close in space but far apart on the surface from moving together.\n\nMesh deformation. Each predicted node gives a rigid transform from the reference to frame t.",
+              "line_start": 120,
+              "line_end": 141,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 동작에서 갈라지는 출력 형식"
+            }
+          ]
+        },
+        {
+          "section_order": 9,
+          "section_title": "4.1 Experimental setup",
+          "summary_ko": "다각형 결과는 장면마다 정답에 맞춰 정렬하는 평가와 첫 장면에서만 정렬한 채 전체를 비교하는 평가를 함께 사용한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "4.1 Experimental setup",
+              "source": "huggingface_markdown",
+              "excerpt": "Benchmark and metrics. We evaluate on ActionBench[[32](https://arxiv.org/html/2612.29558#bib.bib19)], 128 synthetic animated objects from Objaverse-XL[[5](https://arxiv.org/html/2612.29558#bib.bib9)], each with a 16-frame video from a single camera and a tracked ground-truth point cloud; none is seen during training. We consider two tasks: in video-to-4D, the only input is the video; in {3D+video}-to-4D, every method also receives the same first-frame mesh, so that only the animation is compared. For meshes, we report the three Chamfer-based metrics of ActionMesh: CD-3D evaluates each frame after aligning it to the ground truth with ICP[[1](https://arxiv.org/html/2612.29558#bib.bib3)], CD-4D the whole sequence after a single alignment on the first frame, and CD-M the motion, through correspondences fixed on the first frame, for methods whose output keeps them over time. For 3D Gaussians, we report LPIPS, PSNR and SSIM on renders in novel views, after aligning each sequence as for CD-4D.",
+              "line_start": 146,
+              "line_end": 168,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "처음에 한 번 맞출지 매번 맞출지"
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "4.2 Comparison with prior work",
+          "summary_ko": "저자들은 영상에서 물체를 준비하는 단계까지 포함한 전체 시간과 이미 주어진 표면에 동작만 적용한 시간을 나눈다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "4.2 Comparison with prior work",
+              "source": "huggingface_markdown",
+              "excerpt": "ns for ActionMesh ([Sec.3.3](https://arxiv.org/html/2612.29558#S3.SS3 \"3.3 Generating Pose Sequences ‣ 3 Method ‣ ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation\")). End to end, on one NVIDIA H100 GPU, ActionMeshV2{}_{\\text{mesh}} takes 8 s per object against 91 s for ActionMesh (11\\times faster), and is the fastest mesh method ([Tab.1](https://arxiv.org/html/2612.29558#S4.T1 \"In 4.1 Experimental setup ‣ 4 Experiments ‣ ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation\")). Without the image-to-3D step, which both share, animating a given mesh takes 3.2 s against 86 s (27\\times faster). ActionMeshV2{}_{\\text{GS}} takes 22 s and is only slower than the feed-forward L4GM and GVFD, which obtain lower scores on all three metrics ([Tab.2](https://arxiv.org/html/2612.29558#S4.T2 \"In 4.2 Comparison with prior work ‣ 4 Experiments ‣ ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation\")).",
+              "line_start": 169,
+              "line_end": 184,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "출발 자산을 준비하는 시간"
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.3 Long sequences",
+          "summary_ko": "기존 시험 영상만으로는 시간이 지나며 누적되는 오류가 드러나기 어려워 저자들은 충분히 긴 동작이 있고 거의 멈춰 있지 않은 물체만 뽑았다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "4.3 Long sequences",
+              "source": "huggingface_markdown",
+              "excerpt": "As 16 frames are too short to expose errors that build up over time, we introduce and release ActionBench-Long. It keeps the 48 ActionBench objects whose animation lasts at least 91 frames and is not near-static, and evaluates their first 91 frames. We compare ActionMeshV2{}_{\\text{mesh}} with the video-to-4D baselines, all animating the ground-truth first-frame mesh ([Tab.3](https://arxiv.org/html/2612.29558#S4.T3 \"In 4.2 Comparison with prior work ‣ 4 Experiments ‣ ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation\")). ActionMeshV2{}_{\\text{mesh}} outperforms them on all metrics; its gain over ActionMesh widens to 23%, 17% and 23% on CD-3D, CD-4D and CD-M, from 2%, 4% and 11% on ActionBench. We attribute this to our fixed identity, which cannot drift, whereas ActionMesh regenerates it with the pose at every frame ([Secs.3.3](https://arxiv.org/html/2612.29558#S3.SS3 \"3.3 Generating Pose Sequences ‣ 3 Method ‣ ActionMeshV2: Self-Supervised 3D Shape",
+              "line_start": 185,
+              "line_end": 188,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "장기 평가에서 달라지는 표본"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "4.4 Further experiments",
+          "summary_ko": "합성 자료로 학습한 뒤 실제 영상에서 전경 물체를 분리해 동작을 따라가는 모습을 예시로 제시한다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "4.4 Further experiments",
+              "source": "huggingface_markdown",
+              "excerpt": "ut make the denoiser much slower.\n\nReal-world videos.[Fig.4](https://arxiv.org/html/2612.29558#S3.F4 \"In 3.3 Generating Pose Sequences ‣ 3 Method ‣ ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation\") shows results on real-world videos from DAVIS[[27](https://arxiv.org/html/2612.29558#bib.bib10)], where a segmentation model isolates the foreground object. Although only trained on synthetic data, our method follows complex motions over the full length of the videos, such as a horse galloping with its rider or a dog running behind occluding branches.",
+              "line_start": 189,
+              "line_end": 200,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "실제 촬영 영상은 어떤 근거인가"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}
