@@ -1,0 +1,617 @@
+{
+  "problem": {
+    "value": "생성기가 장면을 완성하기까지 필요한 반복을 줄여도 밑그림을 압축하고 결과를 화면에 펼치는 비용은 그대로 남는다. 게다가 분할 지도의 표시 색까지 생성 조건에 섞이면 사용자가 지정한 외양과 충돌한다. 입력에서 남길 정보와 출력에서 가져올 정보를 함께 다시 고를 이유가 여기에 있다.",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "Our conditioning pipeline removes the input 3D VAE while preserving geometric alignment and adjustable control. As shown on the left of \\cref fig:pipeline, it combines a colour-invariant causal encoder, continuous \\alpha-relaxation, and a frame-aligned EchoRoPE sequence with one-pass KV caching.\n\nColour-Invariant Causal Structure Encoder. Encoding structural references S through the backbone’s 3D VAE adds heavy input latency and often carries arbitrary colours from semantic segmentation masks or 3D bounding boxes into the rendered video, causing colour leakage.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "To prevent the encoder from copying arbitrary reference colours, we apply random colour augmentation during training by randomly rotating RGB colour channels while keeping brightness fixed. Greyscale structural references such as depth maps or wireframes remain unchanged, whereas coloured references such as semantic masks and 3D boxes change colour across training steps, so the encoder learns geometric edges instead of reference colours.\n\nContinuous Adherence Relaxation. Even after removing reference colours, feeding clean structural latents z_{S} forces coarse 3D boxes and pixel-accurate depth maps to constrain object shapes with the same strictness, which can over-constrain generation on rough inputs.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "Given a user-set adherence level \\alpha\\in[\\alpha_{\\min},1], we relax z_{S} with Gaussian noise \\epsilon_{S}\\sim\\mathcal{N}(0,\\mathbf{I}) along a continuous schedule:\n\n\\tilde{z}_{S}(\\alpha)=\\alpha\\,z_{S}+(1-\\alpha)\\,\\epsilon_{S},\\qquad t_{S}=1000\\,(1-\\alpha),(1)\n\nwhere t_{S} is fed into the DiT as the per-token timestep of \\tilde{z}_{S}(\\alpha) so the backbone knows the exact relaxation level. Setting \\alpha=1 keeps clean latents for strict geometric alignment, whereas lowering \\alpha toward \\alpha_{\\min}=0.25 adds noise that softens rough reference boundaries while preserving scene layout and motion.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "Once four-step distillation speeds up denoising, decoding the compressed latent \\hat{z}_{0} through a 3D VAE becomes slower than all four denoising steps combined and dominates peak memory. Lightweight latent decoders reading only the compressed 48-channel latent \\hat{z}_{0} lose fine visual detail, whereas prior direct-pixel heads [[Chen et al., 2026a](https://arxiv.org/html/2612.41443#bib.bib6); [Chen et al., 2026b](https://arxiv.org/html/2612.41443#bib.bib7)] must unfreeze the final transformer blocks and add extra regularization losses so the backbone does not drift. We instead keep the entire DiT frozen and read its high-dimensional last-layer hidden state s_{\\mathrm{last}} right before the output projection on the final denoising step alone.",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "2D Convolutional Upsampling with Temporal Fusion. Prior direct-pixel heads decode each transformer token independently into a 32\\times 32 pixel block, preventing neighbouring patches from sharing border context and leaving visible block seams. To eliminate these seams without slow 3D convolutions, our decoder is a lightweight 2D convolutional upsampler: a linear layer reshapes each token of s_{\\mathrm{last}} into a low-resolution spatial feature map, and shared 2D residual convolutions blend features across neighbouring patches before two 2\\times upsampling stages produce 720p RGB frames.",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "To keep consecutive frames smooth, we insert a lightweight temporal fusion module between the 2D convolutions and upsampling: it caches the previous frame’s feature map, estimates a 2D motion flow and a blending gate zeroed on the first frame from the previous and current features, warps the cached feature onto the current frame, and adds the gated result back before upsampling. Decoding each chunk’s predicted latents sequentially avoids memory spikes and replaces the 555 M 3D-VAE deco",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      }
+    ]
+  },
+  "method": {
+    "value": "입구에서는 색을 바꾸어도 유지되는 윤곽을 학습하고 사용자의 선택에 따라 윤곽에 잡음을 보탠다. 출구에서는 완성된 압축값을 기다리지 않고 마지막 출력 변환 직전의 풍부한 상태를 받아 이웃 조각을 섞는다. 여기에 앞 장면에서 가져온 특징을 맞춰 더하면 공간 연결과 시간 연결을 다른 연산으로 처리할 수 있다.",
+    "evidence": [
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "Our conditioning pipeline removes the input 3D VAE while preserving geometric alignment and adjustable control. As shown on the left of \\cref fig:pipeline, it combines a colour-invariant causal encoder, continuous \\alpha-relaxation, and a frame-aligned EchoRoPE sequence with one-pass KV caching.\n\nColour-Invariant Causal Structure Encoder. Encoding structural references S through the backbone’s 3D VAE adds heavy input latency and often carries arbitrary colours from semantic segmentation masks or 3D bounding boxes into the rendered video, causing colour leakage.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "To prevent the encoder from copying arbitrary reference colours, we apply random colour augmentation during training by randomly rotating RGB colour channels while keeping brightness fixed. Greyscale structural references such as depth maps or wireframes remain unchanged, whereas coloured references such as semantic masks and 3D boxes change colour across training steps, so the encoder learns geometric edges instead of reference colours.\n\nContinuous Adherence Relaxation. Even after removing reference colours, feeding clean structural latents z_{S} forces coarse 3D boxes and pixel-accurate depth maps to constrain object shapes with the same strictness, which can over-constrain generation on rough inputs.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 5,
+        "section_title": "3.1 VAE-Free In-Context Structure Conditioning",
+        "source": "huggingface_markdown",
+        "excerpt": "Given a user-set adherence level \\alpha\\in[\\alpha_{\\min},1], we relax z_{S} with Gaussian noise \\epsilon_{S}\\sim\\mathcal{N}(0,\\mathbf{I}) along a continuous schedule:\n\n\\tilde{z}_{S}(\\alpha)=\\alpha\\,z_{S}+(1-\\alpha)\\,\\epsilon_{S},\\qquad t_{S}=1000\\,(1-\\alpha),(1)\n\nwhere t_{S} is fed into the DiT as the per-token timestep of \\tilde{z}_{S}(\\alpha) so the backbone knows the exact relaxation level. Setting \\alpha=1 keeps clean latents for strict geometric alignment, whereas lowering \\alpha toward \\alpha_{\\min}=0.25 adds noise that softens rough reference boundaries while preserving scene layout and motion.",
+        "line_start": 59,
+        "line_end": 76,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "표시 색과 물체의 윤곽 분리"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "Once four-step distillation speeds up denoising, decoding the compressed latent \\hat{z}_{0} through a 3D VAE becomes slower than all four denoising steps combined and dominates peak memory. Lightweight latent decoders reading only the compressed 48-channel latent \\hat{z}_{0} lose fine visual detail, whereas prior direct-pixel heads [[Chen et al., 2026a](https://arxiv.org/html/2612.41443#bib.bib6); [Chen et al., 2026b](https://arxiv.org/html/2612.41443#bib.bib7)] must unfreeze the final transformer blocks and add extra regularization losses so the backbone does not drift. We instead keep the entire DiT frozen and read its high-dimensional last-layer hidden state s_{\\mathrm{last}} right before the output projection on the final denoising step alone.",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "2D Convolutional Upsampling with Temporal Fusion. Prior direct-pixel heads decode each transformer token independently into a 32\\times 32 pixel block, preventing neighbouring patches from sharing border context and leaving visible block seams. To eliminate these seams without slow 3D convolutions, our decoder is a lightweight 2D convolutional upsampler: a linear layer reshapes each token of s_{\\mathrm{last}} into a low-resolution spatial feature map, and shared 2D residual convolutions blend features across neighbouring patches before two 2\\times upsampling stages produce 720p RGB frames.",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      },
+      {
+        "section_order": 6,
+        "section_title": "3.2 Feature-Coupled Streaming Decoder",
+        "source": "huggingface_markdown",
+        "excerpt": "To keep consecutive frames smooth, we insert a lightweight temporal fusion module between the 2D convolutions and upsampling: it caches the previous frame’s feature map, estimates a 2D motion flow and a blending gate zeroed on the first frame from the previous and current features, warps the cached feature onto the current frame, and adds the gated result back before upsampling. Decoding each chunk’s predicted latents sequentially avoids memory spikes and replaces the 555 M 3D-VAE deco",
+        "line_start": 77,
+        "line_end": 88,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "압축 직전의 풍부한 재료 사용"
+      },
+      {
+        "section_order": 14,
+        "section_title": "6 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We presented \\texorpdfstring\\pdfxform@PixRenderer, a 5B streaming renderer that turns structural references into photorealistic video with no VAE at inference. On the input side, VAE-Free In-Context Structure Conditioning encodes geometry without reference colours, computes structural tokens once per chunk, and keeps adherence strength adjustable after distillation. On the output side, the Feature-Coupled Streaming Decoder reads the hidden states of a frozen backbone and produces sharp, smooth 720p video without 3D convolutions. It doubles single-GPU speed at nearly half the memory, streams in real time on two workstation GPUs, and leads same-scale streaming baselines in general rendering, long rollouts, and geometry conflict.",
+        "line_start": 262,
+        "line_end": 265,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 생성 렌더링 모델 · 6 Conclusion"
+      }
+    ]
+  },
+  "research_type": {
+    "value": "실시간 생성 렌더링 모델",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present \\texorpdfstring\\pdfxform@PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps.",
+        "line_start": 15,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 생성 렌더링 모델 · Abstract"
+      },
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, \\texorpdfstring\\pdfxform@PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3\\times sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the ex",
+        "line_start": 15,
+        "line_end": 24,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 생성 렌더링 모델 · Abstract"
+      },
+      {
+        "section_order": 14,
+        "section_title": "6 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "We presented \\texorpdfstring\\pdfxform@PixRenderer, a 5B streaming renderer that turns structural references into photorealistic video with no VAE at inference. On the input side, VAE-Free In-Context Structure Conditioning encodes geometry without reference colours, computes structural tokens once per chunk, and keeps adherence strength adjustable after distillation. On the output side, the Feature-Coupled Streaming Decoder reads the hidden states of a frozen backbone and produces sharp, smooth 720p video without 3D convolutions. It doubles single-GPU speed at nearly half the memory, streams in real time on two workstation GPUs, and leads same-scale streaming baselines in general rendering, long rollouts, and geometry conflict.",
+        "line_start": 262,
+        "line_end": 265,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 생성 렌더링 모델 · 6 Conclusion"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "Generative reference rendering",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present \\texorpdfstring\\pdfxform@PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps.",
+          "line_start": 15,
+          "line_end": 24,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 생성 렌더링 모델 · Abstract"
+        },
+        {
+          "section_order": 1,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, \\texorpdfstring\\pdfxform@PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3\\times sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the ex",
+          "line_start": 15,
+          "line_end": 24,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 생성 렌더링 모델 · Abstract"
+        },
+        {
+          "section_order": 14,
+          "section_title": "6 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "We presented \\texorpdfstring\\pdfxform@PixRenderer, a 5B streaming renderer that turns structural references into photorealistic video with no VAE at inference. On the input side, VAE-Free In-Context Structure Conditioning encodes geometry without reference colours, computes structural tokens once per chunk, and keeps adherence strength adjustable after distillation. On the output side, the Feature-Coupled Streaming Decoder reads the hidden states of a frozen backbone and produces sharp, smooth 720p video without 3D convolutions. It doubles single-GPU speed at nearly half the memory, streams in real time on two workstation GPUs, and leads same-scale streaming baselines in general rendering, long rollouts, and geometry conflict.",
+          "line_start": 262,
+          "line_end": 265,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실시간 생성 렌더링 모델 · 6 Conclusion"
+        }
+      ]
+    },
+    {
+      "value": "Long-horizon rendering",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Benchmarks and Metrics. We evaluate four aspects. 1 General rendering and appearance conflict use the 432 cases of WorldDraft [[Hou et al., 2026](https://arxiv.org/html/2612.41443#bib.bib23)], which cross coarse boxes, meshes, and detailed previsualizations with neutral, aligned, and conflicting prompts. We report its official Overall score with world preservation WP, rendering fidelity RF, visual quality VQ, and appearance persistence AP, together with the colour leakage \\text{SL}_{P_{2}} on detailed references under conflicting prompts. 2 Interactive and long-horizon rendering uses the five subsets of PROWBench [[Huang et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib27)] with official judge scores.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. By default, our model streams 12-frame chunks at 1280\\times 704 and 24 fps in four causal steps at \\alpha=1, with a cache of nine recent and three sink latents. Single-GPU efficiency is measured in BF16 on one workstation GPU, where the 3D-VAE counterpart also uses cached causal decoding. Benchmark scores are averaged over three runs.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Block-causal video streaming",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We train \\texorpdfstring\\pdfxform@PixRenderer in four progressive stages under rectified flow [[Liu et al., 2023](https://arxiv.org/html/2612.41443#bib.bib39)], sampling adherence \\alpha throughout training so the final four-step student retains \\alpha as a continuous test-time control.\n\nFour-Stage Progressive Distillation. Stage 1 pretrains a bidirectional renderer on multi-granularity structural pairs and aligns intermediate DiT features to a frozen DINOv3 encoder [[Yu et al., 2025](https://arxiv.org/html/2612.41443#bib.bib64); [Siméoni et al., 2025](https://arxiv.org/html/2612.41443#bib.bib50)] so the model learns strong semantic structure early.",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Stage 3 compresses multi-step denoising into a four-step causal generator by training it to predict multi-step average velocities [[Geng et al., 2025](https://arxiv.org/html/2612.41443#bib.bib16); [Luo et al., 2025](https://arxiv.org/html/2612.41443#bib.bib43); [Gu et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib20)]. Stage 4 freezes the structure encoder and sharpens visual quality through distribution matching distillation [[Yin et al., 2024](https://arxiv.org/html/2612.41443#bib.bib62)], training the four-step student on its own causal rollout",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        }
+      ]
+    },
+    {
+      "value": "Feature-Coupled Streaming Decoder",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "Once four-step distillation speeds up denoising, decoding the compressed latent \\hat{z}_{0} through a 3D VAE becomes slower than all four denoising steps combined and dominates peak memory. Lightweight latent decoders reading only the compressed 48-channel latent \\hat{z}_{0} lose fine visual detail, whereas prior direct-pixel heads [[Chen et al., 2026a](https://arxiv.org/html/2612.41443#bib.bib6); [Chen et al., 2026b](https://arxiv.org/html/2612.41443#bib.bib7)] must unfreeze the final transformer blocks and add extra regularization losses so the backbone does not drift. We instead keep the entire DiT frozen and read its high-dimensional last-layer hidden state s_{\\mathrm{last}} right before the output projection on the final denoising step alone.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "2D Convolutional Upsampling with Temporal Fusion. Prior direct-pixel heads decode each transformer token independently into a 32\\times 32 pixel block, preventing neighbouring patches from sharing border context and leaving visible block seams. To eliminate these seams without slow 3D convolutions, our decoder is a lightweight 2D convolutional upsampler: a linear layer reshapes each token of s_{\\mathrm{last}} into a low-resolution spatial feature map, and shared 2D residual convolutions blend features across neighbouring patches before two 2\\times upsampling stages produce 720p RGB frames.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "To keep consecutive frames smooth, we insert a lightweight temporal fusion module between the 2D convolutions and upsampling: it caches the previous frame’s feature map, estimates a 2D motion flow and a blending gate zeroed on the first frame from the previous and current features, warps the cached feature onto the current frame, and adds the gated result back before upsampling. Decoding each chunk’s predicted latents sequentially avoids memory spikes and replaces the 555 M 3D-VAE deco",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "WorldDraft",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Benchmarks and Metrics. We evaluate four aspects. 1 General rendering and appearance conflict use the 432 cases of WorldDraft [[Hou et al., 2026](https://arxiv.org/html/2612.41443#bib.bib23)], which cross coarse boxes, meshes, and detailed previsualizations with neutral, aligned, and conflicting prompts. We report its official Overall score with world preservation WP, rendering fidelity RF, visual quality VQ, and appearance persistence AP, together with the colour leakage \\text{SL}_{P_{2}} on detailed references under conflicting prompts. 2 Interactive and long-horizon rendering uses the five subsets of PROWBench [[Huang et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib27)] with official judge scores.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. By default, our model streams 12-frame chunks at 1280\\times 704 and 24 fps in four causal steps at \\alpha=1, with a cache of nine recent and three sink latents. Single-GPU efficiency is measured in BF16 on one workstation GPU, where the 3D-VAE counterpart also uses cached causal decoding. Benchmark scores are averaged over three runs.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        }
+      ]
+    },
+    {
+      "value": "PROWBench",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Benchmarks and Metrics. We evaluate four aspects. 1 General rendering and appearance conflict use the 432 cases of WorldDraft [[Hou et al., 2026](https://arxiv.org/html/2612.41443#bib.bib23)], which cross coarse boxes, meshes, and detailed previsualizations with neutral, aligned, and conflicting prompts. We report its official Overall score with world preservation WP, rendering fidelity RF, visual quality VQ, and appearance persistence AP, together with the colour leakage \\text{SL}_{P_{2}} on detailed references under conflicting prompts. 2 Interactive and long-horizon rendering uses the five subsets of PROWBench [[Huang et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib27)] with official judge scores.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. By default, our model streams 12-frame chunks at 1280\\times 704 and 24 fps in four causal steps at \\alpha=1, with a cache of nine recent and three sink latents. Single-GPU efficiency is measured in BF16 on one workstation GPU, where the 3D-VAE counterpart also uses cached causal decoding. Benchmark scores are averaged over three runs.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [
+    {
+      "value": "EdenLive",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "5.2 Efficiency and Control without a 3D VAE",
+          "source": "huggingface_markdown",
+          "excerpt": "Streaming on One and Two GPUs. Removing the 3D VAE at both ends doubles single-GPU streaming speed. As shown in \\cref fig:efficiency(a), once distillation has reduced denoising to four steps, 3D-VAE encoding and decoding together take longer than denoising itself. Our causal encoder and streaming decoder make both stages nearly negligible, so that the chunk latency falls from 4.30 s to 2.06 s and is dominated by the backbone. The gain does not come at the cost of quality, since \\cref fig:efficiency(b) places our model level with its 3D-VAE counterpart on WorldDraft at 21 instead of 39 GiB of peak memory. Streaming EdenLive runs faster because it adds no structural tokens to the sequence, yet it needs more memory than ours and scores far lower on WorldDraft. When pipelined across two workstation GPUs, our model reaches 25.65 FPS and thus exceeds the 24 fps playback rate in real time.\n\nPixel Decoding versus 3D VAEs.",
+          "line_start": 131,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "출력 속도를 결정하는 구간의 이동"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Flow-warping error",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ]
+    },
+    {
+      "value": "PSNR",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "한 장치에서 묶음 지연이 4.30초에서 2.06초로 줄었다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Benchmarks and Metrics. We evaluate four aspects. 1 General rendering and appearance conflict use the 432 cases of WorldDraft [[Hou et al., 2026](https://arxiv.org/html/2612.41443#bib.bib23)], which cross coarse boxes, meshes, and detailed previsualizations with neutral, aligned, and conflicting prompts. We report its official Overall score with world preservation WP, rendering fidelity RF, visual quality VQ, and appearance persistence AP, together with the colour leakage \\text{SL}_{P_{2}} on detailed references under conflicting prompts. 2 Interactive and long-horizon rendering uses the five subsets of PROWBench [[Huang et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib27)] with official judge scores.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. By default, our model streams 12-frame chunks at 1280\\times 704 and 24 fps in four causal steps at \\alpha=1, with a cache of nine recent and three sink latents. Single-GPU efficiency is measured in BF16 on one workstation GPU, where the 3D-VAE counterpart also uses cached causal decoding. Benchmark scores are averaged over three runs.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 11,
+          "section_title": "5.2 Efficiency and Control without a 3D VAE",
+          "source": "huggingface_markdown",
+          "excerpt": "Streaming on One and Two GPUs. Removing the 3D VAE at both ends doubles single-GPU streaming speed. As shown in \\cref fig:efficiency(a), once distillation has reduced denoising to four steps, 3D-VAE encoding and decoding together take longer than denoising itself. Our causal encoder and streaming decoder make both stages nearly negligible, so that the chunk latency falls from 4.30 s to 2.06 s and is dominated by the backbone. The gain does not come at the cost of quality, since \\cref fig:efficiency(b) places our model level with its 3D-VAE counterpart on WorldDraft at 21 instead of 39 GiB of peak memory. Streaming EdenLive runs faster because it adds no structural tokens to the sequence, yet it needs more memory than ours and scores far lower on WorldDraft. When pipelined across two workstation GPUs, our model reaches 25.65 FPS and thus exceeds the 24 fps playback rate in real time.\n\nPixel Decoding versus 3D VAEs.",
+          "line_start": 131,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "출력 속도를 결정하는 구간의 이동"
+        }
+      ]
+    },
+    {
+      "value": "두 장치를 사용한 파이프라인에서 초당 25.65장을 처리했다.",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "5.2 Efficiency and Control without a 3D VAE",
+          "source": "huggingface_markdown",
+          "excerpt": "Streaming on One and Two GPUs. Removing the 3D VAE at both ends doubles single-GPU streaming speed. As shown in \\cref fig:efficiency(a), once distillation has reduced denoising to four steps, 3D-VAE encoding and decoding together take longer than denoising itself. Our causal encoder and streaming decoder make both stages nearly negligible, so that the chunk latency falls from 4.30 s to 2.06 s and is dominated by the backbone. The gain does not come at the cost of quality, since \\cref fig:efficiency(b) places our model level with its 3D-VAE counterpart on WorldDraft at 21 instead of 39 GiB of peak memory. Streaming EdenLive runs faster because it adds no structural tokens to the sequence, yet it needs more memory than ours and scores far lower on WorldDraft. When pipelined across two workstation GPUs, our model reaches 25.65 FPS and thus exceeds the 24 fps playback rate in real time.\n\nPixel Decoding versus 3D VAEs.",
+          "line_start": 131,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "출력 속도를 결정하는 구간의 이동"
+        }
+      ]
+    },
+    {
+      "value": "시간 결합을 제거하면 흐름 보정 오차가 8.28에서 17.02로 커졌다.",
+      "evidence": [
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "열거한 효율 측정은 정해진 묶음 길이와 해상도 및 장치 배치에서 나왔다. 후처리로 해상도를 높인 예시와 실시간으로 생성한 화면의 해상도를 구분해야 한다. 움직임을 보정한 오차가 작아도 조각의 이음매가 남을 수 있어 이 지표 하나로 보이는 결함을 모두 가려냈다고 보기 어렵다.",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Benchmarks and Metrics. We evaluate four aspects. 1 General rendering and appearance conflict use the 432 cases of WorldDraft [[Hou et al., 2026](https://arxiv.org/html/2612.41443#bib.bib23)], which cross coarse boxes, meshes, and detailed previsualizations with neutral, aligned, and conflicting prompts. We report its official Overall score with world preservation WP, rendering fidelity RF, visual quality VQ, and appearance persistence AP, together with the colour leakage \\text{SL}_{P_{2}} on detailed references under conflicting prompts. 2 Interactive and long-horizon rendering uses the five subsets of PROWBench [[Huang et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib27)] with official judge scores.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 10,
+          "section_title": "5.1 Experimental Setup",
+          "source": "huggingface_markdown",
+          "excerpt": "Implementation Details. By default, our model streams 12-frame chunks at 1280\\times 704 and 24 fps in four causal steps at \\alpha=1, with a cache of nine recent and three sink latents. Single-GPU efficiency is measured in BF16 on one workstation GPU, where the 3D-VAE counterpart also uses cached causal decoding. Benchmark scores are averaged over three runs.",
+          "line_start": 115,
+          "line_end": 130,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "밑그림과 요청이 어긋나는 시험"
+        },
+        {
+          "section_order": 11,
+          "section_title": "5.2 Efficiency and Control without a 3D VAE",
+          "source": "huggingface_markdown",
+          "excerpt": "Streaming on One and Two GPUs. Removing the 3D VAE at both ends doubles single-GPU streaming speed. As shown in \\cref fig:efficiency(a), once distillation has reduced denoising to four steps, 3D-VAE encoding and decoding together take longer than denoising itself. Our causal encoder and streaming decoder make both stages nearly negligible, so that the chunk latency falls from 4.30 s to 2.06 s and is dominated by the backbone. The gain does not come at the cost of quality, since \\cref fig:efficiency(b) places our model level with its 3D-VAE counterpart on WorldDraft at 21 instead of 39 GiB of peak memory. Streaming EdenLive runs faster because it adds no structural tokens to the sequence, yet it needs more memory than ours and scores far lower on WorldDraft. When pipelined across two workstation GPUs, our model reaches 25.65 FPS and thus exceeds the 24 fps playback rate in real time.\n\nPixel Decoding versus 3D VAEs.",
+          "line_start": 131,
+          "line_end": 197,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "출력 속도를 결정하는 구간의 이동"
+        },
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ]
+    }
+  ],
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2612.41443",
+  "analysis_sha256": "73df7fcd0a281b9592583ed9a22b6d7c7e2c4fc609e54ee13c0819d760f634c5"
+}

@@ -1,0 +1,4 @@
+a block of 15 tokens
+the target verifies them in one forward pass
+a tree of 34 rows
+batch size 1

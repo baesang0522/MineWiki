@@ -1,6 +1,20 @@
 {
   "relations": [
     {
+      "source_id": "angular-step",
+      "target_id": "angle-scheduled-muon",
+      "relation_type": "prerequisite_of",
+      "generation_method": "model_background",
+      "evidence": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "confidence": 0.72,
+      "verification_status": "suggested",
+      "source_kind": "concept",
+      "target_kind": "concept",
+      "evidence_refs": [],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
       "source_id": "block-causal-video-streaming",
       "target_id": "event-guided-local-future-credit",
       "relation_type": "prerequisite_of",
@@ -181,6 +195,20 @@
       "evidence_refs": [],
       "created_at": "2026-12-15T02:12:51.466985Z",
       "updated_at": "2026-12-15T02:12:51.466985Z"
+    },
+    {
+      "source_id": "shared-cross-layer-kv-cache",
+      "target_id": "direct-code-space-attention",
+      "relation_type": "prerequisite_of",
+      "generation_method": "model_background",
+      "evidence": "현재 논문에서 제안한 좁은 기법 맥락의 관련 배경이며 외부 공식 자료로 검증하지 않음.",
+      "confidence": 0.72,
+      "verification_status": "suggested",
+      "source_kind": "concept",
+      "target_kind": "concept",
+      "evidence_refs": [],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
     },
     {
       "source_id": "spherical-ray-correspondence",
@@ -5598,6 +5626,34 @@
       "updated_at": "2026-12-21T04:08:30.054951Z"
     },
     {
+      "source_id": "arxiv:2612.24780",
+      "target_id": "arxiv:2612.15631",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "Unlimited SVG와 Qwen-SVG는 도형과 문자를 실행할 수 있는 문서로 나타낸다. 전자는 입력 그림을 다시 그려 복원 오차를 구하고 후자는 문서 표현을 움직임과 소리까지 넓힌다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.24780",
+      "target_id": "arxiv:2612.17346",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "두 연구 모두 코드를 실행한 화면을 활용한다. Unlimited SVG는 원본을 복원하는 문서가 목표이고 Code as Pixels는 확산 모델이 뒤이어 다듬을 초안을 코드로 그린다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
       "source_id": "arxiv:2612.26709",
       "target_id": "executable-world-state",
       "relation_type": "uses",
@@ -5722,6 +5778,101 @@
       ],
       "created_at": "2026-12-21T04:08:30.054951Z",
       "updated_at": "2026-12-21T04:08:30.054951Z"
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2609.10540",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "AuraWorld는 Programmable World Model을 인용한다. 프로그램에 보관한 물체 상태와 관찰 영상을 구분한 뒤 장면별로 그리는 방법을 학습하는 과정을 함께 읽을 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 32,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "Programmable World Model. _arXiv preprint arXiv:2609.10540",
+          "line_start": 242,
+          "line_end": 296,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2610.12374",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "AuraWorld는 AgentGarten을 참고문헌에 명시한다. 실행 가능한 세계로 에이전트의 경험을 구성하는 접근과 생성한 세계의 외관을 다시 훈련하는 접근의 차이를 비교할 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 32,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "AgentGarten: Code worlds for evolving agents. _arXiv preprint arXiv:2610.12374",
+          "line_start": 242,
+          "line_end": 296,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2610.13912",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "AuraWorld는 세계 모델을 활용한 재귀적 개선을 다룬 RSI-Anything을 인용한다. 후속 회차에서 개선할 대상을 무엇으로 삼는지 살펴볼 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 32,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "RSI-Anything: Unlocking recursive self-improvement with world models. _arXiv preprint arXiv:2610.13912",
+          "line_start": 242,
+          "line_end": 296,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.26709",
+      "target_id": "arxiv:2612.05429",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "AuraWorld와 Vidu S3의 게임 시스템은 프로그램이 유지하는 세계 상태를 기준으로 관찰 영상을 그린다. 전자는 같은 장면을 반복해서 학습하고 후자는 실시간 상호작용에서 상태를 이어 간다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
     },
     {
       "source_id": "arxiv:2612.27220",
@@ -6027,129 +6178,6 @@
       "updated_at": "2026-12-21T04:08:30.054951Z"
     },
     {
-      "source_id": "arxiv:2612.24780",
-      "target_id": "arxiv:2612.15631",
-      "relation_type": "shared_foundation",
-      "generation_method": "codex_inferred",
-      "evidence": "Unlimited SVG와 Qwen-SVG는 도형과 문자를 실행할 수 있는 문서로 나타낸다. 전자는 입력 그림을 다시 그려 복원 오차를 구하고 후자는 문서 표현을 움직임과 소리까지 넓힌다.",
-      "confidence": 0.84,
-      "verification_status": "suggested",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
-      "source_id": "arxiv:2612.24780",
-      "target_id": "arxiv:2612.17346",
-      "relation_type": "shared_foundation",
-      "generation_method": "codex_inferred",
-      "evidence": "두 연구 모두 코드를 실행한 화면을 활용한다. Unlimited SVG는 원본을 복원하는 문서가 목표이고 Code as Pixels는 확산 모델이 뒤이어 다듬을 초안을 코드로 그린다.",
-      "confidence": 0.84,
-      "verification_status": "suggested",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
-      "source_id": "arxiv:2612.26709",
-      "target_id": "arxiv:2609.10540",
-      "relation_type": "cites",
-      "generation_method": "explicit_citation",
-      "evidence": "AuraWorld는 Programmable World Model을 인용한다. 프로그램에 보관한 물체 상태와 관찰 영상을 구분한 뒤 장면별로 그리는 방법을 학습하는 과정을 함께 읽을 수 있다.",
-      "confidence": 0.99,
-      "verification_status": "verified",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [
-        {
-          "section_order": 32,
-          "section_title": "References",
-          "source": "huggingface_markdown",
-          "excerpt": "Programmable World Model. _arXiv preprint arXiv:2609.10540",
-          "line_start": 242,
-          "line_end": 296,
-          "page_start": null,
-          "page_end": null,
-          "confidence": 0.99,
-          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
-        }
-      ],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
-      "source_id": "arxiv:2612.26709",
-      "target_id": "arxiv:2610.12374",
-      "relation_type": "cites",
-      "generation_method": "explicit_citation",
-      "evidence": "AuraWorld는 AgentGarten을 참고문헌에 명시한다. 실행 가능한 세계로 에이전트의 경험을 구성하는 접근과 생성한 세계의 외관을 다시 훈련하는 접근의 차이를 비교할 수 있다.",
-      "confidence": 0.99,
-      "verification_status": "verified",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [
-        {
-          "section_order": 32,
-          "section_title": "References",
-          "source": "huggingface_markdown",
-          "excerpt": "AgentGarten: Code worlds for evolving agents. _arXiv preprint arXiv:2610.12374",
-          "line_start": 242,
-          "line_end": 296,
-          "page_start": null,
-          "page_end": null,
-          "confidence": 0.99,
-          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
-        }
-      ],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
-      "source_id": "arxiv:2612.26709",
-      "target_id": "arxiv:2610.13912",
-      "relation_type": "cites",
-      "generation_method": "explicit_citation",
-      "evidence": "AuraWorld는 세계 모델을 활용한 재귀적 개선을 다룬 RSI-Anything을 인용한다. 후속 회차에서 개선할 대상을 무엇으로 삼는지 살펴볼 수 있다.",
-      "confidence": 0.99,
-      "verification_status": "verified",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [
-        {
-          "section_order": 32,
-          "section_title": "References",
-          "source": "huggingface_markdown",
-          "excerpt": "RSI-Anything: Unlocking recursive self-improvement with world models. _arXiv preprint arXiv:2610.13912",
-          "line_start": 242,
-          "line_end": 296,
-          "page_start": null,
-          "page_end": null,
-          "confidence": 0.99,
-          "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
-        }
-      ],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
-      "source_id": "arxiv:2612.26709",
-      "target_id": "arxiv:2612.05429",
-      "relation_type": "shared_foundation",
-      "generation_method": "codex_inferred",
-      "evidence": "AuraWorld와 Vidu S3의 게임 시스템은 프로그램이 유지하는 세계 상태를 기준으로 관찰 영상을 그린다. 전자는 같은 장면을 반복해서 학습하고 후자는 실시간 상호작용에서 상태를 이어 간다.",
-      "confidence": 0.84,
-      "verification_status": "suggested",
-      "source_kind": "paper",
-      "target_kind": "paper",
-      "evidence_refs": [],
-      "created_at": null,
-      "updated_at": null
-    },
-    {
       "source_id": "arxiv:2612.29072",
       "target_id": "arxiv:2609.10522",
       "relation_type": "cites",
@@ -6200,6 +6228,760 @@
           "rationale": "참고문헌의 제목과 arXiv 식별자를 기존 처리 목록과 대조했다."
         }
       ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.29558",
+      "target_id": "cross-pose-identity-factorization",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "같은 물체의 서로 다른 자세에서 무엇을 고정할지 정답 표지 없이 익히는 방법을 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "We seek a factorization of 3D shapes (represented by their VecSet latents) into a pose-invariant identity and a pose in the form of deformation nodes. To do so, we learn a pair of decoupler and coupler using a self-supervised cross-pose consistency training, which relies on the assumption that two posed shapes sampled from an animation should share the same identity. We next describe the details and[Figure 3](https://arxiv.org/html/2612.29558#S3.F3 \"In 3.2 Factorizing",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "we represent the pose of an asset with a small set of K deformation nodes \\mathbf{A}, each associated to a position and a rotation:\n\n\\mathbf{A}=\\left\\{\\mathbf{a}_{k}=\\begin{bmatrix}\\mathbf{p}_{k}\\\\\n\\mathbf{r}_{k}\\end{bmatrix}\\right\\}_{k=1}^{K}\\in\\mathbb{R}^{K\\times 9},(1)\n\nwhere \\mathbf{p}_{k}\\in\\mathbb{R}^{3} is the node position and \\mathbf{r}_{k}\\in\\mathbb{R}^{6} the 6D representation[[64](https://arxiv.org/html/2612.29558#bib.bib6)] of its rotation \\mathbf{R}_{k}\\in SO(3), which is continuous and thus well suited to regression. We denote by \\mathbf{A}_{t} the nodes at frame t, with rotations relative to the reference pose.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "The decoupler factorizes the VecSet latent \\mathbf{Z} of an asset into an identity \\mathbf{Id}, given its surface deformation nodes \\mathbf{A} modeling its pose. (Right) The coupler inverts it: from the identity \\mathbf{Id} and the nodes \\mathbf{A}^{\\prime} moved to a new pose (curves), it reconstructs the latent \\mathbf{Z}^{\\prime} of the asset in that pose.\n\nCross-pose consistency training. We learn the decoupler/coupler jointly in a self-supervised fashion by making sure that the identity is consistent across different poses.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "VAE is frozen and all objectives are defined in latent space, the decoupler/ coupler pair is not tied to a specific VecSet latent. To demonstrate this advantage, we train one pair for TripoSG[[15](https://arxiv.org/html/2612.29558#bib.bib12)] (outputting meshes) and one for TripoSplat[[52](https://arxiv.org/html/2612.29558#bib.bib13)] (outputting 3D Gaussians), with the same architecture and objectives. We respectively write them \\mathcal{D}_{\\textrm{mesh}},\\mathcal{C}_{\\textrm{mesh}} and \\mathcal{D}_{\\textrm{GS}},\\mathcal{C}_{\\textrm{GS}} and drop the subscript when the formulation is generic. Both pairs share the same deformation nodes, and their identities only differ in their number of tokens L, so a single motion generator can handle both.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.29558",
+      "target_id": "geodesic-skinning",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "물체를 이루는 연결을 보존하며 일부 지점의 운동을 나머지 표면에 전달하는 방식을 보여 준다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Pose Sequence to Animated Asset",
+          "source": "huggingface_markdown",
+          "excerpt": "The predicted sequence can be turned into an animated asset in two ways: coupling each pose with the fixed identity and decoding it with the VAE, or deforming the reference asset directly with the predicted nodes. For meshes, we deform the reference mesh, since decoding every frame would produce a different topology at each frame, which breaks textures and most downstream uses. The output is thus a direct animation of the reference mesh. For 3D Gaussians, we decode every frame, as described at the end of this section.\n\nGeodesic skinning. Let \\mathcal{M}^{*}=(\\mathbf{V},\\mathbf{F}) be the reference mesh.",
+          "line_start": 120,
+          "line_end": 141,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 동작에서 갈라지는 출력 형식"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.4 Pose Sequence to Animated Asset",
+          "source": "huggingface_markdown",
+          "excerpt": "Each vertex v is influenced by its S geodesically nearest nodes \\mathcal{N}_{S}(v), with Gaussian weights of the geodesic distance d_{\\textrm{geo}}(v,k) on the mesh,\n\nw_{vk}\\propto\\exp\\!\\left(-\\frac{d_{\\textrm{geo}}(v,k)^{2}}{2\\,\\sigma_{v}^{2}}\\right),\\quad k\\in\\mathcal{N}_{S}(v),(7)\n\nnormalized to sum to one, and w_{vk}=0 otherwise, where the bandwidth \\sigma_{v} adapts to the local node density. Geodesic distances prevent parts that are close in space but far apart on the surface from moving together.\n\nMesh deformation. Each predicted node gives a rigid transform from the reference to frame t.",
+          "line_start": 120,
+          "line_end": 141,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 동작에서 갈라지는 출력 형식"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.31967",
+      "target_id": "autonomy-assurance-framework",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "조직이 독자적으로 할 수 있는 일과 그 동작을 얼마나 오래 확인했는지를 분리하는 기준을 제공한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Progress toward Organizational AGI cannot be captured by a single scalar leaderboard score because broadening what an agent collective attempts is independent of verifying how dependably it operates over time [[103](https://arxiv.org/html/2612.31967#bib.bib155), [199](https://arxiv.org/html/2612.31967#bib.bib5)]. Adding agents or expanding tool access can widen task coverage while simultaneously degrading state consistency. We therefore project every system configuration onto an orthogonal two-dimensional coordinate plane (A_{i},R_{j})\\in\\{A_{0},\\dots,A_{4}\\}\\times\\{R_{0},\\dots,R_{4}\\}.",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Along the horizontal organizational autonomy axis, A_{0} denotes advisory assistance where humans execute all state-changing actions, A_{1} denotes single-task execution under predefined stopping predicates, A_{2} denotes multi-agent team coordination across a shared workflow, A_{3} denotes cross-workflow institutional coordination maintaining persistent shared state \\Sigma_{t} and explicit role handoffs, and A_{4} denotes structural self-evolution in which the institution revises \\mathcal{R}_{t}, \\mathcal{G}_{t}, or \\Pi_{t} from operational experience and retains validated improvements for future workloads. Along the vertical operational assurance axis, R_{0} denotes illustrative prototype traces, R_{1} denotes repeatable benchmark evaluation under versioned environments and grading criteria, R_{2} denotes realistic sandbox pilots incorporating permission boundaries and fault injection, R_{3} denotes monitored live deployment with full incident and human-intervention telemetry, and R_{4} denotes longitudinal resilience across domain shifts, software updates, adversarial perturbations, and roster turnov",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.31967",
+      "target_id": "organizational-self-evolution",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "개별 대화의 적응이 다음 구성원도 사용할 수 있는 절차로 남으려면 무엇을 검증해야 하는지 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Self-Evolution Optimization Objective",
+          "source": "huggingface_markdown",
+          "excerpt": "Whereas an autonomous institution at level A_{3} executes interdependent workflows inside a fixed design (\\mathcal{R}_{0},\\mathcal{G}_{0},\\Pi_{0}), a self-evolving institution at level A_{4} adapts its own organizational structure across task cycles. Not every internal update constitutes institutional evolution. Refining one agent’s private prompt or trajectory cache [[155](https://arxiv.org/html/2612.31967#bib.bib151), [184](https://arxiv.org/html/2612.31967#bib.bib152)] remains local unless externalized to peers, and rewiring an interaction graph for a single query [[149](https://arxiv.org/html/2612.31967#bib.bib180)] remains transient unless retained in \\mathcal{O}_{t+1}. Genuine institutional self-evolution modifies shared structural components \\mathcal{S}_{t}=(\\mathcal{R}_{t},\\mathcal{G}_{t},\\Pi_{t}) through a bilevel loop coupling inner-loop task execution with outer-loop structural revision.",
+          "line_start": 149,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 번의 적응이 조직에 남는 조건"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "Bridging offline laboratory benchmarks (R_{1}) and dependable institutional deployment (R_{3}\\text{--}R_{4}) requires progressive operational qualification across four risk-gated stages, beginning from a preregistered institutional specification of target workflows \\mathcal{W}, candidate agent pool, authority tier \\rho, human supervision ceiling m_{h}, and external commit boundaries.\n\nIn the first stage, versioned sandbox qualification evaluates autonomous team formation and multi-trial workflow execution at k\\geq 8 under injected tool outages, stale shared records, adversarial inputs, and permission variants, comparing automatically formed institutions against strong solitary agents and fixed-topology baselines under identical model backbones and compute quotas.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the second stage, accelerated event-driven simulation introduces asynchronous external arrivals, conflicting concurrent updates, cross-session pauses, and scheduled roster replacements \\Delta M>0. Every candidate structural mutation \\Delta\\mathcal{S}_{t} proposed by the institution is versioned and tested on held-out task distributions \\mathcal{P}_{\\mathrm{next}} to detect overfitting or negative cross-workflow transfer. Within these first two stages, counterfactual turnover experiments compare intact teams against replacement newcomers onboarding with zero inherited records, passive text summaries, or runtime-enforced protocols [[43](https://arxiv.org/html/2612.31967#bib.bib190), [30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the third stage, shadow operation connects the institution to live organizational event streams in read-and-propose mode (\\rho=\\rho_{\\mathrm{read}}) while human operators or legacy production software retain execution authority, surfacing real-world data drift, ambiguous requests, and true human review burden without external side effects. In the fourth stage, permission-limited live pilots grant short-lived capability tokens for reversible actions (\\rho=\\rho_{\\mathrm{rev}}) over a 30-to-90-day operating window, while requiring independent human sign-off for irreversible external commitments or governance-touching structural edits.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.34357",
+      "target_id": "angle-scheduled-muon",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "시간에 따른 목표와 각 행렬에서 실제로 움직일 길이를 분리하는 방법을 구체적으로 보여 준다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 14,
+          "section_title": "4.2 Realizing a target angular step",
+          "source": "huggingface_markdown",
+          "excerpt": "Figure 2: ASM changes only the update length. It keeps Muon’s orthogonalized direction and sets the update length to \\theta_{t}\\|\\mathbf{W}\\|_{F}. Matrix and time indices are omitted.\n\nLet \\theta_{t}\\geq 0 be the target angular step at step t, shared by all matrices that Muon updates. ASM computes the same momentum input \\mathbf{H}_{i,t} and orthogonalized direction \\mathbf{Y}_{i,t} as Muon, and sets the length of the update to \\theta_{t}\\|\\mathbf{W}_{i,t}\\|_{F}:\n\n\\Delta\\mathbf{W}^{\\mathrm{ASM}}_{i,t}=-\\theta_{t}\\frac{\\|\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{Y}_{i,t}\\|_{F}}\\mathbf{Y}_{i,t}.(6)\n\nCompared with Eq.([2](https://arxiv.org/html/2612.34357#S3.E2 \"In Muon.",
+          "line_start": 109,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "근사한 방향에도 길이를 맞추는 법"
+        },
+        {
+          "section_order": 14,
+          "section_title": "4.2 Realizing a target angular step",
+          "source": "huggingface_markdown",
+          "excerpt": "the update but no longer its angular step, so the third term of Eq.([4](https://arxiv.org/html/2612.34357#S4.E4 \"In 4.1 Implicit step decay in Muon ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) is removed by construction, and every matrix follows the same target regardless of its scale. Because Eq.([7](https://arxiv.org/html/2612.34357#S4.E7 \"In 4.2 Realizing a target angular step ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) uses the measured norm of the finite-step Newton–Schulz output, it holds without exact orthogonalization; approximation error affects only the direction ([Shulgin et al., 2026](https://arxiv.org/html/2612.34357#bib.bib31)). If either \\mathbf{W}_{i,t} or \\mathbf{Y}_{i,t} is zero, ASM applies no update.",
+          "line_start": 109,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "근사한 방향에도 길이를 맞추는 법"
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.3 Specifying the schedule",
+          "source": "huggingface_markdown",
+          "excerpt": "{wrapalgorithm}\n\nr2.75in One ASM update for a matrix With the angular step realized exactly, the remaining choice is how \\theta_{t} evolves. We parameterize it as\n\n\\theta_{t}=\\theta_{\\mathrm{peak}}\\,\\frac{q(t)}{q(t_{p})}\\begin{cases}(t/t_{p})^{a},&t<t_{p},\\\\[2.0pt]\n(t/t_{p})^{-b},&t\\geq t_{p},\\end{cases}(8)\n\nwhere q(t) is the learning-rate shape of the training recipe, such as cosine annealing or warmup-stable-decay ([Loshchilov & Hutter, 2017](https://arxiv.org/html/2612.34357#bib.bib25); [Hu et al., 2024](https://arxiv.org/html/2612.34357#bib.bib10)), t_{p} is a transition step, \\theta_{\\mathrm{peak}} i",
+          "line_start": 127,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "일정을 만드는 재료"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.34357",
+      "target_id": "angular-step",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "실제 회전각과 구별하며 가중치에 비해 한 번의 갱신이 얼마나 큰지를 해석할 기준을 제공한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 9,
+          "section_title": "Angular step.",
+          "source": "huggingface_markdown",
+          "excerpt": "We measure the size of an update relative to the weights it modifies by the angular step of each matrix,\n\nr_{i,t}=\\frac{\\|\\Delta\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{W}_{i,t}\\|_{F}},(3)\n\ndefined for nonzero weights. Here \\Delta\\mathbf{W}_{i,t} excludes weight decay, which we treat separately. For a small update nearly orthogonal to the weights, r_{i,t} approximates the angle by which \\mathbf{W}_{i,t} rotates; Appendix[B.3](h",
+          "line_start": 77,
+          "line_end": 84,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "각도라는 이름을 해석하는 조건"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.35593",
+      "target_id": "post-action-deliberation",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "명령을 보냈다는 사실과 원하는 결과가 나타났다는 사실을 구별해 검토하는 시점을 정한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 12,
+          "section_title": "Fast Execution (System 1).",
+          "source": "huggingface_markdown",
+          "excerpt": "Triggered by incoming speech or screen updates, System 1 disables CoT (z=\\varnothing) and directly streams a short action burst \\mathbf{a}_{t}=(a_{t,1},\\dots,a_{t,K}) conditioned on (H_{t},\\mathcal{I}_{t},u_{t}). Because \\mathbf{a}_{t} consists only of compact action directives over the shared context H_{t}, emitting actions upfront adds negligible overhead relative to CoT generation, achieving sub-second response latency while grounding coordinates in the native visual space of f_{\\theta}.",
+          "line_start": 113,
+          "line_end": 116,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "짧은 행동을 내는 경로"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Post-Action Verification and Planning (System 2).",
+          "source": "huggingface_markdown",
+          "excerpt": "When an action burst ends, screen progress stalls, or a multi-step goal requires checking, System 2 performs CoT reasoning over the updated context H_{t}\\oplus\\mathbf{a}_{t} and post-action screen I_{t}^{+}. Reasoning after execution not only removes CoT latency from first-action response, but also grounds deliberation in real visual feedback rather than pre-action speculation. System 2 produces a concise reasoning trace z_{t} and a structured JSON decision v_{t} that either verifies task progress with a concrete next-step plan or issues a live desktop tool directive: run_bash for local shell inspection or recall_history to retrieve archived history over an interval \\psi_{t}=[t_{a},t_{b}]. Executed System 1 actions and verified System 2 plans or tool outputs append directly to H_{t}, while transient thinking tokens z_{t} are discarded. In continuously changing scenes, System 2 runs asynchronously in the background, updating H_{t} to steer subsequent System 1 actions without blocking real-time interaction.",
+          "line_start": 117,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "행동 뒤 화면이 주는 새 근거"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.35593",
+      "target_id": "time-indexed-interaction-recall",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "활성 문맥이 짧아도 예전 명령과 화면의 세부를 확인할 수 있는 과정을 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 15,
+          "section_title": "Compact Rolling Context.",
+          "source": "huggingface_markdown",
+          "excerpt": "To keep active inference fast over long sessions, \\mathcal{C}_{W} maintains |H_{t+1}|\\leq W through three deterministic rules. First, it pins the system prompt and active task goal so global intent is never evicted. Second, it filters out passive silent monitoring ticks so idle observation does not displace meaningful interaction history. Third, when active context exceeds budget W, a rule-based compactor strips raw image payloads from older unpinned turns in contiguous blocks while preserving their timestamped speech, action, and state text logs.",
+          "line_start": 129,
+          "line_end": 132,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "작은 문맥에서 남길 것"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Computer Memory and On-Demand Recall.",
+          "source": "huggingface_markdown",
+          "excerpt": "Outside the active window, MiniSkydive continuously persists all raw session events across applications into \\mathcal{M}_{t}=\\{(\\tau_{i},x_{i})\\}_{i=1}^{N_{t}}, archiving utterances, executed commands, verification and shell outputs, and timestamped screenshots on disk. Storing \\mathcal{M}_{t} externally preserves complete session fidelity at zero active token cost. Whenever System 2 needs fine-grained details that have rolled out of H_{t}—either by issuing an explicit recall_history query \\psi_{t}=[t_{a},t_{b}] for earlier spoken constraints and command outputs, or automatically when a rapid screen-motion burst settles—it retrieves archived events and evenly sampled keyframes from \\mathcal{M}_{t} into H_{t+1}.",
+          "line_start": 133,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "원본을 언제 되돌려 놓는가"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.40502",
+      "target_id": "direct-code-space-attention",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "매번 과거를 전부 복원하지 않고 질의와 최종 요약에 변환 비용을 집중하는 원리를 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 10,
+          "section_title": "2.3 Attending Directly to Codes: Folded Projections and Kernel",
+          "source": "huggingface_markdown",
+          "excerpt": "Because decoding from the 2 KB code is linear, we never unpack keys or values at inference time. The core identity is elementary: if \\hat{k}_{t}\\approx z_{t}D_{K} and \\hat{v}_{t}\\approx z_{t}D_{V}, then\n\nq^{\\top}\\hat{k}_{t}=(q^{\\top}D_{K}^{\\top})\\,z_{t}^{\\top}\\qquad\\text{and}\\qquad\\sum_{t}p_{t}\\hat{v}_{t}=\\Big(\\sum_{t}p_{t}z_{t}\\Big)D_{V}.\n\nWe project the single query q into code space _once_ before scanning z_{t} (Pass 1), average the codes under the softmax weights (Pass 2), and project the single averaged code back to value space at the end.\n\nIn practice, we also fold the whitening inverses L_{\\ell}^{-1} and scales w_{\\ell} offline into per-KV-head decoder matrices so they never appear at runtime:\n\n\\displaystyle W_{K,\\ell,h}\\displaystyle=\\frac{\\log_{2}e}{\\sqrt{d}\\,w_{K,\\ell}}\\",
+          "line_start": 105,
+          "line_end": 126,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 번 옮긴 질의로 과거를 검색하기"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.40502",
+      "target_id": "shared-cross-layer-kv-cache",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "여러 층이 같은 토큰에 대해 보관하던 기록을 한 코드에 모을 때 용량과 읽는 양을 구분할 수 있다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token’s keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers’ keys and values of a token 64–72\\times into a single shared 2 KB int4 code and attend to it _directly_ in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67\\times below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8–99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144\\times) with zero accuracy drop.",
+          "line_start": 8,
+          "line_end": 11,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장문 언어 모델 추론과 캐시 압축 시스템 · Abstract"
+        },
+        {
+          "section_order": 0,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9–9.0\\times faster than reconstructing K/V per layer) and unlocks 21–32\\times larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0–5.25\\times higher peak throughput.",
+          "line_start": 8,
+          "line_end": 11,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "장문 언어 모델 추론과 캐시 압축 시스템 · Abstract"
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+          "source": "huggingface_markdown",
+          "excerpt": "To decode _faster_ than bf16, each layer must read fewer bytes per token from HBM than bf16 does. With a dense r{=}4{,}096 int4 code (2{,}048 B/token), scanning the code twice per layer (once for scores, once for values) reads 4{,}096 B/token/layer—identical to bf16’s 2H_{\\mathrm{kv}}d\\times 2=4{,}096 B/token/layer on Qwen3, leaving no bandwidth advantage.\n\nInstead, every token still occupies 2 KB (r{=}4{,}096), but each layer \\ell reads and writes only r_{\\mathrm{layer}}=g+b<r coordinates: g shared _global_ coordinates at the front of the vector, plus a local _sector_ of b coordinates that wraps around the remaining r-g coordinates like a ring buffer:\n\nI_{\\ell}=\\{0,\\dots,g{-}",
+          "line_start": 83,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고리로 이어진 부분 읽기"
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+          "source": "huggingface_markdown",
+          "excerpt": "Both g and b are multiples of 64 (32 bytes) so GPU memory loads stay coalesced. The global coordinates carry features needed across the whole network (such as token identity), while adjacent layers share most of their local sector.\n\nWhy wrap the local sector into a ring rather than sliding an open band from g to r-b? An open band leaves boundary layers (\\ell\\approx 0 and \\ell\\approx L{-}1) with low-degree private coordinates while crowding the middle retrieval layers (degree 13\\text{--}14 vs. 1\\text{--}3 at b{=}1{,}280 on a 28-layer model).",
+          "line_start": 83,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "고리로 이어진 부분 읽기"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "block-causal-video-streaming",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "전체 영상을 보며 훈련한 생성기를 미래 묶음 없이 동작하도록 바꾸는 학습 단계의 의미를 이해하는 데 필요하다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We train \\texorpdfstring\\pdfxform@PixRenderer in four progressive stages under rectified flow [[Liu et al., 2023](https://arxiv.org/html/2612.41443#bib.bib39)], sampling adherence \\alpha throughout training so the final four-step student retains \\alpha as a continuous test-time control.\n\nFour-Stage Progressive Distillation. Stage 1 pretrains a bidirectional renderer on multi-granularity structural pairs and aligns intermediate DiT features to a frozen DINOv3 encoder [[Yu et al., 2025](https://arxiv.org/html/2612.41443#bib.bib64); [Siméoni et al., 2025](https://arxiv.org/html/2612.41443#bib.bib50)] so the model learns strong semantic structure early.",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Stage 3 compresses multi-step denoising into a four-step causal generator by training it to predict multi-step average velocities [[Geng et al., 2025](https://arxiv.org/html/2612.41443#bib.bib16); [Luo et al., 2025](https://arxiv.org/html/2612.41443#bib.bib43); [Gu et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib20)]. Stage 4 freezes the structure encoder and sharpens visual quality through distribution matching distillation [[Yin et al., 2024](https://arxiv.org/html/2612.41443#bib.bib62)], training the four-step student on its own causal rollout",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "feature-coupled-streaming-decoder",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "고정된 생성기의 정보를 활용하면서 화면 조각의 이음매와 시간 방향의 깜빡임을 각각 어떻게 줄였는지 보여 준다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "Once four-step distillation speeds up denoising, decoding the compressed latent \\hat{z}_{0} through a 3D VAE becomes slower than all four denoising steps combined and dominates peak memory. Lightweight latent decoders reading only the compressed 48-channel latent \\hat{z}_{0} lose fine visual detail, whereas prior direct-pixel heads [[Chen et al., 2026a](https://arxiv.org/html/2612.41443#bib.bib6); [Chen et al., 2026b](https://arxiv.org/html/2612.41443#bib.bib7)] must unfreeze the final transformer blocks and add extra regularization losses so the backbone does not drift. We instead keep the entire DiT frozen and read its high-dimensional last-layer hidden state s_{\\mathrm{last}} right before the output projection on the final denoising step alone.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "2D Convolutional Upsampling with Temporal Fusion. Prior direct-pixel heads decode each transformer token independently into a 32\\times 32 pixel block, preventing neighbouring patches from sharing border context and leaving visible block seams. To eliminate these seams without slow 3D convolutions, our decoder is a lightweight 2D convolutional upsampler: a linear layer reshapes each token of s_{\\mathrm{last}} into a low-resolution spatial feature map, and shared 2D residual convolutions blend features across neighbouring patches before two 2\\times upsampling stages produce 720p RGB frames.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "To keep consecutive frames smooth, we insert a lightweight temporal fusion module between the 2D convolutions and upsampling: it caches the previous frame’s feature map, estimates a 2D motion flow and a blending gate zeroed on the first frame from the previous and current features, warps the cached feature onto the current frame, and adds the gated result back before upsampling. Decoding each chunk’s predicted latents sequentially avoids memory spikes and replaces the 555 M 3D-VAE deco",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.41456",
+      "target_id": "streaming-dialogue-state-tokens",
+      "relation_type": "uses",
+      "generation_method": "paper_evidence",
+      "evidence": "질문이 남아 있는지와 지금 대답해도 되는지를 나누어 제어하는 과정을 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.41456",
+      "target_id": "streamlink",
+      "relation_type": "introduces",
+      "generation_method": "paper_evidence",
+      "evidence": "입력 해상도를 줄이기 전에 어떤 과거 관측을 읽어야 카메라의 움직임을 따라갈 수 있는지 설명한다.",
+      "confidence": 0.94,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "concept",
+      "evidence_refs": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ],
+      "created_at": "2026-12-29T00:49:57.150756Z",
+      "updated_at": "2026-12-29T00:49:57.150756Z"
+    },
+    {
+      "source_id": "arxiv:2612.35593",
+      "target_id": "arxiv:2609.37725",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "MiniSkydive는 Context Language Models를 인용한다. 오래 걸리는 컴퓨터 작업에서 현재 문맥에 남길 내용과 필요할 때 다시 볼 기록을 어떻게 나누는지 비교할 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 39,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "Context language models. _arXiv preprint arXiv:2609.37725",
+          "line_start": 311,
+          "line_end": 374,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌에 함께 적힌 논문 제목과 arXiv 번호를 기존 논문 기록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.41456",
+      "target_id": "arxiv:2610.01762",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "Uspace는 OneStreamer를 인용한다. 영상의 단서가 모일 때까지 대답을 기다리는 문제를 놓고 대화 상태를 예측하는 방식과 응답 시작점을 지도하는 방식을 대조할 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 40,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "OneStreamer: Unifying perception, memory, and proactive response in streaming video interaction. _arXiv preprint arXiv:2610.01762",
+          "line_start": 292,
+          "line_end": 389,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌에 함께 적힌 논문 제목과 arXiv 번호를 기존 논문 기록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "arxiv:2609.10540",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "PixRenderer는 Programmable World Model을 인용한다. 엔진에서 얻은 상자의 모양을 어디까지 보존할지 결정하는 문제를 상태 표현과 영상 생성 양쪽에서 볼 수 있다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 15,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "Programmable World Model, 2026b. URL https://arxiv.org/abs/2609.10540",
+          "line_start": 266,
+          "line_end": 340,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌에 함께 적힌 논문 제목과 arXiv 번호를 기존 논문 기록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "arxiv:2610.12374",
+      "relation_type": "cites",
+      "generation_method": "explicit_citation",
+      "evidence": "PixRenderer가 인용한 AgentGarten은 코드로 만든 세계의 기하 조건을 관찰 영상으로 바꾼다. 같은 입력을 다루는 렌더러가 표시 색과 윤곽을 구별해야 하는 이유를 보여 준다.",
+      "confidence": 0.99,
+      "verification_status": "verified",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [
+        {
+          "section_order": 15,
+          "section_title": "References",
+          "source": "huggingface_markdown",
+          "excerpt": "AgentGarten: Code Worlds for Evolving Agents, 2026. URL https://arxiv.org/abs/2610.12374",
+          "line_start": 266,
+          "line_end": 340,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.99,
+          "rationale": "참고문헌에 함께 적힌 논문 제목과 arXiv 번호를 기존 논문 기록과 대조했다."
+        }
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "arxiv:2612.05429",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "PixRenderer와 Vidu S3는 미래 영상 묶음을 미리 읽지 않는 블록 인과 방식으로 화면을 이어 간다. 구조 조건을 다시 쓰는 과정과 여러 응용에서 상태를 이어받는 과정을 비교할 수 있다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "source_id": "arxiv:2612.41443",
+      "target_id": "arxiv:2612.13700",
+      "relation_type": "shared_foundation",
+      "generation_method": "codex_inferred",
+      "evidence": "WearAct와 PixRenderer는 블록 인과 방식으로 영상을 생성한다. 옷의 반응 시점을 손동작에 맞추는 문제와 구조 입력에 맞춰 연속 화면을 복원하는 문제에서 시간 경계를 다루는 방식을 비교할 만하다.",
+      "confidence": 0.84,
+      "verification_status": "suggested",
+      "source_kind": "paper",
+      "target_kind": "paper",
+      "evidence_refs": [],
       "created_at": null,
       "updated_at": null
     }

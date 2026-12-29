@@ -1,0 +1,111 @@
+{
+  "reference_week": "2026-W52",
+  "window_start": "2026-11-30",
+  "window_end": "2026-12-27",
+  "window_weeks": [
+    "2026-W49",
+    "2026-W50",
+    "2026-W51",
+    "2026-W52"
+  ],
+  "papers": [
+    {
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "source_url": "https://arxiv.org/abs/2612.35593",
+      "doi": null,
+      "arxiv_id": "2612.35593",
+      "stable_id": "arxiv:2612.35593",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-21",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "source_url": "https://arxiv.org/abs/2612.41456",
+      "doi": null,
+      "arxiv_id": "2612.41456",
+      "stable_id": "arxiv:2612.41456",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-24",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "source_url": "https://arxiv.org/abs/2612.41443",
+      "doi": null,
+      "arxiv_id": "2612.41443",
+      "stable_id": "arxiv:2612.41443",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-24",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "source_url": "https://arxiv.org/abs/2612.34357",
+      "doi": null,
+      "arxiv_id": "2612.34357",
+      "stable_id": "arxiv:2612.34357",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-21",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+      "source_url": "https://arxiv.org/abs/2612.29558",
+      "doi": null,
+      "arxiv_id": "2612.29558",
+      "stable_id": "arxiv:2612.29558",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-17",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "source_url": "https://arxiv.org/abs/2612.31967",
+      "doi": null,
+      "arxiv_id": "2612.31967",
+      "stable_id": "arxiv:2612.31967",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-24",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    },
+    {
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "source_url": "https://arxiv.org/abs/2612.40502",
+      "doi": null,
+      "arxiv_id": "2612.40502",
+      "stable_id": "arxiv:2612.40502",
+      "source": "huggingface",
+      "discovered_from": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-24",
+      "date_source": "arxiv_submitted",
+      "warnings": []
+    }
+  ]
+}

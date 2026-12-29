@@ -1,0 +1,189 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "Angular step.",
+          "summary_ko": "논문은 가중치의 크기가 영이 아닐 때 갱신 행렬의 길이를 현재 가중치 행렬의 길이로 나눈 값을 각도 보폭으로 정의한다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Angular step.",
+              "source": "huggingface_markdown",
+              "excerpt": "We measure the size of an update relative to the weights it modifies by the angular step of each matrix,\n\nr_{i,t}=\\frac{\\|\\Delta\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{W}_{i,t}\\|_{F}},(3)\n\ndefined for nonzero weights. Here \\Delta\\mathbf{W}_{i,t} excludes weight decay, which we treat separately. For a small update nearly orthogonal to the weights, r_{i,t} approximates the angle by which \\mathbf{W}_{i,t} rotates; Appendix[B.3](h",
+              "line_start": 77,
+              "line_end": 84,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "각도라는 이름을 해석하는 조건"
+            }
+          ]
+        },
+        {
+          "section_order": 11,
+          "section_title": "4.1 Implicit step decay in Muon",
+          "summary_ko": "원래 뮤온의 상대적 보폭은 행렬 모양에 따른 계수와 학습률 및 직교화한 방향의 길이를 곱하고 가중치 길이로 나눈 값이다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "4.1 Implicit step decay in Muon",
+              "source": "huggingface_markdown",
+              "excerpt": "Substituting Eq.([2](https://arxiv.org/html/2612.34357#S3.E2 \"In Muon. ‣ 3 Preliminaries ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) into Eq.([3](https://arxiv.org/html/2612.34357#S3.E3 \"In Angular step. ‣ 3 Preliminaries ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) gives Muon’s angular step r_{i,t}=c_{i}\\eta_{t}\\|\\mathbf{Y}_{i,t}\\|_{F}/\\|\\mathbf{W}_{i,t}\\|_{F}.",
+              "line_start": 89,
+              "line_end": 96,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "감소 원인을 식에서 찾기"
+            },
+            {
+              "section_order": 11,
+              "section_title": "4.1 Implicit step decay in Muon",
+              "source": "huggingface_markdown",
+              "excerpt": "ich happens throughout the constant-learning-rate phase (Figure[1](https://arxiv.org/html/2612.34357#S1.F1 \"Figure 1 ‣ 1 Introduction ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")([1(a)](https://arxiv.org/html/2612.34357#S1.F1.sf1 \"In Figure 1 ‣ 1 Introduction ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\"))). Weight growth therefore decays the angular step even when the first term is zero, and once learning-rate decay begins, the two terms compound. We refer to the contribution of the third term as _implicit step decay_.",
+              "line_start": 89,
+              "line_end": 96,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "감소 원인을 식에서 찾기"
+            }
+          ]
+        },
+        {
+          "section_order": 14,
+          "section_title": "4.2 Realizing a target angular step",
+          "summary_ko": "제안 방식은 유한한 횟수의 직교화 연산을 거쳐 실제로 나온 행렬의 길이를 재서 사용한다.",
+          "evidence": [
+            {
+              "section_order": 14,
+              "section_title": "4.2 Realizing a target angular step",
+              "source": "huggingface_markdown",
+              "excerpt": "Figure 2: ASM changes only the update length. It keeps Muon’s orthogonalized direction and sets the update length to \\theta_{t}\\|\\mathbf{W}\\|_{F}. Matrix and time indices are omitted.\n\nLet \\theta_{t}\\geq 0 be the target angular step at step t, shared by all matrices that Muon updates. ASM computes the same momentum input \\mathbf{H}_{i,t} and orthogonalized direction \\mathbf{Y}_{i,t} as Muon, and sets the length of the update to \\theta_{t}\\|\\mathbf{W}_{i,t}\\|_{F}:\n\n\\Delta\\mathbf{W}^{\\mathrm{ASM}}_{i,t}=-\\theta_{t}\\frac{\\|\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{Y}_{i,t}\\|_{F}}\\mathbf{Y}_{i,t}.(6)\n\nCompared with Eq.([2](https://arxiv.org/html/2612.34357#S3.E2 \"In Muon.",
+              "line_start": 109,
+              "line_end": 122,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "근사한 방향에도 길이를 맞추는 법"
+            },
+            {
+              "section_order": 14,
+              "section_title": "4.2 Realizing a target angular step",
+              "source": "huggingface_markdown",
+              "excerpt": "the update but no longer its angular step, so the third term of Eq.([4](https://arxiv.org/html/2612.34357#S4.E4 \"In 4.1 Implicit step decay in Muon ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) is removed by construction, and every matrix follows the same target regardless of its scale. Because Eq.([7](https://arxiv.org/html/2612.34357#S4.E7 \"In 4.2 Realizing a target angular step ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) uses the measured norm of the finite-step Newton–Schulz output, it holds without exact orthogonalization; approximation error affects only the direction ([Shulgin et al., 2026](https://arxiv.org/html/2612.34357#bib.bib31)). If either \\mathbf{W}_{i,t} or \\mathbf{Y}_{i,t} is zero, ASM applies no update.",
+              "line_start": 109,
+              "line_end": 122,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "근사한 방향에도 길이를 맞추는 법"
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "Why not a learning-rate schedule?",
+          "summary_ko": "모든 행렬의 학습률에 공통 계수를 곱하면 상대 보폭 사이의 비율은 이전과 똑같이 남는다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "Why not a learning-rate schedule?",
+              "source": "huggingface_markdown",
+              "excerpt": "A learning-rate multiplier k_{t}>0 shared by all matrices changes every Muon angular step to k_{t}r_{i,t}. It reproduces ASM only if r_{i,t}=\\theta_{t}/k_{t} for every i, that is, only if all matrices already share the same angular step. When weight norms grow at different rates, their angular steps differ, and no single multiplier can bring all of them to the target at once. ASM therefore determines both how update lengths are allocated across matrices and how they evolve over time, which a scalar learning-rate schedul",
+              "line_start": 123,
+              "line_end": 126,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "각 행렬에 돌아가는 몫"
+            }
+          ]
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.3 Specifying the schedule",
+          "summary_ko": "저자들은 원래 훈련에 사용하던 학습률 곡선의 모양에 기준 시점 앞뒤로 다른 거듭제곱을 적용해 목표 비율을 만든다.",
+          "evidence": [
+            {
+              "section_order": 16,
+              "section_title": "4.3 Specifying the schedule",
+              "source": "huggingface_markdown",
+              "excerpt": "{wrapalgorithm}\n\nr2.75in One ASM update for a matrix With the angular step realized exactly, the remaining choice is how \\theta_{t} evolves. We parameterize it as\n\n\\theta_{t}=\\theta_{\\mathrm{peak}}\\,\\frac{q(t)}{q(t_{p})}\\begin{cases}(t/t_{p})^{a},&t<t_{p},\\\\[2.0pt]\n(t/t_{p})^{-b},&t\\geq t_{p},\\end{cases}(8)\n\nwhere q(t) is the learning-rate shape of the training recipe, such as cosine annealing or warmup-stable-decay ([Loshchilov & Hutter, 2017](https://arxiv.org/html/2612.34357#bib.bib25); [Hu et al., 2024](https://arxiv.org/html/2612.34357#bib.bib10)), t_{p} is a transition step, \\theta_{\\mathrm{peak}} i",
+              "line_start": 127,
+              "line_end": 137,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "일정을 만드는 재료"
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "Evaluation.",
+          "summary_ko": "언어 모델은 마지막 시점에서 따로 남겨 둔 토큰의 음의 로그우도를 비교하지만 분류 모델은 검증 정확도를 사용해 설정과 저장 시점을 고른다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "Evaluation.",
+              "source": "huggingface_markdown",
+              "excerpt": "For language models, we report the final validation loss after training, the negative log-likelihood (NLL) on held-out tokens. Vision configurations and checkpoints are selected by validation accuracy, with cross-entropy breaking ties, and test metrics are read out afterward. Tuning budgets vary across methods, a relevant factor in optimizer comparisons ([Schmidt et al., 2021](https://arxiv.org/html/2612.34357#bib.bib30)).",
+              "line_start": 160,
+              "line_end": 163,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "무엇을 기준으로 모델을 고르는가"
+            }
+          ]
+        },
+        {
+          "section_order": 31,
+          "section_title": "Both interventions matter.",
+          "summary_ko": "행렬별 제어만 적용해도 두 가지 시간 곡선에서 모두 검증 손실이 내려갔고 곡선의 모양만 바꾼 실험에서도 배분 방식 양쪽에서 이득이 나타났다.",
+          "evidence": [
+            {
+              "section_order": 31,
+              "section_title": "Both interventions matter.",
+              "source": "huggingface_markdown",
+              "excerpt": "As shown in Table[3](https://arxiv.org/html/2612.34357#S5.T3 \"Table 3 ‣ Both interventions matter. ‣ 5.3 What drives the improvement ‣ 5 Experiments ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\"), per-matrix control lowers validation loss under either temporal shape, and the ASM shape lowers it under either allocation. The two effects are nearly additive: alone, they lower the loss by 0.024 and 0.028, and together by 0.048. Intuitively, the temporal shape decides when updates are large, whereas per-matrix control decides which matrices receive them.",
+              "line_start": 206,
+              "line_end": 219,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "두 변경을 따로 적용한 결과"
+            }
+          ]
+        },
+        {
+          "section_order": 35,
+          "section_title": "The gain offsets a small per-step cost.",
+          "summary_ko": "기존 방향 계산에 더해 행렬마다 가중치와 방향의 길이를 재고 크기를 한 번 조절하는 비용이 든다.",
+          "evidence": [
+            {
+              "section_order": 35,
+              "section_title": "The gain offsets a small per-step cost.",
+              "source": "huggingface_markdown",
+              "excerpt": "Table[5](https://arxiv.org/html/2612.34357#S5.T5 \"Table 5 ‣ Choosing the schedule. ‣ 5.4 Practical considerations ‣ 5 Experiments ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\") reports the end-to-end training cost on the same hardware. ASM adds 2.46% median step time at 127M and 0.88% at 300M, with unchanged peak memory at the reported precision. The angular control adds no state, since its target depends only on the step and the weight norm.",
+              "line_start": 232,
+              "line_end": 237,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "늘어나는 계산과 저장 공간"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

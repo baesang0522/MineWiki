@@ -1,0 +1,515 @@
+{
+  "stable_id": "arxiv:2612.35593",
+  "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+  "problem": "화면이 계속 움직이는 상황에서는 오랫동안 생각한 뒤에 내린 명령이 이미 지나간 장면을 향할 수 있다. 반대로 무조건 빨리 클릭하면 입력란이 선택되지 않았거나 뜻밖의 창이 열린 순간을 놓친 채 다음 행동까지 잘못 이어질 수 있다. 필요한 질문은 어느 순간에 어떤 근거를 써서 검토하는 편이 좋은가이다.",
+  "method": "최근 발화와 화면을 받은 빠른 경로가 조작 지시를 짧게 내보낸다. 명령을 내린 뒤 느린 경로가 실제로 달라진 화면과 실행 기록을 바탕으로 진행을 확인하거나 새 계획을 세운다. 중요한 정보를 현재 문맥에서 찾을 수 없으면 보관해 둔 시간 구간의 원래 기록을 불러와 다음 판단에 넣는다.",
+  "components": [
+    "Post-action deliberation",
+    "Time-indexed interaction recall"
+  ],
+  "datasets": [
+    "OSWorld-Verified",
+    "Skydive-Arena",
+    "OmniInteract"
+  ],
+  "metrics": [
+    "success rate"
+  ],
+  "conclusions": [
+    "엄격한 성공률은 47.2%다.",
+    "실시간 평가의 종합 점수는 453.0이다.",
+    "행동 지연은 2.67 s에서 1.10 s로 줄었다."
+  ],
+  "limitations": [
+    "통제한 실시간 환경에서 비공개 비교 시스템과의 격차는 남아 있다. 음성은 발화를 받아쓴 결과가 중심이며 말 이외의 경보음 같은 소리 사건까지 다루는 확장은 향후 과제다. 모든 프로그램에서 같은 속도와 신뢰성을 보장한다고 해석하기 어렵다."
+  ],
+  "concept_ids": [
+    "post-action-deliberation",
+    "time-indexed-interaction-recall"
+  ],
+  "referenced_dois": [],
+  "referenced_arxiv_ids": [
+    "2402.07456",
+    "2409.08264",
+    "2410.00037",
+    "2411.00774",
+    "2501.12326",
+    "2503.20215",
+    "2504.00906",
+    "2504.01382",
+    "2504.07981",
+    "2504.14603",
+    "2504.19413",
+    "2509.02544",
+    "2509.17765",
+    "2512.13564",
+    "2601.21337",
+    "2602.16855",
+    "2604.00892",
+    "2604.27393",
+    "2605.26485",
+    "2606.09186",
+    "2607.05511",
+    "2607.09773",
+    "2607.11185",
+    "2607.28399",
+    "2608.08469",
+    "2609.02309",
+    "2609.08977",
+    "2609.13814",
+    "2609.19969",
+    "2609.32166",
+    "2609.35427",
+    "2609.37725",
+    "2609.38867",
+    "2610.12611",
+    "2610.22155",
+    "2610.28405",
+    "2610.34959",
+    "2610.37567",
+    "2611.25773",
+    "2612.00870",
+    "2612.11004",
+    "2612.11711",
+    "2612.21689",
+    "2612.26760"
+  ],
+  "evidence_locations": [
+    "Abstract (10-17)",
+    "Compact Rolling Context. (129-132)",
+    "Complex Desktop Task Execution. (246-249)",
+    "Computer Memory and On-Demand Recall. (133-140)",
+    "Conclusion (303-306)",
+    "Continuous Audio-Visual Perception. (92-99)",
+    "Efficiency of Post-Reasoning. (277-294)",
+    "Fast Execution (System 1). (113-116)",
+    "Post-Action Verification and Planning (System 2). (117-120)",
+    "Real-Time Interactive Control. (250-253)",
+    "Streaming Execution and Interruption. (100-103)"
+  ],
+  "published_date": "2026-12-21",
+  "doi": null,
+  "arxiv_id": "2612.35593",
+  "tasks": [
+    "computer use"
+  ],
+  "model_families": [],
+  "workloads": [],
+  "baselines": [
+    "Freefall",
+    "Open-Skydive"
+  ],
+  "analysis_path": "data/papers/arxiv-2612.35593-4a182fafd7/paper-analysis.json",
+  "html_path": "wiki/weeks/2026-W52/papers/arxiv-2612.35593-4a182fafd7.html",
+  "source_analysis_sha256": "81d3f1a1d96ea0744f9887cda782a0d6b89e9ee1a6577c8dd5fe13502de84ec1",
+  "card_schema_version": "paper-card-v2",
+  "research_type": "실시간 컴퓨터 조작 에이전트와 평가 환경",
+  "field_evidence": {
+    "tasks": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      }
+    ],
+    "components": [
+      {
+        "section_order": 12,
+        "section_title": "Fast Execution (System 1).",
+        "source": "huggingface_markdown",
+        "excerpt": "Triggered by incoming speech or screen updates, System 1 disables CoT (z=\\varnothing) and directly streams a short action burst \\mathbf{a}_{t}=(a_{t,1},\\dots,a_{t,K}) conditioned on (H_{t},\\mathcal{I}_{t},u_{t}). Because \\mathbf{a}_{t} consists only of compact action directives over the shared context H_{t}, emitting actions upfront adds negligible overhead relative to CoT generation, achieving sub-second response latency while grounding coordinates in the native visual space of f_{\\theta}.",
+        "line_start": 113,
+        "line_end": 116,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "짧은 행동을 내는 경로"
+      },
+      {
+        "section_order": 13,
+        "section_title": "Post-Action Verification and Planning (System 2).",
+        "source": "huggingface_markdown",
+        "excerpt": "When an action burst ends, screen progress stalls, or a multi-step goal requires checking, System 2 performs CoT reasoning over the updated context H_{t}\\oplus\\mathbf{a}_{t} and post-action screen I_{t}^{+}. Reasoning after execution not only removes CoT latency from first-action response, but also grounds deliberation in real visual feedback rather than pre-action speculation. System 2 produces a concise reasoning trace z_{t} and a structured JSON decision v_{t} that either verifies task progress with a concrete next-step plan or issues a live desktop tool directive: run_bash for local shell inspection or recall_history to retrieve archived history over an interval \\psi_{t}=[t_{a},t_{b}]. Executed System 1 actions and verified System 2 plans or tool outputs append directly to H_{t}, while transient thinking tokens z_{t} are discarded. In continuously changing scenes, System 2 runs asynchronously in the background, updating H_{t} to steer subsequent System 1 actions without blocking real-time interaction.",
+        "line_start": 117,
+        "line_end": 120,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "행동 뒤 화면이 주는 새 근거"
+      },
+      {
+        "section_order": 15,
+        "section_title": "Compact Rolling Context.",
+        "source": "huggingface_markdown",
+        "excerpt": "To keep active inference fast over long sessions, \\mathcal{C}_{W} maintains |H_{t+1}|\\leq W through three deterministic rules. First, it pins the system prompt and active task goal so global intent is never evicted. Second, it filters out passive silent monitoring ticks so idle observation does not displace meaningful interaction history. Third, when active context exceeds budget W, a rule-based compactor strips raw image payloads from older unpinned turns in contiguous blocks while preserving their timestamped speech, action, and state text logs.",
+        "line_start": 129,
+        "line_end": 132,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "작은 문맥에서 남길 것"
+      },
+      {
+        "section_order": 16,
+        "section_title": "Computer Memory and On-Demand Recall.",
+        "source": "huggingface_markdown",
+        "excerpt": "Outside the active window, MiniSkydive continuously persists all raw session events across applications into \\mathcal{M}_{t}=\\{(\\tau_{i},x_{i})\\}_{i=1}^{N_{t}}, archiving utterances, executed commands, verification and shell outputs, and timestamped screenshots on disk. Storing \\mathcal{M}_{t} externally preserves complete session fidelity at zero active token cost. Whenever System 2 needs fine-grained details that have rolled out of H_{t}—either by issuing an explicit recall_history query \\psi_{t}=[t_{a},t_{b}] for earlier spoken constraints and command outputs, or automatically when a rapid screen-motion burst settles—it retrieves archived events and evenly sampled keyframes from \\mathcal{M}_{t} into H_{t+1}.",
+        "line_start": 133,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "원본을 언제 되돌려 놓는가"
+      }
+    ],
+    "datasets": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      }
+    ],
+    "workloads": [],
+    "baselines": [
+      {
+        "section_order": 29,
+        "section_title": "Complex Desktop Task Execution.",
+        "source": "huggingface_markdown",
+        "excerpt": "MiniSkydive achieves the highest overall score of 47.5% and 47.2% strict success rate in 16.8 steps, surpassing Freefall by 28.1%, Open-Skydive by 33.1%, and GUI-Owl-1.5-32B by 8.3% while matching Baseline CUA in 3.8 fewer steps. Examining the baselines reveals distinct failure modes across existing paradigms. Real-time CUAs respond quickly, yet without post-action verification or persistent memory, a single missed click, unfocused input field, or unexpected dialog goes undetected and compounds across steps until the task fails.",
+        "line_start": 246,
+        "line_end": 249,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Complex Desktop Task Execution."
+      },
+      {
+        "section_order": 29,
+        "section_title": "Complex Desktop Task Execution.",
+        "source": "huggingface_markdown",
+        "excerpt": "MiniSkydive achieves the highest overall score of 47.5% and 47.2% strict success rate in 16.8 steps, surpassing Freefall by 28.1%, Open-Skydive by 33.1%, and GUI-Owl-1.5-32B by 8.3% while matching Baseline CUA in 3.8 fewer steps. Examining the baselines reveals distinct failure modes across existing paradigms. Real-time CUAs respond quickly, yet without post-action verification or persistent memory, a single missed click, unfocused input field, or unexpected dialog goes undetected and compounds across steps until the task fails.",
+        "line_start": 246,
+        "line_end": 249,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Complex Desktop Task Execution."
+      }
+    ],
+    "metrics": [
+      {
+        "section_order": 29,
+        "section_title": "Complex Desktop Task Execution.",
+        "source": "huggingface_markdown",
+        "excerpt": "MiniSkydive achieves the highest overall score of 47.5% and 47.2% strict success rate in 16.8 steps, surpassing Freefall by 28.1%, Open-Skydive by 33.1%, and GUI-Owl-1.5-32B by 8.3% while matching Baseline CUA in 3.8 fewer steps. Examining the baselines reveals distinct failure modes across existing paradigms. Real-time CUAs respond quickly, yet without post-action verification or persistent memory, a single missed click, unfocused input field, or unexpected dialog goes undetected and compounds across steps until the task fails.",
+        "line_start": 246,
+        "line_end": 249,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Complex Desktop Task Execution."
+      }
+    ],
+    "model_families": [],
+    "conclusions": [
+      {
+        "section_order": 29,
+        "section_title": "Complex Desktop Task Execution.",
+        "source": "huggingface_markdown",
+        "excerpt": "MiniSkydive achieves the highest overall score of 47.5% and 47.2% strict success rate in 16.8 steps, surpassing Freefall by 28.1%, Open-Skydive by 33.1%, and GUI-Owl-1.5-32B by 8.3% while matching Baseline CUA in 3.8 fewer steps. Examining the baselines reveals distinct failure modes across existing paradigms. Real-time CUAs respond quickly, yet without post-action verification or persistent memory, a single missed click, unfocused input field, or unexpected dialog goes undetected and compounds across steps until the task fails.",
+        "line_start": 246,
+        "line_end": 249,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Complex Desktop Task Execution."
+      },
+      {
+        "section_order": 30,
+        "section_title": "Real-Time Interactive Control.",
+        "source": "huggingface_markdown",
+        "excerpt": "Among open-source methods, MiniSkydive ranks first overall with 453.0 out of 1,000 points, exceeding Baseline CUA by 110.2 points (11.0% of full scale) and Open-Skydive by 226.2 points (22.6% of full scale), leading all five diagnostic categories, and scoring non-zero on every game, as detailed in Appendix[B](https://arxiv.org/html/2612.35593#A2 \"Appendix B Skydive-Arena Spe",
+        "line_start": 250,
+        "line_end": 253,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "점수 차이의 분모"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Real-Time Interactive Control.",
+        "source": "huggingface_markdown",
+        "excerpt": "Although Baseline CUA nearly matches MiniSkydive on static OSWorld-Verified, it trails by 110.2 points under Skydive-Arena’s non-blocking clock because multi-second pre-action reasoning causes actions to land on outdated visual states and misses transient audio-visual windows almost entirely.",
+        "line_start": 250,
+        "line_end": 253,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "점수 차이의 분모"
+      },
+      {
+        "section_order": 34,
+        "section_title": "Efficiency of Post-Reasoning.",
+        "source": "huggingface_markdown",
+        "excerpt": "Post-reasoning cuts action latency from 2.67 s to 1.10 s while reducing average execution steps from 20.6 to 16.8 for three reasons. First, disabling pre-action CoT removes hundreds of thinking tokens from the action path, allowing routine GUI operations to execute immediately. Second, rather than paying reasoning overhead on every click, System 2 runs on dem",
+        "line_start": 277,
+        "line_end": 294,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Efficiency of Post-Reasoning."
+      }
+    ],
+    "limitations": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 37,
+        "section_title": "Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "aining or splitting perception and execution across separate models, MiniSkydive coordinates three designs within one multimodal model: decoupled streaming perception and execution, act-first System 1 execution paired with post-action System 2 verification over a shared context, and a compact rolling context coupled with on-demand raw history recall. Evaluations across OSWorld-Verified, our controlled real-time benchmark Skydive-Arena, and OmniInteract show that MiniSkydive matches or outperforms deliberative System-2 CUAs while surpassing real-time CUA prototypes and full-duplex dialogue models across complex desktop workflows, live interactive control, and low-latency proactive streaming interaction. Future work will extend the causal audio pipeline beyond speech transcription to raw acoustic events and pair full-duplex scheduling with specialized GUI backbones.",
+        "line_start": 303,
+        "line_end": 306,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Conclusion"
+      }
+    ],
+    "problem": [
+      {
+        "section_order": 9,
+        "section_title": "Continuous Audio-Visual Perception.",
+        "source": "huggingface_markdown",
+        "excerpt": "In the background, MiniSkydive continuously processes the incoming audio stream A_{\\leq t} and live screen stream V_{\\leq t} up to time t:\n\nu_{t}=\\Phi_{\\mathrm{aud}}(A_{\\leq t}),\\qquad\\mathcal{I}_{t}=\\Phi_{\\mathrm{vis}}(V_{\\leq t}),\\qquad\\mathrm{wake}(t)=\\mathbb{I}[u_{t}\\neq\\varnothing]\\lor\\mathbb{I}[\\mathcal{I}_{t}\\neq\\varnothing].(1)\n\nHere \\Phi_{\\mathrm{aud}} pairs voice activity detection[[38](https://arxiv.org/html/2612.35593#bib.bib38)] with streaming speech recognition[[37](https://arxiv.org/html/2612.35593#bib.bib37)] to emit live transcripts u_{t}, including partial utterances while the user is still speaking. In parallel, \\Phi_{\\mathrm{vis}} monitors frame-level screen changes and collects a compact burst of recent changed frames \\mathcal{I}_{t} whenever the visual state updates. Rather than waiting for the user to finish speaking, \\mathrm{wake}(t) triggers execution immediately upon incoming speech via _speech barge-in_ (u_{t}\\neq\\varnothing) or visual updates via _frames wake-up_ (\\mathcal{I}_{t}\\neq\\varnothing).",
+        "line_start": 92,
+        "line_end": 99,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "어떤 순간에 실행을 깨우는가"
+      },
+      {
+        "section_order": 29,
+        "section_title": "Complex Desktop Task Execution.",
+        "source": "huggingface_markdown",
+        "excerpt": "MiniSkydive achieves the highest overall score of 47.5% and 47.2% strict success rate in 16.8 steps, surpassing Freefall by 28.1%, Open-Skydive by 33.1%, and GUI-Owl-1.5-32B by 8.3% while matching Baseline CUA in 3.8 fewer steps. Examining the baselines reveals distinct failure modes across existing paradigms. Real-time CUAs respond quickly, yet without post-action verification or persistent memory, a single missed click, unfocused input field, or unexpected dialog goes undetected and compounds across steps until the task fails.",
+        "line_start": 246,
+        "line_end": 249,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Complex Desktop Task Execution."
+      },
+      {
+        "section_order": 30,
+        "section_title": "Real-Time Interactive Control.",
+        "source": "huggingface_markdown",
+        "excerpt": "Among open-source methods, MiniSkydive ranks first overall with 453.0 out of 1,000 points, exceeding Baseline CUA by 110.2 points (11.0% of full scale) and Open-Skydive by 226.2 points (22.6% of full scale), leading all five diagnostic categories, and scoring non-zero on every game, as detailed in Appendix[B](https://arxiv.org/html/2612.35593#A2 \"Appendix B Skydive-Arena Spe",
+        "line_start": 250,
+        "line_end": 253,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "점수 차이의 분모"
+      },
+      {
+        "section_order": 30,
+        "section_title": "Real-Time Interactive Control.",
+        "source": "huggingface_markdown",
+        "excerpt": "Although Baseline CUA nearly matches MiniSkydive on static OSWorld-Verified, it trails by 110.2 points under Skydive-Arena’s non-blocking clock because multi-second pre-action reasoning causes actions to land on outdated visual states and misses transient audio-visual windows almost entirely.",
+        "line_start": 250,
+        "line_end": 253,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "점수 차이의 분모"
+      }
+    ],
+    "method": [
+      {
+        "section_order": 10,
+        "section_title": "Streaming Execution and Interruption.",
+        "source": "huggingface_markdown",
+        "excerpt": "Execution is likewise streamed rather than buffered. Instead of waiting for a full multi-step response to finish decoding, the live desktop runtime streams plain-text command lines and executes each primitive as soon as its line is decoded. The unified action space spans desktop GUI primitives (open_app, click, type, scroll), transparent screen overlays (ellipse, ink, labels, captions) for non-intrusive visual guidance without moving the user’s cursor, and interactive reply commands or silence when no response is needed. In live desktop deployment, reply renders immediately as a floating HUD bubble or live caption to avoid speaker-to-microphone echo, with optional streaming TTS synthesis for spoken output, while standardized benchmarks instantiate the corresponding GUI or dialogue subset under each benchmark’s evaluat",
+        "line_start": 100,
+        "line_end": 103,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "문장 전체와 명령 한 줄"
+      },
+      {
+        "section_order": 12,
+        "section_title": "Fast Execution (System 1).",
+        "source": "huggingface_markdown",
+        "excerpt": "Triggered by incoming speech or screen updates, System 1 disables CoT (z=\\varnothing) and directly streams a short action burst \\mathbf{a}_{t}=(a_{t,1},\\dots,a_{t,K}) conditioned on (H_{t},\\mathcal{I}_{t},u_{t}). Because \\mathbf{a}_{t} consists only of compact action directives over the shared context H_{t}, emitting actions upfront adds negligible overhead relative to CoT generation, achieving sub-second response latency while grounding coordinates in the native visual space of f_{\\theta}.",
+        "line_start": 113,
+        "line_end": 116,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "짧은 행동을 내는 경로"
+      },
+      {
+        "section_order": 13,
+        "section_title": "Post-Action Verification and Planning (System 2).",
+        "source": "huggingface_markdown",
+        "excerpt": "When an action burst ends, screen progress stalls, or a multi-step goal requires checking, System 2 performs CoT reasoning over the updated context H_{t}\\oplus\\mathbf{a}_{t} and post-action screen I_{t}^{+}. Reasoning after execution not only removes CoT latency from first-action response, but also grounds deliberation in real visual feedback rather than pre-action speculation. System 2 produces a concise reasoning trace z_{t} and a structured JSON decision v_{t} that either verifies task progress with a concrete next-step plan or issues a live desktop tool directive: run_bash for local shell inspection or recall_history to retrieve archived history over an interval \\psi_{t}=[t_{a},t_{b}]. Executed System 1 actions and verified System 2 plans or tool outputs append directly to H_{t}, while transient thinking tokens z_{t} are discarded. In continuously changing scenes, System 2 runs asynchronously in the background, updating H_{t} to steer subsequent System 1 actions without blocking real-time interaction.",
+        "line_start": 117,
+        "line_end": 120,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "행동 뒤 화면이 주는 새 근거"
+      },
+      {
+        "section_order": 16,
+        "section_title": "Computer Memory and On-Demand Recall.",
+        "source": "huggingface_markdown",
+        "excerpt": "Outside the active window, MiniSkydive continuously persists all raw session events across applications into \\mathcal{M}_{t}=\\{(\\tau_{i},x_{i})\\}_{i=1}^{N_{t}}, archiving utterances, executed commands, verification and shell outputs, and timestamped screenshots on disk. Storing \\mathcal{M}_{t} externally preserves complete session fidelity at zero active token cost. Whenever System 2 needs fine-grained details that have rolled out of H_{t}—either by issuing an explicit recall_history query \\psi_{t}=[t_{a},t_{b}] for earlier spoken constraints and command outputs, or automatically when a rapid screen-motion burst settles—it retrieves archived events and evenly sampled keyframes from \\mathcal{M}_{t} into H_{t+1}.",
+        "line_start": 133,
+        "line_end": 140,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "원본을 언제 되돌려 놓는가"
+      }
+    ],
+    "research_type": [
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Computer-use agents (CUAs) are moving toward real-time human–AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      },
+      {
+        "section_order": 0,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory detail",
+        "line_start": 10,
+        "line_end": 17,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "실시간 컴퓨터 조작 에이전트와 평가 환경 · Abstract"
+      }
+    ]
+  }
+}

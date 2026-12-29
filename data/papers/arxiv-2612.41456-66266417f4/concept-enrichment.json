@@ -1,0 +1,107 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.41456",
+  "analysis_sha256": "4a51f65424c2cc84d7061c274dbf03080c5c8ad24abd1ebd6426483eab34d089",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "StreamLink",
+      "aliases": [
+        "압축 전 장면 연결"
+      ],
+      "tags": [
+        "streaming",
+        "geometry"
+      ],
+      "content": {
+        "overview_ko": "시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다.",
+        "why_needed_ko": "조각을 먼저 합치면 작은 표식의 이동이 같은 토큰 안에서 묻힐 수 있다.",
+        "core_idea_ko": "시작점과 최근 장면의 세부 정보에 카메라 경로의 요약을 더한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 조각과 카메라 질의로 과거 기록을 읽고 시각 조각을 합쳐 전달한다.",
+        "example_ko": "복도를 걷는 동안 문 손잡이의 이동을 직전 영상과 대조한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "출발점과 겹치는 영역이 사라진 긴 구간의 정확성은 별도로 평가해야 한다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "In the formulation above, all cross-frame modeling happens inside the LLM. However, the vision encoder encodes each frame independently, and its 2{\\times}2 merger compresses the patches so that every visual token already covers a 32{\\times}32-pixel region when it reaches the LLM. Cross-frame correspondence in the LLM is thus limited to this coarse resolution. StreamLink addresses this by linking each incoming frame to past frames inside the vision encoder, at its 16{\\times}16-pixel patch resolution and before the merger.\n\nSpecifically, StreamLink consists of L_{g}{=}4 transformer blocks inserted between the last block of the vision encoder and the merger, initialized by copying its last four blocks.",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        },
+        {
+          "section_order": 10,
+          "section_title": "3.3 StreamLink",
+          "source": "huggingface_markdown",
+          "excerpt": "where W{=}8, so attention is bidirectional within a frame and causal across frames. The window provides fine-grained correspondence with recent views, the anchor keeps every frame aligned with the first frame, which defines the coordinate system, and the camera memory summarizes the trajectory so far. This key set follows the attention-sink design of streaming transformers[[73](https://arxiv.org/html/2612.4",
+          "line_start": 73,
+          "line_end": 89,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "무엇을 오래 남겨 두는가"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "입력 해상도를 줄이기 전에 어떤 과거 관측을 읽어야 카메라의 움직임을 따라갈 수 있는지 설명한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Streaming dialogue state tokens",
+      "aliases": [
+        "실시간 대화 상태 토큰"
+      ],
+      "tags": [
+        "streaming",
+        "multimodal"
+      ],
+      "content": {
+        "overview_ko": "영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다.",
+        "why_needed_ko": "응답이 없는 이유를 구분해야 늦게 등장하는 단서를 기다릴 수 있다.",
+        "core_idea_ko": "질문 없음과 증거 대기와 답변 시작에 서로 다른 토큰을 둔다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "새 관측을 추가한 뒤 상태를 해독하고 응답 상태에서만 문장을 생성한다.",
+        "example_ko": "닫힌 문 너머의 색을 물으면 문이 열릴 때까지 기다린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "적절한 응답 시점이 곧 답변 내용의 정확성을 보장하지 않는다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.4 Streaming Dialogue",
+          "source": "huggingface_markdown",
+          "excerpt": "Following streaming video MLLMs[[72](https://arxiv.org/html/2612.41456#bib.bib72), [19](https://arxiv.org/html/2612.41456#bib.bib19), [82](https://arxiv.org/html/2612.41456#bib.bib82), [85](https://arxiv.org/html/2612.41456#bib.bib85)], we organize the stream as a multi-turn dialogue. Each user turn carries a newly arrived frame and its <camera> query, plus a question if one is asked at that moment. Each assistant turn starts with one of three state tokens, <silence> when no question is pending, <standby> when a question is pending but the evidence has not been observed yet, and <response> when the model can answer, in which case the answer follows. At inference, Uspace appends new frames, decodes the state, and generates an answer only after <response>, so the model decides by itself when it has seen enough.",
+          "line_start": 90,
+          "line_end": 93,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "침묵에도 서로 다른 이유가 있다"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "질문이 남아 있는지와 지금 대답해도 되는지를 나누어 제어하는 과정을 설명한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

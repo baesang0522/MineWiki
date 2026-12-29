@@ -1,0 +1,213 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 7,
+          "section_title": "2.1 Preparing the Cache: RoPE Mean Removal and Whitening",
+          "summary_ko": "층과 머리마다 값의 크기가 다른 상태로 공통 표현을 만들면 일부 큰 값이 사용 가능한 공간을 지배할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 7,
+              "section_title": "2.1 Preparing the Cache: RoPE Mean Removal and Whitening",
+              "source": "huggingface_markdown",
+              "excerpt": "Keys and values from different layers sit on very different scales, and keys often carry a large constant bias rotated by position. Before compressing, we strip out this predictable part and put every layer in a common metric so no single layer or head dominates the shared code:\n\n1.   1.\nSubtract the rotated key mean. A constant pre-RoPE vector \\mu_{\\ell,h} appears after RoPE as a large position-dependent vector R_{p_{t}}\\mu_{\\ell,h}. We estimate \\mu_{\\ell,h}=\\frac{1}{N}\\sum_{t}R_{p_{t}}^{\\top}k_{t,\\ell,h} on calibration text spanning [0,S_{\\mathrm{pos}}) and subtract R_{p_{t}}\\mu_{\\ell,h} before coding, so no bits are spent on a known function of position.",
+              "line_start": 65,
+              "line_end": 82,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "여러 층을 합치기 전에 제거할 성분"
+            },
+            {
+              "section_order": 7,
+              "section_title": "2.1 Preparing the Cache: RoPE Mean Removal and Whitening",
+              "source": "huggingface_markdown",
+              "excerpt": "Weight directions by how attention uses them. Not all coordinates of a key or value matter equally. A key error \\delta k incurs expected squared logit error \\delta k^{\\top}A_{K,\\ell,h}\\delta k, where A_{K,\\ell,h}=\\sum_{g=1}^{G}\\mathbb{E}[q_{\\ell,h,g}q_{\\ell,h,g}^{\\top}] is the empirical query second moment across the G query heads sharing KV head h.",
+              "line_start": 65,
+              "line_end": 82,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "여러 층을 합치기 전에 제거할 성분"
+            }
+          ]
+        },
+        {
+          "section_order": 8,
+          "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+          "summary_ko": "토큰의 공통 코드는 앞쪽의 전체 공유 영역과 층에 따라 시작점이 움직이는 구역으로 구성된다.",
+          "evidence": [
+            {
+              "section_order": 8,
+              "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+              "source": "huggingface_markdown",
+              "excerpt": "To decode _faster_ than bf16, each layer must read fewer bytes per token from HBM than bf16 does. With a dense r{=}4{,}096 int4 code (2{,}048 B/token), scanning the code twice per layer (once for scores, once for values) reads 4{,}096 B/token/layer—identical to bf16’s 2H_{\\mathrm{kv}}d\\times 2=4{,}096 B/token/layer on Qwen3, leaving no bandwidth advantage.\n\nInstead, every token still occupies 2 KB (r{=}4{,}096), but each layer \\ell reads and writes only r_{\\mathrm{layer}}=g+b<r coordinates: g shared _global_ coordinates at the front of the vector, plus a local _sector_ of b coordinates that wraps around the remaining r-g coordinates like a ring buffer:\n\nI_{\\ell}=\\{0,\\dots,g{-}",
+              "line_start": 83,
+              "line_end": 100,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "고리로 이어진 부분 읽기"
+            },
+            {
+              "section_order": 8,
+              "section_title": "2.2 Reading Less per Layer: Global + Cyclic Sector Sharding",
+              "source": "huggingface_markdown",
+              "excerpt": "Both g and b are multiples of 64 (32 bytes) so GPU memory loads stay coalesced. The global coordinates carry features needed across the whole network (such as token identity), while adjacent layers share most of their local sector.\n\nWhy wrap the local sector into a ring rather than sliding an open band from g to r-b? An open band leaves boundary layers (\\ell\\approx 0 and \\ell\\approx L{-}1) with low-degree private coordinates while crowding the middle retrieval layers (degree 13\\text{--}14 vs. 1\\text{--}3 at b{=}1{,}280 on a 28-layer model).",
+              "line_start": 83,
+              "line_end": 100,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "고리로 이어진 부분 읽기"
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "2.3 Attending Directly to Codes: Folded Projections and Kernel",
+          "summary_ko": "코드에서 키로 가는 변환이 선형이므로 모든 키에 적용할 변환을 현재의 질의 쪽으로 넘겨 계산할 수 있다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "2.3 Attending Directly to Codes: Folded Projections and Kernel",
+              "source": "huggingface_markdown",
+              "excerpt": "Because decoding from the 2 KB code is linear, we never unpack keys or values at inference time. The core identity is elementary: if \\hat{k}_{t}\\approx z_{t}D_{K} and \\hat{v}_{t}\\approx z_{t}D_{V}, then\n\nq^{\\top}\\hat{k}_{t}=(q^{\\top}D_{K}^{\\top})\\,z_{t}^{\\top}\\qquad\\text{and}\\qquad\\sum_{t}p_{t}\\hat{v}_{t}=\\Big(\\sum_{t}p_{t}z_{t}\\Big)D_{V}.\n\nWe project the single query q into code space _once_ before scanning z_{t} (Pass 1), average the codes under the softmax weights (Pass 2), and project the single averaged code back to value space at the end.\n\nIn practice, we also fold the whitening inverses L_{\\ell}^{-1} and scales w_{\\ell} offline into per-KV-head decoder matrices so they never appear at runtime:\n\n\\displaystyle W_{K,\\ell,h}\\displaystyle=\\frac{\\log_{2}e}{\\sqrt{d}\\,w_{K,\\ell}}\\",
+              "line_start": 105,
+              "line_end": 126,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "한 번 옮긴 질의로 과거를 검색하기"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "2.4 Training for Free-Running Generation: KL Healing",
+          "summary_ko": "저자들은 보정 문장의 복원 오차가 작아도 모델이 스스로 답을 이어 쓰는 복사 시험에서 첫 실수가 뒤에 이어질 단어들을 흔드는 현상을 관찰했다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "2.4 Training for Free-Running Generation: KL Healing",
+              "source": "huggingface_markdown",
+              "excerpt": "Minimizing reconstruction MSE on calibration text gives good perplexity and teacher-forced retrieval ([Section 3.4](https://arxiv.org/html/2612.40502#S3.SS4 \"3.4 Free-Running Generation and Capacity Baselines on Qwen3-0.6B ‣ 3 Experiments ‣ The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache\")), yet breaks down during free-running generation: on Qwen3-0.6B at 32k context, a frozen MSE decoder copies only 18\\% of planted 48-token spans cleanly (median 14 tokens before its first slip). Once the model generates freely, a single wrong token derails the rest of the copy.\n\nTo fix this, we keep all LLM weights frozen and train only (E,D) so that the model reading the 2 KB codes matches the next-token distribution of the exact cache:\n\n\\mathcal{L}(E,D)\\;=\\;\\frac{1}{T-W}\\sum_{t=W}^{T-1}D_{\\mathrm{KL}}\\!\\Big(p_{\\mathrm{full}}(\\cdot\\mid x_{\\leq t})\\;\\big\\|\\;p_{\\mathrm{code}}(\\cdot\\mid x_{\\leq t};E,D)\\Big).(7)\n\nGradients pass through rounding via straight-through estimation [[Bengio et al., 2013](https:",
+              "line_start": 142,
+              "line_end": 160,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "모델이 쓴 단어가 다음 입력이 될 때"
+            }
+          ]
+        },
+        {
+          "section_order": 17,
+          "section_title": "Runtime and fair speed baseline.",
+          "summary_ko": "속도 비교에는 가림 행렬을 따로 전달하지 않아 빠른 해독 연산으로 연결되는 정적 캐시를 사용했다.",
+          "evidence": [
+            {
+              "section_order": 17,
+              "section_title": "Runtime and fair speed baseline.",
+              "source": "huggingface_markdown",
+              "excerpt": "All Qwen3-4B and Llama-3.1-8B evaluations run through our drop-in Hugging Face cache (KVBitsCache) with standard model.generate() and no model patching. Timing runs on one 24 GB NVIDIA L4 (300 GB/s HBM) with CUDA graphs and L2 cache flushes between iterations. For a fair bf16 speed baseline, we use a mask-free static cache that dispatches PyTorch FlashDecoding (Hugging Face’s default StaticCache passes a dense mask that slows bf16 by 4\\times to 215 ms).",
+              "line_start": 184,
+              "line_end": 187,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "느린 기준 구현에서 생기는 착시 피하기"
+            }
+          ]
+        },
+        {
+          "section_order": 19,
+          "section_title": "Official LongBench.",
+          "summary_ko": "장문 평가에는 질문 응답과 검색 및 요약과 코드 완성 문제가 함께 들어 있다.",
+          "evidence": [
+            {
+              "section_order": 19,
+              "section_title": "Official LongBench.",
+              "source": "huggingface_markdown",
+              "excerpt": "We evaluate Qwen3-4B (non-thinking mode, middle truncation at 31{,}500 tokens) on 8 official LongBench tasks [[Bai et al., 2024](https://arxiv.org/html/2612.40502#bib.bib1)] covering QA, retrieval, summarization, and code completion (50 prompts/task = 400 prompts/arm). As shown in [Table 1](https://arxiv.org/html/2612.40502#S3.T1 \"In Official LongBench. ‣ 3.2 Long-Context Accuracy on Qwen3-4B (72× Compression) ‣ 3 Experiments ‣ The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache\"), our 2 KB token scores 56.92 vs. 57.31 (99.32% of exact bf16), achieving 100\\% on passage retrieval and staying within 1.4 points of or beating bf16 on 7 of 8 tasks.",
+              "line_start": 190,
+              "line_end": 197,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "기준 점수를 얼마나 보존했는가"
+            }
+          ]
+        },
+        {
+          "section_order": 22,
+          "section_title": "End-to-end 32k latency and batched serving.",
+          "summary_ko": "기존 방식에서는 긴 문맥을 함께 올리다가 일정한 수에서 메모리가 부족해져 더 많은 요청을 묶을 수 없었다.",
+          "evidence": [
+            {
+              "section_order": 22,
+              "section_title": "End-to-end 32k latency and batched serving.",
+              "source": "huggingface_markdown",
+              "excerpt": "Even for a single 32k sequence, KVBits decodes faster than bf16 FlashDecoding while using 4.2 GB less VRAM. Prefill time is identical (12.21 vs. 12.23 s), while peak prefill VRAM drops from 15.40 to 11.76 GB. The larger payoff appears as batch size grows ([Table 3](https://arxiv.org/html/2612.40502#S3.T3 \"In Why attending direct",
+              "line_start": 206,
+              "line_end": 209,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "동시 요청이 늘 때 생기는 이득"
+            },
+            {
+              "section_order": 22,
+              "section_title": "End-to-end 32k latency and batched serving.",
+              "source": "huggingface_markdown",
+              "excerpt": "Exact bf16 runs out of memory at B{=}4 (33.1 tok/s max), whereas KVBits serves B{=}64 concurrent 32k sequences (2.05\\text{M} cached tokens) in 19.02 GB at 66.6 tok/s—2.01\\times higher peak throughput and 21\\times larger batch size on the same GPU.",
+              "line_start": 206,
+              "line_end": 209,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "동시 요청이 늘 때 생기는 이득"
+            }
+          ]
+        },
+        {
+          "section_order": 23,
+          "section_title": "Why attending directly in code space matters.",
+          "summary_ko": "저자들은 토큰당 보관하는 공간을 맞추고 층마다 원래 키와 값을 복원해 빠른 주의 연산에 넘기는 대조 구성을 만들었다.",
+          "evidence": [
+            {
+              "section_order": 23,
+              "section_title": "Why attending directly in code space matters.",
+              "source": "huggingface_markdown",
+              "excerpt": "Cross-layer compression alone does not guarantee speed. In [Figure 2](https://arxiv.org/html/2612.40502#S3.F2 \"In Why attending directly in code space matters. ‣ 3.3 Decode Speed, Batched Serving Throughput, and Zero-Materialization Gain ‣ 3 Experiments ‣ The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache\")(b), we compare 36-layer 32k attention against a cuBLAS materialize-then-attend baseline (PiedPiperKV style [[Ruban et al., 2026](https://arxiv.org/html/2612.40502#bib.bib14)]) at the _exact same_ 2 KB/token cache: a shared bf16 latent (1{,}024 dims) unpacked to K_{\\ell},V_{\\ell} per layer before FlashDecoding. Reconstructing K/V takes 115.9 ms at B{=}1 and 2{,}102.7 ms at B{=}16. Attending directly to the 2 KB codes takes 13.21 ms at B{=}1 (8.77\\times faster) and 232.61 ms at B{=}16 (9.04\\times faster).",
+              "line_start": 210,
+              "line_end": 217,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 용량에서 다른 읽기 비용"
+            },
+            {
+              "section_order": 23,
+              "section_title": "Why attending directly in code space matters.",
+              "source": "huggingface_markdown",
+              "excerpt": "Figure 2: Systems performance on Qwen3-4B at S{=}32{,}000 on a single 24 GB NVIDIA L4. (a) Real-model CUDA-graphed serving throughput (including amortized encoding): KVBits beats FlashDecoding bf16 at B{=}1\\text{--}3 and scales to B{=}64 (2.05\\text{M} cached tokens) at 2.01\\times bf16’s peak throughput. (b) Attention latency at matched 2{,}048 B/token (72\\times) cache size: attending directly in code space is 7.9–9.0\\times faster than reconstructing K/V per layer.",
+              "line_start": 210,
+              "line_end": 217,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 용량에서 다른 읽기 비용"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

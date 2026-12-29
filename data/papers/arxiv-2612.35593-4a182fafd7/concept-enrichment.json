@@ -1,0 +1,119 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.35593",
+  "analysis_sha256": "81d3f1a1d96ea0744f9887cda782a0d6b89e9ee1a6577c8dd5fe13502de84ec1",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Post-action deliberation",
+      "aliases": [
+        "행동 후 숙고"
+      ],
+      "tags": [
+        "computer-use",
+        "verification"
+      ],
+      "content": {
+        "overview_ko": "컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다.",
+        "why_needed_ko": "모든 판단을 앞에서 마치면 화면이 달라질 수 있다.",
+        "core_idea_ko": "가벼운 실행과 사후 확인을 같은 기록으로 연결한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "짧은 행동을 실행하고 새 화면에서 달성 여부를 검토한다.",
+        "example_ko": "입력란을 누른 뒤 커서가 옮겨 갔는지 살핀다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "되돌릴 수 없는 작업에서는 사전 확인이 필요할 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "Fast Execution (System 1).",
+          "source": "huggingface_markdown",
+          "excerpt": "Triggered by incoming speech or screen updates, System 1 disables CoT (z=\\varnothing) and directly streams a short action burst \\mathbf{a}_{t}=(a_{t,1},\\dots,a_{t,K}) conditioned on (H_{t},\\mathcal{I}_{t},u_{t}). Because \\mathbf{a}_{t} consists only of compact action directives over the shared context H_{t}, emitting actions upfront adds negligible overhead relative to CoT generation, achieving sub-second response latency while grounding coordinates in the native visual space of f_{\\theta}.",
+          "line_start": 113,
+          "line_end": 116,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "짧은 행동을 내는 경로"
+        },
+        {
+          "section_order": 13,
+          "section_title": "Post-Action Verification and Planning (System 2).",
+          "source": "huggingface_markdown",
+          "excerpt": "When an action burst ends, screen progress stalls, or a multi-step goal requires checking, System 2 performs CoT reasoning over the updated context H_{t}\\oplus\\mathbf{a}_{t} and post-action screen I_{t}^{+}. Reasoning after execution not only removes CoT latency from first-action response, but also grounds deliberation in real visual feedback rather than pre-action speculation. System 2 produces a concise reasoning trace z_{t} and a structured JSON decision v_{t} that either verifies task progress with a concrete next-step plan or issues a live desktop tool directive: run_bash for local shell inspection or recall_history to retrieve archived history over an interval \\psi_{t}=[t_{a},t_{b}]. Executed System 1 actions and verified System 2 plans or tool outputs append directly to H_{t}, while transient thinking tokens z_{t} are discarded. In continuously changing scenes, System 2 runs asynchronously in the background, updating H_{t} to steer subsequent System 1 actions without blocking real-time interaction.",
+          "line_start": 117,
+          "line_end": 120,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "행동 뒤 화면이 주는 새 근거"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "명령을 보냈다는 사실과 원하는 결과가 나타났다는 사실을 구별해 검토하는 시점을 정한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Time-indexed interaction recall",
+      "aliases": [
+        "시간 구간별 상호작용 회상"
+      ],
+      "tags": [
+        "agent",
+        "memory"
+      ],
+      "content": {
+        "overview_ko": "에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다.",
+        "why_needed_ko": "오래된 이미지가 현재 목표를 밀어낼 수 있다.",
+        "core_idea_ko": "지금 읽는 범위와 원본 보존 범위를 분리한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "발화와 행동과 화면에 시각을 기록하고 구간으로 조회한다.",
+        "example_ko": "이전에 잠깐 나타났던 경고창을 다시 본다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "대표 화면만 읽을 때 순간적인 변화를 놓칠 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 15,
+          "section_title": "Compact Rolling Context.",
+          "source": "huggingface_markdown",
+          "excerpt": "To keep active inference fast over long sessions, \\mathcal{C}_{W} maintains |H_{t+1}|\\leq W through three deterministic rules. First, it pins the system prompt and active task goal so global intent is never evicted. Second, it filters out passive silent monitoring ticks so idle observation does not displace meaningful interaction history. Third, when active context exceeds budget W, a rule-based compactor strips raw image payloads from older unpinned turns in contiguous blocks while preserving their timestamped speech, action, and state text logs.",
+          "line_start": 129,
+          "line_end": 132,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "작은 문맥에서 남길 것"
+        },
+        {
+          "section_order": 16,
+          "section_title": "Computer Memory and On-Demand Recall.",
+          "source": "huggingface_markdown",
+          "excerpt": "Outside the active window, MiniSkydive continuously persists all raw session events across applications into \\mathcal{M}_{t}=\\{(\\tau_{i},x_{i})\\}_{i=1}^{N_{t}}, archiving utterances, executed commands, verification and shell outputs, and timestamped screenshots on disk. Storing \\mathcal{M}_{t} externally preserves complete session fidelity at zero active token cost. Whenever System 2 needs fine-grained details that have rolled out of H_{t}—either by issuing an explicit recall_history query \\psi_{t}=[t_{a},t_{b}] for earlier spoken constraints and command outputs, or automatically when a rapid screen-motion burst settles—it retrieves archived events and evenly sampled keyframes from \\mathcal{M}_{t} into H_{t+1}.",
+          "line_start": 133,
+          "line_end": 140,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "원본을 언제 되돌려 놓는가"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "활성 문맥이 짧아도 예전 명령과 화면의 세부를 확인할 수 있는 과정을 설명한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

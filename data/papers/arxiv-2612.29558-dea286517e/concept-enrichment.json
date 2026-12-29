@@ -1,0 +1,143 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.29558",
+  "analysis_sha256": "9b8447c1788c118053d6b88fa43e4ca05de7ea30a85124c675e71bcd25278066",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Cross-pose identity factorization",
+      "aliases": [
+        "자세 간 공통 형태 분리"
+      ],
+      "tags": [
+        "3d",
+        "pose"
+      ],
+      "content": {
+        "overview_ko": "물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다.",
+        "why_needed_ko": "매번 형태를 새로 생성하면 시간이 지나면서 세부가 달라질 수 있다.",
+        "core_idea_ko": "한 자세에서 뽑은 공통 정보로 다른 자세의 형태도 복원하게 한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "같은 자산에서 두 자세를 골라 분리와 재결합을 학습한다.",
+        "example_ko": "날개를 접었을 때 얻은 물체 정보에 펼친 자세의 지점을 결합한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "형태 자체가 바뀌는 물체에서는 공통성 가정이 깨질 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "We seek a factorization of 3D shapes (represented by their VecSet latents) into a pose-invariant identity and a pose in the form of deformation nodes. To do so, we learn a pair of decoupler and coupler using a self-supervised cross-pose consistency training, which relies on the assumption that two posed shapes sampled from an animation should share the same identity. We next describe the details and[Figure 3](https://arxiv.org/html/2612.29558#S3.F3 \"In 3.2 Factorizing",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "we represent the pose of an asset with a small set of K deformation nodes \\mathbf{A}, each associated to a position and a rotation:\n\n\\mathbf{A}=\\left\\{\\mathbf{a}_{k}=\\begin{bmatrix}\\mathbf{p}_{k}\\\\\n\\mathbf{r}_{k}\\end{bmatrix}\\right\\}_{k=1}^{K}\\in\\mathbb{R}^{K\\times 9},(1)\n\nwhere \\mathbf{p}_{k}\\in\\mathbb{R}^{3} is the node position and \\mathbf{r}_{k}\\in\\mathbb{R}^{6} the 6D representation[[64](https://arxiv.org/html/2612.29558#bib.bib6)] of its rotation \\mathbf{R}_{k}\\in SO(3), which is continuous and thus well suited to regression. We denote by \\mathbf{A}_{t} the nodes at frame t, with rotations relative to the reference pose.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "The decoupler factorizes the VecSet latent \\mathbf{Z} of an asset into an identity \\mathbf{Id}, given its surface deformation nodes \\mathbf{A} modeling its pose. (Right) The coupler inverts it: from the identity \\mathbf{Id} and the nodes \\mathbf{A}^{\\prime} moved to a new pose (curves), it reconstructs the latent \\mathbf{Z}^{\\prime} of the asset in that pose.\n\nCross-pose consistency training. We learn the decoupler/coupler jointly in a self-supervised fashion by making sure that the identity is consistent across different poses.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        },
+        {
+          "section_order": 5,
+          "section_title": "3.2 Factorizing 3D Shape into Identity and Pose",
+          "source": "huggingface_markdown",
+          "excerpt": "VAE is frozen and all objectives are defined in latent space, the decoupler/ coupler pair is not tied to a specific VecSet latent. To demonstrate this advantage, we train one pair for TripoSG[[15](https://arxiv.org/html/2612.29558#bib.bib12)] (outputting meshes) and one for TripoSplat[[52](https://arxiv.org/html/2612.29558#bib.bib13)] (outputting 3D Gaussians), with the same architecture and objectives. We respectively write them \\mathcal{D}_{\\textrm{mesh}},\\mathcal{C}_{\\textrm{mesh}} and \\mathcal{D}_{\\textrm{GS}},\\mathcal{C}_{\\textrm{GS}} and drop the subscript when the formulation is generic. Both pairs share the same deformation nodes, and their identities only differ in their number of tokens L, so a single motion generator can handle both.",
+          "line_start": 65,
+          "line_end": 101,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자세를 서로 바꾸는 학습 신호"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "같은 물체의 서로 다른 자세에서 무엇을 고정할지 정답 표지 없이 익히는 방법을 설명한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Geodesic skinning",
+      "aliases": [
+        "측지 거리 기반 스키닝"
+      ],
+      "tags": [
+        "geometry",
+        "3d"
+      ],
+      "content": {
+        "overview_ko": "표면을 따라 잰 거리로 변형 지점의 영향을 정한다.",
+        "why_needed_ko": "공간상 스친 부위가 함께 끌리는 현상을 줄여야 한다.",
+        "core_idea_ko": "표면에서 가까운 지점이 큰 영향을 주도록 한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "가까운 지점을 찾고 거리 가중치의 합을 맞춰 꼭짓점에 변형을 적용한다.",
+        "example_ko": "오른손을 움직일 때 맞닿은 왼손에 영향이 번지는 것을 줄인다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "처음 표면의 연결이 잘못되면 거리도 달라진다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.4 Pose Sequence to Animated Asset",
+          "source": "huggingface_markdown",
+          "excerpt": "The predicted sequence can be turned into an animated asset in two ways: coupling each pose with the fixed identity and decoding it with the VAE, or deforming the reference asset directly with the predicted nodes. For meshes, we deform the reference mesh, since decoding every frame would produce a different topology at each frame, which breaks textures and most downstream uses. The output is thus a direct animation of the reference mesh. For 3D Gaussians, we decode every frame, as described at the end of this section.\n\nGeodesic skinning. Let \\mathcal{M}^{*}=(\\mathbf{V},\\mathbf{F}) be the reference mesh.",
+          "line_start": 120,
+          "line_end": 141,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 동작에서 갈라지는 출력 형식"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.4 Pose Sequence to Animated Asset",
+          "source": "huggingface_markdown",
+          "excerpt": "Each vertex v is influenced by its S geodesically nearest nodes \\mathcal{N}_{S}(v), with Gaussian weights of the geodesic distance d_{\\textrm{geo}}(v,k) on the mesh,\n\nw_{vk}\\propto\\exp\\!\\left(-\\frac{d_{\\textrm{geo}}(v,k)^{2}}{2\\,\\sigma_{v}^{2}}\\right),\\quad k\\in\\mathcal{N}_{S}(v),(7)\n\nnormalized to sum to one, and w_{vk}=0 otherwise, where the bandwidth \\sigma_{v} adapts to the local node density. Geodesic distances prevent parts that are close in space but far apart on the surface from moving together.\n\nMesh deformation. Each predicted node gives a rigid transform from the reference to frame t.",
+          "line_start": 120,
+          "line_end": 141,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 동작에서 갈라지는 출력 형식"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "물체를 이루는 연결을 보존하며 일부 지점의 운동을 나머지 표면에 전달하는 방식을 보여 준다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

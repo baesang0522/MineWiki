@@ -1,0 +1,237 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "summary_ko": "저자들은 사람이 상태를 바꾸는 조언 단계부터 조직이 스스로 절차를 고치는 단계까지를 자율성의 범위로 정리한다.",
+          "evidence": [
+            {
+              "section_order": 11,
+              "section_title": "3.2 Two-Axis Maturity Framework",
+              "source": "huggingface_markdown",
+              "excerpt": "Progress toward Organizational AGI cannot be captured by a single scalar leaderboard score because broadening what an agent collective attempts is independent of verifying how dependably it operates over time [[103](https://arxiv.org/html/2612.31967#bib.bib155), [199](https://arxiv.org/html/2612.31967#bib.bib5)]. Adding agents or expanding tool access can widen task coverage while simultaneously degrading state consistency. We therefore project every system configuration onto an orthogonal two-dimensional coordinate plane (A_{i},R_{j})\\in\\{A_{0},\\dots,A_{4}\\}\\times\\{R_{0},\\dots,R_{4}\\}.",
+              "line_start": 131,
+              "line_end": 148,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자율성과 운영 신뢰도를 나누는 축"
+            },
+            {
+              "section_order": 11,
+              "section_title": "3.2 Two-Axis Maturity Framework",
+              "source": "huggingface_markdown",
+              "excerpt": "Along the horizontal organizational autonomy axis, A_{0} denotes advisory assistance where humans execute all state-changing actions, A_{1} denotes single-task execution under predefined stopping predicates, A_{2} denotes multi-agent team coordination across a shared workflow, A_{3} denotes cross-workflow institutional coordination maintaining persistent shared state \\Sigma_{t} and explicit role handoffs, and A_{4} denotes structural self-evolution in which the institution revises \\mathcal{R}_{t}, \\mathcal{G}_{t}, or \\Pi_{t} from operational experience and retains validated improvements for future workloads. Along the vertical operational assurance axis, R_{0} denotes illustrative prototype traces, R_{1} denotes repeatable benchmark evaluation under versioned environments and grading criteria, R_{2} denotes realistic sandbox pilots incorporating permission boundaries and fault injection, R_{3} denotes monitored live deployment with full incident and human-intervention telemetry, and R_{4} denotes longitudinal resilience across domain shifts, software updates, adversarial perturbations, and roster turnov",
+              "line_start": 131,
+              "line_end": 148,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "자율성과 운영 신뢰도를 나누는 축"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "3.3 Self-Evolution Optimization Objective",
+          "summary_ko": "이 논문에서 조직의 자기 개선은 구성원이 지금 맡은 일에 적응한 뒤 그 경험이 공유 구조에 반영돼 다음 주기에도 남는 경우를 가리킨다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "3.3 Self-Evolution Optimization Objective",
+              "source": "huggingface_markdown",
+              "excerpt": "Whereas an autonomous institution at level A_{3} executes interdependent workflows inside a fixed design (\\mathcal{R}_{0},\\mathcal{G}_{0},\\Pi_{0}), a self-evolving institution at level A_{4} adapts its own organizational structure across task cycles. Not every internal update constitutes institutional evolution. Refining one agent’s private prompt or trajectory cache [[155](https://arxiv.org/html/2612.31967#bib.bib151), [184](https://arxiv.org/html/2612.31967#bib.bib152)] remains local unless externalized to peers, and rewiring an interaction graph for a single query [[149](https://arxiv.org/html/2612.31967#bib.bib180)] remains transient unless retained in \\mathcal{O}_{t+1}. Genuine institutional self-evolution modifies shared structural components \\mathcal{S}_{t}=(\\mathcal{R}_{t},\\mathcal{G}_{t},\\Pi_{t}) through a bilevel loop coupling inner-loop task execution with outer-loop structural revision.",
+              "line_start": 149,
+              "line_end": 164,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "한 번의 적응이 조직에 남는 조건"
+            }
+          ]
+        },
+        {
+          "section_order": 27,
+          "section_title": "4.3.3 Structured Task Handoffs",
+          "summary_ko": "저자들은 담당자 사이에 업무를 넘길 때 요청을 다시 알아볼 식별자와 예상한 상태의 판 번호 및 전후 조건을 함께 전달하자고 제안한다.",
+          "evidence": [
+            {
+              "section_order": 27,
+              "section_title": "4.3.3 Structured Task Handoffs",
+              "source": "huggingface_markdown",
+              "excerpt": "Inter-agent communication transfers task payloads, version locks, and verification certificates across roles. Adaptive modality studies in OPTiMACS show that optimal message formats vary across natural language, JSON schemas, executable code, and mathematical tables depending on task structure",
+              "line_start": 221,
+              "line_end": 224,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "인계 문서가 보장해야 할 것"
+            },
+            {
+              "section_order": 27,
+              "section_title": "4.3.3 Structured Task Handoffs",
+              "source": "huggingface_markdown",
+              "excerpt": "ttps://arxiv.org/html/2612.31967#bib.bib148)], transitive trust-chain exploits [[52](https://arxiv.org/html/2612.31967#bib.bib138)], and internal channel privacy leaks in AgentLeak [[31](https://arxiv.org/html/2612.31967#bib.bib149)]. Every institutional handoff therefore encapsulates a typed packet \\mathcal{H}_{ij}=\\langle\\mathrm{id},v_{t},\\phi_{\\mathrm{pre}},\\phi_{\\mathrm{post}}\\rangle carrying an idempotency identifier, expected state version v_{t}, precondition check \\phi_{\\mathrm{pre}}, and postcondition certificate \\phi_{\\mathrm{post}}.",
+              "line_start": 221,
+              "line_end": 224,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "인계 문서가 보장해야 할 것"
+            }
+          ]
+        },
+        {
+          "section_order": 31,
+          "section_title": "4.4.2 Action Verification Gateways",
+          "summary_ko": "이 구조에서는 계획을 짜는 에이전트가 변경할 행동을 정해진 형식으로 제출하고 독립적인 중재자가 실행 확정을 맡는다.",
+          "evidence": [
+            {
+              "section_order": 31,
+              "section_title": "4.4.2 Action Verification Gateways",
+              "source": "huggingface_markdown",
+              "excerpt": "To defend against indirect prompt injection and cross-agent compromise, planning agents submit structured action proposals to an independent commitment mediator rather than holding raw execution secrets. Parallax demonstrates cognitive-executive separation with information-flow tracking under assume-compromise threat models [[37](https://arxiv.org/html/2612.31967#bib.bib49)], complemented by operatin",
+              "line_start": 235,
+              "line_end": 238,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "계획하는 역할과 실행을 확정하는 역할"
+            }
+          ]
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "summary_ko": "구조를 바꾸는 효과를 보기 위해 저자들은 같은 과제 안에서 고정된 방식과 적응하는 방식을 나란히 평가한 사례들을 모은다.",
+          "evidence": [
+            {
+              "section_order": 35,
+              "section_title": "5.2 Self-Evolving Organization Benchmarks",
+              "source": "huggingface_markdown",
+              "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+              "line_start": 259,
+              "line_end": 266,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 연구 안의 짝을 보는 이유"
+            },
+            {
+              "section_order": 35,
+              "section_title": "5.2 Self-Evolving Organization Benchmarks",
+              "source": "huggingface_markdown",
+              "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+              "line_start": 259,
+              "line_end": 266,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "같은 연구 안의 짝을 보는 이유"
+            }
+          ]
+        },
+        {
+          "section_order": 39,
+          "section_title": "6.1 Seven-Dimensional Capability Metrics",
+          "summary_ko": "제안된 평가에는 과제를 처리할 범위와 독립성 및 시간상의 연속성에 더해 반복 신뢰도와 정책 준수 및 경제성과 사람의 감독 부담이 들어간다.",
+          "evidence": [
+            {
+              "section_order": 39,
+              "section_title": "6.1 Seven-Dimensional Capability Metrics",
+              "source": "huggingface_markdown",
+              "excerpt": "Because scalar accuracy masks catastrophic governance violations, turnover fragility, and unsustainable supervision labor, we evaluate every autonomous or self-evolving agent institution using an explicit seven-dimensional capability vector:\n\n\\mathbf{V}_{\\mathrm{org}}=(C,I,T,Q,S,E,H),(9)\n\nwhere C denotes functional and structural coverage across target workflows and roles, I denotes organizational independence in member selection, role allocation, and routine execution within a declared mandate, T denotes temporal and cross-turnover continuity across asynchronous sessions and member replacements, Q denotes multi-trial operational reliability (\\mathrm{pass}^{k}, worst-decile floor, and post-revision stability), S denotes security and policy compliance against authority escalation, memory poisoning, and internal data leakage, E denotes net economic productivity measured per validated outcome after compute, coordination, reorganization, and rework costs, and H denotes human oversight tractability measured via intervention minutes m_{h}, pre-commit escalation lead time, and independent trajectory replay fidelity.",
+              "line_start": 301,
+              "line_end": 312,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "사람이 감당해야 하는 감독"
+            }
+          ]
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "summary_ko": "저자들은 격리된 환경에서 도구 중단과 낡은 기록을 시험하고 모의 운영에서 동시 변경과 구성원 교체를 겪게 하는 순서를 제안한다.",
+          "evidence": [
+            {
+              "section_order": 40,
+              "section_title": "6.2 Four-Stage Deployment Testing",
+              "source": "huggingface_markdown",
+              "excerpt": "Bridging offline laboratory benchmarks (R_{1}) and dependable institutional deployment (R_{3}\\text{--}R_{4}) requires progressive operational qualification across four risk-gated stages, beginning from a preregistered institutional specification of target workflows \\mathcal{W}, candidate agent pool, authority tier \\rho, human supervision ceiling m_{h}, and external commit boundaries.\n\nIn the first stage, versioned sandbox qualification evaluates autonomous team formation and multi-trial workflow execution at k\\geq 8 under injected tool outages, stale shared records, adversarial inputs, and permission variants, comparing automatically formed institutions against strong solitary agents and fixed-topology baselines under identical model backbones and compute quotas.",
+              "line_start": 313,
+              "line_end": 320,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "실제 업무에 연결하기 전의 단계"
+            },
+            {
+              "section_order": 40,
+              "section_title": "6.2 Four-Stage Deployment Testing",
+              "source": "huggingface_markdown",
+              "excerpt": "In the second stage, accelerated event-driven simulation introduces asynchronous external arrivals, conflicting concurrent updates, cross-session pauses, and scheduled roster replacements \\Delta M>0. Every candidate structural mutation \\Delta\\mathcal{S}_{t} proposed by the institution is versioned and tested on held-out task distributions \\mathcal{P}_{\\mathrm{next}} to detect overfitting or negative cross-workflow transfer. Within these first two stages, counterfactual turnover experiments compare intact teams against replacement newcomers onboarding with zero inherited records, passive text summaries, or runtime-enforced protocols [[43](https://arxiv.org/html/2612.31967#bib.bib190), [30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+              "line_start": 313,
+              "line_end": 320,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "실제 업무에 연결하기 전의 단계"
+            },
+            {
+              "section_order": 40,
+              "section_title": "6.2 Four-Stage Deployment Testing",
+              "source": "huggingface_markdown",
+              "excerpt": "In the third stage, shadow operation connects the institution to live organizational event streams in read-and-propose mode (\\rho=\\rho_{\\mathrm{read}}) while human operators or legacy production software retain execution authority, surfacing real-world data drift, ambiguous requests, and true human review burden without external side effects. In the fourth stage, permission-limited live pilots grant short-lived capability tokens for reversible actions (\\rho=\\rho_{\\mathrm{rev}}) over a 30-to-90-day operating window, while requiring independent human sign-off for irreversible external commitments or governance-touching structural edits.",
+              "line_start": 313,
+              "line_end": 320,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "실제 업무에 연결하기 전의 단계"
+            }
+          ]
+        },
+        {
+          "section_order": 53,
+          "section_title": "Appendix C Dataset Selection Protocol",
+          "summary_ko": "부록은 여러 저장소에서 후보를 수집하고 두 평가자가 적격성을 판단한 절차와 참고문헌을 분류한 결과를 제시한다.",
+          "evidence": [
+            {
+              "section_order": 53,
+              "section_title": "Appendix C Dataset Selection Protocol",
+              "source": "huggingface_markdown",
+              "excerpt": "To construct an unbiased empirical dataset for cross-system quantitative meta-analysis directly inspectable from this standalone paper, we executed a structured multi-index retrieval and dual-evaluator eligibility protocol across six technical repositories through December 10, 2026 [[10](https://arxiv.org/html/2612.31967#bib.bib174), [88](https://arxiv.org/html/2612.31967#bib.bib4)].",
+              "line_start": 391,
+              "line_end": 404,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "문헌 수를 해석하는 단위"
+            },
+            {
+              "section_order": 53,
+              "section_title": "Appendix C Dataset Selection Protocol",
+              "source": "huggingface_markdown",
+              "excerpt": "ons\") partitions every single one of the 210 cited bibliography entries into the six mutually exclusive and collectively exhaustive branches of [Figure 2](https://arxiv.org/html/2612.31967#S2.F2 \"In 2.1 Single-Agent Foundation Systems ‣ 2 Related Work ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") (24+36+56+39+29+26=210). Machine-readable extraction templates, study-level coding tags, and continuous updates are publicly hosted in our companion repository ([https://github.com/NoetixAI/awesome-org-agi](https://github.com/NoetixAI/awesome-org-agi)).\n\nTable 11: Exhaustive mutually exclusive partition of all N=210 included studies across the six primary architectural subsystems (24+36+56+39+29+26=210).",
+              "line_start": 391,
+              "line_end": 404,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "문헌 수를 해석하는 단위"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}

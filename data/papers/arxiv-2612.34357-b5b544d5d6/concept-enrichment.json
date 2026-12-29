@@ -1,0 +1,121 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.34357",
+  "analysis_sha256": "850881b5cdf13ab463f2ae409fa44746a089caee6be6fe98d17ae2808675b737",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Angular step",
+      "aliases": [
+        "각도 보폭"
+      ],
+      "tags": [
+        "optimization",
+        "training"
+      ],
+      "content": {
+        "overview_ko": "갱신 길이를 가중치 길이로 나눈 상대적 보폭이다.",
+        "why_needed_ko": "절대적인 이동량만으로는 크기가 다른 층을 비교하기 어렵다.",
+        "core_idea_ko": "현재 가중치의 크기를 거리의 단위로 사용한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "감쇠 항을 제외한 변화량과 기존 가중치의 프로베니우스 노름을 구해 전자를 후자로 나눈다.",
+        "example_ko": "길이가 두 배인 가중치에 같은 크기의 변화를 주면 비율이 절반이 된다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "가중치가 영이면 비율을 정의할 수 없으며 실제 회전각과의 일치는 조건부다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 9,
+          "section_title": "Angular step.",
+          "source": "huggingface_markdown",
+          "excerpt": "We measure the size of an update relative to the weights it modifies by the angular step of each matrix,\n\nr_{i,t}=\\frac{\\|\\Delta\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{W}_{i,t}\\|_{F}},(3)\n\ndefined for nonzero weights. Here \\Delta\\mathbf{W}_{i,t} excludes weight decay, which we treat separately. For a small update nearly orthogonal to the weights, r_{i,t} approximates the angle by which \\mathbf{W}_{i,t} rotates; Appendix[B.3](h",
+          "line_start": 77,
+          "line_end": 84,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "각도라는 이름을 해석하는 조건"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "실제 회전각과 구별하며 가중치에 비해 한 번의 갱신이 얼마나 큰지를 해석할 기준을 제공한다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Angle-Scheduled Muon",
+      "aliases": [
+        "각도 일정 뮤온"
+      ],
+      "tags": [
+        "optimization",
+        "scheduling"
+      ],
+      "content": {
+        "overview_ko": "뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다.",
+        "why_needed_ko": "가중치가 자랄 때 계획하지 않은 보폭 감소가 생길 수 있다.",
+        "core_idea_ko": "모든 대상 행렬에 공통 비율을 주고 길이는 각자 정한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "직교화한 방향을 정규화하고 현재 가중치 길이와 목표 비율을 곱해 갱신한다.",
+        "example_ko": "학습 후반에 두 층의 크기가 달라져도 정한 비율은 같이 유지한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "알맞은 목표 곡선은 훈련 조건에 따라 달라질 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 14,
+          "section_title": "4.2 Realizing a target angular step",
+          "source": "huggingface_markdown",
+          "excerpt": "Figure 2: ASM changes only the update length. It keeps Muon’s orthogonalized direction and sets the update length to \\theta_{t}\\|\\mathbf{W}\\|_{F}. Matrix and time indices are omitted.\n\nLet \\theta_{t}\\geq 0 be the target angular step at step t, shared by all matrices that Muon updates. ASM computes the same momentum input \\mathbf{H}_{i,t} and orthogonalized direction \\mathbf{Y}_{i,t} as Muon, and sets the length of the update to \\theta_{t}\\|\\mathbf{W}_{i,t}\\|_{F}:\n\n\\Delta\\mathbf{W}^{\\mathrm{ASM}}_{i,t}=-\\theta_{t}\\frac{\\|\\mathbf{W}_{i,t}\\|_{F}}{\\|\\mathbf{Y}_{i,t}\\|_{F}}\\mathbf{Y}_{i,t}.(6)\n\nCompared with Eq.([2](https://arxiv.org/html/2612.34357#S3.E2 \"In Muon.",
+          "line_start": 109,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "근사한 방향에도 길이를 맞추는 법"
+        },
+        {
+          "section_order": 14,
+          "section_title": "4.2 Realizing a target angular step",
+          "source": "huggingface_markdown",
+          "excerpt": "the update but no longer its angular step, so the third term of Eq.([4](https://arxiv.org/html/2612.34357#S4.E4 \"In 4.1 Implicit step decay in Muon ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) is removed by construction, and every matrix follows the same target regardless of its scale. Because Eq.([7](https://arxiv.org/html/2612.34357#S4.E7 \"In 4.2 Realizing a target angular step ‣ 4 Angle-Scheduled Muon ‣ Angle-Scheduled Muon: Replacing ImplicitStep Decay with an Explicit Schedule\")) uses the measured norm of the finite-step Newton–Schulz output, it holds without exact orthogonalization; approximation error affects only the direction ([Shulgin et al., 2026](https://arxiv.org/html/2612.34357#bib.bib31)). If either \\mathbf{W}_{i,t} or \\mathbf{Y}_{i,t} is zero, ASM applies no update.",
+          "line_start": 109,
+          "line_end": 122,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "근사한 방향에도 길이를 맞추는 법"
+        },
+        {
+          "section_order": 16,
+          "section_title": "4.3 Specifying the schedule",
+          "source": "huggingface_markdown",
+          "excerpt": "{wrapalgorithm}\n\nr2.75in One ASM update for a matrix With the angular step realized exactly, the remaining choice is how \\theta_{t} evolves. We parameterize it as\n\n\\theta_{t}=\\theta_{\\mathrm{peak}}\\,\\frac{q(t)}{q(t_{p})}\\begin{cases}(t/t_{p})^{a},&t<t_{p},\\\\[2.0pt]\n(t/t_{p})^{-b},&t\\geq t_{p},\\end{cases}(8)\n\nwhere q(t) is the learning-rate shape of the training recipe, such as cosine annealing or warmup-stable-decay ([Loshchilov & Hutter, 2017](https://arxiv.org/html/2612.34357#bib.bib25); [Hu et al., 2024](https://arxiv.org/html/2612.34357#bib.bib10)), t_{p} is a transition step, \\theta_{\\mathrm{peak}} i",
+          "line_start": 127,
+          "line_end": 137,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "일정을 만드는 재료"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "시간에 따른 목표와 각 행렬에서 실제로 움직일 길이를 분리하는 방법을 구체적으로 보여 준다.",
+      "prerequisites": [
+        "Angular step"
+      ],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

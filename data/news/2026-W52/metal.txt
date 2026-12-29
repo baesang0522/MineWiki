@@ -1,0 +1,5 @@
+Star 52
+A Metal 4 inference engine
+on Mac and iPhone
+runs without the drafter
+sets the size of the draft tree

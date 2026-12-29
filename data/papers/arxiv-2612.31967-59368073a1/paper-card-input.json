@@ -1,0 +1,565 @@
+{
+  "problem": {
+    "value": "한 에이전트가 보고서를 잘 쓰고 다른 에이전트가 기록을 잘 관리해도 둘이 서로 다른 판의 자료를 쓰면 최종 결과는 틀릴 수 있다. 대화가 끝날 때마다 담당자가 바뀌면 어느 규칙으로 오류를 고쳤는지도 사라진다. 이런 현상을 설명하려면 개별 능력 외에 역할이 연결되고 경험이 다음 실행으로 넘어가는 경로를 관찰해야 한다.",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals working alone, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. In contrast, modern artificial intelligence research still concentrates general capability inside standalone foundation models, or wires multiple prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, these static multi-agent pipelines break down over long horizons: project context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing even one agent erases unwritten teamwork habits. Bridging classical organization-centered multi-agent design with modern foundation models, this paper formulates _Organizational AGI_, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared me",
+        "line_start": 19,
+        "line_end": 22,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+      },
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference system architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring that structural changes earn back their communication and human review overhead. Quantitative cross-system analysis across 210 agent architectures and benchmarks shows that adapting team communication structures, updating coordination code from past runs, and storing shared collaboration rules already help agent teams outperform fixed pipelines and maintain performance when individual agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year business simulations show that building reliable long-lived agent organizations remains a major open challenge.",
+        "line_start": 19,
+        "line_end": 22,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+      },
+      {
+        "section_order": 46,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Scaling standalone foundation models will never by itself yield an enduring organization. An individual agent capable of writing code or drafting analytical reports can still belong to a fragile collective that corrupts shared records, stalls on cross-role handoffs, and loses working teamwork habits whenever a single member is replaced. Extending organization-centered multi-agent design into the foundation-model era, this paper has formulated _Organizational AGI_ as a unifying theoretical and systems framework, shifting the long-term target of general intelligence toward persistent, self-evolving agent organizations whose collective capabilities, three-tier organizational memory, executable teamwork rules, and safety controls are designed to outlive individual agent instances.",
+        "line_start": 339,
+        "line_end": 344,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+      },
+      {
+        "section_order": 46,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "plicit contracts (65.6\\% unseen-task reuse in SERO), and converting past collaboration mistakes into executable runtime teamwork rules (25.4\\% to 41.2\\% post-replacement accuracy in Relic) yield repeatable improvements over static pipelines, while steep multi-turn reliability drops and 16.0\\% multi-year simulation survival define the scientific frontier ahead. Building toward Organizational AGI means engineering accountable, self-evolving agent organizations that know when to restructure, how to preserve tested operational knowledge across generations of members, and when to keep working routines intact.",
+        "line_start": 339,
+        "line_end": 344,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+      }
+    ]
+  },
+  "method": {
+    "value": "지금 정한 역할과 절차로 일을 끝내는 과정과 그 기록으로 다음번 절차를 바꾸는 과정을 나눈다. 바뀐 구조가 다음 업무에서도 쓸 만한지 살피고 실행을 승인하는 권한과 계획을 내는 역할도 구분한다. 이렇게 구성한 조직에 무엇을 맡겼는지와 어디까지 시험했는지를 서로 다른 축에 표시한다.",
+    "evidence": [
+      {
+        "section_order": 11,
+        "section_title": "3.2 Two-Axis Maturity Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "Progress toward Organizational AGI cannot be captured by a single scalar leaderboard score because broadening what an agent collective attempts is independent of verifying how dependably it operates over time [[103](https://arxiv.org/html/2612.31967#bib.bib155), [199](https://arxiv.org/html/2612.31967#bib.bib5)]. Adding agents or expanding tool access can widen task coverage while simultaneously degrading state consistency. We therefore project every system configuration onto an orthogonal two-dimensional coordinate plane (A_{i},R_{j})\\in\\{A_{0},\\dots,A_{4}\\}\\times\\{R_{0},\\dots,R_{4}\\}.",
+        "line_start": 131,
+        "line_end": 148,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "자율성과 운영 신뢰도를 나누는 축"
+      },
+      {
+        "section_order": 11,
+        "section_title": "3.2 Two-Axis Maturity Framework",
+        "source": "huggingface_markdown",
+        "excerpt": "Along the horizontal organizational autonomy axis, A_{0} denotes advisory assistance where humans execute all state-changing actions, A_{1} denotes single-task execution under predefined stopping predicates, A_{2} denotes multi-agent team coordination across a shared workflow, A_{3} denotes cross-workflow institutional coordination maintaining persistent shared state \\Sigma_{t} and explicit role handoffs, and A_{4} denotes structural self-evolution in which the institution revises \\mathcal{R}_{t}, \\mathcal{G}_{t}, or \\Pi_{t} from operational experience and retains validated improvements for future workloads. Along the vertical operational assurance axis, R_{0} denotes illustrative prototype traces, R_{1} denotes repeatable benchmark evaluation under versioned environments and grading criteria, R_{2} denotes realistic sandbox pilots incorporating permission boundaries and fault injection, R_{3} denotes monitored live deployment with full incident and human-intervention telemetry, and R_{4} denotes longitudinal resilience across domain shifts, software updates, adversarial perturbations, and roster turnov",
+        "line_start": 131,
+        "line_end": 148,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "자율성과 운영 신뢰도를 나누는 축"
+      },
+      {
+        "section_order": 12,
+        "section_title": "3.3 Self-Evolution Optimization Objective",
+        "source": "huggingface_markdown",
+        "excerpt": "Whereas an autonomous institution at level A_{3} executes interdependent workflows inside a fixed design (\\mathcal{R}_{0},\\mathcal{G}_{0},\\Pi_{0}), a self-evolving institution at level A_{4} adapts its own organizational structure across task cycles. Not every internal update constitutes institutional evolution. Refining one agent’s private prompt or trajectory cache [[155](https://arxiv.org/html/2612.31967#bib.bib151), [184](https://arxiv.org/html/2612.31967#bib.bib152)] remains local unless externalized to peers, and rewiring an interaction graph for a single query [[149](https://arxiv.org/html/2612.31967#bib.bib180)] remains transient unless retained in \\mathcal{O}_{t+1}. Genuine institutional self-evolution modifies shared structural components \\mathcal{S}_{t}=(\\mathcal{R}_{t},\\mathcal{G}_{t},\\Pi_{t}) through a bilevel loop coupling inner-loop task execution with outer-loop structural revision.",
+        "line_start": 149,
+        "line_end": 164,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "한 번의 적응이 조직에 남는 조건"
+      },
+      {
+        "section_order": 31,
+        "section_title": "4.4.2 Action Verification Gateways",
+        "source": "huggingface_markdown",
+        "excerpt": "To defend against indirect prompt injection and cross-agent compromise, planning agents submit structured action proposals to an independent commitment mediator rather than holding raw execution secrets. Parallax demonstrates cognitive-executive separation with information-flow tracking under assume-compromise threat models [[37](https://arxiv.org/html/2612.31967#bib.bib49)], complemented by operatin",
+        "line_start": 235,
+        "line_end": 238,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "계획하는 역할과 실행을 확정하는 역할"
+      }
+    ]
+  },
+  "research_type": {
+    "value": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계",
+    "evidence": [
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals working alone, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. In contrast, modern artificial intelligence research still concentrates general capability inside standalone foundation models, or wires multiple prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, these static multi-agent pipelines break down over long horizons: project context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing even one agent erases unwritten teamwork habits. Bridging classical organization-centered multi-agent design with modern foundation models, this paper formulates _Organizational AGI_, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared me",
+        "line_start": 19,
+        "line_end": 22,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+      },
+      {
+        "section_order": 1,
+        "section_title": "Abstract",
+        "source": "huggingface_markdown",
+        "excerpt": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference system architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring that structural changes earn back their communication and human review overhead. Quantitative cross-system analysis across 210 agent architectures and benchmarks shows that adapting team communication structures, updating coordination code from past runs, and storing shared collaboration rules already help agent teams outperform fixed pipelines and maintain performance when individual agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year business simulations show that building reliable long-lived agent organizations remains a major open challenge.",
+        "line_start": 19,
+        "line_end": 22,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+      },
+      {
+        "section_order": 46,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "Scaling standalone foundation models will never by itself yield an enduring organization. An individual agent capable of writing code or drafting analytical reports can still belong to a fragile collective that corrupts shared records, stalls on cross-role handoffs, and loses working teamwork habits whenever a single member is replaced. Extending organization-centered multi-agent design into the foundation-model era, this paper has formulated _Organizational AGI_ as a unifying theoretical and systems framework, shifting the long-term target of general intelligence toward persistent, self-evolving agent organizations whose collective capabilities, three-tier organizational memory, executable teamwork rules, and safety controls are designed to outlive individual agent instances.",
+        "line_start": 339,
+        "line_end": 344,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+      },
+      {
+        "section_order": 46,
+        "section_title": "8 Conclusion",
+        "source": "huggingface_markdown",
+        "excerpt": "plicit contracts (65.6\\% unseen-task reuse in SERO), and converting past collaboration mistakes into executable runtime teamwork rules (25.4\\% to 41.2\\% post-replacement accuracy in Relic) yield repeatable improvements over static pipelines, while steep multi-turn reliability drops and 16.0\\% multi-year simulation survival define the scientific frontier ahead. Building toward Organizational AGI means engineering accountable, self-evolving agent organizations that know when to restructure, how to preserve tested operational knowledge across generations of members, and when to keep working routines intact.",
+        "line_start": 339,
+        "line_end": 344,
+        "page_start": null,
+        "page_end": null,
+        "confidence": 0.98,
+        "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "value": "Multi-agent collaboration",
+      "evidence": [
+        {
+          "section_order": 1,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals working alone, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. In contrast, modern artificial intelligence research still concentrates general capability inside standalone foundation models, or wires multiple prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, these static multi-agent pipelines break down over long horizons: project context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing even one agent erases unwritten teamwork habits. Bridging classical organization-centered multi-agent design with modern foundation models, this paper formulates _Organizational AGI_, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared me",
+          "line_start": 19,
+          "line_end": 22,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+        },
+        {
+          "section_order": 1,
+          "section_title": "Abstract",
+          "source": "huggingface_markdown",
+          "excerpt": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference system architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring that structural changes earn back their communication and human review overhead. Quantitative cross-system analysis across 210 agent architectures and benchmarks shows that adapting team communication structures, updating coordination code from past runs, and storing shared collaboration rules already help agent teams outperform fixed pipelines and maintain performance when individual agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year business simulations show that building reliable long-lived agent organizations remains a major open challenge.",
+          "line_start": 19,
+          "line_end": 22,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · Abstract"
+        },
+        {
+          "section_order": 46,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Scaling standalone foundation models will never by itself yield an enduring organization. An individual agent capable of writing code or drafting analytical reports can still belong to a fragile collective that corrupts shared records, stalls on cross-role handoffs, and loses working teamwork habits whenever a single member is replaced. Extending organization-centered multi-agent design into the foundation-model era, this paper has formulated _Organizational AGI_ as a unifying theoretical and systems framework, shifting the long-term target of general intelligence toward persistent, self-evolving agent organizations whose collective capabilities, three-tier organizational memory, executable teamwork rules, and safety controls are designed to outlive individual agent instances.",
+          "line_start": 339,
+          "line_end": 344,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+        },
+        {
+          "section_order": 46,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "plicit contracts (65.6\\% unseen-task reuse in SERO), and converting past collaboration mistakes into executable runtime teamwork rules (25.4\\% to 41.2\\% post-replacement accuracy in Relic) yield repeatable improvements over static pipelines, while steep multi-turn reliability drops and 16.0\\% multi-year simulation survival define the scientific frontier ahead. Building toward Organizational AGI means engineering accountable, self-evolving agent organizations that know when to restructure, how to preserve tested operational knowledge across generations of members, and when to keep working routines intact.",
+          "line_start": 339,
+          "line_end": 344,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "value": "Autonomy-Assurance framework",
+      "evidence": [
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Progress toward Organizational AGI cannot be captured by a single scalar leaderboard score because broadening what an agent collective attempts is independent of verifying how dependably it operates over time [[103](https://arxiv.org/html/2612.31967#bib.bib155), [199](https://arxiv.org/html/2612.31967#bib.bib5)]. Adding agents or expanding tool access can widen task coverage while simultaneously degrading state consistency. We therefore project every system configuration onto an orthogonal two-dimensional coordinate plane (A_{i},R_{j})\\in\\{A_{0},\\dots,A_{4}\\}\\times\\{R_{0},\\dots,R_{4}\\}.",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        },
+        {
+          "section_order": 11,
+          "section_title": "3.2 Two-Axis Maturity Framework",
+          "source": "huggingface_markdown",
+          "excerpt": "Along the horizontal organizational autonomy axis, A_{0} denotes advisory assistance where humans execute all state-changing actions, A_{1} denotes single-task execution under predefined stopping predicates, A_{2} denotes multi-agent team coordination across a shared workflow, A_{3} denotes cross-workflow institutional coordination maintaining persistent shared state \\Sigma_{t} and explicit role handoffs, and A_{4} denotes structural self-evolution in which the institution revises \\mathcal{R}_{t}, \\mathcal{G}_{t}, or \\Pi_{t} from operational experience and retains validated improvements for future workloads. Along the vertical operational assurance axis, R_{0} denotes illustrative prototype traces, R_{1} denotes repeatable benchmark evaluation under versioned environments and grading criteria, R_{2} denotes realistic sandbox pilots incorporating permission boundaries and fault injection, R_{3} denotes monitored live deployment with full incident and human-intervention telemetry, and R_{4} denotes longitudinal resilience across domain shifts, software updates, adversarial perturbations, and roster turnov",
+          "line_start": 131,
+          "line_end": 148,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "자율성과 운영 신뢰도를 나누는 축"
+        }
+      ]
+    },
+    {
+      "value": "Organizational self-evolution",
+      "evidence": [
+        {
+          "section_order": 12,
+          "section_title": "3.3 Self-Evolution Optimization Objective",
+          "source": "huggingface_markdown",
+          "excerpt": "Whereas an autonomous institution at level A_{3} executes interdependent workflows inside a fixed design (\\mathcal{R}_{0},\\mathcal{G}_{0},\\Pi_{0}), a self-evolving institution at level A_{4} adapts its own organizational structure across task cycles. Not every internal update constitutes institutional evolution. Refining one agent’s private prompt or trajectory cache [[155](https://arxiv.org/html/2612.31967#bib.bib151), [184](https://arxiv.org/html/2612.31967#bib.bib152)] remains local unless externalized to peers, and rewiring an interaction graph for a single query [[149](https://arxiv.org/html/2612.31967#bib.bib180)] remains transient unless retained in \\mathcal{O}_{t+1}. Genuine institutional self-evolution modifies shared structural components \\mathcal{S}_{t}=(\\mathcal{R}_{t},\\mathcal{G}_{t},\\Pi_{t}) through a bilevel loop coupling inner-loop task execution with outer-loop structural revision.",
+          "line_start": 149,
+          "line_end": 164,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "한 번의 적응이 조직에 남는 조건"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "Bridging offline laboratory benchmarks (R_{1}) and dependable institutional deployment (R_{3}\\text{--}R_{4}) requires progressive operational qualification across four risk-gated stages, beginning from a preregistered institutional specification of target workflows \\mathcal{W}, candidate agent pool, authority tier \\rho, human supervision ceiling m_{h}, and external commit boundaries.\n\nIn the first stage, versioned sandbox qualification evaluates autonomous team formation and multi-trial workflow execution at k\\geq 8 under injected tool outages, stale shared records, adversarial inputs, and permission variants, comparing automatically formed institutions against strong solitary agents and fixed-topology baselines under identical model backbones and compute quotas.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the second stage, accelerated event-driven simulation introduces asynchronous external arrivals, conflicting concurrent updates, cross-session pauses, and scheduled roster replacements \\Delta M>0. Every candidate structural mutation \\Delta\\mathcal{S}_{t} proposed by the institution is versioned and tested on held-out task distributions \\mathcal{P}_{\\mathrm{next}} to detect overfitting or negative cross-workflow transfer. Within these first two stages, counterfactual turnover experiments compare intact teams against replacement newcomers onboarding with zero inherited records, passive text summaries, or runtime-enforced protocols [[43](https://arxiv.org/html/2612.31967#bib.bib190), [30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the third stage, shadow operation connects the institution to live organizational event streams in read-and-propose mode (\\rho=\\rho_{\\mathrm{read}}) while human operators or legacy production software retain execution authority, surfacing real-world data drift, ambiguous requests, and true human review burden without external side effects. In the fourth stage, permission-limited live pilots grant short-lived capability tokens for reversible actions (\\rho=\\rho_{\\mathrm{rev}}) over a 30-to-90-day operating window, while requiring independent human sign-off for irreversible external commitments or governance-touching structural edits.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "value": "FrontierScience-Research",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    },
+    {
+      "value": "BrowseComp",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    },
+    {
+      "value": "CooperBench",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    }
+  ],
+  "workloads": [],
+  "baselines": [],
+  "metrics": [
+    {
+      "value": "Accuracy",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    }
+  ],
+  "model_families": [],
+  "conclusions": [
+    {
+      "value": "문헌 종합에 인용된 COS의 FrontierScience-Research 정확도는 31.66퍼센트에서 53.33퍼센트로 변했다.",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    },
+    {
+      "value": "인용된 SERO 연구에서 보존한 역할 64개 가운데 42개가 새 평가 과제에서 선택됐다.",
+      "evidence": [
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "To isolate genuine structural intelligence from cross-benchmark confounding, [Table 3](https://arxiv.org/html/2612.31967#S5.T3 \"In 5.2 Self-Evolving Organization Benchmarks ‣ 5 Benchmark Analysis ‣ Organizational AGI: From Autonomous Agents to Self-Evolving Organizations\") compiles strictly paired within-study evaluations comparing adaptive topology, role, harness, and protocol systems against static baselines on identical workloads.\n\nTable 3: Within-study paired comparisons of structural adaptation, orchestration regeneration, and runtime protocol systems against static baselines.",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        },
+        {
+          "section_order": 35,
+          "section_title": "5.2 Self-Evolving Organization Benchmarks",
+          "source": "huggingface_markdown",
+          "excerpt": "chestration scripts from failure traces in COS raises scientific orchestration accuracy on FrontierScience-Research by 21.67 percentage points (31.66\\% to 53.33\\%) and BrowseComp accuracy from 87.28\\% to 89.65\\%[[56](https://arxiv.org/html/2612.31967#bib.bib182)]. Contract-screened role evolution in SERO sees 42 of 64 (65.6\\%) retained roles actively selected on unseen evaluation tasks [[44](https://arxiv.org/html/2612.31967#bib.bib193)], while runtime protocol compilation in Relic raises 360-run software contract completion from 14.06\\% to 19.76\\% (+5.70 percentage points from rounded endpoints), solves 371 of 469 (79.1\\%) valid CooperBench pairs, and nominally exceeds solo execution on paired same-model 47-pair subsets (28/47=59.6\\% versus 26/47=55.3\\%) [[30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 259,
+          "line_end": 266,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "같은 연구 안의 짝을 보는 이유"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "value": "여러 연구에서 관찰된 개별 성과가 하나의 조직에서 동시에 재현됐다고 볼 수 없다. 장기간의 운영을 시험하기 위해 제시한 순서는 어떤 근거를 더 모아야 하는지에 관한 제안이다. 모의 환경의 생존 기록과 실제 배치에서의 안정성은 발생하는 사건과 개입 조건이 달라 같은 수준의 증거로 취급하기 어렵다.",
+      "evidence": [
+        {
+          "section_order": 33,
+          "section_title": "5 Benchmark Analysis",
+          "source": "huggingface_markdown",
+          "excerpt": "To evaluate how far current systems advance toward Organizational AGI without conflating incommensurate benchmarks, we stratify empirical measurements by evaluation construct: single-horizon functional task resolution, multi-turn consistency and multi-period survival, and strictly paired within-study structural adaptations where baseline and evolved configurations share identical workloads and scoring protocols. Main-text tables and charts synthesize primary reference configurations and paired within-study deltas, while exact task denominators, trial counts, model backbones, and comparability notes are ca",
+          "line_start": 247,
+          "line_end": 250,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 5 Benchmark Analysis"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "Bridging offline laboratory benchmarks (R_{1}) and dependable institutional deployment (R_{3}\\text{--}R_{4}) requires progressive operational qualification across four risk-gated stages, beginning from a preregistered institutional specification of target workflows \\mathcal{W}, candidate agent pool, authority tier \\rho, human supervision ceiling m_{h}, and external commit boundaries.\n\nIn the first stage, versioned sandbox qualification evaluates autonomous team formation and multi-trial workflow execution at k\\geq 8 under injected tool outages, stale shared records, adversarial inputs, and permission variants, comparing automatically formed institutions against strong solitary agents and fixed-topology baselines under identical model backbones and compute quotas.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the second stage, accelerated event-driven simulation introduces asynchronous external arrivals, conflicting concurrent updates, cross-session pauses, and scheduled roster replacements \\Delta M>0. Every candidate structural mutation \\Delta\\mathcal{S}_{t} proposed by the institution is versioned and tested on held-out task distributions \\mathcal{P}_{\\mathrm{next}} to detect overfitting or negative cross-workflow transfer. Within these first two stages, counterfactual turnover experiments compare intact teams against replacement newcomers onboarding with zero inherited records, passive text summaries, or runtime-enforced protocols [[43](https://arxiv.org/html/2612.31967#bib.bib190), [30](https://arxiv.org/html/2612.31967#bib.bib181)].",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 40,
+          "section_title": "6.2 Four-Stage Deployment Testing",
+          "source": "huggingface_markdown",
+          "excerpt": "In the third stage, shadow operation connects the institution to live organizational event streams in read-and-propose mode (\\rho=\\rho_{\\mathrm{read}}) while human operators or legacy production software retain execution authority, surfacing real-world data drift, ambiguous requests, and true human review burden without external side effects. In the fourth stage, permission-limited live pilots grant short-lived capability tokens for reversible actions (\\rho=\\rho_{\\mathrm{rev}}) over a 30-to-90-day operating window, while requiring independent human sign-off for irreversible external commitments or governance-touching structural edits.",
+          "line_start": 313,
+          "line_end": 320,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "실제 업무에 연결하기 전의 단계"
+        },
+        {
+          "section_order": 46,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "Scaling standalone foundation models will never by itself yield an enduring organization. An individual agent capable of writing code or drafting analytical reports can still belong to a fragile collective that corrupts shared records, stalls on cross-role handoffs, and loses working teamwork habits whenever a single member is replaced. Extending organization-centered multi-agent design into the foundation-model era, this paper has formulated _Organizational AGI_ as a unifying theoretical and systems framework, shifting the long-term target of general intelligence toward persistent, self-evolving agent organizations whose collective capabilities, three-tier organizational memory, executable teamwork rules, and safety controls are designed to outlive individual agent instances.",
+          "line_start": 339,
+          "line_end": 344,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+        },
+        {
+          "section_order": 46,
+          "section_title": "8 Conclusion",
+          "source": "huggingface_markdown",
+          "excerpt": "plicit contracts (65.6\\% unseen-task reuse in SERO), and converting past collaboration mistakes into executable runtime teamwork rules (25.4\\% to 41.2\\% post-replacement accuracy in Relic) yield repeatable improvements over static pipelines, while steep multi-turn reliability drops and 16.0\\% multi-year simulation survival define the scientific frontier ahead. Building toward Organizational AGI means engineering accountable, self-evolving agent organizations that know when to restructure, how to preserve tested operational knowledge across generations of members, and when to keep working routines intact.",
+          "line_start": 339,
+          "line_end": 344,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "다중 에이전트 조직에 관한 문헌 종합과 평가 체계 · 8 Conclusion"
+        }
+      ]
+    }
+  ],
+  "schema_version": "paper-card-input-v1",
+  "stable_id": "arxiv:2612.31967",
+  "analysis_sha256": "93225251d2e8f82eb763f0f9923da463faac45de7bf1266a2c9f1ae2a6e579dc"
+}

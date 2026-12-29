@@ -78,22 +78,24 @@ button { cursor: pointer; background: #e8ece3; }
   <div class="overview">
     <section class="feature">
       <h2>최신 주간 리뷰</h2>
-      <strong lang="en">2026-W51</strong>
-      <a id="latest" href="wiki/weeks/2026-W51/index.html">주간 리뷰 읽기 <span aria-hidden="true">↗</span></a>
+      <strong lang="en">2026-W52</strong>
+      <a id="latest" href="wiki/weeks/2026-W52/index.html">주간 리뷰 읽기 <span aria-hidden="true">↗</span></a>
     </section>
     <section class="recent">
       <h2>최근 추가 자료</h2>
       <ul>
-        <li><small>개념</small><a href="wiki/concepts/action-aware-context-dropping.html">Action-aware Context Dropping</a></li>
-        <li><small>개념</small><a href="wiki/concepts/advocacy-pull.html">Advocacy pull</a></li>
-        <li><small>개념</small><a href="wiki/concepts/committed-and-revisable-geometric-layers.html">Committed and revisable geometric layers</a></li>
+        <li><small>개념</small><a href="wiki/concepts/angle-scheduled-muon.html">Angle-Scheduled Muon</a></li>
+        <li><small>개념</small><a href="wiki/concepts/angular-step.html">Angular step</a></li>
+        <li><small>개념</small><a href="wiki/concepts/autonomy-assurance-framework.html">Autonomy-Assurance framework</a></li>
       </ul>
     </section>
   </div>
   <section id="archive">
     <details>
-      <summary id="archive-list">전체 주차 <small>14주</small></summary>
+      <summary id="archive-list">전체 주차 <small>15주</small></summary>
       <ul class="weeks">
+        <li><b>2026-W52</b>
+<a href="wiki/weeks/2026-W52/index.html" aria-label="2026-W52 주간 리뷰">주간 리뷰</a><a href="wiki/news/2026-W52.html" aria-label="2026-W52 기술 뉴스">기술 뉴스</a>        </li>
         <li><b>2026-W51</b>
 <a href="wiki/weeks/2026-W51/index.html" aria-label="2026-W51 주간 리뷰">주간 리뷰</a><a href="wiki/news/2026-W51.html" aria-label="2026-W51 기술 뉴스">기술 뉴스</a>        </li>
         <li><b>2026-W50</b>
@@ -129,13 +131,52 @@ button { cursor: pointer; background: #e8ece3; }
     <h2>통합 검색</h2>
     <form role="search" id="search" hidden>
       <label>검색어<input type="search" id="query" placeholder="제목, 개념, 키워드 검색"></label>
-      <label>주차<select id="week"><option value="">전체 주차</option><option>2026-W52</option><option>2026-W51</option><option>2026-W50</option><option>2026-W49</option><option>2026-W48</option><option>2026-W47</option><option>2026-W46</option><option>2026-W45</option><option>2026-W44</option><option>2026-W43</option><option>2026-W42</option><option>2026-W41</option><option>2026-W40</option><option>2026-W39</option><option>2026-W38</option><option>2026-W37</option><option>2026-W36</option><option>2026-W35</option><option>2026-W34</option></select></label>
+      <label>주차<select id="week"><option value="">전체 주차</option><option>2026-W53</option><option>2026-W52</option><option>2026-W51</option><option>2026-W50</option><option>2026-W49</option><option>2026-W48</option><option>2026-W47</option><option>2026-W46</option><option>2026-W45</option><option>2026-W44</option><option>2026-W43</option><option>2026-W42</option><option>2026-W41</option><option>2026-W40</option><option>2026-W39</option><option>2026-W38</option><option>2026-W37</option><option>2026-W36</option><option>2026-W35</option><option>2026-W34</option></select></label>
       <label>자료 유형<select id="kind"><option value="">전체 유형</option><option>논문</option><option>개념</option><option>뉴스</option><option>주제</option></select></label>
-      <label>출처<select id="source"><option value="">전체 출처</option><option>allenai.org</option><option>api.github.com</option><option>bfl.ai</option><option>blog.cloudflare.com</option><option>comfyui-wiki.com</option><option>github.com</option><option>google_deepmind</option><option>google_research</option><option>hcompany.ai</option><option>huggingface</option><option>huggingface.co</option><option>ifm.ai</option><option>kyutai.org</option><option>news.ycombinator.com</option><option>onpremworld.com</option><option>raw.githubusercontent.com</option><option>sensetime.com</option><option>thinkingmachines.ai</option><option>typesafe.ai</option><option>www.kakaocorp.com</option><option>www.reddit.com</option><option>www.sensetime.com</option></select></label>
+      <label>출처<select id="source"><option value="">전체 출처</option><option>allenai.org</option><option>api.github.com</option><option>bfl.ai</option><option>blog.cloudflare.com</option><option>comfyui-wiki.com</option><option>github.com</option><option>google_deepmind</option><option>google_research</option><option>hcompany.ai</option><option>huggingface</option><option>huggingface.co</option><option>ifm.ai</option><option>kyutai.org</option><option>news.sulat.com</option><option>news.ycombinator.com</option><option>onpremworld.com</option><option>raw.githubusercontent.com</option><option>sensetime.com</option><option>thinkingmachines.ai</option><option>typesafe.ai</option><option>www.kakaocorp.com</option><option>www.reddit.com</option><option>www.sensetime.com</option></select></label>
       <button type="reset">초기화</button>
     </form>
-    <p id="count" role="status">자료 358건</p>
+    <p id="count" role="status">자료 380건</p>
     <ul id="results">
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="angle-scheduled-muon 각도 일정 뮤온 optimization scheduling 뮤온의 직교화 방향을 보존하면서 상대 보폭을 명시적으로 지정하는 최적화 방식이다. optimization Optimization 최적화 scheduling Scheduling 실행 일정 결정 스케줄링">
+        <small>개념</small><a href="wiki/concepts/angle-scheduled-muon.html">Angle-Scheduled Muon</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aangle-scheduled-muon" aria-label="Angle-Scheduled Muon 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="angular-step 각도 보폭 optimization training 갱신 길이를 가중치 길이로 나눈 상대적 보폭이다. optimization Optimization 최적화 training Training 모델 훈련 훈련">
+        <small>개념</small><a href="wiki/concepts/angular-step.html">Angular step</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aangular-step" aria-label="Angular step 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="autonomy-assurance-framework 자율성과 운영 보증 평가 체계 agent evaluation 에이전트 조직의 성숙도를 자율성과 운영 검증의 두 축으로 표시한다. agent Agent 에이전트 agents AI agent 인공지능 에이전트 evaluation Evaluation 평가 성능 평가">
+        <small>개념</small><a href="wiki/concepts/autonomy-assurance-framework.html">Autonomy-Assurance framework</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aautonomy-assurance-framework" aria-label="Autonomy-Assurance framework 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="cross-pose-identity-factorization 자세 간 공통 형태 분리 3d pose 물체 표현에서 여러 자세가 공유할 정보와 자세마다 달라지는 정보를 나누는 절차다. 3d Three-dimensional space 삼차원 공간 3차원 pose Pose 자세 추정 pose estimation">
+        <small>개념</small><a href="wiki/concepts/cross-pose-identity-factorization.html">Cross-pose identity factorization</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Across-pose-identity-factorization" aria-label="Cross-pose identity factorization 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="direct-code-space-attention 압축 코드 직접 주의 연산 attention inference 압축된 코드 위에서 검색 점수와 가중합을 구한다. attention Attention 어텐션 주의 기제 inference Inference 모델 추론 추론 실행">
+        <small>개념</small><a href="wiki/concepts/direct-code-space-attention.html">Direct code-space attention</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Adirect-code-space-attention" aria-label="Direct code-space attention 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="feature-coupled-streaming-decoder 특징 결합형 스트리밍 복원기 rendering streaming 생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다. rendering Rendering 렌더링 streaming Streaming 스트리밍">
+        <small>개념</small><a href="wiki/concepts/feature-coupled-streaming-decoder.html">Feature-Coupled Streaming Decoder</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Afeature-coupled-streaming-decoder" aria-label="Feature-Coupled Streaming Decoder 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="geodesic-skinning 측지 거리 기반 스키닝 3d geometry 표면을 따라 잰 거리로 변형 지점의 영향을 정한다. 3d Three-dimensional space 삼차원 공간 3차원 geometry Geometry 기하학">
+        <small>개념</small><a href="wiki/concepts/geodesic-skinning.html">Geodesic skinning</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Ageodesic-skinning" aria-label="Geodesic skinning 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="organizational-self-evolution 조직의 자기 진화 orchestration self-improvement 실행 경험을 이용해 다음 업무에서 쓸 팀의 구조를 고치는 과정이다. orchestration Orchestration 작업 조율 오케스트레이션 self-improvement Self Improvement 자기 개선">
+        <small>개념</small><a href="wiki/concepts/organizational-self-evolution.html">Organizational self-evolution</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Aorganizational-self-evolution" aria-label="Organizational self-evolution 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="post-action-deliberation 행동 후 숙고 computer-use verification 컴퓨터 조작을 수행한 뒤 실제로 변한 화면을 근거로 다음 행동을 계획한다. computer-use Computer Use 컴퓨터 조작 verification Verification 검증 근거 검증">
+        <small>개념</small><a href="wiki/concepts/post-action-deliberation.html">Post-action deliberation</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Apost-action-deliberation" aria-label="Post-action deliberation 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="shared-cross-layer-kv-cache 층간 공유 키 값 캐시 caching memory 한 토큰에 대응하는 여러 층의 키와 값을 하나의 압축 표현에 담는 기억 구조다. caching Caching 캐싱 캐시 memory Model Memory 모델 기억 기억 모델 메모리">
+        <small>개념</small><a href="wiki/concepts/shared-cross-layer-kv-cache.html">Shared cross-layer KV cache</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Ashared-cross-layer-kv-cache" aria-label="Shared cross-layer KV cache 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="streaming-dialogue-state-tokens 실시간 대화 상태 토큰 multimodal streaming 영상이 들어올 때마다 대화의 진행 상태를 먼저 출력하는 방식이다. multimodal Multimodal 멀티모달 학습 다중 양식 학습 streaming Streaming 스트리밍">
+        <small>개념</small><a href="wiki/concepts/streaming-dialogue-state-tokens.html">Streaming dialogue state tokens</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Astreaming-dialogue-state-tokens" aria-label="Streaming dialogue state tokens 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="streamlink 압축 전 장면 연결 geometry streaming 시각 인코더에서 장면의 작은 조각을 합치기 전에 과거의 관측과 대응시키는 모듈이다. geometry Geometry 기하학 streaming Streaming 스트리밍">
+        <small>개념</small><a href="wiki/concepts/streamlink.html">StreamLink</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Astreamlink" aria-label="StreamLink 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="time-indexed-interaction-recall 시간 구간별 상호작용 회상 agent memory 에이전트의 기억을 시간 순서로 보존하고 필요한 구간만 입력에 복원한다. agent Agent 에이전트 agents AI agent 인공지능 에이전트 memory Model Memory 모델 기억 기억 모델 메모리">
+        <small>개념</small><a href="wiki/concepts/time-indexed-interaction-recall.html">Time-indexed interaction recall</a><time>2026-W53</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Atime-indexed-interaction-recall" aria-label="Time-indexed interaction recall 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W51", "huggingface"], ["2026-W52", ""]]' data-terms="action-aware-context-dropping 행동 인식 문맥 축소 끝난 동작의 상세 관찰 일부를 실행 중에 제거한다.">
         <small>개념</small><a href="wiki/concepts/action-aware-context-dropping.html">Action-aware Context Dropping</a><time>2026-W52</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Aaction-aware-context-dropping" aria-label="Action-aware Context Dropping 연구 맵에서 보기">연구 맵 ↗</a>      </li>
@@ -175,10 +216,37 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="개념" data-origins='[["2026-W51", "huggingface"], ["2026-W52", ""]]' data-terms="visible-ray-latent-transport 가시 광선 잠재 표현 정렬 관측한 방향에 대해 다른 자세의 교사 특징을 예측한다.">
         <small>개념</small><a href="wiki/concepts/visible-ray-latent-transport.html">Visible-ray latent transport</a><time>2026-W52</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Avisible-ray-latent-transport" aria-label="Visible-ray latent transport 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.29558 2612.29558  부리나 옷자락처럼 유지할 세부 모양을 풍부하게 표현하려면 큰 공간이 필요하다. 기존 방식은 여기에 자세의 변화까지 함께 담은 값을 시점마다 생성한다. 같은 세부를 반복해 만드는 계산량뿐 아니라 조금씩 다르게 만들어진 결과를 다음 구간이 이어받는 문제까지 생긴다. 변하지 않는 부분을 따로 꺼내 둘 동기가 된다. 같은 물체가 다른 자세를 취한 두 장면을 학습에 쓴다. 한쪽에서 얻은 물체 정보가 다른 쪽의 자세와 만나서도 맞는 모양을 복원하도록 훈련한다. 이 과정으로 자세가 바뀌어도 남아야 할 내용을 분리한다. 실제 영상에서는 이 값을 조건으로 주고 기준점의 위치와 회전이 시간에 따라 어떻게 변할지 생성한다. cross-pose-identity-factorization geodesic-skinning 3d Three-dimensional space 삼차원 공간 3차원 geometry Geometry 기하학 pose Pose 자세 추정 pose estimation">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/05-arxiv-2612.29558-dea286517e.html">ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.29558" aria-label="ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.34357 2612.34357  학습률을 고정했다는 기록만으로는 어느 층이 실제로 자기 크기의 얼마만큼 움직였는지 알 수 없다. 처음과 나중의 갱신 길이가 같아도 비교할 대상인 가중치가 자라면 비율은 작아진다. 후반에 학습률마저 낮추면 두 효과가 겹친다. 저자들은 이렇게 별도로 지정하지 않은 감소를 학습 일정에서 분리하려 한다. 이번 순서에 원하는 상대 비율을 먼저 고르고 행렬마다 지금의 가중치 길이를 곱해 이동 거리를 정한다. 기존 뮤온이 계산한 방향의 실제 길이로 나누어 단위 방향을 얻은 뒤 이 거리를 적용한다. 시간에 따른 목표 비율은 훈련 계획에 맞춰 정하고 그 비율을 실현할 거리는 행렬마다 새로 구한다. angle-scheduled-muon angular-step optimization Optimization 최적화 scheduling Scheduling 실행 일정 결정 스케줄링 training Training 모델 훈련 훈련">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/04-arxiv-2612.34357-b5b544d5d6.html">Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.34357" aria-label="Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="뉴스" data-origins='[["2026-W52", "github.com"], ["2026-W52", "huggingface.co"], ["2026-W52", "news.sulat.com"], ["2026-W52", "www.reddit.com"]]' data-terms="news-2841d113c2486c0a 같은 초안 방식이 휴대폰과 일반 중앙처리장치에서 서로 다른 결과를 내는 이유를 배울 수 있다. 발표 글 추천 89건과 코드 공개, Sulat의 직접 측정, LocalLLaMA의 요약 작업 경험을 확인했다. 개별 사례라 보급 규모는 판단하지 않았다. Path-scored draft tree verification inference Inference 모델 추론 추론 실행 speculative-decoding Speculative Decoding 추측 디코딩 추측적 디코딩">
+        <small>뉴스</small><a href="wiki/news/2026-W52.html#news-2841d113c2486c0a">LFM3-DFlash2가 미리 쓴 답을 검사하는 방식과 기기별 속도 차이</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-news%3Anews-2841d113c2486c0a" aria-label="LFM3-DFlash2가 미리 쓴 답을 검사하는 방식과 기기별 속도 차이 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.35593 2612.35593  화면이 계속 움직이는 상황에서는 오랫동안 생각한 뒤에 내린 명령이 이미 지나간 장면을 향할 수 있다. 반대로 무조건 빨리 클릭하면 입력란이 선택되지 않았거나 뜻밖의 창이 열린 순간을 놓친 채 다음 행동까지 잘못 이어질 수 있다. 필요한 질문은 어느 순간에 어떤 근거를 써서 검토하는 편이 좋은가이다. 최근 발화와 화면을 받은 빠른 경로가 조작 지시를 짧게 내보낸다. 명령을 내린 뒤 느린 경로가 실제로 달라진 화면과 실행 기록을 바탕으로 진행을 확인하거나 새 계획을 세운다. 중요한 정보를 현재 문맥에서 찾을 수 없으면 보관해 둔 시간 구간의 원래 기록을 불러와 다음 판단에 넣는다. post-action-deliberation time-indexed-interaction-recall agent Agent 에이전트 agents AI agent 인공지능 에이전트 computer-use Computer Use 컴퓨터 조작 memory Model Memory 모델 기억 기억 모델 메모리 verification Verification 검증 근거 검증">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/01-arxiv-2612.35593-4a182fafd7.html">MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.35593" aria-label="MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.41456 2612.41456  처음 본 책상과 방금 본 의자의 거리를 말하려면 두 물건을 관측할 때 서로 달랐던 카메라 위치를 고려해야 한다. 문장 정답만 학습하면 이 중간 과정이 어디에서 어긋났는지 관찰하기 어렵다. 저자들은 매 장면에서 깊이와 자세를 꺼내 볼 수 있게 만들어 공간 지식 자체를 훈련하고 검사할 통로를 마련한다. 저자들은 장면 사이의 대응을 찾아야 하는 일을 시각 인코더 안에서 일찍 시작한다. 주변 조각을 묶어 해상도를 낮추기 전에 과거를 참고하고 언어 모델에서 갱신한 상태를 다시 깊이와 자세 예측에 쓴다. 별도의 복원기를 거치지 않아도 기하 오차를 언어 모델 내부 표현의 학습에 반영할 수 있는 구조다. streaming-dialogue-state-tokens streamlink geometry Geometry 기하학 multimodal Multimodal 멀티모달 학습 다중 양식 학습 streaming Streaming 스트리밍">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/02-arxiv-2612.41456-66266417f4.html">One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.41456" aria-label="One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.31967 2612.31967  한 에이전트가 보고서를 잘 쓰고 다른 에이전트가 기록을 잘 관리해도 둘이 서로 다른 판의 자료를 쓰면 최종 결과는 틀릴 수 있다. 대화가 끝날 때마다 담당자가 바뀌면 어느 규칙으로 오류를 고쳤는지도 사라진다. 이런 현상을 설명하려면 개별 능력 외에 역할이 연결되고 경험이 다음 실행으로 넘어가는 경로를 관찰해야 한다. 지금 정한 역할과 절차로 일을 끝내는 과정과 그 기록으로 다음번 절차를 바꾸는 과정을 나눈다. 바뀐 구조가 다음 업무에서도 쓸 만한지 살피고 실행을 승인하는 권한과 계획을 내는 역할도 구분한다. 이렇게 구성한 조직에 무엇을 맡겼는지와 어디까지 시험했는지를 서로 다른 축에 표시한다. autonomy-assurance-framework organizational-self-evolution agent Agent 에이전트 agents AI agent 인공지능 에이전트 evaluation Evaluation 평가 성능 평가 orchestration Orchestration 작업 조율 오케스트레이션 self-improvement Self Improvement 자기 개선">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/06-arxiv-2612.31967-59368073a1.html">Organizational AGI: From Autonomous Agents to Self-Evolving Organizations</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.31967" aria-label="Organizational AGI: From Autonomous Agents to Self-Evolving Organizations 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="개념" data-origins='[["2026-W52", "github.com"], ["2026-W52", "huggingface.co"], ["2026-W52", "news.sulat.com"], ["2026-W52", "www.reddit.com"]]' data-terms="path-scored-draft-tree-verification 경로 확률 기반 초안 트리 검증 inference speculative-decoding 추론할 때 초안의 여러 경로를 나무로 묶고 각 갈래가 자신의 앞부분만 보게 해 한꺼번에 검증한다. inference Inference 모델 추론 추론 실행 speculative-decoding Speculative Decoding 추측 디코딩 추측적 디코딩">
+        <small>개념</small><a href="wiki/concepts/path-scored-draft-tree-verification.html">Path-scored draft tree verification</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-concept%3Apath-scored-draft-tree-verification" aria-label="Path-scored draft tree verification 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.41443 2612.41443  생성기가 장면을 완성하기까지 필요한 반복을 줄여도 밑그림을 압축하고 결과를 화면에 펼치는 비용은 그대로 남는다. 게다가 분할 지도의 표시 색까지 생성 조건에 섞이면 사용자가 지정한 외양과 충돌한다. 입력에서 남길 정보와 출력에서 가져올 정보를 함께 다시 고를 이유가 여기에 있다. 입구에서는 색을 바꾸어도 유지되는 윤곽을 학습하고 사용자의 선택에 따라 윤곽에 잡음을 보탠다. 출구에서는 완성된 압축값을 기다리지 않고 마지막 출력 변환 직전의 풍부한 상태를 받아 이웃 조각을 섞는다. 여기에 앞 장면에서 가져온 특징을 맞춰 더하면 공간 연결과 시간 연결을 다른 연산으로 처리할 수 있다. block-causal-video-streaming feature-coupled-streaming-decoder rendering Rendering 렌더링 streaming Streaming 스트리밍 video Video 동영상 비디오">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/03-arxiv-2612.41443-48a4231d7e.html">PixRenderer: VAE-Free Streaming Generative Reference Rendering</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.41443" aria-label="PixRenderer: VAE-Free Streaming Generative Reference Rendering 연구 맵에서 보기">연구 맵 ↗</a>      </li>
+      <li data-kind="논문" data-origins='[["2026-W52", "huggingface"]]' data-terms="arxiv:2612.40502 2612.40502  같은 문맥을 여러 층에서 따로 보관하면 입력 길이와 동시 요청 수가 늘 때 공간이 빠르게 소진된다. 모든 층의 기록을 합쳐 줄이더라도 각 층이 매번 전체 코드를 점수 계산과 값 계산에 두 번 읽으면 한 층이 옮기는 자료는 줄지 않을 수 있다. 장치에 들어가는 용량과 한 번 읽는 범위를 함께 설계해야 한다. 모든 층이 읽는 공통 부분과 이웃 층끼리 겹쳐 읽는 부분을 나눈다. 키를 복원해 질의와 비교하는 대신 질의를 코드가 있는 공간으로 한 번 옮겨 점수를 계산한다. 이어서 관련성에 따라 코드들을 섞고 그 요약만 값의 공간으로 보낸다. 각 과거 위치를 개별적으로 풀어 쓰는 중간 결과를 생략할 수 있다. direct-code-space-attention shared-cross-layer-kv-cache attention Attention 어텐션 주의 기제 caching Caching 캐싱 캐시 inference Inference 모델 추론 추론 실행 memory Model Memory 모델 기억 기억 모델 메모리">
+        <small>논문</small><a href="wiki/weeks/2026-W52/papers/07-arxiv-2612.40502-25356bc4d0.html">The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</a><time>2026-W52</time>
+<a class="map-link" href="wiki/research-map.html#node-paper%3Aarxiv%3A2612.40502" aria-label="The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="audited-observation-action-pairs 출처 검사를 거친 관찰과 행동 쌍 생성 영상과 명령 및 원본 기록을 묶어 대응을 검사한 자료다. verification Verification 검증 근거 검증">
         <small>개념</small><a href="wiki/concepts/audited-observation-action-pairs.html">Audited observation-action pairs</a><time>2026-W51</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Aaudited-observation-action-pairs" aria-label="Audited observation-action pairs 연구 맵에서 보기">연구 맵 ↗</a>      </li>
-      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="block-causal-video-streaming 블록 인과 영상 스트리밍 영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다. streaming Streaming 스트리밍 video Video 동영상 비디오">
+      <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W52", "huggingface"], ["2026-W51", ""]]' data-terms="block-causal-video-streaming 블록 인과 영상 스트리밍 영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다. streaming Streaming 스트리밍 video Video 동영상 비디오">
         <small>개념</small><a href="wiki/concepts/block-causal-video-streaming.html">Block-causal video streaming</a><time>2026-W51</time>
 <a class="map-link" href="wiki/research-map.html#node-concept%3Ablock-causal-video-streaming" aria-label="Block-causal video streaming 연구 맵에서 보기">연구 맵 ↗</a>      </li>
       <li data-kind="개념" data-origins='[["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="capability-knock-out-testing 기능 비활성화 검사 선택한 기능을 끈 사본으로 검사 집합의 민감도를 확인하는 절차다. evaluation Evaluation 평가 성능 평가">
@@ -247,7 +315,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W45", "news.ycombinator.com"], ["2026-W45", "thinkingmachines.ai"], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="reinforcement-learning Reinforcement Learning 강화학습 RL 강화 학습 환경과 상호작용하며 누적 보상을 높이는 행동 정책을 배우는 방법이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Areinforcement-learning">강화학습 (Reinforcement Learning)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W48", "google_research"], ["2026-W49", ""], ["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="verification Verification 검증 근거 검증 주장이나 결과가 명시된 조건과 근거에 부합하는지 검사하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W48", "google_research"], ["2026-W49", ""], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="verification Verification 검증 근거 검증 주장이나 결과가 명시된 조건과 근거에 부합하는지 검사하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Averification">검증 (Verification)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="games Games 게임 환경 게임 규칙에 따라 상태가 바뀌고 행동 결과를 관찰할 수 있는 상호작용 환경이다.">
@@ -292,7 +360,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="credit-assignment Credit Assignment 기여도 할당 공로 할당 나중에 관측한 결과를 앞선 행동이나 단계에 귀속하는 문제다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acredit-assignment">기여도 할당 (Credit Assignment)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W48", "google_research"], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="geometry Geometry 기하학 공간에서 형상과 위치·거리의 관계를 연구하는 분야다.">
+      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W48", "google_research"], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="geometry Geometry 기하학 공간에서 형상과 위치·거리의 관계를 연구하는 분야다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Ageometry">기하학 (Geometry)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="depth Depth 깊이 추정 depth estimation 장면의 각 점까지 거리를 영상이나 센서로 추정하는 문제다.">
@@ -310,22 +378,22 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W51", ""]]' data-terms="data Data 데이터 자료 관찰이나 실험을 통해 얻은 학습·평가용 기록이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Adata">데이터 (Data)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W46", "comfyui-wiki.com"], ["2026-W46", "github.com"], ["2026-W46", "huggingface.co"], ["2026-W46", "ifm.ai"], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "google_deepmind"], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="video Video 동영상 비디오 시간 순으로 이어지는 영상 프레임의 신호다.">
+      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W46", "comfyui-wiki.com"], ["2026-W46", "github.com"], ["2026-W46", "huggingface.co"], ["2026-W46", "ifm.ai"], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "google_deepmind"], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W52", "huggingface"]]' data-terms="video Video 동영상 비디오 시간 순으로 이어지는 영상 프레임의 신호다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Avideo">동영상 (Video)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W42", "bfl.ai"], ["2026-W42", "huggingface"], ["2026-W42", "huggingface.co"], ["2026-W43", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="layout Layout 레이아웃 지면 배치 문서나 이미지에서 요소가 배치된 위치와 관계다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Alayout">레이아웃 (Layout)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W51", "huggingface"]]' data-terms="rendering Rendering 렌더링 장면의 기하와 외관·시점 등을 이용해 이미지를 만드는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W51", "huggingface"], ["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="rendering Rendering 렌더링 장면의 기하와 외관·시점 등을 이용해 이미지를 만드는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Arendering">렌더링 (Rendering)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="robotics Robotics 로봇공학 로보틱스 환경을 인식하고 물리적으로 행동하는 기계를 설계·제어하는 분야다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Arobotics">로봇공학 (Robotics)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W44", "google_deepmind"], ["2026-W45", ""], ["2026-W51", ""]]' data-terms="multimodal Multimodal 멀티모달 학습 다중 양식 학습 서로 다른 종류의 신호를 함께 다루는 학습 방식이다.">
+      <li data-kind="주제" data-origins='[["2026-W44", "google_deepmind"], ["2026-W45", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="multimodal Multimodal 멀티모달 학습 다중 양식 학습 서로 다른 종류의 신호를 함께 다루는 학습 방식이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Amultimodal">멀티모달 학습 (Multimodal)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W45", "google_research"], ["2026-W46", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="memory Model Memory 모델 기억 기억 모델 메모리 과거 관측이나 내부 상태를 보존해 이후 계산에 활용하는 기능이다.">
+      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W45", "google_research"], ["2026-W46", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="memory Model Memory 모델 기억 기억 모델 메모리 과거 관측이나 내부 상태를 보존해 이후 계산에 활용하는 기능이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Amemory">모델 기억 (Model Memory)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W51", ""]]' data-terms="serving Serving 모델 서빙 추론 서비스 학습된 모델을 배치해 요청을 받아 결과를 제공하는 운영 과정이다.">
@@ -334,10 +402,10 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W35", "google_deepmind"], ["2026-W36", ""], ["2026-W51", ""]]' data-terms="adaptation Adaptation 모델 적응 도메인 적응 새 환경에 맞게 모델의 동작을 조정하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aadaptation">모델 적응 (Adaptation)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W51", ""]]' data-terms="inference Inference 모델 추론 추론 실행 학습된 모델에 입력을 넣어 결과를 계산하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W52", "github.com"], ["2026-W52", "huggingface"], ["2026-W52", "huggingface.co"], ["2026-W52", "news.sulat.com"], ["2026-W52", "www.reddit.com"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="inference Inference 모델 추론 추론 실행 학습된 모델에 입력을 넣어 결과를 계산하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Ainference">모델 추론 (Inference)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W51", ""]]' data-terms="training Training 모델 훈련 훈련 자료에서 얻은 신호에 따라 모델의 매개변수를 조정하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="training Training 모델 훈련 훈련 자료에서 얻은 신호에 따라 모델의 매개변수를 조정하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Atraining">모델 훈련 (Training)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W51", ""]]' data-terms="context Context 문맥 컨텍스트 현재 예측이나 판단에 참조할 수 있는 주변 정보다.">
@@ -364,7 +432,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="previsualization Previsualization 사전 시각화 프리비즈 본 제작 전에 장면과 연출 계획을 영상으로 미리 표현하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aprevisualization">사전 시각화 (Previsualization)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W51", ""]]' data-terms="3d Three-dimensional space 삼차원 공간 3차원 위치와 모양을 세 축으로 나타내는 공간이다.">
+      <li data-kind="주제" data-origins='[["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="3d Three-dimensional space 삼차원 공간 3차원 위치와 모양을 세 축으로 나타내는 공간이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3A3d">삼차원 공간 (Three-dimensional space)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W49", "google_research"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="3d-reconstruction 3D Reconstruction 삼차원 복원 3D reconstruction 여러 관측에서 물체나 장면의 입체 구조를 추정하는 일이다.">
@@ -400,7 +468,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W51", ""]]' data-terms="recurrent-model Recurrent Model 순환 모델 상태 갱신 규칙을 반복 적용해 정보를 처리하는 모델이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Arecurrent-model">순환 모델 (Recurrent Model)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface.co"], ["2026-W49", "www.kakaocorp.com"], ["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="streaming Streaming 스트리밍 입력이 도착하는 순서대로 일부씩 처리하는 방식이다.">
+      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface.co"], ["2026-W49", "www.kakaocorp.com"], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="streaming Streaming 스트리밍 입력이 도착하는 순서대로 일부씩 처리하는 방식이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Astreaming">스트리밍 (Streaming)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W51", ""]]' data-terms="visual-search Visual Search 시각 탐색 시각 검색 시각 단서에 맞는 대상이나 관련 정보를 찾는 과정이다.">
@@ -412,7 +480,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="real-time Real-Time Processing 실시간 처리 실시간 realtime 환경이 요구하는 시간 안에 입력을 처리하고 반응하는 방식이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Areal-time">실시간 처리 (Real-Time Processing)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W51", ""]]' data-terms="scheduling Scheduling 실행 일정 결정 스케줄링 제약에 맞춰 작업의 실행 순서와 자원을 배정하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="scheduling Scheduling 실행 일정 결정 스케줄링 제약에 맞춰 작업의 실행 순서와 자원을 배정하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Ascheduling">실행 일정 결정 (Scheduling)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="harness Harness 실행 하네스 하네스 agent harness 모델 호출과 도구·상태·검사를 관리하는 실행 구조다.">
@@ -430,13 +498,13 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W51", ""]]' data-terms="quantization Quantization 양자화 연속적이거나 정밀한 값을 제한된 수의 단계로 표현하는 방법이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aquantization">양자화 (Quantization)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface.co"], ["2026-W49", "www.kakaocorp.com"], ["2026-W51", ""]]' data-terms="attention Attention 어텐션 주의 기제 입력 요소 간 관련도에 따라 정보를 가중 결합하는 연산이다.">
+      <li data-kind="주제" data-origins='[["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface.co"], ["2026-W49", "www.kakaocorp.com"], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="attention Attention 어텐션 주의 기제 입력 요소 간 관련도에 따라 정보를 가중 결합하는 연산이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aattention">어텐션 (Attention)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W35", "google_research"], ["2026-W36", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="language-model Language Model 언어 모델 LM language models 언어모델 언어 단위의 연속에 확률을 부여하는 모델이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Alanguage-model">언어 모델 (Language Model)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W40", "hcompany.ai"], ["2026-W40", "huggingface"], ["2026-W40", "huggingface.co"], ["2026-W40", "news.ycombinator.com"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "api.github.com"], ["2026-W44", "github.com"], ["2026-W44", "huggingface"], ["2026-W44", "raw.githubusercontent.com"], ["2026-W45", ""], ["2026-W45", "news.ycombinator.com"], ["2026-W45", "thinkingmachines.ai"], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="agent Agent 에이전트 agents AI agent 인공지능 에이전트 목표를 위해 환경을 관찰하고 다음 행동을 선택하는 시스템이다.">
+      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W37", "huggingface"], ["2026-W38", ""], ["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W40", "hcompany.ai"], ["2026-W40", "huggingface"], ["2026-W40", "huggingface.co"], ["2026-W40", "news.ycombinator.com"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "api.github.com"], ["2026-W44", "github.com"], ["2026-W44", "huggingface"], ["2026-W44", "raw.githubusercontent.com"], ["2026-W45", ""], ["2026-W45", "news.ycombinator.com"], ["2026-W45", "thinkingmachines.ai"], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="agent Agent 에이전트 agents AI agent 인공지능 에이전트 목표를 위해 환경을 관찰하고 다음 행동을 선택하는 시스템이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aagent">에이전트 (Agent)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W51", ""]]' data-terms="agent-workload Agent Workload 에이전트 작업 부하 에이전트 실행이 만드는 계산·저장·통신 요구량이다.">
@@ -508,7 +576,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W51", ""]]' data-terms="prefill Prefill 입력 문맥 처리 프리필 생성을 시작하기 전 입력 토큰을 처리해 모델의 상태를 만드는 단계다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aprefill">입력 문맥 처리 (Prefill)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W51", ""]]' data-terms="self-improvement Self Improvement 자기 개선 실행 경험을 활용해 이후의 행동 방식이나 모델을 개선하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="self-improvement Self Improvement 자기 개선 실행 경험을 활용해 이후의 행동 방식이나 모델을 개선하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aself-improvement">자기 개선 (Self Improvement)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W48", "huggingface.co"], ["2026-W48", "sensetime.com"], ["2026-W48", "www.reddit.com"], ["2026-W48", "www.sensetime.com"], ["2026-W51", ""]]' data-terms="self-correction Self Correction 자기 수정 모델이 이전 출력을 검토하고 오류를 고치는 과정이다.">
@@ -523,10 +591,10 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W51", ""]]' data-terms="portfolio Portfolio 자산 포트폴리오 포트폴리오 여러 자산의 보유 비중으로 나타낸 구성이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aportfolio">자산 포트폴리오 (Portfolio)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W51", ""]]' data-terms="pose Pose 자세 추정 pose estimation 기준 좌표에서 대상의 위치와 방향을 구하는 문제다.">
+      <li data-kind="주제" data-origins='[["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="pose Pose 자세 추정 pose estimation 기준 좌표에서 대상의 위치와 방향을 구하는 문제다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Apose">자세 추정 (Pose)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W51", ""]]' data-terms="orchestration Orchestration 작업 조율 오케스트레이션 여러 실행 단위의 순서·자원·결과 전달을 관리하는 방식이다.">
+      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="orchestration Orchestration 작업 조율 오케스트레이션 여러 실행 단위의 순서·자원·결과 전달을 관리하는 방식이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aorchestration">작업 조율 (Orchestration)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W51", ""]]' data-terms="latent-reasoning Latent Reasoning 잠재 공간 추론 잠재 추론 중간 판단을 숨은 표현으로 유지하며 갱신하는 추론 방식이다.">
@@ -571,7 +639,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W40", "google_research"], ["2026-W41", ""], ["2026-W51", ""]]' data-terms="cinematography Cinematography 촬영 기법 구도와 시점·움직임 등으로 장면의 시각적 인상을 설계하는 기법이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acinematography">촬영 기법 (Cinematography)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W51", ""]]' data-terms="optimization Optimization 최적화 제약 아래 목적함수를 더 좋게 만드는 해를 찾는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="optimization Optimization 최적화 제약 아래 목적함수를 더 좋게 만드는 해를 찾는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aoptimization">최적화 (Optimization)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W35", "huggingface"], ["2026-W36", ""], ["2026-W51", ""]]' data-terms="arc Abstraction and Reasoning Corpus 추상화·추론 과제 ARC 입출력 격자 예시에서 변환 규칙을 찾아 새 격자에 적용하는 과제군이다.">
@@ -580,7 +648,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W51", ""]]' data-terms="tracking Tracking 추적 시간에 따라 같은 대상의 위치나 상태를 이어서 추정하는 작업이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Atracking">추적 (Tracking)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W51", ""]]' data-terms="speculative-decoding Speculative Decoding 추측 디코딩 추측적 디코딩 여러 토큰의 초안을 만들고 목표 모델이 이를 확인하는 생성 방식이다.">
+      <li data-kind="주제" data-origins='[["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W52", "github.com"], ["2026-W52", "huggingface.co"], ["2026-W52", "news.sulat.com"], ["2026-W52", "www.reddit.com"], ["2026-W51", ""]]' data-terms="speculative-decoding Speculative Decoding 추측 디코딩 추측적 디코딩 여러 토큰의 초안을 만들고 목표 모델이 이를 확인하는 생성 방식이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aspeculative-decoding">추측 디코딩 (Speculative Decoding)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W38", "typesafe.ai"], ["2026-W41", "blog.cloudflare.com"], ["2026-W41", "huggingface.co"], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="calibration Calibration 출력 보정 보정 예측값과 관측 기준 사이의 체계적인 차이를 조정하는 과정이다.">
@@ -589,13 +657,13 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W49", "google_research"], ["2026-W50", ""], ["2026-W51", ""]]' data-terms="camera Camera 카메라 기하 카메라 공간의 점이 영상에 투영되는 방식을 다루는 분야다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acamera">카메라 기하 (Camera)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W51", ""]]' data-terms="caching Caching 캐싱 캐시 다시 사용할 계산 결과를 저장해 반복 계산을 줄이는 기법이다.">
+      <li data-kind="주제" data-origins='[["2026-W34", ""], ["2026-W35", "huggingface"], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="caching Caching 캐싱 캐시 다시 사용할 계산 결과를 저장해 반복 계산을 줄이는 기법이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acaching">캐싱 (Caching)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W35", "google_deepmind"], ["2026-W36", ""], ["2026-W40", "google_research"], ["2026-W40", "huggingface"], ["2026-W41", ""], ["2026-W41", "huggingface"], ["2026-W42", ""], ["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W46", "google_research"], ["2026-W47", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="computer-vision Computer Vision 컴퓨터 비전 vision 기계 시각 영상에서 물체와 구조·움직임을 해석하는 연구 분야다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acomputer-vision">컴퓨터 비전 (Computer Vision)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W51", ""]]' data-terms="computer-use Computer Use 컴퓨터 조작 에이전트가 화면이나 컴퓨터 인터페이스를 통해 과제를 수행하는 영역이다.">
+      <li data-kind="주제" data-origins='[["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W52", "huggingface"], ["2026-W53", ""], ["2026-W51", ""]]' data-terms="computer-use Computer Use 컴퓨터 조작 에이전트가 화면이나 컴퓨터 인터페이스를 통해 과제를 수행하는 영역이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Acomputer-use">컴퓨터 조작 (Computer Use)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W45", "huggingface"], ["2026-W46", ""], ["2026-W51", ""]]' data-terms="validation Validation 타당성 검토 유효성 확인 후보가 의도한 목적과 사용 조건에 맞는지 평가하는 절차다.">
@@ -607,7 +675,7 @@ button { cursor: pointer; background: #e8ece3; }
       <li data-kind="주제" data-origins='[["2026-W43", "huggingface"], ["2026-W44", ""], ["2026-W51", ""]]' data-terms="text-generation Text Generation 텍스트 생성 문장 생성 주어진 문맥이나 조건에서 새로운 문자열을 만드는 작업이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Atext-generation">텍스트 생성 (Text Generation)</a><time>2026-W51</time>
       </li>
-      <li data-kind="주제" data-origins='[["2026-W38", "typesafe.ai"], ["2026-W40", "google_research"], ["2026-W40", "hcompany.ai"], ["2026-W40", "huggingface.co"], ["2026-W40", "news.ycombinator.com"], ["2026-W41", ""], ["2026-W41", "blog.cloudflare.com"], ["2026-W41", "huggingface.co"], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W45", "huggingface"], ["2026-W45", "news.ycombinator.com"], ["2026-W45", "thinkingmachines.ai"], ["2026-W46", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "google_deepmind"], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W50", "huggingface"], ["2026-W51", ""]]' data-terms="evaluation Evaluation 평가 성능 평가 정해진 기준과 자료로 시스템의 수행 능력을 측정하는 과정이다.">
+      <li data-kind="주제" data-origins='[["2026-W38", "typesafe.ai"], ["2026-W40", "google_research"], ["2026-W40", "hcompany.ai"], ["2026-W40", "huggingface.co"], ["2026-W40", "news.ycombinator.com"], ["2026-W41", ""], ["2026-W41", "blog.cloudflare.com"], ["2026-W41", "huggingface.co"], ["2026-W42", "huggingface"], ["2026-W43", ""], ["2026-W44", "huggingface"], ["2026-W45", ""], ["2026-W45", "huggingface"], ["2026-W45", "news.ycombinator.com"], ["2026-W45", "thinkingmachines.ai"], ["2026-W46", ""], ["2026-W48", "huggingface"], ["2026-W49", ""], ["2026-W49", "google_deepmind"], ["2026-W49", "huggingface"], ["2026-W50", ""], ["2026-W50", "huggingface"], ["2026-W51", ""], ["2026-W52", "huggingface"], ["2026-W53", ""]]' data-terms="evaluation Evaluation 평가 성능 평가 정해진 기준과 자료로 시스템의 수행 능력을 측정하는 과정이다.">
         <small>주제</small><a href="wiki/research-map.html#node-topic%3Aevaluation">평가 (Evaluation)</a><time>2026-W51</time>
       </li>
       <li data-kind="주제" data-origins='[["2026-W38", "huggingface"], ["2026-W39", ""], ["2026-W46", "huggingface"], ["2026-W47", ""], ["2026-W51", ""]]' data-terms="representation Representation 표현 학습 representation learning 원자료를 과제에 유용한 특징으로 바꾸는 방법을 배우는 과정이다.">

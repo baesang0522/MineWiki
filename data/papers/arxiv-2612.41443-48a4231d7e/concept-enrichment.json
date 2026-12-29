@@ -1,0 +1,138 @@
+{
+  "schema_version": "concept-enrichment-v1",
+  "stable_id": "arxiv:2612.41443",
+  "analysis_sha256": "73df7fcd0a281b9592583ed9a22b6d7c7e2c4fc609e54ee13c0819d760f634c5",
+  "generated_by": "codex-session",
+  "concepts": [
+    {
+      "canonical_name": "Block-causal video streaming",
+      "aliases": [],
+      "tags": [],
+      "content": {
+        "overview_ko": "영상을 묶음으로 나누고 미래 묶음에 대한 접근을 차단한다.",
+        "why_needed_ko": "입력이 끝나기 전에 출력을 계속 내야 한다.",
+        "core_idea_ko": "완성한 과거의 문맥을 다음 묶음에 전달한다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "현재 입력을 받아 이전 문맥과 함께 처리하고 결과를 다음 시점에 넘긴다.",
+        "example_ko": "한 동작을 여러 구간에 걸쳐 그린다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "묶음이 커지면 대기 시간이 늘 수 있다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "We train \\texorpdfstring\\pdfxform@PixRenderer in four progressive stages under rectified flow [[Liu et al., 2023](https://arxiv.org/html/2612.41443#bib.bib39)], sampling adherence \\alpha throughout training so the final four-step student retains \\alpha as a continuous test-time control.\n\nFour-Stage Progressive Distillation. Stage 1 pretrains a bidirectional renderer on multi-granularity structural pairs and aligns intermediate DiT features to a frozen DINOv3 encoder [[Yu et al., 2025](https://arxiv.org/html/2612.41443#bib.bib64); [Siméoni et al., 2025](https://arxiv.org/html/2612.41443#bib.bib50)] so the model learns strong semantic structure early.",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        },
+        {
+          "section_order": 7,
+          "section_title": "3.3 Four-Step Causal Training",
+          "source": "huggingface_markdown",
+          "excerpt": "Stage 3 compresses multi-step denoising into a four-step causal generator by training it to predict multi-step average velocities [[Geng et al., 2025](https://arxiv.org/html/2612.41443#bib.bib16); [Luo et al., 2025](https://arxiv.org/html/2612.41443#bib.bib43); [Gu et al., 2026c](https://arxiv.org/html/2612.41443#bib.bib20)]. Stage 4 freezes the structure encoder and sharpens visual quality through distribution matching distillation [[Yin et al., 2024](https://arxiv.org/html/2612.41443#bib.bib62)], training the four-step student on its own causal rollout",
+          "line_start": 89,
+          "line_end": 100,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "빠르게 만든 뒤에도 남는 조절 기능"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "uses",
+      "paper_relation_description": "전체 영상을 보며 훈련한 생성기를 미래 묶음 없이 동작하도록 바꾸는 학습 단계의 의미를 이해하는 데 필요하다.",
+      "prerequisites": [],
+      "related_concepts": []
+    },
+    {
+      "canonical_name": "Feature-Coupled Streaming Decoder",
+      "aliases": [
+        "특징 결합형 스트리밍 복원기"
+      ],
+      "tags": [
+        "rendering",
+        "streaming"
+      ],
+      "content": {
+        "overview_ko": "생성기 마지막 층의 특징에서 연속 화면을 복원하는 출력부다.",
+        "why_needed_ko": "압축된 출력만 읽으면 미세한 질감을 다시 만들어야 하는 부담이 커진다.",
+        "core_idea_ko": "공간 이웃을 섞고 직전 특징을 이동시켜 시간상 연결을 만든다.",
+        "steps_ko": [],
+        "formula_or_procedure_ko": "특징을 격자로 펼치고 합성곱과 움직임 정렬을 거쳐 확대한다.",
+        "example_ko": "움직이는 창틀이 인접한 화면에서도 매끄럽게 이어지도록 이전 특징을 참고한다.",
+        "advantages_ko": [],
+        "limitations_ko": [],
+        "changed_components_ko": [],
+        "unchanged_components_ko": [],
+        "uncertainty_ko": "사용하는 생성기의 내부 상태를 읽을 수 있어야 한다."
+      },
+      "provenance": "paper_supported",
+      "evidence": [
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "Once four-step distillation speeds up denoising, decoding the compressed latent \\hat{z}_{0} through a 3D VAE becomes slower than all four denoising steps combined and dominates peak memory. Lightweight latent decoders reading only the compressed 48-channel latent \\hat{z}_{0} lose fine visual detail, whereas prior direct-pixel heads [[Chen et al., 2026a](https://arxiv.org/html/2612.41443#bib.bib6); [Chen et al., 2026b](https://arxiv.org/html/2612.41443#bib.bib7)] must unfreeze the final transformer blocks and add extra regularization losses so the backbone does not drift. We instead keep the entire DiT frozen and read its high-dimensional last-layer hidden state s_{\\mathrm{last}} right before the output projection on the final denoising step alone.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "2D Convolutional Upsampling with Temporal Fusion. Prior direct-pixel heads decode each transformer token independently into a 32\\times 32 pixel block, preventing neighbouring patches from sharing border context and leaving visible block seams. To eliminate these seams without slow 3D convolutions, our decoder is a lightweight 2D convolutional upsampler: a linear layer reshapes each token of s_{\\mathrm{last}} into a low-resolution spatial feature map, and shared 2D residual convolutions blend features across neighbouring patches before two 2\\times upsampling stages produce 720p RGB frames.",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 6,
+          "section_title": "3.2 Feature-Coupled Streaming Decoder",
+          "source": "huggingface_markdown",
+          "excerpt": "To keep consecutive frames smooth, we insert a lightweight temporal fusion module between the 2D convolutions and upsampling: it caches the previous frame’s feature map, estimates a 2D motion flow and a blending gate zeroed on the first frame from the previous and current features, warps the cached feature onto the current frame, and adds the gated result back before upsampling. Decoding each chunk’s predicted latents sequentially avoids memory spikes and replaces the 555 M 3D-VAE deco",
+          "line_start": 77,
+          "line_end": 88,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "압축 직전의 풍부한 재료 사용"
+        },
+        {
+          "section_order": 13,
+          "section_title": "5.4 Ablation Study",
+          "source": "huggingface_markdown",
+          "excerpt": "fewer parameters than the per-token head and keeps the backbone frozen. The slightly lower flow-warping error of the per-token head does not reflect these seams.\n\nTemporal Fusion. To verify how a 2D decoder obtains smooth motion, we disable parts of the temporal fusion module at inference in the bottom block of \\cref tab:decoder. Without the module, the flow-warping error doubles from 8.28 to 17.02 and PSNR drops as well, since each frame is then decoded without knowledge of the previous one. Clearing the cache at latent boundaries recovers only part of the gap, with an error of 11.92, which shows that flicker concentrates where one latent ends and the next begins. Removing the motion flow has a smaller effect, because the cached feature is still available but is no longer aligned with the current frame. Smooth video thus relies mainly on carrying features across latents.",
+          "line_start": 240,
+          "line_end": 261,
+          "page_start": null,
+          "page_end": null,
+          "confidence": 0.98,
+          "rationale": "영상 묶음 사이의 경계가 드러나는 순간"
+        }
+      ],
+      "confidence": 0.94,
+      "paper_relation": "introduces",
+      "paper_relation_description": "고정된 생성기의 정보를 활용하면서 화면 조각의 이음매와 시간 방향의 깜빡임을 각각 어떻게 줄였는지 보여 준다.",
+      "prerequisites": [],
+      "related_concepts": []
+    }
+  ],
+  "excluded_candidates": {}
+}

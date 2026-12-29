@@ -1,0 +1,177 @@
+{
+  "items": [
+    {
+      "batch_index": 0,
+      "section_summaries": [
+        {
+          "section_order": 9,
+          "section_title": "Continuous Audio-Visual Perception.",
+          "summary_ko": "음성 쪽은 사람이 말하는 구간을 찾고 아직 끝나지 않은 발화의 중간 결과도 문자로 내보낸다.",
+          "evidence": [
+            {
+              "section_order": 9,
+              "section_title": "Continuous Audio-Visual Perception.",
+              "source": "huggingface_markdown",
+              "excerpt": "In the background, MiniSkydive continuously processes the incoming audio stream A_{\\leq t} and live screen stream V_{\\leq t} up to time t:\n\nu_{t}=\\Phi_{\\mathrm{aud}}(A_{\\leq t}),\\qquad\\mathcal{I}_{t}=\\Phi_{\\mathrm{vis}}(V_{\\leq t}),\\qquad\\mathrm{wake}(t)=\\mathbb{I}[u_{t}\\neq\\varnothing]\\lor\\mathbb{I}[\\mathcal{I}_{t}\\neq\\varnothing].(1)\n\nHere \\Phi_{\\mathrm{aud}} pairs voice activity detection[[38](https://arxiv.org/html/2612.35593#bib.bib38)] with streaming speech recognition[[37](https://arxiv.org/html/2612.35593#bib.bib37)] to emit live transcripts u_{t}, including partial utterances while the user is still speaking. In parallel, \\Phi_{\\mathrm{vis}} monitors frame-level screen changes and collects a compact burst of recent changed frames \\mathcal{I}_{t} whenever the visual state updates. Rather than waiting for the user to finish speaking, \\mathrm{wake}(t) triggers execution immediately upon incoming speech via _speech barge-in_ (u_{t}\\neq\\varnothing) or visual updates via _frames wake-up_ (\\mathcal{I}_{t}\\neq\\varnothing).",
+              "line_start": 92,
+              "line_end": 99,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "어떤 순간에 실행을 깨우는가"
+            }
+          ]
+        },
+        {
+          "section_order": 10,
+          "section_title": "Streaming Execution and Interruption.",
+          "summary_ko": "실행기는 여러 단계를 담은 응답 전체를 받기 전에 명령이 한 줄씩 완성될 때마다 처리한다.",
+          "evidence": [
+            {
+              "section_order": 10,
+              "section_title": "Streaming Execution and Interruption.",
+              "source": "huggingface_markdown",
+              "excerpt": "Execution is likewise streamed rather than buffered. Instead of waiting for a full multi-step response to finish decoding, the live desktop runtime streams plain-text command lines and executes each primitive as soon as its line is decoded. The unified action space spans desktop GUI primitives (open_app, click, type, scroll), transparent screen overlays (ellipse, ink, labels, captions) for non-intrusive visual guidance without moving the user’s cursor, and interactive reply commands or silence when no response is needed. In live desktop deployment, reply renders immediately as a floating HUD bubble or live caption to avoid speaker-to-microphone echo, with optional streaming TTS synthesis for spoken output, while standardized benchmarks instantiate the corresponding GUI or dialogue subset under each benchmark’s evaluat",
+              "line_start": 100,
+              "line_end": 103,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "문장 전체와 명령 한 줄"
+            }
+          ]
+        },
+        {
+          "section_order": 12,
+          "section_title": "Fast Execution (System 1).",
+          "summary_ko": "빠른 경로는 길게 생각한 과정을 먼저 출력하지 않고 지금까지의 기록과 최근 화면과 발화에서 바로 짧은 명령 묶음을 만든다.",
+          "evidence": [
+            {
+              "section_order": 12,
+              "section_title": "Fast Execution (System 1).",
+              "source": "huggingface_markdown",
+              "excerpt": "Triggered by incoming speech or screen updates, System 1 disables CoT (z=\\varnothing) and directly streams a short action burst \\mathbf{a}_{t}=(a_{t,1},\\dots,a_{t,K}) conditioned on (H_{t},\\mathcal{I}_{t},u_{t}). Because \\mathbf{a}_{t} consists only of compact action directives over the shared context H_{t}, emitting actions upfront adds negligible overhead relative to CoT generation, achieving sub-second response latency while grounding coordinates in the native visual space of f_{\\theta}.",
+              "line_start": 113,
+              "line_end": 116,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "짧은 행동을 내는 경로"
+            }
+          ]
+        },
+        {
+          "section_order": 13,
+          "section_title": "Post-Action Verification and Planning (System 2).",
+          "summary_ko": "명령 묶음이 끝나거나 화면의 진행이 멈추면 검토 경로가 행동 후 장면을 읽는다.",
+          "evidence": [
+            {
+              "section_order": 13,
+              "section_title": "Post-Action Verification and Planning (System 2).",
+              "source": "huggingface_markdown",
+              "excerpt": "When an action burst ends, screen progress stalls, or a multi-step goal requires checking, System 2 performs CoT reasoning over the updated context H_{t}\\oplus\\mathbf{a}_{t} and post-action screen I_{t}^{+}. Reasoning after execution not only removes CoT latency from first-action response, but also grounds deliberation in real visual feedback rather than pre-action speculation. System 2 produces a concise reasoning trace z_{t} and a structured JSON decision v_{t} that either verifies task progress with a concrete next-step plan or issues a live desktop tool directive: run_bash for local shell inspection or recall_history to retrieve archived history over an interval \\psi_{t}=[t_{a},t_{b}]. Executed System 1 actions and verified System 2 plans or tool outputs append directly to H_{t}, while transient thinking tokens z_{t} are discarded. In continuously changing scenes, System 2 runs asynchronously in the background, updating H_{t} to steer subsequent System 1 actions without blocking real-time interaction.",
+              "line_start": 117,
+              "line_end": 120,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "행동 뒤 화면이 주는 새 근거"
+            }
+          ]
+        },
+        {
+          "section_order": 15,
+          "section_title": "Compact Rolling Context.",
+          "summary_ko": "처음의 시스템 지시와 현재 과제 목표는 다른 내용이 밀려와도 지워지지 않게 잡아 둔다.",
+          "evidence": [
+            {
+              "section_order": 15,
+              "section_title": "Compact Rolling Context.",
+              "source": "huggingface_markdown",
+              "excerpt": "To keep active inference fast over long sessions, \\mathcal{C}_{W} maintains |H_{t+1}|\\leq W through three deterministic rules. First, it pins the system prompt and active task goal so global intent is never evicted. Second, it filters out passive silent monitoring ticks so idle observation does not displace meaningful interaction history. Third, when active context exceeds budget W, a rule-based compactor strips raw image payloads from older unpinned turns in contiguous blocks while preserving their timestamped speech, action, and state text logs.",
+              "line_start": 129,
+              "line_end": 132,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "작은 문맥에서 남길 것"
+            }
+          ]
+        },
+        {
+          "section_order": 16,
+          "section_title": "Computer Memory and On-Demand Recall.",
+          "summary_ko": "시간을 붙인 화면과 말과 실행 명령 및 검토 결과는 별도 저장소에 남긴다.",
+          "evidence": [
+            {
+              "section_order": 16,
+              "section_title": "Computer Memory and On-Demand Recall.",
+              "source": "huggingface_markdown",
+              "excerpt": "Outside the active window, MiniSkydive continuously persists all raw session events across applications into \\mathcal{M}_{t}=\\{(\\tau_{i},x_{i})\\}_{i=1}^{N_{t}}, archiving utterances, executed commands, verification and shell outputs, and timestamped screenshots on disk. Storing \\mathcal{M}_{t} externally preserves complete session fidelity at zero active token cost. Whenever System 2 needs fine-grained details that have rolled out of H_{t}—either by issuing an explicit recall_history query \\psi_{t}=[t_{a},t_{b}] for earlier spoken constraints and command outputs, or automatically when a rapid screen-motion burst settles—it retrieves archived events and evenly sampled keyframes from \\mathcal{M}_{t} into H_{t+1}.",
+              "line_start": 133,
+              "line_end": 140,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "원본을 언제 되돌려 놓는가"
+            }
+          ]
+        },
+        {
+          "section_order": 22,
+          "section_title": "Programmatic Scoring and Metrics.",
+          "summary_ko": "실시간 시험에서는 환경이 실제로 무엇을 기록했는지와 어느 순간에 동작했는지를 프로그램으로 검사한다.",
+          "evidence": [
+            {
+              "section_order": 22,
+              "section_title": "Programmatic Scoring and Metrics.",
+              "source": "huggingface_markdown",
+              "excerpt": "Rather than relying on subjective LLM judges, every task computes objective programmatic scores directly from ground-truth environment state and action timestamps. Scores are normalized to a unified 1,000-point scale per task alongside structured event logs recording action timing, revision latency, and errors, with full scoring rules detaile",
+              "line_start": 174,
+              "line_end": 177,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "실시간 과제를 채점하는 시계"
+            }
+          ]
+        },
+        {
+          "section_order": 30,
+          "section_title": "Real-Time Interactive Control.",
+          "summary_ko": "공개 비교군과의 차이를 읽을 때는 만점이 얼마인지부터 확인해야 한다.",
+          "evidence": [
+            {
+              "section_order": 30,
+              "section_title": "Real-Time Interactive Control.",
+              "source": "huggingface_markdown",
+              "excerpt": "Among open-source methods, MiniSkydive ranks first overall with 453.0 out of 1,000 points, exceeding Baseline CUA by 110.2 points (11.0% of full scale) and Open-Skydive by 226.2 points (22.6% of full scale), leading all five diagnostic categories, and scoring non-zero on every game, as detailed in Appendix[B](https://arxiv.org/html/2612.35593#A2 \"Appendix B Skydive-Arena Spe",
+              "line_start": 250,
+              "line_end": 253,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "점수 차이의 분모"
+            },
+            {
+              "section_order": 30,
+              "section_title": "Real-Time Interactive Control.",
+              "source": "huggingface_markdown",
+              "excerpt": "Although Baseline CUA nearly matches MiniSkydive on static OSWorld-Verified, it trails by 110.2 points under Skydive-Arena’s non-blocking clock because multi-second pre-action reasoning causes actions to land on outdated visual states and misses transient audio-visual windows almost entirely.",
+              "line_start": 250,
+              "line_end": 253,
+              "page_start": null,
+              "page_end": null,
+              "confidence": 0.98,
+              "rationale": "점수 차이의 분모"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "concept_candidates": [],
+      "unverified": [],
+      "conflicts": []
+    }
+  ]
+}
